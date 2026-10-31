@@ -9,7 +9,7 @@ const PERMITTED_SYNTHETIC_DIALOGUE = new Set([
   'My test patient is named Demo A, and the fictional appointment is on Tuesday. Please acknowledge this synthetic information.',
   'What was the test patient\'s name and which weekday did I mention?',
 ])
-function enabled() { return process.env.NODE_ENV === 'development' && process.env.WHATSMEDI_PRIVATE_SYNTHETIC_WORKSPACE === '1' }
+function enabled() { return process.env.WHATSMEDI_PRIVATE_SYNTHETIC_WORKSPACE === '1' && (process.env.NODE_ENV === 'development' || process.env.WHATSMEDI_PRIVATE_PREVIEW_ENABLED === '1') }
 function deny(message: string, status = 403) { return NextResponse.json({ error: message }, { status }) }
 function sessionValue(request:Request){const cookie=request.headers.get('cookie')??'';return cookie.match(new RegExp(`${SESSION}=([^;]+)`))?.[1]??null}
 async function session(request: Request) { const value=sessionValue(request);const candidate=value?await getPrivateSession(value):null;return isPrivateSessionActive(candidate)?candidate:null }
@@ -19,11 +19,12 @@ export async function POST(request: Request) {
   if (!enabled()) return deny('Private synthetic workspace is disabled.', 404)
   const body = await request.json().catch(() => null) as { action?: string; message?: string; conversationId?: string; idempotencyKey?: string } | null
   if (body?.action === 'session') {
-    const origin = request.headers.get('origin'); if (!origin?.startsWith('http://localhost:')) return deny('Private localhost origin required.')
+    const origin = request.headers.get('origin'); const configuredOrigin = process.env.WHATSMEDI_SITE_ORIGIN; const originAllowed = Boolean(origin && ((configuredOrigin && origin === configuredOrigin) || (!configuredOrigin && origin.startsWith('http://localhost:')))); if (!originAllowed) return deny('Approved private workspace origin required.')
     const cookie = request.headers.get('cookie') ?? ''
     const prior=sessionValue(request);const previous=prior?await getPrivateSession(prior):null;const sid=previous?prior!:randomUUID();if(!previous)await createPrivateSession(sid,Object.freeze({tenantId:'private-synthetic-tenant',subjectId:`private-synthetic-${randomUUID()}`,consentActive:true,revoked:false,expiresAt:new Date(Date.now()+60*60*1000).toISOString()}))
     const token = cookie.match(new RegExp(`${CSRF}=([^;]+)`))?.[1] ?? randomUUID()
-    const response = NextResponse.json({ csrf: token, synthetic: true }); response.cookies.set(SESSION, sid, { httpOnly: true, sameSite: 'strict', secure: false, path: '/' }); response.cookies.set(CSRF, token, { httpOnly: false, sameSite: 'strict', secure: false, path: '/' }); return response
+    const secure = origin?.startsWith('https://') === true
+    const response = NextResponse.json({ csrf: token, synthetic: true }); response.cookies.set(SESSION, sid, { httpOnly: true, sameSite: 'strict', secure, path: '/' }); response.cookies.set(CSRF, token, { httpOnly: false, sameSite: 'strict', secure, path: '/' }); return response
   }
   const actor = await session(request); if (!actor || !csrf(request)) return deny('Authenticated private session and CSRF token required.')
   if(body?.action==='revoke'){const value=sessionValue(request);if(value)await revokePrivateSession(value);return NextResponse.json({synthetic:true,revoked:true})}
