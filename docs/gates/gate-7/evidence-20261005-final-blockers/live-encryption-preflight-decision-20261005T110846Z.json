@@ -1,0 +1,30 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05T11:08:46Z",
+  "target": {
+    "project": "nurturing-vibrancy",
+    "environment": "production",
+    "service": "wacrm"
+  },
+  "liveDeployedContainerKeyConfiguration": {
+    "ENCRYPTION_KEY_PRESENT": true,
+    "ENCRYPTION_KEY_LENGTH": 64,
+    "ENCRYPTION_KEY_PREVIOUS_PRESENT": true,
+    "ENCRYPTION_KEY_PREVIOUS_LENGTH": 64
+  },
+  "readOnlyPreflightEvidence": "docs/gates/gate-7/evidence-20261005-final-blockers/encryption-rotation-readonly-preflight.json",
+  "result": {
+    "recordsScanned": 1,
+    "encryptedFieldsScanned": 2,
+    "decryptableWithCurrent": 0,
+    "decryptableWithPrevious": 0,
+    "decryptableWithNeither": 2,
+    "invalid": 0,
+    "writesPerformed": 0,
+    "rotationSafe": false
+  },
+  "temporarySshAccessRemoved": true,
+  "secretValuesRecorded": false,
+  "gate7": "OPEN",
+  "gate8": "NOT_STARTED"
+}

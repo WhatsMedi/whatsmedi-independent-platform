@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-09-26T13:19:26.185Z",
+  "runtime": "separate-node-process-postgrest",
+  "host": "tyaittqixrzufrqbppqb.supabase.co",
+  "schemaModified": false,
+  "expected": {
+    "id": "0cd9a548-ccc9-419b-8440-2a60ca914b25",
+    "journey": "ef3a5ce9-2279-472c-85ea-47f763dcd349",
+    "account": "bbd16772-e5cb-4293-8467-82f549507a9f",
+    "person": "0852a9b2-cd65-4784-841b-b1a90f142e84",
+    "actor": "a08627fe-4558-407a-bce4-f7acb7321ffb"
+  },
+  "serviceRoleById": {
+    "status": 200,
+    "count": 0,
+    "rows": []
+  },
+  "serviceRoleByJourney": {
+    "status": 200,
+    "count": 0,
+    "rows": []
+  },
+  "journey": {
+    "status": 200,
+    "rows": []
+  },
+  "anonById": {
+    "status": 401,
+    "count": null,
+    "body": {
+      "code": "42501",
+      "details": null,
+      "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.whatsmedi_outcomes TO anon;",
+      "message": "permission denied for table whatsmedi_outcomes"
+    }
+  }
+}

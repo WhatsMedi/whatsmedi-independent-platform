@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "phase": "independent-readback",
+  "checks": [
+    "actual downstream eligibility loss propagates failed result",
+    "downstream failure leaves no whatsmedi_appointments",
+    "downstream failure leaves no whatsmedi_crm_actions",
+    "downstream failure leaves no whatsmedi_follow_ups",
+    "failure timeline records failure without provider confirmation",
+    "terminal failed replay never retries provider write",
+    "hosted authoritative false-success rejection and atomic rollback",
+    "outer rollback removes every generated graph row",
+    "independent authenticated durable chain read-back"
+  ],
+  "priorChecksPreserved": 50,
+  "cleanupPending": true,
+  "providerBoundary": "CONTROLLED-SYNTHETIC",
+  "downstreamBarrier": "Real committed service deactivation between unmodified context and adapter RPC responses"
+}

@@ -1,0 +1,31 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05T10:20:28Z",
+  "operation": "resume read-only dual-key encryption preflight",
+  "railwayTarget": {
+    "projectId": "5d09f04e-3f47-410c-8ae9-e6af020f09db",
+    "environment": "production",
+    "service": "wacrm"
+  },
+  "variablePresenceOnly": {
+    "ENCRYPTION_KEY": true,
+    "ENCRYPTION_KEY_PREVIOUS": false,
+    "NEXT_PUBLIC_SUPABASE_URL": true,
+    "SUPABASE_SERVICE_ROLE_KEY": true
+  },
+  "preflight": {
+    "status": "BLOCKED_CONFIGURATION_VALIDATION",
+    "failedStage": "configuration_validation",
+    "databaseScanStarted": false,
+    "databaseWrites": 0
+  },
+  "railwayCurrentDeployment": {
+    "id": "2d679c4f-ff51-47a0-a2df-5fdab0288a50",
+    "commit": "1e14ac27caece697edd692f887349c18238ffd7c"
+  },
+  "keyValuesRecorded": false,
+  "ciphertextOrPlaintextRecorded": false,
+  "deploymentTriggered": false,
+  "gate7": "OPEN",
+  "gate8": "NOT_STARTED"
+}

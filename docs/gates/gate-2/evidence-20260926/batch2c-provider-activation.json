@@ -1,0 +1,173 @@
+{
+  "prefix": "gate2-b2c-musb74i4153",
+  "schemaModified": false,
+  "unverified activation": {
+    "message": "Verified mobile required",
+    "code": "42501"
+  },
+  "unverified workspace": {
+    "message": "workspace_not_provisioned",
+    "code": "42501"
+  },
+  "unauthenticated": {
+    "message": "Authenticated actor required",
+    "code": null
+  },
+  "non-member": {
+    "message": "Account membership required",
+    "code": null
+  },
+  "cross-account": {
+    "message": "Cross-account access denied",
+    "code": null
+  },
+  "insufficient role": {
+    "message": "Insufficient role",
+    "code": null
+  },
+  "viewer provision": {
+    "message": "Account role denied",
+    "code": "42501"
+  },
+  "caller account self-authorization": {
+    "message": "Cross-account access denied",
+    "code": "forbidden"
+  },
+  "service bypass": {
+    "message": "Application authorization required",
+    "code": "42501"
+  },
+  "independentRuntime": {
+    "status": 0,
+    "stdout": "{\"host\":\"tyaittqixrzufrqbppqb.supabase.co\",\"pass\":true,\"trialDays\":15,\"anonStatus\":401}\n",
+    "stderr": ""
+  },
+  "tenant patient read": {
+    "message": "Active purpose consent required",
+    "code": "42501"
+  },
+  "tenant workspace": {
+    "message": "workspace_not_provisioned",
+    "code": "42501"
+  },
+  "identifiers": {
+    "ownerId": "d71090e8-8f6d-4ade-98f0-fc4ff972e80f",
+    "accountA": "89c2fed0-cddd-4e94-97c1-0e12305868af",
+    "accountB": "a59b8848-7a20-4dab-8281-a75e663201be",
+    "providerId": "540a72b0-2897-4577-a1ed-ce2b535653e6",
+    "clinicId": "445937f0-6a94-406f-b73e-09c9b0b557df",
+    "personId": "f6790c56-de87-4f2d-b4a5-144a1c724dc0"
+  },
+  "assertions": [
+    {
+      "name": "unverified activation",
+      "pass": true,
+      "detail": "Verified mobile required"
+    },
+    {
+      "name": "unverified workspace",
+      "pass": true,
+      "detail": "workspace_not_provisioned"
+    },
+    {
+      "name": "unverified wrote no digital clinic",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "unauthenticated",
+      "pass": true,
+      "detail": "Authenticated actor required"
+    },
+    {
+      "name": "non-member",
+      "pass": true,
+      "detail": "Account membership required"
+    },
+    {
+      "name": "cross-account",
+      "pass": true,
+      "detail": "Cross-account access denied"
+    },
+    {
+      "name": "insufficient role",
+      "pass": true,
+      "detail": "Insufficient role"
+    },
+    {
+      "name": "viewer provision",
+      "pass": true,
+      "detail": "Account role denied"
+    },
+    {
+      "name": "caller account self-authorization",
+      "pass": true,
+      "detail": "Cross-account access denied"
+    },
+    {
+      "name": "service bypass",
+      "pass": true,
+      "detail": "Application authorization required"
+    },
+    {
+      "name": "same key replay",
+      "pass": true,
+      "detail": "540a72b0-2897-4577-a1ed-ce2b535653e6"
+    },
+    {
+      "name": "retry reuses provider",
+      "pass": true,
+      "detail": "540a72b0-2897-4577-a1ed-ce2b535653e6"
+    },
+    {
+      "name": "independent runtime read-back",
+      "pass": true,
+      "detail": "{\"host\":\"tyaittqixrzufrqbppqb.supabase.co\",\"pass\":true,\"trialDays\":15,\"anonStatus\":401}\n"
+    },
+    {
+      "name": "workspace account",
+      "pass": true,
+      "detail": "89c2fed0-cddd-4e94-97c1-0e12305868af"
+    },
+    {
+      "name": "workspace provider",
+      "pass": true,
+      "detail": "540a72b0-2897-4577-a1ed-ce2b535653e6"
+    },
+    {
+      "name": "workspace role",
+      "pass": true,
+      "detail": "owner"
+    },
+    {
+      "name": "workspace clinic activation",
+      "pass": true,
+      "detail": "{\"crm\":true,\"caredesk\":true}"
+    },
+    {
+      "name": "workspace trial",
+      "pass": true,
+      "detail": "2026-10-18T11:29:06.852622+00:00"
+    },
+    {
+      "name": "workspace trial length",
+      "pass": true,
+      "detail": "2026-10-18T11:29:06.852622+00:00"
+    },
+    {
+      "name": "tenant patient read",
+      "pass": true,
+      "detail": "Active purpose consent required"
+    },
+    {
+      "name": "tenant workspace",
+      "pass": true,
+      "detail": "workspace_not_provisioned"
+    }
+  ],
+  "result": "PASS",
+  "cleanup": {
+    "errors": [],
+    "digitalClinicRemains": []
+  }
+}

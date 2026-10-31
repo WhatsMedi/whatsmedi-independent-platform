@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-10-06T12:57:45.2161563Z",
+  "project": "nurturing-vibrancy",
+  "environment": "production",
+  "service": "wacrm",
+  "deploymentId": "335b3996-01d5-4dce-88b1-d3c1468ca4f2",
+  "status": "SUCCESS",
+  "nativeCommitHash": null,
+  "verifiedUploadedCommit": "471c76f0161c5d0afc83811c7f1a61c59baac2e0",
+  "deploymentMessage": "Gate 7 authorized immutable RC 471c76f0161c5d0afc83811c7f1a61c59baac2e0 tag gate7-rc-20261006",
+  "imageDigest": "sha256:4dad79b155dabc1654e47f0fe16de52df5b5eb1c3bb3caa401edbe782fa1434e",
+  "uploadArchiveSha256": "c10fd0010f140e3d39976b661a35111f0d9daf6199a6fe843c664253c1f3fde6",
+  "verifiedGitBlobs": 733,
+  "runtimeLogLines": 6,
+  "runtimeErrorMarkers": 0,
+  "serverReadyMarker": true,
+  "sourceAttribution": "Commit-only Git archive, all 733 Git blobs verified allowing CRLF only, tied to CLI upload deployment ID; native commit metadata absent"
+}

@@ -1,0 +1,1 @@
+select (select count(*) from auth.users where email in ('gate3-320fd2b0-3786-435d-8e10-7051481f2941-a@example.invalid','gate3-320fd2b0-3786-435d-8e10-7051481f2941-b@example.invalid') or phone in ('12025550181','12025550182')) as auth_collisions, (select count(*) from public.contacts where phone in ('12025550181','12025550182','12025550183','12025550184')) as contact_collisions;

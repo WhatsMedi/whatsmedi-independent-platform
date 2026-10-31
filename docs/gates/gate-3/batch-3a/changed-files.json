@@ -1,0 +1,9 @@
+[
+  "src/whatsmedi/health-os\\validation.ts",
+  "src/whatsmedi/health-os\\types.ts",
+  "src/whatsmedi/health-os\\supabase-repository.ts",
+  "src/whatsmedi/health-os\\health-os.test.ts",
+  "src/app/provider/patients/[personId]/page.tsx",
+  "src/app/provider/patients/[personId]/health-os/page.tsx",
+  "supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql"
+]

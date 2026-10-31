@@ -1,0 +1,31 @@
+{
+  "verification": {
+    "actors": [
+      {
+        "id": "52ce074b-5c3d-4c94-91f3-d56aef256822",
+        "role": "viewer",
+        "banned": true,
+        "sessions": 0,
+        "run_owned": true,
+        "usable_refresh_tokens": 0
+      },
+      {
+        "id": "2b30e7a9-c18e-4d09-8249-1d0f719d5654",
+        "role": "viewer",
+        "banned": true,
+        "sessions": 0,
+        "run_owned": true,
+        "usable_refresh_tokens": 0
+      }
+    ],
+    "history_count": 50,
+    "helper_execute": false,
+    "record_execute": true,
+    "active_consents": 0,
+    "active_services": 0,
+    "trigger_execute": false,
+    "active_providers": 0,
+    "snapshot_execute": true,
+    "target_history_count": 0
+  }
+}

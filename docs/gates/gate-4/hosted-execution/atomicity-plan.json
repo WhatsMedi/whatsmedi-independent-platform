@@ -1,0 +1,8 @@
+{
+  "key": "gate4-20260927:rollback:5ab9959c-18ff-4538-a04d-ad2542f1bf70",
+  "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f",
+  "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+  "attempts": 1,
+  "scope": "Rollback-only service-boundary transaction; not ordinary-role RLS proof",
+  "schemaChanges": false
+}

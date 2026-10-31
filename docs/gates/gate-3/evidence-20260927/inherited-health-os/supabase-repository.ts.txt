@@ -1,0 +1,326 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import type { PersonId } from '../identity/types'
+import type { HealthContextPurpose } from '../health-context/types'
+import type { HealthOSRepository, HealthOSBody, HealthOSBoundary } from './repository'
+import type {
+  HealthOSAppointment,
+  HealthOSCommand,
+  HealthOSConsent,
+  HealthOSDomain,
+  HealthOSEvent,
+  HealthOSFact,
+  HealthOSSource,
+} from './types'
+import { HealthOSError } from './service'
+
+const tables: Record<HealthOSDomain, string> = {
+  condition: 'whatsmedi_health_conditions',
+  medication: 'whatsmedi_health_medications',
+  allergy: 'whatsmedi_health_allergies',
+  observation: 'whatsmedi_health_observations',
+  document: 'whatsmedi_health_documents',
+  encounter: 'whatsmedi_health_encounters',
+}
+
+function fail(error: { message: string } | null, code = 'XX000') {
+  if (error) throw new HealthOSError(error.message, code)
+}
+
+export class SupabaseHealthOSRepository implements HealthOSRepository {
+  constructor(private readonly db: SupabaseClient) {}
+
+  async boundary(accountId: string, personId: PersonId): Promise<HealthOSBoundary> {
+    const membership = await this.db
+      .from('whatsmedi_person_accounts')
+      .select('status')
+      .eq('account_id', accountId)
+      .eq('person_id', personId)
+      .maybeSingle()
+    fail(membership.error)
+    const person = await this.db
+      .from('whatsmedi_persons')
+      .select('id, display_name')
+      .eq('id', personId)
+      .maybeSingle()
+    fail(person.error)
+    const grants = await this.db
+      .from('whatsmedi_person_authorizations')
+      .select('purpose, status, actor_type, actor_id, relationship, expires_at')
+      .eq('account_id', accountId)
+      .eq('person_id', personId)
+    fail(grants.error)
+    return {
+      membership:
+        membership.data?.status === 'active' || membership.data?.status === 'inactive'
+          ? membership.data.status
+          : null,
+      person: person.data
+        ? { id: person.data.id as PersonId, displayName: person.data.display_name }
+        : null,
+      consent: (grants.data ?? []).map(
+        (row): HealthOSConsent => ({
+          purpose: row.purpose as HealthContextPurpose,
+          status: row.status,
+          actorType: row.actor_type,
+          actorId: row.actor_id,
+          relationship: row.relationship,
+          expiresAt: row.expires_at,
+        })
+      ),
+    }
+  }
+
+  async body(accountId: string, personId: PersonId): Promise<HealthOSBody> {
+    const scoped = (table: string, columns: string) =>
+      this.db.from(table).select(columns).eq('account_id', accountId).eq('person_id', personId)
+    const [
+      conditions,
+      medications,
+      allergies,
+      observations,
+      reports,
+      encounters,
+      appointments,
+      journeys,
+      followUps,
+      outcomes,
+      events,
+    ] = await Promise.all([
+      scoped('whatsmedi_health_conditions', 'id, display_text, status, source, source_reference, verification_status, recorded_at, onset_date'),
+      scoped('whatsmedi_health_medications', 'id, medication_name, status, source, source_reference, verification_status, recorded_at, start_date'),
+      scoped('whatsmedi_health_allergies', 'id, allergen, status, source, source_reference, verification_status, recorded_at'),
+      scoped('whatsmedi_health_observations', 'id, display_text, interpretation, source, source_reference, verification_status, recorded_at, measured_at'),
+      scoped('whatsmedi_health_documents', 'id, title, document_type, extraction_status, source, source_reference, verification_status, recorded_at, document_date'),
+      scoped('whatsmedi_health_encounters', 'id, title, encounter_type, status, source, source_reference, verification_status, recorded_at, occurred_at'),
+      scoped('whatsmedi_appointments', 'id, status, scheduled_at, metadata'),
+      scoped('whatsmedi_journeys', 'id, state'),
+      scoped('whatsmedi_follow_ups', 'id, status, scheduled_at'),
+      scoped('whatsmedi_outcomes', 'id, result'),
+      scoped('whatsmedi_health_events', 'id, account_id, person_id, event_type, source, occurred_at, recorded_by, metadata, source_reference'),
+    ])
+    for (const result of [
+      conditions, medications, allergies, observations, reports, encounters,
+      appointments, journeys, followUps, outcomes, events,
+    ]) fail(result.error)
+    const journeyIds = (journeys.data ?? []).map((row) => row.id as string)
+    const tasks = journeyIds.length
+      ? await this.db
+          .from('whatsmedi_crm_actions')
+          .select('id, title, status, journey_id')
+          .eq('account_id', accountId)
+          .in('journey_id', journeyIds)
+      : { data: [], error: null }
+    fail(tasks.error)
+    return {
+      conditions: mapFacts('condition', conditions.data ?? [], 'display_text', 'status', 'onset_date'),
+      medications: mapFacts('medication', medications.data ?? [], 'medication_name', 'status', 'start_date'),
+      allergies: mapFacts('allergy', allergies.data ?? [], 'allergen', 'status', null),
+      observations: mapFacts('observation', observations.data ?? [], 'display_text', 'interpretation', 'measured_at'),
+      reports: mapFacts('document', reports.data ?? [], 'title', 'extraction_status', 'document_date'),
+      encounters: mapFacts('encounter', encounters.data ?? [], 'title', 'status', 'occurred_at'),
+      appointments: (appointments.data ?? []).map((row): HealthOSAppointment => ({
+        id: row.id,
+        status: row.status,
+        scheduledAt: row.scheduled_at,
+        bookingState:
+          row.metadata && typeof row.metadata === 'object' && 'bookingState' in row.metadata
+            ? String(row.metadata.bookingState)
+            : null,
+      })),
+      journeys: (journeys.data ?? []).map((row) => ({ id: row.id, state: row.state })),
+      tasks: (tasks.data ?? []).map((row) => ({
+        id: row.id,
+        title: row.title ?? '',
+        status: row.status,
+      })),
+      followUps: (followUps.data ?? []).map((row) => ({
+        id: row.id,
+        status: row.status,
+        scheduledAt: row.scheduled_at,
+      })),
+      outcomes: (outcomes.data ?? []).map((row) => ({ id: row.id, result: row.result })),
+      timeline: (events.data ?? []).map(mapEvent),
+    }
+  }
+
+  async findIngest(accountId: string, personId: PersonId, ingestKey: string) {
+    const found = await this.db
+      .from('whatsmedi_health_events')
+      .select('id, account_id, person_id, event_type, source, occurred_at, recorded_by, metadata, source_reference')
+      .eq('account_id', accountId)
+      .eq('person_id', personId)
+      .eq('source_reference', ingestKey)
+      .maybeSingle()
+    fail(found.error)
+    return found.data ? mapEvent(found.data) : null
+  }
+
+  async commit(accountId: string, actorId: string, command: HealthOSCommand) {
+    const relatedId = await this.writeFact(accountId, actorId, command)
+    const metadata = {
+      ingestKey: command.ingestKey,
+      relatedType: command.change.domain,
+      relatedId,
+      correlationId: command.correlationId ?? '',
+    }
+    const event = await this.db
+      .from('whatsmedi_health_events')
+      .insert({
+        account_id: accountId,
+        person_id: command.personId,
+        event_type: command.eventType,
+        title: command.eventType,
+        metadata,
+        source: command.source,
+        source_reference: command.ingestKey,
+        recorded_by: actorId,
+        occurred_at: command.timestamp,
+      })
+      .select('id, account_id, person_id, event_type, source, occurred_at, recorded_by, metadata, source_reference')
+      .single()
+    fail(event.error)
+    const audit = await this.db.from('whatsmedi_ai_audit').insert({
+      account_id: accountId,
+      correlation_id: command.correlationId || command.ingestKey,
+      action: `healthos.${command.eventType}`,
+      metadata: {
+        personId: command.personId,
+        actorId,
+        eventId: event.data.id,
+        ingestKey: command.ingestKey,
+      },
+    })
+    fail(audit.error)
+    return mapEvent(event.data)
+  }
+
+  private async writeFact(accountId: string, actorId: string, command: HealthOSCommand) {
+    const table = tables[command.change.domain]
+    if (command.change.kind === 'update') {
+      const updated = await this.db
+        .from(table)
+        .update(statusPatch(command.change.domain, command.change.status))
+        .eq('account_id', accountId)
+        .eq('person_id', command.personId)
+        .eq('id', command.change.entityId)
+        .select('id')
+        .maybeSingle()
+      fail(updated.error)
+      if (!updated.data) throw new HealthOSError('Health fact outside account', '42501')
+      return updated.data.id as string
+    }
+    const inserted = await this.db
+      .from(table)
+      .insert(createRow(accountId, actorId, command))
+      .select('id')
+      .single()
+    fail(inserted.error)
+    return inserted.data.id as string
+  }
+}
+
+function statusPatch(domain: HealthOSDomain, status: string) {
+  if (domain === 'observation') return { interpretation: status }
+  if (domain === 'document') return { extraction_status: status }
+  return { status }
+}
+
+function createRow(accountId: string, actorId: string, command: HealthOSCommand) {
+  if (command.change.kind !== 'create') throw new HealthOSError('Create required', '22023')
+  const shared = {
+    account_id: accountId,
+    person_id: command.personId,
+    source: command.source,
+    source_reference: command.ingestKey,
+    recorded_by: actorId,
+  }
+  const text = command.change.displayText
+  const status = command.change.status
+  switch (command.change.domain) {
+    case 'condition':
+      return { ...shared, display_text: text, status }
+    case 'medication':
+      return { ...shared, medication_name: text, status }
+    case 'allergy':
+      return { ...shared, allergen: text, status }
+    case 'observation':
+      return {
+        ...shared,
+        display_text: text,
+        interpretation: status,
+        value_text: command.change.valueText ?? text,
+        measured_at: command.change.effectiveAt ?? command.timestamp,
+      }
+    case 'document':
+      return {
+        ...shared,
+        document_type: text,
+        title: text,
+        extraction_status: status,
+        document_date: command.change.effectiveAt ?? command.timestamp,
+      }
+    case 'encounter':
+      return {
+        ...shared,
+        encounter_type: text,
+        title: text,
+        status,
+        occurred_at: command.change.effectiveAt ?? command.timestamp,
+      }
+  }
+}
+
+function mapFacts(
+  domain: HealthOSDomain,
+  rows: Record<string, unknown>[],
+  textKey: string,
+  statusKey: string,
+  effectiveKey: string | null
+): HealthOSFact[] {
+  return rows.map((row) => ({
+    domain,
+    id: String(row.id),
+    displayText: String(row[textKey] ?? row.document_type ?? row.encounter_type ?? ''),
+    status: String(row[statusKey] ?? ''),
+    source: row.source as HealthOSSource,
+    sourceReference: (row.source_reference as string | null) ?? null,
+    verificationStatus: row.verification_status as HealthOSFact['verificationStatus'],
+    recordedAt: String(row.recorded_at),
+    effectiveAt: effectiveKey ? ((row[effectiveKey] as string | null) ?? null) : null,
+  }))
+}
+
+function mapEvent(row: {
+  id: string
+  account_id: string
+  person_id: string
+  event_type: string
+  source: HealthOSSource
+  occurred_at: string
+  recorded_by: string | null
+  metadata: Record<string, unknown> | null
+  source_reference: string | null
+}): HealthOSEvent {
+  const metadata = row.metadata ?? {}
+  const relatedId = typeof metadata.relatedId === 'string' ? metadata.relatedId : ''
+  const relatedType = typeof metadata.relatedType === 'string' ? metadata.relatedType : ''
+  const safe: Record<string, string> = {}
+  for (const [key, value] of Object.entries(metadata)) {
+    if (typeof value === 'string') safe[key] = value
+  }
+  return {
+    eventId: row.id,
+    accountId: row.account_id,
+    personId: row.person_id as PersonId,
+    actorId: row.recorded_by ?? '',
+    eventType: row.event_type,
+    source: row.source,
+    timestamp: row.occurred_at,
+    correlationId:
+      typeof metadata.correlationId === 'string' && metadata.correlationId
+        ? metadata.correlationId
+        : null,
+    relatedEntity: relatedId && relatedType ? { type: relatedType, id: relatedId } : null,
+    metadata: safe,
+  }
+}

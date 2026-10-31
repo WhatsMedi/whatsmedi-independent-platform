@@ -1,0 +1,19 @@
+{
+  "databaseRole": "authenticated",
+  "directions": 2,
+  "protectedTables": [
+    "whatsmedi_pharmacy_customer_access",
+    "whatsmedi_pharmacy_consents",
+    "whatsmedi_pharmacy_requests",
+    "whatsmedi_pharmacy_orders",
+    "whatsmedi_pharmacy_prescription_refs",
+    "whatsmedi_pharmacy_customer_profiles",
+    "whatsmedi_pharmacy_refills",
+    "whatsmedi_pharmacy_support",
+    "whatsmedi_pharmacy_documents"
+  ],
+  "foreignRows": 0,
+  "foreignWrites": "DENIED",
+  "sameTenantReads": "PASS",
+  "directWorkflowBypass": "DENIED"
+}

@@ -1,0 +1,162 @@
+{
+  "gate": 6,
+  "run": "56c36b03feb7d004",
+  "project": "tyaittqixrzufrqbppqb.supabase.co",
+  "status": "PASS",
+  "checkedAt": "2026-10-04T15:44:05.156Z",
+  "checks": [
+    {
+      "id": "H6.2 unauthenticated protected access denied",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.1 authenticated permitted access succeeds",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.6 permitted synthetic PHI/PII is visible only inside authorized boundary",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.4/H6.12 cross-account independent read denied",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.7 unauthorized authenticated actor cannot read protected healthcare",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.8 unauthorized actor cannot mutate protected healthcare",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.11 independent authenticated read-back confirms authoritative state",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.3 invalid credential and revoked consent are denied",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.10 denial creates no false-success state",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.9 governance denial is audited and H6.10 creates no false-success state",
+      "status": "PASS",
+      "detail": "auditQueryError=false; deniedAuditRows=1; noFalseSuccess=true"
+    },
+    {
+      "id": "H6.12 independent unauthorized read-back confirms isolation",
+      "status": "PASS",
+      "detail": "assertion"
+    },
+    {
+      "id": "H6.5 hosted RLS/grants keep direct database read/write boundary closed",
+      "status": "PASS",
+      "detail": "assertion; sha256=e76a20d5687ddd8be169a0a1e555810461a46b68a2a28e0fc477a192ee375ab8"
+    }
+  ],
+  "cleanup": {
+    "status": "PASS",
+    "actorsCreated": 2,
+    "actorsRetired": [
+      {
+        "banned": true,
+        "sessionRevoked": true,
+        "roleLowered": true
+      },
+      {
+        "banned": true,
+        "sessionRevoked": true,
+        "roleLowered": true
+      }
+    ],
+    "activeSyntheticConsentAfterCleanup": 0,
+    "activeSyntheticFactAfterCleanup": 0,
+    "syntheticActorRolesAfterCleanup": [
+      "viewer",
+      "viewer"
+    ],
+    "syntheticProviderClinicEntitlementRetired": true,
+    "immutableSyntheticAuditRetained": true,
+    "migrationReplay": false,
+    "aggregateIntegrity": {
+      "passed": true,
+      "expectedSyntheticDeltas": {
+        "accounts": 2,
+        "profiles": 2,
+        "persons": 2,
+        "memberships": 2,
+        "conditions": 1,
+        "authorizations": 1,
+        "providers": 1,
+        "digitalClinics": 1,
+        "trialEntitlements": 1,
+        "contacts": 2,
+        "organisations": 1,
+        "clinics": 1,
+        "operationalCommands": 4,
+        "consentEvidence": 2
+      },
+      "observedDeltas": {
+        "accounts": 2,
+        "profiles": 2,
+        "persons": 2,
+        "memberships": 2,
+        "conditions": 1,
+        "authorizations": 1,
+        "providers": 1,
+        "digitalClinics": 1,
+        "trialEntitlements": 1,
+        "contacts": 2,
+        "organisations": 1,
+        "clinics": 1,
+        "operationalCommands": 4,
+        "consentEvidence": 2
+      }
+    }
+  },
+  "preRunBaseline": {
+    "accounts": 42,
+    "profiles": 44,
+    "persons": 25,
+    "memberships": 25,
+    "conditions": 4,
+    "authorizations": 20,
+    "providers": 12,
+    "digitalClinics": 11,
+    "trialEntitlements": 11,
+    "contacts": 70,
+    "organisations": 12,
+    "clinics": 12,
+    "operationalCommands": 102,
+    "consentEvidence": 25
+  },
+  "postRunBaseline": {
+    "accounts": 44,
+    "profiles": 46,
+    "persons": 27,
+    "memberships": 27,
+    "conditions": 5,
+    "authorizations": 21,
+    "providers": 13,
+    "digitalClinics": 12,
+    "trialEntitlements": 12,
+    "contacts": 72,
+    "organisations": 13,
+    "clinics": 13,
+    "operationalCommands": 106,
+    "consentEvidence": 27
+  },
+  "note": "Synthetic actors and values only. No credentials, tokens, names, contact data, or clinical payloads are recorded."
+}

@@ -1,0 +1,360 @@
+{
+  "prefix": "gate2-b2a-synth-20260926",
+  "emails": [
+    "gate2-b2a-synth-20260926-owner@example.invalid",
+    "gate2-b2a-synth-20260926-viewer@example.invalid",
+    "gate2-b2a-synth-20260926-nonmember@example.invalid",
+    "gate2-b2a-synth-20260926-tenantb@example.invalid"
+  ],
+  "phones": [
+    "910261209001",
+    "910261209002"
+  ],
+  "schemaModified": false,
+  "migrationHistoryModified": false,
+  "journeyCountBefore": 0,
+  "unauthenticated": {
+    "message": "Authenticated actor required",
+    "code": null,
+    "status": 401
+  },
+  "non-member": {
+    "message": "Account membership required",
+    "code": null,
+    "status": 403
+  },
+  "cross-account": {
+    "message": "Cross-account access denied",
+    "code": null,
+    "status": 403
+  },
+  "insufficient role": {
+    "message": "Insufficient role",
+    "code": null,
+    "status": 403
+  },
+  "caller account id self-authorization": {
+    "message": "Cross-account access denied",
+    "code": "forbidden",
+    "status": 403
+  },
+  "service client bypass": {
+    "message": "Application authorization required",
+    "code": "42501",
+    "status": null
+  },
+  "invalid transition": {
+    "message": "Invalid journey transition",
+    "code": "22023",
+    "status": null
+  },
+  "terminal protection": {
+    "message": "Invalid journey transition",
+    "code": "22023",
+    "status": null
+  },
+  "readBack": {
+    "id": "eb3176ce-48b3-4cdc-b9e3-487f57422929",
+    "account_id": "d4671f79-f85f-4026-ac48-b34c442b5a88",
+    "person_id": "5bff4fbb-9395-4c51-b026-dc65f1953042",
+    "contact_id": "d0e701b1-de91-41cc-9797-4f79c1f78d9b",
+    "conversation_id": "9785b21f-baf0-4b85-95aa-29424e1bdf8b",
+    "owner_user_id": "2ad7e643-2eae-44ba-9275-d668c35a3979",
+    "state": "CLOSED",
+    "need_id": "3817fb4b-9c10-498f-bdaf-fec82093393c",
+    "service_id": "08e73ca5-499d-439b-9b60-676b9fb04ac0",
+    "created_at": "2026-09-26T12:11:33.022764+00:00",
+    "updated_at": "2026-09-26T12:11:35.145233+00:00"
+  },
+  "auditActions": [
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-closed"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-outcome"
+    },
+    {
+      "action": "gate2.value.created",
+      "correlation_id": "gate2-b2a-synth-20260926-follow-up-completed"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-follow-up-completed"
+    },
+    {
+      "action": "gate2.value.created",
+      "correlation_id": "gate2-b2a-synth-20260926-follow-up-due"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-follow-up-due"
+    },
+    {
+      "action": "gate2.value.created",
+      "correlation_id": "gate2-b2a-synth-20260926-action-completed"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-action-completed"
+    },
+    {
+      "action": "gate2.value.created",
+      "correlation_id": "gate2-b2a-synth-20260926-action-pending"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-action-pending"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-service-selected"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-need"
+    },
+    {
+      "action": "gate2.transition",
+      "correlation_id": "gate2-b2a-synth-20260926-intake"
+    },
+    {
+      "action": "gate2.consent",
+      "correlation_id": "gate2-b2a-synth-20260926-consent-follow_up"
+    },
+    {
+      "action": "gate2.consent",
+      "correlation_id": "gate2-b2a-synth-20260926-consent-appointment_booking"
+    },
+    {
+      "action": "gate2.consent",
+      "correlation_id": "gate2-b2a-synth-20260926-consent-care_coordination"
+    },
+    {
+      "action": "gate2.entry",
+      "correlation_id": "gate2-b2a-synth-20260926-entry"
+    },
+    {
+      "action": "gate2.service",
+      "correlation_id": "gate2-b2a-synth-20260926-service"
+    },
+    {
+      "action": "gate2.provision",
+      "correlation_id": "gate2-b2a-synth-20260926-provision"
+    }
+  ],
+  "tenant B read": {
+    "message": "Active purpose consent required",
+    "code": "42501",
+    "status": null
+  },
+  "tenant B write": {
+    "message": "Active Digital Clinic entitlement required",
+    "code": "42501",
+    "status": null
+  },
+  "identifiers": {
+    "ownerId": "2ad7e643-2eae-44ba-9275-d668c35a3979",
+    "viewerId": "d755c908-26c1-4fee-a8be-fc31816a814f",
+    "nonMemberId": "65019242-5965-45a0-b050-032b7a74f155",
+    "tenantBId": "c93e3652-b023-40bd-b745-082f2df822e8",
+    "accountA": "d4671f79-f85f-4026-ac48-b34c442b5a88",
+    "accountB": "19c847dd-2573-4d56-9312-05b3af45f694",
+    "journeyId": "eb3176ce-48b3-4cdc-b9e3-487f57422929",
+    "personId": "5bff4fbb-9395-4c51-b026-dc65f1953042",
+    "contactId": "d0e701b1-de91-41cc-9797-4f79c1f78d9b",
+    "conversationId": "9785b21f-baf0-4b85-95aa-29424e1bdf8b",
+    "serviceId": "08e73ca5-499d-439b-9b60-676b9fb04ac0",
+    "providerId": "c6a1dac7-9a01-479c-b998-1016b4481a09",
+    "clinicId": "423ce7ba-f947-4969-adc7-7ebe9b9302a3"
+  },
+  "assertions": [
+    {
+      "name": "schema still has no journey created_by",
+      "pass": true,
+      "detail": "column whatsmedi_journeys.created_by does not exist"
+    },
+    {
+      "name": "preflight operator guard",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "claim function still absent",
+      "pass": true,
+      "detail": "PGRST202"
+    },
+    {
+      "name": "owner membership role",
+      "pass": true,
+      "detail": "owner"
+    },
+    {
+      "name": "tenant B owner role",
+      "pass": true,
+      "detail": "owner"
+    },
+    {
+      "name": "authenticated member",
+      "pass": true,
+      "detail": "owner"
+    },
+    {
+      "name": "unauthenticated",
+      "pass": true,
+      "detail": "Authenticated actor required"
+    },
+    {
+      "name": "non-member",
+      "pass": true,
+      "detail": "Account membership required"
+    },
+    {
+      "name": "cross-account",
+      "pass": true,
+      "detail": "Cross-account access denied"
+    },
+    {
+      "name": "insufficient role",
+      "pass": true,
+      "detail": "Insufficient role"
+    },
+    {
+      "name": "caller account id self-authorization",
+      "pass": true,
+      "detail": "Cross-account access denied"
+    },
+    {
+      "name": "service client bypass",
+      "pass": true,
+      "detail": "Application authorization required"
+    },
+    {
+      "name": "bypass wrote nothing",
+      "pass": true,
+      "detail": "0 -> 0"
+    },
+    {
+      "name": "provision replay",
+      "pass": true,
+      "detail": "result mismatch"
+    },
+    {
+      "name": "journey create",
+      "pass": true,
+      "detail": "eb3176ce-48b3-4cdc-b9e3-487f57422929"
+    },
+    {
+      "name": "journey step",
+      "pass": true,
+      "detail": "[{\"id\":\"3b08d749-70e0-476b-affe-20f80cecd47d\",\"account_id\":\"d4671f79-f85f-4026-ac48-b34c442b5a88\",\"journey_id\":\"eb3176ce-48b3-4cdc-b9e3-487f57422929\",\"state\":\"CREATED\",\"owner_user_id\":\"2ad7e643-2eae-44ba-9275-d668c35a3979\",\"completed_at\":\"2026-09-26T12:11:33.022764+00:00\"}]"
+    },
+    {
+      "name": "invalid transition",
+      "pass": true,
+      "detail": "Invalid journey transition"
+    },
+    {
+      "name": "invalid transition persisted nothing",
+      "pass": true,
+      "detail": "CREATED"
+    },
+    {
+      "name": "valid transition",
+      "pass": true,
+      "detail": "INTAKE"
+    },
+    {
+      "name": "replay result",
+      "pass": true,
+      "detail": "replay mismatch"
+    },
+    {
+      "name": "replay has one step",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "replay has one command",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "terminal reached",
+      "pass": true,
+      "detail": "CLOSED"
+    },
+    {
+      "name": "terminal protection",
+      "pass": true,
+      "detail": "Invalid journey transition"
+    },
+    {
+      "name": "terminal wrote no step",
+      "pass": true,
+      "detail": "10 -> 10"
+    },
+    {
+      "name": "durable read-back",
+      "pass": true,
+      "detail": "CLOSED"
+    },
+    {
+      "name": "account attribution",
+      "pass": true,
+      "detail": "d4671f79-f85f-4026-ac48-b34c442b5a88"
+    },
+    {
+      "name": "actor attribution",
+      "pass": true,
+      "detail": "2ad7e643-2eae-44ba-9275-d668c35a3979"
+    },
+    {
+      "name": "timestamps",
+      "pass": true,
+      "detail": "missing timestamps"
+    },
+    {
+      "name": "relationships",
+      "pass": true,
+      "detail": "relationship mismatch"
+    },
+    {
+      "name": "need actor attribution",
+      "pass": true,
+      "detail": "2ad7e643-2eae-44ba-9275-d668c35a3979"
+    },
+    {
+      "name": "audit evidence",
+      "pass": true,
+      "detail": "19"
+    },
+    {
+      "name": "tenant B read",
+      "pass": true,
+      "detail": "Active purpose consent required"
+    },
+    {
+      "name": "tenant B write",
+      "pass": true,
+      "detail": "Active Digital Clinic entitlement required"
+    },
+    {
+      "name": "anon cannot read journey",
+      "pass": true,
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.whatsmedi_journeys TO anon;\",\"message\":\"permission denied for table whatsmedi_journeys\"}"
+    },
+    {
+      "name": "tenant A journey unchanged",
+      "pass": true,
+      "detail": "CLOSED"
+    }
+  ],
+  "result": "PASS",
+  "cleanup": {
+    "errors": [],
+    "journeyRemains": [],
+    "accountRemains": []
+  }
+}

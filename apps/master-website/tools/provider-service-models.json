@@ -1,0 +1,530 @@
+{
+  "DOCTOR": {
+    "title": "Consultation appointments and practice queue",
+    "availability": "Consultation slots, consultation mode, leave and an adjustable queue estimate",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Reception reviews reason and preferred slot",
+        "owner": "Practice coordinator"
+      },
+      {
+        "state": "Accepted",
+        "action": "Practice confirms practitioner and arrangement",
+        "owner": "Authorised practice team"
+      },
+      {
+        "state": "Arrived",
+        "action": "Attendance is recorded",
+        "owner": "Reception"
+      },
+      {
+        "state": "In consultation",
+        "action": "Clinician starts the visit",
+        "owner": "Treating doctor"
+      },
+      {
+        "state": "Completed",
+        "action": "Clinician records completion",
+        "owner": "Treating doctor"
+      },
+      {
+        "state": "Follow-up agreed",
+        "action": "Next review or permitted referral is assigned",
+        "owner": "Treating doctor"
+      }
+    ],
+    "actions": [
+      "Confirm appointment",
+      "Update arrival",
+      "Update queue delay",
+      "Arrange agreed follow-up"
+    ],
+    "control": "A queue estimate is approximate and must be updated when the clinic is delayed.",
+    "measure": "Confirmed attendance, waiting time, completed consultations and follow-up closure"
+  },
+  "CLINIC": {
+    "title": "Multi-practitioner schedules and clinic queue",
+    "availability": "Practitioner rosters, rooms, service duration and location-specific capacity",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Reception identifies the relevant service",
+        "owner": "Reception"
+      },
+      {
+        "state": "Triaged for scheduling",
+        "action": "Appropriate practitioner and duration are identified",
+        "owner": "Authorised clinic team"
+      },
+      {
+        "state": "Accepted",
+        "action": "Practitioner, room and slot are confirmed",
+        "owner": "Clinic coordinator"
+      },
+      {
+        "state": "Arrived",
+        "action": "Patient arrival is recorded",
+        "owner": "Reception"
+      },
+      {
+        "state": "Service completed",
+        "action": "Responsible professional confirms service delivery",
+        "owner": "Treating professional"
+      },
+      {
+        "state": "Next step assigned",
+        "action": "Review, investigation or referral ownership is agreed",
+        "owner": "Treating professional"
+      }
+    ],
+    "actions": [
+      "Confirm practitioner and location",
+      "Notify schedule change",
+      "Update queue position",
+      "Confirm next visit"
+    ],
+    "control": "Changing the practitioner, service or location requires clear communication and agreement.",
+    "measure": "Schedule utilisation, waiting time, completed visits and unresolved handovers"
+  },
+  "HOSPITAL": {
+    "title": "Department routing and admission/discharge coordination",
+    "availability": "Department contacts, service windows and separately confirmed facility capacity",
+    "stages": [
+      {
+        "state": "Enquiry received",
+        "action": "Department and purpose are identified",
+        "owner": "Hospital coordinator"
+      },
+      {
+        "state": "Assigned",
+        "action": "Responsible facility team acknowledges",
+        "owner": "Department coordinator"
+      },
+      {
+        "state": "Under facility review",
+        "action": "Clinical and administrative requirements are reviewed",
+        "owner": "Authorised facility team"
+      },
+      {
+        "state": "Arrangement confirmed",
+        "action": "Facility confirms the actual agreed arrangement",
+        "owner": "Authorised facility team"
+      },
+      {
+        "state": "Handover recorded",
+        "action": "Receiving or discharge team acknowledges",
+        "owner": "Responsible hospital professional"
+      },
+      {
+        "state": "Follow-up assigned",
+        "action": "Post-service coordination has an owner",
+        "owner": "Hospital coordinator"
+      }
+    ],
+    "actions": [
+      "Acknowledge enquiry",
+      "Route to department",
+      "Confirm facility response",
+      "Assign discharge follow-up"
+    ],
+    "control": "Never infer bed availability, admission approval, insurance approval or clinical acceptance from an enquiry.",
+    "measure": "Department response time, acknowledged handovers and outstanding follow-up tasks"
+  },
+  "PHARMACY": {
+    "title": "Secure request review and pharmacist-controlled fulfilment",
+    "availability": "Opening hours, service coverage and stock availability confirmed by the pharmacy",
+    "stages": [
+      {
+        "state": "Request received",
+        "action": "Prescription or list enters the approved secure workflow",
+        "owner": "Authorised pharmacy team"
+      },
+      {
+        "state": "Under review",
+        "action": "Pharmacist assesses the request",
+        "owner": "Registered pharmacist"
+      },
+      {
+        "state": "Response prepared",
+        "action": "Permitted quote or response is prepared only when commerce is separately enabled",
+        "owner": "Authorised pharmacy team"
+      },
+      {
+        "state": "Requester confirmed",
+        "action": "Requester agrees to the permitted arrangement",
+        "owner": "Requester and pharmacy"
+      },
+      {
+        "state": "Fulfilment recorded",
+        "action": "Pharmacist-controlled fulfilment is recorded only where activated",
+        "owner": "Registered pharmacist"
+      },
+      {
+        "state": "Receipt and repeat reviewed",
+        "action": "Receipt is confirmed and future requests need fresh review",
+        "owner": "Pharmacist and requester"
+      }
+    ],
+    "actions": [
+      "Acknowledge secure request",
+      "Request missing information securely",
+      "Notify permitted service status",
+      "Review repeat request"
+    ],
+    "control": "Quoting, payment, sale and dispensing remain separately gated. No automatic substitution or automatic dispensing.",
+    "measure": "Review turnaround, permitted completed requests, exceptions and reviewed repeat requests"
+  },
+  "DIAGNOSTIC_LAB": {
+    "title": "Test bookings, collection windows and result coordination",
+    "availability": "Test-specific collection windows, home-collection coverage and processing expectations confirmed by the laboratory",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Test and collection preference are received",
+        "owner": "Laboratory coordinator"
+      },
+      {
+        "state": "Reviewed",
+        "action": "Authorised staff confirm requirements and preparation",
+        "owner": "Qualified laboratory team"
+      },
+      {
+        "state": "Collection arranged",
+        "action": "Time, place and collector are confirmed",
+        "owner": "Collection coordinator"
+      },
+      {
+        "state": "Sample collected",
+        "action": "Collection evidence and sample identifiers are recorded securely",
+        "owner": "Authorised collector"
+      },
+      {
+        "state": "Processing reviewed",
+        "action": "Laboratory handles suitability and processing",
+        "owner": "Qualified laboratory team"
+      },
+      {
+        "state": "Result approved",
+        "action": "Qualified approval precedes authorised report access and follow-up",
+        "owner": "Authorised reporting professional"
+      }
+    ],
+    "actions": [
+      "Confirm collection arrangement",
+      "Send approved preparation instructions",
+      "Notify collection change",
+      "Notify approved report availability"
+    ],
+    "control": "A collection event is not a validated sample or an approved result. Report delivery requires its approved integration.",
+    "measure": "Missed collections, sample exceptions, report turnaround and completed result follow-up"
+  },
+  "IMAGING_CENTRE": {
+    "title": "Modality scheduling, preparation and reporting",
+    "availability": "Modality-specific slots, equipment capacity and preparation reviewed by qualified staff",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Modality and requested arrangement are identified",
+        "owner": "Imaging coordinator"
+      },
+      {
+        "state": "Professionally reviewed",
+        "action": "Referral and preparation needs are checked",
+        "owner": "Qualified imaging professional"
+      },
+      {
+        "state": "Scheduled",
+        "action": "Facility confirms modality, time and location",
+        "owner": "Scheduling team"
+      },
+      {
+        "state": "Attended",
+        "action": "Attendance and readiness are recorded",
+        "owner": "Authorised facility team"
+      },
+      {
+        "state": "Procedure completed",
+        "action": "Qualified staff confirm the procedure",
+        "owner": "Responsible professional"
+      },
+      {
+        "state": "Report approved",
+        "action": "Qualified reporting and authorised follow-up are recorded",
+        "owner": "Authorised reporting professional"
+      }
+    ],
+    "actions": [
+      "Confirm scan arrangement",
+      "Share approved preparation instructions",
+      "Notify equipment delay",
+      "Notify approved report availability"
+    ],
+    "control": "The scheduling assistant cannot decide scan suitability, contrast use or clinical reporting.",
+    "measure": "Equipment-related delays, attendance, rescheduling and approved report turnaround"
+  },
+  "DENTIST": {
+    "title": "Dental appointments, treatment stages and recall",
+    "availability": "Appointment duration, chair availability and clinician-approved treatment scheduling",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Dental appointment request is received",
+        "owner": "Practice coordinator"
+      },
+      {
+        "state": "Accepted",
+        "action": "Visit arrangement is confirmed",
+        "owner": "Authorised practice team"
+      },
+      {
+        "state": "Assessed",
+        "action": "Dentist evaluates and agrees the treatment plan",
+        "owner": "Treating dentist"
+      },
+      {
+        "state": "Stage delivered",
+        "action": "Dentist confirms the actual treatment stage",
+        "owner": "Treating dentist"
+      },
+      {
+        "state": "Aftercare confirmed",
+        "action": "Approved instructions and contact route are provided",
+        "owner": "Treating team"
+      },
+      {
+        "state": "Recall agreed",
+        "action": "The next review is agreed and assigned",
+        "owner": "Treating dentist"
+      }
+    ],
+    "actions": [
+      "Confirm visit",
+      "Reschedule treatment stage",
+      "Share approved aftercare",
+      "Arrange agreed recall"
+    ],
+    "control": "A booked visit does not authorise a procedure or establish a treatment plan.",
+    "measure": "Attendance, treatment-stage completion, aftercare exceptions and recall completion"
+  },
+  "PHYSIOTHERAPIST": {
+    "title": "Rehabilitation sessions and progress reviews",
+    "availability": "Session duration, therapist availability, location and home-visit coverage",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Session preference is received",
+        "owner": "Practice coordinator"
+      },
+      {
+        "state": "Reviewed",
+        "action": "Professional assesses suitability and scope",
+        "owner": "Physiotherapist"
+      },
+      {
+        "state": "Scheduled",
+        "action": "Therapist and session arrangement are agreed",
+        "owner": "Authorised practice team"
+      },
+      {
+        "state": "Delivered",
+        "action": "Actual session delivery is recorded",
+        "owner": "Treating physiotherapist"
+      },
+      {
+        "state": "Progress reviewed",
+        "action": "Professional records progress and relevant exceptions",
+        "owner": "Treating physiotherapist"
+      },
+      {
+        "state": "Next session agreed",
+        "action": "The next session or review is agreed",
+        "owner": "Physiotherapist and person"
+      }
+    ],
+    "actions": [
+      "Confirm session",
+      "Update therapist availability",
+      "Record session completion",
+      "Arrange professional progress review"
+    ],
+    "control": "Exercise changes and progression require professional review; reminders do not change the treatment plan.",
+    "measure": "Session attendance, completed sessions, professional progress reviews and continuity"
+  },
+  "HOMECARE_AGENCY": {
+    "title": "Home visits, worker allocation and family handover",
+    "availability": "Service area, worker shifts, competencies and confirmed visit capacity",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Care need and coverage are reviewed",
+        "owner": "Homecare coordinator"
+      },
+      {
+        "state": "Suitability checked",
+        "action": "Required skills and supervision are assessed",
+        "owner": "Authorised care lead"
+      },
+      {
+        "state": "Assigned",
+        "action": "Suitable worker and visit arrangement are explicitly confirmed",
+        "owner": "Homecare coordinator"
+      },
+      {
+        "state": "Visit started",
+        "action": "Worker attendance is recorded through the approved process",
+        "owner": "Assigned worker"
+      },
+      {
+        "state": "Visit completed",
+        "action": "Service evidence and exceptions are recorded",
+        "owner": "Assigned worker and supervisor"
+      },
+      {
+        "state": "Handover acknowledged",
+        "action": "Authorised recipient acknowledges the handover",
+        "owner": "Care coordinator"
+      }
+    ],
+    "actions": [
+      "Acknowledge care request",
+      "Confirm assigned worker",
+      "Notify visit change",
+      "Confirm handover"
+    ],
+    "control": "Do not promise a worker before suitability, availability and assignment checks pass.",
+    "measure": "Unfilled visits, late arrivals, completed visits and acknowledged handovers"
+  },
+  "NURSING_PROVIDER": {
+    "title": "Nursing assignments, professional scope and shift handover",
+    "availability": "Nurse availability, permitted service scope, competencies and supervision",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Nursing service requirements are received",
+        "owner": "Nursing coordinator"
+      },
+      {
+        "state": "Scope reviewed",
+        "action": "Professional verifies suitability and required directions",
+        "owner": "Authorised nursing professional"
+      },
+      {
+        "state": "Assigned",
+        "action": "Qualified nurse and arrangement are confirmed",
+        "owner": "Nursing coordinator"
+      },
+      {
+        "state": "Service started",
+        "action": "Attendance and required checks are recorded",
+        "owner": "Assigned nurse"
+      },
+      {
+        "state": "Service completed",
+        "action": "Professional records delivery and observations securely",
+        "owner": "Assigned nurse"
+      },
+      {
+        "state": "Handover completed",
+        "action": "Responsible recipient and next task are confirmed",
+        "owner": "Assigned nurse and receiving team"
+      }
+    ],
+    "actions": [
+      "Acknowledge service request",
+      "Confirm assignment",
+      "Escalate scope mismatch",
+      "Confirm authorised handover"
+    ],
+    "control": "Procedure instructions, medication administration and clinical decisions require applicable professional authority.",
+    "measure": "Assignment fulfilment, scope exceptions, service completion and handover quality"
+  },
+  "MENTAL_HEALTH_PROFESSIONAL": {
+    "title": "Private appointments and confidential continuity",
+    "availability": "Professional availability, consultation mode and privacy preferences",
+    "stages": [
+      {
+        "state": "Private request received",
+        "action": "Minimum necessary scheduling details are collected",
+        "owner": "Authorised coordinator"
+      },
+      {
+        "state": "Consent confirmed",
+        "action": "Privacy and access preferences are confirmed",
+        "owner": "Authorised professional team"
+      },
+      {
+        "state": "Accepted",
+        "action": "Qualified professional confirms the arrangement",
+        "owner": "Qualified professional"
+      },
+      {
+        "state": "Contact completed",
+        "action": "Professional confirms contact without exposing clinical details",
+        "owner": "Treating professional"
+      },
+      {
+        "state": "Next step agreed",
+        "action": "The person and professional agree the next step",
+        "owner": "Treating professional"
+      },
+      {
+        "state": "Follow-up reviewed",
+        "action": "Only authorised recipients receive agreed follow-up",
+        "owner": "Treating professional"
+      }
+    ],
+    "actions": [
+      "Confirm private appointment",
+      "Reschedule discreetly",
+      "Record contact completion",
+      "Arrange confidential follow-up"
+    ],
+    "control": "No clinical details in shared notifications. This workflow is not a crisis-response or emergency-monitoring service.",
+    "measure": "Attendance, continuity, authorised follow-up and confidentiality exceptions"
+  },
+  "AMBULANCE_SERVICE": {
+    "title": "Non-emergency transport requests and facility handover",
+    "availability": "Operator-confirmed coverage, vehicle suitability, crew and accepted transport windows",
+    "stages": [
+      {
+        "state": "Enquiry received",
+        "action": "Transport requirements are identified",
+        "owner": "Transport coordinator"
+      },
+      {
+        "state": "Suitability reviewed",
+        "action": "Operator assesses vehicle, crew and coverage",
+        "owner": "Authorised operator"
+      },
+      {
+        "state": "Accepted",
+        "action": "Operator explicitly confirms the arrangement",
+        "owner": "Authorised operator"
+      },
+      {
+        "state": "Transport coordinated",
+        "action": "Approved transport arrangements are updated where connected",
+        "owner": "Transport coordinator"
+      },
+      {
+        "state": "Completion recorded",
+        "action": "Operator confirms the actual transport outcome",
+        "owner": "Authorised operator"
+      },
+      {
+        "state": "Facility handover acknowledged",
+        "action": "Receiving team confirms the handover",
+        "owner": "Receiving-facility coordinator"
+      }
+    ],
+    "actions": [
+      "Review transport enquiry",
+      "Confirm operator acceptance",
+      "Notify arrangement change",
+      "Record receiving-facility handover"
+    ],
+    "control": "Emergency dispatch and live transport tracking remain inactive. Acceptance is not dispatch; never display a vehicle as dispatched without a verified event.",
+    "measure": "Accepted transport requests, unfulfilled arrangements and acknowledged facility handovers"
+  }
+}

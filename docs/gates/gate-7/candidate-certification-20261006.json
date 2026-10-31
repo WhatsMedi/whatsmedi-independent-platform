@@ -1,0 +1,27 @@
+{
+  "releaseTag": "gate7-rc-20261006",
+  "branch": "codex/gate7-rc-20261006",
+  "baseCommit": "909c11762700b05e3824d0d014bf50a2c08fb849",
+  "sourceManifest": "1ad28e18b8e0728812cf70e9bbf09771809840e79e38255ea363adc43ddbc12b",
+  "migrationManifest": "43fc1bb626817c750a99553447d713d1333a03fbc706e03672cd37843572b07c",
+  "migrations": 60,
+  "testFiles": 17,
+  "testsPassed": 154,
+  "testsFailed": 0,
+  "testsSkipped": 5,
+  "integrationCheckGroups": 24,
+  "typecheck": "PASS; exit 0",
+  "build": "PASS; exit 0; 68 static pages",
+  "rehearsal": "PASS; three known units; rolled back local transaction",
+  "excludedPriorTest": "Gate 4-only webhook command case; feature branch excluded per release allowlist",
+  "toolingFailure": "First rehearsal attempt failed because PowerShell treated harmless PostgreSQL NOTICE as terminating; client_min_messages=warning fixed handling; second attempt PASS",
+  "productionWrites": 0,
+  "deployments": 0,
+  "readyForProduction": false,
+  "remainingBlockers": [
+    "Verified securely retained recoverable production backup",
+    "Approved production schema/history reconciliation and exact immutable-artifact rollout/parity/smoke"
+  ],
+  "gate7": "OPEN",
+  "gate8": "NOT_STARTED"
+}

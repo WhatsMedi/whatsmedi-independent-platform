@@ -1,0 +1,102 @@
+[
+  {
+    "name": "claim_whatsmedi_action",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "create_whatsmedi_action_appointment",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "finish_whatsmedi_action",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "handle_new_user",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "resolve_whatsmedi_identity",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_attribute_event",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_crm_transaction",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_ensure_person_account_membership",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_healthos_set_updated_at",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_operate",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_operate_transaction",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_patient_360",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_patient_360_projection",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_permissions",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_person_authorizations_set_updated_at",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_provider_experience",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_require_consent",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_require_operator",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_require_permission",
+    "hashMatches": true,
+    "aclMatches": true
+  },
+  {
+    "name": "whatsmedi_touch_ai_config_updated_at",
+    "hashMatches": true,
+    "aclMatches": true
+  }
+]

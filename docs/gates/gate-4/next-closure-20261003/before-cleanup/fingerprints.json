@@ -1,0 +1,387 @@
+[
+    {
+        "table_name":  "account_invitations",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "accounts",
+        "row_count":  9,
+        "fingerprint":  "1def241be0095f0c1037db00048bb7a8"
+    },
+    {
+        "table_name":  "ai_configs",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "ai_knowledge_chunks",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "ai_knowledge_documents",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "ai_usage_log",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "api_keys",
+        "row_count":  4,
+        "fingerprint":  "9260c35dab207d992dbfa586256a505f"
+    },
+    {
+        "table_name":  "automation_logs",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "automation_pending_executions",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "automation_steps",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "automations",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "broadcast_recipients",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "broadcasts",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "contact_custom_values",
+        "row_count":  1,
+        "fingerprint":  "9db8087c60469bb38c72c1c98187cfe5"
+    },
+    {
+        "table_name":  "contact_notes",
+        "row_count":  1,
+        "fingerprint":  "89c914a6b9f8efc317be3bc189915484"
+    },
+    {
+        "table_name":  "contact_tags",
+        "row_count":  1,
+        "fingerprint":  "eafae867fd1adfd8a2ec57006924a9a2"
+    },
+    {
+        "table_name":  "contacts",
+        "row_count":  47,
+        "fingerprint":  "847a70f792a57868012a90c444bf227b"
+    },
+    {
+        "table_name":  "conversations",
+        "row_count":  2,
+        "fingerprint":  "485194d8dc4abc914f1ef9f9dee1f584"
+    },
+    {
+        "table_name":  "custom_fields",
+        "row_count":  1,
+        "fingerprint":  "98dccf88ea86b964e723f5770fbc3421"
+    },
+    {
+        "table_name":  "deals",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "flow_nodes",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "flow_run_events",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "flow_runs",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "flows",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "member_presence",
+        "row_count":  1,
+        "fingerprint":  "7a96a732d0dcd301fd5ad518fb555b58"
+    },
+    {
+        "table_name":  "message_reactions",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "message_templates",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "messages",
+        "row_count":  4,
+        "fingerprint":  "8026effa6e66aa991bf82b9b32ac8bc7"
+    },
+    {
+        "table_name":  "notifications",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "pipeline_stages",
+        "row_count":  5,
+        "fingerprint":  "dd2c7bb0dc6d7233299cc7bfc4183509"
+    },
+    {
+        "table_name":  "pipelines",
+        "row_count":  1,
+        "fingerprint":  "f4d0112a7e79a090634a9ba238b002db"
+    },
+    {
+        "table_name":  "profiles",
+        "row_count":  11,
+        "fingerprint":  "57d3429a13baf4e05c5d4e336f8a860e"
+    },
+    {
+        "table_name":  "quick_replies",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "tags",
+        "row_count":  1,
+        "fingerprint":  "6e39d31b728937ec86b659e484e098ce"
+    },
+    {
+        "table_name":  "webhook_endpoints",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsapp_config",
+        "row_count":  1,
+        "fingerprint":  "95a5e4a66d7b6f471d7982711002dd8e"
+    },
+    {
+        "table_name":  "whatsmedi_action_executions",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_ai_audit",
+        "row_count":  122,
+        "fingerprint":  "b3399eac97acef712fa52eb1d4e4817b"
+    },
+    {
+        "table_name":  "whatsmedi_ai_config",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_ai_usage",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_appointments",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_clinics",
+        "row_count":  1,
+        "fingerprint":  "0e7e806b5c9fe3f025efdb5a0a2f0b68"
+    },
+    {
+        "table_name":  "whatsmedi_consent_evidence",
+        "row_count":  5,
+        "fingerprint":  "12134bf6e65f7415e442905390bbe50b"
+    },
+    {
+        "table_name":  "whatsmedi_crm_actions",
+        "row_count":  1,
+        "fingerprint":  "d37d348b36d4fc7c9d2b959a4dc058ca"
+    },
+    {
+        "table_name":  "whatsmedi_digital_clinics",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_follow_ups",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_health_allergies",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_health_conditions",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_health_documents",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_health_encounters",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_health_events",
+        "row_count":  31,
+        "fingerprint":  "9effda7ba180094f55253a1768b37bbc"
+    },
+    {
+        "table_name":  "whatsmedi_health_ingests",
+        "row_count":  15,
+        "fingerprint":  "10d24c28eb50b537ad356cb83ef90de8"
+    },
+    {
+        "table_name":  "whatsmedi_health_medications",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_health_observations",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_health_procedures",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_journey_communications",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_journey_definitions",
+        "row_count":  1,
+        "fingerprint":  "270ebf1266a0310988aea8af78de5273"
+    },
+    {
+        "table_name":  "whatsmedi_journey_steps",
+        "row_count":  10,
+        "fingerprint":  "2c75dfad26e7a8f6f5683f1c9872078b"
+    },
+    {
+        "table_name":  "whatsmedi_journeys",
+        "row_count":  1,
+        "fingerprint":  "e9e41ab06baa3b8db476165b58252fff"
+    },
+    {
+        "table_name":  "whatsmedi_needs",
+        "row_count":  1,
+        "fingerprint":  "76d402a8d32591d748e51ea7bb215e30"
+    },
+    {
+        "table_name":  "whatsmedi_operational_commands",
+        "row_count":  17,
+        "fingerprint":  "6c5b8c467eb7565473ba6dd4418d108b"
+    },
+    {
+        "table_name":  "whatsmedi_operational_roles",
+        "row_count":  10,
+        "fingerprint":  "f72cfcdbca845cf403fb940c4ad73e32"
+    },
+    {
+        "table_name":  "whatsmedi_organisations",
+        "row_count":  1,
+        "fingerprint":  "aa14b72d465cdb4c7e8f099b733cee3d"
+    },
+    {
+        "table_name":  "whatsmedi_outcomes",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_person_accounts",
+        "row_count":  3,
+        "fingerprint":  "60f47319508b70ae4618f10e86e7bb02"
+    },
+    {
+        "table_name":  "whatsmedi_person_authorizations",
+        "row_count":  3,
+        "fingerprint":  "5f608a270592dd0d658762dfcceaa4c6"
+    },
+    {
+        "table_name":  "whatsmedi_persons",
+        "row_count":  3,
+        "fingerprint":  "b10b7de7cef19123b28a0695fd2d8450"
+    },
+    {
+        "table_name":  "whatsmedi_provider_clinics",
+        "row_count":  1,
+        "fingerprint":  "ca5e08a19b44df8b093fe6b2c869eb5c"
+    },
+    {
+        "table_name":  "whatsmedi_provider_handoffs",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_provider_types",
+        "row_count":  7,
+        "fingerprint":  "f882e135295e95f6bfde64e47a387565"
+    },
+    {
+        "table_name":  "whatsmedi_providers",
+        "row_count":  1,
+        "fingerprint":  "168dd88bac9c53e1a783a438e75fe531"
+    },
+    {
+        "table_name":  "whatsmedi_services",
+        "row_count":  1,
+        "fingerprint":  "eedb8788843ba1c204cfe1966be14c32"
+    },
+    {
+        "table_name":  "whatsmedi_staff_roles",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_trial_entitlements",
+        "row_count":  0,
+        "fingerprint":  "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+        "table_name":  "whatsmedi_value_events",
+        "row_count":  4,
+        "fingerprint":  "c31138d0433396096c42a65324588810"
+    },
+    {
+        "table_name":  "whatsmedi_wacrm_contact_mappings",
+        "row_count":  1,
+        "fingerprint":  "06892fc55d6c790df5193c1ea89708fe"
+    },
+    {
+        "table_name":  "whatsmedi_whatsapp_identities",
+        "row_count":  1,
+        "fingerprint":  "3646eba6627193ae47a7436afa5c4cbf"
+    }
+]

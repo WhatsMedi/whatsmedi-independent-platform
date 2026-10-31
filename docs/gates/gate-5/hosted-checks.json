@@ -1,0 +1,23 @@
+[
+  "migration 20261003120000 registered and verified",
+  "created 3 synthetic actors",
+  "provisioned CareNetwork base",
+  "supply slots & offerings configured",
+  "self-verification strictly denied",
+  "inactive provider excluded from matching",
+  "inactive service excluded from matching",
+  "closed slot excluded from matching",
+  "revoked booking consent denied",
+  "marketplace returned active match",
+  "invalid inbound signature rejected",
+  "signed appointment execution completed",
+  "exact signed inbound replay is idempotent",
+  "provider inbox contains reserved request",
+  "cross-account outsider denied access to provider inbox",
+  "provider accepted request",
+  "next re-evaluation proposes prepare_for_appointment",
+  "provider completed request with evidence",
+  "hosted negative/boundary cases passed: 7/7",
+  "synthetic cleanup independently verified",
+  "post-cleanup integrity verified: migration history, fixture retirement, consent revocation, inactive supply, and retained execution/event ledger"
+]

@@ -1,0 +1,72 @@
+Browser tab: 5, Title: "WhatsMedi Pharmacy™ — wacrm", URL: "http://localhost:3100/pharmacy".
+1 AXWebArea WhatsMedi Pharmacy™ — wacrm, URL: localhost:3100/pharmacy
+	2 container
+		3 link Description: WhatsMedi PHARMACY™, Value: localhost:3100/whatsmedi
+		4 container Product navigation
+			5 link Description: Find a pharmacy, Value: localhost:3100/pharmacy
+			6 link Description: For pharmacies, Value: localhost:3100/pharmacy/partner
+			7 link Description: Control Tower, Value: localhost:3100/pharmacy/admin
+			8 link Description: Sign in, Value: localhost:3100/pharmacy/sign-in
+	36 container Isolated test session
+		37 text Isolated Demo Medicos · synthetic data only
+		38 pop up button (collapsed, settable) Description: Test session, Value: customer, Secondary Actions: Expand
+			39 menu
+				40 (disabled) Select test session
+				41 owner
+				42 admin
+				43 pharmacist
+				44 staff
+				45 (selected) customer
+	9 container
+		10 text HEALTHCARE ON WHATSAPP.
+		11 heading Your pharmacy, now closer., Value: 1
+			12 text Your pharmacy, now closer.
+		13 text Keep the pharmacy you trust. Request medicines securely, approve your quote and track every step. Saved
+		46 text Verified pharmacy
+		47 heading Synthetic Demo Medicos, Value: 2
+			48 text Synthetic Demo Medicos
+		49 text Powered by WhatsMedi™
+		50 container
+			51 text Synthetic test street  ·  09:00-21:00
+		52 text Local delivery available
+		53 button Upload Prescription
+		54 button Request Medicines
+		55 button Reorder
+		56 button Track Order
+		57 button Get Support
+		58 text Request for
+		59 pop up button (collapsed, settable) Request for, Value: Customer · SELF, Secondary Actions: Expand
+			60 menu
+				61 (selected) Customer · SELF
+		62 container Workspace sections
+			63 button Request
+			64 button Orders
+			65 button History
+			66 button Account
+			67 button Refills
+			68 button Support
+		69 heading Purchase history, Value: 2
+			70 text Purchase history
+		71 container
+			72 text Order  be2d03ca COMPLETED ₹ 200.00 Payment:  COD  · Rider: Synthetic rider Deliver to:  Synthetic delivery address only  ·  201306
+			73 link Description: View your invoice securely, Value: localhost:3100/api/pharmacy/files?pharmacyId=fd87ffbe-ea52-4a81-b414-23e1ff7310ca&fileId=8ac86158-99de-4c9c-97b6-3d69c1cde059
+			74 button Reorder with fresh pharmacist review
+		75 container
+			76 text Order  747e38d1 COMPLETED ₹ 200.00 Payment:  PHARMACY_UPI  · Rider: Synthetic second rider Deliver to:  Synthetic repeat delivery address  ·  201306
+			77 link Description: View your invoice securely, Value: blob:http://localhost:3100/087f77fd-1be1-4584-83fc-b48e3fd9eabe
+			78 text Document ready. Select the link again to open it.
+			79 button Reorder with fresh pharmacist review
+	24 container
+		25 text WhatsMedi™ Healthcare on WhatsApp. Prescription processing and order execution stay on secure web surfaces.
+		26 link Description: Trust & safety, Value: localhost:3100/whatsmedi/trust
+		27 text  ·
+		28 link Description: Privacy, Value: localhost:3100/whatsmedi/privacy
+		29 text  ·
+		30 link Description: Terms, Value: localhost:3100/whatsmedi/terms
+		31 text  ·
+		32 link Description: Support, Value: localhost:3100/whatsmedi/support
+	33 container Notifications alt+T
+	34 pop up button (collapsed) Description: Open Next.js Dev Tools, ID: next-logo, Secondary Actions: Expand
+		35 image
+
+The focused UI element is 77 link Description: View your invoice securely, URL: blob:http://localhost:3100/087f77fd-1be1-4584-83fc-b48e3fd9eabe

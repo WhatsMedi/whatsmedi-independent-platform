@@ -1,0 +1,22 @@
+{
+  "actorIds": [
+    "37924eb6-15d5-446f-8532-2c2338b98f21",
+    "5bed9bf2-a503-4820-ba8c-82172b7dda45"
+  ],
+  "preserveExecutions": [
+    "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+    "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+    "52d3d3bb-4cf5-4dff-a652-4c858d75f8ed"
+  ],
+  "scope": "Same authorized synthetic retirement; no cascade deletes; dependency guards before deletion",
+  "disposableConfig": "ec09cfb0-d1b6-4e48-a33a-4a2bc181dcdc",
+  "preserveImmutableEvents": true,
+  "preserveFailureExecution": "52d3d3bb-4cf5-4dff-a652-4c858d75f8ed",
+  "disposableMessages": [
+    "589dc2b1-7882-40ff-940c-04030de70eab",
+    "0b254abd-d5f9-4a71-b968-a331e7292075",
+    "488033cd-a8f1-450b-bfb2-c64e9b2b405d",
+    "04df7bef-1e43-4734-882b-07e2a14ec403",
+    "5ccc039d-fdb8-416b-b4ee-8cdda49c870e"
+  ]
+}

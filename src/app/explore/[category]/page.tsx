@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { byId, PUBLIC_CATALOG } from "@/whatsmedi/website/public-catalog";
+import { familyEditorial } from "@/whatsmedi/website/editorial-content";
+import { PreviewNotice, PublicPage } from "@/whatsmedi/website/public-site";
+export const dynamicParams=false;
+export function generateStaticParams(){return PUBLIC_CATALOG.map(item=>({category:item.id}));}
+export async function generateMetadata({params}:{params:Promise<{category:string}>}):Promise<Metadata> {const item=byId((await params).category);return {title:item?`${item.title} | WhatsMedi™`:"WhatsMedi",robots:{index:false,follow:false}};}
+export default async function CategoryPage({params}:{params:Promise<{category:string}>}){const item=byId((await params).category);if(!item)notFound();const draft=item.source==='reviewable-local-draft',content=familyEditorial[item.family];return <PublicPage eyebrow={draft?'Local review draft':'WhatsMedi'} title={item.title} summary={item.summary}><p className="text-sm font-medium text-teal-700">For {item.audience}</p><div className="mt-7 grid gap-5 lg:grid-cols-[1.3fr_.7fr]"><article className="rounded-2xl border border-slate-200 p-6"><h2 className="text-xl font-semibold">How this direction should work</h2><ol className="mt-5 space-y-4 text-sm leading-6 text-slate-600">{content.workflow.map((step,index)=><li key={step}><span className="mr-2 font-medium text-teal-700">{index+1}.</span>{step}</li>)}</ol><p className="mt-6 border-t border-slate-100 pt-5 text-sm leading-6 text-slate-600">{content.purpose}</p></article><aside className="rounded-2xl bg-slate-950 p-6 text-white"><p className="text-sm font-medium text-teal-300">Availability</p><p className="mt-3 text-sm leading-6">{draft?'This is a local reviewable draft, not a published or operational service.':content.availability}</p><Link href="/signup" className="mt-6 inline-flex rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-950">Early Access</Link></aside></div><PreviewNotice/></PublicPage>}

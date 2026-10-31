@@ -1,0 +1,5 @@
+{
+  "restoredCandidateCopies": [],
+  "originalWrites": 0,
+  "reason": "Keep historical input copies unchanged; fresh test outputs moved to docs/execution"
+}

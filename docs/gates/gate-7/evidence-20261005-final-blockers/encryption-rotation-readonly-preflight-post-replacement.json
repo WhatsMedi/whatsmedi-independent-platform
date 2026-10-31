@@ -1,0 +1,24 @@
+{
+  "gate": 7,
+  "operation": "read-only production encryption-key classification preflight",
+  "status": "FAIL",
+  "target": {
+    "project": "nurturing-vibrancy",
+    "environment": "production",
+    "service": "wacrm"
+  },
+  "counts": {
+    "recordsScanned": 1,
+    "encryptedFieldsScanned": 2,
+    "decryptableWithCurrent": 0,
+    "decryptableWithPrevious": 0,
+    "decryptableWithNeither": 2,
+    "invalid": 0,
+    "decryptableWithBoth": 0,
+    "writesPerformed": 0
+  },
+  "keysLogged": false,
+  "plaintextLogged": false,
+  "ciphertextLogged": false,
+  "databaseMutations": false
+}

@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-10-11T06:25:30.455Z",
+  "command": "railway status --json",
+  "scope": "read-only deployment metadata; no variables, DB, credential rotation, deployment or restore",
+  "project": "nurturing-vibrancy",
+  "services": [
+    {
+      "environment": "production",
+      "name": "Redis",
+      "repository": null,
+      "image": "redis:8.2",
+      "deploymentId": "e14c7762-553b-4634-8bb3-7a16c94656d2",
+      "status": "SUCCESS",
+      "createdAt": "2026-10-04T17:37:26.563Z",
+      "imageDigest": "sha256:164c759a0c342ee69d08fc99219382b0fd682181465c0df2e0e6911f4c85d73c",
+      "sourceSha": "UNKNOWN",
+      "startupCommand": "/bin/sh -c \"rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH\"",
+      "replicas": 1,
+      "domains": {
+        "customDomains": [],
+        "serviceDomains": []
+      }
+    },
+    {
+      "environment": "production",
+      "name": "wacrm",
+      "repository": "WhatsMediHQ/wacrm",
+      "image": null,
+      "deploymentId": "335b3996-01d5-4dce-88b1-d3c1468ca4f2",
+      "status": "SUCCESS",
+      "createdAt": "2026-10-06T12:48:22.104Z",
+      "imageDigest": "sha256:4dad79b155dabc1654e47f0fe16de52df5b5eb1c3bb3caa401edbe782fa1434e",
+      "sourceSha": "UNKNOWN",
+      "startupCommand": "UNKNOWN",
+      "replicas": null,
+      "domains": {
+        "customDomains": [],
+        "serviceDomains": [
+          {
+            "domain": "wacrm-production-4ab2.up.railway.app",
+            "id": "421d982c-5347-4df2-a03e-3daa3b11c8ff",
+            "targetPort": 8080
+          }
+        ]
+      }
+    }
+  ],
+  "candidateDeploymentParity": "NOT_ESTABLISHED"
+}

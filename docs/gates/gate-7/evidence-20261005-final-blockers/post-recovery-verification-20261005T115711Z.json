@@ -1,0 +1,61 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05T11:57:11Z",
+  "target": {
+    "project": "nurturing-vibrancy",
+    "environment": "production",
+    "service": "wacrm"
+  },
+  "source": {
+    "certifiedCandidateSha": "fa38debf1a9da20c682d72a187641b93135ad4ca",
+    "deployedSha": "fa38debf1a9da20c682d72a187641b93135ad4ca",
+    "deploymentStatus": "SUCCESS",
+    "instanceStatus": "RUNNING",
+    "httpsHealth": {
+      "domain": "wacrm-production-4ab2.up.railway.app",
+      "status": 200,
+      "application": "ok",
+      "database": "ok",
+      "redis": "ok"
+    }
+  },
+  "postReplacementEncryptionClassification": {
+    "executionContext": "Railway run --no-local; explicit project/environment/service IDs",
+    "currentKeyPresent": true,
+    "currentKeyLength": 64,
+    "previousKeyPresent": true,
+    "previousKeyLength": 64,
+    "recordsScanned": 1,
+    "encryptedFieldsScanned": 2,
+    "current": 0,
+    "previous": 0,
+    "neither": 2,
+    "invalid": 0,
+    "writesPerformed": 0,
+    "result": "FAIL",
+    "keysOrCiphertextsRecorded": false
+  },
+  "credentialReplacementAuditVerification": {
+    "structuredEventQuery": "No matching whatsapp.credentials.replaced event returned by Railway log query",
+    "genericReplacementFailureQuery": "No matching record returned",
+    "recoveryPatchHttpLogQuery": "No matching request metadata returned for the queried 24-hour period",
+    "eventConfirmed": false,
+    "credentialsOrRequestBodiesRetrieved": false
+  },
+  "migrationReadOnlyAccess": {
+    "databaseUrlPresent": false,
+    "supabaseDbUrlPresent": false,
+    "postgresUrlPresent": false,
+    "directUrlPresent": false,
+    "catalogReadback": "BLOCKED_NO_DIRECT_READ_ONLY_POSTGRES_CONNECTION",
+    "historyMutated": false,
+    "migrationsReplayed": false
+  },
+  "whatsappProductionSmoke": {
+    "status": "NOT_RUN",
+    "reason": "Encryption classification failed; no message sent"
+  },
+  "previousEncryptionKeyRetired": false,
+  "gate7": "OPEN",
+  "gate8": "NOT_STARTED"
+}

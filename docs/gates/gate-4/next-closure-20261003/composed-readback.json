@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "pid": 12960,
+  "independentAuthenticatedSession": true,
+  "unauthorizedIndependentReadDenied": true,
+  "noRecursiveExecution": true,
+  "outcome": {
+    "status": "completed",
+    "candidate": {
+      "id": "194064a5c2f616e5416d97947eac5e050189c8876b5df3a10e0794a3a68b3145",
+      "status": "proposed",
+      "timing": "2026-09-01T10:00:00.000Z",
+      "decision": "request_appointment",
+      "priority": "routine",
+      "rationale": "Coordinate the explicit patient request through the existing appointment capability; provider confirmation remains pending.",
+      "targetAgent": "appointment",
+      "requirements": {
+        "policy": {
+          "risk": "moderate",
+          "domain": "appointments",
+          "actionId": "appointment.create",
+          "capability": "appointment.create",
+          "description": "Create an appointment with an authorized provider.",
+          "requiresConsent": true,
+          "humanReviewRequired": false,
+          "requiresConfirmation": true
+        },
+        "purpose": "appointment_booking",
+        "currentConsent": true,
+        "currentIdentity": true,
+        "explicitConfirmation": true,
+        "eligibleProviderService": true
+      },
+      "correlationId": "gate4-20260927:resume:569b20d5-faa7-41f1-8a10-a340690b90ce",
+      "sourceContext": {
+        "purpose": "appointment_booking",
+        "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+        "snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f"
+      },
+      "idempotencyKey": "671c8d62-6fca-4f6a-acf4-ccb19d972dfa",
+      "interpretation": {
+        "need": "SYNTHETIC diabetes health check",
+        "context": {
+          "purpose": "appointment_booking",
+          "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f"
+        },
+        "meaning": "Explicit patient request for appointment coordination; no diagnosis or provider acceptance inferred.",
+        "evidence": []
+      },
+      "proposedAction": {
+        "input": {
+          "serviceId": "9fa1ec73-14e0-448c-b925-e73559ae00f2",
+          "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+          "scheduledAt": "2026-09-01T10:00:00.000Z",
+          "appointmentType": "SYNTHETIC diabetes health check"
+        },
+        "actionId": "appointment.create",
+        "capability": "appointment.create"
+      },
+      "executionAuthorized": false
+    },
+    "executionId": "73dbf1cf-17f3-4299-a49f-743fad24359e"
+  },
+  "reevaluation": {
+    "id": "d68b35223c7abef1086426d481b4315b10e9fa45745b2c461dba3503bfccc223",
+    "previousCandidateId": "194064a5c2f616e5416d97947eac5e050189c8876b5df3a10e0794a3a68b3145",
+    "sourceOutcome": {
+      "executionId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+      "eventId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+      "status": "completed"
+    },
+    "decision": "coordinate_pending_request",
+    "recommendations": [
+      {
+        "kind": "follow_up_due",
+        "entityId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+        "reason": "Follow-up is due"
+      },
+      {
+        "kind": "appointment_pending",
+        "entityId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+        "reason": "Appointment is pending"
+      },
+      {
+        "kind": "care_plan_task_due",
+        "entityId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+        "reason": "Care-plan task is due"
+      }
+    ],
+    "priority": "routine",
+    "status": "proposed",
+    "executionAuthorized": false,
+    "automaticExecution": false,
+    "correlationId": "gate4-20260927:resume:569b20d5-faa7-41f1-8a10-a340690b90ce",
+    "idempotencyKey": "671c8d62-6fca-4f6a-acf4-ccb19d972dfa",
+    "evaluatedAt": "2026-10-03T12:00:00Z"
+  },
+  "deterministic": true,
+  "authoritativeAppointment": {
+    "id": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+    "status": "scheduled",
+    "scheduledAt": "2026-09-01T10:00:00+00:00",
+    "journeyId": null,
+    "bookingState": "pending"
+  },
+  "authoritativeTask": {
+    "id": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+    "title": "Verify pending provider appointment request",
+    "status": "open",
+    "dueAt": "2026-09-01T10:00:00+00:00",
+    "journeyId": null
+  },
+  "authoritativeFollowUp": {
+    "id": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+    "status": "scheduled",
+    "scheduledAt": "2026-09-01T10:00:00+00:00",
+    "journeyId": null
+  },
+  "authoritativeEvent": {
+    "eventId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+    "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f",
+    "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+    "actorId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+    "eventType": "operational_action_result",
+    "source": "system_recorded",
+    "timestamp": "2026-10-03T10:57:22.801289+00:00",
+    "correlationId": "gate4-20260927:resume:569b20d5-faa7-41f1-8a10-a340690b90ce",
+    "relatedEntity": null,
+    "metadata": {
+      "gate": "4",
+      "status": "completed",
+      "actorId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+      "agentId": "appointment",
+      "actionId": "appointment.create",
+      "serviceId": "9fa1ec73-14e0-448c-b925-e73559ae00f2",
+      "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+      "executionId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+      "correlationId": "gate4-20260927:resume:569b20d5-faa7-41f1-8a10-a340690b90ce",
+      "providerStatus": "pending"
+    }
+  }
+}

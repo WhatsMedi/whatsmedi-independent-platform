@@ -1,0 +1,714 @@
+[
+  {
+    "path": "docs/gates/gate-2\\WHATSMEDI-ONE-ARCHITECTURE.md",
+    "hash": "1686EC60D4163A2AE90000FF7671268DCA241AB3AE1583536C3A0DF031AF0920"
+  },
+  {
+    "path": "docs/gates/gate-2\\GATE-2-FINAL-CLOSURE-REPORT.md",
+    "hash": "3CC5643672CE1357750960E9D3D77BF147D4CBB56EF2B7F1D61943283BD6ED1C"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\verification-summary.json",
+    "hash": "0407CCAD48997807C7125D4CA9D4A5F09A3BB22B4F13B4CF273571DB6AB73437"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\targeted-repair.log",
+    "hash": "4BA446D38CCE63EE81FC33E9734F8B97A43B77C928835298C4798F1119C0F69A"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\targeted-first.log",
+    "hash": "5628A60C313DE923C0EB5E8A6E19E0B3A528A3924B4CD415BABB1FA5B3AEE52D"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\production-callers.txt",
+    "hash": "F85FFA9EF28D2856635EBBA93106FCD65A4CCA212655A84F02A80EBC53E19DB1"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\pre-continuation-verification-summary.json",
+    "hash": "F24F9C7378210DE1F443013CFFB7EA28E8722665FA0BC8B447C8BB234916D3AD"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\PRE-CONTINUATION-CLOSURE-REPORT.md",
+    "hash": "79ABF0B86CEB2B0E98373F63B45C6491D70BCF1A7F919FFF8AD55DD9A1A4B6ED"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\initial-git-status.txt",
+    "hash": "EC990922635355FC82CC324556025D13F64C9560FC6BFAB65A493D9D6809E773"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\GAP-ANALYSIS.md",
+    "hash": "8C12E31C4E7575E05AAC9799FA4F13521A2BDFD546E23FB7510799178D9E7032"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\final-typecheck.log",
+    "hash": "1E287C66E762193D9348697065BA6582EAF62E90574BAB083E6A07DC4ECBC532"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\final-tests.log",
+    "hash": "0D7BAFFC8BECBF8D42996C5C5B1802CA1809D9A744C07AA6AA85EA093F439051"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\final-targeted.log",
+    "hash": "97F2DA7D5C3E795147F8E3A48DBDCB0864DFCDD24C285852269A2D0189239242"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\final-git-status.txt",
+    "hash": "8005686E22A1FF26C329D4CA7DED09CAF922293A8D5BD29DF1276632660AB599"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\final-build.log",
+    "hash": "185FA264F2A0B7C2E476846C87EFC4A198E358B8BC0E84FD2A324AD6A46F9178"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-typecheck.log",
+    "hash": "1E287C66E762193D9348697065BA6582EAF62E90574BAB083E6A07DC4ECBC532"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-targeted.log",
+    "hash": "040F49EAD8F51DF208A267D23E9DF55E71B0A8E4A14F6CFBC268B163A7F6186D"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-targeted-final.log",
+    "hash": "987CA1A322ACAA2E69643F379212F07C89ECD961EC8CCEADFB36397C6CCAC758"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-git-status.txt",
+    "hash": "042BF512C7D06421C21BE5D61C40E7A809C15FD8A85593B98C998288D2C29C4D"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-full-tests.log",
+    "hash": "6CFA45918E4E4C6C1633BEEAABEB553EDD5CDE5A1830C30A79FA37B6049716A7"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-format.log",
+    "hash": "90B239228676A999CB1AA58AA44E969F8B12A078358ABD880DD5DED1D13A7323"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\CONTINUATION-CLOSURE.md",
+    "hash": "412FCCFB38CFB688A28253D891DE2DDF86A4F7FEBE957E913B125BA12EA4767C"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-changed-files.json",
+    "hash": "DB60847A033820EAAB819D52554F011275EC27C55E94CBACA04E70DD21E0D2E8"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\continuation-build.log",
+    "hash": "92D2B448E8E316CABC6EED2FE53D0F24D40C9B421C12D6A1E57768FE7B8DDE58"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\composition-third.log",
+    "hash": "A043BF0DC289006A5C15A3148696DC39E215377E64EAC2F96C60A59AA42DE914"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\composition-sql-final.log",
+    "hash": "EFDAFDE0584E548642E79CFB1404850DF5CC26586CD0FD3A8DECE10D1C6CE5EB"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\composition-second.log",
+    "hash": "A1E93AAA75DE9B43636913519D41396AFB1C4BD11DD8DED9D8FC0985D2C76D82"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\composition-live.log",
+    "hash": "9C3DDB1C1232D0A2F9C55453983A2AF652BB682A36CCAC5A562E0EC6BDAF7551"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\composition-live-final.log",
+    "hash": "67A378435350404B0856C7CAF7B9B668D893F0E593D603DEDE820C9615D89811"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\composition-fourth.log",
+    "hash": "9E7080E9AC3F3BFB71803591F478377FEF42AB64A702832183914693F919CE73"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\composition-first.log",
+    "hash": "9E9A516196620A06900ACE096823DF0A22355C379F99E8EE6F7FA6049FD955DC"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\CLOSURE-REPORT.md",
+    "hash": "412FCCFB38CFB688A28253D891DE2DDF86A4F7FEBE957E913B125BA12EA4767C"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\changed-files.txt",
+    "hash": "B850CC6A6F57796A92478DB654D5DC429D21957A395DD6D55CD0DB7C982F0189"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\baseline-typecheck.log",
+    "hash": "1E287C66E762193D9348697065BA6582EAF62E90574BAB083E6A07DC4ECBC532"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\baseline-tests.log",
+    "hash": "2651BE282E156212405566A634DBE904948D379BD7E73166E6B44E461F6CF7AA"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\baseline-tests-approved.log",
+    "hash": "A80DEF3716D587EED7E7876B7DE86146A6712B68FA98ED320D22C0A7B0A6EB61"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\baseline-build.log",
+    "hash": "4E6B5E3DE1A4066AE211264B31A41FFC5550821280756119334F1DD0DD588EAE"
+  },
+  {
+    "path": "docs/gates/gate-1\\evidence-20260926\\baseline-build-approved.log",
+    "hash": "EFA891F40319E1A129AEBF3CD9DAFAACACE1CF0656F7249681B44AFD99F5514F"
+  },
+  {
+    "path": "docs/gates/gate-1\\08-CLOSURE.md",
+    "hash": "204C10A5FE98F4023AB0306C23A9D8C821F5B8E89768CF7A1D1A101541FDA4B8"
+  },
+  {
+    "path": "docs/gates/gate-1\\07-EVIDENCE.md",
+    "hash": "B83B8FC1E52166C738A785A8B7E7B19922F841624C17CD616244A6BF8D0444C1"
+  },
+  {
+    "path": "docs/gates/gate-1\\06-E2E-TEST-MATRIX.md",
+    "hash": "C4782E7E6E066892200F0A637DC5E37BCC7C6A16E8BEEDE89EAC5F340156B24E"
+  },
+  {
+    "path": "docs/gates/gate-1\\05-E2E-EXECUTION-CHAIN.md",
+    "hash": "AD42EB0344FAE1E20CBFBEECCA46A9BE35CB69D6AE6B2F33AEECB1E304741D47"
+  },
+  {
+    "path": "docs/gates/gate-1\\04-PERMISSION-SAFETY.md",
+    "hash": "F76C5ADF526EDD5980F8C007D0ED986BC26AE9801ED0C9BF821E77F0280854CF"
+  },
+  {
+    "path": "docs/gates/gate-1\\03-CONTRACTS.md",
+    "hash": "69BFC99B8EAA4C4948C10BEBF40917314917D3E5EAA5B2C35057E95822E4F193"
+  },
+  {
+    "path": "docs/gates/gate-1\\02-ARCHITECTURE.md",
+    "hash": "9AA2ECCE40F5EF59B2DD43D170EE07FCAC27A3E620DE5D7AD54363F27DAF1061"
+  },
+  {
+    "path": "docs/gates/gate-1\\01-FUNCTION-MAP.md",
+    "hash": "BCA959D264D0875715817BD9544F6FD33F2954E400C2942B422D8AB80C78AA9E"
+  },
+  {
+    "path": "docs/gates/gate-1\\00-GATE-1-IDENTITY.md",
+    "hash": "9D1FEEAFB3C1173A8132573DC2089D996AF18AC046B91574BA07C6A28D786104"
+  },
+  {
+    "path": "docs/gates/gate-1\\00-GATE-1-ACCEPTANCE.md",
+    "hash": "CD048FAC29F0B9C6DB2B69FB3F6A32BE1B274FC0071C072A8E7BDDA645039505"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\validation.ts",
+    "hash": "A2718FD92E591CC3580469BB35F1BCBB587CD69FFA012090CC413893286AA6F9"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\types.ts",
+    "hash": "78FAA194E5452F76A8C7D8F7C119181B60783DEB78BA17415729CFD12FDD6D90"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\supabase-repository.ts",
+    "hash": "E814617F4A70133782E5E90A4EB196D5CB35F6A644C0E5038B99BC8A0AE34BA3"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\service.ts",
+    "hash": "FF4129084453ECF9387146F68DDFE59E07E9BD1190D55922D3292EF69BD20427"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\repository.ts",
+    "hash": "69491DCEE5EA71200F3BB7424686AE348ADF5CE6B4187C7A6A836A088E348613"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\order.ts",
+    "hash": "21AC95954BDADDA2C620CBFE62BAC06166A40DE6DAA4495D7AD577E1E8F7C9A1"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\next-action.ts",
+    "hash": "E73823A81A1B1272747C3626518D1425ED33372A1DB2C4C50EA90C55481A07FB"
+  },
+  {
+    "path": "src/whatsmedi/health-os\\health-os.test.ts",
+    "hash": "66E3F4A114C449C44120A55512675EEB0F3F5A661808273EFC204D65135D2B61"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-targeted-tests.log",
+    "hash": "A52535ABCDF6C038CCFA9C79FCC134BC1F14F06B6C2577F3B493DBCC09ECE48B"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-head.txt",
+    "hash": "FE14C9D7B02B81D837C96D31F09BA590AA725F6B62198126744D134A27AB8B9E"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-git-status.txt",
+    "hash": "AEF5323A73D049E07B4D0A7B72DCCDE7027B0FF3A7240C062ADFA247C6D38AE2"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-diff-stat.txt",
+    "hash": "ECEC8E0790508E6FB57EB727433800DE7617F680426EC3F0C895E6F778FD242F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-build.log",
+    "hash": "BC2F1EA930571C9128496BAB021DB2725F5CBAB14AEF54D5503C677B2B1BDFC7"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-branch.txt",
+    "hash": "0C422E7F7DDA4E0FB8F27C9286435CFE34F1E7A5EAA81035E35E0C6E219F3319"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-blocker-repair.log",
+    "hash": "580A9C48106E345E2915ACF54FDDA78BE326A490E333EF9040A478BDD6F0986D"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-blocker-repair-final.log",
+    "hash": "43EB5E7156118F62ED5EF6F4917C8E95DEB83823E85ECFF7426C5157A0778B4A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2-REPORT.md",
+    "hash": "63A3617668DC4B5433404AF1B1774615C8583B71CEB44059884ADA98BF82927A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2-FILE-MANIFEST.md",
+    "hash": "02FFBF58F1C52BEA08ABA83D6C17163CA7DCFE0E21CA60099E02CE9FDBC07D89"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2-CONTRACT.md",
+    "hash": "D855D0116B7F119DCB9F9A254D6489F4A75C77031CD5B8002E8CF3CA974EA750"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-1-REPORT.md",
+    "hash": "2C431ACE14AFDA68AD475BE3812D4D4348C0377097ABF270E33C36A895F6B71D"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-typecheck.log",
+    "hash": "1E287C66E762193D9348697065BA6582EAF62E90574BAB083E6A07DC4ECBC532"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\baseline-tests.log",
+    "hash": "829F88C0618F702E78DE83BF355838DB939685A038BFB5F0331940BDEEA361F3"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2A-REPORT.md",
+    "hash": "740F7FD9B398056BE3DF9E833E09734765ABCBA564BE765C23B47551DFE1C055"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2A-PRE-LIVE-DB-REPORT.md",
+    "hash": "1F39AE519EC52F4CD88A3AB6371F3D5A53BEAE2197565531234EDC0A838527AC"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2A-LIVE-DB-RECONCILIATION.md",
+    "hash": "607D8883D01148D780BC4F6AF3534A4A0B2D287068D2BB68AC08E92D98ACA2DD"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2A-SYNTHETIC-LIVE-E2E.md",
+    "hash": "E8A94BE0B2AA704D0A046CA3D8F84ED024537A80EAD457E3265D371C66C81C63"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2B-PATIENT-SPINE.md",
+    "hash": "08D3D7E7C0CA236DC6A454B8E04CBDE61F258385ADF201C9AB0813A5767BF398"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-post-cleanup-read.mjs",
+    "hash": "049BE2CC9E7F1911B989F61AC9C10058BC88348B0DF675848401D49766B0ED1D"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-post-cleanup-read.json",
+    "hash": "FDA2B72CB5BF69E0D6109BA57FB6FE01E5DEAAF932C6485E73A5D9BE9FB8A683"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-outcome-readback.json",
+    "hash": "8294DB6494D8DD82F0DFA629BADEF1F65B6ADE22A9E9C26521F5D6E8B725F010"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-outcome-handoff.json",
+    "hash": "79E9220F36A3F04A532BA931EFBFE4791B29467292D6D4BF7E1E18BC39AF642F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-leftover-users.mjs",
+    "hash": "AF9B9D187C373D9A988355CDB1212AE4446BC164DFA3B0CF4A1E2E70B04DC9C2"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-leftover-users.json",
+    "hash": "DAE4FA758A656E73EBA92E391791CCADE1EB313D9DF2D7EF0F6872CEDFD76672"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-independent-readback.mjs",
+    "hash": "5CE6459ECB1CEB0A226E86D8C94FBABBA8A700B1F87C3D1F487B201FE61E7C35"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-independent-readback.json",
+    "hash": "26579CDC56CF4D7001222D52D703A8387BA65A6A07ED4199DFD7173FC77A2D7A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-create-user-probe.mjs",
+    "hash": "E44F8C437A34BEFD6DE4FF8EE0B2FFE55D34C1CBC72638BA6A858CE211ACBEF9"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-create-user-probe.json",
+    "hash": "1FE0F0274AF88FC5901B0BFE731CA725B0F590E8A02682E4B8DD31A426DDA5B7"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-create-exact-probe.mjs",
+    "hash": "8C404107FAA4218AC638ABAD016D651EC04FCFBA256E4CB6D267F0B2F23A4585"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-create-exact-probe.json",
+    "hash": "A2F08CED8B26F04032CBEA353CFAA35064C1EDCC84A87A801C92E90C9A3B7A78"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-build.log",
+    "hash": "66903920E232D7D801D0BCE776124519ED3F8F01CEC4B064FFDB15C770AF5DD3"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2a-typecheck.log",
+    "hash": "DCE18D5A6726B63A7882399705F5238FBA33EAE66A435DF39E37DC0656A42615"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2a-targeted.log",
+    "hash": "10A0EDE9E9CC0B17EF9D9B9D65735C7011FCE60044396B5F7945B84E790221F3"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2a-synthetic-live-e2e.json",
+    "hash": "5BE491CE468A6170FF152190D34DCD565FDD947F95828577D89F88005C7A52AB"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2a-build.log",
+    "hash": "DB1450C4D12095E3356422DAD3C9C67FA14DC6E4C0A322DC851D2866C0F8F3A1"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-verification-summary.json",
+    "hash": "618D9272E2AD5CF043DD5B851C9B823F8E0DB8E22EADF127FC82C5EBD41251B9"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-typecheck.log",
+    "hash": "1E287C66E762193D9348697065BA6582EAF62E90574BAB083E6A07DC4ECBC532"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-sql-tests.log",
+    "hash": "EC0E421D99E1A82C69DAABDA44BE19AB5AF9F24254165F2C5CDADA436DF478E1"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-regression.log",
+    "hash": "6BDE2FD355D8833926EB7150FE8B2024314A524C0CD36FE143B8856855FB41E6"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-regression.json",
+    "hash": "3D7F40B1A422C0E8EFAAC3DDCD27C33470065EE03115AABF2F358825CAC637FE"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-live-tests.log",
+    "hash": "3E3E3A843DFF79C2804AD11F98DBDB50EDD9343F499CA8EA73B03CD22C4B645A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-git-summary.json",
+    "hash": "5AF6805B8CBF4F8F5302E4E87AA96A109854BEEFE429E192E0CB8233CEFBEFA5"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-git-status.txt",
+    "hash": "7501C8CAC9DBE5AC894E921BDE0586AA1B444D3CAA2E62482868C669BCF2CE06"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-format.log",
+    "hash": "15A6FE9C6455F9F19C5C83D9EEACED6BE66A76E50C3CE5574DC1B7E803C8850B"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-focused-tests.log",
+    "hash": "6B4F1A1A93579617ED6E0553C783ADA2D8CE1BAE5E473AE257DF43D364711B38"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-durable-readback.json",
+    "hash": "7226A47F0BD81DEE21BCC1271189DC026D176FA21742A7A1A56780E9AF905841"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-dev.log",
+    "hash": "F8D64963653E9549C67EFA2B835D1F15D9BB135F4CAADE5578B435A90B58F5F0"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2-build.log",
+    "hash": "FDFA6BA7964F03730C0332C7C4011375285F6B477D1947AE6870B2851F8DFA08"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2D-REPORT.md",
+    "hash": "BA139AF0C62976E8659DCA851D9AD5BCF861CAF2AC29CB5836F860C4BF1A1F65"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\BATCH-2C-PROVIDER-ACTIVATION.md",
+    "hash": "896DB506FFB5C61BF596E9EF1F6EEAE61BE0191596DBC6D666664FAE8CCCB905"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\control-room-batch2.png",
+    "hash": "E7BFD48E097E1ABB4CC76D4478B4A47F8BD9A6388637FCAA2BE86B906B072F18"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\CLOSURE-REPORT.md",
+    "hash": "DD37C627D045A9F98B6C1E7AB9BDACEC1D2EB7A08A6EF14D580A498E8D2FEC64"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\closure-live-initial.log",
+    "hash": "456F437BB288EF7F4B9000CF59BF1650AC9854446E8C1989723FF4545725E94C"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\closure-live-initial.json",
+    "hash": "353B3C803E6529AE32DA142CEE1C3B550B46F9AB9A9FC59D467AFE0AB73319FF"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\closure-git-status.txt",
+    "hash": "F263F49FBE4AEC918C3B9C7697BBC5ABA8FCAF9E1F0D50490951057B9A3A759F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\checkpoint.mjs",
+    "hash": "F3C4909AC6146472FDC4FDED34B63BC3CE7AE6BB88D53B15A5AB5B9E1CEA719F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\build.log",
+    "hash": "0BB4551DEC6A152134AA4993351C278B2135A760929ACBB204483E24C52CEDC5"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-vitest.log",
+    "hash": "F25A1BF0763507BE8CDD354D601A73BD61F2C0388CCF9C2CED23321A0AF5C39F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-typecheck.log",
+    "hash": "16C331789874DF4467C716C320FFCC94D5CB0317BB894267CBE9BE142D9A5114"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-targeted-summary.json",
+    "hash": "005A629CB32A2DB69CAB134AD7D03F14ED00E851C4AA0E98441928C271467191"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-regression-summary.json",
+    "hash": "878127954DAABDB1221B3D0B01EB29520AEF83D56ED89F36E2B5C2C412B0A9B2"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-outcome-handoff.json",
+    "hash": "EE515A22018D7E1A6B561A9279B1C522E7B9FFD5A9123E2CA8B7779F8925C1DF"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-integration.json",
+    "hash": "AAD62365F4283FF2500E89F216A406F49B2000C837E39FB4C3E9A5DB051B0975"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-independent-readback.mjs",
+    "hash": "0B86CA43B5CB37B412E814C3AA28494202AE29A6C1A4E7FBBF7E83FACC7DB2F9"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-independent-readback.json",
+    "hash": "B79F3B9E87D73578B286BDD416D78F0F81304682203B5C6E86A1A0156467E76A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-full-regression.log",
+    "hash": "6679B53F2EF3D250B0F4CD79AAF9E7A98BB6E1B532D89E819E46696A2076BB60"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-full-regression.json",
+    "hash": "6B8274376074B02685FDDF89CD200ABC3CCE53F8012D845F447046A438224BDB"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2d-build.log",
+    "hash": "7F70C040EE0F7EA1BE35C11908E9A900CFB2095B18709FD702AF8566AD101FE9"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-vitest.log",
+    "hash": "5715755DAF4BD0916FE7388A1A67B00CB693A0FD6E6D41A242076BC4AEC65063"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-typecheck.log",
+    "hash": "16C331789874DF4467C716C320FFCC94D5CB0317BB894267CBE9BE142D9A5114"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-regression.log",
+    "hash": "4230EDE0B0086320EC052C5EA50A9CF50BD5D0722E3B246832C86BEED42216C3"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-provider-presence.mjs",
+    "hash": "0ED040299AEA8F44F059CB0AE0F1E1242874A7F488C21BFF16EBD0D940465103"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-provider-presence.json",
+    "hash": "304DFFF701F394AD3A429EEF8718B1B710EB8B7090FF2ABB9317751F615F80A8"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-provider-activation.json",
+    "hash": "F1F6234020930D83A231123F749E5EAB91B3ECA488C899AEA0E002341D5F5FC2"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-outcome-handoff.json",
+    "hash": "A0D786D4F9D8E1418C0D0A2C7873B97DE1FAE02970BB3E0BA9DEEC35DE9D794A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-independent-readback.mjs",
+    "hash": "4993F749904A2485790128DF780E0B27976AC3C7737689012DDEFE86D6824574"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-independent-readback.json",
+    "hash": "6AC8C76FF36E9BA89484CF32E2B52B27DAF4351E3299372975BC57B76090762A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2c-build.log",
+    "hash": "152A5F40E19DA1AD9AF13C5E425CC53F05B6CC34599AC9B9AD4ED2E450007F5C"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-vitest.log",
+    "hash": "19446278271F5F92A19A6436C786C37D61E7959ADD456800B504690BA34911E2"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-typecheck.log",
+    "hash": "16C331789874DF4467C716C320FFCC94D5CB0317BB894267CBE9BE142D9A5114"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-regression.log",
+    "hash": "21E9800E2A168F34C0C1C66BBD4A395E5F9ECCA7546758600746E5B3BC5107E2"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\batch2b-prior-outcome-absent.json",
+    "hash": "6FF5932195080E25F7AC6528B817AC39DFC0865BB80D1519F59076F243C680F6"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-preflight-assessment.json",
+    "hash": "E061B02F4D8D2D6742C2CED871065B0C29507D94BE905B0D119E9F02B3E1676F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-migration-readback.json",
+    "hash": "909C680EEDA761524B22899F3F170554A93D1373B1BADDE2FA00EBBD0693F90B"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-migration-122000.json",
+    "hash": "4B1FF92A47A2D6AE2C32FA61E26982ADB9480513F4FE202F1CD2E5D12993B197"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-migration-121000.json",
+    "hash": "060B4BFB66A4229D4046FE3087C33A476969F059B5A81BD92FAD4A92DF70BFC7"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-migration-120000.json",
+    "hash": "1E589364A18E96D8045331CDED79BD3A5E21DDE531FCFC9F8A66E46DCFCF94C6"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-closure-preflight.sql",
+    "hash": "F37509FFD84AC481FB5DA1CAD2CC496D57C976E56F7D57BB9A82DB537283189A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-closure-preflight.json",
+    "hash": "DFF727B95D8C46C44A8AB556BB3F36BCF77B093D295A9BA9F335FB8582DFD5AB"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-closure-indexes.json",
+    "hash": "ABC46F9D72ABCCCC1E85E69594BBF878A1E99D8B5E97209F02B2F0CCE169E243"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-before-123000.json",
+    "hash": "3380D63B9721CE96FC9CAFF1ECFAE167D91DBDA3ACF8C40D79885DE33F532F24"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-after-122000.json",
+    "hash": "ABAC82092E2EC1D7C5D654FAAE19D0F4342697EFBB2ABF3D6BD9E20917B0D36F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-after-121000.json",
+    "hash": "D0B2023746A170DF856BFCFAA62D264CA2536E464D95E205483A59A0451BFB57"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-after-120000.json",
+    "hash": "FA3D092F40CFD3B9636C8C56AD19EFFCA52C47804796A0637C8130A3EAE5A5F9"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\handoff-local.log",
+    "hash": "6EE7084D1BE366D5D70E7833A1B7C5E545C66FEE7D42F11ED19688CC9C3CD65D"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\git-summary.json",
+    "hash": "25457747C0E71A6BF228878724529E163C01FA7B8FD80045A9241E172B82D645"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\GATE-2-PROGRESS.md",
+    "hash": "92AD4C8362EF0DB9C1AD10A895091D44EB2C08FBC4636AE95C0C0B8DF09845A9"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\whatsmedi-one-local-sql.png",
+    "hash": "2577241C1ED7AE7C999224D23592D32EAB783A284EBCECD63F375A752C8C8DEA"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\verify-live-migration.mjs",
+    "hash": "0302A6651956E3AEED92AEB48C8D49DCB68B633B53945A912B211DCE6013049E"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\typecheck.log",
+    "hash": "1E287C66E762193D9348697065BA6582EAF62E90574BAB083E6A07DC4ECBC532"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\targeted-tests.log",
+    "hash": "1709DA9ECEF073394E7E266FD99BB1DEBA3715FDF69FB548FF3D4A8BAF15968D"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\serve-demonstration.mjs",
+    "hash": "2163303ACA9346398836CECAC07813315ABB94A23FBF294BB7619895A4C6B3CB"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\schema-probe.mjs",
+    "hash": "5A8575744B4BECC4D90F82190F82FD599434D9284B218C334B8DD6A72FAFB003"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\schema-probe.log",
+    "hash": "C6CB55E0875CF4FBBDD8370A3AD5EF4C5EDC0451E0F363885D8C6FE1AD457FE4"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\schema-probe-final.log",
+    "hash": "127F6A0779DA9799230085CBE8E58ADD460B935948F75C70F174A97A14357C0A"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\provider-demonstration.html",
+    "hash": "C0D540BA5AB85457BB7187715095DDA5FCC43AE9DEB4DE73A34227B86721F11C"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\phone-auth-config.json",
+    "hash": "46E2FD5FF319AF19382CA5423C8D9664590C361206D358F436BC60B3D6B3D176"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\migration-readback.sql",
+    "hash": "3EDF6B6874EC64D952B17D652ED95438B13F4B3E03CD375CC62F2B5A2FC275BB"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\migration-preflight.sql",
+    "hash": "5EED6DA9EB078193D9D81D2FDA32E10A295B2F3DB36DCC5EC79C3F23FC0F0FFD"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-verified-122000.json",
+    "hash": "F4CA4A1216441731B1F753CCCE83DDAB79529605DEBB93B002BC647478B76FE1"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-verified-121000.json",
+    "hash": "0CB540B7DD9AB36EE8E7D12108C8F797ACFE6FB7B33E6F494F49BF83BE435D44"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-verified-120000.json",
+    "hash": "0F1237CA32265A31BD80ED0E4BDFD9582250561CA9B966F5F3DC8DCF53719824"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-schema.json",
+    "hash": "F5736CE3C11F5FF31F96D590B93CC7D4E5E91E52FFAFB09B60D484CFEB85345E"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-readonly-probe.mjs",
+    "hash": "160DEFE2895E19B92D9023A7FB9E1975CDBB414DD39795B51528F69DAAC4785C"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\live-readonly-probe.json",
+    "hash": "4B6D13103544EE65C9F7FEE7638D49BAA89D1E311C4B3A20877C80B949EF979D"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\control-room.png",
+    "hash": "9C3890776A3A79C0661E123C34D55F44E97F3BE5197C276CE63C4A6B7DC8D79F"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\final-git-status.txt",
+    "hash": "AEF5323A73D049E07B4D0A7B72DCCDE7027B0FF3A7240C062ADFA247C6D38AE2"
+  },
+  {
+    "path": "docs/gates/gate-2\\evidence-20260926\\GATE-2-CLOSURE-REPORT.md",
+    "hash": "398A3330D25CB2AA76F9C7EFE5D1675C8576B7A60B5748578BB552CE0A183582"
+  },
+  {
+    "path": "src/app/provider/patients/[personId]/page.tsx",
+    "hash": "F337E250377A53E5EF6BDB162FE735A800D8A24BD7E3E1E41F9A51CC460A3500"
+  },
+  {
+    "path": "src/app/provider/patients/[personId]/health-os/page.tsx",
+    "hash": "6424DA72B0ACA8204132116DF5B52D9CF4B4BE322CDE040B4C358BD5D3BEADA0"
+  },
+  {
+    "path": "supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql",
+    "hash": "6AB28ABA40BA1CE55B81B4E159BFDBE974E27718B712302C080D583E98E076AB"
+  }
+]

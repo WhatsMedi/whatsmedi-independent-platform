@@ -1,0 +1,181 @@
+{
+  "result": {
+    "data": {
+      "status": "pending",
+      "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+      "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+      "appointmentId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c"
+    },
+    "audit": {
+      "risk": "moderate",
+      "status": "completed",
+      "actionId": "appointment.create",
+      "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+      "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f",
+      "timestamp": "2026-09-27T08:57:52.059Z",
+      "capability": "appointment.create",
+      "correlationId": "gate4-20260927:5337b8dc-2ada-42bc-bb51-da0a39c6893d",
+      "idempotencyKey": "b0ecab2e-96d4-40bc-884c-550bade09836"
+    },
+    "status": "completed",
+    "message": "Appointment 0d6b0be0-3349-41f8-9c05-db59c2399f1c pending.",
+    "actionId": "appointment.create",
+    "followUpId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+    "executionId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+    "correlationId": "gate4-20260927:5337b8dc-2ada-42bc-bb51-da0a39c6893d",
+    "idempotencyKey": "b0ecab2e-96d4-40bc-884c-550bade09836"
+  },
+  "audit": {
+    "metadata": {
+      "trace": [
+        {
+          "at": "2026-09-27T08:57:50.806Z",
+          "stage": "identity",
+          "actorId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "contactId": "98cb5930-5d48-4046-974e-07ac01812102",
+          "identityId": "28923cdb-157e-4abe-8767-a8f9a4529987"
+        },
+        {
+          "at": "2026-09-27T08:57:50.922Z",
+          "stage": "consent",
+          "status": "active",
+          "purpose": "appointment_booking",
+          "permitted": true
+        },
+        {
+          "at": "2026-09-27T08:57:51.301Z",
+          "stage": "health_context",
+          "domains": []
+        },
+        {
+          "at": "2026-09-27T08:57:51.413Z",
+          "stage": "operational_context",
+          "actorId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "journeys": [
+            {
+              "id": "b0e952ef-3676-4a56-bbde-09ecf8bab524",
+              "state": "CREATED"
+            }
+          ],
+          "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f",
+          "serviceId": "9fa1ec73-14e0-448c-b925-e73559ae00f2",
+          "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+          "serviceName": "SYNTHETIC gate4-20260927 consultation",
+          "consentPurpose": "appointment_booking",
+          "providerBoundary": "local_crm_request_pending_confirmation"
+        },
+        {
+          "at": "2026-09-27T08:57:51.413Z",
+          "stage": "medcaregpt",
+          "agentId": "appointment"
+        },
+        {
+          "at": "2026-09-27T08:57:51.535Z",
+          "stage": "claim",
+          "executionId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c"
+        },
+        {
+          "at": "2026-09-27T08:57:51.536Z",
+          "stage": "agent",
+          "agentId": "appointment"
+        },
+        {
+          "at": "2026-09-27T08:57:51.536Z",
+          "stage": "policy",
+          "permitted": true,
+          "capability": "appointment.create"
+        },
+        {
+          "at": "2026-09-27T08:57:51.536Z",
+          "stage": "action_executor",
+          "actionId": "appointment.create"
+        },
+        {
+          "at": "2026-09-27T08:57:51.536Z",
+          "stage": "provider_request",
+          "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+          "executionId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c"
+        },
+        {
+          "at": "2026-09-27T08:57:52.059Z",
+          "stage": "provider_result",
+          "status": "pending",
+          "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+          "appointmentId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c"
+        },
+        {
+          "at": "2026-09-27T08:57:52.059Z",
+          "stage": "agent_result",
+          "status": "completed",
+          "agentId": "appointment"
+        },
+        {
+          "at": "2026-09-27T08:57:52.059Z",
+          "stage": "result",
+          "status": "completed"
+        },
+        {
+          "at": "2026-09-27T08:57:51.807798+00:00",
+          "id": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+          "stage": "follow_up"
+        },
+        {
+          "at": "2026-09-27T08:57:51.807798+00:00",
+          "stage": "audit"
+        }
+      ],
+      "result": {
+        "data": {
+          "status": "pending",
+          "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+          "appointmentId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c"
+        },
+        "audit": {
+          "risk": "moderate",
+          "status": "completed",
+          "actionId": "appointment.create",
+          "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+          "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f",
+          "timestamp": "2026-09-27T08:57:52.059Z",
+          "capability": "appointment.create",
+          "correlationId": "gate4-20260927:5337b8dc-2ada-42bc-bb51-da0a39c6893d",
+          "idempotencyKey": "b0ecab2e-96d4-40bc-884c-550bade09836"
+        },
+        "status": "completed",
+        "message": "Appointment 0d6b0be0-3349-41f8-9c05-db59c2399f1c pending.",
+        "actionId": "appointment.create",
+        "followUpId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+        "executionId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+        "correlationId": "gate4-20260927:5337b8dc-2ada-42bc-bb51-da0a39c6893d",
+        "idempotencyKey": "b0ecab2e-96d4-40bc-884c-550bade09836"
+      },
+      "actorId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+      "consent": {
+        "id": "9fd51449-8b0a-4296-a159-587dae34b978",
+        "status": "active",
+        "purpose": "appointment_booking",
+        "actor_id": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+        "person_id": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+        "account_id": "872c3961-9ea5-4f28-b9a6-21e52965218f",
+        "actor_type": "patient",
+        "created_at": "2026-09-27T08:57:49.595844+00:00",
+        "expires_at": null,
+        "granted_at": "2026-09-27T08:57:49.595844+00:00",
+        "updated_at": "2026-09-27T08:57:49.595844+00:00",
+        "relationship": "self"
+      },
+      "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+      "contactId": "98cb5930-5d48-4046-974e-07ac01812102",
+      "followUpId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+      "completedAt": "2026-09-27T08:57:51.807798+00:00",
+      "executionId": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+      "idempotencyKey": "b0ecab2e-96d4-40bc-884c-550bade09836"
+    }
+  },
+  "providerBoundary": "CONTROLLED-SYNTHETIC",
+  "externalDelivery": false
+}

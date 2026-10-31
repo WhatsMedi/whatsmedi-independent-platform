@@ -1,0 +1,52 @@
+{
+  "scope": "LOCAL_REAL_AUTH_POSTGREST_BROWSER",
+  "productionWrites": 0,
+  "transport": "MOCKED",
+  "checks": [
+    {
+      "label": "DISTINCT_REAL_AUTH_PROFILE_ACCOUNTS",
+      "status": "PASS"
+    },
+    {
+      "label": "LOCAL_APP_STARTUP",
+      "status": "PASS"
+    },
+    {
+      "label": "LOCAL_RUNTIME_HEALTH",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_LOGIN_COOKIE_A",
+      "status": "PASS"
+    },
+    {
+      "label": "TENANT_A_WORKSPACE_RESOLUTION",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_LOGIN_COOKIE_B",
+      "status": "PASS"
+    },
+    {
+      "label": "TENANT_B_WORKSPACE_RESOLUTION",
+      "status": "PASS"
+    },
+    {
+      "label": "BROWSER_FOREIGN_TENANT_CONTEXT_NO_LEAKAGE",
+      "status": "PASS"
+    },
+    {
+      "label": "BROWSER_SERVICE_OPERATION",
+      "status": "PASS"
+    }
+  ],
+  "apiFailure": {
+    "path": "/api/v1/whatsmedi/pharmacy/upload-grants",
+    "status": 403,
+    "expected": 201,
+    "errorCode": "command_denied"
+  },
+  "verdict": "FAIL",
+  "failureType": "AssertionError",
+  "failureStage": "NATIVE_BRIDGE_GRANT_PRIVATE_QUARANTINE_REPLAY_AND_SCOPE_DENIAL"
+}

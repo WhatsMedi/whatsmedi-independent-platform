@@ -1,0 +1,25 @@
+import { badRequest, ok } from '@/lib/api/v1/respond';
+import { checkBodyAccount, operationError, requireOperator } from '@/whatsmedi/operations/auth';
+import { decideProviderVerification, reviewerCredentialQueue, reviewCredentialDocument } from '@/whatsmedi/operations/provider-activation';
+
+export async function GET(request: Request) {
+  try {
+    const actor = await requireOperator(request, false);
+    return ok(await reviewerCredentialQueue(actor.db, actor.authorization));
+  } catch (error) { return operationError(error); }
+}
+
+export async function POST(request: Request) {
+  try {
+    const actor = await requireOperator(request);
+    const body = await request.json();
+    checkBodyAccount(body, actor.authorization.accountId);
+    if (body.action === 'verify_provider' || body.action === 'suspend_provider') {
+      if (typeof body.providerId !== 'string' || typeof body.reason !== 'string') throw badRequest('Provider and reason required');
+      return ok(await decideProviderVerification(actor.db, actor.authorization, body.providerId, body.action === 'verify_provider' ? 'verify' : 'suspend', body.reason));
+    }
+    if (!['approve', 'reject', 'request_correction'].includes(body.decision)) throw badRequest('Unknown credential decision');
+    if (typeof body.documentId !== 'string' || typeof body.reason !== 'string') throw badRequest('Document and reason required');
+    return ok(await reviewCredentialDocument(actor.db, actor.authorization, body.documentId, body.decision, body.reason));
+  } catch (error) { return operationError(error); }
+}

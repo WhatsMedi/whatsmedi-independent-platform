@@ -1,0 +1,1030 @@
+# Gate 7 Read-Only Parity Certification
+
+Observed: 2026-10-06T11:47:44.0323803Z
+Local HEAD: 909c11762700b05e3824d0d014bf50a2c08fb849
+Current local manifest SHA256: c59586f8474b2187977a1f0aa25d8454cf5a69e46841396dfea228c4c98bd66e
+Railway deployment: 600e02c5-f8bf-4841-b22f-75f3b0d7d9bf
+Railway image: sha256:b7827c1f3ad68ebb473aefc7932a35cc2803235acffc7da47432a4e2b187d6a2
+
+The manifest was captured during certification, not before prior tests. Git HEAD equals deployment SHA, but the working tree has 24 modified tracked files and 217 untracked entries in the selected source/migration scope (including legacy backups). No deployed file-content manifest was provided by deployment metadata. Source parity is UNPROVEN; SHA equality is not dirty-tree equality.
+
+Migration history: local 60; production 53. Missing production versions: 20260926090000, 20260926120000, 20260926121000, 20260926122000, 20260926123000, 20260926140000, 20261006120000. History absence does not by itself prove DDL absence; catalog comparison supplies independent evidence.
+
+## Catalog Comparison
+
+| Category | Local | Production | Changed | Local-only | Production-only |
+|---|---:|---:|---:|---:|---:|
+| columns | 839 | 834 | 42 | 5 | 0 |
+| constraints | 392 | 390 | 42 | 2 | 0 |
+| functions | 183 | 180 | 31 | 3 | 0 |
+| grants | 1482 | 2092 | 0 | 0 | 610 |
+| indexes | 240 | 239 | 0 | 1 | 0 |
+| policies | 102 | 102 | 5 | 0 | 0 |
+| schema | 1 | 1 | 0 | 0 | 0 |
+| tables | 81 | 81 | 0 | 0 | 0 |
+| triggers | 38 | 36 | 0 | 2 | 0 |
+
+Only public application catalogs were compared. No application/Auth rows, environment values, function bodies or default literals were printed or persisted. Fingerprints include function owners/security definitions/ACLs, table owners/RLS, grants, policies, columns/defaults, constraints, indexes and triggers. Identical hashes are evidence within this normalization/scope, not a full platform/config attestation. No schema changes or fixes were made.
+
+## Every Catalog Difference
+
+- CHANGED: columns public.account_invitations.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.accounts.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.automation_logs.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.automation_pending_executions.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.automation_steps.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.automations.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.broadcast_recipients.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.broadcasts.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.contact_custom_values.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.contact_notes.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.contact_tags.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.contacts.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.conversations.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.custom_fields.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.deals.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.flow_nodes.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.flow_run_events.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.flow_runs.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.flows.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.message_reactions.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.message_templates.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.messages.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.notifications.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.pipeline_stages.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.pipelines.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.profiles.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.quick_replies.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.tags.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsapp_config.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_allergies.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_conditions.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_documents.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_encounters.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_events.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_medications.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_observations.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_health_procedures.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- LOCAL_ONLY: columns public.whatsmedi_journey_steps.assigned_user_id; local/observed=d72c36a671ec2280c62a717134f3ab32
+- LOCAL_ONLY: columns public.whatsmedi_journey_steps.sequence; local/observed=1056dab82c71d93465d1e00d7c3deca1
+- LOCAL_ONLY: columns public.whatsmedi_journey_steps.status; local/observed=5e84a6455020cec0deaf540a55c5e1e4
+- LOCAL_ONLY: columns public.whatsmedi_journey_steps.step_type; local/observed=18eb9020282de6ecfa360d85e73374d1
+- LOCAL_ONLY: columns public.whatsmedi_journeys.created_by; local/observed=7c77d7c0db4dcc5be3153ab3c68ff50d
+- CHANGED: columns public.whatsmedi_person_accounts.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_person_authorizations.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_persons.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_wacrm_contact_mappings.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: columns public.whatsmedi_whatsapp_identities.id; local/observed=97ed513125bcc9a9126e3ab0dd1d7f90; production=dc0a6bcb09cba37658bfeeadbb048b4d
+- CHANGED: constraints public.account_invitations.account_invitations_accepted_by_user_id_fkey; local/observed=6cbc20eead02fa6ff5c2e9c53a9b8a7e; production=b4a1d04d0f8b0081e1960d1c1b2d095e
+- CHANGED: constraints public.account_invitations.account_invitations_created_by_user_id_fkey; local/observed=1082aee925db7c5b41a7a6d718374e08; production=40f4c2798b0e1c9d649a3d84d9c91901
+- CHANGED: constraints public.accounts.accounts_owner_user_id_fkey; local/observed=12c1a720945ff9fd725db944fa046cce; production=2389ab86a4b3f92d3c073578851dc7d5
+- CHANGED: constraints public.ai_configs.ai_configs_created_by_fkey; local/observed=b57cc1d54572db98cdd1e8e61b5f9da9; production=1ceab562a11c774dbbb18205981be824
+- CHANGED: constraints public.ai_configs.ai_configs_handoff_agent_id_fkey; local/observed=ce35344592b2852248c2c0873a7efbd3; production=58df06258f4dd5ddc20666a01da16aa8
+- CHANGED: constraints public.ai_knowledge_documents.ai_knowledge_documents_created_by_fkey; local/observed=b57cc1d54572db98cdd1e8e61b5f9da9; production=1ceab562a11c774dbbb18205981be824
+- CHANGED: constraints public.api_keys.api_keys_created_by_fkey; local/observed=b57cc1d54572db98cdd1e8e61b5f9da9; production=1ceab562a11c774dbbb18205981be824
+- CHANGED: constraints public.automation_logs.automation_logs_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.automation_pending_executions.automation_pending_executions_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.automations.automations_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.broadcasts.broadcasts_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.contact_notes.contact_notes_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.contacts.contacts_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.conversations.conversations_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.custom_fields.custom_fields_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.deals.deals_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.flow_runs.flow_runs_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.flows.flows_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.member_presence.member_presence_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.message_templates.message_templates_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.notifications.notifications_actor_user_id_fkey; local/observed=cda307dbb1777a0f7a5251a0c287125f; production=c209d7cf28fc2d8d4dfdfb88b8280e2b
+- CHANGED: constraints public.notifications.notifications_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.pipelines.pipelines_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.profiles.profiles_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.quick_replies.quick_replies_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.tags.tags_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.webhook_endpoints.webhook_endpoints_created_by_fkey; local/observed=b57cc1d54572db98cdd1e8e61b5f9da9; production=1ceab562a11c774dbbb18205981be824
+- CHANGED: constraints public.whatsapp_config.whatsapp_config_user_id_fkey; local/observed=e208476b0e6d80576b69508e9d165e3f; production=85d8b2f5f0c0f6b4dcb854efb61a8cb1
+- CHANGED: constraints public.whatsmedi_consent_evidence.whatsmedi_consent_evidence_captured_by_fkey; local/observed=969a34f0c4d191fb867c5ec3ed957ef2; production=c0d2ebf9b969f58a53a7385c3d5d119a
+- CHANGED: constraints public.whatsmedi_crm_actions.whatsmedi_crm_actions_owner_user_id_fkey; local/observed=b071ab8ba136c977c0ae5a371bbe7faf; production=7057c0107225a0582d64dc6f36793dc7
+- CHANGED: constraints public.whatsmedi_follow_ups.whatsmedi_follow_ups_owner_user_id_fkey; local/observed=b071ab8ba136c977c0ae5a371bbe7faf; production=7057c0107225a0582d64dc6f36793dc7
+- CHANGED: constraints public.whatsmedi_health_ingests.whatsmedi_health_ingests_actor_id_fkey; local/observed=adc51e6b0d48be4a7246a29046675b50; production=508a4cf20410e80e6cb722233bc03330
+- LOCAL_ONLY: constraints public.whatsmedi_journey_steps.whatsmedi_journey_steps_assigned_user_id_fkey; local/observed=133fc008891e4be97407b45c1d1b0fc2
+- CHANGED: constraints public.whatsmedi_journey_steps.whatsmedi_journey_steps_owner_user_id_fkey; local/observed=b071ab8ba136c977c0ae5a371bbe7faf; production=7057c0107225a0582d64dc6f36793dc7
+- LOCAL_ONLY: constraints public.whatsmedi_journeys.whatsmedi_journeys_created_by_fkey; local/observed=f2ec412d6c280402cdf6c98b7739d275
+- CHANGED: constraints public.whatsmedi_journeys.whatsmedi_journeys_owner_user_id_fkey; local/observed=b071ab8ba136c977c0ae5a371bbe7faf; production=7057c0107225a0582d64dc6f36793dc7
+- CHANGED: constraints public.whatsmedi_needs.whatsmedi_needs_created_by_fkey; local/observed=f2ec412d6c280402cdf6c98b7739d275; production=4b3f3d253bf2a2f5c48f37dbc3c11763
+- CHANGED: constraints public.whatsmedi_operational_commands.whatsmedi_operational_commands_actor_id_fkey; local/observed=adc51e6b0d48be4a7246a29046675b50; production=508a4cf20410e80e6cb722233bc03330
+- CHANGED: constraints public.whatsmedi_provider_handoffs.whatsmedi_provider_handoffs_actor_id_fkey; local/observed=adc51e6b0d48be4a7246a29046675b50; production=508a4cf20410e80e6cb722233bc03330
+- CHANGED: constraints public.whatsmedi_providers.whatsmedi_providers_user_id_fkey; local/observed=47e988589e0cc766844a6694f73341ae; production=e6f2b822f3d1e554defc759e49a034fa
+- CHANGED: constraints public.whatsmedi_providers.whatsmedi_providers_verification_actor_fkey; local/observed=3eaea90320b9f94b2ad82fd19a5f0c4d; production=83ca9b4af7a31c3f721a0e5a7ee15e55
+- CHANGED: constraints public.whatsmedi_staff_roles.whatsmedi_staff_roles_user_id_fkey; local/observed=47e988589e0cc766844a6694f73341ae; production=e6f2b822f3d1e554defc759e49a034fa
+- CHANGED: constraints public.whatsmedi_supply_slots.whatsmedi_supply_slots_created_by_fkey; local/observed=f2ec412d6c280402cdf6c98b7739d275; production=4b3f3d253bf2a2f5c48f37dbc3c11763
+- CHANGED: constraints public.whatsmedi_value_events.whatsmedi_value_events_actor_id_fkey; local/observed=adc51e6b0d48be4a7246a29046675b50; production=508a4cf20410e80e6cb722233bc03330
+- CHANGED: functions public._bcast_bump(bid uuid, col text, delta integer); local/observed=536c69731e86a6ce339442a55ecbda8c; production=3f9aa7b0fd73e4135a22df85c6508e06
+- CHANGED: functions public._bcast_cols_for_status(s text); local/observed=18d566bb4380f2856e32b476b00d4308; production=13e2bcdb0f5e67f1d994f7921573f5e6
+- CHANGED: functions public.broadcast_recipient_aggregate_trigger(); local/observed=c02aef5eedcb9da2c6e9b1b819326b35; production=e51438922e3ade179976f3912789a1d5
+- CHANGED: functions public.claim_ai_reply_slot(conversation_id uuid, max_replies integer); local/observed=8e6dd0b3e374823106b41e718cf60d2a; production=c34d67cbb537b16148e1ffe25bcb8633
+- CHANGED: functions public.claim_whatsmedi_action(p_request jsonb, p_fingerprint text); local/observed=59200429a85d8d6bbc1acf03c8edc088; production=33fbf9d59d79ef2549a9168aa0a60922
+- CHANGED: functions public.create_whatsmedi_action_appointment(p_execution_id uuid); local/observed=288431509b349ce308e017ee45d36063; production=db4f0a076d5acb2d6d39d99365421388
+- CHANGED: functions public.enforce_profile_privilege_columns(); local/observed=77e2c3c5d0b51fd55487e8f286d8e805; production=595e0c765c14e703f297249467a85d5b
+- CHANGED: functions public.filter_contacts_by_tags(p_tag_ids uuid[], p_search text, p_limit integer, p_offset integer); local/observed=39def477ec830d28b5e26a0cb649e847; production=a29fc119033a152e2931fd6303efb0d1
+- CHANGED: functions public.finish_whatsmedi_action(p_execution_id uuid, p_result jsonb, p_trace jsonb); local/observed=5fa60401b1bafae13e44b323f99ba377; production=e09deec37f17e7147ab5fb67faf8098d
+- CHANGED: functions public.handle_new_user(); local/observed=998e2d86875269e1b7ca2d1f2e7170b5; production=26d2709baa2bf49a29262e886c20a956
+- CHANGED: functions public.is_account_member(target_account_id uuid, min_role account_role_enum); local/observed=c686188c41cc142aac5910faaebcc5e6; production=41f7d6613e009d5dfb4159a0774e0403
+- CHANGED: functions public.match_ai_knowledge_fts(p_account_id uuid, p_query text, p_match_count integer); local/observed=9fc578c37a653a023ec76f322e9297ae; production=c4d8f7efd2bac251c620859eba393816
+- CHANGED: functions public.match_ai_knowledge_semantic(p_account_id uuid, p_query_embedding text, p_match_count integer); local/observed=32b7ef632abf7996aed203aa6c134c00; production=9dc3f114c2e9e97841a295877dc9522b
+- CHANGED: functions public.merge_duplicate_contacts(); local/observed=731714d3e5ce50eedf2fb5f52db01aa1; production=58b0a3acef434bee0a4345b14a4a2f18
+- CHANGED: functions public.merge_duplicate_conversations(); local/observed=3a2edab85d42823c7c1c8c89b46b1d7d; production=2f63f942edf4e23d918ceb864dd7e2fc
+- CHANGED: functions public.notify_conversation_assigned(); local/observed=4a53852ef1e287c3c8a96645a973ede7; production=fe8ac1717836f5ac74b1a90d37a5d23e
+- CHANGED: functions public.peek_invitation(p_token_hash text); local/observed=fa296333a0ad65c1eb3241962cf12f63; production=284053c679f0f1dc66b6c24c308abdb9
+- CHANGED: functions public.recompute_broadcast_counts(bid uuid); local/observed=4558b4e4df97432c7417e018c329ffa9; production=34241c952aa8f643616bc931f39936b9
+- CHANGED: functions public.record_webhook_failure(endpoint_id uuid, max_failures integer); local/observed=d7175fa8028520267cf4589c54752e45; production=24e71f84fc3df1e574dc71789aafea5d
+- CHANGED: functions public.redeem_invitation(p_token_hash text); local/observed=9b6a39d3da3c2848d766a2e1c4a04555; production=2d8d45abe126efef186919717e96b28b
+- CHANGED: functions public.remove_account_member(p_user_id uuid); local/observed=60d7ad74eb38a3c886b9dad7d8090dae; production=9339cbe8c223c16c72a7545fb3c70f29
+- CHANGED: functions public.set_member_role(p_user_id uuid, p_new_role account_role_enum); local/observed=8826a184bd1bdd473125e10f80f96aeb; production=303e81e309dfeb492393a0feace18cd6
+- CHANGED: functions public.touch_presence(p_status text); local/observed=88fd0544d63dae00635699f3de905b0f; production=25e3fa12ff70711051713a9723123e63
+- CHANGED: functions public.transfer_account_ownership(p_new_owner_user_id uuid); local/observed=c46d2238ed8810a6f55b6958ff849e11; production=c24e380028ed032628a7a220db2b524d
+- CHANGED: functions public.update_ai_configs_updated_at(); local/observed=8404d9c87808c90a8e05afa40e23bb34; production=cf60a7b5e64fed823756944738e0a149
+- CHANGED: functions public.update_ai_knowledge_documents_updated_at(); local/observed=446709b20f2b4ed3f56781a39684db50; production=6bd06a1279d91b6186fff1bd4a78a729
+- CHANGED: functions public.update_updated_at_column(); local/observed=f02ba2578f307b3aaebb3541d25321bf; production=8922daef972efb491539804939bd2adb
+- CHANGED: functions public.whatsmedi_attribute_event(); local/observed=385d07f8c7ba7a5f3ded6fdfbe4ca370; production=f4d9a3101555f170e0fd89c80ecf56c3
+- LOCAL_ONLY: functions public.whatsmedi_claim_provider_inbound(p_account uuid, p_contact uuid, p_conversation uuid, p_message text, p_phone_number_id text, p_sender_phone text, p_sender_user_id text); local/observed=af3775414837bfad15dadb8703ac9359
+- CHANGED: functions public.whatsmedi_healthos_set_updated_at(); local/observed=c1d6d1182fa7e080baee420357bbf61a; production=9c68a8dd63bd28dc4d21d10de8b721f3
+- LOCAL_ONLY: functions public.whatsmedi_journey_attribution(); local/observed=b276d55c93bd12f5db1c3ea2bfe7c969
+- LOCAL_ONLY: functions public.whatsmedi_journey_step_shape(); local/observed=0be69ab8a10d9a5e0bcbae6cc1d51feb
+- CHANGED: functions public.whatsmedi_operate(p_account uuid, p_actor uuid, p_key text, p_operation text, p_payload jsonb); local/observed=1feb012267dcf0e3d210e1b0dc20ca62; production=4376ac46f3c91955d5249687c7f8f174
+- CHANGED: functions public.whatsmedi_touch_ai_config_updated_at(); local/observed=c15a238ad95c9c01915fb3a0fac401ce; production=94423c873c89f8e01c8e050c47ea799e
+- LOCAL_ONLY: indexes public.whatsmedi_journey_steps.whatsmedi_journey_steps_sequence; local/observed=3a5f5d4066ecced2851b144cd75a4d99
+- CHANGED: policies public.notifications.notifications_select; local/observed=12793bf4d05f74e6f9abf5f51c1bfe57; production=cea37adc13d822653a35eb3101d421fe
+- CHANGED: policies public.notifications.notifications_update; local/observed=5a3f5900220b6eca7c17cb04bfc4edc8; production=37b38d01a8df61b5d439d8b51f423979
+- CHANGED: policies public.profiles.profiles_insert; local/observed=0642cdf4c6dc1efdfce86fd22f8cc49f; production=374584181bb7a71c6a7d50d0ec29e2a9
+- CHANGED: policies public.profiles.profiles_select; local/observed=34b3a53e791a9663c6122f1af0c3d789; production=c9ab6d2911bd52fbcceb9d67ad597651
+- CHANGED: policies public.profiles.profiles_update; local/observed=5a3f5900220b6eca7c17cb04bfc4edc8; production=37b38d01a8df61b5d439d8b51f423979
+- LOCAL_ONLY: triggers public.whatsmedi_journey_steps.whatsmedi_journey_steps_shape; local/observed=9a0abfd68b39042363f5ef6dc0383dcb
+- LOCAL_ONLY: triggers public.whatsmedi_journeys.whatsmedi_journeys_attribution; local/observed=2376a8c5bb897ad5c1ef31152a865680
+- PRODUCTION_ONLY: grants public.account_invitations.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.account_invitations.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.accounts.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.accounts.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.accounts.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.accounts.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.accounts.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.accounts.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_configs.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_chunks.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_knowledge_documents.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.ai_usage_log.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.api_keys.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_logs.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_pending_executions.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automation_steps.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.automations.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcast_recipients.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.broadcasts.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_custom_values.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_notes.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contact_tags.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.contacts.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.conversations.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.custom_fields.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.deals.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_nodes.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_run_events.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flow_runs.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.flows.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.member_presence.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_reactions.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.message_templates.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.messages.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.notifications.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipeline_stages.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.pipelines.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.profiles.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.profiles.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.profiles.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.profiles.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.profiles.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.profiles.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.profiles.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.quick_replies.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.tags.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.webhook_endpoints.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsapp_config.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_action_executions.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_audit.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_config.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_ai_usage.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_allergies.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_conditions.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_documents.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_encounters.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_events.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_medications.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_observations.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_health_procedures.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_accounts.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_person_authorizations.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_persons.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_wacrm_contact_mappings.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.anon.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.anon.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.anon.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.anon.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.authenticated.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.authenticated.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.authenticated.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.authenticated.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.service_role.DELETE; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.service_role.INSERT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.service_role.SELECT; local/observed=ca953fc4261689d9fd23d486886c9f59
+- PRODUCTION_ONLY: grants public.whatsmedi_whatsapp_identities.service_role.UPDATE; local/observed=ca953fc4261689d9fd23d486886c9f59
+
+## Source Differences Against Reported Commit
+
+- MODIFIED: next.config.ts
+- MODIFIED: package-lock.json
+- MODIFIED: package.json
+- MODIFIED: src/app/(auth)/login/page.tsx
+- MODIFIED: src/app/api/whatsapp/webhook/route.test.ts
+- MODIFIED: src/app/api/whatsapp/webhook/route.ts
+- MODIFIED: src/app/provider/appointments/page.tsx
+- MODIFIED: src/app/provider/page.tsx
+- MODIFIED: src/app/provider/patients/[personId]/page.tsx
+- MODIFIED: src/app/provider/patients/page.tsx
+- MODIFIED: src/app/provider/services/page.tsx
+- MODIFIED: src/components/contacts/contact-detail-view.tsx
+- MODIFIED: src/lib/api-keys/scopes.ts
+- MODIFIED: src/whatsmedi/agent-runtime/agents/appointment.ts
+- MODIFIED: src/whatsmedi/agent-runtime/whatsapp-health-adapter.test.ts
+- MODIFIED: src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts
+- MODIFIED: src/whatsmedi/identity/repository.ts
+- MODIFIED: src/whatsmedi/identity/supabase-repository.ts
+- MODIFIED: src/whatsmedi/medcaregpt/action-execution.test.ts
+- MODIFIED: src/whatsmedi/medcaregpt/action-execution.ts
+- MODIFIED: src/whatsmedi/medcaregpt/action-orchestrator.test.ts
+- MODIFIED: src/whatsmedi/medcaregpt/action-orchestrator.ts
+- MODIFIED: src/whatsmedi/medcaregpt/healthcare-action-handlers.test.ts
+- MODIFIED: src/whatsmedi/medcaregpt/healthcare-action-handlers.ts
+- UNTRACKED: src/app/api/asset-health/route.ts
+- UNTRACKED: src/app/api/asset-health/route.ts.backup-before-control-green-20260924-000031
+- UNTRACKED: src/app/api/asset-health/route.ts.backup-before-conversation-green-20260923-235843
+- UNTRACKED: src/app/api/asset-health/route.ts.backup-before-conversation-green-20260923-235931
+- UNTRACKED: src/app/api/asset-health/route.ts.backup-gate2-contacts-20260923-230026
+- UNTRACKED: src/app/api/build-gates/evidence/route.ts
+- UNTRACKED: src/app/api/build-gates/route.ts
+- UNTRACKED: src/app/api/build-health/route.ts
+- UNTRACKED: src/app/api/marketplace/matches/route.ts
+- UNTRACKED: src/app/api/marketplace/outcome/route.ts
+- UNTRACKED: src/app/api/provider/experience/route.ts
+- UNTRACKED: src/app/api/provider/provision/route.ts
+- UNTRACKED: src/app/api/provider/requests/route.ts
+- UNTRACKED: src/app/api/provider/supply/route.ts
+- UNTRACKED: src/app/api/v1/crm/actions/route.ts
+- UNTRACKED: src/app/api/v1/crm/appointments/route.ts
+- UNTRACKED: src/app/api/v1/crm/communications/route.ts
+- UNTRACKED: src/app/api/v1/crm/follow-ups/route.ts
+- UNTRACKED: src/app/api/v1/crm/journeys/route.ts
+- UNTRACKED: src/app/api/v1/crm/outcomes/route.ts
+- UNTRACKED: src/app/api/v1/health-os/route.ts
+- UNTRACKED: src/app/build-control/gate-overview.tsx
+- UNTRACKED: src/app/build-control/page.tsx
+- UNTRACKED: src/app/crm-progress/page.tsx
+- UNTRACKED: src/app/provider/appointments/request-inbox.tsx
+- UNTRACKED: src/app/provider/dashboard-view.tsx
+- UNTRACKED: src/app/provider/handoff/page.tsx
+- UNTRACKED: src/app/provider/onboarding.tsx
+- UNTRACKED: src/app/provider/patients/[personId]/health-os/page.tsx
+- UNTRACKED: src/app/provider/patients/journey-controls.tsx
+- UNTRACKED: src/app/provider/services/service-form.tsx
+- UNTRACKED: src/whatsmedi/build-control/evidence.ts
+- UNTRACKED: src/whatsmedi/build-control/gate1-evidence-hashes.json
+- UNTRACKED: src/whatsmedi/build-control/gate3-closure.test.ts
+- UNTRACKED: src/whatsmedi/build-control/gate3-closure.ts
+- UNTRACKED: src/whatsmedi/build-control/gate4-closure.test.ts
+- UNTRACKED: src/whatsmedi/build-control/gate4-closure.ts
+- UNTRACKED: src/whatsmedi/build-control/gate4-progress.test.ts
+- UNTRACKED: src/whatsmedi/build-control/gate5-progress.test.ts
+- UNTRACKED: src/whatsmedi/build-control/gate6-hosted.test.ts
+- UNTRACKED: src/whatsmedi/build-control/gate6.test.ts
+- UNTRACKED: src/whatsmedi/build-control/gates.test.ts
+- UNTRACKED: src/whatsmedi/build-control/gates.ts
+- UNTRACKED: src/whatsmedi/build-control/historical-closures.json
+- UNTRACKED: src/whatsmedi/carenetwork/gate5.test.ts
+- UNTRACKED: src/whatsmedi/carenetwork/service.ts
+- UNTRACKED: src/whatsmedi/carenetwork/testing/gate5-hosted.case.ts
+- UNTRACKED: src/whatsmedi/carenetwork/testing/gate5-hosted.config.ts
+- UNTRACKED: src/whatsmedi/crm/appointment-transaction.ts
+- UNTRACKED: src/whatsmedi/crm/crm-action-production-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-contact-production-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-contact-production-e2e.test.ts.backup-before-api-key-20260923
+- UNTRACKED: src/whatsmedi/crm/crm-contact-production-e2e.test.ts.backup-before-green-20260923-182701
+- UNTRACKED: src/whatsmedi/crm/crm-conversation-production-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-config-fix-20260923-233603
+- UNTRACKED: src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-config-fixture-20260923-233424
+- UNTRACKED: src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-final-encryption-20260923-234743
+- UNTRACKED: src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-force-config-20260923-234842
+- UNTRACKED: src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-null-guard-20260923-233246
+- UNTRACKED: src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-null-guard-final-20260923-233329
+- UNTRACKED: src/whatsmedi/crm/crm-person-identity-production-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-person-identity-production-e2e.test.ts.backup-before-canonical-table-fix-20260924-094644
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-combined-real-e2e-20260924-165247
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-contact-chain-20260924-163935
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-env-contract-20260924-143729
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-exact-contact-chain-20260924-165617
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-proven-env-20260924-143829
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-real-response-id-repair-20260924-165724
+- UNTRACKED: src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-real-response-id-repair-20260924-165824
+- UNTRACKED: src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts.abandoned-20260923-172450
+- UNTRACKED: src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts.backup-20260925090101
+- UNTRACKED: src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts.repair-backup-20260923-172001
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-20260925083746
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-20260925084153
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-20260925084658
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-canonical-account-bind-20260924-104103
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-clean-rebuild-20260924-140032
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-config-userid-20260924-113039
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-contact-fixture-20260924-103651
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-contact-user-source-20260924-130525
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-fixture-20260924-102155
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-fixture-20260924-102219
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-userid-20260924-135834
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-userid-20260924-135933
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-userid-20260924-140335
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-crm-fixture-final-20260924-002352
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-env-fix-20260924-000402
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-existing-contact-userid-20260924-130649
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-conversation-20260924-103100
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-e2e-fixture-20260924-002225
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-owner-bind-20260924-130337
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-real-source-20260924-140212
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-line-repair-20260924-002724
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-maybe-single-20260924-102856
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-owner-bind-20260924-125845
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-owner-bind-clean-20260924-130427
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-owner-query-20260924-130252
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-real-conversation-fixture-20260924-001729
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-real-user-bind-20260924-135438
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-real-user-source-20260924-135200
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-regex-20260924-102930
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-remove-owner-20260924-135727
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-resolve-20260924-103015
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-runtime-fixture-20260924-102352
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-structure-20260924-103201
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-structure-account-bind-20260924-104148
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-bind-20260924-104252
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-bind-20260924-112636
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-direct-20260924-112822
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-fix-20260925-075904
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-regex-20260924-135527
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-runtime-20260924-125745
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-fix-20260924-103522
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-scope-20260924-102731
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-userid-20260924-112011
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-userid-20260924-112044
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-direct-userid-20260924-104724
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-e2e-law-20260924-140735
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-final-contact-20260924-112210
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-final-conversation-20260924-002609
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-final-fixture-20260924-001143
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-safe-patch-20260924-002830
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-targeted-20260924-102505
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-userid-runtime-20260924-104819
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.bak-20260924-001005
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.gate2-before-userid-fix
+- UNTRACKED: src/whatsmedi/crm/crm-production-write-e2e.test.ts.syntax-error-backup
+- UNTRACKED: src/whatsmedi/crm/crm-runtime-e2e.test.backup-20260923-153308.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-runtime-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-runtime-e2e.test.ts.backup-before-env-repair-20260923-232030
+- UNTRACKED: src/whatsmedi/crm/crm-runtime-write-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-transaction-production-e2e.test.ts
+- UNTRACKED: src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-before-port3000-20260925-072726
+- UNTRACKED: src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-broken-api-20260925-071748
+- UNTRACKED: src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-gate2-api-20260925-071126
+- UNTRACKED: src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-gate2-api-final-20260925-072004
+- UNTRACKED: src/whatsmedi/health-os/health-os.test.ts
+- UNTRACKED: src/whatsmedi/health-os/next-action.ts
+- UNTRACKED: src/whatsmedi/health-os/order.ts
+- UNTRACKED: src/whatsmedi/health-os/patient360.ts
+- UNTRACKED: src/whatsmedi/health-os/repository.ts
+- UNTRACKED: src/whatsmedi/health-os/service.ts
+- UNTRACKED: src/whatsmedi/health-os/supabase-repository.ts
+- UNTRACKED: src/whatsmedi/health-os/testing/hosted-reader.case.ts
+- UNTRACKED: src/whatsmedi/health-os/testing/hosted-resume.case.ts
+- UNTRACKED: src/whatsmedi/health-os/testing/hosted.case.ts
+- UNTRACKED: src/whatsmedi/health-os/testing/hosted.config.ts
+- UNTRACKED: src/whatsmedi/health-os/testing/runtime-reader.case.ts
+- UNTRACKED: src/whatsmedi/health-os/testing/runtime.config.ts
+- UNTRACKED: src/whatsmedi/health-os/testing/synthetic-cleanup.ts
+- UNTRACKED: src/whatsmedi/health-os/types.ts
+- UNTRACKED: src/whatsmedi/health-os/validation.ts
+- UNTRACKED: src/whatsmedi/marketplace/service.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate-1-production-e2e.test.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate-1-production-e2e.test.ts.backup-before-genuine-e2e-20260925-231100
+- UNTRACKED: src/whatsmedi/medcaregpt/gate-1-production-live-e2e.test.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate-1-production-real-e2e.test.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate-1-production-runtime.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate4-e2e.test.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate4-next-readback.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate4-runtime.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate4-signed-inbound.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate5-next-readback.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/gate5-runtime.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/next.test.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/next.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/testing/action-database.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/testing/gate4-hosted.case.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/testing/gate4-hosted.config.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/testing/gate4-reader.case.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/testing/gate4-resume.case.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.test.ts
+- UNTRACKED: src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.ts
+- UNTRACKED: src/whatsmedi/operations/account-authorization.test.ts
+- UNTRACKED: src/whatsmedi/operations/account-authorization.ts
+- UNTRACKED: src/whatsmedi/operations/auth.ts
+- UNTRACKED: src/whatsmedi/operations/batch2b-outcome-readback.test.ts
+- UNTRACKED: src/whatsmedi/operations/batch2c-provider-activation.test.ts
+- UNTRACKED: src/whatsmedi/operations/batch2d-integration.test.ts
+- UNTRACKED: src/whatsmedi/operations/communication.ts
+- UNTRACKED: src/whatsmedi/operations/journey-foundation.test.ts
+- UNTRACKED: src/whatsmedi/operations/journey-state.ts
+- UNTRACKED: src/whatsmedi/operations/legacy-route.ts
+- UNTRACKED: src/whatsmedi/operations/live-spines.test.ts
+- UNTRACKED: src/whatsmedi/operations/provider-signup.test.ts
+- UNTRACKED: src/whatsmedi/operations/provider-signup.ts
+- UNTRACKED: src/whatsmedi/operations/routes.test.ts
+- UNTRACKED: src/whatsmedi/operations/service.ts
+- UNTRACKED: src/whatsmedi/operations/spines.test.ts
+- UNTRACKED: src/whatsmedi/operations/testing/b2b-network-guard.ts
+- UNTRACKED: src/whatsmedi/operations/testing/database.ts
+- UNTRACKED: src/whatsmedi/operations/testing/gate7-capacity-recovery.test.ts
+- UNTRACKED: src/whatsmedi/operations/testing/live-fixture.ts
+- UNTRACKED: src/whatsmedi/operations/testing/production-target-guard.test.ts
+- UNTRACKED: src/whatsmedi/operations/testing/production-target-guard.ts
+- UNTRACKED: src/whatsmedi/provider-experience/b2b-synthetic-e2e.test.ts
+- UNTRACKED: src/whatsmedi/provider-experience/composer.ts
+- UNTRACKED: src/whatsmedi/provider-experience/experience.test.ts
+- UNTRACKED: src/whatsmedi/provider-experience/page-auth.ts
+- UNTRACKED: src/whatsmedi/provider-experience/service.ts
+- UNTRACKED: src/whatsmedi/provider-experience/whatsapp-handoff.test.ts
+- UNTRACKED: src/whatsmedi/provider-experience/whatsapp-handoff.ts
+- UNTRACKED: supabase/migrations/048_whatsmedi_crm_actions.sql
+- UNTRACKED: supabase/migrations/20260924231049_whatsmedi_gate2_transactions.sql
+- UNTRACKED: supabase/migrations/20260926090000_whatsmedi_action_execution.sql
+- UNTRACKED: supabase/migrations/20260926120000_whatsmedi_operational_spines.sql
+- UNTRACKED: supabase/migrations/20260926121000_whatsmedi_one_value_foundation.sql
+- UNTRACKED: supabase/migrations/20260926122000_whatsmedi_crm_authorized_transactions.sql
+- UNTRACKED: supabase/migrations/20260926123000_whatsmedi_signed_provider_handoff.sql
+- UNTRACKED: supabase/migrations/20260926140000_whatsmedi_journey_attribution.sql
+- UNTRACKED: supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql
+- UNTRACKED: supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql
+- UNTRACKED: supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql
+- UNTRACKED: supabase/migrations/20261006120000_whatsmedi_b2b_table_privileges.sql
+
+## Backup Metadata
+
+GET /database/backups succeeded; region=ap-southeast-1; listed snapshots=0; WAL-G enabled=true; PITR enabled=false; physical_backup_data is an empty object. No snapshot ID/status/time or recoverability is evidenced. This does not prove no internal/provider backup exists. Existing recoverable managed backup remains UNPROVEN.
+
+## Decision
+
+GATE_7_TECHNICAL_VERDICT=OPEN
+Remaining blockers: retained recoverable production backup evidence; deployed-source attestation and actual migration/schema mismatch. No production changes authorized.
+PRODUCTION_WRITES=0
+DEPLOYMENTS=0
+CONFIG_CHANGES=0
+GATE_8=NOT_STARTED

@@ -1,0 +1,58 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05T10:59:47Z",
+  "operation": "diagnose production previous-key injection; read-only",
+  "railwayTarget": {
+    "project": "nurturing-vibrancy",
+    "projectId": "5d09f04e-3f47-410c-8ae9-e6af020f09db",
+    "environment": "production",
+    "service": "wacrm"
+  },
+  "executionContexts": {
+    "railwayRunDefault": {
+      "previousKeyPresent": false
+    },
+    "railwayRunNoLocal": {
+      "previousKeyPresent": false,
+      "activeKeyPresent": true
+    },
+    "railwayVariableList": {
+      "previousKeyEntryPresent": true,
+      "previousKeyReturnedType": "string",
+      "previousKeyLength": 0,
+      "valuesPersisted": false
+    },
+    "deployedContainerViaRailwaySsh": {
+      "project": "nurturing-vibrancy",
+      "environment": "production",
+      "service": "wacrm",
+      "activeKeyPresent": true,
+      "previousKeyPresent": false,
+      "previousKeyLength": 0
+    }
+  },
+  "activeDeployment": {
+    "id": "a4e5e2ef-595e-4ece-8e22-2efe8df0b84f",
+    "status": "SUCCESS",
+    "commit": "1e14ac27caece697edd692f887349c18238ffd7c"
+  },
+  "diagnosis": "The explicitly targeted active wacrm production container does not receive ENCRYPTION_KEY_PREVIOUS. The Railway variable-list entry exists but the CLI response has length zero. This is not only a railway-run local-override issue; --no-local and in-container checks both report it absent.",
+  "rotationPreflight": {
+    "status": "BLOCKED_CONFIGURATION_VALIDATION",
+    "recordsScanned": 0,
+    "decryptCurrentCount": null,
+    "decryptPreviousCount": null,
+    "decryptNeitherCount": null,
+    "invalidCount": null,
+    "writesPerformed": 0
+  },
+  "temporaryAccess": {
+    "sshKeyRegisteredForInspection": true,
+    "sshKeyRemovedAfterInspection": true,
+    "localPrivateAndPublicKeyFilesRemoved": true,
+    "firstUseKnownHostEntryRemoved": true
+  },
+  "keyValuesRecorded": false,
+  "gate7": "OPEN",
+  "gate8": "NOT_STARTED"
+}

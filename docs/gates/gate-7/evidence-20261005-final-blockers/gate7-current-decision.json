@@ -1,0 +1,43 @@
+{
+  "gate": 7,
+  "decision": "OPEN",
+  "gate8": "NOT_STARTED",
+  "certifiedBranch": "medcaregpt-platform-20260922",
+  "sourceHeadAtRunStart": "1e14ac27caece697edd692f887349c18238ffd7c",
+  "remoteBranchHeadAtRunStart": "1e14ac27caece697edd692f887349c18238ffd7c",
+  "deployedCommit": "1e14ac27caece697edd692f887349c18238ffd7c",
+  "railway": {
+    "authentication": "PASS",
+    "project": "nurturing-vibrancy",
+    "environment": "production",
+    "service": "wacrm",
+    "link": "PASS"
+  },
+  "criteria": {
+    "productionBuildLocalCandidate": "PASS",
+    "currentDeployedRuntime": "PASS",
+    "httpsDomainAndReachability": "PASS",
+    "healthAndReadiness": "PASS",
+    "supabasePostgresqlConnectivity": "PASS",
+    "redisConnectivity": "PASS",
+    "multiProcessRedis": "PASS",
+    "securityConfiguration": "FAIL",
+    "encryptionRotation": "NOT_SAFE",
+    "migrationHistoryConsistency": "UNPROVEN",
+    "restartRecovery": "PASS",
+    "productionSmoke": "PARTIAL"
+  },
+  "blockers": [
+    "The active production ENCRYPTION_KEY and all inspected local historical candidates fail to decrypt the one production WhatsApp configuration's access_token and verify_token. The original key is unavailable; no data-preserving rotation can be performed yet.",
+    "Production migration history/catalog could not be freshly queried (read-only Management API returned HTTP 400); historical evidence records 53 applied migrations and six known unregistered predecessor versions, including three applied migrations deliberately not recorded."
+  ],
+  "mutations": {
+    "productionDataWrites": 0,
+    "encryptionKeyRotation": false,
+    "migrationReplayOrHistoryEdit": false,
+    "productionDeployment": false,
+    "gate1to6EvidenceModified": false
+  },
+  "secretValuesRecorded": false,
+  "evidencePreserved": true
+}

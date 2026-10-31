@@ -1,0 +1,47 @@
+# Exact Batch 2 source/documentation files changed
+
+Paths are relative to C:/Users/pc/WhatsMedi/wacrm. This list excludes unrelated pre-existing changes and generated evidence files in this directory.
+
+- GATES.md
+- docs/gates/gate-2/WHATSMEDI-ONE-ARCHITECTURE.md
+- next.config.ts
+- src/app/(auth)/login/page.tsx
+- src/app/api/provider/experience/route.ts
+- src/app/api/provider/provision/route.ts
+- src/app/api/v1/crm/actions/route.ts
+- src/app/api/v1/crm/appointments/route.ts
+- src/app/api/v1/crm/communications/route.ts
+- src/app/api/v1/crm/follow-ups/route.ts
+- src/app/api/v1/crm/journeys/route.ts
+- src/app/api/v1/crm/outcomes/route.ts
+- src/app/provider/dashboard-view.tsx
+- src/app/provider/handoff/page.tsx
+- src/app/provider/onboarding.tsx
+- src/app/provider/page.tsx
+- src/app/provider/patients/[personId]/page.tsx
+- src/app/provider/patients/journey-controls.tsx
+- src/app/provider/patients/page.tsx
+- src/app/provider/services/page.tsx
+- src/app/provider/services/service-form.tsx
+- src/lib/api-keys/scopes.ts
+- src/whatsmedi/build-control/gates.ts
+- src/whatsmedi/crm/crm-action-production-e2e.test.ts
+- src/whatsmedi/crm/crm-conversation-production-e2e.test.ts
+- src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts
+- src/whatsmedi/crm/crm-transaction-production-e2e.test.ts
+- src/whatsmedi/operations/auth.ts
+- src/whatsmedi/operations/communication.ts
+- src/whatsmedi/operations/legacy-route.ts
+- src/whatsmedi/operations/live-spines.test.ts
+- src/whatsmedi/operations/routes.test.ts
+- src/whatsmedi/operations/service.ts
+- src/whatsmedi/operations/spines.test.ts
+- src/whatsmedi/operations/testing/database.ts
+- src/whatsmedi/operations/testing/live-fixture.ts
+- src/whatsmedi/provider-experience/composer.ts
+- src/whatsmedi/provider-experience/experience.test.ts
+- src/whatsmedi/provider-experience/page-auth.ts
+- src/whatsmedi/provider-experience/service.ts
+- supabase/migrations/20260926120000_whatsmedi_operational_spines.sql
+- supabase/migrations/20260926121000_whatsmedi_one_value_foundation.sql
+- supabase/migrations/20260926122000_whatsmedi_crm_authorized_transactions.sql

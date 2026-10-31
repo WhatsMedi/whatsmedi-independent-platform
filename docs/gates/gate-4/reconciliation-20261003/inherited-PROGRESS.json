@@ -1,0 +1,13 @@
+{
+  "gate": 4,
+  "state": "IN_PROGRESS",
+  "closureState": "OPEN",
+  "authorization": "HOSTED_EXECUTION_APPROVED",
+  "hostedMutationAuthorized": true,
+  "hostedExecutionState": "STOPPED_RETIRED",
+  "hostedChecksPassed": 28,
+  "hostedRunResult": "FAIL",
+  "hostedCertified": false,
+  "gate5": "NOT_STARTED",
+  "source": "User Gate 4 master closure command, 27 September 2026"
+}

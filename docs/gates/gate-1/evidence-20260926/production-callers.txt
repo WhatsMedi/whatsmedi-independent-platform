@@ -1,0 +1,27 @@
+src\whatsmedi\medcaregpt\healthcare-action-handlers.ts:73:export function createHealthcareActionHandlers(
+src\whatsmedi\action-engine\registry.ts:5:export interface HealthcareActionExecutor {
+src\whatsmedi\action-engine\registry.ts:13:  register(executor: HealthcareActionExecutor): void
+src\whatsmedi\action-engine\registry.ts:14:  get(actionType: HealthcareActionType): HealthcareActionExecutor | null
+src\whatsmedi\action-engine\registry.ts:15:  list(): readonly HealthcareActionExecutor[]
+src\whatsmedi\action-engine\registry.ts:23:    HealthcareActionExecutor
+src\whatsmedi\action-engine\registry.ts:26:  register(executor: HealthcareActionExecutor): void {
+src\whatsmedi\action-engine\registry.ts:32:  ): HealthcareActionExecutor | null {
+src\whatsmedi\action-engine\registry.ts:36:  list(): readonly HealthcareActionExecutor[] {
+src\whatsmedi\action-engine\engine.ts:13:export class HealthcareActionEngine {
+src\whatsmedi\agent-runtime\whatsapp-health-information.ts:17:export async function runWhatsMediHealthInformation(params: {
+src\whatsmedi\agent-runtime\whatsapp-health-adapter.ts:3:import { runWhatsMediHealthInformation } from './whatsapp-health-information';
+src\whatsmedi\agent-runtime\whatsapp-health-adapter.ts:7:export async function handleWhatsAppHealthRequest(
+src\whatsmedi\agent-runtime\whatsapp-health-adapter.ts:45:  return runWhatsMediHealthInformation({
+src\whatsmedi\medcaregpt\action-execution.ts:91:export class ActionExecutor {
+src\whatsmedi\medcaregpt\action-orchestrator.ts:7:  ActionExecutor,
+src\whatsmedi\medcaregpt\action-orchestrator.ts:21:export class MedCareActionOrchestrator {
+src\whatsmedi\medcaregpt\action-orchestrator.ts:24:    private readonly executor: ActionExecutor,
+src\app\api\whatsapp\webhook\route.ts:22:import { handleWhatsAppHealthRequest } from '@/whatsmedi/agent-runtime/whatsapp-health-adapter'
+src\app\api\whatsapp\webhook\route.ts:1024:          const healthResult = await handleWhatsAppHealthRequest(
+src\whatsmedi\medcaregpt\gate-1-production-runtime.ts:2:import { ActionExecutor, ActionRegistry } from "./action-execution";
+src\whatsmedi\medcaregpt\gate-1-production-runtime.ts:3:import { MedCareActionOrchestrator } from "./action-orchestrator";
+src\whatsmedi\medcaregpt\gate-1-production-runtime.ts:6:import { createHealthcareActionHandlers } from "./healthcare-action-handlers";
+src\whatsmedi\medcaregpt\gate-1-production-runtime.ts:13:export function createWhatsMediGate1ProductionRuntime() {
+src\whatsmedi\medcaregpt\gate-1-production-runtime.ts:40:  const handlers = createHealthcareActionHandlers(
+src\whatsmedi\medcaregpt\gate-1-production-runtime.ts:81:  const executor = new ActionExecutor(actionRegistry);
+src\whatsmedi\medcaregpt\gate-1-production-runtime.ts:85:  const orchestrator = new MedCareActionOrchestrator(

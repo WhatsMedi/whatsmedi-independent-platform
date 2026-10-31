@@ -1,0 +1,71 @@
+{
+  "date": "2026-09-26",
+  "timezone": "Asia/Calcutta",
+  "branch": "medcaregpt-platform-20260922",
+  "head": "84354f8af1c881dc0c7b1ec492088aa836b1834f",
+  "scope": "uncommitted working tree",
+  "decision": "CLOSED / GREEN (Gate 1 only)",
+  "baseline": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    "tests": {
+      "command": "npm test",
+      "exitCode": 1,
+      "filesPassed": 141,
+      "filesFailed": 4,
+      "testsPassed": 1197,
+      "testsFailed": 5,
+      "testsSkipped": 4
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0
+    }
+  },
+  "final": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "log": "continuation-typecheck.log",
+      "exitCode": 0
+    },
+    "targeted": {
+      "testsPassed": 232,
+      "filesPassed": 42,
+      "exitCode": 0,
+      "command": "npm test -- src/whatsmedi/medcaregpt src/whatsmedi/identity src/whatsmedi/health-context src/whatsmedi/agent-runtime src/whatsmedi/action-engine src/whatsmedi/crm/crm-person-identity-production-e2e.test.ts src/app/api/whatsapp/webhook/route.test.ts",
+      "testsSkipped": 0,
+      "log": "continuation-targeted-final.log"
+    },
+    "tests": {
+      "remainingFailure": "Gate 2 setup: accounts.owner_id missing",
+      "testsSkipped": 4,
+      "command": "npm test",
+      "testsFailed": 0,
+      "log": "continuation-full-tests.log",
+      "filesPassed": 146,
+      "filesFailed": 1,
+      "exitCode": 1,
+      "testsPassed": 1242
+    },
+    "build": {
+      "command": "npm run build",
+      "log": "continuation-build.log",
+      "exitCode": 0
+    }
+  },
+  "changedSourceFiles": [
+    "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-health-adapter.test.ts",
+    "src/whatsmedi/medcaregpt/action-execution.ts",
+    "src/whatsmedi/medcaregpt/action-execution.test.ts",
+    "src/whatsmedi/medcaregpt/action-orchestrator.ts",
+    "src/whatsmedi/medcaregpt/action-orchestrator.test.ts",
+    "src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.ts",
+    "src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.test.ts",
+    "src/whatsmedi/medcaregpt/gate-1-production-e2e.test.ts",
+    "src/whatsmedi/medcaregpt/gate-1-production-real-e2e.test.ts",
+    "src/app/api/whatsapp/webhook/route.test.ts"
+  ]
+}

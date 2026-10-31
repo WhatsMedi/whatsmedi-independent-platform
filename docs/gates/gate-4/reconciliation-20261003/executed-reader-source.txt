@@ -1,0 +1,100 @@
+import { it, expect } from 'vitest';
+import { createClient } from '@supabase/supabase-js';
+import { readFile, writeFile } from 'node:fs/promises';
+import { authorizeAccountAccess } from '../../operations/account-authorization';
+import { patient360WithHealthOS } from '../../health-os/patient360';
+it('reconstructs Gate 4 from a separately authenticated child process', async () => {
+  const root = 'docs/gates/gate-4/hosted-execution/';
+  const m = JSON.parse(await readFile(root + 'manifest.json', 'utf8'));
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  expect(new URL(url).hostname).toBe(m.project + '.supabase.co');
+  expect(process.pid).not.toBe(Number(process.env.GATE4_PARENT_PID));
+  const options = { auth: { persistSession: false, autoRefreshToken: false } };
+  const auth = createClient(
+    url,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    options
+  );
+  const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, options);
+  const login = await auth.auth.signInWithPassword({
+    email: m.actors[0].email,
+    password: process.env.GATE4_SYNTHETIC_PASSWORD!,
+  });
+  if (login.error) throw Error('Independent synthetic login failed');
+  try {
+    const user = await auth.auth.getUser();
+    expect(user.data.user?.id).toBe(m.actors[0].userId);
+    const actor = await authorizeAccountAccess(db, {
+      userId: user.data.user!.id,
+    });
+    const v = await patient360WithHealthOS(db, actor, m.entry.personId);
+    expect(
+      v.healthOS.appointments.some(
+        (a) => a.id === m.firstExecution && a.bookingState === 'pending'
+      )
+    ).toBe(true);
+    expect(
+      v.healthOS.tasks.some(
+        (t) => t.id === m.firstExecution && t.status === 'open'
+      )
+    ).toBe(true);
+    expect(v.healthOS.followUps.some((t) => t.id === m.firstExecution)).toBe(
+      true
+    );
+    expect(
+      v.healthOS.timeline.some(
+        (t) =>
+          t.eventId === m.firstExecution &&
+          t.metadata.providerStatus === 'pending'
+      )
+    ).toBe(true);
+    expect(
+      v.healthOS.nextActions.some(
+        (t) => t.entityId === m.firstExecution && t.kind === 'follow_up_due'
+      )
+    ).toBe(true);
+    expect(v.journeys.some((j) => j.id === m.entry.journeyId)).toBe(true);
+    const execution = await db
+      .from('whatsmedi_action_executions')
+      .select('status,result,correlation_id')
+      .eq('account_id', actor.accountId)
+      .eq('id', m.firstExecution)
+      .single();
+    expect(execution.error).toBeNull();
+    expect(execution.data?.status).toBe('completed');
+    expect(execution.data?.result.data.status).toBe('pending');
+    const audit = await db
+      .from('whatsmedi_ai_audit')
+      .select('id,metadata')
+      .eq('account_id', actor.accountId)
+      .eq('correlation_id', execution.data!.correlation_id)
+      .eq('action', 'healthcare.action.finished')
+      .single();
+    expect(audit.error).toBeNull();
+    expect(audit.data?.metadata.executionId).toBe(m.firstExecution);
+    await writeFile(
+      root + 'independent-readback.json',
+      JSON.stringify(
+        {
+          status: 'PASS',
+          pid: process.pid,
+          independentAuthenticatedSession: true,
+          executionId: m.firstExecution,
+          personId: m.entry.personId,
+          appointment: 'pending',
+          task: 'open',
+          followUp: true,
+          timeline: true,
+          nextAction: 'follow_up_due',
+          journeyContext: true,
+          persistedExecutionResult: true,
+          correlatedAudit: true,
+        },
+        null,
+        2
+      )
+    );
+  } finally {
+    await auth.auth.signOut({ scope: 'local' });
+  }
+});

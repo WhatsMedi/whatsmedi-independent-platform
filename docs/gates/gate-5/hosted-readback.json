@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-10-04T14:43:07.9823006Z",
+  "projectRef": "tyaittqixrzufrqbppqb",
+  "run": "gate5-synth-c8cc6960be",
+  "source": "Supabase Management API read-only query",
+  "migrationCount": 53,
+  "latestMigration": "20261003120000",
+  "configRemaining": 0,
+  "messagesRemaining": 0,
+  "bookingConsentStatus": "revoked",
+  "coordinationConsentStatus": "revoked",
+  "providerInactive": true,
+  "serviceInactive": true,
+  "actors": [
+    {
+      "userId": "00b20ee0-2dc2-431d-b141-a54559d1273b",
+      "role": "viewer",
+      "banned": true,
+      "sessions": 0,
+      "refreshTokens": 0
+    },
+    {
+      "userId": "7dbf2ad9-ede1-4819-80da-bf9c568653ed",
+      "role": "viewer",
+      "banned": true,
+      "sessions": 0,
+      "refreshTokens": 0
+    },
+    {
+      "userId": "43f086b0-7349-4b50-851f-60624b971f86",
+      "role": "viewer",
+      "banned": true,
+      "sessions": 0,
+      "refreshTokens": 0
+    }
+  ],
+  "execution": {
+    "id": "5c866d3c-ace8-4569-836a-0f3e0f7efee6",
+    "status": "completed"
+  },
+  "providerRequest": {
+    "id": "5c866d3c-ace8-4569-836a-0f3e0f7efee6",
+    "state": "completed"
+  },
+  "retainedProviderEventCount": 4,
+  "status": "PASS"
+}

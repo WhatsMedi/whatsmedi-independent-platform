@@ -1,0 +1,26 @@
+ AGENTS.md                                          |   6 +-
+ next.config.ts                                     |  18 +
+ package-lock.json                                  |  17 +-
+ package.json                                       |   1 +
+ src/app/(auth)/login/page.tsx                      |  66 +--
+ src/app/api/whatsapp/webhook/route.test.ts         |  13 +-
+ src/app/api/whatsapp/webhook/route.ts              |  25 +-
+ src/app/provider/page.tsx                          | 473 ++-------------------
+ src/app/provider/patients/[personId]/page.tsx      | 413 +++++++-----------
+ src/app/provider/patients/page.tsx                 | 175 ++------
+ src/app/provider/services/page.tsx                 | 181 +++-----
+ src/components/contacts/contact-detail-view.tsx    |  51 ++-
+ src/lib/api-keys/scopes.ts                         |   4 +
+ src/whatsmedi/agent-runtime/agents/appointment.ts  |   4 +-
+ .../agent-runtime/whatsapp-health-adapter.test.ts  |  51 ++-
+ .../agent-runtime/whatsapp-health-adapter.ts       |  80 +++-
+ src/whatsmedi/identity/repository.ts               |  20 +-
+ src/whatsmedi/identity/supabase-repository.ts      |  23 +-
+ src/whatsmedi/medcaregpt/action-execution.test.ts  | 204 ++++++---
+ src/whatsmedi/medcaregpt/action-execution.ts       | 116 +++--
+ .../medcaregpt/action-orchestrator.test.ts         | 152 ++++---
+ src/whatsmedi/medcaregpt/action-orchestrator.ts    |  35 +-
+ .../medcaregpt/healthcare-action-handlers.test.ts  |  22 +-
+ .../medcaregpt/healthcare-action-handlers.ts       |  27 +-
+ vitest.config.ts                                   |  44 +-
+ 25 files changed, 973 insertions(+), 1248 deletions(-)

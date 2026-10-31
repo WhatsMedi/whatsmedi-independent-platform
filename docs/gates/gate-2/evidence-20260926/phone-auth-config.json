@@ -1,0 +1,26 @@
+[
+  {
+    "setting": "auth.sms.enable_confirmations",
+    "remote": false
+  },
+  {
+    "setting": "auth.sms.enable_signup",
+    "remote": false
+  },
+  {
+    "setting": "auth.sms.max_frequency",
+    "remote": "5s"
+  },
+  {
+    "setting": "auth.sms.otp_expiry",
+    "remote": 60
+  },
+  {
+    "setting": "auth.sms.otp_length",
+    "remote": 6
+  },
+  {
+    "setting": "auth.sms.twilio.enabled",
+    "remote": true
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-10-03T11:00:05.915703+00:00",
+  "actors": [
+    {
+      "id": "37924eb6-15d5-446f-8532-2c2338b98f21",
+      "role": "viewer",
+      "banned": true,
+      "sessions": 0,
+      "run_owned": true,
+      "refresh_tokens": 0
+    },
+    {
+      "id": "5bed9bf2-a503-4820-ba8c-82172b7dda45",
+      "role": "viewer",
+      "banned": true,
+      "sessions": 0,
+      "run_owned": true,
+      "refresh_tokens": 0
+    }
+  ],
+  "disposableMessagesRemaining": 0,
+  "disposableConfigRemaining": 0,
+  "activeConsents": 0,
+  "activeProviders": 0,
+  "activeServices": 0,
+  "immutableExecutionsUnchanged": true,
+  "immutableEventsUnchanged": true,
+  "initialHistoryPreserved": true,
+  "retainedDifferences": [],
+  "unrelatedTables": 77,
+  "unrelatedDifferences": [],
+  "schemaDifferences": [],
+  "historyUnchanged": true,
+  "migrationCount": 1,
+  "status": "PASS"
+}

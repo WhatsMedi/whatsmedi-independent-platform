@@ -1,0 +1,16 @@
+{
+  "metadataRows": 1773,
+  "existingPharmacyObjects": [],
+  "unsafeLegacyChildren": [],
+  "unsafeCoreTables": [],
+  "migrationCount": 60,
+  "existingPharmacyHistory": [],
+  "privateBucket": [],
+  "backup": {
+    "pitrEnabled": false,
+    "walgEnabled": true,
+    "physicalBackupMetadataPresent": true,
+    "backups": []
+  },
+  "productionMutations": 0
+}

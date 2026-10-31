@@ -1,0 +1,48 @@
+import type { PersonId } from '../identity/types'
+import type {
+  HealthOSAppointment,
+  HealthOSCommand,
+  HealthOSConsent,
+  HealthOSEvent,
+  HealthOSFact,
+  HealthOSFollowUp,
+  HealthOSJourney,
+  HealthOSOutcome,
+  HealthOSTask,
+} from './types'
+
+export interface HealthOSBoundary {
+  membership: 'active' | 'inactive' | null
+  person: { id: PersonId; displayName: string | null } | null
+  consent: HealthOSConsent[]
+}
+
+export interface HealthOSBody {
+  conditions: HealthOSFact[]
+  medications: HealthOSFact[]
+  allergies: HealthOSFact[]
+  observations: HealthOSFact[]
+  reports: HealthOSFact[]
+  encounters: HealthOSFact[]
+  appointments: HealthOSAppointment[]
+  journeys: HealthOSJourney[]
+  tasks: HealthOSTask[]
+  followUps: HealthOSFollowUp[]
+  outcomes: HealthOSOutcome[]
+  timeline: HealthOSEvent[]
+}
+
+export interface HealthOSRepository {
+  boundary(accountId: string, personId: PersonId): Promise<HealthOSBoundary>
+  body(accountId: string, personId: PersonId): Promise<HealthOSBody>
+  findIngest(
+    accountId: string,
+    personId: PersonId,
+    ingestKey: string
+  ): Promise<HealthOSEvent | null>
+  commit(
+    accountId: string,
+    actorId: string,
+    command: HealthOSCommand
+  ): Promise<HealthOSEvent>
+}

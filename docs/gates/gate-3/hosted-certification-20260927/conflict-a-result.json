@@ -1,0 +1,32 @@
+{
+  "backend_pid": 1012833,
+  "result": {
+    "event": {
+      "id": "2a8042e3-51bd-4c80-a8d5-bed3ae2efdc5",
+      "title": "recorded",
+      "source": "self_reported",
+      "metadata": {
+        "gate": "3",
+        "status": "active",
+        "ingestKey": "g3:320fd2b0-3786-435d-8e10-7051481f2941:fff8df3f-5833-4686-8890-48041de3d187",
+        "relatedId": "2d1cfd87-04ce-483d-9005-676c083584a0",
+        "displayText": "SYNTHETIC conflict",
+        "priorStatus": null,
+        "relatedType": "condition",
+        "correlationId": "g3:320fd2b0-3786-435d-8e10-7051481f2941:fff8df3f-5833-4686-8890-48041de3d187"
+      },
+      "person_id": "c5ff592e-0ff9-4623-b59b-6bdc9025133a",
+      "account_id": "a9eaaac4-0fb7-4097-8c8f-ad12cf4d8783",
+      "created_at": "2026-09-27T13:13:03.406202+05:30",
+      "event_type": "healthos.recorded",
+      "updated_at": "2026-09-27T13:13:03.406202+05:30",
+      "description": null,
+      "occurred_at": "2026-09-27T13:13:01.24+05:30",
+      "recorded_at": "2026-09-27T13:13:03.406202+05:30",
+      "recorded_by": "52ce074b-5c3d-4c94-91f3-d56aef256822",
+      "source_reference": "healthos:g3:320fd2b0-3786-435d-8e10-7051481f2941:fff8df3f-5833-4686-8890-48041de3d187",
+      "verification_status": "unverified"
+    },
+    "replayed": false
+  }
+}

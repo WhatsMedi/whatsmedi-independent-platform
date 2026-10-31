@@ -1,0 +1,76 @@
+{
+  "maxMessages": 50,
+  "createdResources": [],
+  "actors": [
+    {
+      "phone": "12025550188",
+      "email": "gate4-20260927-provider@example.invalid",
+      "userId": "37924eb6-15d5-446f-8532-2c2338b98f21",
+      "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f"
+    },
+    {
+      "phone": "12025550190",
+      "email": "gate4-20260927-outsider@example.invalid",
+      "userId": "5bed9bf2-a503-4820-ba8c-82172b7dda45",
+      "accountId": "505f9ccb-0cfd-44af-b391-169b05faaf09"
+    }
+  ],
+  "run": "gate4-20260927",
+  "project": "tyaittqixrzufrqbppqb",
+  "patientPhone": "12025550189",
+  "maxExecutions": 20,
+  "authorized": true,
+  "state": "CERTIFIED_RETIRED",
+  "provision": {
+    "clinicId": "7797c3f9-9efd-4723-a0ad-00537d765aca",
+    "personId": "6de44e4b-fd87-4674-9645-fa9938ad18b0",
+    "accountId": "872c3961-9ea5-4f28-b9a6-21e52965218f",
+    "providerId": "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+    "professionalVerification": "not_verified"
+  },
+  "service": {
+    "serviceId": "9fa1ec73-14e0-448c-b925-e73559ae00f2"
+  },
+  "entry": {
+    "state": "CREATED",
+    "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+    "contactId": "98cb5930-5d48-4046-974e-07ac01812102",
+    "journeyId": "b0e952ef-3676-4a56-bbde-09ecf8bab524",
+    "conversationId": "86c0347c-8010-40e0-b54e-be644b457f46"
+  },
+  "patientConsent": "9fd51449-8b0a-4296-a159-587dae34b978",
+  "providerConsent": {
+    "status": "active",
+    "authorizationId": "4f8fccde-4b77-4bf2-b6b7-e92b1327aa73"
+  },
+  "configId": "ec09cfb0-d1b6-4e48-a33a-4a2bc181dcdc",
+  "messages": [
+    "302cecb5-96be-4aee-8486-8b2b83c52626",
+    "b5a0196a-dd32-43e3-bb22-44822f9f69e2",
+    "65ff91ee-bf0d-40ee-9901-695d8c7d92b8",
+    "051ad9c8-f941-4252-a6e6-7e31e637eabe",
+    "c4b60696-c59d-4983-88b4-3abb7cb5fe65",
+    "cb4129b1-e5ce-4e55-8f0d-b6d4b23b877b",
+    "59c559de-291d-4bbe-9ba3-8d21aaf0a73d",
+    "563ea69a-2620-493e-8694-aee2fb777255",
+    "8d30250c-c97d-48f6-842d-af990afd23ea",
+    "02bf0c99-ff16-45d6-ace5-a1f4eda295d4",
+    "589dc2b1-7882-40ff-940c-04030de70eab",
+    "0b254abd-d5f9-4a71-b968-a331e7292075",
+    "488033cd-a8f1-450b-bfb2-c64e9b2b405d",
+    "04df7bef-1e43-4734-882b-07e2a14ec403",
+    "5ccc039d-fdb8-416b-b4ee-8cdda49c870e"
+  ],
+  "executions": [
+    "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+    "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+    "52d3d3bb-4cf5-4dff-a652-4c858d75f8ed"
+  ],
+  "firstExecution": "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+  "createdPersonIds": [
+    "6de44e4b-fd87-4674-9645-fa9938ad18b0",
+    "0104f30f-903a-476c-ae58-cfad0d445ab0"
+  ],
+  "failureExecution": "52d3d3bb-4cf5-4dff-a652-4c858d75f8ed",
+  "cleanupVerification": "docs/gates/gate-4/reconciliation-20261003/cleanup-verification.json"
+}

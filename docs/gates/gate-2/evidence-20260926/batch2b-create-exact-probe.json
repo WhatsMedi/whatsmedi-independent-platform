@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-09-26T13:27:39.030Z",
+  "created": true,
+  "userId": "f61bd952-a8ce-451f-93a2-22eeee770231",
+  "error": null,
+  "cleanup": [
+    {
+      "step": "profile",
+      "error": null
+    },
+    {
+      "step": "account",
+      "error": null
+    },
+    {
+      "step": "user",
+      "error": null
+    }
+  ],
+  "probeCleanup": [
+    {
+      "step": "profile",
+      "error": null
+    },
+    {
+      "step": "account",
+      "error": null
+    },
+    {
+      "step": "user",
+      "error": null
+    }
+  ]
+}

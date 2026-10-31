@@ -1,0 +1,8 @@
+{
+  "unrelatedTablesCompared": 77,
+  "unrelatedDifferences": [],
+  "plannedDeletions": 25,
+  "allPlannedDeletionsAbsent": true,
+  "retainedRows": 189,
+  "allRetainedKeysPresent": true
+}

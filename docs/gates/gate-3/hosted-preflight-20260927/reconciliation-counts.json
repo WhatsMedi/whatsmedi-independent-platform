@@ -1,0 +1,11 @@
+{
+  "inspected_at": "2026-09-27 07:14:06.128959+00",
+  "effective_user": "supabase_read_only_user",
+  "read_only": "on",
+  "existing_journeys": 0,
+  "existing_journey_steps": 0,
+  "existing_gate3_tagged_events": 0,
+  "permission_dependency": "whatsmedi_require_permission(uuid,uuid,text)",
+  "patient360_dependency": "whatsmedi_patient_360(uuid,uuid,uuid)",
+  "operational_dependency": "whatsmedi_operate(uuid,uuid,text,text,jsonb)"
+}

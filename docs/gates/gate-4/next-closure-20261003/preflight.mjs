@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const root='docs/gates/gate-4/';
+const read=p=>JSON.parse(readFileSync(root+p,'utf8').replace(/^\uFEFF/,''));
+const norm=x=>Array.isArray(x)?x.map(norm).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,norm(x[k])])):x;
+const eq=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b));
+const old=read('reconciliation-20261003/after-cleanup/schema.json').preflight;
+const fresh=read('next-closure-20261003/preflight/schema.json').preflight;
+const schemaDifferences=Object.keys(old).filter(k=>!['captured_at','effective_user','read_only'].includes(k)&&!eq(old[k],fresh[k]));
+const history=read('next-closure-20261003/preflight/history.json').preflight.history;
+const state=read('next-closure-20261003/preflight/current-state.json').state;
+const report={schemaDifferences,historyCount:history.length,historyUnchanged:eq(history,read('reconciliation-20261003/after-cleanup/history.json').preflight.history),fingerprintsUnchanged:eq(read('next-closure-20261003/preflight/fingerprints.json'),read('reconciliation-20261003/after-cleanup/fingerprints.json')),retired:state.actors.length===2&&state.actors.every(a=>a.banned&&a.run_owned&&a.role==='viewer'&&a.sessions===0&&a.refresh_tokens===0),migrationCount:state.migration_count,immutableStateUnchanged:eq(state.executions,read('reconciliation-20261003/after-cleanup/current-state.json').state.executions)&&eq(state.events,read('reconciliation-20261003/after-cleanup/current-state.json').state.events)};
+if(schemaDifferences.length||!report.historyUnchanged||!report.fingerprintsUnchanged||!report.retired||report.migrationCount!==1||!report.immutableStateUnchanged)throw Error('Preflight mismatch');
+writeFileSync(root+'next-closure-20261003/resume-preflight.json',JSON.stringify(report,null,2));
+console.log(report);

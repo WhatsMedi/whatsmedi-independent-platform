@@ -1,0 +1,16 @@
+{
+  "stage": "120000",
+  "verifiedAt": "2026-09-26T10:24:01.321Z",
+  "result": "PASS",
+  "newTables": 14,
+  "expectedFunctions": [
+    "whatsmedi_require_operator",
+    "whatsmedi_require_consent",
+    "whatsmedi_operate",
+    "whatsmedi_patient_360"
+  ],
+  "existingTablesColumnsConstraintsPoliciesFunctionsPreserved": true,
+  "gate1HashesUnchanged": true,
+  "rlsEnabledClientGrantsRevoked": true,
+  "migrationHistoryUnchanged": true
+}

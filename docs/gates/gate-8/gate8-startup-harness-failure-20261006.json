@@ -1,0 +1,22 @@
+{
+  "releaseCommit": "471c76f0161c5d0afc83811c7f1a61c59baac2e0",
+  "scope": "GATE8_LOCAL_REAL_AUTH_GOVERNED_CARE_REQUEST",
+  "productionWrites": 0,
+  "realTransactions": 0,
+  "realPatientDataCreated": 0,
+  "transport": "MOCKED_NOT_SENT",
+  "checks": [],
+  "stages": [],
+  "externalFulfilment": "NOT_EXECUTED; synthetic staff evidence is not real fulfilment",
+  "founderInterventions": "NOT_MEASURED_REAL_WORLD",
+  "startupHttpStatus": 500,
+  "startupLogMarkers": [],
+  "status": "FAIL",
+  "failure": {
+    "phase": "LOCAL_SERVER_START",
+    "type": "AssertionError",
+    "message": "Targeted Golden Loop assertion failed; secrets and response bodies withheld"
+  },
+  "serverCleanup": "UNCONFIRMED",
+  "durationMs": 21148
+}

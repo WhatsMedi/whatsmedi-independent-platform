@@ -1,0 +1,11 @@
+A9A4921517D5C6B470B1BAC60BBC5D2D292D8D428D428669D3665EA99B40FB1A  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\agent-runtime\whatsapp-health-adapter.ts
+C47BF4B622DAAFC521BD438C1EE964F8DE89ED65F0AC83F78DF6C9F12FC44344  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\agent-runtime\whatsapp-health-adapter.test.ts
+2509745454F50DFB018E6BF1A2CED29F47E81EA0076E490858F0537E2BB3EFB1  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\action-execution.ts
+8790001809E3BCF3B0D90D8BFB409BE69141C8D8189AE0287FBEE56AB2B090A2  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\action-execution.test.ts
+C393E335AA8E0D7643C1573268A3B9BAD33C9C91DBD3BA17D438AF0CC4B2776F  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\action-orchestrator.ts
+03A42A89CD5E71CA9E7127616CC271616CE337411558AEDD9C1090CCB9C3B535  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\action-orchestrator.test.ts
+02C4E472CA83338B2E615898EF7FD3C567E89D24FB67811ADC8FC4F47A6A9116  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\whatsmedi-crm-appointment-adapter.ts
+9283333BC846396EAF1AB41FC5EBA7A995BFEFEA44A28690222E9F3435CC37C0  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\whatsmedi-crm-appointment-adapter.test.ts
+231FDE65315CDCED227549A7F73A31C313A9146AC0799A1D4D04C16AC9BD0169  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\gate-1-production-e2e.test.ts
+278F90B81EDF1916F95C6DD87DD8DA6CB865CA8803FDF838E4DE8FF2A99A2301  C:\Users\pc\WhatsMedi\wacrm\src\whatsmedi\medcaregpt\gate-1-production-real-e2e.test.ts
+C28365FD3B274B021E60576F90766CCB551A340DFA43236E934655493125122D  C:\Users\pc\WhatsMedi\wacrm\src\app\api\whatsapp\webhook\route.test.ts

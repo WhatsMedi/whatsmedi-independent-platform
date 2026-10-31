@@ -1,0 +1,711 @@
+{
+  "base": "471c76f0161c5d0afc83811c7f1a61c59baac2e0",
+  "governance": "53100335aea827beaeb43cdfe082c7b2d42af131",
+  "remediationSource": "86d780727d4f652b1c8c08569cb362185f8627e5",
+  "reviewScope": "Universal contracts/composition plus explicit bridge allowlist; no merges, no broad dirty-tree copy",
+  "excluded": [
+    "Pharmacy programme conflicting table definitions",
+    "Old bridge migrations with namespace collision",
+    "Environment/secrets",
+    "Standalone Pharmacy storefront/order engine; canonical provider UI dependency closure included separately",
+    "Historical gate evidence edits"
+  ],
+  "records": [
+    {
+      "path": "src/whatsmedi/health-os/health-os.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "61ed84001d3ab95d6a013f0019ddd66a27670b70432ea8fb86f430b0cf6602b2"
+    },
+    {
+      "path": "src/whatsmedi/health-os/next-action.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "d4c0fa7d1d6037c9c19f28956b9535a20ff6c30929654b47e4a884562c702d90"
+    },
+    {
+      "path": "src/whatsmedi/health-os/order.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "a979241be861f739e0cdf864ba48491576b024224d6e0818878f9663e3c963df"
+    },
+    {
+      "path": "src/whatsmedi/health-os/patient360.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "122d0af913a0733b2ecf88a6100f0d04c9d061ca172422188b369ff9d9240feb"
+    },
+    {
+      "path": "src/whatsmedi/health-os/repository.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "9e4979e7a8fa5bb96aabde4b36fe179319821ecd5ac2e0af32f126d326ae4402"
+    },
+    {
+      "path": "src/whatsmedi/health-os/service.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "0d5a234f1e8cc8ee8e5626aaec3710f6219d9d19bc0af25f84ac2812dc683825"
+    },
+    {
+      "path": "src/whatsmedi/health-os/supabase-repository.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "41896d81382787455cda62a04760f6bf6322c6324e1c03006944466d191e52e0"
+    },
+    {
+      "path": "src/whatsmedi/health-os/testing/runtime.config.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "0cb037380f823fda7df2baf3743ebb15eb53bd74ca9b6fc5ee807200ba62ee66"
+    },
+    {
+      "path": "src/whatsmedi/health-os/types.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "9f4a9a2dea0931beb58e05e225ae84a8284f782c9c2e29cdf56fe69dbf273e2b"
+    },
+    {
+      "path": "src/whatsmedi/health-os/validation.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "e3e0768ac04e1c0fda1816c8ccb195214facd0bce91c12d41396dc24e333a331"
+    },
+    {
+      "path": "src/whatsmedi/marketplace/service.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "eea2cd9105ba68ba8387bc7936fc78ab83b9e3cc448a1761ac7b8734b822ac66"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/gate5.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "98ea1158dc64c9c4f6bce0abc6428c0b39e380f2a43060a3281b257991fc335d"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/service.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "47684a495db5fb679c902abc05b496717fe520f62e9cbffcd8268bf40070e2b0"
+    },
+    {
+      "path": "src/whatsmedi/operations/auth.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "a14163823905b9fd46bf953815fc8baa41e66bd380afdcfdea50c895c1b04721"
+    },
+    {
+      "path": "src/whatsmedi/operations/batch2b-outcome-readback.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "a99be148546594b32dc0bba45d1b8c89b80bdaad2a01426a7627dbb001215ba5"
+    },
+    {
+      "path": "src/whatsmedi/operations/batch2c-provider-activation.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "95a71bb0fd1511a41a22487013023e44c0525f12196df2339cdf9e55c5fc0b62"
+    },
+    {
+      "path": "src/whatsmedi/operations/batch2d-integration.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "43e7fb8dfa4c086ec1c4b906a48f9bb16687c4ea81a27b712cebf8819b563234"
+    },
+    {
+      "path": "src/whatsmedi/operations/communication.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "b626e09ba06b8d71325ffc91f096b4d57bd03cdc2b899d6c896cea962f46c456"
+    },
+    {
+      "path": "src/whatsmedi/operations/journey-foundation.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "e56da2b2be2ad38bdaa71be88750dee9b1f04253a31bc94959184a2be1b509a4"
+    },
+    {
+      "path": "src/whatsmedi/operations/journey-state.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "8f2caece2339742c387af119b3e0b94a61228158e484bd0116adb6a88c617d05"
+    },
+    {
+      "path": "src/whatsmedi/operations/legacy-route.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "cf2a3d2187a8400d32455457e5bcc3e6be783d0ebd27b0e118d1e46b80d7f5e9"
+    },
+    {
+      "path": "src/whatsmedi/operations/live-spines.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "5a5afd2cd2a0b7bdab64f092feaec57158536d949848f0a95eb4cf13bc6e1b80"
+    },
+    {
+      "path": "src/whatsmedi/operations/routes.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "fd71532f103281ca0733e1b617f9762190310cb480f2fe88cbea81c71e984146"
+    },
+    {
+      "path": "src/whatsmedi/operations/service.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "477d66adf0217209f7d3aec4dc98c04218b4f6f3cfda106518c64295ef2891f3"
+    },
+    {
+      "path": "src/whatsmedi/operations/spines.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "67ed83959ff182aa953e4fad15db8d6062c6937ff562ffcb2d345be313fd6f94"
+    },
+    {
+      "path": "src/whatsmedi/operations/testing/b2b-network-guard.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "b0af6aa893e33f5648ac4f84d9a68b382e50aefccdc9d44d0914840bdcb5e69d"
+    },
+    {
+      "path": "src/whatsmedi/operations/testing/database.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "b9f64cf26b9d100188db9e536a8f663549758d05f2662412afc2fc2378abc332"
+    },
+    {
+      "path": "src/whatsmedi/operations/testing/gate7-capacity-recovery.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "9567cdeb8963f88688906062dcc023500f3fcef8001cb9351705d103b8682e20"
+    },
+    {
+      "path": "src/whatsmedi/operations/testing/production-target-guard.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "8341dc440a21cc557c5b295d77df4211ae78572959ab9aadf6c1e52d361819e4"
+    },
+    {
+      "path": "src/whatsmedi/operations/testing/production-target-guard.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "c951c1b005f8ad4daf79fcf327f57ae03c5bc54bc923e2c9a7e810c6f411af3c"
+    },
+    {
+      "path": "src/whatsmedi/build-control/evidence.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "e25ab38333ed2039851d5b1d85beba598dc1b9ffd4e4c5dfb4059a11a44409a8"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate1-evidence-hashes.json",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "39b83b1a65ba296d5a90f1eb3942ab9e0200580a72304c045f8a00c357ddc81a"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate3-closure.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "148cb3e9d99bec2fe49b8ee5b3092dc539a91bfd70f21943db8c7a9da7ba55b2"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate3-closure.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7cd5df15c8d9d94813d43817db877fbd1e2fd544b32fedeead62a6f02e9f4faa"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate4-closure.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "120bf4403f361b72476c640221ba2dfa54e1effbbcf799e8a2d42f74f1b3e220"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate4-closure.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "8c75a7cd4196b527a48fe252783e86c4d2b509c9fbe45ea1190ab07f1132d847"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate4-progress.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7e89ceaf573a98a048d8adf548a0e732e02582ad75c8e6ad38066a6adf614b08"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate5-progress.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "54863f18377e4ff06b9f48ceb854d9d2ce2b57a00c5a86364f22a808cdb27bb2"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate6-hosted.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "5e8983388318b106a38ad278a807dba23a7e75d95296955d6cd63fbc0d1d41f7"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate6.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "3568c8c542e09a3384b59def75147c2867f6824e9cbe566b4f77914f22582a01"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gates.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "53a16d388a92c8c082991f3318910f63ce9dd9567c793f42676be3df8abf9122"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gates.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "bf94cba4ca2890a980cd0b11d5998de55278831210f124aac7792eb3da385d94"
+    },
+    {
+      "path": "src/whatsmedi/build-control/historical-closures.json",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "3f1169b0361d1339cc36ad63098604b31c24f419350bce8e61e05700e5f082c2"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/action-catalog.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "fc12327fb8fcdb82eb4d156247f36cfc961bc6ce6590708fcf8dbb1342d454ea"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/action-catalog.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "09b8bbd8d14fd23ff30deaddb7a97c4de856bc2f2ad8973c64fa6f8586485b2b"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/action-execution.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "8790001809e3bcf3b0d90d8bfb409be69141c8d8189ae0287fbee56ab2b090a2"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/action-execution.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "3f185335740a44d6664be54f99a147b114caef73e33062d6f38d139b7233360d"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/action-orchestrator.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "03a42a89cd5e71ca9e7127616cc271616ce337411558aedd9c1090ccb9c3b535"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/action-orchestrator.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "c393e335aa8e0d7643c1573268a3b9bad33c9c91dbd3ba17d438af0cc4b2776f"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/control-plane.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "8d1eb966e3f7110b30ee73fdc9029a0cb7ec91cc1d1c0036012177638c6e82d6"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/factory.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "b8da658977ce763b71aebabb7975e5c8fe1de8cd08ec71836ea7c35a3eb311fd"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate-1-production-e2e.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "fcc168fcc6dfdcfb6a20522b56f5ea72c987f3ee342ea8f5c3d6b38f0b79c57f"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate-1-production-live-e2e.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "8085807a03bce3711ebc8291e0f6c80213110cc0576d14f426e940e1db96cee8"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate-1-production-real-e2e.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "bbd6faa60a844ff09417e0cd2b054e8a0a6601104e5a52b2bc345b41b262cdb9"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate-1-production-runtime.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "2d58db14ab7b1b9ca470123e2dfb2fa05fbe87e4f3a8a11e1f27a367eadbc5a4"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate4-e2e.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "fccd1e037da020d44833c61bea4dadf1fea544989d8e7c7c91537caa58146daa"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate4-next-readback.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "1c7a186cb8cac89e30be16ca5d755ed6ef0567b0ca219b150c763cbcc6b8b319"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate4-runtime.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "1b748d4be7df17f9eb3d84b850c4a15397697aa95d4fa9a3a59c68ad9ed0d831"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate4-signed-inbound.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7d00da5a4568bfdf8a388430bca438e3c0579b0ac6c9ef8208addb1c4b42a05c"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate5-next-readback.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "3da365e014d244cbeb0f33eab6b137315fdc56de57a178b7f347a191659ca870"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate5-runtime.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "019ea8f654a1ca0a114dddbf7ab747e7c738a8a8a85f989fa34c2f8175ed51b2"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/healthcare-action-handlers.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "de4515078b4c0352c060ddf9830d9fe1439e2d616e3de44221857da6f59a953a"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/healthcare-action-handlers.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "6eceaa0b25b2ed7f0f6f9901fcacc4599ea8e8776ee5d15fd45f157abfa990d0"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/healthcare-adapters.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "6fe5c4a356b21f3b639862605025f4ba405d97b58ef38a7e547a028d9b0421c3"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/healthcare-adapters.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "0a14ad408e59f919fc847b4386c475eab372c8acb82aafb3b164be80002ce777"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/next.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "2f25402987bedc7b1d212b400bae10de8c0677a8d10f9fd15c71990e3b701c30"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/next.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "c8a35fc320f61c1e200b668deaa833bd082b2d25b847d278216766dfd312a185"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/orchestrator.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "df851279e7f30041cf8b1894425126e95f40eaf0f4e5d77b0c97082049d0e95f"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/registry.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "694cc5daefd7e329fce4f1b5cd54e1cef0d78acb650ac45564d79194661dc510"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/routing-types.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "efc7cdc24b135d189a081e23163f93070fdc12d4b2c987bca88f1ac0d3181c15"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/routing.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "a5c400197d20b4a63e83e7dbbeb5689153ca260c9e473726bf7d7fcd27780b06"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/testing/action-database.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "f090712bc1896a1074b8e8f8c803b44d2874f26677e8a96a9e5c79da79ba28a2"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/types.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "46615af46749b7d948af6c024e54622a85b66c443651daff4fffccb4d75cc912"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "9283333bc846396eaf1ab41fc5eba7a995bfefea44a28690222e9f3435cc37c0"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "d96a8dc7bc98e815dfef2c35124fbee7396a8a3802f7b94d6463a9050ebac1d7"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsmedi-health-context-adapter.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "fffddb92c30eb18bea1beec8f454cedcb6d520ee5df080d83d890398b6b1e041"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsmedi-health-context-adapter.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "1aa916f4f34ba827a5369c15aae29d099c2cb8c11b7cf2389cbaa6be270cebbc"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsmedi-identity-adapter.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "4b0f5fcfe07e8d68e633618670fe39a3304cbfc843e073cf04194e2a7c074215"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsmedi-identity-adapter.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "100e6bdfac143604e6d56c46b3c234a079a79ddfc4605d04fba8c06a7fb77bdd"
+    },
+    {
+      "path": "src/whatsmedi/identity/repository.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "2aa93647a1322fded46392cb7913c799a12019046368d37e0bdc8ee6748de839"
+    },
+    {
+      "path": "src/whatsmedi/identity/service.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "53424199619ba724b181e4f545ea99ea92ef1338caab7537b24d60bb1514e370"
+    },
+    {
+      "path": "src/whatsmedi/identity/service.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "c02565db44a8e71baaffe6966c8676d0366a3daf144af1c2d7682def3b8b06b8"
+    },
+    {
+      "path": "src/whatsmedi/identity/supabase-repository.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "ab47dad7b65cbd42ffc3a400a55797ba65105001bf01fd5ad278b9d52757310f"
+    },
+    {
+      "path": "src/whatsmedi/identity/supabase-repository.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "f5d1811d6061f58a6cd1233466f50f3653fb38dad869bb22586df345b77067cf"
+    },
+    {
+      "path": "src/whatsmedi/identity/types.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "85a1d665b0c85b944fc8b7f82c725a6a2f9ef09648a0b1ed058c48c2d0b6b1c1"
+    },
+    {
+      "path": "src/whatsmedi/identity/wacrm-adapter.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "ec7040e17c9e5f7ddaddc9984f0e82777247a2f6e19c5c1ce98411605cbb38df"
+    },
+    {
+      "path": "src/whatsmedi/identity/wacrm-adapter.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "3af71f51b4a4b1bce5e441bd158de4bd9d6be0b9f5bac28b80eedee5aeed87ff"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/agents/appointment.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "f725d068f9cfa6b5d139016123c2c4d21795de91f86a98e6ac46bb515f33ea43"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/agents/care-coordination.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "efc36c81de6863bda83d468201db47d79b1daa174903f877864a93376db5e4ae"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/agents/follow-up.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "1216c9853a416b2530da9824068fdcb734d260663651eb27460a693b849a7f7f"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/agents/health-information.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "3dcb94cd5f3501ab47cb034a43ec91448d49539ed5d060d156e889ff09488ded"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/agents/patient-support.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "c614f101186f75d55ba9d2b5f3b8cdbc18a3d9ec68eff2684dc99bd3d72f344c"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/agents/workforce.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "94dcdbfa2c7f53f38caf7068709115b61eca069735784c1a20d3bfecaed12261"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/agents/workforce.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "85f8b24be5790a3e5b9be0e0f84aad8cb2252df1a5110a86806a3501917ed1fb"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/audit.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "961e61b5d471cb4d8a14b66a57becddd5854b73d9778ad9cf169655d90e12caf"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/audit.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "1aa7cbf50214de7c22c627071904c6a03f66d230d7c91ece431e552387589c5d"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/capability-gate.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "30ca250ee4fd1566eeaa5fe3243c79c7147148fbab25c81a66fd0d43932b79d8"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/capability-gate.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "4198336016816e808ea3edfce173dd6cb591ee09404a7bb73d659e5683078194"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-context-requirement.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7b97c7955b53d85845f50aff4f06cdd246396a94f6a4256ce577c2bf01c91ce9"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-context-requirement.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "dba115afe3f99cd8b419c79a5099c5eeed1e0a391d41504c46aa56de71df929f"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-agent.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "9550df4250255dbe4e15c365fde35ef910f293d5da0e67419cb63310c8114d78"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-executor.clinical-ai.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "964bf62f59e43be2500fcbe4465efe41ab636e611c5613802d47e942888e963d"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-executor.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7487856017d1eb074754d4bdf17befdbfcc0c9d0e7aa06e1b06a336bc76372f6"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-executor.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "9e7669983e5b6890df3128c34832bbe7bb421f5001632b8e3a372c2bd9428733"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/model.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "50bdc6344c168fda0cb457df50c9e950e418273151449ba669b34a2158f840e0"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/reference-agent.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "d9634aeb1a04b620bcf3fc841389aa649232cc3562d1889f820f3a23dbb79092"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/reference-agent.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "69cfb4970e1fca48a73033f9bb11c6b19201e508e56c2d30640e5592b389be4f"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/reference-tool.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "cc56eb94298553d50240ad78c24b452b5d55c9c1898bd42dd08e3d343a6f322a"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/registry.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "ebf74cf2ba7f6294e74fc8683a09863941e53cfe42a8d00ee515c7b0a05287bb"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/registry.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "e392883aba5f23800447b098b0abc2e83fd061532761fc93871ff03d71603290"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/runtime.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "f6d0914162f6b435149b7b39cc596ebe3447853166d727243d2c1c9db8b7633c"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/runtime.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7f8624701f2d85e7f626579215b37a944b6e11eb28f82ce305a738c236b5db4a"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/tool-executor.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7ff0507a7b598530cfaacffdc202bbda99a8967373c962b80940572e98ea0808"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/tool-registry.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "07c29d4e54f265f293819f86bfb857ba6fe4d48c3f232b9665b690f145ef4241"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/tool-runtime.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "a9bdc06d45a752aae8b292e12d11d08b0514e953e228b459310f867c7dbce992"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/tool.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "c45155fb81714ede9f1dcf1d85a51e830000044ff7169199a468be4ccc977f3c"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/types.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "4163c544b978baebc156d974ef3f42be6819d5cd47b0c65435526d98f970fe2a"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/wacrm-agent-model.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "dd74846aba389790993bf9474d71d6c7a6e2680acbace3204d40223a76b351c4"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/wacrm-agent-model.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "7a28a3bc11c239cc1f30b1d83e7b842d22c0be27ae99386dc3685bb5499dabcd"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-health-adapter.test.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "c47bf4b622daafc521bd438c1ee964f8de89ed65f0ac83f78df6c9f12fc44344"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "59dbbc7e9655918aff02b5c83f701cf0be02214e826a8500ef492e8313e0f1ac"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-health-information.ts",
+      "source": "Reviewed original developer snapshot at base 909c117; exact file hash recorded, not prior acceptance",
+      "sha256": "2481be40f2777f1e3a713cbcad37f56210bc2d19e67c27dade4935330a0fa4a3"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "source": "Original source snapshot; bounded universal composition",
+      "sha256": "0bc410a521a23b73407aae8461334a1bc2e91cb1331067d6dee4192f1c1db7ce"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.test.ts",
+      "source": "Original source snapshot; bounded universal composition",
+      "sha256": "41d3e4b664e1ae3074721ee6d33f720b788d1275a058ceef9d39d29b1f877c25"
+    },
+    {
+      "path": "supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql",
+      "source": "Original source snapshot; bounded universal composition",
+      "sha256": "30737bd753d559b2ba52ab35ca125e67ff34fd360ce37cc1d7c777236b7c2f72"
+    },
+    {
+      "path": "supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql",
+      "source": "Original source snapshot; bounded universal composition",
+      "sha256": "f848a2ad1572cd1cb0441b3cbd16f057599d64ed9364a5de176fc818aa305512"
+    },
+    {
+      "path": "supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql",
+      "source": "Original source snapshot; bounded universal composition",
+      "sha256": "fd3f97b36d6068fc278f7bea6604bb76cad4345629b640f0ae1cafbbfee28a18"
+    },
+    {
+      "path": "src/app/api/v1/integrations/whatsmedi/events/route.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "d089104cab9c964396cb5340d565c553fddb3b6e64554c98bd9687ae63915cb4"
+    },
+    {
+      "path": "src/app/api/v1/integrations/whatsmedi/events/route.test.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "2bffe6afa3149ac64f0fb1e461823f10aa18cebabfcb37f99ae341c38abb65a3"
+    },
+    {
+      "path": "src/app/api/v1/whatsmedi/pharmacy/prescriptions/route.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "8d87a936fe6c7c9c22e5b49ca8a4d752ee705ae3df652582a1c12f6fea001642"
+    },
+    {
+      "path": "src/app/api/v1/whatsmedi/pharmacy/requests/route.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "47507dd9bb1185e33a9782ae86e6f0209290546a1c47fdb23303f474d1c6ded3"
+    },
+    {
+      "path": "src/lib/integrations/whatsmedi.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "4f39b605b2d248665035d4051ed17c49309cc2efda88927fbc7ce3f952e5751d"
+    },
+    {
+      "path": "src/lib/integrations/whatsmedi.test.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "1e7757c9f50b7bac14e709913b5f4e76751c3a5ad7f503de9339a6b22a8720dc"
+    },
+    {
+      "path": "src/lib/integrations/pharmacy-intake-status.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "bf9b08a697a24f72c3e7e4914520e01a44757a3cb1336c914c48b4061fdc22c3"
+    },
+    {
+      "path": "src/lib/integrations/pharmacy-intake-status.test.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "9729a5395eb3540cb3f11d507e89011a6f43783cef89032ec8dd602503162fcd"
+    },
+    {
+      "path": "src/lib/integrations/prescription-file-signature.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "0445759e5ae20abdc54fd6dca962ff2030b4d4b45439621d1447e1629ca3251b"
+    },
+    {
+      "path": "src/lib/integrations/prescription-file-signature.test.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "cd9f2b25fdeadba4d38e2adfad65a53d795b95323bd2ceea426c404c9ea18a7e"
+    },
+    {
+      "path": "src/lib/integrations/prescription-upload-grant.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "7cd27b7635c366a18b886ef9ea32225b723b74d1e81d403e38522e72ce5f465d"
+    },
+    {
+      "path": "src/lib/integrations/prescription-upload-grant.test.ts",
+      "source": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "sha256": "9d5d2042d1266be3fa959ac4c8e1924b764cfc19dad152298c64fb6e5c2cb342"
+    }
+  ],
+  "followupScope": "Canonical provider UI/CRM/Health OS dependency closure, server-only identity resolver, strict configured-origin checks and scoped lint fixes; final hashes in governance candidate manifest"
+}

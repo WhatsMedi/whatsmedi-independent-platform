@@ -1,0 +1,5 @@
+# Local secrets and preserved historical evidence must never be uploaded.
+.env*
+.phase2a-visual-backup-20261013/
+*.backup-*
+*.before-*

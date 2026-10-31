@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-10-03T11:29:10.844Z",
+  "runtime": "separate-node-process-postgrest",
+  "host": "tyaittqixrzufrqbppqb.supabase.co",
+  "schemaModified": false,
+  "pass": true,
+  "attribution": {
+    "oneProvider": true,
+    "providerIdentity": true,
+    "mobileVerified": true,
+    "professionalVerification": true,
+    "oneOrganisation": true,
+    "organisationType": true,
+    "oneClinic": true,
+    "oneMembership": true,
+    "oneDigitalClinic": true,
+    "oneTrial": true,
+    "channel": true,
+    "anonDenied": true
+  },
+  "trialDays": 15,
+  "digitalClinicId": "c434e9f6-1004-461d-8cbb-1c69fa239338",
+  "trial": {
+    "id": "2a7d4ea9-a4bb-448d-8bce-2c4bff4acf36",
+    "starts_at": "2026-10-03T11:29:06.852622+00:00",
+    "ends_at": "2026-10-18T11:29:06.852622+00:00",
+    "status": "active"
+  }
+}

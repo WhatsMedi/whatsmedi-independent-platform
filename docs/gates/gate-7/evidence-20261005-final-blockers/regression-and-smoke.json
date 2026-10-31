@@ -1,0 +1,44 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05",
+  "localRegression": {
+    "dependencyTree": "PASS; npm ls --depth=0; no dependency or lockfile changes made by this work",
+    "typecheck": "PASS; npm run typecheck",
+    "focusedTests": {
+      "status": "PASS",
+      "filesPassed": 6,
+      "testsPassed": 34,
+      "testsFailed": 0,
+      "scope": [
+        "src/lib/whatsapp/encryption.test.ts",
+        "src/lib/runtime-config.test.ts",
+        "src/lib/rate-limit.test.ts",
+        "src/lib/ai/config.test.ts",
+        "src/lib/webhooks/deliver.test.ts",
+        "src/whatsmedi/ai-gateway/security/secrets.test.ts"
+      ]
+    },
+    "scriptSyntax": "PASS; node --check on all three Gate 7 scripts",
+    "productionBuild": "PASS; npm run build; Next.js 16.3.5 compiled, typechecked, and generated 76 static pages",
+    "secretValuesRecorded": false
+  },
+  "currentDeployedProductionSmoke": {
+    "deployedCommit": "1e14ac27caece697edd692f887349c18238ffd7c",
+    "domain": "wacrm-production-4ab2.up.railway.app",
+    "rootHttpsStatus": 200,
+    "healthHttpsStatus": 200,
+    "health": {
+      "status": "ok",
+      "database": "ok",
+      "redis": "ok",
+      "meta": "disabled"
+    },
+    "tlsVerified": true,
+    "scope": "HTTP/health infrastructure smoke only; WhatsApp secret-consuming workflow not claimed because production ciphertext fails active-key decryption."
+  },
+  "deployment": {
+    "newCodeDeployed": false,
+    "reason": "Do not deploy versioned-write encryption code or mutate encrypted production rows until the original decrypting key is recovered or the affected credentials are safely re-entered."
+  },
+  "restartRecovery": "PASS from existing 2026-10-05 Railway evidence for deployed commit 1e14ac27caece697edd692f887349c18238ffd7c; no restart was repeated during this run."
+}

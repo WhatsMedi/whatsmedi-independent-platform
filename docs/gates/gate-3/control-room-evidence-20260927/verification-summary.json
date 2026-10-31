@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-27",
+  "scope": "Build Control supporting Gate 3 only",
+  "testFiles": ["src/whatsmedi/build-control/gates.test.ts"],
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "testExit": 0,
+  "typecheckExit": 0,
+  "buildExit": 0,
+  "browserUrl": "http://127.0.0.1:3000/build-control",
+  "refreshBefore": "2026-09-27T06:27:58.734Z",
+  "refreshAfter": "2026-09-27T06:28:13.191Z",
+  "frozenGateEvidenceChecked": 167,
+  "frozenGateEvidenceChanged": 0,
+  "liveMigrationApplied": false
+}

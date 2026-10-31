@@ -1,0 +1,86 @@
+{
+  "capturedAt": "2026-09-26T10:21:07.850Z",
+  "project": "tyaittqixrzufrqbppqb",
+  "gate1": [
+    {
+      "name": "claim_whatsmedi_action",
+      "bodyMatchesFrozenMigration": true,
+      "hash": "b99e32e610856f187e61e0d23c6ff274",
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "comparison": "SQL tokens preserving quoted strings; excludes comments/formatting"
+    },
+    {
+      "name": "create_whatsmedi_action_appointment",
+      "bodyMatchesFrozenMigration": true,
+      "hash": "eecdd5db8b1c38e8ac031531d16f0a9b",
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "comparison": "SQL tokens preserving quoted strings; excludes comments/formatting"
+    },
+    {
+      "name": "finish_whatsmedi_action",
+      "bodyMatchesFrozenMigration": true,
+      "hash": "7b79bade48690421e156197c1515bf37",
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "comparison": "SQL tokens preserving quoted strings; excludes comments/formatting"
+    }
+  ],
+  "migrationHistoryCount": 50,
+  "gate1HistoryAbsent": true,
+  "conflicts": {
+    "tables": [],
+    "functions": [],
+    "columns": []
+  },
+  "newTables": [
+    "whatsmedi_organisations",
+    "whatsmedi_clinics",
+    "whatsmedi_providers",
+    "whatsmedi_provider_clinics",
+    "whatsmedi_digital_clinics",
+    "whatsmedi_trial_entitlements",
+    "whatsmedi_services",
+    "whatsmedi_journey_definitions",
+    "whatsmedi_needs",
+    "whatsmedi_journeys",
+    "whatsmedi_journey_steps",
+    "whatsmedi_operational_commands",
+    "whatsmedi_consent_evidence",
+    "whatsmedi_journey_communications",
+    "whatsmedi_provider_types",
+    "whatsmedi_operational_roles",
+    "whatsmedi_staff_roles",
+    "whatsmedi_value_events",
+    "whatsmedi_provider_handoffs"
+  ],
+  "baselineCrmRls": [
+    {
+      "force_rls": false,
+      "name": "whatsmedi_appointments",
+      "rls": false
+    },
+    {
+      "force_rls": false,
+      "name": "whatsmedi_crm_actions",
+      "rls": false
+    },
+    {
+      "force_rls": false,
+      "name": "whatsmedi_follow_ups",
+      "rls": false
+    },
+    {
+      "force_rls": false,
+      "name": "whatsmedi_outcomes",
+      "rls": false
+    }
+  ]
+}

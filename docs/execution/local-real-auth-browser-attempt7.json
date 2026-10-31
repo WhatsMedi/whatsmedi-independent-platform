@@ -1,0 +1,159 @@
+{
+  "scope": "LOCAL_REAL_AUTH_POSTGREST_BROWSER",
+  "productionWrites": 0,
+  "transport": "MOCKED",
+  "checks": [
+    {
+      "label": "DISTINCT_REAL_AUTH_PROFILE_ACCOUNTS",
+      "status": "PASS"
+    },
+    {
+      "label": "LOCAL_APP_STARTUP",
+      "status": "PASS"
+    },
+    {
+      "label": "LOCAL_RUNTIME_HEALTH",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_LOGIN_COOKIE_A",
+      "status": "PASS"
+    },
+    {
+      "label": "TENANT_A_WORKSPACE_RESOLUTION",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_LOGIN_COOKIE_B",
+      "status": "PASS"
+    },
+    {
+      "label": "TENANT_B_WORKSPACE_RESOLUTION",
+      "status": "PASS"
+    },
+    {
+      "label": "BROWSER_FOREIGN_TENANT_CONTEXT_NO_LEAKAGE",
+      "status": "PASS"
+    },
+    {
+      "label": "BROWSER_SERVICE_OPERATION",
+      "status": "PASS"
+    },
+    {
+      "label": "NATIVE_BRIDGE_GRANT_PRIVATE_QUARANTINE_REPLAY_AND_SCOPE_DENIAL",
+      "status": "PASS"
+    },
+    {
+      "label": "CROSS_TENANT_APPLICATION_DENIAL_A",
+      "status": "PASS"
+    },
+    {
+      "label": "AUTHENTICATED_POSTGREST_BOUNDARY_A",
+      "status": "PASS"
+    },
+    {
+      "label": "CROSS_TENANT_APPLICATION_DENIAL_B",
+      "status": "PASS"
+    },
+    {
+      "label": "AUTHENTICATED_POSTGREST_BOUNDARY_B",
+      "status": "PASS"
+    },
+    {
+      "label": "FOREIGN_RESOURCE_CREATE_DENIAL",
+      "status": "PASS"
+    },
+    {
+      "label": "EXPIRED_ENTITLEMENT_DENIAL",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_BROWSER_HANDOFF_AND_REPLAY",
+      "status": "PASS"
+    },
+    {
+      "label": "AGENT_VIEWER_PRIVILEGED_ACTION_DENIAL",
+      "status": "PASS"
+    },
+    {
+      "label": "ADMIN_WORKSPACE_ALLOWED",
+      "status": "PASS"
+    },
+    {
+      "label": "MALFORMED_AND_REVOKED_MEMBERSHIP_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "ANONYMOUS_PROTECTED_ROUTE_DENIAL",
+      "status": "PASS"
+    },
+    {
+      "label": "DURABLE_AUDIT_EVENT_CANONICAL_ATTRIBUTION",
+      "status": "PASS"
+    },
+    {
+      "label": "RESTORED_DATABASE_AUTHENTICATED_POSTGREST_RLS",
+      "status": "PASS"
+    },
+    {
+      "label": "RESTORED_DATABASE_B2B_OPERATION_AND_DENIAL",
+      "status": "PASS"
+    },
+    {
+      "label": "LOCAL_LOGICAL_BACKUP_RESTORE_RECOVERY",
+      "status": "PASS"
+    }
+  ],
+  "rlsDiagnostics": [
+    {
+      "table": "accounts",
+      "scope": "own",
+      "rows": 1
+    },
+    {
+      "table": "accounts",
+      "scope": "foreign",
+      "rows": 0
+    },
+    {
+      "table": "whatsmedi_providers",
+      "scope": "foreign",
+      "code": "42501"
+    },
+    {
+      "table": "whatsmedi_services",
+      "scope": "foreign",
+      "code": "42501"
+    },
+    {
+      "table": "whatsmedi_provider_handoffs",
+      "scope": "foreign",
+      "code": "42501"
+    },
+    {
+      "table": "whatsmedi_operational_commands",
+      "scope": "foreign",
+      "code": "42501"
+    },
+    {
+      "table": "accounts",
+      "scope": "foreign_update",
+      "rows": 0
+    }
+  ],
+  "recoveryStep": "VERIFY",
+  "backup": {
+    "mechanism": "native full local pg_dump into fresh database",
+    "snapshotBytes": 1334497,
+    "restoreMs": 42631.144700000004,
+    "restoredAuthUsers": 5,
+    "restoredAuditRows": 30,
+    "schemaAssertions": "PASS"
+  },
+  "restoredRestStatus": 200,
+  "restoredJwtStatuses": {
+    "own": 200,
+    "foreign": 200
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,10 @@
+import type { HealthOSEvent } from './types'
+
+/** Stable reconstruction order: earlier timestamp first, then event id. */
+export function orderTimeline(events: readonly HealthOSEvent[]): HealthOSEvent[] {
+  return [...events].sort(
+    (left, right) =>
+      left.timestamp.localeCompare(right.timestamp) ||
+      left.eventId.localeCompare(right.eventId)
+  )
+}

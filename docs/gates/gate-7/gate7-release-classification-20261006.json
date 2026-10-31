@@ -1,0 +1,1392 @@
+{
+  "baseline": "909c11762700b05e3824d0d014bf50a2c08fb849",
+  "tracked": [
+    {
+      "file": "next.config.ts",
+      "classification": "GENERATED/EVIDENCE_ONLY",
+      "reason": "Build-control evidence file tracing; preserve deployed baseline config in candidate."
+    },
+    {
+      "file": "package-lock.json",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Lock the PGlite development dependency; no runtime dependency upgrade required."
+    },
+    {
+      "file": "package.json",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "PGlite development dependency needed for Gate 7 fixtures; exclude unrelated dependency churn."
+    },
+    {
+      "file": "src/app/(auth)/login/page.tsx",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Allowlisted provider return destination establishes tested login/workspace navigation; exclude formatting-only churn where practical."
+    },
+    {
+      "file": "src/app/api/whatsapp/webhook/route.test.ts",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Keep webhook identity/idempotency regression; separate unrelated Gate 4-only new test/mock when its product branch is excluded, never weaken B2B assertions."
+    },
+    {
+      "file": "src/app/api/whatsapp/webhook/route.ts",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Signed provider handoff integration and trusted envelope propagation. Mixed file: exclude Gate 4/5 health-workflow import/branch from the B2B-only candidate."
+    },
+    {
+      "file": "src/app/provider/appointments/page.tsx",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Authorized provider request inbox/action surface, existing B2B path."
+    },
+    {
+      "file": "src/app/provider/page.tsx",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Actual authorized workspace, owner provisioning and value/audit summary instead of static shell."
+    },
+    {
+      "file": "src/app/provider/patients/[personId]/page.tsx",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Patient360/Health OS integration, not the tested B2B service/handoff path."
+    },
+    {
+      "file": "src/app/provider/patients/page.tsx",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Patient journey UI feature changes, not needed for minimum B2B closure."
+    },
+    {
+      "file": "src/app/provider/services/page.tsx",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Authorized same-tenant service creation/read-back used by real browser proof."
+    },
+    {
+      "file": "src/components/contacts/contact-detail-view.tsx",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "CRM custom-field read-back repair and encoding churn."
+    },
+    {
+      "file": "src/lib/api-keys/scopes.ts",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Required compile/API scope contract of the existing requireOperator helper; no new API-key feature implementation."
+    },
+    {
+      "file": "src/whatsmedi/agent-runtime/agents/appointment.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Patient appointment action capability expansion."
+    },
+    {
+      "file": "src/whatsmedi/agent-runtime/whatsapp-health-adapter.test.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Tests for the preceding patient health changes."
+    },
+    {
+      "file": "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Patient appointment command and health identity changes outside B2B-only hook."
+    },
+    {
+      "file": "src/whatsmedi/identity/repository.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Person-to-contact lookup for healthcare execution; baseline identity remains a B2B dependency."
+    },
+    {
+      "file": "src/whatsmedi/identity/supabase-repository.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Implementation of preceding lookup; baseline file retained."
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/action-execution.test.ts",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Regression for account-scoped replay, consent checks and concurrency."
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/action-execution.ts",
+      "classification": "REQUIRED_GATE7_CHANGE",
+      "reason": "Account-scoped idempotency, replay policy revalidation and concurrent coalescing used by minimum reliability proof. Preserve fixes; optional executionId product plumbing not necessary to B2B."
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/action-orchestrator.test.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Regression for adjacent orchestration changes."
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/action-orchestrator.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Adjacent agent selection/capability policy hardening, not imported by minimum B2B runtime."
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/healthcare-action-handlers.test.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Provider-directory healthcare handler test outside B2B workspace proof."
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/healthcare-action-handlers.ts",
+      "classification": "UNRELATED_PRODUCT_CHANGE",
+      "reason": "Patient appointment transaction plumbing."
+    }
+  ],
+  "trackedCounts": {
+    "REQUIRED_GATE7_CHANGE": 11,
+    "UNRELATED_PRODUCT_CHANGE": 12,
+    "GENERATED/EVIDENCE_ONLY": 1,
+    "SHOULD_REVERT": 0
+  },
+  "untracked": [
+    {
+      "file": "src/app/api/asset-health/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/asset-health/route.ts.backup-before-control-green-20260924-000031",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/app/api/asset-health/route.ts.backup-before-conversation-green-20260923-235843",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/app/api/asset-health/route.ts.backup-before-conversation-green-20260923-235931",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/app/api/asset-health/route.ts.backup-gate2-contacts-20260923-230026",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/app/api/build-gates/evidence/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/build-gates/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/build-health/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/marketplace/matches/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/marketplace/outcome/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/provider/experience/route.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/api/provider/provision/route.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/api/provider/requests/route.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/api/provider/supply/route.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/api/v1/crm/actions/route.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/api/v1/crm/appointments/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/v1/crm/communications/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/v1/crm/follow-ups/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/v1/crm/journeys/route.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/api/v1/crm/outcomes/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/api/v1/health-os/route.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/build-control/gate-overview.tsx",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/build-control/page.tsx",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/crm-progress/page.tsx",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/provider/appointments/request-inbox.tsx",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/provider/dashboard-view.tsx",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/provider/handoff/page.tsx",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/provider/onboarding.tsx",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/app/provider/patients/[personId]/health-os/page.tsx",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/provider/patients/journey-controls.tsx",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/app/provider/services/service-form.tsx",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/evidence.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate1-evidence-hashes.json",
+      "category": "GENERATED"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate3-closure.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate3-closure.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate4-closure.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate4-closure.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate4-progress.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate5-progress.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate6-hosted.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gate6.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gates.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/build-control/gates.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/build-control/historical-closures.json",
+      "category": "GENERATED"
+    },
+    {
+      "file": "src/whatsmedi/carenetwork/gate5.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/carenetwork/service.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/carenetwork/testing/gate5-hosted.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/carenetwork/testing/gate5-hosted.config.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/appointment-transaction.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-action-production-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-contact-production-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-contact-production-e2e.test.ts.backup-before-api-key-20260923",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-contact-production-e2e.test.ts.backup-before-green-20260923-182701",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-conversation-production-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-config-fix-20260923-233603",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-config-fixture-20260923-233424",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-final-encryption-20260923-234743",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-force-config-20260923-234842",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-null-guard-20260923-233246",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-conversation-production-e2e.test.ts.backup-before-null-guard-final-20260923-233329",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-person-identity-production-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-person-identity-production-e2e.test.ts.backup-before-canonical-table-fix-20260924-094644",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-combined-real-e2e-20260924-165247",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-contact-chain-20260924-163935",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-env-contract-20260924-143729",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-exact-contact-chain-20260924-165617",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-proven-env-20260924-143829",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-real-response-id-repair-20260924-165724",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-pipeline-production-e2e.test.ts.backup-before-real-response-id-repair-20260924-165824",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts.abandoned-20260923-172450",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts.backup-20260925090101",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-conversation-write-e2e.test.ts.repair-backup-20260923-172001",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-20260925083746",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-20260925084153",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-20260925084658",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-canonical-account-bind-20260924-104103",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-clean-rebuild-20260924-140032",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-config-userid-20260924-113039",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-contact-fixture-20260924-103651",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-contact-user-source-20260924-130525",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-fixture-20260924-102155",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-fixture-20260924-102219",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-userid-20260924-135834",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-userid-20260924-135933",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-conversation-userid-20260924-140335",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-crm-fixture-final-20260924-002352",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-env-fix-20260924-000402",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-existing-contact-userid-20260924-130649",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-conversation-20260924-103100",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-e2e-fixture-20260924-002225",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-owner-bind-20260924-130337",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-final-real-source-20260924-140212",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-line-repair-20260924-002724",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-maybe-single-20260924-102856",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-owner-bind-20260924-125845",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-owner-bind-clean-20260924-130427",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-owner-query-20260924-130252",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-real-conversation-fixture-20260924-001729",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-real-user-bind-20260924-135438",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-real-user-source-20260924-135200",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-regex-20260924-102930",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-remove-owner-20260924-135727",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-resolve-20260924-103015",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-runtime-fixture-20260924-102352",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-structure-20260924-103201",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-structure-account-bind-20260924-104148",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-bind-20260924-104252",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-bind-20260924-112636",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-direct-20260924-112822",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-fix-20260925-075904",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-regex-20260924-135527",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-before-userid-runtime-20260924-125745",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-fix-20260924-103522",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-scope-20260924-102731",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-userid-20260924-112011",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-contact-userid-20260924-112044",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-direct-userid-20260924-104724",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-e2e-law-20260924-140735",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-final-contact-20260924-112210",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-final-conversation-20260924-002609",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-final-fixture-20260924-001143",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-safe-patch-20260924-002830",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-targeted-20260924-102505",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.backup-userid-runtime-20260924-104819",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.bak-20260924-001005",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.gate2-before-userid-fix",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-production-write-e2e.test.ts.syntax-error-backup",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-runtime-e2e.test.backup-20260923-153308.test.ts",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-runtime-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-runtime-e2e.test.ts.backup-before-env-repair-20260923-232030",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-runtime-write-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-transaction-production-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-before-port3000-20260925-072726",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-broken-api-20260925-071748",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-gate2-api-20260925-071126",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-transaction-production-e2e.test.ts.backup-gate2-api-final-20260925-072004",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/health-os/health-os.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/next-action.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/health-os/order.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/health-os/patient360.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/health-os/repository.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/health-os/service.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/health-os/supabase-repository.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/health-os/testing/hosted-reader.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/testing/hosted-resume.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/testing/hosted.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/testing/hosted.config.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/testing/runtime-reader.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/testing/runtime.config.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/testing/synthetic-cleanup.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/health-os/types.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/health-os/validation.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/marketplace/service.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate-1-production-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate-1-production-e2e.test.ts.backup-before-genuine-e2e-20260925-231100",
+      "category": "BACKUP/LEGACY"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate-1-production-live-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate-1-production-real-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate-1-production-runtime.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate4-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate4-next-readback.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate4-runtime.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate4-signed-inbound.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate5-next-readback.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/gate5-runtime.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/next.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/next.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/testing/action-database.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/testing/gate4-hosted.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/testing/gate4-hosted.config.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/testing/gate4-reader.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/testing/gate4-resume.case.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/operations/account-authorization.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/account-authorization.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/auth.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/batch2b-outcome-readback.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/batch2c-provider-activation.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/batch2d-integration.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/communication.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/operations/journey-foundation.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/journey-state.ts",
+      "category": "OTHER"
+    },
+    {
+      "file": "src/whatsmedi/operations/legacy-route.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/live-spines.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/provider-signup.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/provider-signup.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/routes.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/service.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/spines.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/testing/b2b-network-guard.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/testing/database.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/testing/gate7-capacity-recovery.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/testing/live-fixture.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/testing/production-target-guard.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/operations/testing/production-target-guard.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/provider-experience/b2b-synthetic-e2e.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/provider-experience/composer.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/provider-experience/experience.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/provider-experience/page-auth.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/provider-experience/service.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "src/whatsmedi/provider-experience/whatsapp-handoff.test.ts",
+      "category": "TEST/EVIDENCE"
+    },
+    {
+      "file": "src/whatsmedi/provider-experience/whatsapp-handoff.ts",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/048_whatsmedi_crm_actions.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260924231049_whatsmedi_gate2_transactions.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260926090000_whatsmedi_action_execution.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260926120000_whatsmedi_operational_spines.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260926121000_whatsmedi_one_value_foundation.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260926122000_whatsmedi_crm_authorized_transactions.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260926123000_whatsmedi_signed_provider_handoff.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260926140000_whatsmedi_journey_attribution.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql",
+      "category": "REQUIRED_SOURCE"
+    },
+    {
+      "file": "supabase/migrations/20261006120000_whatsmedi_b2b_table_privileges.sql",
+      "category": "REQUIRED_SOURCE"
+    }
+  ],
+  "untrackedCounts": {
+    "REQUIRED_SOURCE": 33,
+    "TEST/EVIDENCE": 57,
+    "GENERATED": 2,
+    "BACKUP/LEGACY": 85,
+    "LOCAL_ENVIRONMENT": 0,
+    "OTHER": 40
+  },
+  "requiredNewRuntime": [
+    "src/app/api/provider/experience/route.ts",
+    "src/app/api/provider/provision/route.ts",
+    "src/app/api/provider/requests/route.ts",
+    "src/app/api/provider/supply/route.ts",
+    "src/app/api/v1/crm/actions/route.ts",
+    "src/app/api/v1/crm/journeys/route.ts",
+    "src/app/provider/appointments/request-inbox.tsx",
+    "src/app/provider/dashboard-view.tsx",
+    "src/app/provider/handoff/page.tsx",
+    "src/app/provider/onboarding.tsx",
+    "src/app/provider/services/service-form.tsx",
+    "src/whatsmedi/carenetwork/service.ts",
+    "src/whatsmedi/operations/account-authorization.ts",
+    "src/whatsmedi/operations/auth.ts",
+    "src/whatsmedi/operations/legacy-route.ts",
+    "src/whatsmedi/operations/provider-signup.ts",
+    "src/whatsmedi/operations/service.ts",
+    "src/whatsmedi/provider-experience/composer.ts",
+    "src/whatsmedi/provider-experience/page-auth.ts",
+    "src/whatsmedi/provider-experience/service.ts",
+    "src/whatsmedi/provider-experience/whatsapp-handoff.ts"
+  ],
+  "requiredModifiedTracked": [
+    "package-lock.json",
+    "package.json",
+    "src/app/(auth)/login/page.tsx",
+    "src/app/api/whatsapp/webhook/route.test.ts",
+    "src/app/api/whatsapp/webhook/route.ts",
+    "src/app/provider/appointments/page.tsx",
+    "src/app/provider/page.tsx",
+    "src/app/provider/services/page.tsx",
+    "src/lib/api-keys/scopes.ts",
+    "src/whatsmedi/medcaregpt/action-execution.test.ts",
+    "src/whatsmedi/medcaregpt/action-execution.ts"
+  ],
+  "baselineRetainedTracked": [
+    "next.config.ts",
+    "src/app/provider/patients/[personId]/page.tsx",
+    "src/app/provider/patients/page.tsx",
+    "src/components/contacts/contact-detail-view.tsx",
+    "src/whatsmedi/agent-runtime/agents/appointment.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-health-adapter.test.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+    "src/whatsmedi/identity/repository.ts",
+    "src/whatsmedi/identity/supabase-repository.ts",
+    "src/whatsmedi/medcaregpt/action-orchestrator.test.ts",
+    "src/whatsmedi/medcaregpt/action-orchestrator.ts",
+    "src/whatsmedi/medcaregpt/healthcare-action-handlers.test.ts",
+    "src/whatsmedi/medcaregpt/healthcare-action-handlers.ts"
+  ],
+  "supplementalReleaseFiles": [
+    "scripts/gate7/README.md",
+    "scripts/gate7/local-b2b-proof.mjs",
+    "src/app/(auth)/login/page.tsx",
+    "src/app/api/health/route.test.ts",
+    "src/app/api/health/route.ts",
+    "src/app/api/provider/experience/route.ts",
+    "src/app/api/provider/provision/route.ts",
+    "src/app/api/provider/requests/route.ts",
+    "src/app/api/provider/supply/route.ts",
+    "src/app/api/v1/crm/actions/route.ts",
+    "src/app/api/v1/crm/journeys/route.ts",
+    "src/app/api/whatsapp/webhook/route.test.ts",
+    "src/app/api/whatsapp/webhook/route.ts",
+    "src/app/provider/appointments/page.tsx",
+    "src/app/provider/appointments/request-inbox.tsx",
+    "src/app/provider/dashboard-view.tsx",
+    "src/app/provider/handoff/page.tsx",
+    "src/app/provider/onboarding.tsx",
+    "src/app/provider/page.tsx",
+    "src/app/provider/services/page.tsx",
+    "src/app/provider/services/service-form.tsx",
+    "src/components/dashboard/metric-card.tsx",
+    "src/components/ui/button.tsx",
+    "src/components/ui/card.tsx",
+    "src/components/ui/input.tsx",
+    "src/components/ui/label.tsx",
+    "src/lib/ai/admin-client.ts",
+    "src/lib/ai/auto-reply.ts",
+    "src/lib/ai/chunk.ts",
+    "src/lib/ai/config.ts",
+    "src/lib/ai/context.ts",
+    "src/lib/ai/defaults.ts",
+    "src/lib/ai/embeddings.ts",
+    "src/lib/ai/generate.ts",
+    "src/lib/ai/handoff.ts",
+    "src/lib/ai/knowledge.ts",
+    "src/lib/ai/providers/anthropic.ts",
+    "src/lib/ai/providers/openai.ts",
+    "src/lib/ai/providers/shared.ts",
+    "src/lib/ai/query.ts",
+    "src/lib/ai/types.ts",
+    "src/lib/ai/usage.ts",
+    "src/lib/api-keys/keys.ts",
+    "src/lib/api-keys/scopes.ts",
+    "src/lib/api-keys/store.ts",
+    "src/lib/api/v1/respond.ts",
+    "src/lib/auth/account.ts",
+    "src/lib/auth/api-context.ts",
+    "src/lib/auth/roles.ts",
+    "src/lib/automations/admin-client.ts",
+    "src/lib/automations/engine.ts",
+    "src/lib/automations/meta-send.ts",
+    "src/lib/broadcast-retry.test.ts",
+    "src/lib/broadcast-retry.ts",
+    "src/lib/contacts/dedupe.ts",
+    "src/lib/contacts/tag-chain.ts",
+    "src/lib/contacts/tag-events.ts",
+    "src/lib/contacts/tag-write.ts",
+    "src/lib/conversations/reopen.ts",
+    "src/lib/deployment-config.test.ts",
+    "src/lib/flows/admin-client.ts",
+    "src/lib/flows/engine.ts",
+    "src/lib/flows/fallback.ts",
+    "src/lib/flows/meta-send.ts",
+    "src/lib/flows/types.ts",
+    "src/lib/media/filename.ts",
+    "src/lib/rate-limit.test.ts",
+    "src/lib/rate-limit.ts",
+    "src/lib/runtime-config.test.ts",
+    "src/lib/runtime-config.ts",
+    "src/lib/storage/upload-media.ts",
+    "src/lib/supabase/client.ts",
+    "src/lib/supabase/server.ts",
+    "src/lib/utils.ts",
+    "src/lib/webhooks/deliver.test.ts",
+    "src/lib/webhooks/deliver.ts",
+    "src/lib/webhooks/events.ts",
+    "src/lib/webhooks/sign.ts",
+    "src/lib/webhooks/ssrf.ts",
+    "src/lib/whatsapp/encryption.test.ts",
+    "src/lib/whatsapp/encryption.ts",
+    "src/lib/whatsapp/interactive.ts",
+    "src/lib/whatsapp/meta-api.ts",
+    "src/lib/whatsapp/mirror-inbound-media.ts",
+    "src/lib/whatsapp/phone-utils.ts",
+    "src/lib/whatsapp/send-message.ts",
+    "src/lib/whatsapp/template-body.ts",
+    "src/lib/whatsapp/template-components.ts",
+    "src/lib/whatsapp/template-row-guard.ts",
+    "src/lib/whatsapp/template-send-builder.ts",
+    "src/lib/whatsapp/template-status-normalize.ts",
+    "src/lib/whatsapp/template-validators.ts",
+    "src/lib/whatsapp/template-webhook.ts",
+    "src/lib/whatsapp/wa-identity.ts",
+    "src/lib/whatsapp/webhook-signature.test.ts",
+    "src/lib/whatsapp/webhook-signature.ts",
+    "src/types/index.ts",
+    "src/whatsmedi/agent-runtime/agents/health-information.ts",
+    "src/whatsmedi/agent-runtime/audit.ts",
+    "src/whatsmedi/agent-runtime/capability-gate.ts",
+    "src/whatsmedi/agent-runtime/health-context-requirement.ts",
+    "src/whatsmedi/agent-runtime/health-information-executor.ts",
+    "src/whatsmedi/agent-runtime/model.ts",
+    "src/whatsmedi/agent-runtime/registry.ts",
+    "src/whatsmedi/agent-runtime/runtime.ts",
+    "src/whatsmedi/agent-runtime/types.ts",
+    "src/whatsmedi/agent-runtime/wacrm-agent-model.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-health-information.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-request.ts",
+    "src/whatsmedi/ai-gateway/gateway.ts",
+    "src/whatsmedi/ai-gateway/providers/google.ts",
+    "src/whatsmedi/ai-gateway/providers/openai.ts",
+    "src/whatsmedi/ai-gateway/repository/config-repository.ts",
+    "src/whatsmedi/ai-gateway/repository/usage-repository.ts",
+    "src/whatsmedi/ai-gateway/security/secrets.ts",
+    "src/whatsmedi/ai-gateway/tenant-service.ts",
+    "src/whatsmedi/ai-gateway/types.ts",
+    "src/whatsmedi/ai-gateway/usage/cost.ts",
+    "src/whatsmedi/ai-gateway/usage/ledger.ts",
+    "src/whatsmedi/carenetwork/service.ts",
+    "src/whatsmedi/health-ai/clinical-agent-model.ts",
+    "src/whatsmedi/health-ai/orchestrator.ts",
+    "src/whatsmedi/health-context/access-policy.ts",
+    "src/whatsmedi/health-context/authorization-policy.ts",
+    "src/whatsmedi/health-context/authorization.ts",
+    "src/whatsmedi/health-context/repository.ts",
+    "src/whatsmedi/health-context/service.ts",
+    "src/whatsmedi/health-context/supabase-repository.ts",
+    "src/whatsmedi/health-context/types.ts",
+    "src/whatsmedi/identity/repository.ts",
+    "src/whatsmedi/identity/service.ts",
+    "src/whatsmedi/identity/supabase-repository.ts",
+    "src/whatsmedi/identity/types.ts",
+    "src/whatsmedi/medcaregpt/action-execution.test.ts",
+    "src/whatsmedi/medcaregpt/action-execution.ts",
+    "src/whatsmedi/medcaregpt/testing/action-database.ts",
+    "src/whatsmedi/operations/account-authorization.test.ts",
+    "src/whatsmedi/operations/account-authorization.ts",
+    "src/whatsmedi/operations/auth.ts",
+    "src/whatsmedi/operations/legacy-route.ts",
+    "src/whatsmedi/operations/provider-signup.test.ts",
+    "src/whatsmedi/operations/provider-signup.ts",
+    "src/whatsmedi/operations/service.ts",
+    "src/whatsmedi/operations/testing/b2b-network-guard.ts",
+    "src/whatsmedi/operations/testing/database.ts",
+    "src/whatsmedi/operations/testing/gate7-capacity-recovery.test.ts",
+    "src/whatsmedi/operations/testing/production-target-guard.test.ts",
+    "src/whatsmedi/operations/testing/production-target-guard.ts",
+    "src/whatsmedi/provider-experience/b2b-synthetic-e2e.test.ts",
+    "src/whatsmedi/provider-experience/composer.ts",
+    "src/whatsmedi/provider-experience/experience.test.ts",
+    "src/whatsmedi/provider-experience/page-auth.ts",
+    "src/whatsmedi/provider-experience/service.ts",
+    "src/whatsmedi/provider-experience/whatsapp-handoff.test.ts",
+    "src/whatsmedi/provider-experience/whatsapp-handoff.ts",
+    "src/whatsmedi/types.ts",
+    "supabase/migrations/048_whatsmedi_crm_actions.sql",
+    "supabase/migrations/20260924231049_whatsmedi_gate2_transactions.sql",
+    "supabase/migrations/20260926090000_whatsmedi_action_execution.sql",
+    "supabase/migrations/20260926120000_whatsmedi_operational_spines.sql",
+    "supabase/migrations/20260926121000_whatsmedi_one_value_foundation.sql",
+    "supabase/migrations/20260926122000_whatsmedi_crm_authorized_transactions.sql",
+    "supabase/migrations/20260926123000_whatsmedi_signed_provider_handoff.sql",
+    "supabase/migrations/20260926140000_whatsmedi_journey_attribution.sql",
+    "supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql",
+    "supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql",
+    "supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql",
+    "supabase/migrations/20261006120000_whatsmedi_b2b_table_privileges.sql",
+    "vitest.b2b-isolated.config.ts",
+    "vitest.config.ts",
+    "vitest.gate7-safe.config.ts"
+  ],
+  "runtimeDependencyClosure": [
+    "src/app/(auth)/login/page.tsx",
+    "src/app/api/health/route.test.ts",
+    "src/app/api/health/route.ts",
+    "src/app/api/provider/experience/route.ts",
+    "src/app/api/provider/provision/route.ts",
+    "src/app/api/provider/requests/route.ts",
+    "src/app/api/provider/supply/route.ts",
+    "src/app/api/v1/crm/actions/route.ts",
+    "src/app/api/v1/crm/journeys/route.ts",
+    "src/app/api/whatsapp/webhook/route.test.ts",
+    "src/app/api/whatsapp/webhook/route.ts",
+    "src/app/provider/appointments/page.tsx",
+    "src/app/provider/appointments/request-inbox.tsx",
+    "src/app/provider/dashboard-view.tsx",
+    "src/app/provider/handoff/page.tsx",
+    "src/app/provider/onboarding.tsx",
+    "src/app/provider/page.tsx",
+    "src/app/provider/services/page.tsx",
+    "src/app/provider/services/service-form.tsx",
+    "src/components/dashboard/metric-card.tsx",
+    "src/components/ui/button.tsx",
+    "src/components/ui/card.tsx",
+    "src/components/ui/input.tsx",
+    "src/components/ui/label.tsx",
+    "src/lib/ai/admin-client.ts",
+    "src/lib/ai/auto-reply.ts",
+    "src/lib/ai/chunk.ts",
+    "src/lib/ai/config.ts",
+    "src/lib/ai/context.ts",
+    "src/lib/ai/defaults.ts",
+    "src/lib/ai/embeddings.ts",
+    "src/lib/ai/generate.ts",
+    "src/lib/ai/handoff.ts",
+    "src/lib/ai/knowledge.ts",
+    "src/lib/ai/providers/anthropic.ts",
+    "src/lib/ai/providers/openai.ts",
+    "src/lib/ai/providers/shared.ts",
+    "src/lib/ai/query.ts",
+    "src/lib/ai/types.ts",
+    "src/lib/ai/usage.ts",
+    "src/lib/api-keys/keys.ts",
+    "src/lib/api-keys/scopes.ts",
+    "src/lib/api-keys/store.ts",
+    "src/lib/api/v1/respond.ts",
+    "src/lib/auth/account.ts",
+    "src/lib/auth/api-context.ts",
+    "src/lib/auth/roles.ts",
+    "src/lib/automations/admin-client.ts",
+    "src/lib/automations/engine.ts",
+    "src/lib/automations/meta-send.ts",
+    "src/lib/broadcast-retry.test.ts",
+    "src/lib/broadcast-retry.ts",
+    "src/lib/contacts/dedupe.ts",
+    "src/lib/contacts/tag-chain.ts",
+    "src/lib/contacts/tag-events.ts",
+    "src/lib/contacts/tag-write.ts",
+    "src/lib/conversations/reopen.ts",
+    "src/lib/deployment-config.test.ts",
+    "src/lib/flows/admin-client.ts",
+    "src/lib/flows/engine.ts",
+    "src/lib/flows/fallback.ts",
+    "src/lib/flows/meta-send.ts",
+    "src/lib/flows/types.ts",
+    "src/lib/media/filename.ts",
+    "src/lib/rate-limit.test.ts",
+    "src/lib/rate-limit.ts",
+    "src/lib/runtime-config.test.ts",
+    "src/lib/runtime-config.ts",
+    "src/lib/storage/upload-media.ts",
+    "src/lib/supabase/client.ts",
+    "src/lib/supabase/server.ts",
+    "src/lib/utils.ts",
+    "src/lib/webhooks/deliver.test.ts",
+    "src/lib/webhooks/deliver.ts",
+    "src/lib/webhooks/events.ts",
+    "src/lib/webhooks/sign.ts",
+    "src/lib/webhooks/ssrf.ts",
+    "src/lib/whatsapp/encryption.test.ts",
+    "src/lib/whatsapp/encryption.ts",
+    "src/lib/whatsapp/interactive.ts",
+    "src/lib/whatsapp/meta-api.ts",
+    "src/lib/whatsapp/mirror-inbound-media.ts",
+    "src/lib/whatsapp/phone-utils.ts",
+    "src/lib/whatsapp/send-message.ts",
+    "src/lib/whatsapp/template-body.ts",
+    "src/lib/whatsapp/template-components.ts",
+    "src/lib/whatsapp/template-row-guard.ts",
+    "src/lib/whatsapp/template-send-builder.ts",
+    "src/lib/whatsapp/template-status-normalize.ts",
+    "src/lib/whatsapp/template-validators.ts",
+    "src/lib/whatsapp/template-webhook.ts",
+    "src/lib/whatsapp/wa-identity.ts",
+    "src/lib/whatsapp/webhook-signature.test.ts",
+    "src/lib/whatsapp/webhook-signature.ts",
+    "src/types/index.ts",
+    "src/whatsmedi/agent-runtime/agents/health-information.ts",
+    "src/whatsmedi/agent-runtime/audit.ts",
+    "src/whatsmedi/agent-runtime/capability-gate.ts",
+    "src/whatsmedi/agent-runtime/health-context-requirement.ts",
+    "src/whatsmedi/agent-runtime/health-information-executor.ts",
+    "src/whatsmedi/agent-runtime/model.ts",
+    "src/whatsmedi/agent-runtime/registry.ts",
+    "src/whatsmedi/agent-runtime/runtime.ts",
+    "src/whatsmedi/agent-runtime/types.ts",
+    "src/whatsmedi/agent-runtime/wacrm-agent-model.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-health-information.ts",
+    "src/whatsmedi/agent-runtime/whatsapp-request.ts",
+    "src/whatsmedi/ai-gateway/gateway.ts",
+    "src/whatsmedi/ai-gateway/providers/google.ts",
+    "src/whatsmedi/ai-gateway/providers/openai.ts",
+    "src/whatsmedi/ai-gateway/repository/config-repository.ts",
+    "src/whatsmedi/ai-gateway/repository/usage-repository.ts",
+    "src/whatsmedi/ai-gateway/security/secrets.ts",
+    "src/whatsmedi/ai-gateway/tenant-service.ts",
+    "src/whatsmedi/ai-gateway/types.ts",
+    "src/whatsmedi/ai-gateway/usage/cost.ts",
+    "src/whatsmedi/ai-gateway/usage/ledger.ts",
+    "src/whatsmedi/carenetwork/service.ts",
+    "src/whatsmedi/health-ai/clinical-agent-model.ts",
+    "src/whatsmedi/health-ai/orchestrator.ts",
+    "src/whatsmedi/health-context/access-policy.ts",
+    "src/whatsmedi/health-context/authorization-policy.ts",
+    "src/whatsmedi/health-context/authorization.ts",
+    "src/whatsmedi/health-context/repository.ts",
+    "src/whatsmedi/health-context/service.ts",
+    "src/whatsmedi/health-context/supabase-repository.ts",
+    "src/whatsmedi/health-context/types.ts",
+    "src/whatsmedi/identity/repository.ts",
+    "src/whatsmedi/identity/service.ts",
+    "src/whatsmedi/identity/supabase-repository.ts",
+    "src/whatsmedi/identity/types.ts",
+    "src/whatsmedi/medcaregpt/action-execution.test.ts",
+    "src/whatsmedi/medcaregpt/action-execution.ts",
+    "src/whatsmedi/medcaregpt/testing/action-database.ts",
+    "src/whatsmedi/operations/account-authorization.test.ts",
+    "src/whatsmedi/operations/account-authorization.ts",
+    "src/whatsmedi/operations/auth.ts",
+    "src/whatsmedi/operations/legacy-route.ts",
+    "src/whatsmedi/operations/provider-signup.test.ts",
+    "src/whatsmedi/operations/provider-signup.ts",
+    "src/whatsmedi/operations/service.ts",
+    "src/whatsmedi/operations/testing/database.ts",
+    "src/whatsmedi/operations/testing/gate7-capacity-recovery.test.ts",
+    "src/whatsmedi/operations/testing/production-target-guard.test.ts",
+    "src/whatsmedi/operations/testing/production-target-guard.ts",
+    "src/whatsmedi/provider-experience/b2b-synthetic-e2e.test.ts",
+    "src/whatsmedi/provider-experience/composer.ts",
+    "src/whatsmedi/provider-experience/experience.test.ts",
+    "src/whatsmedi/provider-experience/page-auth.ts",
+    "src/whatsmedi/provider-experience/service.ts",
+    "src/whatsmedi/provider-experience/whatsapp-handoff.test.ts",
+    "src/whatsmedi/provider-experience/whatsapp-handoff.ts",
+    "src/whatsmedi/types.ts"
+  ],
+  "unresolved": [],
+  "artifactPolicy": "Tracked baseline plus required modified-file hunks and explicit new runtime/dependency/test/migration/evidence allowlist. Unrelated changes remain untouched in the original workspace; do not git reset/checkout/delete. Mixed webhook must be surgically separated in a future candidate, not shipped wholesale. Existing tests/evidence do not certify that future assembled candidate."
+}

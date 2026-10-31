@@ -1,0 +1,21 @@
+{
+  "excludedHostedFiles": [
+    "src\\whatsmedi\\operations\\live-spines.test.ts",
+    "src\\whatsmedi\\operations\\batch2d-integration.test.ts",
+    "src\\whatsmedi\\operations\\batch2c-provider-activation.test.ts",
+    "src\\whatsmedi\\operations\\batch2b-outcome-readback.test.ts",
+    "src\\whatsmedi\\medcaregpt\\gate-1-production-live-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-transaction-production-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-runtime-write-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-runtime-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-runtime-e2e.test.backup-20260923-153308.test.ts",
+    "src\\whatsmedi\\crm\\crm-production-write-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-production-conversation-write-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-pipeline-production-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-person-identity-production-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-conversation-production-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-contact-production-e2e.test.ts",
+    "src\\whatsmedi\\crm\\crm-action-production-e2e.test.ts"
+  ],
+  "reason": "These tests access hosted services or write synthetic records. Not executed before Gate 4 hosted authorization; this is the complete authorized offline regression, not the entire unrestricted repository suite."
+}

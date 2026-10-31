@@ -1,0 +1,28 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05",
+  "operation": "multi-process Redis verification against production Redis",
+  "execution": "inside the Railway production wacrm container/private network",
+  "script": "scripts/gate7-redis-multi-process.mjs",
+  "result": {
+    "status": "PASS",
+    "independentProcesses": 2,
+    "requests": 16,
+    "sharedAtomicLimit": 7,
+    "allowed": 7,
+    "denied": 9,
+    "ttlExpiryAndFreshWindow": "PASS",
+    "isolatedConnectionFailureThenRecovery": "PASS",
+    "failureMode": "The invalid connection was isolated to a disposable client; a fresh connection to production Redis returned PONG.",
+    "queueOrBackgroundWorker": "No Redis-backed queue/worker is configured in the production architecture; no queue claim is made.",
+    "distributedLockOrIdempotency": "No Redis-backed lock/idempotency primitive is used; those controls remain database-backed. No Redis lock/queue claim is made."
+  },
+  "testBucket": {
+    "namespace": "wacrm:rate:v1:<sha256 of unique ephemeral test identifier>",
+    "ttlMilliseconds": 1800,
+    "cleanup": "Expired naturally, then explicitly deleted after fresh-window verification."
+  },
+  "redisUrlLogged": false,
+  "keyNamesLogged": false,
+  "temporarySshKey": "Removed from Railway after the probe; local key files and known-host entry removed."
+}

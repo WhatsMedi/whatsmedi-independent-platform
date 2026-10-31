@@ -1,0 +1,605 @@
+import { it, expect, vi } from 'vitest';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { readFile, writeFile } from 'node:fs/promises';
+import { randomUUID, createHmac } from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { authorizeAccountAccess } from '../../operations/account-authorization';
+import { operate } from '../../operations/service';
+import { patient360WithHealthOS } from '../../health-os/patient360';
+import {
+  handleSignedGate4Inbound,
+  type Gate4Inbound,
+} from '../gate4-signed-inbound';
+import { Gate4AppointmentAdapter } from '../gate4-runtime';
+import { ActionRegistry, ActionExecutor } from '../action-execution';
+import { HealthcareActionCatalog } from '../action-catalog';
+import { createHealthcareActionHandlers } from '../healthcare-action-handlers';
+
+const root = 'docs/gates/gate-4/hosted-execution/';
+it('resumes only unproven checks using the same two approved synthetic actors', async () => {
+  const m = JSON.parse(await readFile(root + 'manifest.json', 'utf8'));
+  const preflight = JSON.parse(
+    await readFile(root + 'resume-preflight.json', 'utf8')
+  );
+  if (
+    m.state !== 'STOPPED_RETIRED' ||
+    preflight.schemaDifferences.length ||
+    !preflight.historyUnchanged ||
+    preflight.historyCount !== 52
+  )
+    throw Error('Resume guard mismatch');
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  if (new URL(url).hostname !== m.project + '.supabase.co')
+    throw Error('Project mismatch');
+  const options = { auth: { persistSession: false, autoRefreshToken: false } };
+  const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, options);
+  const client = () =>
+    createClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, options);
+  const sessions: { client: ReturnType<typeof client>; password: string }[] =
+    [];
+  const checks: string[] = [];
+  const save = () =>
+    writeFile(root + 'manifest.json', JSON.stringify(m, null, 2));
+  const checked = async (name: string, pass: boolean) => {
+    expect(pass, name).toBe(true);
+    checks.push(name);
+    await writeFile(
+      root + 'resume-checks.json',
+      JSON.stringify(checks, null, 2)
+    );
+  };
+  const value = async <T>(
+    request: PromiseLike<{ data: T; error: unknown }>
+  ) => {
+    const r = await request;
+    if (r.error) {
+      const e = r.error as { code?: string };
+      throw Error('Scoped operation failed; code ' + (e.code ?? 'unknown'));
+    }
+    return r.data as NonNullable<T>;
+  };
+  const denied = async (name: string, fn: () => Promise<unknown>) => {
+    let yes = false;
+    try {
+      await fn();
+    } catch {
+      yes = true;
+    }
+    await checked(name, yes);
+  };
+  let phase = 'restore',
+    success = false;
+  const secret = randomUUID();
+  vi.stubEnv('META_APP_SECRET', secret);
+  try {
+    m.state = 'RESUMING';
+    await save();
+    for (const a of m.actors) {
+      const existing = await db.auth.admin.getUserById(a.userId);
+      if (
+        existing.error ||
+        existing.data.user?.email !== a.email ||
+        existing.data.user.user_metadata.gate4_run !== m.run
+      )
+        throw Error('Synthetic ownership mismatch');
+      const password = randomUUID() + randomUUID();
+      const restored = await db.auth.admin.updateUserById(a.userId, {
+        ban_duration: 'none',
+        password,
+      });
+      if (restored.error) throw Error('Scoped actor reactivation failed');
+      await value(
+        db
+          .from('profiles')
+          .update({ account_role: 'owner' })
+          .eq('user_id', a.userId)
+          .eq('account_id', a.accountId)
+      );
+      const session = client();
+      const login = await session.auth.signInWithPassword({
+        email: a.email,
+        password,
+      });
+      if (login.error || !login.data.session)
+        throw Error('Scoped synthetic authentication failed');
+      const who = await session.auth.getUser();
+      expect(who.data.user?.id).toBe(a.userId);
+      sessions.push({ client: session, password });
+    }
+    const [a, b] = m.actors;
+    const actor = await authorizeAccountAccess(db, {
+      userId: a.userId,
+      requestedAccountId: a.accountId,
+    });
+    const outsider = await authorizeAccountAccess(db, {
+      userId: b.userId,
+      requestedAccountId: b.accountId,
+    });
+    await value(
+      db
+        .from('whatsmedi_providers')
+        .update({ active: true })
+        .eq('account_id', a.accountId)
+        .eq('id', m.provision.providerId)
+    );
+    await value(
+      db
+        .from('whatsmedi_services')
+        .update({ active: true })
+        .eq('account_id', a.accountId)
+        .eq('id', m.service.serviceId)
+    );
+    const consent = async (patch: Record<string, unknown>) =>
+      value(
+        db
+          .from('whatsmedi_person_authorizations')
+          .update(patch)
+          .eq('account_id', a.accountId)
+          .eq('id', m.patientConsent)
+      );
+    const activeConsent = () =>
+      consent({
+        status: 'active',
+        actor_id: m.entry.personId,
+        purpose: 'appointment_booking',
+        granted_at: '2026-01-01T00:00:00Z',
+        expires_at: null,
+      });
+    await activeConsent();
+    await operate(db, actor, m.run + ':resume-care-consent', 'consent', {
+      personId: m.entry.personId,
+      purpose: 'care_coordination',
+      channel: 'synthetic_fixture',
+      evidenceReference: m.run + ':resume',
+    });
+    await value(
+      db.from('whatsapp_config').insert({
+        id: m.configId,
+        user_id: a.userId,
+        account_id: a.accountId,
+        phone_number_id: m.run + '-channel',
+        access_token: 'INERT_SYNTHETIC_NOT_A_META_CREDENTIAL',
+        status: 'connected',
+        mirror_inbound_media: false,
+      })
+    );
+    const inbound = async () => {
+      if (m.messages.length >= m.maxMessages)
+        throw Error('Cumulative message budget exceeded');
+      const id = randomUUID(),
+        messageId = m.run + ':resume:' + randomUUID();
+      const body = {
+        providerId: m.provision.providerId,
+        serviceId: m.service.serviceId,
+        scheduledAt: '2026-09-01T10:00:00Z',
+        appointmentType: 'SYNTHETIC consultation',
+        confirmed: true,
+        idempotencyKey: randomUUID(),
+      };
+      const text = '/health workflow.appointment ' + JSON.stringify(body);
+      const rawBody = JSON.stringify({
+        entry: [
+          {
+            changes: [
+              {
+                value: {
+                  metadata: { phone_number_id: m.run + '-channel' },
+                  messages: [
+                    {
+                      id: messageId,
+                      from: m.patientPhone,
+                      type: 'text',
+                      text: { body: text },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        ],
+      });
+      m.messages.push(id);
+      await save();
+      await value(
+        db.from('messages').insert({
+          id,
+          conversation_id: m.entry.conversationId,
+          sender_type: 'customer',
+          status: 'delivered',
+          message_id: messageId,
+          content_text: text,
+        })
+      );
+      return {
+        rawBody,
+        signature:
+          'sha256=' +
+          createHmac('sha256', secret).update(rawBody).digest('hex'),
+        accountId: a.accountId,
+        contactId: m.entry.contactId,
+        conversationId: m.entry.conversationId,
+        messageId,
+        phoneNumberId: m.run + '-channel',
+      };
+    };
+    const execute = async (
+      input: Gate4Inbound,
+      connection: SupabaseClient = db
+    ) => {
+      const r = await handleSignedGate4Inbound(connection, input);
+      if (
+        'executionId' in r &&
+        r.executionId &&
+        !m.executions.includes(r.executionId)
+      ) {
+        m.executions.push(r.executionId);
+        await save();
+      }
+      if (m.executions.length >= m.maxExecutions)
+        throw Error('Cumulative execution budget exceeded');
+      return r;
+    };
+    phase = 'remaining-consent';
+    await consent({
+      status: 'active',
+      granted_at: '2019-01-01T00:00:00Z',
+      expires_at: '2020-01-01T00:00:00Z',
+    });
+    await checked(
+      'expired consent with valid grant/expiry ordering denied',
+      (await execute(await inbound())).status === 'rejected'
+    );
+    await activeConsent();
+    await consent({ actor_id: 'missing-grant' });
+    await checked(
+      'missing patient-self consent denied',
+      (await execute(await inbound())).status === 'rejected'
+    );
+    await activeConsent();
+    await consent({ purpose: 'clinical_conversation' });
+    await checked(
+      'consent purpose mismatch denied',
+      (await execute(await inbound())).status === 'rejected'
+    );
+    await activeConsent();
+    phase = 'application-security';
+    await denied('unauthenticated application access denied', () =>
+      authorizeAccountAccess(db, { userId: null })
+    );
+    await denied('authenticated outsider account authorization denied', () =>
+      authorizeAccountAccess(db, {
+        userId: b.userId,
+        requestedAccountId: a.accountId,
+      })
+    );
+    await denied('authenticated outsider Patient360 denied', () =>
+      patient360WithHealthOS(db, outsider, m.entry.personId)
+    );
+    await denied('wrong person context denied', () =>
+      patient360WithHealthOS(db, actor, randomUUID())
+    );
+    await denied(
+      'forged application capability cannot mutate CRM via service client',
+      () =>
+        operate(db, { ...actor }, randomUUID(), 'transition', {
+          journeyId: m.entry.journeyId,
+          state: 'TRIAGED',
+        })
+    );
+    await denied('direct adapter requires durable claim', () =>
+      new Gate4AppointmentAdapter(db).create({
+        providerId: m.provision.providerId,
+        personId: m.entry.personId,
+      })
+    );
+    const unsupported = async (): Promise<never> => {
+      throw Error('Unsupported');
+    };
+    const handlers = createHealthcareActionHandlers(
+      {
+        providers: { search: unsupported },
+        diagnostics: { search: unsupported },
+        pharmacies: { search: unsupported },
+      },
+      {
+        appointments: new Gate4AppointmentAdapter(db),
+        diagnosticBookings: { create: unsupported },
+      }
+    );
+    const registry = new ActionRegistry();
+    registry.register({
+      definition: new HealthcareActionCatalog().get('appointment.create')!,
+      handler: handlers.appointmentCreate,
+    });
+    const executor = new ActionExecutor(registry);
+    const request = {
+      accountId: a.accountId,
+      personId: m.entry.personId,
+      actionId: 'appointment.create',
+      capability: 'appointment.create',
+      correlationId: randomUUID(),
+      idempotencyKey: randomUUID(),
+      consentGranted: true,
+      userConfirmed: true,
+      input: { providerId: m.provision.providerId, personId: m.entry.personId },
+    };
+    await checked(
+      'unsupported agent capability rejected',
+      (
+        await executor.execute({
+          ...request,
+          capability: 'medication.prescribe',
+        })
+      ).status === 'rejected'
+    );
+    await checked(
+      'caller booleans cannot bypass durable executor claim',
+      (await executor.execute(request)).status === 'failed'
+    );
+    for (const [label, c] of [
+      ['anon', client()],
+      ['authenticated-A', sessions[0].client],
+      ['authenticated-B', sessions[1].client],
+    ] as const) {
+      const rpc = await c.rpc('create_whatsmedi_gate4_appointment', {
+        p_execution_id: m.firstExecution,
+      });
+      await checked(
+        label + ' privileged RPC denied',
+        rpc.error?.code === '42501'
+      );
+      const mutation = await c
+        .from('whatsmedi_crm_actions')
+        .update({ title: 'FORBIDDEN' })
+        .eq('id', m.firstExecution)
+        .select('id');
+      await checked(
+        label + ' direct CRM mutation denied',
+        mutation.error?.code === '42501' ||
+          (!mutation.error && mutation.data?.length === 0)
+      );
+      const event = await c
+        .from('whatsmedi_health_events')
+        .select('id')
+        .eq('id', m.firstExecution);
+      await checked(
+        label + ' event RLS denies direct read',
+        event.error?.code === '42501' ||
+          (!event.error && event.data?.length === 0)
+      );
+    }
+    const existingTask = await value(
+      db
+        .from('whatsmedi_crm_actions')
+        .select('title')
+        .eq('account_id', a.accountId)
+        .eq('id', m.firstExecution)
+        .single()
+    );
+    await checked(
+      'denied CRM probes leave task unchanged',
+      existingTask.title === 'Verify pending provider appointment request'
+    );
+    const before = await value(
+      db
+        .from('whatsmedi_action_executions')
+        .select('result')
+        .eq('account_id', a.accountId)
+        .eq('id', m.firstExecution)
+        .single()
+    );
+    const rewrite = await db
+      .from('whatsmedi_action_executions')
+      .update({ result: {} })
+      .eq('account_id', a.accountId)
+      .eq('id', m.firstExecution);
+    const erase = await db
+      .from('whatsmedi_health_events')
+      .delete()
+      .eq('account_id', a.accountId)
+      .eq('id', m.firstExecution);
+    const after = await value(
+      db
+        .from('whatsmedi_action_executions')
+        .select('result')
+        .eq('account_id', a.accountId)
+        .eq('id', m.firstExecution)
+        .single()
+    );
+    await checked(
+      'immutable terminal execution and event enforced',
+      rewrite.error?.code === '55000' &&
+        erase.error?.code === '55000' &&
+        JSON.stringify(before) === JSON.stringify(after)
+    );
+    phase = 'downstream-failure';
+    // Synchronization only: forward every actual RPC result unchanged, but let a
+    // real run-owned service deactivation commit between context and adapter RPCs.
+    let barrier = false;
+    const racing = new Proxy(db, {
+      get(target, prop) {
+        if (prop === 'rpc')
+          return async (name: string, args: Record<string, unknown>) => {
+            const response = await target.rpc(name, args);
+            if (
+              name === 'whatsmedi_gate4_context' &&
+              !response.error &&
+              !barrier
+            ) {
+              barrier = true;
+              await value(
+                db
+                  .from('whatsmedi_services')
+                  .update({ active: false })
+                  .eq('account_id', a.accountId)
+                  .eq('id', m.service.serviceId)
+              );
+            }
+            return response;
+          };
+        const v = Reflect.get(target, prop);
+        return typeof v === 'function' ? v.bind(target) : v;
+      },
+    }) as SupabaseClient;
+    const failureRequest = await inbound();
+    const failure = await execute(failureRequest, racing);
+    await checked(
+      'actual downstream eligibility loss propagates failed result',
+      barrier && failure.status === 'failed'
+    );
+    if (!('executionId' in failure)) throw Error('Failure claim absent');
+    m.failureExecution = failure.executionId;
+    await save();
+    for (const table of [
+      'whatsmedi_appointments',
+      'whatsmedi_crm_actions',
+      'whatsmedi_follow_ups',
+    ]) {
+      const rows = await value(
+        db
+          .from(table)
+          .select('id')
+          .eq('account_id', a.accountId)
+          .eq('id', failure.executionId)
+      );
+      await checked('downstream failure leaves no ' + table, rows.length === 0);
+    }
+    const failedEvent = await value(
+      db
+        .from('whatsmedi_health_events')
+        .select('metadata')
+        .eq('account_id', a.accountId)
+        .eq('id', failure.executionId)
+        .single()
+    );
+    await checked(
+      'failure timeline records failure without provider confirmation',
+      failedEvent.metadata.status === 'failed' &&
+        failedEvent.metadata.providerStatus !== 'confirmed'
+    );
+    await value(
+      db
+        .from('whatsmedi_services')
+        .update({ active: true })
+        .eq('account_id', a.accountId)
+        .eq('id', m.service.serviceId)
+    );
+    await checked(
+      'terminal failed replay never retries provider write',
+      (await execute(failureRequest)).status === 'failed'
+    );
+    phase = 'atomicity';
+    const graph = async () => {
+      const snapshot: Record<string, unknown> = {};
+      for (const table of [
+        'whatsmedi_action_executions',
+        'whatsmedi_appointments',
+        'whatsmedi_crm_actions',
+        'whatsmedi_follow_ups',
+        'whatsmedi_health_events',
+        'whatsmedi_ai_audit',
+      ]) {
+        snapshot[table] = await value(
+          db.from(table).select('id').eq('account_id', a.accountId).order('id')
+        );
+      }
+      return snapshot;
+    };
+    const beforeAtomic = await graph();
+    await promisify(execFile)(
+      'powershell',
+      ['-NoProfile', '-File', root + 'atomicity.ps1'],
+      { timeout: 90000, maxBuffer: 1024 * 1024 }
+    ).catch(() => {
+      throw Error(
+        'Atomicity probe failed; inspect sanitized proof, do not blindly retry'
+      );
+    });
+    const atomic = JSON.parse(
+      await readFile(root + 'atomicity-result.json', 'utf8')
+    );
+    await checked(
+      'hosted authoritative false-success rejection and atomic rollback',
+      atomic.verification?.status === 'PASS' &&
+        atomic.verification?.remaining === 0
+    );
+    await checked(
+      'outer rollback removes every generated graph row',
+      JSON.stringify(await graph()) === JSON.stringify(beforeAtomic)
+    );
+    phase = 'independent-readback';
+    await save();
+    await promisify(execFile)(
+      process.execPath,
+      [
+        'node_modules/vitest/vitest.mjs',
+        'run',
+        '--config',
+        'src/whatsmedi/medcaregpt/testing/gate4-hosted.config.ts',
+      ],
+      {
+        env: {
+          ...process.env,
+          GATE4_CHILD: '1',
+          GATE4_PARENT_PID: String(process.pid),
+          GATE4_SYNTHETIC_PASSWORD: sessions[0].password,
+        },
+        timeout: 120000,
+        maxBuffer: 1024 * 1024,
+      }
+    ).catch(() => {
+      throw Error('Independent authenticated read-back failed');
+    });
+    const readback = JSON.parse(
+      await readFile(root + 'independent-readback.json', 'utf8')
+    );
+    await checked(
+      'independent authenticated durable chain read-back',
+      readback.status === 'PASS' &&
+        readback.pid !== process.pid &&
+        readback.persistedExecutionResult &&
+        readback.correlatedAudit
+    );
+    success = true;
+    m.state = 'RESUME_CHECKS_PASSED';
+    await save();
+  } finally {
+    vi.unstubAllEnvs();
+    const retired = [];
+    for (let i = 0; i < m.actors.length; i++) {
+      const a = m.actors[i];
+      if (sessions[i])
+        await sessions[i].client.auth.signOut({ scope: 'global' });
+      const r = await db.auth.admin.updateUserById(a.userId, {
+        ban_duration: '876000h',
+        password: randomUUID() + randomUUID(),
+      });
+      retired.push({
+        userId: a.userId,
+        banAndPasswordRotationSucceeded: !r.error,
+      });
+    }
+    await writeFile(
+      root + 'resume-auth-retirement.json',
+      JSON.stringify(retired, null, 2)
+    );
+    await writeFile(
+      root + 'resume-result.json',
+      JSON.stringify(
+        {
+          status: success ? 'PASS' : 'FAIL',
+          phase,
+          checks,
+          priorChecksPreserved: 28,
+          cleanupPending: true,
+          providerBoundary: 'CONTROLLED-SYNTHETIC',
+          downstreamBarrier:
+            'Real committed service deactivation between unmodified context and adapter RPC responses',
+        },
+        null,
+        2
+      )
+    );
+  }
+});

@@ -1,0 +1,10 @@
+# Pharmacy Gate 4 — Intelligence gap matrix
+
+Updated 2026-10-08. **LOCAL CERTIFIED — BOUNDED ASSISTANCE**.
+
+| Requirement             | Local implementation/proof                                                                                                                                    | Remaining certification                                                                                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intelligence capability | Existing governed gateway/capability reuse, factual draft boundary, request context/output provenance, audited manual fallback, stuck-order/refill surfacing. | No live provider execution. Automatic prescription OCR and clinical knowledge retrieval are not implemented/certified; manual pharmacist transcription is available. Approve actual model/processor scope separately. |
+| Evidence                | Capability/role/prohibition tests; audited API fallback with models disabled; manual transaction E2E.                                                         | Hosted or real proof is not inferred from local results.                                                                                                                                                              |
+
+See the [programme report](../../pharmacy-programme/REPORT.md), [approval queue](../../pharmacy-programme/APPROVAL-QUEUE.md), and [evidence index](evidence/README.md). No gate checkpoint caused a pause in independent local development. Previous Core and Pharmacy evidence is preserved.

@@ -1,0 +1,17 @@
+{
+  "hostedMigrationVerified": true,
+  "gate4Closure": "OPEN",
+  "hostedMutationExecuted": true,
+  "hostedCertified": false,
+  "hostedNamedChecksPassed": 28,
+  "hostedFailed": 1,
+  "verifiedAt": "2026-09-27T09:09:09.8807879Z",
+  "gate5": "NOT_STARTED",
+  "buildExit": 0,
+  "offlineFailed": 0,
+  "status": "HOSTED_PARTIAL_RUN_FAILED",
+  "typecheckExit": 0,
+  "testFiles": 147,
+  "cleanupVerified": true,
+  "tests": 1366
+}

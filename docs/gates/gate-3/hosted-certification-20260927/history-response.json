@@ -1,0 +1,7 @@
+{
+  "acknowledged": true,
+  "storedStatements": "original applied migration plus authorized post-apply hardening",
+  "migrationReexecuted": false,
+  "checkedAt": "2026-09-27T07:54:43.3589314Z",
+  "version": "20260927090000"
+}

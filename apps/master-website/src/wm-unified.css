@@ -1,0 +1,210 @@
+/*
+ * WhatsMedi shared visual system.
+ *
+ * This file is deliberately presentation-only. It is loaded after legacy route
+ * styles so that every recovered public page consumes the same approved brand
+ * tokens, typography and component vocabulary without changing any route
+ * structure, JavaScript hooks, forms or workflow controls.
+ */
+
+:root {
+  --wm-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --wm-hi-font: "Noto Sans Devanagari", "Nirmala UI", var(--wm-font);
+
+  /* Approved homepage palette: one source of truth for public routes. */
+  --wm-navy: #10243a;
+  --wm-ink: #0b1f42;
+  --wm-green: #087454;
+  --wm-green-hover: #065f46;
+  --wm-mint: #eaf7f1;
+  --wm-page: #f5f8ff;
+  --wm-surface: #ffffff;
+  --wm-text: #24384d;
+  --wm-muted: #526575;
+  --wm-line: #dce5e8;
+  --wm-footer: #071923;
+
+  --wm-radius: 16px;
+  --wm-control-radius: 12px;
+  --wm-content: 1180px;
+  --wm-section: clamp(52px, 7vw, 88px);
+  --wm-shadow: 0 10px 28px rgba(11, 31, 66, .08);
+  --wm-focus: 0 0 0 3px rgba(8, 116, 84, .2);
+}
+
+html { background: var(--wm-page); color: var(--wm-text); font-family: var(--wm-font); }
+body { background: var(--wm-page) !important; color: var(--wm-text) !important; font-family: var(--wm-font) !important; line-height: 1.6; }
+:lang(hi) { font-family: var(--wm-hi-font) !important; }
+
+/* Hindi publication remains controlled by wm-i18n.js; these rules only supply safe type support. */
+body[data-wm-master="home"] main { background: transparent; color: inherit; }
+body[data-wm-master="home"] :is(h1, h2, h3, h4, h5, h6) { color: var(--wm-ink) !important; font-family: var(--wm-font) !important; letter-spacing: -.025em; }
+body[data-wm-master="home"] h1 { font-size: clamp(34px, 4vw, 56px); font-weight: 700; line-height: 1.12; }
+body[data-wm-master="home"] h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.2; }
+body[data-wm-master="home"] h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; line-height: 1.28; }
+body[data-wm-master="home"] :is(p, li, dd) { color: var(--wm-text); line-height: 1.65; }
+
+/* Layout primitives shared by legacy and current public routes. */
+.shell, .container, .inner { margin-inline: auto; max-width: var(--wm-content); }
+body[data-wm-master="home"] :is(.section, .fp-section, .fy-section, .sp-section, [class*="section"]) { padding-block: var(--wm-section); }
+body[data-wm-master="home"] :is(.section.alt, .section.cream, .alt-section, .muted-section) { background: var(--wm-surface) !important; }
+body[data-wm-master="home"] :is(.eyebrow, .kicker, .overline) { color: var(--wm-green) !important; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Page heroes retain their unique content, but share the approved visual field. */
+body[data-wm-master="home"] :is(.hero, .page-hero, .pagehero, .p1-hero, .app-hero, .phase-hero, .fp-hero, .fy-hero, .sp-hero, .final-page-hero, [class*="hero"]) {
+  background: radial-gradient(circle at 45% 0%, #defaf0 0%, transparent 41%), radial-gradient(circle at 1% 0%, #def6f2 0%, transparent 29%), linear-gradient(110deg, var(--wm-page) 10%, #ffffff 100%) !important;
+  border-color: #e4ebf7 !important;
+  color: var(--wm-ink) !important;
+  padding-top: clamp(44px, 6vw, 72px);
+  padding-bottom: clamp(44px, 6vw, 66px);
+}
+body[data-wm-master="home"] :is(.hero, .page-hero, .pagehero, [class*="hero"]) :is(h1, h2, h3) { color: var(--wm-ink) !important; }
+body[data-wm-master="home"] :is(.hero, .page-hero, .pagehero, [class*="hero"]) :is(.lead, p) { color: #213657 !important; }
+
+/* Standard cards. Semantic notice states are intentionally excluded: warning,
+ * error and success retain distinct accessible meaning in healthcare UX. */
+body[data-wm-master="home"] :is(.card, .ui-card, .faq-item, .quick-card, .feature-card, .function-card, .market-card, .market-cards-final article, .panel, .sim-shell, .form-card, .account-card, .permission-list article, .family-grid article, .smart-steps > div, [class*="card"], [class*="panel"], [class*="wizard"], [class*="composer"]):not([class*="error"]):not([class*="warning"]):not([class*="success"]):not(.wm-master-header):not(.wm-master-topline) {
+  background: var(--wm-surface) !important;
+  border-color: var(--wm-line) !important;
+  border-radius: var(--wm-radius) !important;
+  box-shadow: var(--wm-shadow) !important;
+  color: var(--wm-text);
+}
+
+/* Dark variants are deliberately after generic cards. This replaces the old
+ * repeated-class specificity hack while retaining the same DOM and behaviour. */
+body[data-wm-master="home"] :is(.dark, [class*="dark"], .owner-panel, .truth, .keep, .pharmacy, [class*="law"]) { background: var(--wm-navy) !important; border-color: var(--wm-navy) !important; color: #ffffff !important; }
+body[data-wm-master="home"] :is(.dark, [class*="dark"], .owner-panel, .truth, .keep, .pharmacy, [class*="law"]) :is(h1, h2, h3, h4, p, small, span, b) { color: inherit !important; }
+
+/* Marketplace surfaces are intentionally dark but do not use a generic
+ * "dark" class. Keep this semantic exception beside the global typography
+ * rules so the later unified stylesheet cannot turn their copy navy. */
+body[data-wm-master="home"] :is(.request-port, .smart-panel, .why-card, .flywheel, .mp-final) :is(h1, h2, h3, h4, p, li, small, span, b, label) { color: #ffffff !important; }
+body[data-wm-master="home"] .request-port :is(p, li, small) { color: #bed0ca !important; }
+
+/* Controls use shared geometry and focus indication; route-specific semantic
+ * states and JavaScript class names remain untouched. */
+body[data-wm-master="home"] :is(.btn, .button, [class*="btn"], [class*="button"], button:not(.wm-master-hamburger):not(.wm-master-theme):not(.wm-master-language), input[type="button"], input[type="reset"], button[type="submit"], input[type="submit"]) { border-radius: var(--wm-control-radius) !important; font-family: var(--wm-font) !important; }
+body[data-wm-master="home"] :is(.btn.green, .btn.primary, .button.primary, button.primary, button.next, [class*="primary"].btn, [class*="next"].btn, button[type="submit"], input[type="submit"]) { background: var(--wm-green) !important; border-color: var(--wm-green) !important; color: #ffffff !important; }
+body[data-wm-master="home"] :is(.btn.green, .btn.primary, .button.primary, button.primary, button.next, [class*="primary"].btn, [class*="next"].btn, button[type="submit"], input[type="submit"]):hover { background: var(--wm-green-hover) !important; border-color: var(--wm-green-hover) !important; }
+body[data-wm-master="home"] :is(.btn.dark, .button.dark) { background: var(--wm-navy) !important; border-color: var(--wm-navy) !important; color: #ffffff !important; }
+body[data-wm-master="home"] :is(.btn.light, .btn.outline, .button.secondary) { background: #ffffff !important; border-color: var(--wm-line) !important; color: var(--wm-ink) !important; }
+body[data-wm-master="home"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { background: #ffffff !important; border: 1px solid var(--wm-line) !important; border-radius: var(--wm-control-radius) !important; box-shadow: none !important; color: var(--wm-text) !important; font-family: var(--wm-font) !important; }
+body[data-wm-master="home"] :is(input, select, textarea):focus { border-color: var(--wm-green) !important; box-shadow: var(--wm-focus) !important; outline: none !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--wm-green) !important; outline-offset: 3px; }
+
+/* Shell compatibility. The injected master shell owns its exact anatomy. */
+body[data-wm-master="home"] :is(.wm-master-topline, .topline) { background: var(--wm-navy) !important; }
+body[data-wm-master="home"] :is(.wm-master-header, header.nav) { background: #f5f7f8 !important; border-bottom-color: var(--wm-line) !important; box-shadow: 0 2px 8px rgba(16, 36, 58, .043) !important; }
+#wm-footer2026, body[data-wm-master="home"] :is(.wm-master-footer, footer.footer) { background: var(--wm-footer) !important; color: #d5e1e4 !important; }
+#wm-footer2026 :is(p, a, li), body[data-wm-master="home"] :is(.wm-master-footer, footer.footer) :is(p, a, li) { color: #d5e1e4 !important; }
+#wm-footer2026 :is(h2, h3, h4, strong), body[data-wm-master="home"] :is(.wm-master-footer, footer.footer) :is(h2, h3, h4, strong) { color: #ffffff !important; }
+
+@media (max-width: 900px) { body[data-wm-master="home"] :is(.section, .fp-section, .fy-section, .sp-section, [class*="section"]) { padding-block: 52px; } }
+@media (max-width: 760px) { body[data-wm-master="home"] :is(.hero, .page-hero, .pagehero, [class*="hero"]) { padding-top: 40px; padding-bottom: 40px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Theme tokens belong to the shared shell.  They deliberately sit after the
+ * legacy light-mode normalisation so a user-selected dark theme is not
+ * silently recoloured by page-specific historical CSS. */
+html[data-theme="dark"] body[data-wm-master="home"] { --wm-page:#0b172a; --wm-surface:#12233b; --wm-ink:#f4f8fc; --wm-text:#d5e1ee; --wm-line:#38506d; --wm-muted:#b7c8da; --wm-navy:#071426; --wm-focus:0 0 0 3px #8ff0dc; color-scheme:dark; background:var(--wm-page); color:var(--wm-text); }
+html[data-theme="dark"] body[data-wm-master="home"] main { background:var(--wm-page) !important; color:var(--wm-text) !important; }
+html[data-theme="dark"] body[data-wm-master="home"] :is(h1,h2,h3,h4,h5,h6) { color:var(--wm-ink) !important; }
+html[data-theme="dark"] body[data-wm-master="home"] :is(p,li,dd,dt,label) { color:var(--wm-text) !important; }
+html[data-theme="dark"] body[data-wm-master="home"] :is(.card,.ui-card,.faq-item,.quick-card,.feature-card,.function-card,.market-card,.market-cards-final article,.panel,.sim-shell,.form-card,.account-card,.permission-list article,.family-grid article,.smart-steps > div,[class*="card"],[class*="panel"],[class*="wizard"],[class*="composer"]):not([class*="error"]):not([class*="warning"]):not([class*="success"]) { background:var(--wm-surface) !important; border-color:var(--wm-line) !important; color:var(--wm-text) !important; }
+html[data-theme="dark"] body[data-wm-master="home"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea) { background:#0b172a !important; border-color:var(--wm-line) !important; color:var(--wm-ink) !important; }
+html[data-theme="dark"] body[data-wm-master="home"] :is(input,textarea)::placeholder { color:var(--wm-muted) !important; opacity:1; }
+html[data-theme="dark"] body[data-wm-master="home"] :is(.hero,.page-hero,.pagehero,.p1-hero,.app-hero,.phase-hero,.fp-hero,.fy-hero,.sp-hero,.final-page-hero,[class*="hero"]) { background:linear-gradient(120deg,#0b172a,#122b43) !important; border-color:var(--wm-line) !important; }
+html[data-theme="dark"] body[data-wm-master="home"] :is(.hero,.page-hero,.pagehero,[class*="hero"]) :is(.lead,p) { color:var(--wm-text) !important; }
+
+/* WHATSMEDI UNIVERSAL HOMEPAGE BACKGROUND V1 */
+
+/* Global brand background — matches approved homepage direction */
+html:not([data-theme="dark"]) body[data-wm-master] {
+    background:
+        radial-gradient(circle at 45% 0%, #defaf0 0%, transparent 41%),
+        radial-gradient(circle at 1% 0%, #def6f2 0%, transparent 29%),
+        linear-gradient(110deg, #f5f7f8 10%, #f3f8ff 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Keep page content surfaces transparent where appropriate */
+html:not([data-theme="dark"]) body[data-wm-master] > main {
+    background: transparent;
+}
+
+/* Maintain approved dark theme */
+html[data-theme="dark"] body[data-wm-master] {
+    background: #0c1722 !important;
+    color: #edf5f2;
+}
+
+/* Preserve card and panel surfaces */
+body[data-wm-master] .card,
+body[data-wm-master] .ui-card,
+body[data-wm-master] .feature-card {
+    background-color: var(--wm-card-bg, #ffffff);
+}
+
+/* WM HOMEPAGE BACKGROUND GLOBAL V2 */
+html:not([data-theme="dark"]) body[data-wm-master] main,
+html:not([data-theme="dark"]) body[data-wm-master] .hero,
+html:not([data-theme="dark"]) body[data-wm-master] .page-hero,
+html:not([data-theme="dark"]) body[data-wm-master] .pagehero {
+    background:
+        radial-gradient(circle at 45% 0%, #defaf0 0%, transparent 41%),
+        radial-gradient(circle at 1% 0%, #def6f2 0%, transparent 29%),
+        linear-gradient(110deg, #f5f7f8 10%, #f3f8ff 100%) !important;
+}
+
+html[data-theme="dark"] body[data-wm-master] main,
+html[data-theme="dark"] body[data-wm-master] .hero,
+html[data-theme="dark"] body[data-wm-master] .page-hero,
+html[data-theme="dark"] body[data-wm-master] .pagehero {
+    background: #0c1722 !important;
+}
+
+/* WHATSMEDI CANONICAL BACKGROUND V3 */
+html:not([data-theme="dark"]) body[data-wm-master],
+html:not([data-theme="dark"]) body[data-wm-master] main,
+html:not([data-theme="dark"]) body[data-wm-master] .hero,
+html:not([data-theme="dark"]) body[data-wm-master] .page-hero,
+html:not([data-theme="dark"]) body[data-wm-master] .pagehero {
+    background-image: radial-gradient(circle at 45% 0%,#defaf0 0%,transparent 41%),radial-gradient(circle at 1% 0%,#def6f2 0%,transparent 29%),linear-gradient(110deg,var(--wm-bg) 10%,#f3f8ff 100%) !important;
+    background-color: #f5f7f8 !important;
+}
+
+html[data-theme="dark"] body[data-wm-master] {
+    background-color: #0c1722 !important;
+}
+
+/* END WHATSMEDI CANONICAL BACKGROUND */
+/* WM EXACT HOMEPAGE BACKGROUND V4 */
+html:not([data-theme="dark"]) body[data-wm-master] {
+    --wm-page-gradient:
+        radial-gradient(circle at 45% 0%, #defaf0 0%, transparent 41%),
+        radial-gradient(circle at 1% 0%, #def6f2 0%, transparent 29%),
+        linear-gradient(110deg, #f5f7f8 10%, #f3f8ff 100%);
+}
+
+html:not([data-theme="dark"]) body[data-wm-master] :is(
+    main,
+    main > section,
+    main > .hero,
+    main > .page-hero,
+    main > .pagehero,
+    .fy-hero,
+    .fp-hero,
+    .pharmacy-hero,
+    .refill-hero,
+    .family-hero,
+    .marketplace-hero
+) {
+    background-color: transparent !important;
+    background-image: var(--wm-page-gradient) !important;
+}
+
+html[data-theme="dark"] body[data-wm-master] {
+    --wm-page-gradient: none;
+}
+/* END WM BACKGROUND V4 */

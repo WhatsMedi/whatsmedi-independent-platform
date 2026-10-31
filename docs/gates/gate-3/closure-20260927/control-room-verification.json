@@ -1,0 +1,15 @@
+{
+  "gate2DebtRemainsUnproven": true,
+  "historicalBaseline": 13,
+  "status": "PASS",
+  "method": "Live local API response and Codex in-app browser accessibility read-back",
+  "gate3Total": 26,
+  "gate4Locked": true,
+  "gate3Accepted": 26,
+  "inProgress": 0,
+  "url": "http://localhost:3000/build-control",
+  "browserVisible": true,
+  "verifiedAt": "2026-09-27T08:05:41.5026322Z",
+  "closed": 3,
+  "notStarted": 5
+}

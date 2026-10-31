@@ -1,0 +1,11 @@
+(()=>{const chat=document.getElementById('demoChat');if(!chat)return;
+const flows={
+sugar:[['user','My sugar is 180.'],['bot','I can help you understand the number. First, was this fasting, after a meal, or a random reading?'],['bot','WhatsMedi would also check for symptoms that need urgent attention and use your known context before suggesting the next appropriate step.']],
+report:[['user','Explain this blood report.'],['bot','The live product would first upload the report privately, identify the test values actually present, then explain them in plain language without inventing missing information.'],['bot','Important findings would be separated from normal findings, followed by questions or next actions to discuss with a clinician where appropriate.']],
+father:[['user','My father is feeling dizzy.'],['bot','Because this is about another family member, WhatsMedi first resolves who the request is about and the relevant context.'],['bot','A symptom-safety flow would ask focused questions. If red-flag symptoms are present, normal conversation stops and urgent escalation guidance takes over.']],
+medicine:[['user','What is this medicine for?'],['bot','Saathi can explain common uses, how to read the prescribed instructions, common precautions and adherence support.'],['bot','It does not prescribe, change the dose, or turn an explanation into an order without the correct prescription and pharmacy pathway.']],
+order:[['user','I need my regular medicines.'],['bot','I can help start the medicine journey. Prescription-dependent requests move to WhatsMedi Pharmacy™ for secure upload and pharmacist review.'],['bot','Next action: continue to the pharmacy request →']]
+};
+document.querySelectorAll('[data-demo]').forEach(btn=>btn.addEventListener('click',()=>{chat.innerHTML='<div class="sim-bubble bot">Good morning. What can I help you with today?</div>';(flows[btn.dataset.demo]||[]).forEach(([who,msg])=>{const d=document.createElement('div');d.className='sim-bubble '+who;d.textContent=msg;chat.appendChild(d)});if(btn.dataset.demo==='order'){const a=document.createElement('a');a.href='/order.html';a.className='sim-action';a.textContent='Continue to WhatsMedi Pharmacy™ →';chat.appendChild(a)}}));
+const q=new URLSearchParams(location.search).get('demo');if(q){const b=document.querySelector('[data-demo="'+q+'"]');if(b)b.click()}
+})();

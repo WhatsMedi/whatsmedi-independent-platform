@@ -1,0 +1,10 @@
+{
+  "cleanup": "powershell -NoProfile -File docs/gates/gate-4/next-closure-20261003/cleanup.ps1",
+  "targeted": "node node_modules/vitest/vitest.mjs run src/whatsmedi/medcaregpt/next.test.ts src/whatsmedi/medcaregpt/gate4-e2e.test.ts src/whatsmedi/build-control/gate4-closure.test.ts src/whatsmedi/build-control/gate4-progress.test.ts",
+  "hostedContinuation": "GATE4_NEXT=1 GATE4_NEXT_READBACK=1 node node_modules/vitest/vitest.mjs run --config src/whatsmedi/medcaregpt/testing/gate4-hosted.config.ts",
+  "regression": "regression-command.json",
+  "build": "npm run build",
+  "hostedInitial": "GATE4_NEXT=1 node node_modules/vitest/vitest.mjs run --config src/whatsmedi/medcaregpt/testing/gate4-hosted.config.ts",
+  "readOnly": "powershell -NoProfile -File docs/gates/gate-4/reconciliation-20261003/inspect.ps1 -destination <preflight|before-cleanup|after-cleanup>",
+  "typecheck": "npm run typecheck"
+}

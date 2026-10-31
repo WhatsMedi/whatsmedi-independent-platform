@@ -1,0 +1,24 @@
+NEW CODE / CONFIG
+src/whatsmedi/pharmacy/persistent-service.ts
+src/whatsmedi/pharmacy/canonical-contracts.ts
+src/whatsmedi/pharmacy/persistent-integration.test.ts
+src/whatsmedi/pharmacy/testing/database.ts
+src/whatsmedi/pharmacy/testing/independent-reader.mjs
+vitest.pharmacy-prior-gates.config.ts
+
+EXTENDED EXISTING TEST INFRASTRUCTURE
+src/whatsmedi/medcaregpt/testing/action-database.ts — additive withClosedDatabase helper only
+
+NEW MIGRATION
+supabase/migrations/20261007170000_whatsmedi_pharmacy_gate1.sql
+
+DOCUMENTATION / EVIDENCE
+docs/gates/README.md
+docs/gates/gate-1/pharmacy/README.md
+docs/gates/gate-1/pharmacy/GAP-MATRIX.md
+docs/gates/gate-1/pharmacy/GATE-1-PHARMACY-CLOSURE.md
+docs/gates/gate-1/pharmacy/evidence/continuation-20261007/ — reports, preserved prior copies, logs and JSON evidence
+
+Original Pharmacy domain/service/state-machine/identity and 17 tests preserved.
+No existing application routes/components/UI changed.
+No hosted migration, production data write, commit, push or deployment.

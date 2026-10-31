@@ -1,0 +1,32 @@
+{
+  "verifiedAt": "2026-09-27T12:30:47.8334693+05:30",
+  "gate": 3,
+  "status": "IN_PROGRESS",
+  "parentTestFiles": 2,
+  "parentTestsPassed": 63,
+  "gate3TestsPassed": 44,
+  "controlRoomTestsPassed": 19,
+  "independentChildTestsPassed": 1,
+  "testsFailed": 0,
+  "testsSkipped": 0,
+  "typecheckExit": 0,
+  "buildExit": 0,
+  "hostedExecuted": false,
+  "independentDatabaseSessionContentionProven": false,
+  "frozenEvidenceFilesChecked": 167,
+  "frozenEvidenceFilesChanged": 0,
+  "implementationPercent": 92.3,
+  "localVerificationPercent": 92.3,
+  "hostedVerificationPercent": 0,
+  "closureReadinessPercent": 46.2,
+  "blockerStates": [
+    "RESOLVED LOCALLY",
+    "RESOLVED LOCALLY",
+    "PARTIAL",
+    "RESOLVED LOCALLY",
+    "RESOLVED LOCALLY",
+    "RESOLVED LOCALLY",
+    "PENDING HOSTED PROOF",
+    "PARTIAL"
+  ]
+}

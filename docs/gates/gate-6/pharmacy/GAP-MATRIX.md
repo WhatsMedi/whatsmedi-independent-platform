@@ -1,0 +1,10 @@
+# Pharmacy Gate 6 — Protection gap matrix
+
+Updated 2026-10-08. **LOCAL CERTIFIED**.
+
+| Requirement           | Local implementation/proof                                                                                                                                                                                                                | Remaining certification                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Protection capability | Database authority/state/replay; bilateral and multiple-pharmacy isolation; restrictive shared CRM guards; owner/admin MFA; private files and invoice binding; consent; bounded/rate-limited routes; audit and secure server credentials. | Actual signed Supabase JWT/PostgREST, Storage policy and signed expiry, hosted rate limits/encryption infrastructure and approved recovery rehearsal. |
+| Evidence              | Persistent and API adversarial tests, direct authenticated PostgreSQL RLS, disabled-RLS migration preflight, role/consent/identity expiry and private-file boundaries.                                                                    | Hosted or real proof is not inferred from local results.                                                                                              |
+
+See the [programme report](../../pharmacy-programme/REPORT.md), [approval queue](../../pharmacy-programme/APPROVAL-QUEUE.md), and [evidence index](evidence/README.md). No gate checkpoint caused a pause in independent local development. Previous Core and Pharmacy evidence is preserved.

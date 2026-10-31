@@ -1,0 +1,30 @@
+name: Provider acceptance (isolated)
+on:
+  pull_request:
+    branches: [main, consolidation/baseline-v1]
+permissions:
+  contents: read
+concurrency:
+  group: provider-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  provider-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Public provider pages and safe handoff
+        run: |
+          node apps/master-website/tools/test-wm-runtime-config.mjs
+          node apps/master-website/tools/test-public-provider-onboarding.mjs
+          node apps/master-website/tools/test-provider-draft-resume.mjs
+          node apps/master-website/tools/build-providerverse.mjs
+          git diff --exit-code -- apps/master-website/src/providers apps/master-website/src/providers.html apps/master-website/src/provider-resources.html
+          python3 apps/master-website/tools/check-providerverse.py
+      - name: All-category activation and governed request acceptance
+        run: npx --no-install vitest run --config vitest.provider-acceptance.config.ts

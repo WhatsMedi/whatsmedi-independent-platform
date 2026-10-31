@@ -1,0 +1,16 @@
+{
+  "reviewedOn": "2026-09-27",
+  "source": "Read-only pre-live audit in this Codex conversation; source and test inspection",
+  "totalCriteria": 26,
+  "reportedLocalCriteria": 13,
+  "acceptedLocalCriteria": ["B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M"],
+  "qualification": "A withheld: observation values omitted from read-back. J means same-instance replay; K means stored-record reopen; L means SSR with mocked page authorization. Hosted acceptance remains unproven.",
+  "blockers": [
+    "Observation value read-back omits stored values; missing values fall back to labels.",
+    "Synthetic cleanup conflicts with immutable events and ingest-ledger foreign keys.",
+    "Migration-history registration and recovery procedure remains unspecified.",
+    "Hosted read-back, independent-runtime/concurrency E2E, browser acceptance and broader certification remain pending."
+  ],
+  "liveMigrationApplied": false,
+  "closureDecision": "OPEN"
+}

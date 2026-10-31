@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find a Pharmacy Near You — WhatsMedi Pharmacy™</title>
+<meta name="description" content="Find verified local WhatsMedi Pharmacy Partners that can serve your location. Choose a pharmacy, send a medicine request, save My Pharmacy™ or use Smart Match™.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#25D366">
+<link rel="canonical" href="https://whatsmedi-home-public-review.vercel.app/find-pharmacy">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WhatsMedi"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Find a Pharmacy Near You — WhatsMedi"><meta property="og:description" content="Location → Serviceability → Results → Choose → Request."><meta property="og:url" content="https://whatsmedi-home-public-review.vercel.app/find-pharmacy">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Find a Pharmacy — WhatsMedi"><meta name="twitter:description" content="Show me verified local pharmacies that can actually serve me.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/home-final.css"><link rel="stylesheet" href="/home-hardening.css"><link rel="stylesheet" href="/find-pharmacy-final.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Find a Pharmacy — WhatsMedi","url":"https://whatsmedi-home-public-review.vercel.app/find-pharmacy","description":"Location and serviceability results page for verified local WhatsMedi Pharmacy Partners."}</script>
+<link rel="stylesheet" href="/ecosystem-shell.css"></head>
+<body class="home-final">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div><span>Healthcare on WhatsApp.</span><a href="https://wa.me/917060112112">WhatsApp Support · +91 70 60 112 112</a></div></div>
+<header class="nav">
+<a class="brand" href="/"><span class="mark">∞</span><span class="brand-copy"><b>WhatsMedi™</b><small>Healthcare on WhatsApp.</small></span></a>
+<nav aria-label="Primary navigation"><a href="/for-you">For You</a><a href="/pharmacy">Pharmacy</a><a href="/pharmacy-marketplace">Marketplace</a><a href="/find-pharmacy" aria-current="page">Find a Pharmacy</a><a href="/pharmacy-partners">For Pharmacies</a><a href="/how-it-works">How It Works</a><a href="/safety">Safety</a></nav>
+<div class="nav-actions"><a class="btn light" href="/support">Support</a><a class="btn green" href="/partner/onboarding">Join Network</a></div>
+<button id="mobileToggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation">☰</button>
+</header>
+<div id="mobileDrawer" class="mobile-drawer"><a href="/for-you">For You</a><a href="/pharmacy">Pharmacy</a><a href="/pharmacy-marketplace">Marketplace</a><a href="/find-pharmacy">Find a Pharmacy</a><a href="/pharmacy-partners">For Pharmacies</a><a href="/how-it-works">How It Works</a><a href="/safety">Safety</a><a href="/support">Support</a></div>
+
+<main id="main">
+<section class="fp-hero">
+<div class="fp-shell">
+<div class="eyebrow">WhatsMedi Pharmacy™</div>
+<h1>Find a Pharmacy Near You</h1>
+<p class="lead">Enter your area, landmark or PIN to find verified WhatsMedi Pharmacy Partners™ that can serve your location. Choose the pharmacy yourself, return to My Pharmacy™ or use Smart Match™ if you want help choosing.</p>
+<div class="fp-search">
+<form id="fpSearch" class="fp-search-row"><input id="fpPlace" type="search" autocomplete="postal-code" placeholder="Area, landmark or PIN" aria-label="Area, landmark or PIN"><button class="btn light" id="fpUseLocation" type="button">Use My Location</button><button class="btn green" type="submit">Find Pharmacies</button></form>
+<div id="fpStatus" class="fp-status" aria-live="polite"></div>
+<div class="fp-launch"><span>Currently starting with Greater Noida West.</span><span>Show only verified live serviceability data.</span></div>
+<div class="fp-trust"><div>Verified Pharmacy Partners</div><div>Pharmacist-controlled fulfilment</div><div>Pharmacy identity stays visible</div></div>
+</div>
+</div>
+</section>
+
+<section class="fp-section">
+<div class="fp-shell">
+<div id="requestContext" class="request-context"><small>Request portability</small><h3 id="requestContextTitle">Choose a pharmacy without starting over</h3><p style="color:#bdd0c9">If you arrived with a prescription, medicine list or refill, the structured request should move forward to the pharmacy you choose rather than forcing you to re-enter the same information.</p><div class="context-actions"><a class="btn green" href="/pharmacy/upload">Prescription</a><a class="btn light" href="/pharmacy/medicine-list">Medicine List</a><a class="btn light" href="/refill">Refill</a></div></div>
+<div class="context-bar"><div><div class="eyebrow">Search context</div><h3 id="contextTitle">Choose a location to see serviceable pharmacies</h3><small id="contextSub">Results appear only from verified Pharmacy Partner serviceability data.</small></div><div class="view-toggle"><button id="listView" class="active" type="button">List</button><button id="mapView" type="button">Map</button></div></div>
+<div class="filter-row" aria-label="Pharmacy filters"><button class="filter" data-filter="open" type="button">Open Now</button><button class="filter" data-filter="delivery" type="button">Home Delivery</button><button class="filter" data-filter="pickup" type="button">Pickup</button><button class="filter" data-filter="verified" type="button">Verified</button><button class="filter" data-filter="my-pharmacy" type="button">My Pharmacy™</button></div>
+<div class="results-layout">
+<div id="resultsPanel" class="results-panel">
+<div id="resultState" class="empty-card"><div class="empty-icon">⌖</div><h3>Loading verified Pharmacy Partners…</h3><p>The directory shows only authorised public Pharmacy fields. Serviceability, stock, ETA and availability are not inferred here.</p></div>
+</div>
+<div id="mapPanel" class="map-panel" hidden><div class="map-surface"><div><strong>Live serviceability map</strong><p>Map markers will be generated from the same verified serviceable Pharmacy Partner result set shown in List view. No placeholder pharmacies are plotted.</p></div></div><div class="map-footer">List and map must always use the same live result set.</div></div>
+</div>
+<div class="truth-box"><strong>Operational truth:</strong> “In stock”, exact distance, ETA, open status and serviceability should only be shown when backed by current pharmacy or platform data. Otherwise WhatsMedi should say “Accepting Requests” or “ETA confirmed after pharmacy check”.</div>
+</div>
+</section>
+
+<section class="fp-section alt">
+<div class="fp-shell">
+<div class="smart-card"><div class="eyebrow" style="color:#84f4ad">WhatsMedi Smart Match™</div><h2>Not sure which pharmacy to choose?</h2><p>Smart Match™ should help narrow suitable Pharmacy Partners using transparent factors — not simply lowest price and never a hidden paid ranking.</p><div class="smart-factors"><div>Serves your location</div><div>Verified Pharmacy Partner</div><div>Open / accepting requests</div><div>Delivery or pickup capability</div><div>Suitable for this request</div><div>Your preference / prior relationship</div></div><div style="margin-top:18px"><a class="btn green" href="/pharmacy-marketplace?mode=smart-match#smart-match">Use Smart Match™</a></div></div>
+</div>
+</section>
+
+<section class="fp-section cream">
+<div class="fp-shell"><div class="fp-head"><div class="eyebrow">When no pharmacy can serve you</div><h2>Failure states should still help the customer move forward.</h2><p class="fp-sub">A trustworthy locator explains what happened and offers a useful next action instead of showing a dead end.</p></div>
+<div class="fail-grid"><div class="fail-card"><h3>No verified coverage</h3><p>We don't currently have a verified Pharmacy Partner serving this area.</p><div class="small-action">Try another area · Request coverage · Support</div></div><div class="fail-card"><h3>No open pharmacy</h3><p>Show available alternatives and opening information only when current data supports it.</p><div class="small-action">See alternatives · Try again later</div></div><div class="fail-card"><h3>Location unavailable</h3><p>If browser permission is denied or unavailable, the user can always enter an area, landmark or PIN.</p><div class="small-action">Enter location manually</div></div></div>
+</div>
+</section>
+
+<section class="fp-section">
+<div class="fp-shell"><div class="fp-head"><div class="eyebrow">What Verified should mean</div><h2>A green badge must represent a real activation check.</h2></div>
+<div class="verified-grid"><div class="verified-card"><h3>Pharmacy Identity</h3><p>The partner is connected to a real pharmacy business and verified operating identity.</p></div><div class="verified-card"><h3>Required Licence Details</h3><p>Required pharmacy and pharmacist information is reviewed before activation.</p></div><div class="verified-card"><h3>Configured Service Area</h3><p>The pharmacy defines where and how it can serve customers.</p></div><div class="verified-card"><h3>Accountable Fulfilment</h3><p>The Pharmacy Partner remains visible through request, quote, fulfilment and repeat.</p></div></div>
+</div>
+</section>
+
+<section class="fp-section alt">
+<div class="fp-shell"><div class="fp-head center"><div class="eyebrow">Find a Pharmacy flow</div><h2>LOCATION → SERVICEABILITY → RESULTS → CHOOSE → REQUEST</h2><p class="fp-sub">The page should move the customer toward a real pharmacy transaction without unnecessary repetition.</p></div>
+<div class="flow"><div class="flow-node"><b>Location</b><small>Area, landmark, PIN or explicit browser location.</small></div><div class="flow-node"><b>Serviceability</b><small>Which verified pharmacies can actually serve the user?</small></div><div class="flow-node"><b>Results</b><small>Show only current, supportable pharmacy information.</small></div><div class="flow-node"><b>Choose</b><small>My Pharmacy™, Browse or Smart Match™.</small></div><div class="flow-node"><b>Request</b><small>Rx, medicine list or refill moves forward.</small></div></div>
+</div>
+</section>
+
+<section class="fp-section dark">
+<div class="fp-shell"><div class="fp-head center"><div class="eyebrow" style="color:#84f4ad">Execution law</div><h2>SHOW ONLY WHAT WE KNOW.<br>LABEL WHAT WE DON'T.<br>LET THE CUSTOMER CHOOSE.<br>KEEP THE PHARMACY VISIBLE.<br>MOVE THE REQUEST FORWARD.</h2></div></div>
+</section>
+
+<section class="fp-final">
+<div class="fp-shell"><div class="eyebrow" style="color:#84f4ad">WhatsMedi Pharmacy™</div><h2>Find a Pharmacy That Can Serve You.</h2><p class="fp-sub">Location → Serviceability → Results → Choose → Request.</p><div class="choices"><a class="btn green" href="#main">Find Pharmacies</a><a class="btn light" href="/pharmacy-marketplace?mode=smart-match#smart-match">Use Smart Match™</a><a class="btn outline" style="color:#fff;border-color:#59736c" href="/my-pharmacy">My Pharmacy™</a></div></div>
+</section>
+</main>
+
+<footer style="background:#03090b;color:#91a39d;padding:28px 0"><div class="fp-shell" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><div><strong style="color:#fff">WhatsMedi™</strong><div>Healthcare on WhatsApp.</div></div><div style="display:flex;gap:16px;flex-wrap:wrap"><a href="/about">About</a><a href="/safety">Safety</a><a href="/compliance">Compliance</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div></div></footer>
+<script>(function(){var t=document.getElementById('mobileToggle'),d=document.getElementById('mobileDrawer');if(t&&d){t.addEventListener('click',function(){var o=d.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');t.textContent=o?'×':'☰';});d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}})();</script>
+<script defer src="/find-pharmacy-final.js"></script>
+<script defer src="/ecosystem-shell.js"></script></body></html>

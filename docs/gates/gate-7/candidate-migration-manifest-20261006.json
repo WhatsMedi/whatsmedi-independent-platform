@@ -1,0 +1,306 @@
+{
+  "algorithm": "SHA256 over sorted JSON path/raw SHA256/Git normalized blob entries",
+  "aggregateSha256": "43fc1bb626817c750a99553447d713d1333a03fbc706e03672cd37843572b07c",
+  "files": [
+    {
+      "path": "supabase/migrations/001_initial_schema.sql",
+      "sha256": "d6bc475b1c0e4e600e80d305d0bfc08fb0a5635fafe9b7082def5e6c245921d4",
+      "gitBlob": "835782a5c9e85a8d56d37756a3605e8cf46f6c9e"
+    },
+    {
+      "path": "supabase/migrations/002_pipelines_enhancements.sql",
+      "sha256": "52a02a32d4011bd98af7f189f59648833be79014b096ab580db775285fdbd56b",
+      "gitBlob": "0d3146aac5048602ade5ea28278672e567eb25d3"
+    },
+    {
+      "path": "supabase/migrations/003_broadcast_recipient_wamid.sql",
+      "sha256": "3d920d243919241eb2802c585ef7c608629630ff43a638f301705726471eb742",
+      "gitBlob": "9bd09180413bd6410a079365363dce85326f3796"
+    },
+    {
+      "path": "supabase/migrations/004_contact_delete_set_null.sql",
+      "sha256": "7e0ae4c8c92bf865ce19d0cbb07de84c811c992960607b3e092c4d59a27175ec",
+      "gitBlob": "f326d12445a84b62aa75b2d87078c5b2be55019d"
+    },
+    {
+      "path": "supabase/migrations/005_broadcast_counts_incremental.sql",
+      "sha256": "642d62322f25bef994f5e5ba3cddcdcdc55248b1082106c0c84bbfd4158b98a3",
+      "gitBlob": "9ea90a5df5df91d7a87b5dc682cdf30439a2e7da"
+    },
+    {
+      "path": "supabase/migrations/006_automations.sql",
+      "sha256": "94766f082bee51c4442a8fcd25b162b889c3b188d07346d758edf048f2dd199b",
+      "gitBlob": "a15940fe657be46d69f74993f90a745b4d7bca9e"
+    },
+    {
+      "path": "supabase/migrations/007_automations_increment_counter.sql",
+      "sha256": "81fab2baa767797633079133c0d39feced9e6966dfd4ce40af2e6ae1858686a2",
+      "gitBlob": "9126cb0d9a4d7e86bb5a156a9fa9bcf7dbd6a3b2"
+    },
+    {
+      "path": "supabase/migrations/008_profile_avatars_storage.sql",
+      "sha256": "5265c9387f2335a8acb49b0a9e5f653d4ac5e938527bba5deb08bdaf20f641d8",
+      "gitBlob": "9fe02fcd42f54089efcfce37fd028d9a8a64ab4f"
+    },
+    {
+      "path": "supabase/migrations/009_message_actions.sql",
+      "sha256": "a060825b1938958e34f5b5f166ad1dd3dfc3498f89d2dc84a8ebf050f8d0c238",
+      "gitBlob": "323c59b4bfd776c2f8a08f76920b0c939ddbb2df"
+    },
+    {
+      "path": "supabase/migrations/010_flows.sql",
+      "sha256": "386b2f855a09dbf728b74cb75d6d94da7c7b704beaa665b81ca46ff24f25a980",
+      "gitBlob": "bd9a82a318e3fda0e29ea1f69747cc21cccfeba7"
+    },
+    {
+      "path": "supabase/migrations/011_profile_beta_features.sql",
+      "sha256": "a0cc875257fafa17c4169f8cb01e5f46fdcb2743534f57941d133f473a5bb06c",
+      "gitBlob": "b81df9185db41f5e7da0c76221ae4a3504e0de0d"
+    },
+    {
+      "path": "supabase/migrations/012_flows_increment_counter.sql",
+      "sha256": "1723ba0f758cf531e7db3a0943281826ed19959199709015d2664f4143ceb2e3",
+      "gitBlob": "25eb4cfd5a5072f34183f738d30e0b9f7792d4f3"
+    },
+    {
+      "path": "supabase/migrations/013_whatsapp_config_phone_number_id_unique.sql",
+      "sha256": "445bf63bb297e177b57ab5b30dd05b88d42a38577e3cd1d23d94ed658895cf95",
+      "gitBlob": "abfddd0e44a3a991bb998d80fca8552ec390b982"
+    },
+    {
+      "path": "supabase/migrations/014_message_templates_meta_integration.sql",
+      "sha256": "376711c3db0b1db5dee6ffb15445ed4681b08b5f81654e57e8e32161ba3e6dc0",
+      "gitBlob": "d183cad94d7b6e89ddface2b456604fc9fc130d5"
+    },
+    {
+      "path": "supabase/migrations/015_whatsapp_config_registration.sql",
+      "sha256": "b1a3634835d8c6aca9958b7c33d259c9af0fc84b3fb9b2fd36ba23dc47f5e4f3",
+      "gitBlob": "12cc610c8d3be9c1617db39aa4fe8cea5e191cc1"
+    },
+    {
+      "path": "supabase/migrations/016_flow_media.sql",
+      "sha256": "69d53071de2b2193cce16d90ebd659c066172ee5ffb14b8cdf87588517e5a965",
+      "gitBlob": "3aefe39ff838ce7222ce4a56b0cf7eaa8e9484d6"
+    },
+    {
+      "path": "supabase/migrations/017_account_sharing.sql",
+      "sha256": "528332831b734ba7eab485b77fc2e0a9bfdde18db168a69638ee94caa910e88e",
+      "gitBlob": "fae7cf37e56c44a9bbf224cf0add7ee4db65b9a7"
+    },
+    {
+      "path": "supabase/migrations/018_account_member_rpcs.sql",
+      "sha256": "e459de2f3d3927b5b1b2389f82a4b686ff68af9746fca6bdb39f7a1ac739ab90",
+      "gitBlob": "98403021d15d3fc1be554ed63885f85731e21884"
+    },
+    {
+      "path": "supabase/migrations/019_invitation_rpcs.sql",
+      "sha256": "207e42135c464860be1924b2b436e590ca88f9734248d0cc18dbb8229f3aa8c7",
+      "gitBlob": "9e093b6c1969595a6844c16e3bd1b72c76100be9"
+    },
+    {
+      "path": "supabase/migrations/020_account_sharing_followups.sql",
+      "sha256": "d2c715e38d18e2a6d2ccf9f7ed84ed5577f4aa0bd5239f32c6330ee19a798807",
+      "gitBlob": "e74348cf938bd211d7d06fb95f7ed5317758205d"
+    },
+    {
+      "path": "supabase/migrations/021_account_default_currency.sql",
+      "sha256": "7ae66336a6b3ef5927eb75b3543d19a69839060014298ed798e90cb3eda0f65f",
+      "gitBlob": "025695bd079d5079250d7703f06ecd2a1cedfd86"
+    },
+    {
+      "path": "supabase/migrations/022_contact_phone_dedup.sql",
+      "sha256": "764d03288944923ba8f1c1f0a1635e1c0f8d78e1806e1abf82d9af912cfb2da5",
+      "gitBlob": "524fe92234b5acab16f159e0318474d0e4e5dbae"
+    },
+    {
+      "path": "supabase/migrations/023_chat_media.sql",
+      "sha256": "b90b575355d1e4f085aa566faaac312c2783e93fb9279b2db1b9f6725b521d18",
+      "gitBlob": "95cfd81ae4d862364163bd09427201ce0b260c72"
+    },
+    {
+      "path": "supabase/migrations/024_member_presence.sql",
+      "sha256": "7f6bd1c4e2ae74704d7735bb683106c6412c604b0f6d7351f71d97ab5e032fb5",
+      "gitBlob": "78fa61f2a6ee917b5af73471240cb196cb3c624e"
+    },
+    {
+      "path": "supabase/migrations/025_filter_contacts_by_tags.sql",
+      "sha256": "ad7170c81a156bd5d88ecb1c74d7f00a687f5bc9539c1c7d20e28f9af94a92b9",
+      "gitBlob": "0ec0208b2bcb6a7fe865e892561a73c160dcae30"
+    },
+    {
+      "path": "supabase/migrations/026_api_keys.sql",
+      "sha256": "91f1b1ef3e27b106f5b98a73e762541dab8622d970acc39d3f50e700b551ca60",
+      "gitBlob": "81395f3876160ed95e5c67cebd4da54ea67fec89"
+    },
+    {
+      "path": "supabase/migrations/027_notifications.sql",
+      "sha256": "b48ccbcceba72c7390e030e62db990b04f9bfa01109aedbb34413512fed4a6a7",
+      "gitBlob": "475f33d064fd984668b891e34efc516dca64bdb2"
+    },
+    {
+      "path": "supabase/migrations/028_webhook_endpoints.sql",
+      "sha256": "cfdfc6cec153f5c8583d4f09e7fdf619b565c549b6b640617c16092896cbcc44",
+      "gitBlob": "dccb6e04b2f7f226c8ec707d58c1da8997887e53"
+    },
+    {
+      "path": "supabase/migrations/029_ai_reply.sql",
+      "sha256": "aba21f68311a94bf51d87b0693e95d90ae92f6077bd9c485299c3ef8192a4580",
+      "gitBlob": "9fef702d19a17523599544e6c30eea63ba6a384b"
+    },
+    {
+      "path": "supabase/migrations/030_ai_knowledge.sql",
+      "sha256": "440c9fd40b5bfc1e74c5d60985898be5b4bba391f488c1a73405564433415161",
+      "gitBlob": "4b88a244e98ef296112f15ab169b9789af40ceb3"
+    },
+    {
+      "path": "supabase/migrations/031_ai_reply_slot_grant.sql",
+      "sha256": "790f298363b15c1e7946096c61f3afc5649b972ecc99e47484c90e8c1ae5becc",
+      "gitBlob": "42fea6ea745f02373b76e3157e9d4bed47328ccc"
+    },
+    {
+      "path": "supabase/migrations/032_fix_ai_knowledge_membership.sql",
+      "sha256": "cbe1d634941287c85aeff09a9617b0a0318c9d9bfe2d2b97c4f2b92e6b396f1c",
+      "gitBlob": "f23c185c4e9e338d97d3cbda45e78a610f06dd6b"
+    },
+    {
+      "path": "supabase/migrations/033_ai_reply_polish.sql",
+      "sha256": "cd20ced836237210297d9c984f45d1c7002f24323afb6f5b0e226b0fa5d59961",
+      "gitBlob": "1ba7a429fb94202ab7f1e7fb894069977616ef2d"
+    },
+    {
+      "path": "supabase/migrations/034_fix_profiles_update_rls.sql",
+      "sha256": "867ce0885da849dc8ed32a6dd282d4af7c2dd516b4372b56374b1cbe8e2bf190",
+      "gitBlob": "50bd634c1eedc9433be350ec1f51d65bb38b529e"
+    },
+    {
+      "path": "supabase/migrations/035_interactive_messages.sql",
+      "sha256": "85ccb2f22f7019a95036316d62891a2d6bc47be1222ab952a28f20be861ab2d8",
+      "gitBlob": "7dcfbd7d1a56adb9ec9744893678f07696cbb9f9"
+    },
+    {
+      "path": "supabase/migrations/036_conversation_contact_dedup.sql",
+      "sha256": "c59884dc9ae74bdcad942ab9e70cc06b40df0d924e74179bd48201948df2e9de",
+      "gitBlob": "a59451e2df241eccb3c1bb736181aab1cb241e5d"
+    },
+    {
+      "path": "supabase/migrations/037_webhook_broadcast_reliability.sql",
+      "sha256": "fac6a78c6da150e6b135a223c63e9fa3ba1dc9d24d45d9c9d7f24d1a3c841ddf",
+      "gitBlob": "89a6192303506a38c294733263c96668d33a6e6c"
+    },
+    {
+      "path": "supabase/migrations/038_broadcast_resume.sql",
+      "sha256": "ad2b4de1928be1b9559963b714ad63c3e0f375a5edb5f6d78533600334ec1ffd",
+      "gitBlob": "57832d864ca349b7c614eb9128c4ba2e248e3012"
+    },
+    {
+      "path": "supabase/migrations/039_inbound_media_mirror.sql",
+      "sha256": "64be6c7194bd72885acdec765ffca3dddea26382e5129cfd1f14abc06b85088b",
+      "gitBlob": "5238f0ce3d33c96b8f7350bc008d5b50c9c89621"
+    },
+    {
+      "path": "supabase/migrations/040_contact_business_scoped_user_id.sql",
+      "sha256": "0a105e024d4799b941a0a60dee255353aef2d14cf5b92f40fe9056b76f150e1a",
+      "gitBlob": "72040cf0587284f9b5ee656f1b2a6f492e4cdc74"
+    },
+    {
+      "path": "supabase/migrations/041_fix_broadcast_contact_id_ambiguity.sql",
+      "sha256": "6ea4f17757f8a00e84badef27779cd127f1f995e19756d42cbc02f88af8bebfa",
+      "gitBlob": "e77250ae5c43033d3a134cb452cb854c897a30bb"
+    },
+    {
+      "path": "supabase/migrations/042_message_failure_reason.sql",
+      "sha256": "fb09279c8b40afb4a2e3bd303e8babb8d156bdcf58738531bc86dc6240bdd900",
+      "gitBlob": "3e50da53642d311c07a7bb040772b32b3949fc3a"
+    },
+    {
+      "path": "supabase/migrations/043_whatsmedi_identity.sql",
+      "sha256": "d8369ad2d21bf05849b587708063ffcabb41543247fead7b250b069280640ae3",
+      "gitBlob": "e705d047047fd685000a86e2f9491e6137486435"
+    },
+    {
+      "path": "supabase/migrations/044_whatsmedi_identity_resolution.sql",
+      "sha256": "7089a529bc38e70cc4404f7e4e66828a514bb1dd48a4fc9571722a0d30afb9ba",
+      "gitBlob": "2ae33ad1e1983432c4d24d1596a8a315a75dffcf"
+    },
+    {
+      "path": "supabase/migrations/045_whatsmedi_healthos_core.sql",
+      "sha256": "18892a152b740905b36e7ac0bffd25eb1685944f3c860e4d8fe011589d65dc77",
+      "gitBlob": "7c3cca9db184ab042877a018671f09a0b3de288b"
+    },
+    {
+      "path": "supabase/migrations/046_whatsmedi_person_account_membership.sql",
+      "sha256": "0264784e5e4caa5d7d0477139b31fbe8564f72a88f2f8cc2c12daba6a38f73ea",
+      "gitBlob": "a72c4e15fb7b4c8f981f22f98cb90ca9dc0b8fa8"
+    },
+    {
+      "path": "supabase/migrations/047_whatsmedi_person_authorization.sql",
+      "sha256": "13874498615cb35aabaca7df74667aae07fc792cb8a69ce9dde7c470ec92c85e",
+      "gitBlob": "84dc4aa77d46f6e86eac5acc8ce91eab850f891b"
+    },
+    {
+      "path": "supabase/migrations/048_whatsmedi_crm_actions.sql",
+      "sha256": "a463c66ecda9d604d888acc306eeb2bdfde230584a92fb295bb49fc04a16a939",
+      "gitBlob": "469430a95e19e48e65405be15af823ca25e1ee11"
+    },
+    {
+      "path": "supabase/migrations/20260921170237_whatsmedi_ai_tenant_data.sql",
+      "sha256": "6025a28bd0616e07f6b88afa3d557086dcfa14d51f331ec2fef1e928e10e35bb",
+      "gitBlob": "94e23809f1308f40c2e9edc86bfba9d045c96e1b"
+    },
+    {
+      "path": "supabase/migrations/20260924231049_whatsmedi_gate2_transactions.sql",
+      "sha256": "50dea936fcd3834d064146a9a74148cdf66b3f6b646e761d319fca2b802f2784",
+      "gitBlob": "c2112169d294bf4451c5fad7dcfcc14e746c9cb1"
+    },
+    {
+      "path": "supabase/migrations/20260926090000_whatsmedi_action_execution.sql",
+      "sha256": "9517613e4729fc44906eee638a184f6b8844de021b06f2b7fddfbc559f3bf776",
+      "gitBlob": "c32819fef6d005eee52ae7b6c39fa69bb07ddf2f"
+    },
+    {
+      "path": "supabase/migrations/20260926120000_whatsmedi_operational_spines.sql",
+      "sha256": "6625538c35ac4746049881f2bc66abf9c070c1fc2a46cde53e2d5c2ef89b41cb",
+      "gitBlob": "b99d9bd650a4800437aabca56bac67c34bfd121c"
+    },
+    {
+      "path": "supabase/migrations/20260926121000_whatsmedi_one_value_foundation.sql",
+      "sha256": "0ec319956091483d9f28e85371a0cae43906fe5578e0cf147572f4dc7e30b32c",
+      "gitBlob": "7c6ca0d5603a81df7f5b7a1336105c3d75858444"
+    },
+    {
+      "path": "supabase/migrations/20260926122000_whatsmedi_crm_authorized_transactions.sql",
+      "sha256": "1efe8e7eacc2ba7c76ff04d082d150ed06d34c9d7d831360080c45844816181c",
+      "gitBlob": "4af66d4f1bbddd5cf6524f628b5dfb1ae6704b80"
+    },
+    {
+      "path": "supabase/migrations/20260926123000_whatsmedi_signed_provider_handoff.sql",
+      "sha256": "c64feca1046109c10086114e51d8134760ea207e6d3e05d53bf901dedd55f7cd",
+      "gitBlob": "802c5045587e49e380e1fd06480a25286bc990bb"
+    },
+    {
+      "path": "supabase/migrations/20260926140000_whatsmedi_journey_attribution.sql",
+      "sha256": "0c086c5d26e5c83fefec88b94fc189873127e4662a045837b806d04698a8cc52",
+      "gitBlob": "3ab6fdfc3b55248e9265099810c5c384368490d9"
+    },
+    {
+      "path": "supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql",
+      "sha256": "30737bd753d559b2ba52ab35ca125e67ff34fd360ce37cc1d7c777236b7c2f72",
+      "gitBlob": "1310198b079eee3d57d2feca73652009168d4e41"
+    },
+    {
+      "path": "supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql",
+      "sha256": "f848a2ad1572cd1cb0441b3cbd16f057599d64ed9364a5de176fc818aa305512",
+      "gitBlob": "67455469751a062ddc4093792c9eb07930931b56"
+    },
+    {
+      "path": "supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql",
+      "sha256": "fd3f97b36d6068fc278f7bea6604bb76cad4345629b640f0ae1cafbbfee28a18",
+      "gitBlob": "24e8916cf03c76d39435d9ce54a2304670b270f7"
+    },
+    {
+      "path": "supabase/migrations/20261006120000_whatsmedi_b2b_table_privileges.sql",
+      "sha256": "89a5c263e012bcfde2cb714026eebdc9765952e29998c790d890a0153a824891",
+      "gitBlob": "8475b466aed9156d31f1e0122ef83d209343886b"
+    }
+  ]
+}

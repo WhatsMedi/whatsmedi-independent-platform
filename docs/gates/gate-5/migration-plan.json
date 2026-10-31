@@ -1,0 +1,174 @@
+{
+  "projectRef": "tyaittqixrzufrqbppqb",
+  "version": "20261003120000",
+  "name": "whatsmedi_gate5_supply",
+  "path": "supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql",
+  "sha256": "FD3F97B36D6068FC278F7BEA6604BB76CAD4345629B640F0AE1CAFBBFEE28A18",
+  "region": "ap-southeast-1",
+  "status": "AUTHORED_UNEXECUTED",
+  "createdAt": "2026-10-03T12:00:00Z",
+  "reviewedAt": "2026-10-03T17:35:00Z",
+  "preMutationCheck": {
+    "expectedPredecessorCount": 52,
+    "expectedLatestVersion": "20260927110000",
+    "targetTableAbsent": "public.whatsmedi_supply_slots",
+    "preflightSnapshotPath": "docs/gates/gate-5/preflight"
+  },
+  "scope": {
+    "alterTables": [
+      {
+        "table": "public.whatsmedi_providers",
+        "addedColumns": [
+          "participation_status",
+          "participation_reference",
+          "verification_reference",
+          "verification_actor",
+          "verification_expires_at"
+        ],
+        "constraints": [
+          "participation_status in ('inactive','active')",
+          "foreign key (verification_actor) references auth.users(id)"
+        ]
+      },
+      {
+        "table": "public.whatsmedi_services",
+        "addedColumns": [
+          "capability_code",
+          "delivery_mode",
+          "location_code",
+          "duration_minutes"
+        ],
+        "constraints": [
+          "delivery_mode in ('clinic','remote')",
+          "duration_minutes > 0"
+        ]
+      }
+    ],
+    "newTables": [
+      {
+        "name": "public.whatsmedi_supply_slots",
+        "primaryKey": "id",
+        "foreignKeys": ["service_id -> public.whatsmedi_services(id)", "created_by -> auth.users(id)"],
+        "checks": ["ends_at > starts_at", "capacity > 0", "state in ('open','closed')"],
+        "uniques": ["(service_id, starts_at)"]
+      },
+      {
+        "name": "public.whatsmedi_marketplace_offerings",
+        "primaryKey": "id",
+        "foreignKeys": ["service_id -> public.whatsmedi_services(id) (unique)"],
+        "checks": ["length(trim(terms)) > 0", "price_minor >= 0", "currency ~ '^[A-Z]{3}$'", "eligibility = 'appointment_request_only'"]
+      },
+      {
+        "name": "public.whatsmedi_marketplace_matches",
+        "primaryKey": "id",
+        "foreignKeys": [
+          "account_id -> public.accounts(id)",
+          "person_id -> public.whatsmedi_persons(id)",
+          "offering_id -> public.whatsmedi_marketplace_offerings(id)",
+          "slot_id -> public.whatsmedi_supply_slots(id)"
+        ]
+      },
+      {
+        "name": "public.whatsmedi_provider_requests",
+        "primaryKey": "id (references public.whatsmedi_action_executions(id))",
+        "foreignKeys": [
+          "appointment_id -> public.whatsmedi_appointments(id) (unique)",
+          "match_id -> public.whatsmedi_marketplace_matches(id) (unique)",
+          "slot_id -> public.whatsmedi_supply_slots(id)",
+          "provider_id -> public.whatsmedi_providers(id)",
+          "account_id -> public.accounts(id)",
+          "person_id -> public.whatsmedi_persons(id)"
+        ],
+        "checks": ["state in ('reserved','accepted','rejected','cancelled','failed','completed')"]
+      }
+    ],
+    "indexes": [
+      "whatsmedi_provider_requests_slot (slot_id, state)",
+      "whatsmedi_provider_requests_provider (provider_id, created_at)"
+    ],
+    "functions": [
+      "public.whatsmedi_supply_authority(uuid)",
+      "public.whatsmedi_supply_owner(uuid, uuid, uuid)",
+      "public.whatsmedi_supply_consent(uuid, uuid)",
+      "public.whatsmedi_supply_manage(uuid, uuid, text, text, jsonb)",
+      "public.whatsmedi_marketplace_match(uuid, uuid, uuid, jsonb)",
+      "public.whatsmedi_provider_inbox(uuid, uuid, uuid)",
+      "public.whatsmedi_provider_decide(uuid, uuid, uuid, text, integer, text, text)",
+      "public.whatsmedi_gate5_context(uuid, uuid, uuid)"
+    ],
+    "rlsPolicies": [
+      "Enable RLS on whatsmedi_supply_slots",
+      "Enable RLS on whatsmedi_marketplace_offerings",
+      "Enable RLS on whatsmedi_marketplace_matches",
+      "Enable RLS on whatsmedi_provider_requests",
+      "Explicit service_role grants only; ordinary anon/authenticated direct access revoked"
+    ]
+  },
+  "rollbackRecoveryStrategy": {
+    "mode": "TRANSACTIONAL_ADDITIVE",
+    "atomicWrapping": "BEGIN ... COMMIT block",
+    "onAmbiguity": "Never blindly retry. Query read-only schema_migrations and to_regclass to establish ground truth.",
+    "isolation": "No existing Gate 1–4 tables or columns are dropped or destructively modified.",
+    "recoveryAction": "If transaction aborts, PostgreSQL automatically rolls back all DDL statements in the transaction."
+  },
+  "preMutationDatabaseFingerprint": {
+    "source": "docs/gates/gate-5/preflight/current-state.json",
+    "inspectedAt": "2026-10-03T16:48:14.283954+05:30",
+    "totalMigrationCount": 52,
+    "latestVersion": "20260927110000",
+    "retiredSyntheticActors": [
+      "37924eb6-15d5-446f-8532-2c2338b98f21",
+      "5bed9bf2-a503-4820-ba8c-82172b7dda45"
+    ],
+    "activePublicTableFingerprints": 77
+  },
+  "syntheticActorFixtureLifecycle": {
+    "actors": [
+      {
+        "role": "provider_owner",
+        "emailPattern": "gate5-synth-provider@example.invalid",
+        "account": "account_a",
+        "purpose": "Owns canonical provider and receives request inbox"
+      },
+      {
+        "role": "reviewer_admin",
+        "emailPattern": "gate5-synth-reviewer@example.invalid",
+        "account": "account_a",
+        "purpose": "Different admin actor for independent provider verification"
+      },
+      {
+        "role": "cross_account_outsider",
+        "emailPattern": "gate5-synth-outsider@example.invalid",
+        "account": "account_b",
+        "purpose": "Verify request-only cross-account isolation and cross-tenant denial"
+      }
+    ],
+    "credentialHandling": "Disposable randomly generated passwords in process memory; banned and sessions purged post-run",
+    "manifestTracking": "All created IDs recorded in run manifest before downstream writes"
+  },
+  "cleanupPlan": {
+    "disposableResources": [
+      "Synthetic WhatsApp messages",
+      "Inert channel configurations",
+      "Run-owned temporary sessions and tokens"
+    ],
+    "immutableResourcesRetained": [
+      "Terminal action execution rows",
+      "Immutable health events",
+      "Terminal appointment and provider request ledger entries"
+    ],
+    "actorRetirement": "Ban Auth users, rotate passwords to random junk, set profile role to viewer, confirm 0 active sessions"
+  },
+  "hostedAcceptanceCriteria": [
+    "AC1: Provider participation and separate-admin professional verification enforced (no self-verification)",
+    "AC2: Service slot capacity and version management with strict row-locking allocation",
+    "AC3: Marketplace offering and match generation with patient booking consent verification",
+    "AC4: Stale availability (version change) and expired match rejection",
+    "AC5: Governed execution through existing signed WhatsApp inbound, Next candidate, runtime, and ActionExecutor",
+    "AC6: Single capacity allocation under concurrency (contention unit-of-one)",
+    "AC7: Provider decision lifecycle (reserved -> accepted / rejected / cancelled / completed)",
+    "AC8: Completion requires attributable evidence reference; does not falsely claim clinical certification",
+    "AC9: Rejection/cancellation releases slot capacity and reconstructs non-success Next recommendation",
+    "AC10: Cross-account supply grants request-scoped access only; denies general account/patient data access"
+  ]
+}

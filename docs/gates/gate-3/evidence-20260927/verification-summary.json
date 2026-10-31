@@ -1,0 +1,14 @@
+{
+  "inheritedFiles": 903,
+  "trackedChanges": 24,
+  "untrackedFiles": 533,
+  "stagedChanges": 0,
+  "gate3TestsPassed": 23,
+  "gate1TestsPassed": 30,
+  "gate2TestsPassed": 28,
+  "failed": 0,
+  "skipped": 0,
+  "typecheckExit": 0,
+  "buildExit": 0,
+  "liveMigrationApplied": false
+}

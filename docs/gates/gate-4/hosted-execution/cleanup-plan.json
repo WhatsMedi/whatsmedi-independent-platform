@@ -1,0 +1,22 @@
+{
+  "retained": "All other run-owned rows retained as synthetic audit/history and dependency anchors",
+  "disableProviderAndService": true,
+  "retireActors": [
+    "37924eb6-15d5-446f-8532-2c2338b98f21",
+    "5bed9bf2-a503-4820-ba8c-82172b7dda45"
+  ],
+  "deleteConfig": "ec09cfb0-d1b6-4e48-a33a-4a2bc181dcdc",
+  "deleteMessages": [
+    "302cecb5-96be-4aee-8486-8b2b83c52626",
+    "b5a0196a-dd32-43e3-bb22-44822f9f69e2",
+    "65ff91ee-bf0d-40ee-9901-695d8c7d92b8",
+    "051ad9c8-f941-4252-a6e6-7e31e637eabe",
+    "c4b60696-c59d-4983-88b4-3abb7cb5fe65",
+    "cb4129b1-e5ce-4e55-8f0d-b6d4b23b877b",
+    "59c559de-291d-4bbe-9ba3-8d21aaf0a73d",
+    "563ea69a-2620-493e-8694-aee2fb777255",
+    "8d30250c-c97d-48f6-842d-af990afd23ea",
+    "02bf0c99-ff16-45d6-ace5-a1f4eda295d4"
+  ],
+  "revokeConsents": true
+}

@@ -1,0 +1,154 @@
+{
+  "project": "tyaittqixrzufrqbppqb",
+  "run": "gate5-synth-c8cc6960be",
+  "state": "CERTIFIED_RETIRED",
+  "authorized": true,
+  "migrationVersion": "20261003120000",
+  "migrationSha256": "FD3F97B36D6068FC278F7BEA6604BB76CAD4345629B640F0AE1CAFBBFEE28A18",
+  "patientPhone": "12025554669",
+  "actors": [
+    {
+      "role": "provider_owner",
+      "email": "gate5-synth-provider_owner-c8cc6960be@example.invalid",
+      "phone": "12025554670",
+      "userId": "00b20ee0-2dc2-431d-b141-a54559d1273b",
+      "accountId": "e1434069-ede2-4c8e-8beb-dbacdb2053b6"
+    },
+    {
+      "role": "reviewer_admin",
+      "email": "gate5-synth-reviewer_admin-c8cc6960be@example.invalid",
+      "phone": "12025554671",
+      "userId": "7dbf2ad9-ede1-4819-80da-bf9c568653ed",
+      "accountId": "e1434069-ede2-4c8e-8beb-dbacdb2053b6"
+    },
+    {
+      "role": "cross_account_outsider",
+      "email": "gate5-synth-cross_account_outsider-c8cc6960be@example.invalid",
+      "phone": "12025554672",
+      "userId": "43f086b0-7349-4b50-851f-60624b971f86",
+      "accountId": "4c9c2e59-7e72-4acc-876e-d247e7baf0cb"
+    }
+  ],
+  "provision": {
+    "clinicId": "143d0df6-264c-4374-9166-02bae406bf9f",
+    "personId": "6a3d9b1b-daaf-4cfc-8fbe-459af0c4c4bd",
+    "accountId": "e1434069-ede2-4c8e-8beb-dbacdb2053b6",
+    "providerId": "fd3ab400-2ee3-4686-8168-e2cd316bd7c5",
+    "professionalVerification": "not_verified"
+  },
+  "service": {
+    "serviceId": "8f3f3592-e456-45ec-a9bf-12273e60ee24"
+  },
+  "entry": {
+    "state": "CREATED",
+    "personId": "abd6319d-ce35-43e0-9791-390c8ae8ad02",
+    "contactId": "fb8eecc8-e026-46db-abc5-bc11ea046b56",
+    "journeyId": "9480a803-0f95-4b23-b7ad-69cbe9a05b9b",
+    "conversationId": "b13bb0b6-c43a-44a6-826c-919d57c2f6d4"
+  },
+  "patientConsent": "d33533d8-97ac-44fe-9755-9fda61dea23b",
+  "providerConsent": null,
+  "configId": "b86fbdbd-88e8-40dd-a7ca-9907eda31075",
+  "slotId": "3fbafe2c-57d3-4b79-bd96-f74a3540c487",
+  "offeringId": null,
+  "matchId": "e2c1d067-efa7-4c50-b4ee-df06e5a33192",
+  "executionId": "5c866d3c-ace8-4569-836a-0f3e0f7efee6",
+  "retainedResources": [],
+  "coordinationConsent": "dd020f49-fb78-43ad-8607-5de71a0439a5",
+  "executionResult": {
+    "data": {
+      "status": "pending",
+      "personId": "abd6319d-ce35-43e0-9791-390c8ae8ad02",
+      "providerId": "fd3ab400-2ee3-4686-8168-e2cd316bd7c5",
+      "appointmentId": "5c866d3c-ace8-4569-836a-0f3e0f7efee6"
+    },
+    "next": {
+      "status": "completed",
+      "candidate": {
+        "id": "6a60a33b23982c4076285f020d5b3b7838ffcfc479c2a524ebc2ec7335b3fc00",
+        "status": "proposed",
+        "timing": "2026-10-05T14:41:50.418Z",
+        "decision": "request_appointment",
+        "priority": "routine",
+        "rationale": "Coordinate the explicit patient request through the existing appointment capability; provider confirmation remains pending.",
+        "targetAgent": "appointment",
+        "requirements": {
+          "policy": {
+            "risk": "moderate",
+            "domain": "appointments",
+            "actionId": "appointment.create",
+            "capability": "appointment.create",
+            "description": "Create an appointment with an authorized provider.",
+            "requiresConsent": true,
+            "humanReviewRequired": false,
+            "requiresConfirmation": true
+          },
+          "purpose": "appointment_booking",
+          "currentConsent": true,
+          "currentIdentity": true,
+          "explicitConfirmation": true,
+          "eligibleProviderService": true
+        },
+        "correlationId": "e61e3e93-cd29-4b3f-8fc2-88fbd75440d7",
+        "sourceContext": {
+          "purpose": "appointment_booking",
+          "personId": "abd6319d-ce35-43e0-9791-390c8ae8ad02",
+          "snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "accountId": "e1434069-ede2-4c8e-8beb-dbacdb2053b6"
+        },
+        "idempotencyKey": "e61e3e93-cd29-4b3f-8fc2-88fbd75440d7",
+        "interpretation": {
+          "need": "SYNTHETIC Consultation",
+          "context": {
+            "purpose": "appointment_booking",
+            "personId": "abd6319d-ce35-43e0-9791-390c8ae8ad02",
+            "snapshot": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "accountId": "e1434069-ede2-4c8e-8beb-dbacdb2053b6"
+          },
+          "meaning": "Explicit patient request for appointment coordination; no diagnosis or provider acceptance inferred.",
+          "evidence": []
+        },
+        "proposedAction": {
+          "input": {
+            "serviceId": "8f3f3592-e456-45ec-a9bf-12273e60ee24",
+            "providerId": "fd3ab400-2ee3-4686-8168-e2cd316bd7c5",
+            "scheduledAt": "2026-10-05T14:41:50.418Z",
+            "appointmentType": "SYNTHETIC Consultation"
+          },
+          "actionId": "appointment.create",
+          "capability": "appointment.create"
+        },
+        "executionAuthorized": false
+      },
+      "executionId": "5c866d3c-ace8-4569-836a-0f3e0f7efee6"
+    },
+    "audit": {
+      "risk": "moderate",
+      "status": "completed",
+      "actionId": "appointment.create",
+      "personId": "abd6319d-ce35-43e0-9791-390c8ae8ad02",
+      "accountId": "e1434069-ede2-4c8e-8beb-dbacdb2053b6",
+      "timestamp": "2026-10-04T14:41:57.642Z",
+      "capability": "appointment.create",
+      "correlationId": "e61e3e93-cd29-4b3f-8fc2-88fbd75440d7",
+      "idempotencyKey": "e61e3e93-cd29-4b3f-8fc2-88fbd75440d7"
+    },
+    "status": "completed",
+    "message": "Appointment 5c866d3c-ace8-4569-836a-0f3e0f7efee6 pending.",
+    "actionId": "appointment.create",
+    "followUpId": "5c866d3c-ace8-4569-836a-0f3e0f7efee6",
+    "executionId": "5c866d3c-ace8-4569-836a-0f3e0f7efee6",
+    "correlationId": "e61e3e93-cd29-4b3f-8fc2-88fbd75440d7",
+    "idempotencyKey": "e61e3e93-cd29-4b3f-8fc2-88fbd75440d7"
+  },
+  "messageId": "e61e3e93-cd29-4b3f-8fc2-88fbd75440d7",
+  "hostedValidation": {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "postCleanupIntegrity": "PASS",
+    "negativeCases": "7/7",
+    "migrationCount": 53,
+    "latestMigration": "20261003120000",
+    "independentReadback": "read-only"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "buildControl": {
+    "inProgress": 1,
+    "notStarted": 4,
+    "closed": 3
+  },
+  "offlineTests": 1366,
+  "unrelatedDifferences": 0,
+  "offlineFiles": 147,
+  "atomicity": "PASS",
+  "gate5": "NOT_STARTED",
+  "cleanup": "PASS",
+  "gate4": "OPEN",
+  "newHostedChecks": 9,
+  "migration": "VERIFIED_AS_IS",
+  "hostedNamedChecks": 59,
+  "migrationCount": 1,
+  "targetedFiles": 2,
+  "reason": "Bounded appointment certification passes; full Next and governed CRM loop coverage remains partial",
+  "buildExit": 0,
+  "hostedContinuationExit": 0,
+  "typecheckExit": 0,
+  "independentReadback": "PASS",
+  "verifiedAt": "2026-10-03T10:47:59.8399975Z",
+  "targetedTests": 14,
+  "unrelatedTables": 77
+}

@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "historyRegistered": false,
+  "verifiedAt": "2026-09-27T13:02:33.6647712+05:30",
+  "functionBodies": "exact approved SQL",
+  "internalExecute": "revoked",
+  "canonicalRpcExecute": "retained",
+  "unrelatedSchemaAndPrivileges": "unchanged"
+}

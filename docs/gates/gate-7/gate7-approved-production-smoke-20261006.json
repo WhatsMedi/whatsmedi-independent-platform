@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-10-06T12:55:18.5994646Z",
+  "deployment": "335b3996-01d5-4dce-88b1-d3c1468ca4f2",
+  "method": "Unauthenticated read-only HTTP GET and observed browser DOM; no tokens/users/fixtures/actions created",
+  "checks": [
+    {
+      "path": "/dashboard",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/provider",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/provider/services",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/provider/appointments",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/api/provider/experience",
+      "httpStatus": 401,
+      "foreignPayloadReturned": false,
+      "pass": true
+    },
+    {
+      "path": "/api/provider/requests",
+      "httpStatus": 401,
+      "foreignPayloadReturned": false,
+      "pass": true
+    },
+    {
+      "path": "/api/v1/crm/journeys",
+      "httpStatus": 401,
+      "foreignPayloadReturned": false,
+      "pass": true
+    },
+    {
+      "path": "/api/health",
+      "httpStatus": 200,
+      "database": "ok",
+      "redis": "ok",
+      "pass": true
+    },
+    {
+      "path": "/login",
+      "httpStatus": 200,
+      "browserHydratedControlsVerified": true,
+      "pass": true
+    },
+    {
+      "path": "/provider/handoff",
+      "httpStatus": 200,
+      "publicHandoffEntryVerified": true,
+      "tokenConsumptionAttempted": false,
+      "pass": true
+    },
+    {
+      "path": "/api/provider/supply",
+      "httpStatus": 405,
+      "allowedMethods": "",
+      "pass": true,
+      "methodContract": "POST-only; GET denied before handler; no POST sent",
+      "foreignPayloadReturned": false
+    }
+  ],
+  "status": "PASS",
+  "authenticatedWorkspace": "Not re-exercised; established owner/dashboard evidence retained; no session or auditing RPC created",
+  "transport": "MOCKED_LOCAL; NO_PRODUCTION_OUTBOUND_SEND",
+  "applicationDataWrites": 0,
+  "harnessCorrection": "First run assumed SSR login form, protected handoff entry and GET supply; corrected against frozen contracts plus hydrated browser observation, not application changes; Next GET 405 has no Allow header, which was an additional harness assumption, not a stated closure criterion. Retained empty-response check. Reclassified existing response without another request."
+}

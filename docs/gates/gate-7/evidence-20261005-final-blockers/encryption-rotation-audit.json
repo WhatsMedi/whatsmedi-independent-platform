@@ -1,0 +1,72 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05",
+  "operation": "read-only production ciphertext audit",
+  "repository": {
+    "branch": "medcaregpt-platform-20260922",
+    "headAtAudit": "1e14ac27caece697edd692f887349c18238ffd7c",
+    "deployedCommit": "1e14ac27caece697edd692f887349c18238ffd7c"
+  },
+  "encryptedFieldsUsingEncryptionKey": [
+    "whatsapp_config.access_token",
+    "whatsapp_config.verify_token",
+    "ai_configs.api_key",
+    "ai_configs.embeddings_api_key",
+    "webhook_endpoints.secret"
+  ],
+  "formatBeforeChange": {
+    "versionMetadataPresent": false,
+    "formats": [
+      "AES-256-GCM: iv:ciphertext:authTag",
+      "AES-256-CBC: iv:ciphertext (legacy, unauthenticated)"
+    ],
+    "newWritesBeforeChange": "unversioned AES-256-GCM"
+  },
+  "productionReadback": {
+    "source": "inside the running Railway production service; PostgREST read-only GET",
+    "rowCounts": {
+      "whatsapp_config": 1,
+      "ai_configs": 0,
+      "webhook_endpoints": 0
+    },
+    "encryptedFieldCount": 2,
+    "formats": {
+      "unversionedGcm": 1,
+      "legacyCbc": 1,
+      "malformed": 0
+    },
+    "decryptedWithCurrentProductionKey": 0,
+    "failures": {
+      "whatsapp_config.access_token": 1,
+      "whatsapp_config.verify_token": 1
+    },
+    "localKeyCandidatesChecked": [
+      ".env.local",
+      ".env.local.backup-20260921-162504",
+      ".env.local.backup-20260921-162636",
+      ".env.local.backup-20260921-163611"
+    ],
+    "authenticatedGcmMatchesForEveryCandidate": 0,
+    "cbcDecryptMatchesForEveryCandidate": 0,
+    "candidateValuesOrCiphertextRecorded": false
+  },
+  "rotation": {
+    "status": "NOT SAFE",
+    "reason": "The production key and every available local historical key candidate fail to decrypt the existing WhatsApp ciphertext. The original key needed to preserve plaintext is unavailable in the inspected sources.",
+    "databaseWrites": 0,
+    "railwayVariablesChanged": false,
+    "keyRotated": false,
+    "previousKeyRetired": false
+  },
+  "localMechanism": {
+    "status": "IMPLEMENTED_AND_TESTED_NOT_DEPLOYED",
+    "newWrites": "versioned v2 AES-256-GCM with a non-secret key identifier",
+    "oldKeyReadSupport": "ENCRYPTION_KEY_PREVIOUS fallback for unversioned ciphertext and key-id lookup for versioned ciphertext",
+    "migrationTool": "scripts/gate7-reencrypt-encryption.mjs; dry-run by default; full decrypt preflight; CAS updates; resumable; active-key-only verification",
+    "rollbackToolMode": "--rollback-legacy-format with the old active key and new previous key; writes legacy GCM envelope only for controlled old-binary rollback",
+    "productionDeployment": "not attempted because existing ciphertext cannot be decrypted safely"
+  },
+  "secretsLogged": false,
+  "plaintextLogged": false,
+  "ciphertextLogged": false
+}

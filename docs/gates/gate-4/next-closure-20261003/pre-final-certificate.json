@@ -1,0 +1,29 @@
+{
+  "gate": 4,
+  "status": "CLOSED",
+  "closedOn": "2026-10-03",
+  "verifiedAt": "2026-10-03T11:04:12.631Z",
+  "providerBoundary": "CONTROLLED-SYNTHETIC",
+  "realHealthcareFulfilment": false,
+  "regressionPassed": 1372,
+  "regressionFiles": 149,
+  "regressionExit": 0,
+  "targetedExit": 0,
+  "typecheckExit": 0,
+  "buildExit": 0,
+  "baselinePreserved": true,
+  "historicalChecks": 59,
+  "newChecks": 15,
+  "hostedChecks": 74,
+  "sha256": {
+    "gate4-composed": "76fe87b1f17e24c75bde4fccf9ebaeb2ac37529d2f10faee8864611cbad7a0cd",
+    "gate4-new-checks": "26eae9d1724fa71cb18197010aff389408fa6cb545c143d8ba05a2b4418b0ef1",
+    "gate4-readback-checks": "57daf40cc3efc88ec3e35246ce0cb99239ed481d0f2e8d2771a7fe5cc34b7192",
+    "gate4-cleanup": "010583f218f7e79c9b9ccd81fb1968f4b2f87abc24889aac384bcbb8c412b793",
+    "gate4-atomicity": "e11f88c5f2cd5c754f613115bc83c2a9fbdb991d4f4608780451078567c6a936",
+    "gate4-regression": "761dad10ae62ff3afd19edf328a6f652baf59232a09c4ec04c8af8e41d3c931c",
+    "gate4-focused": "76045a65356c3f9cb3c02d8f4e79508b6d5c7d7ef935ece86037caca9ed19300",
+    "gate4-typecheck": "1e287c66e762193d9348697065ba6582eaf62e90574bab083e6a07dc4ecbc532",
+    "gate4-build": "e3dcd7e97d9bcb2bbad98a21bc456137cc5ae9c244f1c3d8f8e95c33f33d1774"
+  }
+}

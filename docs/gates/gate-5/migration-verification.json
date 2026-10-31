@@ -1,0 +1,11 @@
+{
+  "projectRef": "tyaittqixrzufrqbppqb",
+  "version": "20261003120000",
+  "verified": true,
+  "verifiedAt": "2026-10-03T12:37:34Z",
+  "migrationCount": 53,
+  "latestVersion": "20261003120000",
+  "targetTableRegistered": "whatsmedi_supply_slots",
+  "sha256": "FD3F97B36D6068FC278F7BEA6604BB76CAD4345629B640F0AE1CAFBBFEE28A18",
+  "predecessorPreserved": true
+}

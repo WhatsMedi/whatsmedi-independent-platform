@@ -1,0 +1,4 @@
+Contact: https://whatsmedi-launch.vercel.app/contact
+Policy: https://whatsmedi-launch.vercel.app/privacy
+Canonical: https://whatsmedi-launch.vercel.app/.well-known/security.txt
+Preferred-Languages: en, hi

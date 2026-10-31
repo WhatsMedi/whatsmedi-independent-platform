@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-10-11T06:24:49.3839426Z",
+  "url": "https://wacrm-production-4ab2.up.railway.app/api/health",
+  "scope": "READ_ONLY_PUBLIC_HEALTH; no credential use or production mutation",
+  "candidateParity": "NOT_ESTABLISHED",
+  "httpStatus": 200,
+  "applicationStatus": "ok",
+  "integrations": {
+    "meta": "disabled",
+    "database": "ok",
+    "redis": "ok"
+  }
+}

@@ -1,0 +1,270 @@
+{
+    "preflight":  {
+                      "history":  [
+                                      {
+                                          "name":  "initial_schema",
+                                          "version":  "001",
+                                          "statement_hash":  "4b193191a9cb213bc2c4a36fd5999e10"
+                                      },
+                                      {
+                                          "name":  "pipelines_enhancements",
+                                          "version":  "002",
+                                          "statement_hash":  "4447ae16cb638a3a9d88a039774d0ccb"
+                                      },
+                                      {
+                                          "name":  "broadcast_recipient_wamid",
+                                          "version":  "003",
+                                          "statement_hash":  "0e5ee2581ce9c3e92cb3dd12a4d1fcc0"
+                                      },
+                                      {
+                                          "name":  "contact_delete_set_null",
+                                          "version":  "004",
+                                          "statement_hash":  "a0dbca9826b1e72eeaf5219490b77b87"
+                                      },
+                                      {
+                                          "name":  "broadcast_counts_incremental",
+                                          "version":  "005",
+                                          "statement_hash":  "aef44493b551ad6c213abdfa247c305c"
+                                      },
+                                      {
+                                          "name":  "automations",
+                                          "version":  "006",
+                                          "statement_hash":  "2b7cb5095e8fb3fa9518f68afc3573db"
+                                      },
+                                      {
+                                          "name":  "automations_increment_counter",
+                                          "version":  "007",
+                                          "statement_hash":  "12d2706f8338b165379bddc68166fd66"
+                                      },
+                                      {
+                                          "name":  "profile_avatars_storage",
+                                          "version":  "008",
+                                          "statement_hash":  "2a5c4e57f75e22fde437d870e3c67e3b"
+                                      },
+                                      {
+                                          "name":  "message_actions",
+                                          "version":  "009",
+                                          "statement_hash":  "7868bc0674a0081f3af0e1a4c6b99c25"
+                                      },
+                                      {
+                                          "name":  "flows",
+                                          "version":  "010",
+                                          "statement_hash":  "0ae2999634f7209802d4757d6d1f6057"
+                                      },
+                                      {
+                                          "name":  "profile_beta_features",
+                                          "version":  "011",
+                                          "statement_hash":  "244d14ea4bd5a522bf5ebb7fffccb873"
+                                      },
+                                      {
+                                          "name":  "flows_increment_counter",
+                                          "version":  "012",
+                                          "statement_hash":  "08c996fd3759947ff3ef79acfcdb9e11"
+                                      },
+                                      {
+                                          "name":  "whatsapp_config_phone_number_id_unique",
+                                          "version":  "013",
+                                          "statement_hash":  "feec590892a273cf9538a94eaf8d4717"
+                                      },
+                                      {
+                                          "name":  "message_templates_meta_integration",
+                                          "version":  "014",
+                                          "statement_hash":  "4739ff949a7434eae77ee480ff2cf8c9"
+                                      },
+                                      {
+                                          "name":  "whatsapp_config_registration",
+                                          "version":  "015",
+                                          "statement_hash":  "b606b757b0033963421d1ea3b3de7ec1"
+                                      },
+                                      {
+                                          "name":  "flow_media",
+                                          "version":  "016",
+                                          "statement_hash":  "279d26deb09340a943b091815e1ee466"
+                                      },
+                                      {
+                                          "name":  "account_sharing",
+                                          "version":  "017",
+                                          "statement_hash":  "08fd06976b933547148308b2effd51a4"
+                                      },
+                                      {
+                                          "name":  "account_member_rpcs",
+                                          "version":  "018",
+                                          "statement_hash":  "f7868781eb65c1ee9d9739c962e2dac2"
+                                      },
+                                      {
+                                          "name":  "invitation_rpcs",
+                                          "version":  "019",
+                                          "statement_hash":  "5a2731c2e34d98c9a107e8d9f90d197b"
+                                      },
+                                      {
+                                          "name":  "account_sharing_followups",
+                                          "version":  "020",
+                                          "statement_hash":  "7be9d1787c9c0b3f9243d09c21e316f7"
+                                      },
+                                      {
+                                          "name":  "account_default_currency",
+                                          "version":  "021",
+                                          "statement_hash":  "1f4076366616be8795aaca73824bbfe5"
+                                      },
+                                      {
+                                          "name":  "contact_phone_dedup",
+                                          "version":  "022",
+                                          "statement_hash":  "3768d9fc75eff84b6e4e181977f4072a"
+                                      },
+                                      {
+                                          "name":  "chat_media",
+                                          "version":  "023",
+                                          "statement_hash":  "b9ec4ffc9c4d5f18c11ea7b25a34469f"
+                                      },
+                                      {
+                                          "name":  "member_presence",
+                                          "version":  "024",
+                                          "statement_hash":  "bcf11e75b6713459ba9c83233964ed89"
+                                      },
+                                      {
+                                          "name":  "filter_contacts_by_tags",
+                                          "version":  "025",
+                                          "statement_hash":  "3a95d9f6fdb5037222581ce8162b4525"
+                                      },
+                                      {
+                                          "name":  "api_keys",
+                                          "version":  "026",
+                                          "statement_hash":  "7794ca6d5da024175c15b367d683369d"
+                                      },
+                                      {
+                                          "name":  "notifications",
+                                          "version":  "027",
+                                          "statement_hash":  "925e9574744c2ab75699e5f57dd41da8"
+                                      },
+                                      {
+                                          "name":  "webhook_endpoints",
+                                          "version":  "028",
+                                          "statement_hash":  "880fc98646f4bd2ffc60220e1b5aa88b"
+                                      },
+                                      {
+                                          "name":  "ai_reply",
+                                          "version":  "029",
+                                          "statement_hash":  "03a5d8c67a85af14e7f964de4bb53911"
+                                      },
+                                      {
+                                          "name":  "ai_knowledge",
+                                          "version":  "030",
+                                          "statement_hash":  "73b2bfed445c0aad03bc78dce7fa315c"
+                                      },
+                                      {
+                                          "name":  "ai_reply_slot_grant",
+                                          "version":  "031",
+                                          "statement_hash":  "0438882e08a0ea33024d83cc57a5e1ea"
+                                      },
+                                      {
+                                          "name":  "fix_ai_knowledge_membership",
+                                          "version":  "032",
+                                          "statement_hash":  "4e28c0a4cb3ea419847db522c01cf201"
+                                      },
+                                      {
+                                          "name":  "ai_reply_polish",
+                                          "version":  "033",
+                                          "statement_hash":  "f51529e83cd9256abc691e219599f356"
+                                      },
+                                      {
+                                          "name":  "fix_profiles_update_rls",
+                                          "version":  "034",
+                                          "statement_hash":  "8196e372a32f53d2b5a290d9043ebb12"
+                                      },
+                                      {
+                                          "name":  "interactive_messages",
+                                          "version":  "035",
+                                          "statement_hash":  "6d18a9ceb226d50d164fa5721990195d"
+                                      },
+                                      {
+                                          "name":  "conversation_contact_dedup",
+                                          "version":  "036",
+                                          "statement_hash":  "a2ac9a8073c360608eb8c6bd0aefc29f"
+                                      },
+                                      {
+                                          "name":  "webhook_broadcast_reliability",
+                                          "version":  "037",
+                                          "statement_hash":  "0fd94235fe30e7fc704a3fff64db7fae"
+                                      },
+                                      {
+                                          "name":  "broadcast_resume",
+                                          "version":  "038",
+                                          "statement_hash":  "e510d785366d3d4eb94341c0e5a6a76e"
+                                      },
+                                      {
+                                          "name":  "inbound_media_mirror",
+                                          "version":  "039",
+                                          "statement_hash":  "c730cd0ef84d15bb6c03bd49417a2223"
+                                      },
+                                      {
+                                          "name":  "contact_business_scoped_user_id",
+                                          "version":  "040",
+                                          "statement_hash":  "33bc56643e5d781f34fbb65b4d27d6ea"
+                                      },
+                                      {
+                                          "name":  "fix_broadcast_contact_id_ambiguity",
+                                          "version":  "041",
+                                          "statement_hash":  "f2a1321a0556720d5196601f32f59533"
+                                      },
+                                      {
+                                          "name":  "message_failure_reason",
+                                          "version":  "042",
+                                          "statement_hash":  "b0da6197adda8dbe7dfc3186f0882480"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_identity",
+                                          "version":  "043",
+                                          "statement_hash":  "f9982468d3c417c5738a2d86915e9468"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_identity_resolution",
+                                          "version":  "044",
+                                          "statement_hash":  "5896815f1a69f5c67668a24f2b06d5a0"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_healthos_core",
+                                          "version":  "045",
+                                          "statement_hash":  "b4f503cb4740f0e30e9d492bf075fd5d"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_person_account_membership",
+                                          "version":  "046",
+                                          "statement_hash":  "cc4740e7f98c01e4b2165293c568bc86"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_person_authorization",
+                                          "version":  "047",
+                                          "statement_hash":  "553e93f861cfaaa96d2189de294f96e3"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_crm_actions",
+                                          "version":  "048",
+                                          "statement_hash":  "df5c87241ddce3bf84cdc177d1b532d5"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_ai_tenant_data",
+                                          "version":  "20260921170237",
+                                          "statement_hash":  "59128e109e35df8683c88c2209480153"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_gate2_transactions",
+                                          "version":  "20260924231049",
+                                          "statement_hash":  "f3d1f4deddd82adaa05c81d82057a792"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_health_os_transactions",
+                                          "version":  "20260927090000",
+                                          "statement_hash":  "9467348b2ff1e1970c2a7b386ed5435a"
+                                      },
+                                      {
+                                          "name":  "whatsmedi_gate4_operational_execution",
+                                          "version":  "20260927110000",
+                                          "statement_hash":  "c7efded144a5207ab720306e7e3a7587"
+                                      }
+                                  ],
+                      "captured_at":  "2026-10-03T10:41:11.350406+00:00",
+                      "gate4_functions":  4,
+                      "synthetic_auth_collisions":  2,
+                      "synthetic_contact_collisions":  2
+                  }
+}

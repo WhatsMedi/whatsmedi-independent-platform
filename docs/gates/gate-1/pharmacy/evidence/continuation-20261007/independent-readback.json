@@ -1,0 +1,17 @@
+{
+  "database": "isolated on-disk PostgreSQL/PGlite",
+  "independentProcess": true,
+  "requests": 2,
+  "orders": 2,
+  "orderStates": [
+    "COMPLETED",
+    "COMPLETED"
+  ],
+  "reviews": [
+    1,
+    1
+  ],
+  "refillCount": 2,
+  "supportCount": 1,
+  "auditCount": 43
+}

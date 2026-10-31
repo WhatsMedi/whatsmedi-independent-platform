@@ -1,0 +1,54 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05",
+  "scope": "Railway production build-input recovery; no runtime or production-readiness claims",
+  "certifiedSource": {
+    "repository": "WhatsMediHQ/wacrm",
+    "branch": "medcaregpt-platform-20260922",
+    "localHead": "31d3bd4d6ead3c7c2b4036beddd74af93a2141ac",
+    "remoteBranchHead": "31d3bd4d6ead3c7c2b4036beddd74af93a2141ac",
+    "workingTreeWasDirty": true,
+    "DockerfileTrackedAndUnmodified": true,
+    "DockerfileAtCertifiedCommitDeclaresSupabaseBuildArgs": true
+  },
+  "railway": {
+    "cliVersion": "5.63.1",
+    "authenticatedAccount": "WhatsMedi",
+    "project": "nurturing-vibrancy",
+    "environment": "production",
+    "service": "wacrm",
+    "sourceRepository": "WhatsMediHQ/wacrm",
+    "sourceBranch": "medcaregpt-platform-20260922",
+    "sourceCommit": "31d3bd4d6ead3c7c2b4036beddd74af93a2141ac",
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "/Dockerfile",
+    "buildEnvironment": "V3",
+    "variablePresenceOnly": {
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": true,
+      "NEXT_PUBLIC_SUPABASE_URL": true,
+      "SUPABASE_SERVICE_ROLE_KEY": true,
+      "REDIS_URL": true,
+      "ENCRYPTION_KEY": true,
+      "META_APP_SECRET": true
+    },
+    "secretValuesRecorded": false
+  },
+  "attempts": [
+    {
+      "deploymentId": "5bb312f3-b0af-4536-9a69-626ac14a30eb",
+      "status": "FAILED",
+      "sourceCommit": "31d3bd4d6ead3c7c2b4036beddd74af93a2141ac",
+      "fatalError": "NEXT_PUBLIC_SUPABASE_ANON_KEY is required at build time"
+    },
+    {
+      "deploymentId": "9c81316f-f739-49ca-8be9-d3a8be4614b7",
+      "sourceCommit": "31d3bd4d6ead3c7c2b4036beddd74af93a2141ac",
+      "source": "Configured GitHub branch via railway redeploy --from-source; no local files uploaded",
+      "status": "FAILED",
+      "fatalError": "NEXT_PUBLIC_SUPABASE_ANON_KEY is required at build time"
+    }
+  ],
+  "finding": "The certified Dockerfile declares the public Supabase variables as ARG in the builder stage and maps them to ENV before build. Railway CLI variable presence and railway run injection are confirmed, but the Docker build still receives an empty NEXT_PUBLIC_SUPABASE_ANON_KEY. The exact cause within Railway's build/configuration path is unresolved; no speculative setting or code change was applied.",
+  "gate7": "OPEN",
+  "gate8": "NOT_STARTED"
+}

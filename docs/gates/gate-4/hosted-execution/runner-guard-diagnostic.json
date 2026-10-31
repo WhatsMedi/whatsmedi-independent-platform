@@ -1,0 +1,19 @@
+{
+    "response":  [
+                     {
+                         "value":  [
+                                       {
+                                           "count":  51,
+                                           "latest":  "20260927090000",
+                                           "gate4":  0
+                                       }
+                                   ],
+                         "Count":  1
+                     }
+                 ],
+    "firstCount":  1,
+    "outerType":  "System.Object[]",
+    "firstType":  "System.Object[]",
+    "firstGate4":  0,
+    "firstLatest":  "20260927090000"
+}

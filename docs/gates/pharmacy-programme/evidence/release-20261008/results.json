@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-08",
+  "foundation": {
+    "pass": 311,
+    "skip": 0,
+    "files": 56,
+    "fail": 0
+  },
+  "safe": {
+    "pass": 155,
+    "skip": 5,
+    "files": 17,
+    "fail": 0
+  },
+  "priorGates": {
+    "pass": 44,
+    "skip": 0,
+    "files": 4,
+    "fail": 0
+  },
+  "typecheck": "PASS",
+  "sourceLint": "PASS",
+  "format": "PASS",
+  "build": "PASS - synthetic configuration",
+  "browser": {
+    "orders": [
+      "be2d03ca",
+      "747e38d1"
+    ],
+    "realPayments": false,
+    "states": [
+      "COMPLETED",
+      "COMPLETED"
+    ],
+    "realDeliveries": false
+  },
+  "sourceCount": 67,
+  "hostedMigrationsApplied": false,
+  "productionDeployed": false,
+  "liveModelCalls": false,
+  "outboundMessages": false,
+  "realPilot": "PENDING OWNER AUTHORISATION",
+  "gitCommitPush": false,
+  "suitesOverlap": true,
+  "scopeLimits": [
+    "PGlite and local file adapter are not hosted JWT/Storage certification",
+    "OCR/clinical knowledge retrieval not certified",
+    "Distinct pharmacist identity under single-role membership model"
+  ]
+}

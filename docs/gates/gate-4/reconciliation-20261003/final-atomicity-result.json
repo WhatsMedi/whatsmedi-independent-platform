@@ -1,0 +1,12 @@
+{
+    "verification":  {
+                         "key":  "gate4-20260927:rollback:5ab9959c-18ff-4538-a04d-ad2542f1bf70",
+                         "status":  "PASS",
+                         "remaining":  0,
+                         "failed_finalizer_atomic":  true,
+                         "fabricated_success_denied":  true,
+                         "ambiguous_claim_in_progress":  true,
+                         "completed_graph_outer_rollback":  true,
+                         "fabricated_confirmation_denied":  true
+                     }
+}

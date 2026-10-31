@@ -1,0 +1,13 @@
+﻿{
+    "units":  [
+                  "20260926123000",
+                  "20260926140000",
+                  "20261006120000"
+              ],
+    "productionWrites":  0,
+    "ddlObjects":  14,
+    "mechanism":  "Known-unit changes and assertions inside one local transaction; rollback preserves existing local schema/data",
+    "authorizationFailClosed":  true,
+    "status":  "PASS",
+    "rlsUnchanged":  true
+}

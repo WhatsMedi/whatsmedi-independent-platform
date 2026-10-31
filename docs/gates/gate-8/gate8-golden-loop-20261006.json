@@ -1,0 +1,230 @@
+{
+  "releaseCommit": "471c76f0161c5d0afc83811c7f1a61c59baac2e0",
+  "scope": "GATE8_LOCAL_REAL_AUTH_GOVERNED_CARE_REQUEST",
+  "productionWrites": 0,
+  "realTransactions": 0,
+  "realPatientDataCreated": 0,
+  "transport": "MOCKED_NOT_SENT",
+  "checks": [
+    {
+      "label": "CERTIFIED_SOURCE_LOCAL_STARTUP",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_LOGIN_COOKIE_A",
+      "status": "PASS"
+    },
+    {
+      "label": "TENANT_WORKSPACE_A",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_LOGIN_COOKIE_B",
+      "status": "PASS"
+    },
+    {
+      "label": "TENANT_WORKSPACE_B",
+      "status": "PASS"
+    },
+    {
+      "label": "OWN_SERVICE_CREATED",
+      "status": "PASS"
+    },
+    {
+      "label": "REQUEST_PERSON_JOURNEY_PERSISTED",
+      "status": "PASS"
+    },
+    {
+      "label": "DUPLICATE_ENTRY_EXACTLY_ONCE",
+      "status": "PASS"
+    },
+    {
+      "label": "CONSENT_REQUIRED_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "THREE_PURPOSE_CONSENTS_RECORDED",
+      "status": "PASS"
+    },
+    {
+      "label": "INVALID_TRANSITION_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "BIDIRECTIONAL_FOREIGN_JOURNEY_DENIAL",
+      "status": "PASS"
+    },
+    {
+      "label": "MALFORMED_REQUEST_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "MISSING_IDEMPOTENCY_KEY_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "INSUFFICIENT_ROLE_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_INTAKE",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_NEED_IDENTIFIED",
+      "status": "PASS"
+    },
+    {
+      "label": "UNAVAILABLE_SERVICE_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_SERVICE_SELECTED",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_ACTION_PENDING",
+      "status": "PASS"
+    },
+    {
+      "label": "FOREIGN_HANDOFF_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "BROWSER_HANDOFF_CONSUMED",
+      "status": "PASS"
+    },
+    {
+      "label": "HANDOFF_REPLAY_FAIL_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_ACTION_COMPLETED",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_FOLLOW_UP_DUE",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_FOLLOW_UP_COMPLETED",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_OUTCOME_RECORDED",
+      "status": "PASS"
+    },
+    {
+      "label": "JOURNEY_CLOSED",
+      "status": "PASS"
+    },
+    {
+      "label": "NEXT_ACTION_PERSISTED",
+      "status": "PASS"
+    },
+    {
+      "label": "DURABLE_AUDIT_OUTCOME_FOLLOWUP_ATTRIBUTION",
+      "status": "PASS"
+    },
+    {
+      "label": "FOREIGN_PERSON_PAYLOAD_ZERO",
+      "status": "PASS"
+    },
+    {
+      "label": "REAL_USER_JWT_ACCOUNT_RLS",
+      "status": "PASS"
+    },
+    {
+      "label": "ANONYMOUS_FAIL_CLOSED",
+      "status": "PASS"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "ENTRY",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_LOCAL_RUNTIME"
+    },
+    {
+      "stage": "AUTH",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_LOCAL_AUTH_COOKIE"
+    },
+    {
+      "stage": "PERSON_PROFILE",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_LOCAL_PROFILE_WITH_SYNTHETIC_ACTOR"
+    },
+    {
+      "stage": "ACCOUNT_TENANT",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_LOCAL_ACCOUNT"
+    },
+    {
+      "stage": "PROVIDER",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_LOCAL_AUTHORIZED_WORKSPACE"
+    },
+    {
+      "stage": "REQUEST",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_API_SYNTHETIC_SUBJECT"
+    },
+    {
+      "stage": "GOVERNED_ACTION",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_AUTHORIZED_TRANSACTION_SYNTHETIC_PENDING_APPOINTMENT_NOT_LIVE_AGENT"
+    },
+    {
+      "stage": "HANDOFF",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_LOCAL_ONE_USE_TOKEN_NAVIGATION"
+    },
+    {
+      "stage": "OUTCOME",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_DATABASE_SYNTHETIC_STAFF_RECORDED_RESULT"
+    },
+    {
+      "stage": "FOLLOW_UP_NEXT_ACTION",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_DATABASE_SYNTHETIC_PROVIDER_TASK_NOT_AUTOMATIC_REFILL"
+    },
+    {
+      "stage": "AUDIT",
+      "implemented": true,
+      "executed": true,
+      "status": "PASS",
+      "mode": "REAL_LOCAL_PERSISTENT_CANONICAL_ACCOUNT"
+    }
+  ],
+  "externalFulfilment": "NOT_EXECUTED; synthetic staff evidence is not real fulfilment",
+  "founderInterventions": "NOT_MEASURED_REAL_WORLD",
+  "startupHttpStatus": 200,
+  "persistedAuditEvents": 29,
+  "persistedHealthEvents": 13,
+  "status": "PASS_SUPPORTED_SYNTHETIC_CARE_LOOP",
+  "completedSyntheticLoops": 1,
+  "verifiedCompletedRealWorldLoops": 0,
+  "durationMs": 54295
+}

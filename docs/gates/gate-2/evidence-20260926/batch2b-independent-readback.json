@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-09-26T14:06:34.053Z",
+  "runtime": "separate-node-process-postgrest",
+  "host": "tyaittqixrzufrqbppqb.supabase.co",
+  "schemaModified": false,
+  "handoff": "docs/gates/gate-2/evidence-20260926/batch2b-outcome-handoff.json",
+  "pass": true,
+  "attribution": {
+    "rowPresent": true,
+    "person": true,
+    "journey": true,
+    "account": true,
+    "actor": true,
+    "status": true,
+    "timestamps": true,
+    "journeyState": "OUTCOME_RECORDED",
+    "journeyAccount": true,
+    "anonDenied": true
+  },
+  "expected": {
+    "id": "7a254644-9285-41dd-9f4d-757d6fca85fd",
+    "accountId": "7a24de39-8fcf-4bd2-82ab-22e677a0db38",
+    "personId": "590c592b-6d6f-4cc4-bc78-ba820703f987",
+    "journeyId": "b5b4dd2e-0e4f-40f4-b6a5-2068b1f5d9eb",
+    "actorId": "319b8507-e61e-4133-8471-3cda47344f3c"
+  },
+  "serviceRoleById": {
+    "status": 200,
+    "count": 1,
+    "rows": [
+      {
+        "id": "7a254644-9285-41dd-9f4d-757d6fca85fd",
+        "account_id": "7a24de39-8fcf-4bd2-82ab-22e677a0db38",
+        "person_id": "590c592b-6d6f-4cc4-bc78-ba820703f987",
+        "contact_id": "f4082495-2264-404e-850b-65313cf65732",
+        "journey_id": "b5b4dd2e-0e4f-40f4-b6a5-2068b1f5d9eb",
+        "appointment_id": "37e77f32-89db-44d5-8f70-738cbdad24bd",
+        "follow_up_id": "b231c70f-0745-4663-82c6-a953ccd9a66a",
+        "outcome_type": "care_request",
+        "result": "SYNTHETIC gate2-b2b-synth-20260926b resolved",
+        "status": "recorded",
+        "occurred_at": "2026-09-26T14:06:32.804242+00:00",
+        "created_at": "2026-09-26T14:06:32.804242+00:00",
+        "metadata": {
+          "source": "staff_recorded",
+          "actorId": "319b8507-e61e-4133-8471-3cda47344f3c",
+          "commandKey": "gate2-b2b-synth-20260926b-outcome",
+          "externalConfirmation": false
+        }
+      }
+    ]
+  },
+  "serviceRoleByJourney": {
+    "status": 200,
+    "count": 1,
+    "rows": [
+      {
+        "id": "7a254644-9285-41dd-9f4d-757d6fca85fd",
+        "account_id": "7a24de39-8fcf-4bd2-82ab-22e677a0db38",
+        "person_id": "590c592b-6d6f-4cc4-bc78-ba820703f987",
+        "status": "recorded"
+      }
+    ]
+  },
+  "journey": {
+    "status": 200,
+    "rows": [
+      {
+        "id": "b5b4dd2e-0e4f-40f4-b6a5-2068b1f5d9eb",
+        "state": "OUTCOME_RECORDED",
+        "account_id": "7a24de39-8fcf-4bd2-82ab-22e677a0db38",
+        "owner_user_id": "319b8507-e61e-4133-8471-3cda47344f3c"
+      }
+    ]
+  },
+  "anonById": {
+    "status": 401,
+    "count": null,
+    "body": {
+      "code": "42501",
+      "details": null,
+      "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.whatsmedi_outcomes TO anon;",
+      "message": "permission denied for table whatsmedi_outcomes"
+    }
+  }
+}

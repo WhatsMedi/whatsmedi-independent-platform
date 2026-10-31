@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "checks": [
+    "expired consent write",
+    "expired consent read",
+    "stale role write",
+    "stale role read",
+    "constraint failure leaves no fact or ledger",
+    "immutable history update denied and unchanged",
+    "terminal fact cannot reopen",
+    "stable deterministic history ordering",
+    "revoked consent replay",
+    "revoked consent read"
+  ],
+  "retired": true,
+  "checkedAt": "2026-09-27T07:47:28.944Z"
+}

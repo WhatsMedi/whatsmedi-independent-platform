@@ -1,0 +1,15 @@
+{
+  "files": 159,
+  "filesPassed": 159,
+  "filesFailed": 0,
+  "filesPending": 0,
+  "tests": {
+    "passed": 1320
+  },
+  "gate2Files": 23,
+  "gate2FilesPassed": 23,
+  "gate2FilesFailed": 0,
+  "gate2Tests": {
+    "passed": 83
+  }
+}

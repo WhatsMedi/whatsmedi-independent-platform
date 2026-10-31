@@ -1,0 +1,134 @@
+{
+  "verification": {
+    "ledger": {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "service_role=r/postgres"
+      ],
+      "rls": true
+    },
+    "columns": [
+      {
+        "name": "account_id",
+        "type": "uuid",
+        "nullable": "NO"
+      },
+      {
+        "name": "person_id",
+        "type": "uuid",
+        "nullable": "NO"
+      },
+      {
+        "name": "ingest_key",
+        "type": "text",
+        "nullable": "NO"
+      },
+      {
+        "name": "actor_id",
+        "type": "uuid",
+        "nullable": "NO"
+      },
+      {
+        "name": "payload",
+        "type": "jsonb",
+        "nullable": "NO"
+      },
+      {
+        "name": "event_id",
+        "type": "uuid",
+        "nullable": "NO"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": "NO"
+      }
+    ],
+    "history": null,
+    "trigger": {
+      "enabled": "O",
+      "definition": "CREATE TRIGGER whatsmedi_health_os_history_guard BEFORE DELETE OR UPDATE ON public.whatsmedi_health_events FOR EACH ROW EXECUTE FUNCTION whatsmedi_health_os_immutable_event()"
+    },
+    "functions": [
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "body": "\nbegin\n perform public.whatsmedi_require_permission(p_account,p_actor,case when p_write then 'clinical:write' else 'clinical:read' end);\n -- This full longitudinal view requires care-coordination consent; narrower grants never unlock it.\n if p_purpose is distinct from 'care_coordination' then raise exception 'Care-coordination purpose required' using errcode='42501'; end if;\n perform 1 from public.whatsmedi_person_accounts where account_id=p_account and person_id=p_person and status='active' for share;\n if not found then raise exception 'Person outside active account' using errcode='42501'; end if;\n perform 1 from public.whatsmedi_person_authorizations where account_id=p_account and person_id=p_person\n  and actor_type='provider' and actor_id=p_actor::text and purpose=p_purpose and status='active'\n  and granted_at<=now() and (expires_at is null or expires_at>now()) for share;\n if not found then raise exception 'Active purpose consent required' using errcode='42501'; end if;\nend ",
+        "name": "whatsmedi_health_os_guard",
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "arguments": "p_account uuid, p_actor uuid, p_person uuid, p_purpose text, p_write boolean",
+        "security_definer": true
+      },
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "body": "\nbegin\n if old.metadata->>'gate'='3' then raise exception 'Health OS history is append-only' using errcode='55000'; end if;\n if tg_op='DELETE' then return old; end if; return new;\nend ",
+        "name": "whatsmedi_health_os_immutable_event",
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "arguments": "",
+        "security_definer": false
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "body": "\ndeclare person uuid; prior public.whatsmedi_health_ingests%rowtype; event public.whatsmedi_health_events%rowtype;\n domain text:=p_command->'change'->>'domain'; kind text:=p_command->'change'->>'kind'; key text:=p_command->>'ingestKey';\n tbl text; field text; status_field text; effective_field text; row_json jsonb; old_row jsonb; resource uuid; terminal boolean;\n status text:=p_command->'change'->>'status'; event_type text:=p_command->>'eventType'; err text;\nbegin\n begin\n  person:=(p_command->>'personId')::uuid;\n  perform public.whatsmedi_health_os_guard(p_account,p_actor,person,p_command->>'purpose',true);\n  if jsonb_typeof(p_command)<>'object' or key is null or length(key) not between 8 and 128 or event_type is null or event_type !~ '^[a-z][a-z0-9_.]{0,79}$'\n    or kind is null or kind not in ('create','update') or status is null then raise exception 'Invalid command' using errcode='22023'; end if;\n  perform pg_advisory_xact_lock(hashtextextended('healthos:'||p_account::text||':'||person::text||':'||key,0));\n  select * into prior from public.whatsmedi_health_ingests where account_id=p_account and person_id=person and ingest_key=key;\n  if found then\n   if prior.actor_id<>p_actor or prior.payload<>p_command then raise exception 'Ingest key conflict' using errcode='23505'; end if;\n   select * into event from public.whatsmedi_health_events where id=prior.event_id;\n   insert into public.whatsmedi_ai_audit(account_id,correlation_id,action,metadata) values(p_account,key,'healthos.replay',jsonb_build_object('actorId',p_actor,'personId',person,'eventId',event.id));\n   return jsonb_build_object('event',to_jsonb(event),'replayed',true);\n  end if;\n  tbl:=case domain when 'condition' then 'whatsmedi_health_conditions' when 'medication' then 'whatsmedi_health_medications' when 'allergy' then 'whatsmedi_health_allergies' when 'observation' then 'whatsmedi_health_observations' when 'document' then 'whatsmedi_health_documents' when 'encounter' then 'whatsmedi_health_encounters' end;\n  if tbl is null then raise exception 'Unknown health domain' using errcode='22023'; end if;\n  field:=case domain when 'condition' then 'display_text' when 'medication' then 'medication_name' when 'allergy' then 'allergen' when 'observation' then 'display_text' else 'title' end;\n  status_field:=case domain when 'document' then 'extraction_status' when 'observation' then 'interpretation' else 'status' end;\n  effective_field:=case domain when 'condition' then 'onset_date' when 'medication' then 'start_date' when 'observation' then 'measured_at' when 'document' then 'document_date' when 'encounter' then 'occurred_at' end;\n  if (p_command->>'timestamp') is null or not isfinite((p_command->>'timestamp')::timestamptz) then raise exception 'Timestamp required' using errcode='22023'; end if;\n  if kind='create' then\n   if nullif(trim(p_command->'change'->>'displayText'),'') is null then raise exception 'Display text required' using errcode='22023'; end if;\n   resource:=gen_random_uuid();\n   row_json:=jsonb_build_object('id',resource,'account_id',p_account,'person_id',person,'source',p_command->>'source','source_reference','healthos:'||key,'verification_status','unverified',\n    'recorded_by',p_actor,'recorded_at',now(),'created_at',now(),'updated_at',now(),field,p_command->'change'->>'displayText',status_field,status);\n   if effective_field is not null then row_json:=row_json||jsonb_build_object(effective_field,coalesce(p_command->'change'->>'effectiveAt',p_command->>'timestamp')); end if;\n   if domain='observation' then\n    if coalesce(jsonb_typeof(p_command->'change'->'valueNumeric'),'null') not in ('number','null')\n     or coalesce(jsonb_typeof(p_command->'change'->'valueText'),'null') not in ('string','null')\n     or ((p_command->'change'->>'valueNumeric') is null and (p_command->'change'->>'valueText') is null)\n     or abs((p_command->'change'->>'valueNumeric')::numeric)>9007199254740991 then\n      raise exception 'Canonical observation value required' using errcode='22023';\n    end if;\n    if exists(select 1 from jsonb_each(p_command->'change') x where x.key in ('unit','code','codeSystem') and jsonb_typeof(x.value) not in ('string','null')) then\n      raise exception 'Invalid observation descriptor' using errcode='22023';\n    end if;\n    row_json:=row_json||jsonb_build_object('value_numeric',p_command->'change'->'valueNumeric','value_text',p_command->'change'->'valueText',\n     'unit',p_command->'change'->'unit','code',p_command->'change'->'code','code_system',p_command->'change'->'codeSystem');\n   end if;\n   if domain='document' then row_json:=row_json||jsonb_build_object('document_type','report'); end if;\n   if domain='encounter' then row_json:=row_json||jsonb_build_object('encounter_type','care_record'); end if;\n   execute format('insert into public.%I select * from jsonb_populate_record(null::public.%I,$1)',tbl,tbl) using row_json;\n  else\n   resource:=(p_command->'change'->>'entityId')::uuid;\n   execute format('select to_jsonb(t) from public.%I t where id=$1 and account_id=$2 and person_id=$3 for update',tbl) into old_row using resource,p_account,person;\n   if old_row is null then raise exception 'Health fact outside person/account' using errcode='42501'; end if;\n   terminal:=old_row->>'verification_status' in ('rejected','superseded') or old_row->>status_field in ('resolved','inactive','stopped','completed','cancelled');\n   if terminal or domain='observation' then raise exception 'Terminal or immutable fact requires a new record' using errcode='55000'; end if;\n   execute format('update public.%I set %I=$1 where id=$2 and account_id=$3 and person_id=$4',tbl,status_field) using status,resource,p_account,person;\n  end if;\n  insert into public.whatsmedi_health_events(account_id,person_id,event_type,title,metadata,source,source_reference,recorded_by,occurred_at)\n   values(p_account,person,'healthos.'||event_type,event_type,jsonb_build_object('gate','3','ingestKey',key,'relatedType',domain,'relatedId',resource,'correlationId',coalesce(p_command->>'correlationId',key),'priorStatus',old_row->>status_field,'status',status,'displayText',case when kind='create' then p_command->'change'->>'displayText' else old_row->>field end)\n    || case when domain='observation' then jsonb_build_object('valueNumeric',row_json->'value_numeric','valueText',row_json->'value_text','unit',row_json->'unit','code',row_json->'code','codeSystem',row_json->'code_system','measuredAt',row_json->'measured_at') else '{}'::jsonb end,\n    (p_command->>'source')::public.whatsmedi_health_source,'healthos:'||key,p_actor,(p_command->>'timestamp')::timestamptz) returning * into event;\n  insert into public.whatsmedi_health_ingests values(p_account,person,key,p_actor,p_command,event.id,now());\n  insert into public.whatsmedi_ai_audit(account_id,correlation_id,action,metadata) values(p_account,coalesce(p_command->>'correlationId',key),'healthos.record',jsonb_build_object('personId',person,'actorId',p_actor,'eventId',event.id,'ingestKey',key));\n exception when others then\n  get stacked diagnostics err=returned_sqlstate;\n  insert into public.whatsmedi_ai_audit(account_id,correlation_id,action,metadata) values(p_account,coalesce(key,gen_random_uuid()::text),'healthos.record.denied',jsonb_build_object('actorId',p_actor,'personId',person,'code',err));\n  return jsonb_build_object('error',err);\n end;\n return jsonb_build_object('event',to_jsonb(event),'replayed',false);\nend ",
+        "name": "whatsmedi_health_os_record",
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "arguments": "p_account uuid, p_actor uuid, p_command jsonb",
+        "security_definer": true
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "body": "\ndeclare result jsonb; tbl text; rows jsonb; err text;\nbegin\n begin\n  perform public.whatsmedi_health_os_guard(p_account,p_actor,p_person,p_purpose,false);\n  result:=jsonb_build_object('person',(select jsonb_build_object('id',id,'displayName',display_name) from public.whatsmedi_persons where id=p_person),\n   'consent',(select coalesce(jsonb_agg(jsonb_build_object('purpose',purpose,'status',case when status='active' and expires_at<=now() then 'expired' else status end,'actorType',actor_type,'actorId',actor_id,'relationship',relationship,'expiresAt',expires_at) order by id),'[]'::jsonb) from public.whatsmedi_person_authorizations where account_id=p_account and person_id=p_person));\n  foreach tbl in array array['conditions','medications','allergies','observations','documents','encounters','events'] loop\n   execute format('select coalesce(jsonb_agg(to_jsonb(t) order by t.id),''[]''::jsonb) from public.whatsmedi_health_%I t where account_id=$1 and person_id=$2',tbl) into rows using p_account,p_person;\n   result:=result||jsonb_build_object(tbl,rows);\n  end loop;\n  foreach tbl in array array['appointments','journeys','follow_ups','outcomes'] loop\n   execute format('select coalesce(jsonb_agg(to_jsonb(t) order by t.id),''[]''::jsonb) from public.whatsmedi_%I t where account_id=$1 and person_id=$2',tbl) into rows using p_account,p_person;\n   result:=result||jsonb_build_object(tbl,rows);\n  end loop;\n  result:=result||jsonb_build_object('tasks',(select coalesce(jsonb_agg(to_jsonb(t) order by t.id),'[]'::jsonb) from public.whatsmedi_crm_actions t\n   where t.account_id=p_account and (t.journey_id in (select id from public.whatsmedi_journeys where account_id=p_account and person_id=p_person)\n    or t.contact_id in (select wacrm_contact_id from public.whatsmedi_wacrm_contact_mappings where account_id=p_account and person_id=p_person))),\n   'audit',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'action',action,'correlationId',correlation_id,'createdAt',created_at) order by created_at,id),'[]'::jsonb)\n    from public.whatsmedi_ai_audit where account_id=p_account and metadata->>'personId'=p_person::text));\n exception when others then\n  get stacked diagnostics err=returned_sqlstate;\n  insert into public.whatsmedi_ai_audit(account_id,correlation_id,action,metadata) values(p_account,gen_random_uuid()::text,'healthos.read.denied',jsonb_build_object('actorId',p_actor,'personId',p_person,'code',err));\n  return jsonb_build_object('error',err);\n end;\n insert into public.whatsmedi_ai_audit(account_id,correlation_id,action,metadata) values(p_account,gen_random_uuid()::text,'healthos.read',jsonb_build_object('actorId',p_actor,'personId',p_person));\n return result;\nend ",
+        "name": "whatsmedi_health_os_snapshot",
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "arguments": "p_account uuid, p_actor uuid, p_person uuid, p_purpose text",
+        "security_definer": true
+      }
+    ],
+    "read_only": "on",
+    "constraints": [
+      "FOREIGN KEY (account_id, person_id) REFERENCES whatsmedi_person_accounts(account_id, person_id)",
+      "FOREIGN KEY (actor_id) REFERENCES auth.users(id)",
+      "FOREIGN KEY (event_id) REFERENCES whatsmedi_health_events(id)",
+      "CHECK (((length(ingest_key) >= 8) AND (length(ingest_key) <= 128)))",
+      "PRIMARY KEY (account_id, person_id, ingest_key)"
+    ],
+    "history_columns": [
+      {
+        "name": "version",
+        "type": "text",
+        "not_null": true,
+        "expression": null
+      },
+      {
+        "name": "statements",
+        "type": "text[]",
+        "not_null": false,
+        "expression": null
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "not_null": false,
+        "expression": null
+      }
+    ],
+    "ledger_policies": 0
+  }
+}

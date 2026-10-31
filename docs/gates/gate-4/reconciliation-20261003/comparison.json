@@ -1,0 +1,15 @@
+{
+  "schemaDifferences": [],
+  "historyUnchanged": true,
+  "historyCount": 52,
+  "fingerprintTables": 77,
+  "fingerprintDifferences": [
+    {
+      "table_name": "messages",
+      "row_count": 4,
+      "fingerprint": "f3881cc1e6daa8added30ba72e428e1d"
+    }
+  ],
+  "allCurrentMessagesManifestOwned": true,
+  "currentMessageCount": 4
+}

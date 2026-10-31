@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-10-07T19:23:39.9584247Z",
+  "productionMutations": 0,
+  "secretValuesPrinted": false,
+  "target": {
+    "projectId": "5d09f04e-3f47-410c-8ae9-e6af020f09db",
+    "project": "nurturing-vibrancy",
+    "environmentId": "46ae13d3-c08d-4424-9cff-9be30bdd3a8c",
+    "environment": "production",
+    "serviceId": "ddee69d9-3734-4bd4-9cfb-9559d54f50ec",
+    "service": "wacrm",
+    "domains": {
+      "customDomains": [],
+      "serviceDomains": [
+        {
+          "domain": "wacrm-production-4ab2.up.railway.app",
+          "id": "421d982c-5347-4df2-a03e-3daa3b11c8ff",
+          "targetPort": 8080
+        }
+      ]
+    },
+    "deploymentId": "335b3996-01d5-4dce-88b1-d3c1468ca4f2",
+    "deploymentStatus": "SUCCESS",
+    "imageDigest": "sha256:4dad79b155dabc1654e47f0fe16de52df5b5eb1c3bb3caa401edbe782fa1434e",
+    "builder": "DOCKERFILE",
+    "healthcheckPath": null,
+    "restartPolicy": "ON_FAILURE"
+  },
+  "publicConfig": {
+    "supabaseUrl": "https://tyaittqixrzufrqbppqb.supabase.co",
+    "siteUrl": "https://wacrm-production-4ab2.up.railway.app",
+    "aiEnabled": false,
+    "syntheticFixtureFlag": false
+  },
+  "configuration": {
+    "REDIS_URL": true,
+    "GOOGLE_API_KEY": false,
+    "META_APP_SECRET": false,
+    "ENCRYPTION_KEY": true,
+    "SUPABASE_SERVICE_ROLE_KEY": true,
+    "PHARMACY_JOB_TOKEN": false,
+    "PHARMACY_JOB_ACTOR_ID": false,
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": true,
+    "OPENAI_API_KEY": false
+  },
+  "encryptionKeyShapeValid": true,
+  "productionUrl": "https://wacrm-production-4ab2.up.railway.app",
+  "http": [
+    {
+      "path": "/api/health",
+      "httpStatus": 200,
+      "body": {
+        "status": "ok",
+        "integrations": {
+          "meta": "disabled",
+          "database": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "httpStatus": 404,
+      "path": "/api/pharmacy/readiness",
+      "errorType": "HttpResponseException"
+    },
+    {
+      "httpStatus": 404,
+      "path": "/pharmacy",
+      "errorType": "HttpResponseException"
+    },
+    {
+      "httpStatus": 404,
+      "path": "/pharmacy/partner",
+      "errorType": "HttpResponseException"
+    },
+    {
+      "httpStatus": 404,
+      "path": "/pharmacy/admin",
+      "errorType": "HttpResponseException"
+    },
+    {
+      "httpStatus": 404,
+      "path": "/whatsmedi",
+      "errorType": "HttpResponseException"
+    }
+  ],
+  "status": "READ_ONLY_DEPLOYMENT_PREFLIGHT_CAPTURED"
+}

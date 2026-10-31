@@ -1,0 +1,48 @@
+{
+  "scope": "LOCAL_PGLITE_SQL_ONLY; not HTTP/Auth/PostgREST/Redis/hosted capacity or DR",
+  "workload": "128 provider-context reads then 64 duplicate provision commands; 8 concurrent callers",
+  "reads": {
+    "count": 128,
+    "concurrency": 8,
+    "succeeded": 128,
+    "failed": 0,
+    "elapsedMs": 207.85649999999987,
+    "requestsPerSecond": 615.8094647028122,
+    "p50Ms": 10.78690000000006,
+    "p95Ms": 27.46059999999943,
+    "maxMs": 46.52930000000015
+  },
+  "duplicateWrites": {
+    "count": 64,
+    "concurrency": 8,
+    "succeeded": 64,
+    "failed": 0,
+    "elapsedMs": 69.76289999999972,
+    "requestsPerSecond": 917.393055621258,
+    "p50Ms": 8.10320000000047,
+    "p95Ms": 11.764900000000125,
+    "maxMs": 13.97990000000027
+  },
+  "rssBeforeBytes": 370298880,
+  "rssAfterBytes": 570548224,
+  "duplicateCommandsPersisted": 1,
+  "backup": {
+    "mechanism": "PGlite dumpDataDir snapshot",
+    "restoreTarget": "separate disposable in-memory PGlite",
+    "restoredCounts": {
+      "accounts": 1,
+      "profiles": 1,
+      "providers": 1,
+      "commands": 1,
+      "audit": 130,
+      "events": 1,
+      "handoffs": 1
+    },
+    "restoreMs": 615.4639999999999,
+    "snapshotBytes": 5182057,
+    "rpoAssumption": "snapshot cutoff only; one post-snapshot account intentionally excluded",
+    "hostedBackupConfigured": "UNPROVEN",
+    "hostedRestoreProven": false
+  },
+  "productionWrites": 0
+}

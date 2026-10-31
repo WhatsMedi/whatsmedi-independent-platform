@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-10-06T12:43:26.987Z",
+  "schemaParity": "PASS",
+  "migrationParity": "PASS",
+  "migrationCount": 60,
+  "realSchemaDifferences": [],
+  "exceptions": {
+    "REPRESENTATION_ONLY": 94,
+    "EXPECTED_ENVIRONMENT_ACL_PRESERVE": 637,
+    "EXPECTED_ENVIRONMENT_DEFAULT_TRIGGER_ACL": 2
+  },
+  "rls": "UNCHANGED; LOCAL_AUTHENTICATED_BIDIRECTIONAL_PROOF_RETAINED",
+  "backup": "WAIVED_WITH_ACCEPTED_RISK"
+}

@@ -1,0 +1,15 @@
+{
+  "gate": 4,
+  "state": "CLOSED",
+  "closureState": "CLOSED",
+  "authorization": "HOSTED_EXECUTION_APPROVED",
+  "hostedMutationAuthorized": true,
+  "hostedExecutionState": "CERTIFIED_RETIRED",
+  "hostedChecksPassed": 74,
+  "hostedRunResult": "PASS",
+  "hostedCertified": true,
+  "gate5": "NOT_STARTED",
+  "source": "User final Gate 4 composed-contract closure request; sealed verification 2026-10-03",
+  "closureBlocker": null,
+  "currentEvidence": "docs/gates/gate-4/next-closure-20261003/CLOSURE-REPORT.md"
+}

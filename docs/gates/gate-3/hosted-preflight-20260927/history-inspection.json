@@ -1,0 +1,202 @@
+[
+  {
+    "version": "001",
+    "name": "initial_schema"
+  },
+  {
+    "version": "002",
+    "name": "pipelines_enhancements"
+  },
+  {
+    "version": "003",
+    "name": "broadcast_recipient_wamid"
+  },
+  {
+    "version": "004",
+    "name": "contact_delete_set_null"
+  },
+  {
+    "version": "005",
+    "name": "broadcast_counts_incremental"
+  },
+  {
+    "version": "006",
+    "name": "automations"
+  },
+  {
+    "version": "007",
+    "name": "automations_increment_counter"
+  },
+  {
+    "version": "008",
+    "name": "profile_avatars_storage"
+  },
+  {
+    "version": "009",
+    "name": "message_actions"
+  },
+  {
+    "version": "010",
+    "name": "flows"
+  },
+  {
+    "version": "011",
+    "name": "profile_beta_features"
+  },
+  {
+    "version": "012",
+    "name": "flows_increment_counter"
+  },
+  {
+    "version": "013",
+    "name": "whatsapp_config_phone_number_id_unique"
+  },
+  {
+    "version": "014",
+    "name": "message_templates_meta_integration"
+  },
+  {
+    "version": "015",
+    "name": "whatsapp_config_registration"
+  },
+  {
+    "version": "016",
+    "name": "flow_media"
+  },
+  {
+    "version": "017",
+    "name": "account_sharing"
+  },
+  {
+    "version": "018",
+    "name": "account_member_rpcs"
+  },
+  {
+    "version": "019",
+    "name": "invitation_rpcs"
+  },
+  {
+    "version": "020",
+    "name": "account_sharing_followups"
+  },
+  {
+    "version": "021",
+    "name": "account_default_currency"
+  },
+  {
+    "version": "022",
+    "name": "contact_phone_dedup"
+  },
+  {
+    "version": "023",
+    "name": "chat_media"
+  },
+  {
+    "version": "024",
+    "name": "member_presence"
+  },
+  {
+    "version": "025",
+    "name": "filter_contacts_by_tags"
+  },
+  {
+    "version": "026",
+    "name": "api_keys"
+  },
+  {
+    "version": "027",
+    "name": "notifications"
+  },
+  {
+    "version": "028",
+    "name": "webhook_endpoints"
+  },
+  {
+    "version": "029",
+    "name": "ai_reply"
+  },
+  {
+    "version": "030",
+    "name": "ai_knowledge"
+  },
+  {
+    "version": "031",
+    "name": "ai_reply_slot_grant"
+  },
+  {
+    "version": "032",
+    "name": "fix_ai_knowledge_membership"
+  },
+  {
+    "version": "033",
+    "name": "ai_reply_polish"
+  },
+  {
+    "version": "034",
+    "name": "fix_profiles_update_rls"
+  },
+  {
+    "version": "035",
+    "name": "interactive_messages"
+  },
+  {
+    "version": "036",
+    "name": "conversation_contact_dedup"
+  },
+  {
+    "version": "037",
+    "name": "webhook_broadcast_reliability"
+  },
+  {
+    "version": "038",
+    "name": "broadcast_resume"
+  },
+  {
+    "version": "039",
+    "name": "inbound_media_mirror"
+  },
+  {
+    "version": "040",
+    "name": "contact_business_scoped_user_id"
+  },
+  {
+    "version": "041",
+    "name": "fix_broadcast_contact_id_ambiguity"
+  },
+  {
+    "version": "042",
+    "name": "message_failure_reason"
+  },
+  {
+    "version": "043",
+    "name": "whatsmedi_identity"
+  },
+  {
+    "version": "044",
+    "name": "whatsmedi_identity_resolution"
+  },
+  {
+    "version": "045",
+    "name": "whatsmedi_healthos_core"
+  },
+  {
+    "version": "046",
+    "name": "whatsmedi_person_account_membership"
+  },
+  {
+    "version": "047",
+    "name": "whatsmedi_person_authorization"
+  },
+  {
+    "version": "048",
+    "name": "whatsmedi_crm_actions"
+  },
+  {
+    "version": "20260921170237",
+    "name": "whatsmedi_ai_tenant_data"
+  },
+  {
+    "version": "20260924231049",
+    "name": "whatsmedi_gate2_transactions"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "state": "IN_PROGRESS",
+  "closureState": "OPEN",
+  "softwareContract": "CERTIFIED",
+  "technicalCertification": "PASS",
+  "implementationComplete": true,
+  "realPilotSoftwareReadiness": "PASS",
+  "localTests": "PASS (19/19)",
+  "regression": "PASS (41/41)",
+  "typecheck": "PASS",
+  "productionBuild": "PASS",
+  "genuineHealthcareSupplyProven": false,
+  "genuineHealthcareFulfilmentProven": false,
+  "gate6": "IN_PROGRESS",
+  "pendingRealWorldEvidence": [
+    "Usable deployed Provider Portal environment",
+    "Independent genuine provider participation",
+    "Independent credential verification",
+    "Real seeker and consent",
+    "Actual consultation",
+    "G5.9 Genuine Healthcare Supply",
+    "G5.10 Genuine Healthcare Fulfilment"
+  ],
+  "hostedSyntheticCertification": "PASS",
+  "hostedCleanup": "PASS",
+  "postCleanupIntegrity": "PASS",
+  "hostedNegativeCases": "7/7"
+}

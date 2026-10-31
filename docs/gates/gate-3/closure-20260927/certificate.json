@@ -1,0 +1,30 @@
+{
+  "gate": 3,
+  "status": "CLOSED",
+  "closedOn": "2026-09-27",
+  "verifiedAt": "2026-09-27T08:05:02.249Z",
+  "regressionPassed": 126,
+  "gate1Tests": 30,
+  "gate2Tests": 28,
+  "gate3Tests": 44,
+  "controlRoomTests": 24,
+  "failed": 0,
+  "skipped": 0,
+  "typecheckExit": 0,
+  "buildExit": 0,
+  "acceptance": {
+    "proven": 26,
+    "total": 26
+  },
+  "sha256": {
+    "gate3-closure": "5bc3169c5ea27b31fc1cec8cb1e6d6c02e8e79f1fe38f17c0c55f4cdea17a31c",
+    "gate3-hosted-final": "1a6f84a4337e40a92500377fdadd5fa7c040ef312781ab067100baebbbee7c86",
+    "gate3-history-final": "7b67e1b4c3e1606574588515bd084da7105d704f5f2e3bbf1cdca176c8ab45f5",
+    "gate3-migration-final": "2e360d31152f4399fb7b5febcf3a7f19a983bf9ab2e572b0c9b22181001fcc4f",
+    "gate3-cleanup-final": "6575ee7e31dce78f140a86d3545d759c8af3557859c8346f8de56462e7ed4397",
+    "gate3-security-final": "1d00186063e53e8809942b54f69d93b08b77680e15e1a6fed4712483f3b7b73f",
+    "gate3-tests-final": "57c58e6f517f801b582c9152cbda270d41ab3c0ae957716fe5e838479c7ad194",
+    "gate3-typecheck-final": "1e287c66e762193d9348697065ba6582eaf62e90574bab083e6a07dc4ecbc532",
+    "gate3-build-final": "97ae3b0606f1ef042c0203ddcda9d69163cc4bfe23980eb9b8a312c8590faf01"
+  }
+}

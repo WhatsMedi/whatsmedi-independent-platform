@@ -1,0 +1,274 @@
+{
+  "capturedAt": "2026-09-26T09:57:09.104Z",
+  "environment": "local on-disk PostgreSQL/PGlite reopened before read-back",
+  "synthetic": true,
+  "externalMessaging": "canonical message fixture; external Meta not called",
+  "context": {
+    "role": "owner",
+    "counts": {
+      "openTasks": 0,
+      "pendingFollowUps": 0,
+      "appointmentsToday": 0
+    },
+    "accountId": "21478804-4621-418b-ae90-57911c51691b",
+    "providerId": "eca93b4d-760d-4b1d-87ba-e10918399281",
+    "permissions": [
+      "workspace:read",
+      "operations:read",
+      "operations:write",
+      "clinical:read",
+      "clinical:write",
+      "value:read",
+      "finance:read",
+      "settings:write"
+    ],
+    "entitlements": {
+      "trialEndsAt": "2026-10-11T14:57:07.584+05:00",
+      "digitalClinic": true,
+      "trialStartsAt": "2026-09-26T14:57:07.584+05:00"
+    },
+    "providerType": "DOCTOR",
+    "organisationId": "98763c3c-4ba7-4cab-8c40-27d98e3f6d4a",
+    "digitalClinicId": "3c6f13b6-ecb6-49d0-9530-ee3957a67750",
+    "organisationName": "SYNTHETIC Practice",
+    "activatedCapabilities": {
+      "crm": true,
+      "caredesk": true
+    }
+  },
+  "dashboard": {
+    "title": "Your practice",
+    "navigation": [
+      {
+        "label": "CRM inbox",
+        "href": "/inbox"
+      },
+      {
+        "label": "Patients and journeys",
+        "href": "/provider/patients"
+      },
+      {
+        "label": "Clinic services",
+        "href": "/provider/services"
+      },
+      {
+        "label": "Account settings",
+        "href": "/settings"
+      }
+    ],
+    "summaryCards": [
+      {
+        "id": "appointments",
+        "label": "Appointments today",
+        "value": 0
+      },
+      {
+        "id": "followups",
+        "label": "Pending follow-ups",
+        "value": 0
+      },
+      {
+        "id": "tasks",
+        "label": "Open tasks",
+        "value": 0
+      }
+    ],
+    "attentionItems": [],
+    "quickActions": [
+      {
+        "label": "Register patient request",
+        "href": "/provider/patients"
+      }
+    ],
+    "workQueues": [
+      {
+        "id": "followups",
+        "label": "Pending follow-ups",
+        "value": 0
+      },
+      {
+        "id": "tasks",
+        "label": "Open tasks",
+        "value": 0
+      }
+    ],
+    "valueLedger": {
+      "end": "2026-09-26T14:57:09.087+05:00",
+      "start": "2026-09-26T14:57:07.584+05:00",
+      "metrics": {
+        "patientsMessaged": 1,
+        "followUpsRecorded": 1,
+        "followUpsCompleted": 1,
+        "appointmentsRecorded": 1,
+        "appointmentsCompleted": 1
+      },
+      "unsupported": [
+        "patientsEngaged",
+        "newPatients",
+        "appointmentsGenerated",
+        "followupsAutomated",
+        "patientsReengaged",
+        "staffTimeSaved",
+        "aiActionsCompleted",
+        "networkReferrals",
+        "revenueInfluenced"
+      ],
+      "financialMetrics": null
+    },
+    "whatsNew": [
+      {
+        "id": "care-continuity",
+        "capability": "Care coordination",
+        "providerBenefit": "Keep patient requests, tasks and follow-ups together.",
+        "eligibleProviderTypes": [
+          "DOCTOR",
+          "CLINIC",
+          "HOSPITAL",
+          "DIAGNOSTIC_LAB",
+          "PHARMACY",
+          "HOMECARE",
+          "WELLNESS"
+        ],
+        "requiredPermission": "clinical:read",
+        "requiredEntitlement": "digitalClinic",
+        "activationState": "active",
+        "availableFrom": "2026-09-26T00:00:00Z",
+        "href": "/provider/patients"
+      }
+    ],
+    "intelligenceBriefing": {
+      "status": "not_available",
+      "gate": 4
+    },
+    "unavailable": [
+      "Consultations",
+      "Prescriptions",
+      "Test orders",
+      "Referrals",
+      "Clinical notes"
+    ]
+  },
+  "patient": {
+    "state": "CLOSED",
+    "steps": [
+      "CREATED",
+      "INTAKE",
+      "NEED_IDENTIFIED",
+      "SERVICE_SELECTED",
+      "ACTION_PENDING",
+      "ACTION_COMPLETED",
+      "FOLLOW_UP_DUE",
+      "FOLLOW_UP_COMPLETED",
+      "OUTCOME_RECORDED",
+      "CLOSED"
+    ],
+    "tasks": [
+      {
+        "id": "2fbc53f2-1320-4fe7-9c94-b3c4e9e2173e",
+        "title": "Coordinate care request",
+        "due_at": null,
+        "status": "completed",
+        "metadata": {},
+        "account_id": "21478804-4621-418b-ae90-57911c51691b",
+        "contact_id": "a6025aab-b352-4d88-b1ce-f5bdd531420c",
+        "created_at": "2026-09-26T14:57:07.953+05:00",
+        "journey_id": "cb868604-7c03-4516-bf59-46d3d0b23d87",
+        "updated_at": "2026-09-26T14:57:08.175+05:00",
+        "action_type": "care_request",
+        "completed_at": "2026-09-26T14:57:08.175+05:00",
+        "owner_user_id": "a75aa498-b47d-4ea7-9a2d-a5ef4dfb436d"
+      }
+    ],
+    "appointments": [
+      {
+        "id": "c54d0d55-5412-41e7-a6ca-9a3943903f2a",
+        "notes": null,
+        "status": "completed",
+        "metadata": {
+          "source": "staff_recorded",
+          "actorId": "a75aa498-b47d-4ea7-9a2d-a5ef4dfb436d",
+          "serviceId": "b3eb0edb-534e-473f-8453-e46a675ee725",
+          "commandKey": "46bfb002-d118-48ee-b3a2-b66fd558f7de",
+          "bookingState": "pending",
+          "evidenceReference": "SYNTHETIC staff attestation; no external fulfilment",
+          "operationalResult": "ACTION_COMPLETED",
+          "externalConfirmation": false
+        },
+        "person_id": "cf97eaaf-912a-41ec-83ee-4a28a73afb7a",
+        "account_id": "21478804-4621-418b-ae90-57911c51691b",
+        "contact_id": "a6025aab-b352-4d88-b1ce-f5bdd531420c",
+        "created_at": "2026-09-26T14:57:08.046+05:00",
+        "journey_id": "cb868604-7c03-4516-bf59-46d3d0b23d87",
+        "updated_at": "2026-09-26T14:57:08.145+05:00",
+        "provider_id": "eca93b4d-760d-4b1d-87ba-e10918399281",
+        "scheduled_at": "2026-10-01T15:00:00+05:00",
+        "appointment_type": "SYNTHETIC Consultation"
+      }
+    ],
+    "followUps": [
+      {
+        "id": "2c7dd9f4-379e-4ef0-8883-cfaf77edd8d9",
+        "notes": null,
+        "status": "completed",
+        "metadata": {
+          "source": "staff_recorded",
+          "actorId": "a75aa498-b47d-4ea7-9a2d-a5ef4dfb436d",
+          "commandKey": "47e00132-7113-48f9-8def-11793b138d27",
+          "evidenceReference": "SYNTHETIC staff follow-up",
+          "externalConfirmation": false
+        },
+        "person_id": "cf97eaaf-912a-41ec-83ee-4a28a73afb7a",
+        "account_id": "21478804-4621-418b-ae90-57911c51691b",
+        "contact_id": "a6025aab-b352-4d88-b1ce-f5bdd531420c",
+        "created_at": "2026-09-26T14:57:08.153+05:00",
+        "journey_id": "cb868604-7c03-4516-bf59-46d3d0b23d87",
+        "updated_at": "2026-09-26T14:57:08.168+05:00",
+        "completed_at": "2026-09-26T14:57:08.168+05:00",
+        "scheduled_at": "2026-10-02T15:00:00+05:00",
+        "crm_action_id": "2fbc53f2-1320-4fe7-9c94-b3c4e9e2173e",
+        "owner_user_id": "a75aa498-b47d-4ea7-9a2d-a5ef4dfb436d",
+        "appointment_id": "c54d0d55-5412-41e7-a6ca-9a3943903f2a",
+        "follow_up_type": "care_follow_up"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "34321ab9-2594-4ce7-9930-ee87c83ea4c8",
+        "result": "SYNTHETIC request resolved",
+        "status": "recorded",
+        "metadata": {
+          "source": "staff_recorded",
+          "actorId": "a75aa498-b47d-4ea7-9a2d-a5ef4dfb436d",
+          "commandKey": "25c35b41-ccda-4624-a5ec-a5bd1780b7d7",
+          "externalConfirmation": false
+        },
+        "person_id": "cf97eaaf-912a-41ec-83ee-4a28a73afb7a",
+        "account_id": "21478804-4621-418b-ae90-57911c51691b",
+        "contact_id": "a6025aab-b352-4d88-b1ce-f5bdd531420c",
+        "created_at": "2026-09-26T14:57:08.175+05:00",
+        "journey_id": "cb868604-7c03-4516-bf59-46d3d0b23d87",
+        "updated_at": "2026-09-26T14:57:08.175+05:00",
+        "occurred_at": "2026-09-26T14:57:08.175+05:00",
+        "follow_up_id": "2c7dd9f4-379e-4ef0-8883-cfaf77edd8d9",
+        "outcome_type": "care_request",
+        "appointment_id": "c54d0d55-5412-41e7-a6ca-9a3943903f2a"
+      }
+    ],
+    "communications": [
+      {
+        "id": "611282b6-a080-48b2-8aab-8ba0b39bd9a6",
+        "status": "sent",
+        "content": "SYNTHETIC message",
+        "purpose": "care_coordination",
+        "account_id": "21478804-4621-418b-ae90-57911c51691b",
+        "created_at": "2026-09-26T14:57:08.082+05:00",
+        "error_code": null,
+        "journey_id": "cb868604-7c03-4516-bf59-46d3d0b23d87",
+        "message_id": "feec8734-b8d0-4ef4-bdea-b77cbd634e5d",
+        "conversation_id": "129080a8-6059-4c0f-8124-28534103538c"
+      }
+    ],
+    "timelineEvents": 18,
+    "auditEvents": 18
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts",
+    ".next-op05-build/types/**/*.ts",
+    ".next-op05-build/dev/types/**/*.ts",
+    ".next-op05-build-r2/types/**/*.ts",
+    ".next-op05-build-r2/dev/types/**/*.ts",
+    ".next-d1-capture/types/**/*.ts",
+    ".next-d1-capture/dev/types/**/*.ts",
+    ".next-e2ebbc-030/types/**/*.ts",
+    ".next-e2ebbc-030/dev/types/**/*.ts",
+    ".next-d1-early-access-build/types/**/*.ts",
+    ".next-d1-early-access-build/dev/types/**/*.ts",
+    ".next-integration-3111/types/**/*.ts",
+    ".next-integration-3111/dev/types/**/*.ts",
+    ".next-local-governed-3114/types/**/*.ts",
+    ".next-local-governed-3114/dev/types/**/*.ts",
+    ".next-pharmacy-validate/types/**/*.ts",
+    ".next-pharmacy-validate/dev/types/**/*.ts",
+    ".next-d1-founder-build/types/**/*.ts",
+    ".next-d1-founder-build/dev/types/**/*.ts",
+    ".next-pharmacy-migration-045/types/**/*.ts",
+    ".next-pharmacy-migration-045/dev/types/**/*.ts",
+    ".next-pharmacy-pages-046/types/**/*.ts",
+    ".next-pharmacy-pages-046/dev/types/**/*.ts",
+    ".next-p0-040-owned/types/**/*.ts",
+    ".next-p0-040-owned/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "mcp-server/**",
+    "apps/master-website/**"
+  ]
+}

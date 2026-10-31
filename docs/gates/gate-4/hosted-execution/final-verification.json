@@ -1,0 +1,15 @@
+{
+  "cleanupVerified": true,
+  "hostedNamedChecksPassed": 28,
+  "offlineFiles": 147,
+  "hostedTestFailed": 1,
+  "typecheckExit": 0,
+  "hostedTestFiles": 1,
+  "verifiedAt": "2026-09-27T09:08:43.7875376Z",
+  "gate4": "OPEN",
+  "offlineFailures": 0,
+  "independentReadback": "NOT_PROVEN",
+  "buildExit": 0,
+  "offlineTests": 1366,
+  "offlineRegressionExit": 0
+}

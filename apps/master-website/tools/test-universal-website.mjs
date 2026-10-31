@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const source = name => readFileSync(new URL('../src/' + name, import.meta.url), 'utf8');
+const home = source('index.html');
+const main = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+assert.ok(main);
+assert.equal((main.match(/<h1\b/g) || []).length, 1);
+for (const route of ['/for-you', '/providers', '/medimitra', '/developers']) assert.ok(main.includes('href="' + route + '"'), route);
+assert.doesNotMatch(main, /Your Pharmacy\. Your Brand|first commercial|request medicines|upload prescription/i);
+const pharmacy = source('providers/pharmacies.html');
+assert.ok(pharmacy.includes('pharmacy-full-offering'));
+assert.ok((pharmacy.match(/<details class="faq-item"/g) || []).length >= 100);
+for (const category of ['doctors', 'clinics', 'diagnostic-labs', 'hospitals', 'ambulance', 'nursing']) assert.ok(!source('providers/' + category + '.html').includes('pharmacy-full-offering'));
+console.log('PASS: universal homepage, four audience routes, pharmacy-only migrated offering and 100+ preserved pharmacy FAQs.');

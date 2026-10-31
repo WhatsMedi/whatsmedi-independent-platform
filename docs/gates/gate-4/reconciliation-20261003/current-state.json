@@ -1,0 +1,93 @@
+{
+    "state":  {
+                  "actors":  [
+                                 {
+                                     "id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                                     "role":  "owner",
+                                     "banned":  true,
+                                     "sessions":  0,
+                                     "run_owned":  true,
+                                     "refresh_tokens":  0
+                                 },
+                                 {
+                                     "id":  "5bed9bf2-a503-4820-ba8c-82172b7dda45",
+                                     "role":  "owner",
+                                     "banned":  true,
+                                     "sessions":  0,
+                                     "run_owned":  true,
+                                     "refresh_tokens":  0
+                                 }
+                             ],
+                  "config":  1,
+                  "events":  [
+                                 {
+                                     "id":  "9c977b55-0cf1-4f91-bc33-f0f27c69deb3",
+                                     "row_hash":  "9ef69bc02f42c47544b11333ed53afbb"
+                                 },
+                                 {
+                                     "id":  "01b69167-c86a-4212-890d-c71b5cb00066",
+                                     "row_hash":  "9f04f70e286d5f052c19be611555474c"
+                                 },
+                                 {
+                                     "id":  "02a4d0ac-6e82-4b79-90f3-8bd9116826cf",
+                                     "row_hash":  "9c95fd10ac31d463a862240873e35839"
+                                 },
+                                 {
+                                     "id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+                                     "row_hash":  "108b22e34287705fd9f6160c8ec8a3f2"
+                                 },
+                                 {
+                                     "id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+                                     "row_hash":  "73cb353087240e365c2049db65ba1775"
+                                 },
+                                 {
+                                     "id":  "340efd91-b0dc-4a2f-a687-6b039ade0866",
+                                     "row_hash":  "a6b5e11b364f740946b7091c1db3261e"
+                                 }
+                             ],
+                  "consents":  [
+                                   {
+                                       "id":  "4f8fccde-4b77-4bf2-b6b7-e92b1327aa73",
+                                       "status":  "active",
+                                       "purpose":  "care_coordination",
+                                       "expires_at":  null,
+                                       "granted_at":  "2026-09-27T09:22:42.930851+00:00"
+                                   },
+                                   {
+                                       "id":  "9fd51449-8b0a-4296-a159-587dae34b978",
+                                       "status":  "active",
+                                       "purpose":  "appointment_booking",
+                                       "expires_at":  null,
+                                       "granted_at":  "2026-01-01T00:00:00+00:00"
+                                   }
+                               ],
+                  "messages":  4,
+                  "services":  [
+                                   {
+                                       "id":  "9fa1ec73-14e0-448c-b925-e73559ae00f2",
+                                       "active":  true
+                                   }
+                               ],
+                  "providers":  [
+                                    {
+                                        "id":  "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+                                        "active":  true
+                                    }
+                                ],
+                  "read_only":  "on",
+                  "executions":  [
+                                     {
+                                         "id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+                                         "status":  "completed",
+                                         "row_hash":  "bcfddb2cd4d492218cfc139fd178453e"
+                                     },
+                                     {
+                                         "id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+                                         "status":  "completed",
+                                         "row_hash":  "a82abda74ad94729472404cdb34d8270"
+                                     }
+                                 ],
+                  "captured_at":  "2026-10-03T10:37:38.961383+00:00",
+                  "migration_count":  1
+              }
+}

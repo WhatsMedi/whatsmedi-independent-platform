@@ -1,0 +1,10 @@
+# Pharmacy Gate 5 — Network gap matrix
+
+Updated 2026-10-08. **LOCAL CERTIFIED**.
+
+| Requirement        | Local implementation/proof                                                                                                                                                                               | Remaining certification                                                                                                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Network capability | Owner identity/mobile verification UI, save/resume application, private licence, five-check independent review/history, verified activation, partner identity/storefront/QR, team and directory filters. | Real identity/professional/licence/location verification and hosted onboarding. Current single-role model uses a distinct pharmacist identity; owner membership cannot be overwritten. |
+| Evidence           | API and browser onboarding→independent review→owner activation; QR attribution and directory tests.                                                                                                      | Hosted or real proof is not inferred from local results.                                                                                                                               |
+
+See the [programme report](../../pharmacy-programme/REPORT.md), [approval queue](../../pharmacy-programme/APPROVAL-QUEUE.md), and [evidence index](evidence/README.md). No gate checkpoint caused a pause in independent local development. Previous Core and Pharmacy evidence is preserved.

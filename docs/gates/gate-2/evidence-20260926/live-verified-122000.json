@@ -1,0 +1,21 @@
+{
+  "stage": "122000",
+  "verifiedAt": "2026-09-26T10:25:41.043Z",
+  "result": "PASS",
+  "newTables": 19,
+  "expectedFunctions": [
+    "whatsmedi_require_operator",
+    "whatsmedi_require_consent",
+    "whatsmedi_operate",
+    "whatsmedi_patient_360",
+    "whatsmedi_permissions",
+    "whatsmedi_require_permission",
+    "whatsmedi_attribute_event",
+    "whatsmedi_provider_experience",
+    "whatsmedi_crm_transaction"
+  ],
+  "existingTablesColumnsConstraintsPoliciesFunctionsPreserved": true,
+  "gate1HashesUnchanged": true,
+  "rlsEnabledClientGrantsRevoked": true,
+  "migrationHistoryUnchanged": true
+}

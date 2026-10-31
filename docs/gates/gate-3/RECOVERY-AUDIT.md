@@ -1,0 +1,13 @@
+# Gate 3 recovery audit — 2026-09-27
+
+Repository: C:/Users/pc/WhatsMedi/wacrm. Branch: medcaregpt-platform-20260922. HEAD: 84354f8af1c881dc0c7b1ec492088aa836b1834f. Existing dirty tree retained. Exact initial status and diff are in evidence-20260927/recovery-git-status.txt and recovery-diff-stat.txt; inherited-hashes.json fingerprints 903 source/migration/Gate 1–2 evidence files before edits.
+
+Inherited six files: types.ts, repository.ts, supabase-repository.ts, service.ts, order.ts, next-action.ts under src/whatsmedi/health-os. Their original bytes are copied into evidence-20260927/inherited-health-os/*.txt. All six were inspected. Prior repair logs/backups were retained. No Gate 3 tests, migration, route, patient-page integration or closure evidence existed at recovery.
+
+Gate 1 closure report and eight protected evidence artifacts exist. Gate 2's later evidence-20260926/GATE-2-CLOSURE-REPORT.md certifies batches 2A–2D, 159 files / 1320 tests, zero failures/skips, typecheck/build PASS. Earlier reports and the Control Room still contain historical IN PROGRESS text; they are preserved rather than rewritten. User-declared frozen Gate 2 scope governs this recovery.
+
+Valid inherited work: canonical clinical-table mappings, account/person-scoped reads, existing Gate 2 care-journey/transaction reuse, application AccountAuthorization proof, purpose-consent checks, explicit provenance and verification state, deterministic operational NBA categories. No replacement identity, consent, CRM or clinical domain is needed.
+
+Gaps: generic Supabase select inference and nullable-write TypeScript errors; separate fact/event/audit writes can partially commit; check-then-write replay races and conflicting-key acceptance; no terminal-state protection; no runtime identifier/status validation; consent clock defaults to caller event time; no granted_at check; role checks omit current operational clinical permission; direct repository methods accept raw identifiers with service-role client; timestamp string ordering is incorrect for differing offsets; completed appointments can retain pending metadata; tasks have no due-date data; documents conflate extraction completion with clinical review; no local durable read-back, authorization/integration tests, API or timeline page.
+
+Continuation: retain the six-file design and projection, replace only unsafe persistence with additive transactional RPCs and a small ingest ledger, validate application authorization at each repository entry, use database wall-clock consent checks, add local SQL/integration/negative/replay tests, and add an independently authenticated Health OS timeline surface. No live migration, Gate 1/2 edits, credential changes, provider execution or external messaging is authorized.

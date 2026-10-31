@@ -1,0 +1,68 @@
+{
+  "gate": 7,
+  "state": "OPEN",
+  "verifiedAt": "2026-10-04",
+  "contract": "docs/gates/gate-7/ACCEPTANCE.md",
+  "criteria": {
+    "G7.1 Production configuration": {
+      "status": "PASS",
+      "evidence": "Instrumentation rejects incomplete production config before readiness; runtime-config.test.ts validates required Supabase, 64-hex ENCRYPTION_KEY, Meta and Redis settings and rejects unsafe URL schemes. The local ENCRYPTION_KEY is present in ignored .env.local; value withheld."
+    },
+    "G7.2 Production build/runtime": {
+      "status": "PASS",
+      "evidence": "npm run build completed; resulting standalone server started with NODE_ENV=production and synthetic environment values; GET / returned HTTP 200."
+    },
+    "G7.3 Deployment reproducibility": {
+      "status": "PARTIAL",
+      "evidence": "Dockerfile static contract tests passed and docker compose --env-file .env.local config --quiet passed with a non-persisted synthetic REDIS_URL. Docker image build could not be executed because Docker Engine is unavailable."
+    },
+    "G7.4 Health and observability": {
+      "status": "PARTIAL",
+      "evidence": "/api/health reports only generic readiness and Compose now requires HTTP 200 from it; readiness requires Redis PING. No authorized Redis endpoint was configured, so healthy dependency read-back and container health inspection were not performed."
+    },
+    "G7.5 Operate and recover": {
+      "status": "BLOCKED",
+      "evidence": "Compose restart policy, stop grace period and recovery procedure are configured and statically tested. Container stop/restart, health recovery and data-integrity read-back require Docker runtime, which is unavailable."
+    },
+    "G7.6 Safe degradation": {
+      "status": "PASS",
+      "evidence": "Redis operation failures propagate and deny rate-limited work; missing/invalid required production config is rejected before readiness; focused tests cover backend failure and configuration rejection."
+    },
+    "G7.7 Scale readiness": {
+      "status": "PASS",
+      "evidence": "Rate limits use a Redis Lua INCR/PEXPIRE/PTTL fixed-window operation with hashed keys. Concurrent independent limiter instances sharing one Redis adapter allowed exactly 17 of 100 requests and denied 83; actual Redis service integration remains unavailable because REDIS_URL is not configured."
+    },
+    "G7.8 Hosted deployment and independent read-back": {
+      "status": "BLOCKED",
+      "evidence": "No authorized production hosting target/account or public origin is configured. No deployment or provider URL is claimed."
+    }
+  },
+  "validation": {
+    "gate7FocusedTests": "13/13 PASS",
+    "sharedCodeRegression": "25/25 PASS",
+    "combinedAffectedTests": "38/38 PASS",
+    "typecheck": "PASS",
+    "productionBuild": "PASS",
+    "productionStandaloneStartup": "PASS",
+    "productionRootHttpStatus": 200,
+    "composeStaticConfig": "PASS",
+    "dockerfileStaticContract": "PASS",
+    "dockerRuntimeAndRecovery": "BLOCKED",
+    "redisLiveIntegration": "BLOCKED_NO_AUTHORIZED_REDIS_URL",
+    "hostedDeployment": "BLOCKED_NO_AUTHORIZED_TARGET",
+    "productionOrigin": null
+  },
+  "execution": {
+    "localEncryptionKeyFormat": "PASS_64_HEX_32_BYTES_VALUE_NOT_RECORDED",
+    "secretValuesRecorded": false,
+    "syntheticDataUsed": true,
+    "realPatientDataUsed": false,
+    "gate6Retested": false,
+    "gate8Started": false
+  },
+  "externalBlockers": [
+    "Docker runtime is unavailable, so image build, container health, stop/restart recovery and in-container read-back remain unproven.",
+    "No authorized Redis URL/credentials are configured; live Redis connectivity/readiness and end-to-end shared rate-limit proof remain unperformed.",
+    "No authorized production hosting target/account is configured; deployment and production origin verification remain unperformed."
+  ]
+}

@@ -1,0 +1,13 @@
+# Isolated universal integration execution evidence
+
+Verified application and native harness source: `3dda20155130f065dbdba176c7df532a9c202445`, branch `codex/universal-integration-local-20261011`; frozen base `471c76f0161c5d0afc83811c7f1a61c59baac2e0`. A subsequent diagnostic-script style change and evidence commits do not change application code. Historical gate inputs are unchanged copied fixtures, not fresh certification.
+
+Selected suite: 169 passed. Final broad offline suite: 1429 passed, one credential-scan timeout, six skipped. The unchanged scan rerun with `--testTimeout 30000` passed 3/3; retain the timeout rather than representing a clean full-suite run. Full lint passed with 55 warnings; typecheck, scoped formatting and production-mode build passed. Native proof passed 25 groups, including real local Auth/browser/PostgREST isolation, private quarantine upload, replay/tenant denial, real AAL1 approval denial, synthetic OTC queued intake and operational worker projection, and fresh logical DB restore. Transport is mocked. No trusted scanner, genuine AAL2 human review, clinical fulfilment, live payments or production recovery is inferred.
+
+The native harness requires the in-memory `supabase status --output json` result. Before invoking it or resetting anything, verify `supabase/config.toml` project ID `wm-universal-local-20261011`, API URL exactly `http://127.0.0.1:64321`, and DB URL loopback port `64322`. Only use `db reset --local --no-seed` on that dedicated stack. Do not use `--linked`, copy credentials into logs, or target existing `wacrm`/`p1e-isolated` stacks. Run the native harness after the build has finished; a concurrent build caused one retained startup failure. Exact captured command groups and outcomes are retained in [execution journal](execution-journal.json). Tool transcript retains ancillary inspection output; credential values are excluded from the durable journal.
+
+Local Redis uses loopback port 16479. Supabase CLI default host binds are not restricted to loopback; test accesses are loopback only. Dedicated synthetic containers remain available for review; no automatic cleanup of other stacks occurred.
+
+All current universal gate verdicts are UNVERIFIED / NOT ACCEPTED. Gate 5 remains OPEN / technically certified; Gates 4/6 keep their synthetic limitations; Gate 7 retains its historical backup waiver. Pharmacy stakeholder NOT ACCEPTED and Release 1 NOT APPROVED. No push, merge, tag, deployment, real participant or live transaction.
+
+[Fifteen governance deliverables](../../../governance-review-20261011/docs/governance/execution-20261011/README.md) contain exact source identities, requirement mapping, artifact hashes, missing evidence and A–L findings.

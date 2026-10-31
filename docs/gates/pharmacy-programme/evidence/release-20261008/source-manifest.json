@@ -1,0 +1,344 @@
+{
+  "date": "2026-10-08",
+  "branch": "medcaregpt-platform-20260922",
+  "head": "909c11762700b05e3824d0d014bf50a2c08fb849",
+  "scope": "Pharmacy vertical and deliberate integration touchpoints; not the whole dirty working tree",
+  "count": 67,
+  "files": [
+    {
+      "path": ".github/workflows/pharmacy.yml",
+      "bytes": 1791,
+      "sha256": "f13b6a1a6f9c90195515310b07110b77bc4c853bd59376dfeb34d4c7fb6a1afc"
+    },
+    {
+      "path": "next.config.ts",
+      "bytes": 8569,
+      "sha256": "4aae0b13bc5c2bf53d5057a98d55d190c5ca4427127e3d8dc3be28914d0cb393"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 425512,
+      "sha256": "13fa30e789841f42b3d32e0563a479fc6c34ab733b3d43fcd279d84552710648"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2524,
+      "sha256": "93447777ba9f838f094d6b07dc0e62bd8d91e02251cdd9385e5ab2b44b75f078"
+    },
+    {
+      "path": "public/pharmacy-icon.svg",
+      "bytes": 200,
+      "sha256": "0b98ab67003d15d811229d0ad9c6c9abd48a8f5e5e03455ef9a448b72f7a5ee8"
+    },
+    {
+      "path": "public/pharmacy-sw.js",
+      "bytes": 1584,
+      "sha256": "d7f4bbe03c0a2f0e18c64480307c65486dfd16b23262558e14942b6c2f5fdd09"
+    },
+    {
+      "path": "public/pharmacy.webmanifest",
+      "bytes": 348,
+      "sha256": "f970d2dcfe3305589bf1714a7cf8421adb3f7c39a80405e3956a69b36471f7b5"
+    },
+    {
+      "path": "scripts/pharmacy/create-synthetic-document.mjs",
+      "bytes": 1281,
+      "sha256": "bf3761add8333a578a83cc99d93f026ec16eb3c14e58040facecfc7f30197005"
+    },
+    {
+      "path": "src/app/api/pharmacy/assist/route.ts",
+      "bytes": 3124,
+      "sha256": "c5a579ba743ef3ad8280c061cf751fea868693cbf34e315cd6dfcf9a105bf54c"
+    },
+    {
+      "path": "src/app/api/pharmacy/events/route.ts",
+      "bytes": 1601,
+      "sha256": "fad9c29987f463741f076f61d3d71d4afeadcc3c557029a8156fd17a3de447f2"
+    },
+    {
+      "path": "src/app/api/pharmacy/files/route.ts",
+      "bytes": 4212,
+      "sha256": "5df7056a5ee745309e3f361687fc9a5ab6625396223fdc6bd2441ebd21c73a41"
+    },
+    {
+      "path": "src/app/api/pharmacy/jobs/route.ts",
+      "bytes": 1755,
+      "sha256": "e73777df3c00b8d6a0facbd973d3c5e1ba9a51e601212f5966eae6668ef6e26a"
+    },
+    {
+      "path": "src/app/api/pharmacy/local-session/route.ts",
+      "bytes": 1448,
+      "sha256": "ee6df799fb24aab98315d8b67a87e1c4616f419f6bc0836be6007814b53e0959"
+    },
+    {
+      "path": "src/app/api/pharmacy/qr/route.ts",
+      "bytes": 1495,
+      "sha256": "658a75bfcc266f75c8edae80d0a1f93652040a6f8d6c518533b4bee19f16af71"
+    },
+    {
+      "path": "src/app/api/pharmacy/readiness/route.ts",
+      "bytes": 1082,
+      "sha256": "ca0bc7501f2443a45a2eac35ee5521d5d161c787ab0b9f2a123dc67ce6d17a37"
+    },
+    {
+      "path": "src/app/api/pharmacy/route.ts",
+      "bytes": 4760,
+      "sha256": "5c9b1b5fe49702b14c41219a80a6b1a742f56e357422b7d37aebd47aab5bb221"
+    },
+    {
+      "path": "src/app/pharmacy/[[...segments]]/page.tsx",
+      "bytes": 874,
+      "sha256": "eb80bc07454d9b313965b81217170f4e115c89162a7cee37a0a2bf96965ed356"
+    },
+    {
+      "path": "src/app/whatsmedi/[[...pages]]/page.tsx",
+      "bytes": 4929,
+      "sha256": "c09766a38cf15a58badb093ebea1face04deefac9a7b6ffd9f50239ea19b4b7a"
+    },
+    {
+      "path": "src/components/pharmacy/client-api.ts",
+      "bytes": 2073,
+      "sha256": "4abe604a77da677e17d2606757b6c0a8cc9d3653e61759690c903834b4032f73"
+    },
+    {
+      "path": "src/components/pharmacy/onboarding.tsx",
+      "bytes": 9012,
+      "sha256": "b8ddc5ae66808dc7ac488a81adcdbf1211f0455458317fec379270d2d762c51e"
+    },
+    {
+      "path": "src/components/pharmacy/order-economics.tsx",
+      "bytes": 2069,
+      "sha256": "b4f8054c23059a3487afce5d17160e7c8638aa75f4f444c6db0b25a1faafaae0"
+    },
+    {
+      "path": "src/components/pharmacy/owner-identity.tsx",
+      "bytes": 3212,
+      "sha256": "371be6dcfe2ba92519acc08f678db3c6373b877f31b3a585c8273184289393bc"
+    },
+    {
+      "path": "src/components/pharmacy/pharmacy-app.tsx",
+      "bytes": 62382,
+      "sha256": "0cf513422f5f19b270183f8736aa787e2a0c64fcda5a68b0385d61241e5670cf"
+    },
+    {
+      "path": "src/components/pharmacy/pharmacy.css",
+      "bytes": 5547,
+      "sha256": "cc15aa49b9e14cfb890c13f315d640a10181b368634ca01687442af4130c6b53"
+    },
+    {
+      "path": "src/components/pharmacy/prescription-intakes.tsx",
+      "bytes": 5796,
+      "sha256": "4f521ec7edd41b117184078f23087b99520ccfff7743e05850015165d2bfa106"
+    },
+    {
+      "path": "src/components/pharmacy/private-file-link.tsx",
+      "bytes": 1566,
+      "sha256": "56eb697cc0f5b38bc268e54c239860f12ceb9556bc2f1a7f52465685830ec451"
+    },
+    {
+      "path": "src/components/pharmacy/request-workspace.tsx",
+      "bytes": 14541,
+      "sha256": "ca7befaa30c1e887479da5e78991a33edaa37ca7b78cb19614288c2ac7b2ab75"
+    },
+    {
+      "path": "src/lib/auth/account.ts",
+      "bytes": 7295,
+      "sha256": "bc4967a364274a58cf5ac187d9c20393d2a4d678f4a2165561ed3963e1f98dc0"
+    },
+    {
+      "path": "src/lib/auth/assurance.ts",
+      "bytes": 1396,
+      "sha256": "681b133c9bab9cf13c07197b945fbb99dbdc83cb8088cdc4c8fd0acfd2982cb8"
+    },
+    {
+      "path": "src/middleware.ts",
+      "bytes": 4110,
+      "sha256": "fa0c8892178a7333f8b45d8b13c940d045af3d2f4f22ab8e6278bd400c2f0704"
+    },
+    {
+      "path": "src/whatsmedi/health-os/health-os.test.ts",
+      "bytes": 38063,
+      "sha256": "61ed84001d3ab95d6a013f0019ddd66a27670b70432ea8fb86f430b0cf6602b2"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/testing/action-database.ts",
+      "bytes": 6122,
+      "sha256": "f090712bc1896a1074b8e8f8c803b44d2874f26677e8a96a9e5c79da79ba28a2"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/admin-security.test.ts",
+      "bytes": 3088,
+      "sha256": "58b6f1394a05407898f8ef0cbee4c3c94b455d0af54231fab41b0fd87794bced"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/admin-security.ts",
+      "bytes": 135,
+      "sha256": "cb7dc056c6357d58501711050425e972e724b9297e3f5a1b92e732cc43b24f7e"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/canonical-contracts.ts",
+      "bytes": 2602,
+      "sha256": "25079945da4663b0781f8a6b67a6d5fdf5c4e2c20d39845ad798293a615345f8"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/core-boundary.test.ts",
+      "bytes": 9882,
+      "sha256": "647181c1fb7145470fd31616595446c0e3ce2c92fb16b9448de6441d0a48909c"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/directory.test.ts",
+      "bytes": 1012,
+      "sha256": "8627e24ce4015cce87c5f424d3cd1b23a3ccacb94824b4ee53a3bab0282c53b8"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/directory.ts",
+      "bytes": 1617,
+      "sha256": "00925f158e587d27af19b93f0dedd581890f9d739575089ecc6025ddc2602851"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/host-routing.ts",
+      "bytes": 958,
+      "sha256": "5d65620d863056044350c4a1a427fa246c5ce232df00d026305a0fdc28b30d76"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/identity.ts",
+      "bytes": 1244,
+      "sha256": "5633c7b2dce67ab3a3b866e679a139fcb954d2abcafd781aec426b59cc1580f4"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/local-mode.test.ts",
+      "bytes": 1085,
+      "sha256": "01174460594e27e9060294a67080ad5d5b6d8cd65dbcfc16b368916b7686832f"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/metrics.test.ts",
+      "bytes": 1978,
+      "sha256": "f81315d764be653438af15873c64af50db89cd9c17dd9dd50abe496fd79f53b4"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/metrics.ts",
+      "bytes": 5687,
+      "sha256": "e9872688e2de6d0c444cd5cd94c79875949788470304b84bc6124e0d48913226"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/persistent-integration.test.ts",
+      "bytes": 28102,
+      "sha256": "ca249c2b154fb6ae219392757ca5f55cacf567f5d7b848f69c2a5e36b937223b"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/persistent-service.ts",
+      "bytes": 7294,
+      "sha256": "69c6b84e91916198fd2b7e3b9781a75429603b2cb2d65fc00ada9c7c46eddf73"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/programme-api.test.ts",
+      "bytes": 30297,
+      "sha256": "55d1f0e2beb56c8afd0a1a4c4253afdfcc440438d2756cc26fa343ccba990e61"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/programme.test.ts",
+      "bytes": 4300,
+      "sha256": "25e3bc28b917e3ba8abf9178eacfd74c9b69bd509ac0cd7e7011c2af412ff8d9"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/programme.ts",
+      "bytes": 5916,
+      "sha256": "772e75bd6cdb62d752bfbfe4392aed86514745ae2d0ca93693b5d126f9849f8d"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/request-body.test.ts",
+      "bytes": 1253,
+      "sha256": "55e5ede7cdd9ae8ce6e0ae0f1bae84582c0dc80f22786f1ec9956872868255a9"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/request-body.ts",
+      "bytes": 988,
+      "sha256": "38df869d823e9adac2b9fac0663d6b977c217df40d5d48b329e8e022c89809f3"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/server.ts",
+      "bytes": 2408,
+      "sha256": "66e62d6bf051bcbf3b03e5ac61439bafd0eaa8ff7959cfd596a2fa3f34659284"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/service.test.ts",
+      "bytes": 17865,
+      "sha256": "1ac591764a9b6e6de378b22dbeca1cf7b2236d54a13c198df8769a13726dc2c9"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/service.ts",
+      "bytes": 17236,
+      "sha256": "23afdf94ea4c77fd6fb7b36a3740f14afeffcfe69d2edf83e5d6153505f5d3a0"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/state-machine.ts",
+      "bytes": 1713,
+      "sha256": "c85c1aeabd6da27e380f5658113d7e02656fb6842051850a903588e08375f4f5"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/testing/database.ts",
+      "bytes": 1355,
+      "sha256": "62da7bcbecbbcaf01477c712eabe66b631bfc34a8e28c23d53418e8e3f713bbb"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/testing/independent-reader.mjs",
+      "bytes": 1100,
+      "sha256": "e90ff02d4e65353383dddf2e478f52be538c5f5ff16a3fa4c2a745a4f6998572"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/testing/local-runtime.ts",
+      "bytes": 6946,
+      "sha256": "01a4819abf7066742d7ffb4d39a7ee9bd978409cfebf0dd8f6a0af6ac82a012b"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/testing/programme-database.ts",
+      "bytes": 3092,
+      "sha256": "964318577675821e854409c3a2fcee5fda5c3b52b2d92737f277caa787e0b5e9"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy/types.ts",
+      "bytes": 4494,
+      "sha256": "33cfb7ff4e6280ddc08b4816a0afdce8c781e066abea8d747387e528b58dd312"
+    },
+    {
+      "path": "supabase/migrations/20261007170000_whatsmedi_pharmacy_gate1.sql",
+      "bytes": 49196,
+      "sha256": "1a68b7617b6c80935a3eb8e2345a43639d968b9fbbf6f91883b600123f2a3f81"
+    },
+    {
+      "path": "supabase/migrations/20261007180000_whatsmedi_pharmacy_programme.sql",
+      "bytes": 48482,
+      "sha256": "55c4645a5b13ac5ae0608e3461ec804e3af4327e9ae4e7452e28bd75c510b72b"
+    },
+    {
+      "path": "supabase/migrations/20261007190000_whatsmedi_pharmacy_storage.sql",
+      "bytes": 675,
+      "sha256": "05449ae3f78470d85a8c43eb5b2abbc8a1f5333120cebe7c32c4d58aba4c1b6a"
+    },
+    {
+      "path": "supabase/migrations/20261007200000_whatsmedi_pharmacy_family.sql",
+      "bytes": 8967,
+      "sha256": "651bea3fc4a434a822104e74abad04363304738a56a7b2fc92857d0bda861e4e"
+    },
+    {
+      "path": "supabase/migrations/20261007210000_whatsmedi_pharmacy_core_boundary.sql",
+      "bytes": 9994,
+      "sha256": "1c27f0a1b7810e778e1f413282f4343952761b85c446f2771e7c6cdf5dc63329"
+    },
+    {
+      "path": "vitest.pharmacy-isolated.config.ts",
+      "bytes": 270,
+      "sha256": "5e5dd870b207664091a41d842ab418c54ea6c2e720846344df6ed313048f78fa"
+    },
+    {
+      "path": "vitest.pharmacy-prior-gates.config.ts",
+      "bytes": 707,
+      "sha256": "d977652673c558e00b38f44c98b7303c40f586b426fc8a00688c6ac6b9b01dbd"
+    },
+    {
+      "path": "vitest.pharmacy-regression.config.ts",
+      "bytes": 1178,
+      "sha256": "15766c5923ec35be2b2a08fc6d34d9e6732eebd2d013ef71a237d6991a1827ce"
+    }
+  ]
+}

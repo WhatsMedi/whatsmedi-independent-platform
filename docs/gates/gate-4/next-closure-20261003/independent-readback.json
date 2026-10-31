@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "pid": 12960,
+  "independentAuthenticatedSession": true,
+  "executionId": "73dbf1cf-17f3-4299-a49f-743fad24359e",
+  "personId": "0104f30f-903a-476c-ae58-cfad0d445ab0",
+  "appointment": "pending",
+  "task": "open",
+  "followUp": true,
+  "timeline": true,
+  "nextAction": "follow_up_due",
+  "journeyContext": true,
+  "persistedExecutionResult": true,
+  "correlatedAudit": true
+}

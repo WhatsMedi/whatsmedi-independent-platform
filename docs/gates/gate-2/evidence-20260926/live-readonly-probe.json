@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-09-26T10:26:29.285Z",
+  "project": "tyaittqixrzufrqbppqb.supabase.co",
+  "readOnly": true,
+  "newCredentialsCreated": false,
+  "serviceGuard": {
+    "code": "42501",
+    "rpcPresent": true,
+    "missingRpcResolved": true
+  },
+  "anonymousGuard": {
+    "code": "42501",
+    "denied": true
+  },
+  "authPublicSettings": {
+    "httpStatus": 200,
+    "phoneEnabled": false,
+    "smsAutoconfirm": null
+  },
+  "externalSmsDelivery": "NOT TESTED",
+  "privateSmsProviderConfiguration": "NOT INSPECTED"
+}

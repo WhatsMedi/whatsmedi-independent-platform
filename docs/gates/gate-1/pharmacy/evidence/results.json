@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-07",
+  "branch": "medcaregpt-platform-20260922",
+  "head": "909c11762700b05e3824d0d014bf50a2c08fb849",
+  "pharmacyGate1": "BLOCKED",
+  "domainProof": "Synthetic transaction through completion and fresh reorder pharmacist review; no durable provisioning proof",
+  "finalFoundationRegression": {
+    "config": "vitest.pharmacy-regression.config.ts",
+    "log": "regression-foundations-final.log",
+    "filesPassed": 47,
+    "testsPassed": 253,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "pharmacyTestsIncluded": 17,
+    "exitCode": 0
+  },
+  "existingGate7SafeRegression": {
+    "config": "vitest.gate7-safe.config.ts",
+    "log": "regression-gate7-safe-approved.log",
+    "filesPassed": 17,
+    "testsPassed": 155,
+    "testsFailed": 0,
+    "testsSkipped": 5,
+    "exitCode": 0,
+    "note": "Existing config excludes five provider composition assertions; not full historical live Gate recertification. Suites overlap; do not sum as unique tests."
+  },
+  "typecheck": { "log": "typecheck-final.log", "exitCode": 0 },
+  "targetedLint": { "log": "lint.log", "exitCode": 0 },
+  "wholeTreeDiffCheck": {
+    "status": "FAILED_PREEXISTING_WHITESPACE",
+    "files": [
+      "src/components/contacts/contact-detail-view.tsx",
+      "src/whatsmedi/identity/repository.ts",
+      "src/whatsmedi/identity/supabase-repository.ts",
+      "src/whatsmedi/medcaregpt/healthcare-action-handlers.ts"
+    ],
+    "note": "Pre-existing extra EOF blank lines; no edits made to these files in this run. Git diff does not inspect new untracked files; targeted lint/prettier cover new code."
+  },
+  "migrationsCreated": [],
+  "productionWrites": false,
+  "gate2Started": false,
+  "commitOrPush": false,
+  "remainingAcceptanceGaps": [
+    "Durable Pharmacy repository and canonical audit/command receipt bindings",
+    "Verified pharmacist membership, authoritative Pharmacy consent and sourced compliance adapters",
+    "Address, family relationship, refill and support domain mapping/contracts",
+    "Provisioning, verification, live, QR and reorder-completion lifecycle event producers",
+    "Service-driven durable pharmacy creation and complete prior-Gate integration/RLS regression proof"
+  ]
+}

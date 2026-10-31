@@ -1,0 +1,175 @@
+{
+  "prefix": "gate2-b2d-musb7wuy192",
+  "schemaModified": false,
+  "malformed channel": {
+    "message": "Unknown provider entry channel"
+  },
+  "unauthenticated": {
+    "message": "Authenticated actor required"
+  },
+  "caller account": {
+    "message": "Cross-account access denied"
+  },
+  "service bypass": {
+    "message": "Application authorization required"
+  },
+  "unverified provider": {
+    "message": "Verified mobile required"
+  },
+  "viewer workspace": {
+    "message": "permission_denied"
+  },
+  "insufficient role": {
+    "message": "Insufficient role"
+  },
+  "missing identity": {
+    "message": "Patient name and phone required"
+  },
+  "missing consent": {
+    "message": "Active purpose consent required"
+  },
+  "cross-account journey": {
+    "message": "Active Digital Clinic entitlement required"
+  },
+  "cross-account workspace": {
+    "message": "workspace_not_provisioned"
+  },
+  "invalid transition": {
+    "message": "Invalid journey transition"
+  },
+  "provider unavailable": {
+    "message": "Operational service required"
+  },
+  "independentRuntime": {
+    "status": 0,
+    "stdout": "{\"host\":\"tyaittqixrzufrqbppqb.supabase.co\",\"pass\":true,\"anonStatus\":401}\n",
+    "stderr": ""
+  },
+  "terminal mutation": {
+    "message": "Invalid journey transition"
+  },
+  "identifiers": {
+    "prefix": "gate2-b2d-musb7wuy192",
+    "accountA": "47788432-ad93-473c-9b6a-43134dc06e6f",
+    "ownerId": "aae64c70-eaba-43c2-b864-03e01fe3c5ee",
+    "providerId": "1fb0a00d-e75f-4b65-9564-c70f7aa35daf",
+    "journeyId": "48a9854f-ae78-4904-a046-9d0ee3d7ea36",
+    "outcomeId": "c52920df-8830-4b37-a8cc-3bbf1f755adf"
+  },
+  "assertions": [
+    {
+      "name": "malformed channel",
+      "pass": true,
+      "detail": "Unknown provider entry channel"
+    },
+    {
+      "name": "unauthenticated",
+      "pass": true,
+      "detail": "Authenticated actor required"
+    },
+    {
+      "name": "caller account",
+      "pass": true,
+      "detail": "Cross-account access denied"
+    },
+    {
+      "name": "service bypass",
+      "pass": true,
+      "detail": "Application authorization required"
+    },
+    {
+      "name": "unverified provider",
+      "pass": true,
+      "detail": "Verified mobile required"
+    },
+    {
+      "name": "viewer workspace",
+      "pass": true,
+      "detail": "permission_denied"
+    },
+    {
+      "name": "insufficient role",
+      "pass": true,
+      "detail": "Insufficient role"
+    },
+    {
+      "name": "provider replay",
+      "pass": true,
+      "detail": "1fb0a00d-e75f-4b65-9564-c70f7aa35daf"
+    },
+    {
+      "name": "provider ready",
+      "pass": true,
+      "detail": "owner"
+    },
+    {
+      "name": "missing identity",
+      "pass": true,
+      "detail": "Patient name and phone required"
+    },
+    {
+      "name": "person replay",
+      "pass": true,
+      "detail": "a9c510cc-7acc-4b01-8105-823b9372cf99"
+    },
+    {
+      "name": "missing consent",
+      "pass": true,
+      "detail": "Active purpose consent required"
+    },
+    {
+      "name": "cross-account journey",
+      "pass": true,
+      "detail": "Active Digital Clinic entitlement required"
+    },
+    {
+      "name": "cross-account workspace",
+      "pass": true,
+      "detail": "workspace_not_provisioned"
+    },
+    {
+      "name": "invalid transition",
+      "pass": true,
+      "detail": "Invalid journey transition"
+    },
+    {
+      "name": "provider unavailable",
+      "pass": true,
+      "detail": "Operational service required"
+    },
+    {
+      "name": "pending booking",
+      "pass": true,
+      "detail": "50e9dffa-c57e-468b-a40c-26e1dd2bd67c"
+    },
+    {
+      "name": "communication pending",
+      "pass": true,
+      "detail": "queued"
+    },
+    {
+      "name": "outcome replay",
+      "pass": true,
+      "detail": "c52920df-8830-4b37-a8cc-3bbf1f755adf"
+    },
+    {
+      "name": "independent runtime read-back",
+      "pass": true,
+      "detail": "{\"host\":\"tyaittqixrzufrqbppqb.supabase.co\",\"pass\":true,\"anonStatus\":401}\n"
+    },
+    {
+      "name": "terminal mutation",
+      "pass": true,
+      "detail": "Invalid journey transition"
+    },
+    {
+      "name": "terminal wrote nothing",
+      "pass": true,
+      "detail": "10->10"
+    }
+  ],
+  "result": "PASS",
+  "cleanup": {
+    "errors": []
+  }
+}

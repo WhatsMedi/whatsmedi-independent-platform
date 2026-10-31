@@ -1,0 +1,77 @@
+{
+  "timestamp": "2026-10-06T12:54:13.3457763Z",
+  "deployment": "335b3996-01d5-4dce-88b1-d3c1468ca4f2",
+  "method": "Unauthenticated read-only HTTP GET; no tokens/users/fixtures/actions created",
+  "checks": [
+    {
+      "path": "/login",
+      "httpStatus": 200,
+      "pass": false
+    },
+    {
+      "path": "/dashboard",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/provider",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/provider/services",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/provider/appointments",
+      "httpStatus": 307,
+      "redirectToLogin": true,
+      "pass": true
+    },
+    {
+      "path": "/provider/handoff",
+      "httpStatus": 200,
+      "redirectToLogin": false,
+      "pass": false
+    },
+    {
+      "path": "/api/provider/experience",
+      "httpStatus": 401,
+      "foreignPayloadReturned": false,
+      "pass": true
+    },
+    {
+      "path": "/api/provider/requests",
+      "httpStatus": 401,
+      "foreignPayloadReturned": false,
+      "pass": true
+    },
+    {
+      "path": "/api/provider/supply",
+      "httpStatus": 405,
+      "foreignPayloadReturned": true,
+      "pass": false
+    },
+    {
+      "path": "/api/v1/crm/journeys",
+      "httpStatus": 401,
+      "foreignPayloadReturned": false,
+      "pass": true
+    },
+    {
+      "path": "/api/health",
+      "httpStatus": 200,
+      "database": "ok",
+      "redis": "ok",
+      "pass": true
+    }
+  ],
+  "status": "FAIL",
+  "authenticatedWorkspace": "Not re-exercised; established owner/dashboard evidence retained; no session or auditing RPC created",
+  "transport": "MOCKED_LOCAL; NO_PRODUCTION_OUTBOUND_SEND",
+  "applicationDataWrites": 0
+}

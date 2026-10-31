@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "phase": "downstream-failure",
+  "checks": [
+    "expired consent with valid grant/expiry ordering denied",
+    "missing patient-self consent denied",
+    "consent purpose mismatch denied",
+    "unauthenticated application access denied",
+    "authenticated outsider account authorization denied",
+    "authenticated outsider Patient360 denied",
+    "wrong person context denied",
+    "forged application capability cannot mutate CRM via service client",
+    "direct adapter requires durable claim",
+    "unsupported agent capability rejected",
+    "caller booleans cannot bypass durable executor claim",
+    "anon privileged RPC denied",
+    "anon direct CRM mutation denied",
+    "anon event RLS denies direct read",
+    "authenticated-A privileged RPC denied",
+    "authenticated-A direct CRM mutation denied",
+    "authenticated-A event RLS denies direct read",
+    "authenticated-B privileged RPC denied",
+    "authenticated-B direct CRM mutation denied",
+    "authenticated-B event RLS denies direct read",
+    "denied CRM probes leave task unchanged",
+    "immutable terminal execution and event enforced"
+  ],
+  "priorChecksPreserved": 28,
+  "cleanupPending": true,
+  "providerBoundary": "CONTROLLED-SYNTHETIC",
+  "downstreamBarrier": "Real committed service deactivation between unmodified context and adapter RPC responses"
+}

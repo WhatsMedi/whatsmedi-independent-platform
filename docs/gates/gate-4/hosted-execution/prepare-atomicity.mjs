@@ -1,0 +1,38 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+const root='docs/gates/gate-4/hosted-execution/';
+const m=JSON.parse(await readFile(root+'manifest.json','utf8'));
+const key=m.run+':rollback:'+randomUUID();
+const req={accountId:m.actors[0].accountId,personId:m.entry.personId,contactId:m.entry.contactId,actorId:m.entry.personId,actionId:'appointment.create',correlationId:key,idempotencyKey:key,userConfirmed:true,input:{workflow:'gate4',providerId:m.provision.providerId,serviceId:m.service.serviceId,scheduledAt:'2026-09-01T10:00:00Z',appointmentType:'SYNTHETIC rollback probe'}};
+const literal=JSON.stringify(req).replaceAll("'","''");
+const sql=`begin;
+select set_config('request.jwt.claim.role','service_role',true);
+do $probe$
+declare request jsonb:='${literal}'::jsonb; claim jsonb; execution uuid; result jsonb; denied boolean; failed boolean;
+begin
+ claim:=public.claim_whatsmedi_action(request,'${key}');
+ execution:=(claim->>'id')::uuid;
+ if claim->>'state'<>'claimed' then raise exception 'Fresh rollback-only claim required'; end if;
+ result:=jsonb_build_object('actionId','appointment.create','correlationId',request->>'correlationId','idempotencyKey',request->>'idempotencyKey','status','completed','audit',jsonb_build_object('accountId',request->>'accountId','personId',request->>'personId'),'data',jsonb_build_object('appointmentId',execution,'providerId',request->'input'->>'providerId','personId',request->>'personId','status','pending'));
+ denied:=false;
+ begin perform public.finish_whatsmedi_gate4_action(execution,result,'[]'); exception when insufficient_privilege then denied:=true; end;
+ if not denied then raise exception 'Fabricated success was accepted'; end if;
+ perform public.create_whatsmedi_gate4_appointment(execution);
+ denied:=false;
+ begin perform public.finish_whatsmedi_gate4_action(execution,jsonb_set(result,'{data,status}','"confirmed"'),'[]'); exception when insufficient_privilege then denied:=true; end;
+ if not denied then raise exception 'Fabricated provider confirmation was accepted'; end if;
+ insert into public.whatsmedi_crm_actions(id,account_id,contact_id,action_type,title,status,metadata) values(execution,(request->>'accountId')::uuid,(request->>'contactId')::uuid,'provider_confirmation','SYNTHETIC rollback-only constraint collision','open','{"gate":"4","rollbackOnly":true}');
+ failed:=false;
+ begin perform public.finish_whatsmedi_gate4_action(execution,result,'[]'); exception when unique_violation then failed:=true; end;
+ if not failed then raise exception 'Expected finalization constraint failure absent'; end if;
+ if (select status from public.whatsmedi_action_executions where id=execution)<>'executing' or exists(select 1 from public.whatsmedi_follow_ups where id=execution) or exists(select 1 from public.whatsmedi_health_events where id=execution) or exists(select 1 from public.whatsmedi_ai_audit where account_id=(request->>'accountId')::uuid and correlation_id=request->>'correlationId' and action='healthcare.action.finished') then raise exception 'Failed finalizer leaked a partial result'; end if;
+ if public.claim_whatsmedi_action(request,'${key}')->>'state'<>'in_progress' then raise exception 'Ambiguous claim was retried'; end if;
+ delete from public.whatsmedi_crm_actions where id=execution and account_id=(request->>'accountId')::uuid;
+ perform public.finish_whatsmedi_gate4_action(execution,result,'[]');
+ if (select status from public.whatsmedi_action_executions where id=execution)<>'completed' or not exists(select 1 from public.whatsmedi_follow_ups where id=execution) or not exists(select 1 from public.whatsmedi_health_events where id=execution) or not exists(select 1 from public.whatsmedi_crm_actions where id=execution) then raise exception 'Complete graph not established before outer rollback'; end if;
+end $probe$;
+rollback;
+select jsonb_build_object('status','PASS','key','${key}','fabricated_success_denied',true,'fabricated_confirmation_denied',true,'failed_finalizer_atomic',true,'ambiguous_claim_in_progress',true,'completed_graph_outer_rollback',true,'remaining',(select count(*) from public.whatsmedi_action_executions where account_id='${req.accountId}'::uuid and idempotency_key='${key}')+(select count(*) from public.whatsmedi_ai_audit where account_id='${req.accountId}'::uuid and correlation_id='${key}')) as verification;
+`;
+await writeFile(root+'atomicity.sql',sql);
+await writeFile(root+'atomicity-plan.json',JSON.stringify({key,accountId:req.accountId,personId:req.personId,attempts:1,scope:'Rollback-only service-boundary transaction; not ordinary-role RLS proof',schemaChanges:false},null,2));

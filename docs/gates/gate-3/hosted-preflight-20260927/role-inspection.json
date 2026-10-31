@@ -1,0 +1,33 @@
+{
+  "database": "postgres",
+  "effective_user": "supabase_read_only_user",
+  "transaction_read_only": "on",
+  "inspected_at": "2026-09-27 07:08:24.522431+00",
+  "roles": [
+    {
+      "name": "cli_login_postgres",
+      "login": true,
+      "config": null,
+      "superuser": false,
+      "create_role": false,
+      "valid_until": "2026-09-27T12:39:36.229231+05:30"
+    },
+    {
+      "name": "supabase_read_only_user",
+      "login": true,
+      "config": [
+        "default_transaction_read_only=on"
+      ],
+      "superuser": false,
+      "create_role": false,
+      "valid_until": null
+    }
+  ],
+  "login_role_memberships": [
+    {
+      "role": "postgres",
+      "member": "cli_login_postgres",
+      "admin_option": false
+    }
+  ]
+}

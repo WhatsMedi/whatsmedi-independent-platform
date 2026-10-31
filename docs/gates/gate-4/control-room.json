@@ -1,0 +1,1071 @@
+{
+  "gates": [
+    {
+      "number": 1,
+      "title": "Architecture, Contracts & Core Intelligence",
+      "state": "CLOSED",
+      "closureState": "CLOSED",
+      "closedOn": "2026-09-26",
+      "detail": "Historical explicit closure: 26 September 2026. Original eight-file hashes checked on every refresh.",
+      "implementation": "Historical closure package; no current implementation percentage claimed",
+      "acceptance": null,
+      "blockers": [],
+      "checks": [
+        {
+          "label": "Closure evidence integrity",
+          "status": "PASS",
+          "source": "FILESYSTEM / RECORDED RESULT",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": "2026-09-26T08:16:35.518Z",
+          "freshness": "CURRENT",
+          "result": "Recorded successful result parsed; refresh does not execute tests"
+        },
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Gate 1 closure report",
+          "href": "/api/build-gates/evidence?id=closure",
+          "available": true
+        },
+        {
+          "label": "Exact verification results",
+          "href": "/api/build-gates/evidence?id=verification",
+          "available": true
+        },
+        {
+          "label": "232 targeted tests",
+          "href": "/api/build-gates/evidence?id=targeted",
+          "available": true
+        },
+        {
+          "label": "Live Supabase E2E",
+          "href": "/api/build-gates/evidence?id=live",
+          "available": true
+        },
+        {
+          "label": "24 PostgreSQL composition tests",
+          "href": "/api/build-gates/evidence?id=persistence",
+          "available": true
+        },
+        {
+          "label": "Full regression and remaining Gate 2 failure",
+          "href": "/api/build-gates/evidence?id=regression",
+          "available": true
+        },
+        {
+          "label": "Typecheck",
+          "href": "/api/build-gates/evidence?id=typecheck",
+          "available": true
+        },
+        {
+          "label": "Production build",
+          "href": "/api/build-gates/evidence?id=build",
+          "available": true
+        }
+      ],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": "2026-09-26T08:16:35.518Z",
+      "verifiedAt": null,
+      "freshness": "CURRENT",
+      "nextAction": "Monitor regressions without erasing historical closure",
+      "locked": false,
+      "warning": null,
+      "phase": "HISTORICALLY CLOSED"
+    },
+    {
+      "number": 2,
+      "title": "CRM + Patient Journey E2E",
+      "state": "CLOSED",
+      "closureState": "CLOSED",
+      "closedOn": "2026-09-26",
+      "detail": "Historical explicit closure: 26 September 2026. 29 proven of 36 (81% recorded capability coverage). Post-closure non-blocking follow-up debt remains and is not proven: PARTIAL person search/update, live conversation delivery, sales pipeline versus journey state, communication delivery, and real SMS/OTP signup; MISSING family/caregiver and automated reminders.",
+      "implementation": "Historical closure package; no current implementation percentage claimed",
+      "acceptance": null,
+      "blockers": [],
+      "checks": [
+        {
+          "label": "Closure evidence integrity",
+          "status": "PASS",
+          "source": "FILESYSTEM / RECORDED RESULT",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": "2026-09-26T14:12:30.393Z",
+          "freshness": "CURRENT",
+          "result": "Recorded successful result parsed; refresh does not execute tests"
+        },
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Gate 2 closure report",
+          "href": "/api/build-gates/evidence?id=gate2-closure",
+          "available": true
+        },
+        {
+          "label": "Gate 2 Batch 2D integrated closure",
+          "href": "/api/build-gates/evidence?id=gate2-batch2d",
+          "available": true
+        },
+        {
+          "label": "Gate 2 living capability progress",
+          "href": "/api/build-gates/evidence?id=gate2-progress",
+          "available": true
+        },
+        {
+          "label": "WhatsMedi One and operational spines checkpoint",
+          "href": "/api/build-gates/evidence?id=gate2-batch2",
+          "available": true
+        },
+        {
+          "label": "Gate 2 focused database and authorization tests",
+          "href": "/api/build-gates/evidence?id=gate2-focused",
+          "available": true
+        },
+        {
+          "label": "Gate 2 Batch 1 architecture and capability matrix",
+          "href": "/api/build-gates/evidence?id=gate2-batch1",
+          "available": true
+        },
+        {
+          "label": "Baseline blocker repair: 4 tests passed",
+          "href": "/api/build-gates/evidence?id=gate2-fixture",
+          "available": true
+        }
+      ],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": "2026-09-26T14:12:30.393Z",
+      "verifiedAt": null,
+      "freshness": "CURRENT",
+      "nextAction": "Monitor regressions without erasing historical closure",
+      "locked": false,
+      "warning": null,
+      "phase": "HISTORICALLY CLOSED"
+    },
+    {
+      "number": 3,
+      "title": "Health OS Operational Layer",
+      "state": "CLOSED",
+      "closureState": "CLOSED",
+      "closedOn": "2026-09-27",
+      "detail": "Hosted canonical Health OS certification, independent-session replay/contention, isolation, consent, atomicity and cleanup passed. Synthetic certification; no real delivery or clinical validation claimed.",
+      "implementation": "Gate 3 operational scope proven. Gate 1 and Gate 2 limitations remain unchanged.",
+      "acceptance": {
+        "proven": 26,
+        "total": 26,
+        "reported": 13
+      },
+      "blockers": [],
+      "checks": [
+        {
+          "label": "Gate 3 closure report",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/closure-20260927/CLOSURE-REPORT.md",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Hosted certification and harness recovery",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/closure-20260927/hosted-verification.json",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Verified migration history",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/hosted-certification-20260927/history-verification.json",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Verified schema and narrow privilege hardening",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/hosted-certification-20260927/migration-verified.json",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Scoped cleanup and unrelated-data fingerprints",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/hosted-certification-20260927/cleanup-verification.json",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Credential, consent and privilege read-back",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/hosted-certification-20260927/final-hosted-check.json",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Final Gate 1–3 and Control Room regression",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/closure-20260927/regression.log",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Final typecheck",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/closure-20260927/typecheck.log",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        },
+        {
+          "label": "Final production build",
+          "status": "PASS",
+          "source": "HASH-VERIFIED RECORDED CERTIFICATION",
+          "path": "docs/gates/gate-3/closure-20260927/build.log",
+          "timestamp": "2026-09-27T08:05:02.249Z",
+          "freshness": "CURRENT",
+          "result": "Verified recorded proof; refresh does not rerun certification"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Gate 3 closure report",
+          "href": "/api/build-gates/evidence?id=gate3-closure",
+          "available": true
+        },
+        {
+          "label": "Gate 3 verified closure certificate",
+          "href": "/api/build-gates/evidence?id=gate3-certificate",
+          "available": true
+        },
+        {
+          "label": "Hosted certification and harness recovery",
+          "href": "/api/build-gates/evidence?id=gate3-hosted-final",
+          "available": true
+        },
+        {
+          "label": "Verified migration history",
+          "href": "/api/build-gates/evidence?id=gate3-history-final",
+          "available": true
+        },
+        {
+          "label": "Verified schema and narrow privilege hardening",
+          "href": "/api/build-gates/evidence?id=gate3-migration-final",
+          "available": true
+        },
+        {
+          "label": "Scoped cleanup and unrelated-data fingerprints",
+          "href": "/api/build-gates/evidence?id=gate3-cleanup-final",
+          "available": true
+        },
+        {
+          "label": "Credential, consent and privilege read-back",
+          "href": "/api/build-gates/evidence?id=gate3-security-final",
+          "available": true
+        },
+        {
+          "label": "Final Gate 1–3 and Control Room regression",
+          "href": "/api/build-gates/evidence?id=gate3-tests-final",
+          "available": true
+        },
+        {
+          "label": "Final typecheck",
+          "href": "/api/build-gates/evidence?id=gate3-typecheck-final",
+          "available": true
+        },
+        {
+          "label": "Final production build",
+          "href": "/api/build-gates/evidence?id=gate3-build-final",
+          "available": true
+        },
+        {
+          "label": "Gate 3 summary",
+          "href": "/api/build-gates/evidence?id=gate3-summary",
+          "available": true
+        },
+        {
+          "label": "Gate 3 tests",
+          "href": "/api/build-gates/evidence?id=gate3-tests",
+          "available": true
+        },
+        {
+          "label": "Gate 3 build",
+          "href": "/api/build-gates/evidence?id=gate3-build",
+          "available": true
+        },
+        {
+          "label": "Gate 3 typecheck",
+          "href": "/api/build-gates/evidence?id=gate3-typecheck",
+          "available": true
+        },
+        {
+          "label": "Gate 3 report",
+          "href": "/api/build-gates/evidence?id=gate3-report",
+          "available": true
+        },
+        {
+          "label": "Gate 3 audit",
+          "href": "/api/build-gates/evidence?id=gate3-audit",
+          "available": true
+        }
+      ],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": "2026-09-27T08:05:02.249Z",
+      "verifiedAt": "2026-09-27T08:05:02.249Z",
+      "freshness": "CURRENT",
+      "nextAction": "Preserve Gate 3 closure; Gate 4 local implementation is authorized",
+      "locked": false,
+      "warning": null,
+      "phase": "HOSTED CERTIFICATION CLOSED"
+    },
+    {
+      "number": 4,
+      "title": "MedCareGPT → Agent → Action → Provider E2E",
+      "state": "IN_PROGRESS",
+      "closureState": "OPEN",
+      "closedOn": null,
+      "detail": "Local implementation is not hosted certification. No Gate 4 hosted mutation has been authorized.",
+      "implementation": "Signed appointment coordination through existing canonical routing, execution and CRM contracts",
+      "acceptance": null,
+      "blockers": [
+        "Hosted execution and persistence certification require the scoped authorization checkpoint"
+      ],
+      "checks": [
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Gate 4 current execution state",
+          "href": "/api/build-gates/evidence?id=gate4-progress",
+          "available": true
+        },
+        {
+          "label": "Gate 4 canonical vertical slice",
+          "href": "/api/build-gates/evidence?id=gate4-slice",
+          "available": true
+        }
+      ],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": null,
+      "verifiedAt": null,
+      "freshness": "UNKNOWN",
+      "nextAction": "Complete local checks and read-only preflight; request one bundled hosted authorization",
+      "locked": false,
+      "warning": null,
+      "phase": "LOCAL IMPLEMENTATION / HOSTED APPROVAL REQUIRED"
+    },
+    {
+      "number": 5,
+      "title": "Real Healthcare Supply / Provider Network",
+      "state": "NOT_STARTED",
+      "closureState": "OPEN",
+      "closedOn": null,
+      "detail": "No active gate evidence registered. Code existence cannot certify closure.",
+      "implementation": "UNKNOWN — no implementation evidence registered",
+      "acceptance": null,
+      "blockers": [],
+      "checks": [
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": null,
+      "verifiedAt": null,
+      "freshness": "UNKNOWN",
+      "nextAction": "Await Gate 4 closure",
+      "locked": true,
+      "warning": null,
+      "phase": "NOT STARTED"
+    },
+    {
+      "number": 6,
+      "title": "Security / Privacy / Clinical Safety",
+      "state": "NOT_STARTED",
+      "closureState": "OPEN",
+      "closedOn": null,
+      "detail": "No active gate evidence registered. Code existence cannot certify closure.",
+      "implementation": "UNKNOWN — no implementation evidence registered",
+      "acceptance": null,
+      "blockers": [],
+      "checks": [
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": null,
+      "verifiedAt": null,
+      "freshness": "UNKNOWN",
+      "nextAction": "Await Gate 5 closure",
+      "locked": true,
+      "warning": null,
+      "phase": "NOT STARTED"
+    },
+    {
+      "number": 7,
+      "title": "Deployment / Reliability / Scale",
+      "state": "NOT_STARTED",
+      "closureState": "OPEN",
+      "closedOn": null,
+      "detail": "No active gate evidence registered. Code existence cannot certify closure.",
+      "implementation": "UNKNOWN — no implementation evidence registered",
+      "acceptance": null,
+      "blockers": [],
+      "checks": [
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": null,
+      "verifiedAt": null,
+      "freshness": "UNKNOWN",
+      "nextAction": "Await Gate 6 closure",
+      "locked": true,
+      "warning": null,
+      "phase": "NOT STARTED"
+    },
+    {
+      "number": 8,
+      "title": "Controlled Real-User Pilot",
+      "state": "NOT_STARTED",
+      "closureState": "OPEN",
+      "closedOn": null,
+      "detail": "No active gate evidence registered. Code existence cannot certify closure.",
+      "implementation": "UNKNOWN — no implementation evidence registered",
+      "acceptance": null,
+      "blockers": [],
+      "checks": [
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": null,
+      "verifiedAt": null,
+      "freshness": "UNKNOWN",
+      "nextAction": "Await Gate 7 closure",
+      "locked": true,
+      "warning": null,
+      "phase": "NOT STARTED"
+    }
+  ],
+  "summary": {
+    "closed": 3,
+    "inProgress": 1,
+    "notStarted": 4,
+    "current": {
+      "number": 4,
+      "title": "MedCareGPT → Agent → Action → Provider E2E",
+      "state": "IN_PROGRESS",
+      "closureState": "OPEN",
+      "closedOn": null,
+      "detail": "Local implementation is not hosted certification. No Gate 4 hosted mutation has been authorized.",
+      "implementation": "Signed appointment coordination through existing canonical routing, execution and CRM contracts",
+      "acceptance": null,
+      "blockers": [
+        "Hosted execution and persistence certification require the scoped authorization checkpoint"
+      ],
+      "checks": [
+        {
+          "label": "Typecheck",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Targeted tests",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Integration / E2E",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Production build",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Local DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Hosted DB",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Live read-back",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        },
+        {
+          "label": "Regression",
+          "status": "UNKNOWN",
+          "source": "DERIVED STATE",
+          "path": "",
+          "timestamp": null,
+          "freshness": "UNKNOWN",
+          "result": "No current result parsed for this gate; historical closure is separate"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Gate 4 current execution state",
+          "href": "/api/build-gates/evidence?id=gate4-progress",
+          "available": true
+        },
+        {
+          "label": "Gate 4 canonical vertical slice",
+          "href": "/api/build-gates/evidence?id=gate4-slice",
+          "available": true
+        }
+      ],
+      "checkedAt": "2026-09-27T08:39:48.577Z",
+      "evidenceAt": null,
+      "verifiedAt": null,
+      "freshness": "UNKNOWN",
+      "nextAction": "Complete local checks and read-only preflight; request one bundled hosted authorization",
+      "locked": false,
+      "warning": null,
+      "phase": "LOCAL IMPLEMENTATION / HOSTED APPROVAL REQUIRED"
+    }
+  },
+  "checkedAt": "2026-09-27T08:39:48.577Z"
+}

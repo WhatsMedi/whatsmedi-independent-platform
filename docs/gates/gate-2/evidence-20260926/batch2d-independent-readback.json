@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-10-03T11:29:47.130Z",
+  "runtime": "separate-node-process-postgrest",
+  "host": "tyaittqixrzufrqbppqb.supabase.co",
+  "schemaModified": false,
+  "pass": true,
+  "attribution": {
+    "journey": true,
+    "service": true,
+    "provider": true,
+    "appointment": true,
+    "outcome": true,
+    "digitalClinic": true,
+    "steps": true,
+    "audit": true,
+    "anonDenied": true
+  }
+}

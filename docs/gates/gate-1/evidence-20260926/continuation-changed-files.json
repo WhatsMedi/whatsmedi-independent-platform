@@ -1,0 +1,54 @@
+[
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\agent-runtime\\whatsapp-health-adapter.ts",
+    "sha256": "59DBBC7E9655918AFF02B5C83F701CF0BE02214E826A8500EF492E8313E0F1AC"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\agent-runtime\\agents\\appointment.ts",
+    "sha256": "F725D068F9CFA6B5D139016123C2C4D21795DE91F86A98E6AC46BB515F33EA43"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\gate-1-production-runtime.ts",
+    "sha256": "964046210B9FDB1E0AD1F9E98F42B88189E2CA48784B9FAC528DF937DD292792"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\action-execution.ts",
+    "sha256": "3F185335740A44D6664BE54F99A147B114CAEF73E33062D6F38D139B7233360D"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\healthcare-action-handlers.ts",
+    "sha256": "6ECEAA0B25B2ED7F0F6F9901FCACC4599EA8E8776EE5D15FD45F157ABFA990D0"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\whatsmedi-crm-appointment-adapter.ts",
+    "sha256": "D96A8DC7BC98E815DFEF2C35124FBEE7396A8A3802F7B94D6463A9050EBAC1D7"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\gate-1-production-e2e.test.ts",
+    "sha256": "FCC168FCC6DFDCFB6A20522B56F5EA72C987F3EE342EA8F5C3D6B38F0B79C57F"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\gate-1-production-real-e2e.test.ts",
+    "sha256": "BBD6FAA60A844FF09417E0CD2B054E8A0A6601104E5A52B2BC345B41B262CDB9"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\gate-1-production-live-e2e.test.ts",
+    "sha256": "8085807A03BCE3711EBC8291E0F6C80213110CC0576D14F426E940E1DB96CEE8"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\src\\whatsmedi\\medcaregpt\\testing\\action-database.ts",
+    "sha256": "350094A31F34BBC55100B32BF2C1F85F53D91C6850558DE4855AB9421CD4DED8"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\supabase\\migrations\\20260926090000_whatsmedi_action_execution.sql",
+    "sha256": "9517613E4729FC44906EEE638A184F6B8844DE021B06F2B7FDDFBC559F3BF776"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\package.json",
+    "sha256": "2DA5C22682AD157B8C598349C6FD93C5B0E67EF2873C4546F9482D1B10BC7A96"
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm\\package-lock.json",
+    "sha256": "8E35F7888D5F025AE6461448402AA579607A4025277324169E1267ABB8AF8F85"
+  }
+]

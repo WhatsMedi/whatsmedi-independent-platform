@@ -1,0 +1,14 @@
+src/whatsmedi/pharmacy/identity.ts
+src/whatsmedi/pharmacy/types.ts
+src/whatsmedi/pharmacy/state-machine.ts
+src/whatsmedi/pharmacy/service.ts
+src/whatsmedi/pharmacy/service.test.ts
+vitest.pharmacy-isolated.config.ts
+vitest.pharmacy-regression.config.ts
+docs/gates/gate-1/pharmacy/README.md
+docs/gates/gate-1/pharmacy/GAP-MATRIX.md
+docs/gates/gate-1/pharmacy/GATE-1-PHARMACY-CLOSURE.md
+docs/gates/gate-1/pharmacy/evidence/ (logs, results, working-tree snapshot, this manifest)
+
+Existing tracked source files edited by this run: none.
+Migrations created/applied: none.

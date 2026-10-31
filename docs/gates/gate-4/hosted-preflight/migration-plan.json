@@ -1,0 +1,9 @@
+{
+  "authorized": false,
+  "predecessorLatest": "20260927090000",
+  "migrationSha256": "F848A2AD1572CD1CB0441B3CBD16F057599D64ED9364A5DE176FC818AA305512",
+  "projectRef": "tyaittqixrzufrqbppqb",
+  "migrationPath": "supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql",
+  "version": "20260927110000",
+  "predecessorCount": 51
+}

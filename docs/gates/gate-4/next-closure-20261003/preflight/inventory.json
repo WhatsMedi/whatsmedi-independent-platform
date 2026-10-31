@@ -1,0 +1,789 @@
+[
+    {
+        "table_name":  "account_invitations",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "accounts",
+        "rows":  [
+                     {
+                         "id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "owner_user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21"
+                     },
+                     {
+                         "id":  "505f9ccb-0cfd-44af-b391-169b05faaf09",
+                         "owner_user_id":  "5bed9bf2-a503-4820-ba8c-82172b7dda45"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "ai_configs",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "ai_knowledge_chunks",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "ai_knowledge_documents",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "ai_usage_log",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "api_keys",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "automation_logs",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "automation_pending_executions",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "automations",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "broadcasts",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "contact_notes",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "contacts",
+        "rows":  [
+                     {
+                         "id":  "15fd89ee-ecdc-4754-af74-7180e0e4fa0a",
+                         "user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "conversations",
+        "rows":  [
+                     {
+                         "id":  "86c0347c-8010-40e0-b54e-be644b457f46",
+                         "user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "assigned_agent_id":  null
+                     }
+                 ]
+    },
+    {
+        "table_name":  "custom_fields",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "deals",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "flow_runs",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "flows",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "member_presence",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "message_templates",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "messages",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "notifications",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "pipelines",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "profiles",
+        "rows":  [
+                     {
+                         "id":  "6ae67522-375e-4635-a1ec-b1187409c004",
+                         "user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "f45a3b60-cc80-4825-8ccc-bdab2a089184",
+                         "user_id":  "5bed9bf2-a503-4820-ba8c-82172b7dda45",
+                         "account_id":  "505f9ccb-0cfd-44af-b391-169b05faaf09"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "quick_replies",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "tags",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "webhook_endpoints",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsapp_config",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_action_executions",
+        "rows":  [
+                     {
+                         "id":  "52d3d3bb-4cf5-4dff-a652-4c858d75f8ed",
+                         "actor_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "follow_up_id":  null
+                     },
+                     {
+                         "id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+                         "actor_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "follow_up_id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c"
+                     },
+                     {
+                         "id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+                         "actor_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "follow_up_id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_ai_audit",
+        "rows":  [
+                     {
+                         "id":  "523d6b09-2190-4ff3-8557-8cd3e7862b8d",
+                         "account_id":  "505f9ccb-0cfd-44af-b391-169b05faaf09"
+                     },
+                     {
+                         "id":  "4cf2d88c-c575-4844-91f9-89fd5d4b14b4",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "a7ba3da8-9cd6-4cab-b478-173137d68124",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "1fb31626-140c-4150-8b49-c6f1408d36b5",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "127b58f1-859f-40e4-b6d6-528688ac6b0d",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "4bd08ed7-698c-41da-9684-50ee52c69474",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "da13f071-0128-4ae7-b809-39010d25eb87",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "fbf3e3f8-2d9f-40a8-aa45-a91d4dcd3bad",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "2dab7c1c-1de3-4049-b926-2fec8e42b8c3",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "c291d7bf-2de7-4459-a9e0-eb847f43f264",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "580bf603-cef7-4303-8d35-86938d771147",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "6a02399a-d34e-47fc-8d30-9ddfc606dfee",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "82ba6130-77c3-4c2b-b8d3-4333447adc59",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "cf743209-8e31-40c9-a059-4d0eef17d310",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "12bf153f-2240-463a-8db7-777b18b83e8f",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "afc32d8f-49f8-44ce-8630-66edc4866e43",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "b0efe51b-65c3-4204-9714-b052d84a81c2",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "4ef43c7a-27fa-469e-8e3e-c9f9801926c5",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "a2d33709-2be7-4404-a990-2c38c0acc2d8",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "829df928-5521-4c98-a904-c01f4bd91c78",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "7e68abdb-1188-4418-a78a-9ece6b85bc29",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "391eba06-255b-4213-a9d9-3d3907881f6d",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "a220392e-53d8-466e-adf8-27b144408f4d",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "293f8f1b-b560-4dac-84a4-3e10fea5cc24",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "bd37b602-aaa1-4faf-be1a-0cd97d535ac2",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "9e77073e-efd4-4689-aac2-e931b2115f46",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "261933f6-61c4-4ae4-a2bc-31873d63eead",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "155d459b-8f0a-4618-a15e-08e58fb75c5b",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "b2275624-3f40-4219-a212-754e5789077c",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "9e1670b5-1ebd-4835-8142-6c93ae545077",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "762a6880-78cc-4ba7-98b3-e6be2cea487c",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "96dc115b-4c9d-4c4f-be93-9d5e40ae30e3",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_ai_config",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_ai_usage",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_appointments",
+        "rows":  [
+                     {
+                         "id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "journey_id":  null,
+                         "provider_id":  "a6d8da7a-0f30-4ffd-9c18-f665b25392d7"
+                     },
+                     {
+                         "id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "journey_id":  null,
+                         "provider_id":  "a6d8da7a-0f30-4ffd-9c18-f665b25392d7"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_clinics",
+        "rows":  [
+                     {
+                         "id":  "7797c3f9-9efd-4723-a0ad-00537d765aca",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "organisation_id":  "4e27d2d3-dc55-43d1-ab84-0c17a1b8f208"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_consent_evidence",
+        "rows":  [
+                     {
+                         "id":  "9dd5d7ad-82a2-4182-9402-414308f06e78",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "captured_by":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "authorization_id":  "4f8fccde-4b77-4bf2-b6b7-e92b1327aa73"
+                     },
+                     {
+                         "id":  "8b03e6fc-449b-4a42-87fa-7ad0547d30c5",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "captured_by":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "authorization_id":  "4f8fccde-4b77-4bf2-b6b7-e92b1327aa73"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_crm_actions",
+        "rows":  [
+                     {
+                         "id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "journey_id":  null,
+                         "owner_user_id":  null
+                     },
+                     {
+                         "id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "journey_id":  null,
+                         "owner_user_id":  null
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_digital_clinics",
+        "rows":  [
+                     {
+                         "id":  "4d5b4080-0b35-4606-ae32-57e388ecd80b",
+                         "clinic_id":  "7797c3f9-9efd-4723-a0ad-00537d765aca",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_follow_ups",
+        "rows":  [
+                     {
+                         "id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "journey_id":  null,
+                         "crm_action_id":  null,
+                         "owner_user_id":  null,
+                         "appointment_id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c"
+                     },
+                     {
+                         "id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "journey_id":  null,
+                         "crm_action_id":  null,
+                         "owner_user_id":  null,
+                         "appointment_id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_allergies",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_conditions",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_documents",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_encounters",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_events",
+        "rows":  [
+                     {
+                         "id":  "9c977b55-0cf1-4f91-bc33-f0f27c69deb3",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "recorded_by":  "37924eb6-15d5-446f-8532-2c2338b98f21"
+                     },
+                     {
+                         "id":  "01b69167-c86a-4212-890d-c71b5cb00066",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "recorded_by":  "37924eb6-15d5-446f-8532-2c2338b98f21"
+                     },
+                     {
+                         "id":  "02a4d0ac-6e82-4b79-90f3-8bd9116826cf",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "recorded_by":  "37924eb6-15d5-446f-8532-2c2338b98f21"
+                     },
+                     {
+                         "id":  "0d6b0be0-3349-41f8-9c05-db59c2399f1c",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "recorded_by":  "0104f30f-903a-476c-ae58-cfad0d445ab0"
+                     },
+                     {
+                         "id":  "a1ba5e65-5562-40c0-98bf-ffa39d252b0c",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "recorded_by":  "0104f30f-903a-476c-ae58-cfad0d445ab0"
+                     },
+                     {
+                         "id":  "52d3d3bb-4cf5-4dff-a652-4c858d75f8ed",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "recorded_by":  "0104f30f-903a-476c-ae58-cfad0d445ab0"
+                     },
+                     {
+                         "id":  "340efd91-b0dc-4a2f-a687-6b039ade0866",
+                         "person_id":  "6de44e4b-fd87-4674-9645-fa9938ad18b0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "recorded_by":  "37924eb6-15d5-446f-8532-2c2338b98f21"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_ingests",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_medications",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_observations",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_health_procedures",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_journey_communications",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_journey_steps",
+        "rows":  [
+                     {
+                         "id":  "4f516c23-027f-42a4-baac-ebcb73b247d8",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "journey_id":  "b0e952ef-3676-4a56-bbde-09ecf8bab524",
+                         "owner_user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_journeys",
+        "rows":  [
+                     {
+                         "id":  "b0e952ef-3676-4a56-bbde-09ecf8bab524",
+                         "need_id":  null,
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "service_id":  null,
+                         "owner_user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "conversation_id":  "86c0347c-8010-40e0-b54e-be644b457f46"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_needs",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_operational_commands",
+        "rows":  [
+                     {
+                         "actor_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "command_key":  "gate4-20260927:provision"
+                     },
+                     {
+                         "actor_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "command_key":  "gate4-20260927:service"
+                     },
+                     {
+                         "actor_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "command_key":  "gate4-20260927:entry"
+                     },
+                     {
+                         "actor_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "command_key":  "gate4-20260927:care-consent"
+                     },
+                     {
+                         "actor_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "command_key":  "gate4-20260927:resume-care-consent"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_organisations",
+        "rows":  [
+                     {
+                         "id":  "4e27d2d3-dc55-43d1-ab84-0c17a1b8f208",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_outcomes",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_person_accounts",
+        "rows":  [
+                     {
+                         "id":  "292121f1-d3e4-4995-911b-5f63ed683e83",
+                         "person_id":  "6de44e4b-fd87-4674-9645-fa9938ad18b0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "f1f9378a-75fd-46c5-a9e6-ca702bd79977",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_person_authorizations",
+        "rows":  [
+                     {
+                         "id":  "4f8fccde-4b77-4bf2-b6b7-e92b1327aa73",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "9fd51449-8b0a-4296-a159-587dae34b978",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_persons",
+        "rows":  [
+                     {
+                         "id":  "6de44e4b-fd87-4674-9645-fa9938ad18b0"
+                     },
+                     {
+                         "id":  "0104f30f-903a-476c-ae58-cfad0d445ab0"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_provider_clinics",
+        "rows":  [
+                     {
+                         "clinic_id":  "7797c3f9-9efd-4723-a0ad-00537d765aca",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "provider_id":  "a6d8da7a-0f30-4ffd-9c18-f665b25392d7"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_provider_handoffs",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_providers",
+        "rows":  [
+                     {
+                         "id":  "a6d8da7a-0f30-4ffd-9c18-f665b25392d7",
+                         "user_id":  "37924eb6-15d5-446f-8532-2c2338b98f21",
+                         "person_id":  "6de44e4b-fd87-4674-9645-fa9938ad18b0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_services",
+        "rows":  [
+                     {
+                         "id":  "9fa1ec73-14e0-448c-b925-e73559ae00f2",
+                         "clinic_id":  "7797c3f9-9efd-4723-a0ad-00537d765aca",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "provider_id":  "a6d8da7a-0f30-4ffd-9c18-f665b25392d7"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_staff_roles",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_trial_entitlements",
+        "rows":  [
+                     {
+                         "id":  "80c4ad54-7adc-458f-a622-10a476f5cb91",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_value_events",
+        "rows":  [
+
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_wacrm_contact_mappings",
+        "rows":  [
+                     {
+                         "id":  "69ddaa69-24a0-4c2e-b7d1-656104d0445a",
+                         "person_id":  "6de44e4b-fd87-4674-9645-fa9938ad18b0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "wacrm_contact_id":  "15fd89ee-ecdc-4754-af74-7180e0e4fa0a",
+                         "whatsapp_identity_id":  "996b4e9d-cc34-4b44-9d0b-1d540c4009bb"
+                     },
+                     {
+                         "id":  "4e35f64e-083a-4c10-8e24-0bacd54e02e7",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f",
+                         "wacrm_contact_id":  "98cb5930-5d48-4046-974e-07ac01812102",
+                         "whatsapp_identity_id":  "28923cdb-157e-4abe-8767-a8f9a4529987"
+                     }
+                 ]
+    },
+    {
+        "table_name":  "whatsmedi_whatsapp_identities",
+        "rows":  [
+                     {
+                         "id":  "996b4e9d-cc34-4b44-9d0b-1d540c4009bb",
+                         "person_id":  "6de44e4b-fd87-4674-9645-fa9938ad18b0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     },
+                     {
+                         "id":  "28923cdb-157e-4abe-8767-a8f9a4529987",
+                         "person_id":  "0104f30f-903a-476c-ae58-cfad0d445ab0",
+                         "account_id":  "872c3961-9ea5-4f28-b9a6-21e52965218f"
+                     }
+                 ]
+    }
+]

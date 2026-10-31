@@ -1,0 +1,168 @@
+import {
+  isAccountAuthorization,
+  type AccountAuthorization,
+} from '../operations/account-authorization'
+import type { PersonId } from '../identity/types'
+import type { HealthContextPurpose } from '../health-context/types'
+import { deriveNextActions } from './next-action'
+import { orderTimeline } from './order'
+import type { HealthOSRepository } from './repository'
+import type { HealthOSCommand, HealthOSConsent, HealthOSState } from './types'
+
+export class HealthOSError extends Error {
+  constructor(
+    message: string,
+    readonly code: string
+  ) {
+    super(message)
+    this.name = 'HealthOSError'
+  }
+}
+
+function requireActor(actor: AccountAuthorization) {
+  if (!isAccountAuthorization(actor))
+    throw new HealthOSError('Application authorization required', '42501')
+  return actor
+}
+
+function consentActive(consent: HealthOSConsent, now: string) {
+  return (
+    consent.status === 'active' &&
+    (consent.expiresAt == null || consent.expiresAt > now)
+  )
+}
+
+export class HealthOSService {
+  constructor(private readonly records: HealthOSRepository) {}
+
+  async reconstruct(
+    actor: AccountAuthorization,
+    personId: PersonId,
+    purpose: HealthContextPurpose,
+    now = new Date().toISOString()
+  ): Promise<HealthOSState> {
+    const authorization = requireActor(actor)
+    const boundary = await this.records.boundary(
+      authorization.accountId,
+      personId
+    )
+    this.requireReadable(boundary, authorization, personId, purpose, now)
+    return this.assemble(authorization.accountId, personId, boundary, now)
+  }
+
+  async record(
+    actor: AccountAuthorization,
+    command: HealthOSCommand,
+    now = command.timestamp
+  ): Promise<{ eventId: string; replayed: boolean; state: HealthOSState }> {
+    const authorization = requireActor(actor)
+    if (authorization.role === 'viewer')
+      throw new HealthOSError('Insufficient role', '42501')
+    const boundary = await this.records.boundary(
+      authorization.accountId,
+      command.personId
+    )
+    this.requireReadable(
+      boundary,
+      authorization,
+      command.personId,
+      command.purpose,
+      now
+    )
+    const prior = await this.records.findIngest(
+      authorization.accountId,
+      command.personId,
+      command.ingestKey
+    )
+    if (prior) {
+      return {
+        eventId: prior.eventId,
+        replayed: true,
+        state: await this.assemble(
+          authorization.accountId,
+          command.personId,
+          boundary,
+          now
+        ),
+      }
+    }
+    const event = await this.records.commit(
+      authorization.accountId,
+      authorization.userId,
+      command
+    )
+    return {
+      eventId: event.eventId,
+      replayed: false,
+      state: await this.assemble(
+        authorization.accountId,
+        command.personId,
+        boundary,
+        now
+      ),
+    }
+  }
+
+  private requireReadable(
+    boundary: Awaited<ReturnType<HealthOSRepository['boundary']>>,
+    actor: AccountAuthorization,
+    personId: PersonId,
+    purpose: HealthContextPurpose,
+    now: string
+  ) {
+    if (boundary.membership !== 'active' || boundary.person?.id !== personId)
+      throw new HealthOSError('Person outside account', '42501')
+    const granted = boundary.consent.some(
+      (consent) =>
+        consent.actorType === 'provider' &&
+        consent.actorId === actor.userId &&
+        consent.purpose === purpose &&
+        consentActive(consent, now)
+    )
+    if (!granted) throw new HealthOSError('Active purpose consent required', '42501')
+  }
+
+  private async assemble(
+    accountId: string,
+    personId: PersonId,
+    boundary: Awaited<ReturnType<HealthOSRepository['boundary']>>,
+    now: string
+  ): Promise<HealthOSState> {
+    const body = await this.records.body(accountId, personId)
+    const timeline = orderTimeline(body.timeline)
+    const journeys = body.journeys
+    const partial = {
+      followUps: body.followUps,
+      appointments: body.appointments,
+      reports: body.reports,
+      tasks: body.tasks,
+      journeys,
+    }
+    return {
+      person: boundary.person!,
+      familyCaregiver: boundary.consent
+        .filter((consent) => consent.actorType === 'caregiver')
+        .map((consent) => ({
+          actorId: consent.actorId,
+          relationship: consent.relationship,
+          purpose: consent.purpose,
+          status: consent.status,
+        })),
+      consent: boundary.consent,
+      conditions: body.conditions,
+      medications: body.medications,
+      allergies: body.allergies,
+      observations: body.observations,
+      reports: body.reports,
+      encounters: body.encounters,
+      appointments: body.appointments,
+      carePlans: journeys.filter((journey) => journey.state !== 'CLOSED'),
+      journeys,
+      tasks: body.tasks,
+      followUps: body.followUps,
+      outcomes: body.outcomes,
+      timeline,
+      nextActions: deriveNextActions(partial, now),
+    }
+  }
+}

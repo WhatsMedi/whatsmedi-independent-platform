@@ -1,0 +1,13 @@
+[
+  {"stage":"Discover","action":"Choose your provider category and understand the service offering.","result":"Relevant provider solution"},
+  {"stage":"Register","action":"Create an authenticated account and organisation through web or supported WhatsApp entry.","result":"Provider account and organisation"},
+  {"stage":"Verify","action":"Submit category-specific credentials for independent review.","result":"Approved scope and activation eligibility"},
+  {"stage":"Set up","action":"Configure services, prices, locations, availability, team, permissions and payment arrangements.","result":"Prepared provider workspace"},
+  {"stage":"Activate","action":"Complete readiness checks and publish only approved services.","result":"Own branded WhatsMedi Space, QR code and request links where enabled"},
+  {"stage":"Receive requests","action":"Receive traceable enquiries, appointments, orders or service requests with relevant consent in CareDesk/WACRM.","result":"Request with a responsible provider and visible status"},
+  {"stage":"Review and confirm","action":"Check suitability, requirements and capacity; confirm scope, timing, preparation, price and responsibility.","result":"Accepted service or an appropriate alternative or referral"},
+  {"stage":"Assign and deliver","action":"Assign authorised staff and execute the category-specific service with required professional approvals.","result":"Documented service completion"},
+  {"stage":"Close and reconcile","action":"Release authorised completion evidence, reconcile applicable payments and resolve outstanding issues.","result":"Reconciled service record with evidence of closure"},
+  {"stage":"Follow up","action":"Verify fulfilment and unresolved needs; agree consented aftercare, reminders and appropriate next actions.","result":"Continuity, outcome tracking and authorised record updates"},
+  {"stage":"Grow","action":"Review performance, improve operations and build consented CareNetwork and CareCircle relationships.","result":"Sustainable provider business"}
+]

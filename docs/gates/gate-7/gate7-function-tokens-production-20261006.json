@@ -1,0 +1,191 @@
+﻿[
+    {
+        "proname":  "claim_whatsmedi_action",
+        "trimmed_body_hash":  "2e8ec3522e8efbc5c4a4d8adb2a5780a",
+        "token_hash":  "5f00ace7bf36c6c8215afc46bdb318bb",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    },
+    {
+        "proname":  "create_whatsmedi_action_appointment",
+        "trimmed_body_hash":  "f05707906d6d500179a4dd22ec2c3191",
+        "token_hash":  "387086a8d95a254fbee6885a70ccce23",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    },
+    {
+        "proname":  "finish_whatsmedi_action",
+        "trimmed_body_hash":  "deecf1773179be94bc3ee36f8d17585f",
+        "token_hash":  "5c299174c3b272c57f379beac2953c04",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    },
+    {
+        "proname":  "handle_new_user",
+        "trimmed_body_hash":  "cb9213df514aacd0bc98c607ded9503d",
+        "token_hash":  "bd7b5a9b1950c283df5f7addde3befa0",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "PUBLIC",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "anon",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "authenticated",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    },
+    {
+        "proname":  "is_account_member",
+        "trimmed_body_hash":  "18ae41187004b1e07e02d3165f31cd3d",
+        "token_hash":  "871fb593745f4ab3383f296d539ff6c3",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "PUBLIC",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "anon",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "authenticated",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    },
+    {
+        "proname":  "whatsmedi_attribute_event",
+        "trimmed_body_hash":  "d00f5d388f74914a2a93eee3a35da1df",
+        "token_hash":  "119a2bf68f22ca9147a76f5e7a6ac7a4",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    },
+    {
+        "proname":  "whatsmedi_healthos_set_updated_at",
+        "trimmed_body_hash":  "63f817fe5313cf9fb2e4cc9ca1658c6f",
+        "token_hash":  "e92c8e7872e0c2b35969655ea44264f5",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "PUBLIC",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "anon",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "authenticated",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    },
+    {
+        "proname":  "whatsmedi_operate",
+        "trimmed_body_hash":  "4e12573bf97e4e88e08f009e02a2a578",
+        "token_hash":  "5e6ded82dec3d7ec2a5c34066461f201",
+        "contains_dollar_literal":  false,
+        "acl":  [
+                    {
+                        "grantee":  "postgres",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    },
+                    {
+                        "grantee":  "service_role",
+                        "grantable":  false,
+                        "privilege":  "EXECUTE"
+                    }
+                ]
+    }
+]

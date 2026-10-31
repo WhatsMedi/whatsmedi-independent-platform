@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-10-06T12:41:06.4870717Z",
+  "project": "tyaittqixrzufrqbppqb",
+  "commit": "471c76f0161c5d0afc83811c7f1a61c59baac2e0",
+  "units": [
+    "20260926123000",
+    "20260926140000",
+    "20261006120000"
+  ],
+  "historyVersions": [
+    "20260926090000",
+    "20260926120000",
+    "20260926121000",
+    "20260926122000",
+    "20260926123000",
+    "20260926140000",
+    "20261006120000"
+  ],
+  "status": "COMMITTED_RESPONSE_RECEIVED",
+  "productionTransactions": 1,
+  "applicationDataWrites": 0,
+  "backup": "WAIVED_WITH_ACCEPTED_RISK"
+}

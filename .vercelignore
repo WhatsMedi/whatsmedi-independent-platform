@@ -1,0 +1,14 @@
+# Independent platform deployment boundary.
+# Historical WACRM sources and offline harnesses remain in the extracted
+# workspace for provenance, but are never uploaded or executed by Vercel.
+apps/master-website/
+mcp-server/
+docs/
+scripts/gate7/
+scripts/gate7-redis-multi-process.mjs
+scripts/gate7-redis-multi-process.ps1
+.testing-evidence/
+.next*/
+node_modules/
+.env*
+.whatsmedi-private-workspace.json

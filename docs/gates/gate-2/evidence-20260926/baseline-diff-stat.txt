@@ -1,0 +1,18 @@
+ next.config.ts                                     |  13 ++
+ package-lock.json                                  |  17 +-
+ package.json                                       |   1 +
+ src/app/api/whatsapp/webhook/route.test.ts         |  13 +-
+ src/components/contacts/contact-detail-view.tsx    |  51 ++++--
+ src/whatsmedi/agent-runtime/agents/appointment.ts  |   4 +-
+ .../agent-runtime/whatsapp-health-adapter.test.ts  |  51 ++++--
+ .../agent-runtime/whatsapp-health-adapter.ts       |  80 +++++++-
+ src/whatsmedi/identity/repository.ts               |  20 +-
+ src/whatsmedi/identity/supabase-repository.ts      |  23 ++-
+ src/whatsmedi/medcaregpt/action-execution.test.ts  | 204 ++++++++++++++-------
+ src/whatsmedi/medcaregpt/action-execution.ts       | 116 +++++++-----
+ .../medcaregpt/action-orchestrator.test.ts         | 152 +++++++++------
+ src/whatsmedi/medcaregpt/action-orchestrator.ts    |  35 ++--
+ .../medcaregpt/healthcare-action-handlers.test.ts  |  22 ++-
+ .../medcaregpt/healthcare-action-handlers.ts       |  27 ++-
+ vitest.config.ts                                   |  44 +++--
+ 17 files changed, 611 insertions(+), 262 deletions(-)

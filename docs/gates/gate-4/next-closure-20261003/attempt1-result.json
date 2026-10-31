@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "phase": "downstream-failure",
+  "checks": [
+    "Next composed action completes authoritative pending CRM request",
+    "persisted Next candidate binds context, patient intent and action outcome",
+    "outcome updates longitudinal state and reenters Next without execution",
+    "Next replay returns the exact persisted outcome",
+    "revoked authorization blocks composed Next execution",
+    "denied Next path creates no execution claim or successful CRM graph",
+    "ineligible provider service blocks Next path",
+    "actual downstream eligibility loss propagates failed result",
+    "downstream failure leaves no whatsmedi_appointments",
+    "downstream failure leaves no whatsmedi_crm_actions",
+    "downstream failure leaves no whatsmedi_follow_ups",
+    "failure timeline records failure without provider confirmation",
+    "terminal failed replay never retries provider write"
+  ],
+  "priorChecksPreserved": 59,
+  "cleanupPending": true,
+  "providerBoundary": "CONTROLLED-SYNTHETIC",
+  "downstreamBarrier": "Real committed service deactivation between unmodified context and adapter RPC responses"
+}

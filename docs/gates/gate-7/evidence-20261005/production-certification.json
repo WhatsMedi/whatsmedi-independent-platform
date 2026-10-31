@@ -1,0 +1,97 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05",
+  "evidenceType": "Production deployment and runtime checks",
+  "source": {
+    "repository": "WhatsMediHQ/wacrm",
+    "branch": "medcaregpt-platform-20260922",
+    "previousCertifiedCommit": "31d3bd4d6ead3c7c2b4036beddd74af93a2141ac",
+    "deployedCommit": "1e14ac27caece697edd692f887349c18238ffd7c",
+    "remoteBranchHeadMatchesDeployedCommit": true,
+    "localWorkingTreeHadUnrelatedChanges": true,
+    "railwaySource": "GitHub; no local working tree uploaded"
+  },
+  "railway": {
+    "cliVersion": "5.63.1",
+    "authentication": "PASS",
+    "project": "nurturing-vibrancy",
+    "environment": "production",
+    "service": "wacrm",
+    "serviceLink": "PASS",
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "/Dockerfile",
+    "productionDomain": "wacrm-production-4ab2.up.railway.app",
+    "domainState": "ACTIVE",
+    "targetPort": 8080,
+    "secretValuesRecorded": false
+  },
+  "buildInputRootCause": {
+    "cause": "The Railway variable names existed, but NEXT_PUBLIC_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY were empty in the effective production environment. Presence-only checks missed this.",
+    "correction": "Populated the existing values from the local ignored environment after verifying its Supabase URL matched production; values sent over stdin and never printed.",
+    "verification": "railway run checks reported both variables and all other required production variables NONEMPTY; no values recorded."
+  },
+  "runtimeConfigurationRootCause": {
+    "cause": "REDIS_URL used redis://redis.railway.internal. The production validator allowed plaintext Redis only for localhost and redis, so startup/readiness failed despite the private Railway endpoint being available.",
+    "correction": "Allow redis:// only for the exact private Railway hostname redis.railway.internal; public hosts still require rediss://.",
+    "focusedTests": "9/9 PASS",
+    "typecheck": "PASS"
+  },
+  "codeChanges": [
+    "src/lib/runtime-config.ts",
+    "src/lib/runtime-config.test.ts",
+    "src/app/api/health/route.ts",
+    "src/app/api/health/route.test.ts"
+  ],
+  "deployments": [
+    {
+      "id": "9ebd0d99-354b-4a8a-b9d8-a93772919649",
+      "commit": "31d3bd4d6ead3c7c2b4036beddd74af93a2141ac",
+      "status": "SUCCESS",
+      "note": "Build passed after populating the anon key; runtime readiness then identified empty service-role key and rejected private Redis scheme."
+    },
+    {
+      "id": "67ed420a-89a0-4822-9b33-60a17339a58c",
+      "commit": "ff880934c9a8ad8c463bc105c5b95c8329308b7f",
+      "status": "SUCCESS",
+      "note": "Private Railway Redis scheme validator correction deployed."
+    },
+    {
+      "id": "2d679c4f-ff51-47a0-a2df-5fdab0288a50",
+      "commit": "1e14ac27caece697edd692f887349c18238ffd7c",
+      "status": "SUCCESS",
+      "note": "Includes database-backed readiness query and verified Redis readiness."
+    }
+  ],
+  "productionChecks": {
+    "build": "PASS",
+    "runtimeStart": "PASS; Next.js 16.3.5 listening on 0.0.0.0:8080; Ready in 0ms",
+    "https": "PASS; TLS verification result 0; root redirect resolves to HTTP 200",
+    "healthReadiness": "PASS; GET /api/health returned status ok and HTTP 200",
+    "supabasePostgresql": "PASS; app runtime performed authenticated GET /rest/v1/accounts?select=id&limit=0 and reported database ok; no rows/data returned",
+    "redis": "PASS; app runtime Redis client PING succeeded and reported redis ok",
+    "restartRecovery": "PASS; Railway restarted deployment 2d679c4f-ff51-47a0-a2df-5fdab0288a50; container became ready and post-restart health, database, Redis and HTTPS root checks passed",
+    "startupSchemaMutation": "No Railway pre-deploy command is configured; the Docker image starts node server.js. No migration was run during certification.",
+    "migrationHistoryConsistency": "UNPROVEN; Supabase CLI is unavailable in this execution context and no remote migration-history query was performed."
+  },
+  "encryptionKeyAssessment": {
+    "rotation": "NOT SAFE YET",
+    "dataEncryptedWithKey": [
+      "whatsapp_config.access_token",
+      "whatsapp_config.verify_token",
+      "ai_configs.api_key",
+      "ai_configs.embeddings_api_key",
+      "webhooks.secret"
+    ],
+    "formats": "AES-256-GCM current format; AES-256-CBC legacy ciphertext is also read by decrypt().",
+    "reason": "The current implementation reads one ENCRYPTION_KEY and has no dual-key fallback or tested bulk re-encryption path. Replacing the key now would make existing ciphertext unreadable.",
+    "safeProcedureRequired": "Deploy dual-key decryption with new-key writes; dry-run all listed non-null ciphertexts; re-encrypt with optimistic compare-and-update; verify every row decrypts with only the new key; then remove the old key. No key rotation or database ciphertext modification was performed.",
+    "secretValuesRecorded": false
+  },
+  "gate7": "OPEN",
+  "gate8": "NOT_STARTED",
+  "remainingUnproven": [
+    "ENCRYPTION_KEY exposure impact and data-preserving rotation",
+    "Remote migration-history consistency",
+    "Multi-instance live shared Redis rate-limit behavior"
+  ]
+}

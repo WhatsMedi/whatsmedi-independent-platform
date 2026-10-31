@@ -1,0 +1,14 @@
+{
+  "scope": "LOCAL_REAL_AUTH_POSTGREST_BROWSER",
+  "productionWrites": 0,
+  "transport": "MOCKED",
+  "checks": [
+    {
+      "label": "DISTINCT_REAL_AUTH_PROFILE_ACCOUNTS",
+      "status": "PASS"
+    }
+  ],
+  "verdict": "FAIL",
+  "failureType": "AssertionError",
+  "failureStage": "LOCAL_APP_STARTUP"
+}

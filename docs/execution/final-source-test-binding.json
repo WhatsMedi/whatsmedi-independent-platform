@@ -1,0 +1,8 @@
+{
+  "candidateSha": "b25bd7888d6ca51f42a06a4a0ecf35d3765245f2",
+  "applicationTestSourceSha": "ec91d80d86b93e7d60c054507e9403da5e842eb8",
+  "nativeHarnessTestSourceSha": "3dda20155130f065dbdba176c7df532a9c202445",
+  "applicationIdentical": true,
+  "nativeHarnessIdentical": true,
+  "onlyPostNativeChange": "Credential diagnostic converted from CommonJS require to native module imports; lint and marker scan passed"
+}

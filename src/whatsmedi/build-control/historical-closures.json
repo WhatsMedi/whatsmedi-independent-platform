@@ -1,0 +1,14 @@
+[
+  {
+    "file": "docs/gates/gate-1/evidence-20260926/CLOSURE-REPORT.md",
+    "sha256": "412fccfb38cfb688a28253d891de2ddf86a4f7febe957e913b125ba12ea4767c",
+    "gate": 1,
+    "date": "2026-09-26"
+  },
+  {
+    "file": "docs/gates/gate-2/evidence-20260926/GATE-2-CLOSURE-REPORT.md",
+    "sha256": "398a3330d25cb2aa76f9c7efe5d1675c8576b7a60b5748578bb552ce0a183582",
+    "gate": 2,
+    "date": "2026-09-26"
+  }
+]

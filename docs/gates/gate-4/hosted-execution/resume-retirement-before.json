@@ -1,0 +1,29 @@
+{
+  "verification": {
+    "actors": [
+      {
+        "id": "37924eb6-15d5-446f-8532-2c2338b98f21",
+        "role": "viewer",
+        "banned": true,
+        "sessions": 0,
+        "run_owned": true,
+        "refresh_tokens": 0
+      },
+      {
+        "id": "5bed9bf2-a503-4820-ba8c-82172b7dda45",
+        "role": "viewer",
+        "banned": true,
+        "sessions": 0,
+        "run_owned": true,
+        "refresh_tokens": 0
+      }
+    ],
+    "config": 0,
+    "events": 5,
+    "messages": 0,
+    "active_consents": 0,
+    "active_services": 0,
+    "active_providers": 0,
+    "terminal_executions": 2
+  }
+}

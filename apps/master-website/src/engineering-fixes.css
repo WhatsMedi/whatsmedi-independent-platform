@@ -1,0 +1,2 @@
+/* Shared legacy page accessibility and overflow corrections. */
+*{box-sizing:border-box}img{max-width:100%;height:auto}main{overflow-wrap:anywhere}input,select,textarea{max-width:100%}:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #0875ae;outline-offset:3px}main table{width:100%;border-collapse:collapse}main th,main td{padding:12px;text-align:left;vertical-align:top}main .split,main .cards{min-width:0}@media(max-width:720px){main .split,main .cards{grid-template-columns:1fr!important}main{padding-left:20px;padding-right:20px}}

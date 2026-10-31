@@ -1,0 +1,74 @@
+{
+  "gate": 7,
+  "capturedAt": "2026-10-05",
+  "status": "UNPROVEN_CURRENT_READBACK; KNOWN_HISTORY_SCHEMA_DRIFT",
+  "repository": {
+    "branch": "medcaregpt-platform-20260922",
+    "head": "1e14ac27caece697edd692f887349c18238ffd7c",
+    "migrationSqlFilesTrackedAtHead": 48,
+    "migrationSqlFilesInWorkingTree": 59,
+    "migrationFilesUntrackedAtHead": 11,
+    "untrackedMigrationVersions": [
+      "048",
+      "20260924231049",
+      "20260926090000",
+      "20260926120000",
+      "20260926121000",
+      "20260926122000",
+      "20260926123000",
+      "20260926140000",
+      "20260927090000",
+      "20260927110000",
+      "20261003120000"
+    ]
+  },
+  "latestHistoricalProductionLedgerEvidence": {
+    "path": "docs/gates/gate-5/migration-verification.json",
+    "capturedAt": "2026-10-03T12:37:34Z",
+    "historyCount": 53,
+    "latestVersion": "20261003120000",
+    "predecessorPreserved": true
+  },
+  "knownUnrecordedVersionsFromHostedPreflight": [
+    {
+      "version": "20260926090000",
+      "knownSchemaState": "Predecessor action-execution objects were present in subsequent hosted certification; exact current catalog read-back not obtained in this run."
+    },
+    {
+      "version": "20260926120000",
+      "knownSchemaState": "APPLIED and verified by Gate 2; deliberately not registered in schema_migrations. Do not replay."
+    },
+    {
+      "version": "20260926121000",
+      "knownSchemaState": "APPLIED and verified by Gate 2; deliberately not registered in schema_migrations. Do not replay."
+    },
+    {
+      "version": "20260926122000",
+      "knownSchemaState": "APPLIED and verified by Gate 2; deliberately not registered in schema_migrations. Do not replay."
+    },
+    {
+      "version": "20260926123000",
+      "knownSchemaState": "Absent in the 2026-09-27 live catalog and not registered; preserve that state unless a separately authorized forward migration is prepared."
+    },
+    {
+      "version": "20260926140000",
+      "knownSchemaState": "Absent in the 2026-09-27 live catalog and not registered; preserve that state unless a separately authorized forward migration is prepared."
+    }
+  ],
+  "currentReadOnlyReadback": {
+    "path": "docs/gates/gate-7/evidence-20261005-final-blockers/migration-readonly-query.sql",
+    "method": "existing SELECT-only Supabase Management API helper using the existing Credential Manager entry; no login/bootstrap attempted",
+    "result": "HTTP 400, including for a minimal SELECT query; no database mutation occurred",
+    "ledgerResultFileCreated": false
+  },
+  "duplicates": "Not freshly verified because current production ledger query was rejected.",
+  "outOfOrder": "Not freshly verified because current production ledger query was rejected.",
+  "schemaDrift": "Known unregistered applied migrations remain a history/schema mismatch; latest catalog verification is historical, not a current 2026-10-05 read-back.",
+  "safety": {
+    "migrationReplay": false,
+    "historyMutation": false,
+    "schemaMutation": false,
+    "dbPush": false
+  },
+  "gateStatus": "OPEN"
+}

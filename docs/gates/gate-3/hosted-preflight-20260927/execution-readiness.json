@@ -1,0 +1,30 @@
+{
+  "inspected_at": "2026-09-27 07:19:47.285083+00",
+  "effective_user": "supabase_read_only_user",
+  "read_only": "on",
+  "gate3_ledger": null,
+  "gate3_history_rows": 0,
+  "journey_rows": 0,
+  "step_rows": 0,
+  "gate3_tagged_event_rows": 0,
+  "documented_synthetic_actors": [
+    {
+      "actor_id": "319b8507-e61e-4133-8471-3cda47344f3c",
+      "account_id": "7a24de39-8fcf-4bd2-82ab-22e677a0db38",
+      "matching_account_exists": false,
+      "matching_profile_exists": false
+    },
+    {
+      "actor_id": "9b56d3b9-f1bf-429a-b415-a0ffcd64b78e",
+      "account_id": "73f22f7e-01b4-457f-a1cb-4de1483629dc",
+      "matching_account_exists": false,
+      "matching_profile_exists": false
+    },
+    {
+      "actor_id": "f943023b-92ce-4907-a9f3-596021ec78b7",
+      "account_id": "dd786ade-3d5e-466d-acd6-1704b8bfda9b",
+      "matching_account_exists": false,
+      "matching_profile_exists": false
+    }
+  ]
+}

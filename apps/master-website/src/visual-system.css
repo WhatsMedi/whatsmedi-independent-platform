@@ -1,0 +1,22 @@
+:root{--wm-ui-font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--wm-ui-ink:#0b1f42;--wm-ui-paper:#fffdf9;--wm-ui-muted:#52655b;--wm-ui-focus:#075e54;--wm-ui-border:#6c897e;--wm-ui-radius:12px;--wm-ui-space:16px}
+#wmfix-site-nav .wmfix-brand:not([data-official-brand]),#wm-footer2026 .wf-logo:not([data-official-brand]),main :is(.bridge-mark,.saathi-icon,.sim-logo):not([data-official-brand]){visibility:hidden}
+html[data-theme="dark"]{--wm-ui-ink:#f5f8ff;--wm-ui-paper:#0b141a;--wm-ui-muted:#aebbb7;--wm-ui-focus:#89efaf}
+body,main,main :is(h1,h2,:is(h3,h2.wm-former-h3),h4,p,small,label,input,select,textarea,button,.btn){font-family:var(--wm-ui-font)!important}
+main :is(input,select,textarea){border-color:var(--wm-ui-border)!important;border-radius:var(--wm-ui-radius)}
+main :is(input,textarea)::placeholder{color:var(--wm-ui-muted)!important;opacity:1}
+main :is(button,input,select,textarea):disabled,main [aria-disabled="true"]{opacity:1;cursor:not-allowed}
+main .disabled,main .disabled-btn{opacity:1!important;cursor:not-allowed;border-style:dashed}
+body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--wm-ui-focus)!important;outline-offset:3px!important}
+main :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #f5f8ff!important;outline-offset:2px!important;box-shadow:0 0 0 5px #0b1f42!important}
+html body main .wm-readable-dark,html body :is([role="alert"],[role="status"],[role="dialog"],.toast,.modal) .wm-readable-dark{color:#0b1f42!important;-webkit-text-fill-color:#0b1f42!important}
+html body main .wm-readable-light,html body :is([role="alert"],[role="status"],[role="dialog"],.toast,.modal) .wm-readable-light{color:#f5f8ff!important;-webkit-text-fill-color:#f5f8ff!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main *,#wmfix-site-nav *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Shared component rules replace unavailable legacy CSS dependencies.
+   They reuse the existing shell palette and card/container conventions. */
+main :is(.autonomy-grid,.score-grid,.roadmap-cards){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px}
+main :is(.autonomy-grid,.score-grid,.roadmap-cards)>article{padding:24px;border:1px solid var(--wm-ui-border);border-radius:18px;background:var(--wm-ui-paper);color:var(--wm-ui-ink)}
+main :is(.store-hero,.store-content){max-width:1240px;margin:0 auto;padding:32px 24px}
+main .store-content{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:24px}
+main :is(.store-actions,.store-metrics,.capability-row){display:flex;gap:12px;flex-wrap:wrap}
+main .store-info{padding:24px 0}
+@media(max-width:768px){main .store-content{grid-template-columns:minmax(0,1fr)}}

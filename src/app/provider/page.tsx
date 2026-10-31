@@ -1,0 +1,62 @@
+import { requireAuthorizedProvider } from '@/whatsmedi/provider-experience/page-auth';
+import {
+  resolveProviderExperience,
+  valueLedger,
+} from '@/whatsmedi/provider-experience/service';
+import { composeDashboard } from '@/whatsmedi/provider-experience/composer';
+import { ProviderDashboard } from './dashboard-view';
+import { ProviderOnboarding } from './onboarding';
+import { ProviderCredentialManager } from './credential-manager';
+import { CareCircleManager } from './carecircle-manager';
+import { CareEpisodeDemo } from './care-episode-demo';
+import { OperationalError } from '@/whatsmedi/operations/service';
+import { publicProviderEntryFromValues } from '@/whatsmedi/provider-experience/public-provider-entry';
+export default async function ProviderPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string; providerType?: string; source?: string }>;
+}) {
+  const { db, authorization } = await requireAuthorizedProvider();
+  const careEpisodeDemoEnabled =
+    process.env.NODE_ENV !== 'production' &&
+    process.env.WHATSMEDI_ENABLE_CARE_EPISODE_DEMO === 'true';
+  const query = await searchParams;
+  const publicEntry = publicProviderEntryFromValues(query);
+  let context: Awaited<ReturnType<typeof resolveProviderExperience>> | null = null;
+  let ledger: Awaited<ReturnType<typeof valueLedger>> | null = null;
+  let showOnboarding = false;
+  try {
+    context = await resolveProviderExperience(db, authorization);
+    ledger = context.permissions.includes('value:read')
+      ? await valueLedger(db, authorization, query.period ?? '7d')
+      : null;
+  } catch (error) {
+    if (
+      error instanceof OperationalError &&
+      error.message === 'workspace_not_provisioned' &&
+      authorization.role === 'owner'
+    )
+      showOnboarding = true;
+  }
+  return (
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="mx-auto max-w-6xl space-y-6 px-5 py-8">
+        {context ? (
+          <>
+            <ProviderDashboard context={context} dashboard={composeDashboard(context, ledger)} />
+            <ProviderCredentialManager />
+            <CareCircleManager />
+            {careEpisodeDemoEnabled ? <CareEpisodeDemo /> : null}
+          </>
+        ) : showOnboarding ? (
+          <ProviderOnboarding initialProviderType={publicEntry?.providerType} />
+        ) : (
+          <p role="alert" className="rounded-xl border bg-white p-6">
+            This workspace is unavailable for your current membership. Contact
+            your account owner.
+          </p>
+        )}
+      </div>
+    </main>
+  );
+}

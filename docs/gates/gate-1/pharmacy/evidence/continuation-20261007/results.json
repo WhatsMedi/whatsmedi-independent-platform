@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-07",
+  "lastGateReached": "G1",
+  "executionStatus": "APPROVAL REQUIRED",
+  "gateStatuses": { "G1": "CLOSED_LOCAL_PERSISTENT_DOMAIN", "G2": "NOT STARTED", "G3": "NOT STARTED", "G4": "NOT STARTED", "G5": "NOT STARTED", "G6": "NOT STARTED", "G7": "NOT STARTED", "G8": "NOT STARTED" },
+  "branch": "medcaregpt-platform-20260922",
+  "head": "909c11762700b05e3824d0d014bf50a2c08fb849",
+  "migration": {
+    "file": "supabase/migrations/20261007170000_whatsmedi_pharmacy_gate1.sql",
+    "sha256": "1a68b7617b6c80935a3eb8e2345a43639d968b9fbbf6f91883b600123f2a3f81",
+    "newTables": 14,
+    "newSequences": 1,
+    "newFunctions": 7,
+    "appliedToFreshLocalFixturesOnly": true,
+    "hostedApplied": false,
+    "existingInstalledMigrationsReplayed": false
+  },
+  "foundationRegression": { "log": "regression-final.log", "filesPassed": 48, "testsPassed": 273, "testsFailed": 0, "testsSkipped": 0, "pharmacyTestsIncluded": 37, "exitCode": 0 },
+  "gate7SafeRegression": { "log": "regression-gate7-safe.log", "filesPassed": 17, "testsPassed": 155, "testsFailed": 0, "testsSkipped": 5, "exitCode": 0 },
+  "priorLocalGatesRegression": { "log": "regression-prior-gates.log", "filesPassed": 4, "testsPassed": 44, "testsFailed": 0, "testsSkipped": 0, "exitCode": 0 },
+  "countsNote": "Suites overlap. Do not sum counts as unique tests. 37 Pharmacy tests = 17 preserved domain + 20 persistent integration tests.",
+  "build": { "log": "build-approved.log", "exitCode": 0, "config": "synthetic Supabase credentials/URL; no production dependency", "initialFailure": "Existing Google Fonts resource unavailable inside sandbox; approved retry passed" },
+  "independentReadBack": { "file": "independent-readback.json", "independentProcess": true, "database": "on-disk PostgreSQL/PGlite", "orders": 2, "completedOrders": 2, "freshReviews": [1,1] },
+  "rls": { "file": "rls-proof.json", "actualDatabaseRole": "authenticated", "bidirectionalForeignRows": 0, "directProtectedWrites": "DENIED", "sameAccountPharmacyIsolation": "PASS", "samePharmacyCustomerPrivacy": "PASS" },
+  "typecheck": { "status": "PASS", "log": "typecheck-verified.log" },
+  "lint": { "status": "PASS", "log": "lint-verified.log" },
+  "format": { "status": "PASS", "log": "format-verified.log" },
+  "proofLimits": [ "Auth user/session transport is a test fixture; no hosted JWT/PostgREST validation", "No physical Rx file upload or signed Storage URL claim", "No browser E2E", "No production workflow data or real healthcare data", "No production deployment or real pilot" ],
+  "approval": { "source": "User execution command Section L", "operation": "Apply the exact reviewed new migration only after read-only current-state/dependency preflight", "target": "Configured hosted production Supabase project tyaittqixrzufrqbppqb", "destructive": false, "productionApplicationDataWritesIncluded": false, "realMessagesIncluded": false },
+  "git": { "preExistingDirtyTreePreserved": true, "staged": false, "committed": false, "pushed": false, "branchChanged": false },
+  "preservedFailures": [ "targeted-initial.log", "targeted-repair-1.log", "targeted-repair-2.log", "targeted-final.log", "build-initial.log", "format-check.log", "format-complete.log" ]
+}

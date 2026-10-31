@@ -1,0 +1,27 @@
+{
+  "readbackContinuation": "PASS",
+  "migration": "VERIFIED_AS_IS",
+  "providerBoundary": "CONTROLLED-SYNTHETIC",
+  "cleanup": "PASS",
+  "newHostedChecks": 15,
+  "typecheckExit": 0,
+  "priorHostedChecksPreserved": 59,
+  "newAttempt1TestResult": "FAIL at read-back status comparison after 13 passed checks; preserved",
+  "focusedTests": 20,
+  "hostedNamedChecks": 74,
+  "buildControl": {
+    "inProgress": 0,
+    "closed": 4,
+    "notStarted": 4
+  },
+  "composedContract": "PASS",
+  "unrelatedTables": 77,
+  "migrationCount": 1,
+  "gate5": "NOT_STARTED",
+  "realHealthcareFulfilment": false,
+  "verifiedAt": "2026-10-03T11:08:47.253Z",
+  "gate4": "CLOSED",
+  "buildExit": 0,
+  "regressionFiles": 149,
+  "regressionTests": 1372
+}

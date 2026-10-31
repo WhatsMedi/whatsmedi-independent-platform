@@ -1,0 +1,12 @@
+{
+  "capturedAt": "2026-09-27T09:09:09.7803176Z",
+  "scope": "Current local sources after expired-consent fixture repair; repaired hosted fixture has NOT been rerun",
+  "hashes": {
+    "supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql": "F848A2AD1572CD1CB0441B3CBD16F057599D64ED9364A5DE176FC818AA305512",
+    "src/whatsmedi/medcaregpt/testing/gate4-hosted.case.ts": "36753F782F36532157B33896749276A1DB129B40BBE928BFC9F97851611E7271",
+    "src/whatsmedi/medcaregpt/testing/gate4-reader.case.ts": "DC30AAA4D576F865D4B3528CF0338108513919D7A93B952A9E8DBB76C6467B33",
+    "src/whatsmedi/medcaregpt/testing/gate4-hosted.config.ts": "D551572E78516E219EB57A2001CC9B0C6B2914E669020F5E8BBF3C14B6A865F2",
+    "src/whatsmedi/build-control/gates.ts": "B0C3C4D5DF7E0306F474F96AFC799CF563DCC5647E4DB55AD20C9C68BB287BA6",
+    "docs/gates/gate-4/apply-authorized-migration.ps1": "060D8919DB7F8C1AF089037C15FDD6F4D0E4D563AD7AACC4DCB5C83446871573"
+  }
+}

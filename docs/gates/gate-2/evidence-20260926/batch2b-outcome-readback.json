@@ -1,0 +1,11 @@
+{
+  "prefix": "gate2-b2b-synth-20260926b",
+  "schemaModified": false,
+  "result": "FAIL",
+  "failure": "A user with this email address has already been registered",
+  "assertions": [],
+  "cleanup": {
+    "errors": [],
+    "outcomeRemains": []
+  }
+}

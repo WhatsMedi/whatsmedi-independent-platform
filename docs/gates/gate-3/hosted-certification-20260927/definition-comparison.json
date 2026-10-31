@@ -1,0 +1,24 @@
+{
+  "functions": [
+    {
+      "name": "whatsmedi_health_os_guard",
+      "bodyMatches": true
+    },
+    {
+      "name": "whatsmedi_health_os_snapshot",
+      "bodyMatches": true
+    },
+    {
+      "name": "whatsmedi_health_os_record",
+      "bodyMatches": true
+    },
+    {
+      "name": "whatsmedi_health_os_immutable_event",
+      "bodyMatches": true
+    }
+  ],
+  "schemaAcknowledged": true,
+  "privilegeVerification": "FAIL",
+  "migrationHistoryRegistered": false,
+  "actorsCreated": 0
+}

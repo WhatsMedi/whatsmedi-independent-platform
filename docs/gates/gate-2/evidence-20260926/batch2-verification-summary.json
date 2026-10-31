@@ -1,0 +1,69 @@
+{
+  "capturedAt": "2026-09-26T10:02:03.168Z",
+  "branch": "medcaregpt-platform-20260922",
+  "head": "84354f8af1c881dc0c7b1ec492088aa836b1834f",
+  "full": {
+    "files": 152,
+    "passedFiles": 149,
+    "passedTests": 1295,
+    "failedTests": 3
+  },
+  "gate1": {
+    "files": 42,
+    "passedFiles": 42,
+    "passedTests": 232,
+    "failedTests": 0
+  },
+  "gate2": {
+    "files": 17,
+    "passedFiles": 14,
+    "passedTests": 72,
+    "failedTests": 3
+  },
+  "failures": [
+    {
+      "file": "src/whatsmedi/operations/live-spines.test.ts",
+      "classification": "Gate 2",
+      "cause": "Live Batch 2 migrations not applied: new RPC unavailable (PGRST202); API correctly fails closed",
+      "tests": [
+        "Gate 2 live Supabase integration — synthetic Auth provider, real routes/DB, mocked external Meta runs both spines, truthful ledger, negative isolation, replay, fresh read-back and cleanup"
+      ]
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-action-production-e2e.test.ts",
+      "classification": "Gate 2",
+      "cause": "Live Batch 2 migrations not applied: new RPC unavailable (PGRST202); API correctly fails closed",
+      "tests": [
+        "Gate 2 authenticated CRM action live persistence creates, independently reads back and cleans up a synthetic action"
+      ]
+    },
+    {
+      "file": "src/whatsmedi/crm/crm-transaction-production-e2e.test.ts",
+      "classification": "Gate 2",
+      "cause": "Live Batch 2 migrations not applied: new RPC unavailable (PGRST202); API correctly fails closed",
+      "tests": [
+        "Gate 2 authenticated transaction production E2E creates action, appointment, follow-up and atomic outcome; reads back and cleans synthetic fixtures"
+      ]
+    }
+  ],
+  "gate1ClosureHashesUnchanged": {
+    "closure": true,
+    "verification": true,
+    "targeted": true,
+    "live": true,
+    "persistence": true,
+    "regression": true,
+    "typecheck": true,
+    "build": true
+  },
+  "liveMigration": "NOT APPLIED",
+  "liveE2E": "FAILED preflight PGRST202; no fixtures created",
+  "externalWhatsApp": "MOCKED",
+  "externalHealthcare": "NOT EXECUTED",
+  "focused": {
+    "files": 4,
+    "passedTests": 51
+  },
+  "typecheck": "PASS",
+  "build": "PASS"
+}

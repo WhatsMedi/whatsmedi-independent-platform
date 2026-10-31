@@ -1,0 +1,18 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const root='docs/gates/gate-4/';
+const read=p=>JSON.parse(readFileSync(root+p,'utf8').replace(/^\uFEFF/,''));
+const normalize=x=>Array.isArray(x)?x.map(normalize).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,normalize(x[k])])):x;
+const equal=(a,b)=>JSON.stringify(normalize(a))===JSON.stringify(normalize(b));
+const old=read('hosted-execution/schema-after.json').preflight;
+const fresh=read('reconciliation-20261003/schema.json').preflight;
+const schemaDifferences=Object.keys(old).filter(k=>!['captured_at','effective_user','read_only'].includes(k)&&!equal(old[k],fresh[k]));
+const historyUnchanged=equal(read('hosted-execution/history-after.json').preflight.history,read('reconciliation-20261003/history.json').preflight.history);
+const baseline=read('hosted-execution/resume-fingerprint-before.json');
+const fingerprints=read('reconciliation-20261003/fingerprints.json');
+const fingerprintDifferences=fingerprints.filter(x=>!equal(x,baseline.find(y=>y.table_name===x.table_name)));
+const manifest=read('hosted-execution/manifest.json');
+const inventory=read('reconciliation-20261003/inventory.json');
+const messages=inventory.find(x=>x.table_name==='messages').rows;
+const report={schemaDifferences,historyUnchanged,historyCount:read('reconciliation-20261003/history.json').preflight.history.length,fingerprintTables:fingerprints.length,fingerprintDifferences,allCurrentMessagesManifestOwned:messages.every(x=>manifest.messages.includes(x.id)&&x.conversation_id===manifest.entry.conversationId),currentMessageCount:messages.length};
+writeFileSync(root+'reconciliation-20261003/comparison.json',JSON.stringify(report,null,2));
+console.log(report);
