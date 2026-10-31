@@ -5,6 +5,12 @@
 @import "tw-animate-css";
 @import "../styles/shadcn-tailwind.css";
 
+/* Offline-safe system stack; avoids a build-time dependency on Google Fonts. */
+:root {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
 /* The founder-supplied JPEG includes white canvas around the artwork. Keep
    the asset unchanged while making the rendered header mark readable. */
 header > div > a[aria-label="WhatsMedi home"] img {

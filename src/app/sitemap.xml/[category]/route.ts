@@ -7,11 +7,13 @@ import {
 
 export const dynamic = "force-static";
 
+type SitemapRouteContext = { params: Promise<{ category: string }> };
+
 export function generateStaticParams() {
   return [{ category: "page" }];
 }
 
-export async function GET(_request: Request, context: RouteContext<"/sitemap.xml/[category]">) {
+export async function GET(_request: Request, context: SitemapRouteContext) {
   const { category } = await context.params;
 
   if (!SITEMAP_PUBLICATION_ENABLED || !isSitemapCategoryId(category) || publicUrlsForCategory(category).length === 0) {
