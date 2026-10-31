@@ -107,6 +107,38 @@ function toMapping(row: ContactMappingRow): WacrmContactMapping {
   }
 }
 
+function toResolvedIdentity(row: ResolvedIdentityRow): ResolvedIdentityContext {
+  return {
+    person: toPerson({
+      id: row.person_id,
+      display_name: row.person_display_name,
+      created_at: row.person_created_at,
+      updated_at: row.person_updated_at,
+    }),
+    whatsappIdentity: toWhatsAppIdentity({
+      id: row.identity_id,
+      account_id: row.identity_account_id,
+      person_id: row.identity_person_id,
+      phone_number: row.identity_phone_number,
+      whatsapp_user_id: row.identity_whatsapp_user_id,
+      status: row.identity_status,
+      source: row.identity_source,
+      created_at: row.identity_created_at,
+      updated_at: row.identity_updated_at,
+    }),
+    mapping: toMapping({
+      id: row.mapping_id,
+      account_id: row.mapping_account_id,
+      external_contact_id: row.mapping_wacrm_contact_id,
+      person_id: row.mapping_person_id,
+      whatsapp_identity_id: row.mapping_whatsapp_identity_id,
+      created_at: row.mapping_created_at,
+      updated_at: row.mapping_updated_at,
+    }),
+    isNewPerson: row.is_new_person,
+  }
+}
+
 /**
  * Service-side persistence adapter for the WhatsMedi identity boundary.
  *
@@ -119,39 +151,19 @@ export class SupabaseIdentityRepository implements IdentityRepository {
   async resolveFromWacrmContact(
     input: WacrmContactInput
   ): Promise<ResolvedIdentityContext> {
-    const existing = await this.findMappingByWacrmContactId(input.accountId, input.wacrmContactId)
-    if (existing) {
-      const person = await this.findPersonById(existing.personId)
-      const identity = await this.findWhatsAppIdentity(input.accountId, existing.whatsappIdentityId)
-      if (!person || !identity) throw new SupabaseIdentityRepositoryError('resolving contact identity', { message: 'owned mapping is inconsistent' })
-      return { person, whatsappIdentity: identity, mapping: existing, isNewPerson: false }
-    }
-
     const phone = input.phoneNormalized ?? input.phone
-    const identity = input.waUserId
-      ? await this.findIdentityByUserId(input.accountId, input.waUserId)
-      : await this.findIdentityByPhone(input.accountId, phone)
-    let person: Person
-    let whatsappIdentity: WhatsAppIdentity
-    let isNewPerson = false
-    if (identity) {
-      const existingPerson = await this.findPersonById(identity.personId)
-      if (!existingPerson) throw new SupabaseIdentityRepositoryError('resolving contact identity', { message: 'owned identity person is missing' })
-      person = existingPerson
-      whatsappIdentity = identity
-    } else {
-      const personResult = await this.supabase.from('whatsmedi_persons').insert({ display_name: input.name?.trim() || null }).select('*').single()
-      if (personResult.error || !personResult.data) throw new SupabaseIdentityRepositoryError('creating person', personResult.error ?? { message: 'person was not returned' })
-      person = toPerson(personResult.data as PersonRow)
-      const identityResult = await this.supabase.from('whatsmedi_whatsapp_identities').insert({ account_id: input.accountId, person_id: person.id, phone_number: phone, whatsapp_user_id: input.waUserId ?? null, status: 'active', source: input.source ?? 'whatsapp' }).select('*').single()
-      if (identityResult.error || !identityResult.data) throw new SupabaseIdentityRepositoryError('creating channel identity', identityResult.error ?? { message: 'identity was not returned' })
-      whatsappIdentity = toWhatsAppIdentity(identityResult.data as WhatsAppIdentityRow)
-      isNewPerson = true
+    const { data, error } = await this.supabase.rpc('resolve_whatsmedi_identity', {
+      p_account_id: input.accountId,
+      p_wacrm_contact_id: input.wacrmContactId,
+      p_phone_number: phone,
+      p_whatsapp_user_id: input.waUserId ?? null,
+      p_display_name: input.name?.trim() || null,
+      p_source: input.source ?? 'whatsapp',
+    }).single()
+    if (error || !data) {
+      throw new SupabaseIdentityRepositoryError('resolving contact identity', error ?? { message: 'identity was not returned' })
     }
-
-    const mappingResult = await this.supabase.from('whatsmedi_contact_mappings').insert({ account_id: input.accountId, external_contact_id: input.wacrmContactId, person_id: person.id, whatsapp_identity_id: whatsappIdentity.id, provenance: { source: input.source ?? 'whatsapp' } }).select('*').single()
-    if (mappingResult.error || !mappingResult.data) throw new SupabaseIdentityRepositoryError('creating owned contact mapping', mappingResult.error ?? { message: 'mapping was not returned' })
-    return { person, whatsappIdentity, mapping: toMapping(mappingResult.data as ContactMappingRow), isNewPerson }
+    return toResolvedIdentity(data as ResolvedIdentityRow)
   }
 
   private async findIdentityByPhone(accountId: string, phoneNumber: string): Promise<WhatsAppIdentity | null> {

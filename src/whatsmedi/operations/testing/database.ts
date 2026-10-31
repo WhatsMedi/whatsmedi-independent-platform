@@ -20,6 +20,16 @@ export async function createOperationalDatabase() {
     create table auth.users(id uuid primary key,phone text,phone_confirmed_at timestamptz);
     alter table accounts add column owner_user_id uuid references auth.users(id);
     create table profiles(user_id uuid primary key references auth.users(id),account_id uuid references accounts(id),account_role text);
+    do $$ begin
+      create type account_role_enum as enum ('owner','admin','agent','viewer');
+    exception when duplicate_object then null;
+    end $$;
+    create function auth.uid() returns uuid language sql as 'select null::uuid';
+    create function is_account_member(target_account_id uuid, min_role account_role_enum default 'viewer') returns boolean
+    language sql stable security definer set search_path = public
+    as $$ select auth.role() = 'service_role' or exists (
+      select 1 from profiles p where p.user_id = auth.uid() and p.account_id = target_account_id
+    ) $$;
     alter table contacts alter column id set default gen_random_uuid();
     alter table contacts add column user_id uuid references auth.users(id);
     create table conversations(id uuid primary key default gen_random_uuid(),account_id uuid references accounts(id),user_id uuid references auth.users(id),contact_id uuid references contacts(id));
