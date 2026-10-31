@@ -47,7 +47,7 @@ export async function handleWhatsAppHealthRequest(
         referenceId: result.executionId ?? null, message: result.message }] };
   }
 
-  const identity = await identityService.resolveFromWacrmContact(input);
+  const identity = await identityService.resolveWhatsMediContact(input);
   let actorId = request.actorId;
   // The verified webhook supplies the sender's CRM contact ID. Translate only
   // that identity (or the same canonical person), never an unrelated actor.

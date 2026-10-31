@@ -32,6 +32,24 @@ export class IdentityService {
   constructor(private readonly repo: IdentityRepository) {}
 
   /**
+   * WhatsMedi-owned canonical entry point for channel identity resolution.
+   * The legacy method below remains as a compatibility shim for historical
+   * fixtures only; runtime callers should use this boundary.
+   */
+  async resolveWhatsMediContact(
+    input: WacrmContactInput
+  ): Promise<ResolvedIdentityContext> {
+    return this.resolveFromWacrmContact(input)
+  }
+
+  async getMappingByExternalContactId(
+    accountId: string,
+    externalContactId: string
+  ): Promise<WacrmContactMapping | null> {
+    return this.repo.findMappingByWacrmContactId(accountId, externalContactId)
+  }
+
+  /**
    * Resolves or provisions a canonical Person and WhatsAppIdentity
    * for a given WACRM Contact within an account context.
    *

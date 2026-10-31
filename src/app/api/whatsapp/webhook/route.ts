@@ -728,7 +728,7 @@ async function processMessage(
   // valid WACRM message. A later delivery for this contact safely retries the
   // idempotent resolver.
   try {
-    await whatsMediIdentityService().resolveFromWacrmContact({
+    await whatsMediIdentityService().resolveWhatsMediContact({
       accountId,
       wacrmContactId: contactRecord.id,
       phone: contactRecord.phone ?? '',

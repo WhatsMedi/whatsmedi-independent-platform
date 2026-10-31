@@ -138,7 +138,7 @@ export function createWhatsMediGate1ProductionRuntime(
       // Identity and consent are reevaluated even on replay. No caller boolean
       // can grant consent; the persisted, purpose-scoped authorization is used.
       const resolved = await identity
-        .resolveFromWacrmContact(input.contact)
+        .resolveWhatsMediContact(input.contact)
         .catch(() => null);
       if (!resolved) return reject('Identity could not be established.');
       personId = resolved.person.id;

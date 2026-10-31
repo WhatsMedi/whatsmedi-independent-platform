@@ -15,10 +15,17 @@ export class MedCareGPTIdentityAdapter {
     private readonly identityRepository: IdentityRepository,
   ) {}
 
-  async resolveFromWacrmContact(
+  async resolveWhatsMediContact(
     input: Parameters<IdentityRepository['resolveFromWacrmContact']>[0],
   ) {
     return this.identityRepository.resolveFromWacrmContact(input)
+  }
+
+  /** @deprecated test/legacy compatibility only; runtime uses resolveWhatsMediContact. */
+  async resolveFromWacrmContact(
+    input: Parameters<IdentityRepository['resolveFromWacrmContact']>[0],
+  ) {
+    return this.resolveWhatsMediContact(input)
   }
 
   async findMappingByWacrmContactId(
