@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { appendTurn, createConversation, createPrivateSession, getPrivateSession, isPrivateSessionActive, listConversations, revokePrivateSession } from '@/whatsmedi/workspace-preview/store'
 import { executeGovernedSyntheticFixture } from '@/whatsmedi/workspace-preview/governed-service'
+import { routeUniversalConversation } from '@/whatsmedi/medcaregpt/universal-entry-router'
 
 export const runtime = 'nodejs'
 const SESSION = 'wm_private_workspace'; const CSRF = 'wm_private_csrf'
@@ -35,7 +36,11 @@ export async function POST(request: Request) {
   // Retention policy is intentionally not available in this private fixture; do not silently delete durable evidence.
   if (body?.action === 'delete') return deny('Conversation deletion is unavailable until a retained-record policy is approved.', 409)
   if (body?.action === 'new') return NextResponse.json({ conversation: await createConversation(actor.tenantId, actor.subjectId), synthetic: true })
-  if (body?.action !== 'send' || !body.conversationId || !body.idempotencyKey || !body.message || !PERMITTED_SYNTHETIC_DIALOGUE.has(body.message)) return deny('Only the approved synthetic dialogue is permitted.', 400)
+  if (body?.action !== 'send' || !body.conversationId || !body.idempotencyKey || !body.message) return deny('Only the approved synthetic dialogue is permitted.', 400)
+  if (!PERMITTED_SYNTHETIC_DIALOGUE.has(body.message)) {
+    const route = routeUniversalConversation(body.message)
+    return deny(route.message, route.action === 'human_handoff' ? 422 : 400)
+  }
   const conversation = conversations.find((item) => item.id === body.conversationId)
   if (!conversation) return deny('Conversation access denied.', 404)
   const governed = await executeGovernedSyntheticFixture(body.idempotencyKey, conversation.messages.map(({role,content}) => ({role,content}))).catch(() => null)
