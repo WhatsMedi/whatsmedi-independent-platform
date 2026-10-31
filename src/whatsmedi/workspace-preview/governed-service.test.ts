@@ -13,6 +13,7 @@ describe('private governed evaluator transport', () => {
     vi.stubEnv('WHATSMEDI_PRIVATE_PREVIEW_ENABLED', '1')
     vi.stubEnv('WHATSMEDI_PRIVATE_GOVERNED_ENDPOINT', 'https://evaluator.example/internal/medcaregpt/v1/synthetic-evaluate')
     vi.stubEnv('WHATSMEDI_PRIVATE_GOVERNED_SECRET', 'development-only-secret-1234')
+    vi.stubEnv('WHATSMEDI_PRIVATE_GOVERNED_DELEGATION', 'development-delegation-1234')
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
       status: 'completed',
       content: 'Synthetic acknowledgement.',
@@ -34,6 +35,7 @@ describe('private governed evaluator transport', () => {
     expect((options.headers as Record<string, string>)['x-whatsmedi-service']).toBe('whatsmedi-nextjs-private-preview')
     expect((options.headers as Record<string, string>)['x-whatsmedi-signature']).toMatch(/^[a-f0-9]{64}$/)
     expect((options.headers as Record<string, string>)['x-whatsmedi-nonce']).toBeTruthy()
+    expect(JSON.parse(String(options.body)).delegation).toBe('development-delegation-1234')
   })
 
   it('rejects a non-loopback HTTP evaluator instead of downgrading transport security', async () => {
@@ -42,6 +44,7 @@ describe('private governed evaluator transport', () => {
     vi.stubEnv('WHATSMEDI_PRIVATE_PREVIEW_ENABLED', '1')
     vi.stubEnv('WHATSMEDI_PRIVATE_GOVERNED_ENDPOINT', 'http://evaluator.example/internal/medcaregpt/v1/synthetic-evaluate')
     vi.stubEnv('WHATSMEDI_PRIVATE_GOVERNED_SECRET', 'development-only-secret-1234')
+    vi.stubEnv('WHATSMEDI_PRIVATE_GOVERNED_DELEGATION', 'development-delegation-1234')
 
     await expect(executeGovernedSyntheticFixture('idempotency:test', [])).rejects.toThrow('PRIVATE_GOVERNED_SERVICE_UNAVAILABLE')
   })
