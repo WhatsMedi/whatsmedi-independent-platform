@@ -32,3 +32,10 @@ export const MEDCAREGPT_EXPERIENCES = [
 ] as const;
 
 export const MEDCAREGPT_ATTRIBUTION = "MedCareGPT™ — Healthcare AI by WhatsMedi™";
+
+export const MEDCAREGPT_HOMEPAGE_CAPABILITIES = [
+  "Healthcare AI Conversations",
+  "Medical Report Understanding",
+  "Clinical AI Assistance",
+  "Specialized Healthcare Agents",
+] as const;
