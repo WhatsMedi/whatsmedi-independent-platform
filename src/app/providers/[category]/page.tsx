@@ -83,6 +83,7 @@ export default async function Page({
           href={buildWhatsAppHandoff('provider', `Hello WhatsMedi, I would like to start ${item[1]} provider onboarding. Please share the approved one-question-at-a-time WhatsApp path.`)}
           target="_blank"
           rel="noreferrer"
+          aria-label={`Start ${item[1]} onboarding on WhatsApp`}
           className="inline-flex rounded-xl bg-[#25D366] px-4 py-2 text-sm font-semibold text-slate-950"
         >
           Start on WhatsApp
