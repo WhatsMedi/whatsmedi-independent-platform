@@ -6,6 +6,7 @@ import { providerEditorial } from '@/whatsmedi/website/editorial-content';
 import { PreviewNotice, PublicPage } from '@/whatsmedi/website/public-site';
 import { PharmacyProviderPage } from '@/whatsmedi/website/pharmacy-provider-page';
 import { PhlebGoProviderPage } from '@/whatsmedi/website/phlebgo-provider-page';
+import { publicCategoryOnboardingHref } from '@/whatsmedi/provider-experience/public-provider-entry';
 const legacyCombinedRoute = ['dental-optical-specialty-care', 'Dental, Optical & Specialty Care'] as const;
 const find = (slug: string) =>
   PROVIDER_JOURNEYS.find((item) => item[0] === slug) ??
@@ -77,10 +78,10 @@ export default async function Page({
         </ol>
       </section>
       <Link
-        href="/signup"
+        href={publicCategoryOnboardingHref('', slug)}
         className="mt-8 inline-flex text-sm font-semibold text-teal-700"
       >
-        Provider Early Access
+        Start {item[1]} onboarding →
       </Link>
       <PreviewNotice />
     </PublicPage>

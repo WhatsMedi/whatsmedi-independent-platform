@@ -5,6 +5,7 @@ import {
   publicProviderLoginHref,
   publicProviderEntryNextPath,
   publicProviderRegistrationHref,
+  publicCategoryOnboardingHref,
 } from './public-provider-entry';
 
 describe('public provider entry bridge', () => {
@@ -32,6 +33,11 @@ describe('public provider entry bridge', () => {
     expect(url.pathname).toBe('/signup');
     expect(Object.fromEntries(url.searchParams)).toEqual({ next: '/provider', providerType: 'PHARMACY', source: 'public' });
     expect(url.toString()).not.toMatch(/password|token|credential|licen[cs]e|document|email|phone/i);
+  });
+
+  it('preserves category context while keeping unsupported categories Early Access', () => {
+    expect(publicCategoryOnboardingHref('', 'doctors')).toBe('/signup?role=provider&providerCategory=doctors&providerType=DOCTOR&source=public');
+    expect(publicCategoryOnboardingHref('', 'phlebotomists')).toBe('/signup?role=provider&providerCategory=phlebotomists');
   });
 
   it('fails closed to the fixed provider destination', () => {

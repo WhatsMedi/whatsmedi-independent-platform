@@ -1,4 +1,5 @@
 import {
+  PROVIDER_ONBOARDING_CATEGORIES,
   isProviderType,
   type ProviderType,
 } from './provider-type-registry';
@@ -39,6 +40,19 @@ export function publicProviderRegistrationHref(
   url.searchParams.set('providerType', providerType);
   url.searchParams.set('source', 'public');
   return url.toString();
+}
+
+/** Build a category-aware, non-authoritative onboarding destination. */
+export function publicCategoryOnboardingHref(origin: string, categorySlug: string): string {
+  const url = origin ? new URL('/signup', origin) : new URL('/signup', 'http://whatsmedi.local');
+  url.searchParams.set('role', 'provider');
+  url.searchParams.set('providerCategory', categorySlug);
+  const category = PROVIDER_ONBOARDING_CATEGORIES.find((item) => item.slug === categorySlug);
+  if (category?.providerType) {
+    url.searchParams.set('providerType', category.providerType);
+    url.searchParams.set('source', 'public');
+  }
+  return origin ? url.toString() : `${url.pathname}${url.search}`;
 }
 
 /**
