@@ -118,9 +118,11 @@ export const SEEKER_JOURNEYS = [
  ["follow-up","Follow Up and Stay Connected","A future follow-up direction; no messaging service is active."],
 ] as const;
 export const PROVIDER_JOURNEYS = [
- ["hospitals","Hospitals"],["doctors","Doctors"],["clinics","Clinics"],["diagnostics","Diagnostics"],["pharmacies","Pharmacies"],["homecare","Homecare"],["ambulance-services","Ambulance Services"],["rehabilitation","Rehabilitation"],["wellness","Wellness"],["allied-healthcare","Allied Healthcare"],
+ ["hospitals","Hospitals"],["doctors","Doctors"],["clinics","Clinics"],["diagnostics","Diagnostics"],["phlebotomists","PhlebGo™ — Phlebotomists & PhleboPreneurs"],["pharmacies","Pharmacies"],["homecare","Homecare"],["ambulance-services","Ambulance Services"],["rehabilitation","Rehabilitation"],["wellness","Wellness"],["allied-healthcare","Allied Healthcare"],
  ["dental-optical-specialty-care","Dental, Optical & Specialty Care"],
 ] as const;
+/** Public provider taxonomy count: the combined specialty route exposes Dental, Optical and Specialty Care separately. */
+export const PUBLIC_PROVIDER_CATEGORY_COUNT = 14;
 /** The four commercial/product surfaces shown as WhatsMedi's core products. */
 export const CORE_PRODUCT_DETAILS = [
  ["whatsmedi-health","WhatsMedi Health™","A seeker/family-facing health-understanding direction."],
