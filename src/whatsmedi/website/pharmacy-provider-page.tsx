@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PreviewNotice, PublicPage } from "@/whatsmedi/website/public-site";
 import { buildWhatsAppHandoff } from "@/whatsmedi/messaging/whatsapp-handoff";
+import { FOUNDING_PROVIDER_OFFER } from "@/whatsmedi/provider-experience/founding-offer";
 
 type Status = "TESTED" | "DEMO" | "PLANNED" | "UNAVAILABLE";
 const outcomes = [
@@ -35,6 +36,7 @@ export function PharmacyProviderPage() {
     <section className="mt-10 grid gap-5 md:grid-cols-2" aria-label="Pharmacy capabilities">{sections.map(([title, body, status]) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-xl font-semibold">{title}</h2>{badge(status)}</div><p className="mt-3 text-sm leading-6 text-slate-600">{body}</p></article>)}</section>
     <section className="mt-10 rounded-2xl bg-slate-950 p-6 text-white"><p className="text-sm font-medium text-teal-300">WhatsApp-first, not WhatsApp-only</p><h2 className="mt-2 text-2xl font-semibold">The provider remains accountable at every step.</h2><p className="mt-3 max-w-3xl text-sm leading-6 text-slate-300">WhatsApp can be a familiar communication channel after identity, consent, tenant, webhook and operational controls are approved. It does not replace pharmacist review, secure fulfilment systems or the provider workspace.</p></section>
     <div className="mt-8 flex flex-wrap gap-4"><a href={buildWhatsAppHandoff("provider", "Hello WhatsMedi, I would like to start pharmacy provider onboarding. Please share the approved one-question-at-a-time WhatsApp path.")} target="_blank" rel="noreferrer" aria-label="Start pharmacy provider onboarding on WhatsApp" className="rounded-xl bg-[#25D366] px-4 py-2 text-sm font-semibold text-slate-950">Start pharmacy onboarding on WhatsApp</a><Link href="/pharmacy" className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800">Review pharmacy partner direction</Link><Link href="/pharmacy/request" className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800">Open synthetic request flow</Link><Link href="/early-access/provider_organization" className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">Join Provider Early Access</Link></div>
+    <section className="mt-8 rounded-2xl border border-teal-200 bg-teal-50 p-6"><p className="text-xs font-semibold uppercase tracking-wide text-teal-800">{FOUNDING_PROVIDER_OFFER.name}</p><h2 className="mt-2 text-xl font-semibold">{FOUNDING_PROVIDER_OFFER.discountPercent}% off the first year, subject to pharmacy verification</h2><p className="mt-2 text-sm leading-6 text-slate-700">The existing {FOUNDING_PROVIDER_OFFER.trialDays}-day Digital Space trial is separate. Pharmacy eligibility, regulated review and billing redemption are not yet available in this preview.</p></section>
     <PreviewNotice />
   </PublicPage>;
 }

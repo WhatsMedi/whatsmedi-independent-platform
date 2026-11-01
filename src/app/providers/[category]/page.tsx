@@ -8,6 +8,7 @@ import { PharmacyProviderPage } from '@/whatsmedi/website/pharmacy-provider-page
 import { PhlebGoProviderPage } from '@/whatsmedi/website/phlebgo-provider-page';
 import { publicCategoryOnboardingHref } from '@/whatsmedi/provider-experience/public-provider-entry';
 import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff';
+import { FOUNDING_PROVIDER_OFFER } from '@/whatsmedi/provider-experience/founding-offer';
 const legacyCombinedRoute = ['dental-optical-specialty-care', 'Dental, Optical & Specialty Care'] as const;
 const find = (slug: string) =>
   PROVIDER_JOURNEYS.find((item) => item[0] === slug) ??
@@ -77,6 +78,11 @@ export default async function Page({
             </li>
           ))}
         </ol>
+      </section>
+      <section className="mt-8 rounded-2xl border border-teal-200 bg-teal-50 p-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">Founding 1,000 Providers</p>
+        <h2 className="mt-2 text-xl font-semibold">{FOUNDING_PROVIDER_OFFER.discountPercent}% off the first year, subject to verification</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-700">Start with the existing {FOUNDING_PROVIDER_OFFER.trialDays}-day Digital Space trial. Only eligible, verified provider organisations with approved membership can qualify. Offer redemption and billing are not yet available in this preview.</p>
       </section>
       <div className="mt-8 flex flex-wrap gap-3">
         <a
