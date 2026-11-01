@@ -39,4 +39,12 @@ describe('universal provider technology contract', () => {
     expect(doctors?.workflowIds).toContain('consultation');
     expect(doctors?.requiredCredentials).toContain('professional_registration');
   });
+
+  it('provides scope, roles, capability status, AI boundary and audit mapping for every category', () => {
+    expect(UNIVERSAL_PROVIDER_PROFILES.every((profile) =>
+      profile.regulatedScope && profile.approvedRoles.length > 0 && profile.availableCapabilities.length > 0 &&
+      profile.plannedCapabilities.length > 0 && profile.aiPolicy && profile.trustBoundaries.length > 0 &&
+      profile.auditEvents.length > 0 && profile.integrations.length > 0
+    )).toBe(true);
+  });
 });

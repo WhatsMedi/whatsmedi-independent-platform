@@ -121,6 +121,12 @@ export default async function Page({
             <p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.continuity.join(' · ')}</p>
           </div>
         </div>
+        <div className="mt-5 grid gap-5 border-t border-slate-200 pt-5 md:grid-cols-2">
+          <div><h3 className="font-semibold text-slate-900">Regulated scope and roles</h3><p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.regulatedScope}</p><p className="mt-2 text-sm leading-6 text-slate-600">Approved roles: {platformProfile.approvedRoles.join(' · ')}</p></div>
+          <div><h3 className="font-semibold text-slate-900">Available and planned</h3><p className="mt-2 text-sm leading-6 text-slate-600">Available: {platformProfile.availableCapabilities.join(' · ')}</p><p className="mt-2 text-sm leading-6 text-slate-600">Planned: {platformProfile.plannedCapabilities.join(' · ')}</p></div>
+          <div><h3 className="font-semibold text-slate-900">AI and trust boundary</h3><p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.aiPolicy}</p><p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.trustBoundaries.join(' · ')}</p></div>
+          <div><h3 className="font-semibold text-slate-900">Audit and integrations</h3><p className="mt-2 text-sm leading-6 text-slate-600">Audit: {platformProfile.auditEvents.join(' · ')}</p><p className="mt-2 text-sm leading-6 text-slate-600">Integrations: {platformProfile.integrations.join(' · ')}</p></div>
+        </div>
         <p className="mt-5 border-t border-slate-200 pt-4 text-sm font-medium text-slate-700">Capability status: {platformProfile.state === 'AVAILABLE_IN_CONTRACT' ? 'Available in governed contract; activation remains server-authorized.' : 'Restricted preview; privileged provider operations are not enabled.'}</p>
       </section>
       <FoundingProviderOffer categoryLabel={item[1]} />

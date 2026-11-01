@@ -24,6 +24,17 @@ export const UNIVERSAL_PROVIDER_STACK = [
 
 export type ProviderCapabilityState = 'AVAILABLE_IN_CONTRACT' | 'RESTRICTED_PREVIEW' | 'EARLY_ACCESS';
 
+type CategoryScope = Readonly<{
+  regulatedScope: string;
+  approvedRoles: readonly string[];
+  availableCapabilities: readonly string[];
+  plannedCapabilities: readonly string[];
+  aiPolicy: string;
+  trustBoundaries: readonly string[];
+  auditEvents: readonly string[];
+  integrations: readonly string[];
+}>;
+
 export type UniversalProviderProfile = Readonly<{
   slug: string;
   label: string;
@@ -37,13 +48,40 @@ export type UniversalProviderProfile = Readonly<{
   continuity: readonly string[];
   requiredCredentials: readonly string[];
   workflowIds: readonly string[];
+  regulatedScope: string;
+  approvedRoles: readonly string[];
+  availableCapabilities: readonly string[];
+  plannedCapabilities: readonly string[];
+  aiPolicy: string;
+  trustBoundaries: readonly string[];
+  auditEvents: readonly string[];
+  integrations: readonly string[];
 }>;
+
+const CATEGORY_SCOPE: Readonly<Record<string, CategoryScope>> = {
+  hospitals: { regulatedScope: 'Facility and department coordination; no admission or bed availability claim.', approvedRoles: ['hospital_coordinator', 'authorised_clinician'], availableCapabilities: ['Department enquiry intake', 'Referral coordination'], plannedCapabilities: ['Admission coordination', 'Discharge follow-up', 'Payer coordination'], aiPolicy: 'Administrative preparation only; clinical and admission decisions remain with the hospital.', trustBoundaries: ['Verified organisation membership', 'Purpose-specific consent', 'No emergency dispatch'], auditEvents: ['department_enquiry', 'referral_review'], integrations: ['Secure web handoff'] },
+  doctors: { regulatedScope: 'Professional consultation and referral coordination within verified scope.', approvedRoles: ['registered_doctor', 'practice_staff'], availableCapabilities: ['Practice profile', 'Consultation enquiry'], plannedCapabilities: ['Appointment requests', 'Professional documentation', 'Referral follow-up'], aiPolicy: 'Drafting and routing assistance only; the doctor reviews every consequential output.', trustBoundaries: ['Professional registration', 'Organisation membership', 'Patient consent'], auditEvents: ['provider_verified', 'consultation_request'], integrations: ['Secure web handoff'] },
+  clinics: { regulatedScope: 'Clinic organisation and multi-team coordination; no live scheduling claim.', approvedRoles: ['clinic_owner', 'clinic_coordinator', 'authorised_clinician'], availableCapabilities: ['Team-aware enquiry intake', 'CRM routing'], plannedCapabilities: ['Roster', 'Scheduling', 'Recalls'], aiPolicy: 'Reception and routing support only; no autonomous scheduling or clinical decision.', trustBoundaries: ['Tenant-scoped staff membership', 'Purpose-specific consent'], auditEvents: ['clinic_registered', 'team_assignment'], integrations: ['CRM'] },
+  optical: { regulatedScope: 'Optical service enquiries and eyewear coordination; qualified practitioners retain clinical scope.', approvedRoles: ['optical_owner', 'optometrist', 'optical_staff'], availableCapabilities: ['Category discovery', 'Early Access onboarding'], plannedCapabilities: ['Eye-test request', 'Eyewear enquiry', 'Customer follow-up'], aiPolicy: 'Administrative support only; no diagnosis or prescription.', trustBoundaries: ['Restricted preview until verification', 'No clinical record access by retail staff'], auditEvents: ['optical_interest_registered', 'optical_review_pending'], integrations: ['WhatsApp handoff'] },
+  dental: { regulatedScope: 'Dentist-led appointments, preparation and aftercare coordination.', approvedRoles: ['registered_dentist', 'dental_staff'], availableCapabilities: ['Practice profile', 'Dental enquiry'], plannedCapabilities: ['Appointment request', 'Aftercare', 'Recall'], aiPolicy: 'Administrative preparation only; dentist approves treatment communication.', trustBoundaries: ['Dental registration', 'Organisation membership', 'Consent'], auditEvents: ['dentist_verified', 'aftercare_requested'], integrations: ['CRM'] },
+  diagnostics: { regulatedScope: 'Testing, collection and authorised result lifecycle; no result interpretation.', approvedRoles: ['laboratory_owner', 'laboratory_professional', 'authorised_collector'], availableCapabilities: ['Test discovery', 'Collection enquiry'], plannedCapabilities: ['Booking', 'Secure report access', 'Repeat-test journey', 'Imaging subcategories'], aiPolicy: 'Operational routing only; qualified staff authorise results.', trustBoundaries: ['Laboratory verification', 'Specimen custody', 'Report access consent'], auditEvents: ['test_request', 'collection_handoff', 'result_release_review'], integrations: ['Secure document flow'] },
+  phlebotomists: { regulatedScope: 'Sample collection and chain-of-custody support under laboratory governance.', approvedRoles: ['phlebotomist', 'phlebopreneur_owner', 'collection_coordinator'], availableCapabilities: ['Qualification review', 'Restricted collection onboarding'], plannedCapabilities: ['Visit assignment', 'Collection evidence', 'Lab handoff', 'Status updates'], aiPolicy: 'Administrative support only; no independent medical authority or result release.', trustBoundaries: ['Verified qualification', 'Lab partnership', 'Specimen identity and custody'], auditEvents: ['collector_verified', 'collection_assigned', 'custody_handoff'], integrations: ['Laboratory adapter after approval'] },
+  pharmacies: { regulatedScope: 'Pharmacist-controlled request and fulfilment coordination; commerce remains separately gated.', approvedRoles: ['pharmacy_owner', 'registered_pharmacist', 'pharmacy_staff'], availableCapabilities: ['Pharmacy identity', 'Restricted request intake'], plannedCapabilities: ['Prescription review', 'Quote', 'Payment', 'Fulfilment', 'Delivery', 'Refill'], aiPolicy: 'Administrative drafting only; pharmacist approves regulated outcomes.', trustBoundaries: ['Pharmacist registration', 'Secure prescription storage', 'No prescription commerce inside WhatsApp'], auditEvents: ['pharmacy_verified', 'pharmacist_review', 'quote_created'], integrations: ['Secure web/PWA only'] },
+  homecare: { regulatedScope: 'Homecare assessment, serviceability and verified staff coordination.', approvedRoles: ['homecare_owner', 'care_coordinator', 'verified_worker'], availableCapabilities: ['Service-area enquiry', 'CRM follow-up'], plannedCapabilities: ['Staff assignment', 'Visit scheduling', 'Recurring care'], aiPolicy: 'Administrative coordination only; no care decision or worker assignment without approval.', trustBoundaries: ['Organisation membership', 'Worker verification', 'Family consent'], auditEvents: ['homecare_request', 'worker_assignment_review'], integrations: ['CRM'] },
+  'ambulance-services': { regulatedScope: 'Non-emergency transport information and receiving-facility coordination only.', approvedRoles: ['transport_owner', 'transport_coordinator'], availableCapabilities: ['Transport enquiry', 'Coverage review'], plannedCapabilities: ['Vehicle verification', 'Dispatch approval', 'Trip tracking'], aiPolicy: 'Routing support only; never emergency dispatch.', trustBoundaries: ['Transport licence', 'Vehicle/crew verification', 'Emergency escalation boundary'], auditEvents: ['transport_request', 'facility_handoff'], integrations: ['Approved logistics adapter only'] },
+  rehabilitation: { regulatedScope: 'Therapy assessment, practitioner-approved sessions and follow-up.', approvedRoles: ['registered_therapist', 'rehab_coordinator'], availableCapabilities: ['Programme enquiry', 'Professional review'], plannedCapabilities: ['Appointments', 'Session progress', 'Home visits', 'Recall'], aiPolicy: 'Administrative preparation only; practitioner approves plans and progress.', trustBoundaries: ['Professional registration', 'Consent', 'No autonomous treatment plan'], auditEvents: ['rehab_assessment', 'session_follow_up'], integrations: ['CRM'] },
+  wellness: { regulatedScope: 'Wellness and prevention programmes without unsupported medical claims.', approvedRoles: ['wellness_owner', 'wellness_coach'], availableCapabilities: ['Programme information', 'Goal enquiry'], plannedCapabilities: ['Sessions', 'Habit engagement', 'Renewal'], aiPolicy: 'Non-clinical assistance only; medical concerns escalate to qualified care.', trustBoundaries: ['Scope declaration', 'No diagnosis or treatment claims'], auditEvents: ['wellness_interest', 'goal_follow_up'], integrations: ['CRM'] },
+  'allied-healthcare': { regulatedScope: 'Verified allied-professional services and coordinated handoffs.', approvedRoles: ['registered_allied_professional', 'organisation_coordinator'], availableCapabilities: ['Service catalogue', 'Professional handoff'], plannedCapabilities: ['Booking request', 'Assignment', 'Visit documentation', 'Equipment subcategory workflows'], aiPolicy: 'Administrative coordination only; professional scope remains authoritative.', trustBoundaries: ['Professional scope', 'Organisation membership', 'Consent'], auditEvents: ['allied_service_request', 'handoff_review'], integrations: ['CRM'] },
+  'specialty-care': { regulatedScope: 'Specialist enquiry, referral and aftercare coordination under provider review.', approvedRoles: ['specialist', 'specialty_coordinator'], availableCapabilities: ['Specialty discovery', 'Enquiry intake'], plannedCapabilities: ['Appointment/procedure coordination', 'Preparation', 'Referral', 'Aftercare'], aiPolicy: 'Preparation and routing only; specialist retains clinical decisions.', trustBoundaries: ['Specialty verification', 'Referral consent', 'No autonomous treatment'], auditEvents: ['specialty_enquiry', 'referral_review', 'aftercare_follow_up'], integrations: ['Secure web handoff'] },
+};
 
 const profileFor = (category: typeof PROVIDER_ONBOARDING_CATEGORIES[number]): UniversalProviderProfile => {
   const providerType = category.providerType;
   const pack = providerType ? PROVIDER_WORKFLOW_PACKS[providerType] : null;
   const registry = providerType ? PROVIDER_TYPE_REGISTRY[providerType] : null;
   const supported = Boolean(pack && registry);
+  const scope = CATEGORY_SCOPE[category.slug];
+  if (!scope) throw new Error(`Missing provider scope contract: ${category.slug}`);
 
   return {
     slug: category.slug,
@@ -64,6 +102,7 @@ const profileFor = (category: typeof PROVIDER_ONBOARDING_CATEGORIES[number]): Un
     continuity: ['CRM follow-up', 'Audit history', 'Re-entry with the same authorized identity'],
     requiredCredentials: registry?.credentials ?? [],
     workflowIds: pack?.services.map((service) => service.id) ?? [],
+    ...scope,
   };
 };
 
