@@ -13,7 +13,7 @@ const assignment: Record<SitemapCategoryId, Omit<PublicInformationCategory, "cat
   "provider-categories": { section: "providers", contentState: "requires-approved-content", publicationState: "blocked", reason: "No approved public vertical content source is available." },
   "healthcare-ai": { section: "ai-platform-developers", contentState: "implemented-on-homepage", publicationState: "blocked", reason: "Homepage describes planned governed healthcare AI." },
   "ai-agents": { section: "ai-platform-developers", contentState: "requires-approved-content", publicationState: "blocked", reason: "No approved public agent capability descriptions are available." },
-  solutions: { section: "healthcare-solutions", contentState: "requires-approved-content", publicationState: "blocked", reason: "No approved solution-page content source is available." },
+  solutions: { section: "healthcare-solutions", contentState: "implemented-on-homepage", publicationState: "blocked", reason: "Six-family Solutions hub is implemented; global noindex and D1 publication gates remain closed." },
   "health-conditions": { section: "seekers", contentState: "requires-approved-content", publicationState: "blocked", reason: "Clinical content needs approved safety and editorial review." },
   "preventive-health": { section: "seekers", contentState: "requires-approved-content", publicationState: "blocked", reason: "No approved public content source is available." },
   "family-health": { section: "seekers", contentState: "requires-approved-content", publicationState: "blocked", reason: "No approved public content source is available." },
