@@ -8,7 +8,7 @@ import { PharmacyProviderPage } from '@/whatsmedi/website/pharmacy-provider-page
 import { PhlebGoProviderPage } from '@/whatsmedi/website/phlebgo-provider-page';
 import { publicCategoryOnboardingHref } from '@/whatsmedi/provider-experience/public-provider-entry';
 import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff';
-import { FOUNDING_PROVIDER_OFFER, UNIVERSAL_PROVIDER_TRIAL } from '@/whatsmedi/provider-experience/founding-offer';
+import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer';
 const legacyCombinedRoute = ['dental-optical-specialty-care', 'Dental, Optical & Specialty Care'] as const;
 const find = (slug: string) =>
   PROVIDER_JOURNEYS.find((item) => item[0] === slug) ??
@@ -79,11 +79,7 @@ export default async function Page({
           ))}
         </ol>
       </section>
-      <section className="mt-8 rounded-2xl border border-teal-200 bg-teal-50 p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">Founding 1,000 Providers</p>
-        <h2 className="mt-2 text-xl font-semibold">{FOUNDING_PROVIDER_OFFER.discountPercent}% off the first year, subject to verification</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-700">{UNIVERSAL_PROVIDER_TRIAL.name}. Only eligible, verified provider organisations with approved membership receive an actual entitlement; unsupported categories remain restricted preview or Early Access. Offer redemption and billing are not yet available in this preview.</p>
-      </section>
+      <FoundingProviderOffer categoryLabel={item[1]} />
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href={buildWhatsAppHandoff('provider', `Hello WhatsMedi, I would like to start ${item[1]} provider onboarding. Please share the approved one-question-at-a-time WhatsApp path.`)}

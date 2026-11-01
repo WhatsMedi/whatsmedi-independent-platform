@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client';
 import { PROVIDER_TYPE_REGISTRY, PROVIDER_ONBOARDING_CATEGORIES, type ProviderType } from '@/whatsmedi/provider-experience/provider-type-registry';
 import { readPublicProviderEntry } from '@/whatsmedi/provider-experience/public-provider-entry';
 import { UNIVERSAL_PROVIDER_TRIAL } from '@/whatsmedi/provider-experience/founding-offer';
+import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer';
 
 const providerSpaceNameLabels: Partial<Record<ProviderType, string>> = {
   DOCTOR: 'Practice Name',
@@ -101,6 +102,7 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
   }
   return (
     <section className="space-y-6 rounded-2xl border bg-white p-6 text-slate-900">
+      <FoundingProviderOffer compact />
       <h2 className="text-xl font-semibold">Create Your WhatsMedi Digital Space</h2>
       <p>
         Your identity. Your brand. Your customers. Create your own digital space with WhatsMedi™.

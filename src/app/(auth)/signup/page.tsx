@@ -16,6 +16,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { MessageSquare, CheckCircle, UsersRound } from "lucide-react";
+import { FoundingProviderOffer } from "@/whatsmedi/website/founding-provider-offer";
 import {
   publicProviderEntryFromValues,
   publicProviderLoginHref,
@@ -200,6 +201,8 @@ function SignupPageInner() {
                 ))}
               </div>
             </fieldset>
+
+            {role === 'provider' && <FoundingProviderOffer compact />}
 
             <div className="flex flex-col gap-2">
               <Label htmlFor="fullName" className="text-muted-foreground">
