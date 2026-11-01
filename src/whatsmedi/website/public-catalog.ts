@@ -117,11 +117,24 @@ export const SEEKER_JOURNEYS = [
  ["find-care","Find and Navigate Care","A future care-discovery direction; no booking or provider network is active."],
  ["follow-up","Follow Up and Stay Connected","A future follow-up direction; no messaging service is active."],
 ] as const;
+/** Founder-frozen public provider order. This is the single source for all public navigation. */
 export const PROVIDER_JOURNEYS = [
- ["hospitals","Hospitals"],["doctors","Doctors"],["clinics","Clinics"],["diagnostics","Diagnostics"],["phlebotomists","PhlebGo™ — Phlebotomists & PhleboPreneurs"],["pharmacies","Pharmacies"],["homecare","Homecare"],["ambulance-services","Ambulance Services"],["rehabilitation","Rehabilitation"],["wellness","Wellness"],["allied-healthcare","Allied Healthcare"],
- ["dental-optical-specialty-care","Dental, Optical & Specialty Care"],
+ ["hospitals","Hospitals","/providers/hospitals"],
+ ["doctors","Doctors","/providers/doctors"],
+ ["clinics","Clinics","/providers/clinics"],
+ ["optical","Optical","/providers/optical"],
+ ["dental","Dental","/providers/dental"],
+ ["diagnostics","Diagnostics","/providers/diagnostics"],
+ ["phlebotomists","PhlebGo™ — Phlebotomists & PhleboPreneurs™","/providers/phlebotomists"],
+ ["pharmacies","Pharmacies","/providers/pharmacies"],
+ ["homecare","Homecare","/providers/homecare"],
+ ["ambulance-services","Ambulance Services","/providers/ambulance-services"],
+ ["rehabilitation","Rehabilitation","/providers/rehabilitation"],
+ ["wellness","Wellness","/providers/wellness"],
+ ["allied-healthcare","Allied Healthcare","/providers/allied-healthcare"],
+ ["specialty-care","Specialty Care","/providers/specialty-care"],
 ] as const;
-/** Public provider taxonomy count: the combined specialty route exposes Dental, Optical and Specialty Care separately. */
+/** Public provider taxonomy count is intentionally frozen at fourteen. */
 export const PUBLIC_PROVIDER_CATEGORY_COUNT = 14;
 /** The four commercial/product surfaces shown as WhatsMedi's core products. */
 export const CORE_PRODUCT_DETAILS = [

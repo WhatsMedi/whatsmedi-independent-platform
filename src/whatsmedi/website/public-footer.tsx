@@ -36,19 +36,7 @@ function uniqueLinks(links: FooterLink[]) {
 }
 
 export function PublicFooter() {
-  const dentalOpticalSpecialtyRoute = "/providers/dental-optical-specialty-care";
-  const baseProviderLinks = PROVIDER_JOURNEYS
-    .filter(([slug]) => slug !== "dental-optical-specialty-care")
-    .map(([slug, label]) => ({ label, href: `/providers/${slug}` }));
-
-  // The three labels share the approved combined taxonomy route. Separate pages
-  // have not been approved, so the footer does not imply separate destinations.
-  const providerLinks = [
-    ...baseProviderLinks,
-    { label: "Dental", href: dentalOpticalSpecialtyRoute },
-    { label: "Optical", href: dentalOpticalSpecialtyRoute },
-    { label: "Specialty Care", href: dentalOpticalSpecialtyRoute },
-  ];
+  const providerLinks = PROVIDER_JOURNEYS.map(([, label, href]) => ({ label, href }));
 
   const groups: Array<[string, FooterLink[]]> = [
     ["Products", CORE_PRODUCT_DETAILS.map(([slug, label]) => ({ label, href: `/products/${slug}` }))],
