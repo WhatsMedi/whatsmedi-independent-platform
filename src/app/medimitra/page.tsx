@@ -15,7 +15,7 @@ export default function MediMitraPage() {
       summary="MediMitra is WhatsMedi’s partner direction for people who help trusted healthcare services become easier to discover."
     >
       <div className="grid gap-5 md:grid-cols-2">
-        <article className="rounded-2xl border border-slate-200 p-6">
+        <article id="become-wahealthpreneur" className="rounded-2xl border border-slate-200 p-6">
           <h2 className="text-xl font-semibold">Explore MediMitra™</h2>
           <p className="mt-3 text-sm leading-6 text-slate-600">
             Learn how a future partner ecosystem could support responsible provider discovery and activation.
@@ -24,10 +24,10 @@ export default function MediMitraPage() {
         <article className="rounded-2xl border border-slate-200 p-6">
           <h2 className="text-xl font-semibold">Become a WAHealthPreneur™</h2>
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            Register interest through the existing Early Access path. No activation, income or lead-volume promise is made.
+            Review the partner pathway and register interest only when the governed Early Access flow is available. No activation, income or lead-volume promise is made.
           </p>
-          <Link href="/early-access/developer_partner" className="mt-5 inline-flex rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
-            Join partner Early Access
+          <Link href="/medimitra#become-wahealthpreneur" className="mt-5 inline-flex rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
+            Review partner pathway
           </Link>
         </article>
       </div>
