@@ -4,6 +4,7 @@ import { ChangeEvent, FormEvent, KeyboardEvent, MouseEvent, useEffect, useRef, u
 import Image from 'next/image'
 import Link from 'next/link'
 import { Mic, MicOff } from 'lucide-react'
+import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff'
 
 type SpeechRecognitionResultEvent = Event & {
   results: { [index: number]: { [index: number]: { transcript: string }; isFinal: boolean }; length: number }
@@ -118,8 +119,8 @@ export function HomepageComposer() {
   }
 
   const whatsappDestination = draft.trim()
-    ? `https://wa.me/917060112112?text=${encodeURIComponent(draft.trim())}`
-    : 'https://wa.me/917060112112'
+    ? buildWhatsAppHandoff('general', draft)
+    : buildWhatsAppHandoff('general')
 
   const onChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setDraft(event.currentTarget.value)
