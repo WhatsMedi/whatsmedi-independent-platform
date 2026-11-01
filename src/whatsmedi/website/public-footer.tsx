@@ -35,9 +35,6 @@ function SocialMark({ mark }: { mark: (typeof SOCIAL_LINKS)[number]["mark"] }) {
   if (mark === "linkedin") {
     return <svg {...common}><path d="M6.1 8.3v9.6M6.1 5.9v.1M10.5 17.9v-5.2a3.1 3.1 0 0 1 6.2 0v5.2M10.5 12.7v5.2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /></svg>;
   }
-  if (mark === "youtube") {
-    return <svg {...common}><path d="M21 8.2a2.5 2.5 0 0 0-1.8-1.8C17.6 6 12 6 12 6s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 8.2 26 26 0 0 0 2.7 12c0 1.3.1 2.6.3 3.8a2.5 2.5 0 0 0 1.8 1.8C6.4 18 12 18 12 18s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8c.2-1.2.3-2.5.3-3.8s-.1-2.6-.3-3.8Z" stroke="currentColor" strokeWidth="1.6" /><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" /></svg>;
-  }
   if (mark === "facebook") {
     return <svg {...common}><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.2V10H7.3v3h2.8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   }
