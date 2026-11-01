@@ -7,6 +7,7 @@ import { PreviewNotice, PublicPage } from '@/whatsmedi/website/public-site';
 import { PharmacyProviderPage } from '@/whatsmedi/website/pharmacy-provider-page';
 import { PhlebGoProviderPage } from '@/whatsmedi/website/phlebgo-provider-page';
 import { publicCategoryOnboardingHref } from '@/whatsmedi/provider-experience/public-provider-entry';
+import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff';
 const legacyCombinedRoute = ['dental-optical-specialty-care', 'Dental, Optical & Specialty Care'] as const;
 const find = (slug: string) =>
   PROVIDER_JOURNEYS.find((item) => item[0] === slug) ??
@@ -77,12 +78,22 @@ export default async function Page({
           ))}
         </ol>
       </section>
-      <Link
-        href={publicCategoryOnboardingHref('', slug)}
-        className="mt-8 inline-flex text-sm font-semibold text-teal-700"
-      >
-        Start {item[1]} onboarding →
-      </Link>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a
+          href={buildWhatsAppHandoff('provider', `Hello WhatsMedi, I would like to start ${item[1]} provider onboarding. Please share the approved one-question-at-a-time WhatsApp path.`)}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex rounded-xl bg-[#25D366] px-4 py-2 text-sm font-semibold text-slate-950"
+        >
+          Start on WhatsApp
+        </a>
+        <Link
+          href={publicCategoryOnboardingHref('', slug)}
+          className="inline-flex items-center text-sm font-semibold text-teal-700"
+        >
+          Continue with secure web →
+        </Link>
+      </div>
       <PreviewNotice />
     </PublicPage>
   );
