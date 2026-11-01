@@ -70,11 +70,25 @@ export const valueLedger = (
   );
 const hash = (token: string) =>
   createHash('sha256').update(token).digest('hex');
+
+function assertWhatsMediDestination(destination: string) {
+  if (
+    typeof destination !== 'string' ||
+    !destination.startsWith('/') ||
+    destination.startsWith('//') ||
+    /wacrm/i.test(destination)
+  ) {
+    throw new OperationalError('WhatsMedi-only handoff destination required', '22P02');
+  }
+  return destination;
+}
+
 export async function createProviderHandoff(
   db: SupabaseClient,
   actor: Operator,
   destination: string
 ) {
+  destination = assertWhatsMediDestination(destination);
   const token = randomBytes(32).toString('base64url');
   const result = await experience<{
     expiresInSeconds: number;

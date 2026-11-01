@@ -15,7 +15,7 @@ export default function Page() {
           <div className="mt-8 rounded-lg bg-slate-50 p-5 text-sm text-slate-600">
             This workspace is now part of the Provider Portal route structure.
             Business actions will be connected against the existing WhatsMedi
-            and WACRM contracts in the next implementation slices.
+            and WhatsMedi contracts in the next implementation slices.
           </div>
         </div>
       </div>

@@ -62,7 +62,7 @@ export default function ResetPasswordPage() {
       <section className="w-full max-w-md space-y-5 rounded-xl border border-border bg-card p-6">
         <div>
           <h1 className="text-xl font-semibold text-foreground">Reset your password</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Choose a new password for your WACRM account.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Choose a new password for your WhatsMedi account.</p>
         </div>
         {checking ? <p role="status">Checking your recovery link…</p> : complete ? (
           <div role="status" className="space-y-4">

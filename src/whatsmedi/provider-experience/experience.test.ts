@@ -195,6 +195,9 @@ describe('WhatsMedi One provider context, authorization, handoff and value found
     await expect(
       createProviderHandoff(fixture.db, owner, 'https://example.invalid')
     ).rejects.toThrow();
+    await expect(
+      createProviderHandoff(fixture.db, owner, '/wacrm/dashboard')
+    ).rejects.toThrow(/WhatsMedi-only/i);
   });
   it('rejects unsupported value attribution and never counts unaudited revenue', async () => {
     const ledger = await valueLedger(fixture.db, owner, 'trial', true);

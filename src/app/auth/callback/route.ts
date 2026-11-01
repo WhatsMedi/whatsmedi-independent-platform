@@ -6,7 +6,7 @@ import {
   getPasswordRecoveryDestination,
 } from '@/lib/auth/password-recovery'
 
-const RECOVERY_COOKIE = 'wacrm-password-recovery'
+const RECOVERY_COOKIE = 'whatsmedi-password-recovery'
 const RECOVERY_COOKIE_PATH = '/api/auth/password-reset'
 
 function destinationBase(request: Request): string | null {

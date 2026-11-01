@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getPasswordRecoveryBaseUrl } from '@/lib/auth/password-recovery'
 import { isValidPasswordRecoveryMarker } from '@/lib/auth/password-recovery-marker'
 
-const RECOVERY_COOKIE = 'wacrm-password-recovery'
+const RECOVERY_COOKIE = 'whatsmedi-password-recovery'
 const RECOVERY_COOKIE_PATH = '/api/auth/password-reset'
 
 function configuredOrigin(request: Request): string | null {
