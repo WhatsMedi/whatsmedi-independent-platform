@@ -8,10 +8,11 @@ import {
   byFamily,
   families,
   HEALTHCARE_SOLUTIONS,
+  AI_PLATFORM_DEVELOPER_SECTIONS,
   type WebsiteFamily,
 } from "@/whatsmedi/website/public-catalog";
 
-type FooterLink = { label: string; href: string; external?: boolean };
+type FooterLink = { label: string; href: string; external?: boolean; sectionHeading?: boolean };
 
 const familyRoutes: Record<WebsiteFamily, string> = {
   products: "/products",
@@ -62,10 +63,17 @@ export function PublicFooter() {
       (family): [string, FooterLink[]] => [
         families[family].title,
         [
-          { label: families[family].title, href: familyRoutes[family] },
-          ...byFamily(family)
-            .filter((item) => item.id !== "page" && item.id !== "company")
-            .map((item) => ({ label: item.title, href: `/explore/${item.id}` })),
+          ...(family === "ai-platform"
+            ? AI_PLATFORM_DEVELOPER_SECTIONS.flatMap((section) => [
+                { label: section.label, href: familyRoutes[family], sectionHeading: true },
+                ...section.links,
+              ])
+            : [
+                { label: families[family].title, href: familyRoutes[family] },
+                ...byFamily(family)
+                  .filter((item) => item.id !== "page" && item.id !== "company")
+                  .map((item) => ({ label: item.title, href: `/explore/${item.id}` })),
+              ]),
           ...(family === "company"
             ? [{ label: "GloJal Foundation", href: "https://www.glojal.org/", external: true }]
             : []),
@@ -92,7 +100,11 @@ export function PublicFooter() {
               </h2>
               <div className="mt-4 grid gap-2.5">
                 {uniqueLinks(links).map((link) =>
-                  link.external ? (
+                  link.sectionHeading ? (
+                    <p key={`${link.href}-${link.label}`} className="pt-2 text-xs font-semibold uppercase tracking-wide text-teal-700">
+                      {link.label}
+                    </p>
+                  ) : link.external ? (
                     <a
                       key={`${link.href}-${link.label}`}
                       href={link.href}

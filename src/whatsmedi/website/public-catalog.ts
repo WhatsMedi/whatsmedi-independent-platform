@@ -12,6 +12,25 @@ export type HealthcareSolution = Readonly<{
   availability: SolutionAvailability;
 }>;
 
+export type NavigationLink = Readonly<{ label: string; href: string }>;
+export type NavigationSection = Readonly<{ label: string; links: readonly NavigationLink[] }>;
+
+/** Canonical AI Platform & Developers structure shared by header and footer. */
+export const AI_PLATFORM_DEVELOPER_SECTIONS: readonly NavigationSection[] = [
+  { label: "CORE PLATFORM", links: [
+    { label: "WhatsMedi Healthcare AI Platform™", href: "/products/healthcare-ai-platform" },
+    { label: "Powered by MedCareGPT™", href: "/products/medcaregpt" },
+  ] },
+  { label: "AI CAPABILITIES", links: [
+    { label: "Healthcare AI", href: "/explore/healthcare-ai" },
+    { label: "Healthcare AI Agents", href: "/explore/ai-agents" },
+  ] },
+  { label: "BUILD & INTEGRATE", links: [
+    { label: "Developers & APIs", href: "/explore/developers" },
+    { label: "Integrations & Interoperability", href: "/explore/integrations" },
+  ] },
+] as const;
+
 /** Canonical six-family solution taxonomy shared by the hub and navigation. */
 export const HEALTHCARE_SOLUTIONS: readonly HealthcareSolution[] = [
   { id: "personal-family-health", title: "Personal & Family Health", href: "/seekers", summary: "Health understanding, family coordination and continuity pathways.", capabilities: ["Health questions and understanding", "Family-health coordination", "Follow-up pathways"], availability: "Early Access" },
