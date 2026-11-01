@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { PROVIDER_TYPE_REGISTRY, PROVIDER_ONBOARDING_CATEGORIES, type ProviderType } from '@/whatsmedi/provider-experience/provider-type-registry';
 import { readPublicProviderEntry } from '@/whatsmedi/provider-experience/public-provider-entry';
+import { UNIVERSAL_PROVIDER_TRIAL } from '@/whatsmedi/provider-experience/founding-offer';
 
 const providerSpaceNameLabels: Partial<Record<ProviderType, string>> = {
   DOCTOR: 'Practice Name',
@@ -88,7 +89,7 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
       const result = await response.json();
       if (!response.ok)
         throw new Error(result.error?.message ?? 'Activation failed');
-      setStatus('Private provider presence created. Credentials are pending independent review. The server-authorized Digital Space includes a 15-day synthetic development trial; regulated services remain disabled until review.');
+      setStatus(`Private provider presence created. Credentials are pending independent review. The server-authorized Digital Space includes a ${UNIVERSAL_PROVIDER_TRIAL.days}-day development trial; regulated services remain disabled until review.`);
       router.refresh();
     } catch (error) {
       setStatus(
@@ -105,7 +106,7 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
         Your identity. Your brand. Your customers. Create your own digital space with WhatsMedi™.
       </p>
       <p className="rounded-xl bg-teal-50 p-3 text-sm text-teal-900">
-        Start a 15-day Digital Space trial after your identity and provider credentials are submitted. This is a development entitlement only; independent review is required before any regulated service or public listing is enabled.
+        {UNIVERSAL_PROVIDER_TRIAL.name}. The clock starts only after server-authorized activation. Unsupported categories receive a restricted preview or Early Access path; no signup or category selection grants provider permissions.
       </p>
       <form onSubmit={verify} className="grid gap-3 sm:grid-cols-3">
         <label>
