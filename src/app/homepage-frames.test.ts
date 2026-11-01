@@ -13,7 +13,27 @@ describe('homepage three-frame structure', () => {
     expect(products).toBeGreaterThan(intelligence);
     expect(source.slice(hero, intelligence)).not.toContain('homepage-frame-02-medcaregpt');
     expect(source.slice(intelligence, products)).not.toContain('homepage-frame-03-products');
-    expect(source.slice(products)).toContain('aria-label="Four core WhatsMedi products"');
-    expect(source.slice(products).match(/<article /g)?.length).toBe(4);
+    const productsEnd = source.indexOf('id="homepage-section-04-seeker-journeys"');
+    const productsFrame = source.slice(products, productsEnd);
+    expect(productsFrame).toContain('aria-label="Four core WhatsMedi products"');
+    expect(productsFrame.match(/<article /g)?.length).toBe(4);
+  });
+
+  it('keeps the approved post-product homepage sections in exact order', () => {
+    const sections = [
+      'homepage-section-04-seeker-journeys',
+      'homepage-section-05-ai-actions',
+      'homepage-section-06-health-context',
+      'homepage-section-07-carenetwork',
+      'homepage-section-08-providers',
+      'homepage-section-09-actions',
+      'homepage-section-10-family-health',
+      'homepage-section-11-relationships',
+      'homepage-section-12-journey-cta',
+    ].map((id) => source.indexOf(`id="${id}"`));
+    expect(sections.every((position) => position >= 0)).toBe(true);
+    expect(sections).toEqual([...sections].sort((a, b) => a - b));
+    expect(source).toContain('Start on WhatsApp');
+    expect(source).toContain('Continue on Secure Web');
   });
 });
