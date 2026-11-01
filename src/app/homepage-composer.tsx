@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Mic, MicOff } from 'lucide-react'
 import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff'
+import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer'
 
 type SpeechRecognitionResultEvent = Event & {
   results: { [index: number]: { [index: number]: { transcript: string }; isFinal: boolean }; length: number }
@@ -47,6 +48,7 @@ export function HomepageActions() {
     {expanded && <div id="homepage-more-actions" className="absolute top-full z-20 mt-2 grid w-[min(92vw,23rem)] grid-cols-1 gap-1 rounded-2xl border border-slate-200 bg-white p-2 text-left shadow-[0_14px_35px_rgba(15,23,42,.14)]">
       {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     </div>}
+    <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
   </div>
 }
 
