@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 import {
-  PRODUCT_DETAILS,
+  CORE_PRODUCT_DETAILS,
+  SHARED_INTELLIGENCE,
   PROVIDER_JOURNEYS,
   SEEKER_JOURNEYS,
   byFamily,
@@ -48,7 +49,8 @@ export function PublicFooter() {
   ];
 
   const groups: Array<[string, FooterLink[]]> = [
-    ["Products", PRODUCT_DETAILS.map(([slug, label]) => ({ label, href: `/products/${slug}` }))],
+    ["Products", CORE_PRODUCT_DETAILS.map(([slug, label]) => ({ label, href: `/products/${slug}` }))],
+    ["Powered by MedCareGPT™", SHARED_INTELLIGENCE.map(([slug]) => ({ label: "MedCareGPT™", href: `/products/${slug}` }))],
     ["For Seekers", SEEKER_JOURNEYS.map(([slug, label]) => ({ label, href: `/seekers/${slug}` }))],
     ["For Providers", providerLinks],
     ...(["solutions", "ai-platform", "resources", "trust", "company"] as WebsiteFamily[]).map(

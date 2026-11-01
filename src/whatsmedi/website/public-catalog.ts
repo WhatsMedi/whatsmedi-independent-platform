@@ -8,7 +8,7 @@ const entry = (id: SitemapCategoryId, family: WebsiteFamily, title: string, audi
 export const PUBLIC_CATALOG: readonly CatalogEntry[] = [
  entry("page","company","WhatsMedi homepage","Seekers, providers and the ecosystem","The public starting point for the WhatsMedi pre-launch experience.","approved-positioning"),
  entry("product","products","WhatsMedi products","Every healthcare relationship","Four connected product directions on one shared platform.","approved-positioning"),
- entry("medcaregpt","products","MedCareGPT™","Seekers and providers","The shared healthcare intelligence layer; the public site does not offer live clinical AI.","approved-positioning"),
+ entry("medcaregpt","ai-platform","Powered by MedCareGPT™","Shared intelligence engine","The shared healthcare intelligence layer behind the four WhatsMedi products; the public site does not offer live clinical AI.","approved-positioning"),
  entry("seekers","seekers","For seekers and families","People exploring health information","A future health-understanding and care-navigation direction.","approved-positioning"),
  entry("providers","providers","For healthcare providers","Healthcare organizations and clinicians","A future accountable provider-workspace direction.","approved-positioning"),
  entry("provider-categories","providers","Provider categories","Healthcare service organizations","A local review index for future category journeys; no category service is operational."),
@@ -61,10 +61,18 @@ export const PROVIDER_JOURNEYS = [
  ["hospitals","Hospitals"],["doctors","Doctors"],["clinics","Clinics"],["diagnostics","Diagnostics"],["pharmacies","Pharmacies"],["homecare","Homecare"],["ambulance-services","Ambulance Services"],["rehabilitation","Rehabilitation"],["wellness","Wellness"],["allied-healthcare","Allied Healthcare"],
  ["dental-optical-specialty-care","Dental, Optical & Specialty Care"],
 ] as const;
-export const PRODUCT_DETAILS = [
- ["medcaregpt","MedCareGPT™","Shared healthcare intelligence direction with governed synthetic preview only."],
+/** The four commercial/product surfaces shown as WhatsMedi's core products. */
+export const CORE_PRODUCT_DETAILS = [
  ["whatsmedi-health","WhatsMedi Health™","A seeker/family-facing health-understanding direction."],
  ["clinical-copilot","WhatsMedi Clinical Copilot™","A professional AI-assistance direction for verified clinicians."],
  ["whatsmedi-one","WhatsMedi One™","A provider workspace direction for accountable engagement and coordination."],
  ["healthcare-ai-platform","WhatsMedi Healthcare AI Platform™","A governed connectivity and infrastructure direction."],
 ] as const;
+
+/** MedCareGPT is the shared intelligence engine, with its existing route retained. */
+export const SHARED_INTELLIGENCE = [
+ ["medcaregpt","MedCareGPT™","Shared healthcare intelligence direction with governed synthetic preview only."],
+] as const;
+
+/** All five existing product routes remain statically generated. */
+export const PRODUCT_DETAILS = [...CORE_PRODUCT_DETAILS, ...SHARED_INTELLIGENCE] as const;
