@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { PROVIDER_TYPE_REGISTRY, PROVIDER_TYPES, type ProviderType } from '@/whatsmedi/provider-experience/provider-type-registry';
+import { PROVIDER_TYPE_REGISTRY, PROVIDER_ONBOARDING_CATEGORIES, type ProviderType } from '@/whatsmedi/provider-experience/provider-type-registry';
 import { readPublicProviderEntry } from '@/whatsmedi/provider-experience/public-provider-entry';
 
 const providerSpaceNameLabels: Partial<Record<ProviderType, string>> = {
@@ -25,11 +25,18 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [providerType, setProviderType] = useState<ProviderType>(initialProviderType ?? 'DOCTOR');
+  const initialCategory = PROVIDER_ONBOARDING_CATEGORIES.find((item) => item.providerType === (initialProviderType ?? 'DOCTOR'))?.slug ?? 'doctors';
+  const [category, setCategory] = useState(initialCategory);
+  const selectedCategory = PROVIDER_ONBOARDING_CATEGORIES.find((item) => item.slug === category) ?? PROVIDER_ONBOARDING_CATEGORIES[0];
+  const activationType = selectedCategory.providerType;
   useEffect(() => {
     // A public referral can only preselect a category. The authenticated
     // provider must still submit it through the existing server validation.
     const entry = readPublicProviderEntry();
-    if (entry) setProviderType(entry.providerType);
+    if (entry) {
+      setProviderType(entry.providerType);
+      setCategory(PROVIDER_ONBOARDING_CATEGORIES.find((item) => item.providerType === entry.providerType)?.slug ?? 'doctors');
+    }
   }, []);
   async function verify(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,11 +65,16 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
   }
   async function provision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!activationType) {
+      setStatus(`${selectedCategory.label} onboarding is available through Early Access. Independent verification and a category-specific activation contract are required before a Digital Space can be provisioned.`);
+      return;
+    }
     setBusy(true);
     const values = new FormData(event.currentTarget);
     const payload = {
-      ...Object.fromEntries(values), action: 'begin', providerType, channel: 'web',
-      credentialReferences: Object.fromEntries(PROVIDER_TYPE_REGISTRY[providerType].credentials.map((credential) => [credential, String(values.get(`credential.${credential}`) ?? '')])),
+      ...Object.fromEntries(values), action: 'begin', channel: 'web',
+      providerType: activationType,
+      credentialReferences: Object.fromEntries(PROVIDER_TYPE_REGISTRY[activationType].credentials.map((credential) => [credential, String(values.get(`credential.${credential}`) ?? '')])),
     };
     try {
       const response = await fetch('/api/provider/activation', {
@@ -76,7 +88,7 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
       const result = await response.json();
       if (!response.ok)
         throw new Error(result.error?.message ?? 'Activation failed');
-      setStatus('Private provider presence created. Credentials are pending independent review.');
+      setStatus('Private provider presence created. Credentials are pending independent review. The server-authorized Digital Space includes a 15-day synthetic development trial; regulated services remain disabled until review.');
       router.refresh();
     } catch (error) {
       setStatus(
@@ -91,6 +103,9 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
       <h2 className="text-xl font-semibold">Create Your WhatsMedi Digital Space</h2>
       <p>
         Your identity. Your brand. Your customers. Create your own digital space with WhatsMedi™.
+      </p>
+      <p className="rounded-xl bg-teal-50 p-3 text-sm text-teal-900">
+        Start a 15-day Digital Space trial after your identity and provider credentials are submitted. This is a development entitlement only; independent review is required before any regulated service or public listing is enabled.
       </p>
       <form onSubmit={verify} className="grid gap-3 sm:grid-cols-3">
         <label>
@@ -133,27 +148,31 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
             />
           </label>
         ))}
-        <label>
-          Provider type
+          <label>
+          Provider category
           <select
             className="block w-full rounded border p-2"
-            name="providerType"
-            value={providerType}
-            onChange={(event) => setProviderType(event.target.value as ProviderType)}
+            name="providerCategory"
+            value={category}
+            onChange={(event) => {
+              const next = PROVIDER_ONBOARDING_CATEGORIES.find((item) => item.slug === event.target.value) ?? PROVIDER_ONBOARDING_CATEGORIES[0];
+              setCategory(next.slug);
+              if (next.providerType) setProviderType(next.providerType);
+            }}
           >
-            {PROVIDER_TYPES.map((type) => (
-              <option key={type} value={type}>{PROVIDER_TYPE_REGISTRY[type].label}</option>
+            {PROVIDER_ONBOARDING_CATEGORIES.map((item) => (
+              <option key={item.slug} value={item.slug}>{item.label}{item.providerType ? '' : ' · Early Access'}</option>
             ))}
           </select>
         </label>
-        {PROVIDER_TYPE_REGISTRY[providerType].credentials.map((credential) => (
+        {activationType && PROVIDER_TYPE_REGISTRY[activationType].credentials.map((credential) => (
           <label key={credential}>
             {credential.replaceAll('_', ' ')} reference
             <input name={`credential.${credential}`} className="block w-full rounded border p-2" required />
           </label>
         ))}
         <button disabled={busy} className="rounded bg-teal-700 p-3 text-white">
-          Create My Digital Space
+          {activationType ? 'Create My Digital Space' : 'Continue with Early Access'}
         </button>
       </form>
       <p role="status">{status}</p>

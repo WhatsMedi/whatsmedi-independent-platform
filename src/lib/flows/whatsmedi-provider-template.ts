@@ -15,6 +15,8 @@ const SERVICE_SETUP: Record<ProviderType, { title: string; service: string; avai
   NURSING_PROVIDER: { title: 'Nursing provider', service: 'Which nursing services are within your registered scope of practice?', availability: 'Which areas, visit hours and shifts can you support?', operation: 'Nursing visits and shift coordination with scope checks' },
   MENTAL_HEALTH_PROFESSIONAL: { title: 'Mental health', service: 'What is your professional role and consultation scope? Do not share patient details.', availability: 'What are your consultation hours and privacy arrangements?', operation: 'Private appointment coordination; clinical information stays in secure workflows' },
   AMBULANCE_SERVICE: { title: 'Ambulance service', service: 'Which vehicle and crew types do you operate?', availability: 'Which service areas and staffed hours do you cover?', operation: 'Availability enquiries and transport coordination; no dispatch is confirmed by this menu' },
+  HOMECARE: { title: 'Homecare', service: 'Which homecare services and staff categories do you provide?', availability: 'Which areas, visit hours and shift arrangements can you support?', operation: 'Homecare requests, staffing and visit coordination' },
+  WELLNESS: { title: 'Wellness', service: 'Which wellbeing services do you provide within your approved scope?', availability: 'Which locations, hours and appointment formats can you support?', operation: 'Wellness enquiries and authorised follow-up coordination' },
 };
 
 const node = (node_key: string, node_type: FlowTemplateNode['node_type'], config: FlowTemplateNode['config']): FlowTemplateNode => ({ node_key, node_type, config });

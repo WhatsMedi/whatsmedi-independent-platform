@@ -16,9 +16,36 @@ export const PROVIDER_TYPE_REGISTRY = {
   NURSING_PROVIDER: { label: 'Nursing provider', presence: 'Digital Nursing Service', operatingUnit: 'Nursing service', credentials: ['professional_registration'], capabilities: ['crm', 'care_coordination'] },
   MENTAL_HEALTH_PROFESSIONAL: { label: 'Mental-health professional', presence: 'Digital Mental Health Practice', operatingUnit: 'Practice', credentials: ['professional_registration'], capabilities: ['crm', 'care_coordination'] },
   AMBULANCE_SERVICE: { label: 'Ambulance service', presence: 'Digital Ambulance Service', operatingUnit: 'Ambulance service', credentials: ['transport_licence'], capabilities: ['crm'] },
+  HOMECARE: { label: 'Homecare', presence: 'Digital Homecare', operatingUnit: 'Homecare service', credentials: ['organisation_registration'], capabilities: ['crm'] },
+  WELLNESS: { label: 'Wellness', presence: 'Digital Wellness Practice', operatingUnit: 'Wellness practice', credentials: ['organisation_registration'], capabilities: ['crm', 'care_coordination'] },
 } as const;
 
 export type ProviderType = keyof typeof PROVIDER_TYPE_REGISTRY;
 export const PROVIDER_TYPES = Object.keys(PROVIDER_TYPE_REGISTRY) as ProviderType[];
 export const isProviderType = (value: unknown): value is ProviderType =>
   typeof value === 'string' && value in PROVIDER_TYPE_REGISTRY;
+
+/**
+ * Public provider discovery has fourteen frozen categories. This mapping keeps
+ * that public taxonomy separate from the governed activation codes: a category
+ * without an approved activation contract remains Early Access and can never
+ * be turned into provider authority by a client-selected value.
+ */
+export const PROVIDER_ONBOARDING_CATEGORIES = [
+  { slug: 'hospitals', label: 'Hospitals', providerType: 'HOSPITAL' },
+  { slug: 'doctors', label: 'Doctors', providerType: 'DOCTOR' },
+  { slug: 'clinics', label: 'Clinics', providerType: 'CLINIC' },
+  { slug: 'optical', label: 'Optical', providerType: null },
+  { slug: 'dental', label: 'Dental', providerType: 'DENTIST' },
+  { slug: 'diagnostics', label: 'Diagnostics', providerType: 'DIAGNOSTIC_LAB' },
+  { slug: 'phlebotomists', label: 'PhlebGo™ — Phlebotomists & PhleboPreneurs™', providerType: null },
+  { slug: 'pharmacies', label: 'Pharmacies', providerType: 'PHARMACY' },
+  { slug: 'homecare', label: 'Homecare', providerType: 'HOMECARE' },
+  { slug: 'ambulance-services', label: 'Ambulance Services', providerType: 'AMBULANCE_SERVICE' },
+  { slug: 'rehabilitation', label: 'Rehabilitation', providerType: 'PHYSIOTHERAPIST' },
+  { slug: 'wellness', label: 'Wellness', providerType: 'WELLNESS' },
+  { slug: 'allied-healthcare', label: 'Allied Healthcare', providerType: 'NURSING_PROVIDER' },
+  { slug: 'specialty-care', label: 'Specialty Care', providerType: 'MENTAL_HEALTH_PROFESSIONAL' },
+] as const satisfies ReadonlyArray<{ slug: string; label: string; providerType: ProviderType | null }>;
+
+export type ProviderOnboardingCategory = typeof PROVIDER_ONBOARDING_CATEGORIES[number];

@@ -202,6 +202,22 @@ export const PROVIDER_WORKFLOW_PACKS: Readonly<Record<ProviderType, ProviderWork
     services: [service('authorised_transport_request', 'Authorised transport request', 'care_coordination', 'Authorised transport coordination evidence', 'Receiving-facility handoff', { requiresLegalGate: true })],
     forward: ['intake', 'consent', 'J1 request', 'transport acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'receiving-facility handoff'], cancellation: 'Seeker may cancel pending request.', escalation: 'Direct emergency situations to authorised emergency channels.', contracts: ['J0', 'J1', 'J2'],
   }),
+  HOMECARE: standard('HOMECARE', {
+    function: 'Homecare coordination and authorised visit requests.',
+    requesterRoles: ['SEEKER', 'PROVIDER'], responsibleRole: 'Authorised homecare coordinator',
+    professionalApproval: 'Organisation verification and scope checks are required before any service outcome.',
+    externalAdapter: 'No homecare dispatch or staffing adapter is activated by this pack.',
+    services: [service('homecare_request', 'Homecare request', 'care_coordination', 'Authorised provider response', 'Follow-up preparation')],
+    forward: ['intake', 'consent', 'J1 request', 'homecare acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'follow-up'], cancellation: 'Seeker may cancel pending request.', escalation: 'Escalate to authorised homecare operations.', contracts: ['J0', 'J1', 'J2', 'J3'],
+  }),
+  WELLNESS: standard('WELLNESS', {
+    function: 'Wellness and prevention coordination within an approved scope.',
+    requesterRoles: ['SEEKER', 'PROVIDER'], responsibleRole: 'Authorised wellness provider',
+    professionalApproval: 'Provider identity and service scope must be independently reviewed.',
+    externalAdapter: 'No wellness booking or outcomes adapter is activated by this pack.',
+    services: [service('wellness_request', 'Wellness request', 'care_coordination', 'Authorised provider response', 'Follow-up preparation')],
+    forward: ['intake', 'consent', 'J1 request', 'wellness acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'follow-up'], cancellation: 'Seeker may cancel pending request.', escalation: 'Escalate to authorised wellness operations.', contracts: ['J0', 'J1', 'J2', 'J3'],
+  }),
 };
 
 export type WorkflowResolveInput = Readonly<{

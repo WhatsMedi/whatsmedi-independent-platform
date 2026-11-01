@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROVIDER_TYPES } from './provider-type-registry';
+import { PROVIDER_ONBOARDING_CATEGORIES, PROVIDER_TYPES } from './provider-type-registry';
 import {
   publicProviderEntryFromValues,
   publicProviderLoginHref,
@@ -8,6 +8,13 @@ import {
 } from './public-provider-entry';
 
 describe('public provider entry bridge', () => {
+  it('exposes the frozen fourteen-category onboarding taxonomy without granting unsupported activation', () => {
+    expect(PROVIDER_ONBOARDING_CATEGORIES).toHaveLength(14);
+    expect(new Set(PROVIDER_ONBOARDING_CATEGORIES.map((item) => item.slug)).size).toBe(14);
+    expect(PROVIDER_ONBOARDING_CATEGORIES.find((item) => item.slug === 'phlebotomists')?.providerType).toBeNull();
+    expect(PROVIDER_ONBOARDING_CATEGORIES.find((item) => item.slug === 'doctors')?.providerType).toBe('DOCTOR');
+  });
+
   it('accepts every registry provider type as a non-authoritative public hint', () => {
     for (const providerType of PROVIDER_TYPES) {
       expect(publicProviderEntryFromValues({ providerType, source: 'public' })).toEqual({ providerType, source: 'public' });
