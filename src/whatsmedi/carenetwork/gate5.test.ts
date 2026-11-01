@@ -50,6 +50,7 @@ beforeAll(async () => {
     '20260927090000_whatsmedi_health_os_transactions.sql',
     '20260927110000_whatsmedi_gate4_operational_execution.sql',
     '20261003120000_whatsmedi_gate5_supply.sql',
+    '20261101150000_whatsmedi_gate5_account_safe.sql',
   ])
     await f.sql().exec(await readFile('supabase/migrations/' + name, 'utf8'));
   await f
@@ -104,12 +105,31 @@ beforeAll(async () => {
     name: 'SYNTHETIC seeker',
     phone: '12025550193',
   });
+  // The governed action contract deliberately requires actor_id (the resolved
+  // person identity) to resolve to auth.users. Provision that development-only
+  // identity before claiming the action.
+  await f.sql().query(
+    "insert into auth.users(id,phone,phone_confirmed_at) values($1,'12025550193',now()) on conflict (id) do nothing",
+    [entry.personId]
+  );
   await operate(f.db, actor, randomUUID(), 'consent', {
     personId: entry.personId,
     purpose: 'care_coordination',
     channel: 'synthetic_fixture',
     evidenceReference: 'g5-test',
   });
+  // Gate 1 claims resolve through the independent WhatsMedi mapping boundary.
+  // The legacy identity resolver intentionally preserves its historical row;
+  // mirror that fixture row into the owned mapping used by governed actions.
+  await f.sql().query(
+    `insert into whatsmedi_contact_mappings
+       (account_id, external_contact_id, person_id, whatsapp_identity_id)
+     select account_id, wacrm_contact_id::text, person_id, whatsapp_identity_id
+       from whatsmedi_wacrm_contact_mappings
+      where account_id=$1 and wacrm_contact_id=$2
+     on conflict (account_id, external_contact_id) do nothing`,
+    [account, entry.contactId]
+  );
   await f
     .sql()
     .query(
@@ -159,7 +179,7 @@ async function execute(match: MarketplaceMatch, key = randomUUID()) {
   return createGate5Runtime(f.db).execute({
     contact: {
       accountId: account,
-      wacrmContactId: entry.contactId,
+      externalContactId: entry.contactId,
       phone: '12025550193',
       name: 'SYNTHETIC seeker',
       source: 'whatsapp',
