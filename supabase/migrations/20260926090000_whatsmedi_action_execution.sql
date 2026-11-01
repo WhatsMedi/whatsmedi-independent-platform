@@ -1,12 +1,12 @@
--- Gate 1: durable action orchestration. Reuses person authorizations,
+-- Gate 1: durable action orchestration. Reuses WhatsMedi-owned person authorizations,
 -- appointments, follow-ups and the existing AI execution audit infrastructure.
 -- No existing rows are changed. Only server service-role callers may execute.
 create table public.whatsmedi_action_executions (
   id uuid primary key default gen_random_uuid(),
   account_id uuid not null,
   person_id uuid not null,
-  contact_id uuid not null,
-  actor_id uuid not null,
+  contact_id uuid not null references public.contacts(id),
+  actor_id uuid not null references auth.users(id),
   correlation_id text not null,
   idempotency_key text not null check (length(idempotency_key) > 0),
   fingerprint text not null,
@@ -17,6 +17,8 @@ create table public.whatsmedi_action_executions (
   follow_up_id uuid,
   created_at timestamptz not null default now(),
   completed_at timestamptz,
+  foreign key (account_id, person_id)
+    references public.whatsmedi_person_accounts(account_id, person_id),
   unique(account_id, idempotency_key)
 );
 alter table public.whatsmedi_action_executions enable row level security;
@@ -48,9 +50,9 @@ begin
     where account_id=(p_request->>'accountId')::uuid and person_id=(p_request->>'personId')::uuid
       and status='active' for share;
   if not found then raise exception 'Active membership required'; end if;
-  perform 1 from public.whatsmedi_wacrm_contact_mappings
+  perform 1 from public.whatsmedi_contact_mappings
     where account_id=(p_request->>'accountId')::uuid and person_id=(p_request->>'personId')::uuid
-      and wacrm_contact_id=(p_request->>'contactId')::uuid;
+      and external_contact_id=p_request->>'contactId';
   if not found then raise exception 'Identity mapping required'; end if;
 
   insert into public.whatsmedi_action_executions
@@ -90,8 +92,8 @@ begin
     and person_id=r.person_id and status='active' for share;
   if not found then raise exception 'Membership revoked before provider execution'; end if;
   perform 1 from public.whatsmedi_whatsapp_identities i
-    join public.whatsmedi_wacrm_contact_mappings m on m.whatsapp_identity_id=i.id
-    where m.account_id=r.account_id and m.person_id=r.person_id and m.wacrm_contact_id=r.contact_id
+    join public.whatsmedi_contact_mappings m on m.whatsapp_identity_id=i.id
+    where m.account_id=r.account_id and m.person_id=r.person_id and m.external_contact_id=r.contact_id::text
       and i.status='active' for share of i,m;
   if not found then raise exception 'Identity revoked before provider execution'; end if;
   -- Stable action UUID is also the local request UUID: retries cannot duplicate it.
