@@ -31,4 +31,15 @@ describe("unified public footer frame", () => {
     expect(source).not.toContain("rounded-2xl border border-slate");
     expect(source).not.toContain("shadow-");
   });
+
+  it("keeps social destinations in one accessible footer row", () => {
+    expect(source).toContain('aria-label="WhatsMedi social media"');
+    for (const platform of ["Instagram", "LinkedIn", "Facebook", "WhatsApp Support", "Share WhatsMedi on X"]) {
+      expect(source).toContain(`label: "${platform}"`);
+      expect(source).toContain(`aria-label={\`${platform} (opens in a new tab)\`}`);
+    }
+    expect(source).toContain("function SocialMark");
+    expect(source).toContain('target="_blank"');
+    expect(source).toContain('rel="noreferrer"');
+  });
 });
