@@ -10,6 +10,7 @@ import { publicCategoryOnboardingHref } from '@/whatsmedi/provider-experience/pu
 import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff';
 import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer';
 import { PROVIDER_CATEGORY_SPO_CONTRACTS } from '@/whatsmedi/website/structure-process-outcome';
+import { universalProviderProfile } from '@/whatsmedi/provider-experience/universal-provider-platform';
 const legacyCombinedRoute = ['dental-optical-specialty-care', 'Dental, Optical & Specialty Care'] as const;
 const find = (slug: string) =>
   PROVIDER_JOURNEYS.find((item) => item[0] === slug) ??
@@ -43,6 +44,8 @@ export default async function Page({
   if (!content) notFound();
   const workflowContract = PROVIDER_CATEGORY_SPO_CONTRACTS.find((entry) => entry.route === `/providers/${slug}`);
   if (!workflowContract) notFound();
+  const platformProfile = universalProviderProfile(slug);
+  if (!platformProfile) notFound();
   return (
     <PublicPage
       eyebrow="Provider category · local review draft"
@@ -88,6 +91,37 @@ export default async function Page({
           <div><dt className="font-semibold text-slate-900">Outcome</dt><dd className="mt-1 text-slate-600">{workflowContract.outcome}</dd></div>
           <div><dt className="font-semibold text-slate-900">Evidence</dt><dd className="mt-1 text-slate-600">{workflowContract.evidence}</dd></div>
         </dl>
+      </section>
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6" aria-labelledby="provider-platform-lifecycle">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">Structure → function → process → outcome → evidence → next action</p>
+        <h2 id="provider-platform-lifecycle" className="mt-2 text-xl font-semibold">How this provider space works</h2>
+        <p className="mt-3 text-sm leading-6 text-slate-600">{platformProfile.structure.join(' · ')}</p>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <div>
+            <h3 className="font-semibold text-slate-900">Process</h3>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-600">
+              {platformProfile.process.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900">Function and outcome</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-600">
+              {platformProfile.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900">Evidence</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-600">
+              {platformProfile.evidence.map((evidence) => <li key={evidence}>{evidence}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900">Next action and continuity</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.conversion.join(' · ')}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.continuity.join(' · ')}</p>
+          </div>
+        </div>
+        <p className="mt-5 border-t border-slate-200 pt-4 text-sm font-medium text-slate-700">Capability status: {platformProfile.state === 'AVAILABLE_IN_CONTRACT' ? 'Available in governed contract; activation remains server-authorized.' : 'Restricted preview; privileged provider operations are not enabled.'}</p>
       </section>
       <FoundingProviderOffer categoryLabel={item[1]} />
       <div className="mt-8 flex flex-wrap gap-3">
