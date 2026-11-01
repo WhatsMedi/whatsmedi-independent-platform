@@ -36,4 +36,14 @@ describe('homepage three-frame structure', () => {
     expect(source).toContain('Start on WhatsApp');
     expect(source).toContain('Continue on Secure Web');
   });
+
+  it('uses one responsive min-height token for all twelve homepage sections', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/app/globals.css'), 'utf8');
+    expect(css).toContain('--homepage-frame-min-height');
+    expect(css).toContain('[data-homepage-frame]');
+    expect(css).toContain('[data-homepage-section]');
+    expect(css).toContain('100svh');
+    const sectionCount = (source.match(/data-homepage-(?:frame|section)=/g) ?? []).length;
+    expect(sectionCount).toBe(12);
+  });
 });

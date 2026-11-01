@@ -9,6 +9,22 @@
 :root {
   --font-sans: Arial, Helvetica, sans-serif;
   --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --homepage-frame-min-height: max(520px, calc(100svh - 82px));
+}
+
+/* Shared visible frame rhythm for the public homepage. The viewport-based
+   token accounts for the public header while min-height keeps content free to
+   grow naturally instead of forcing a fixed viewport height. */
+[data-homepage-frame],
+[data-homepage-section] {
+  min-height: 58vh;
+  min-height: var(--homepage-frame-min-height);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --homepage-frame-min-height: max(460px, calc(100svh - 72px));
+  }
 }
 
 /* The founder-supplied JPEG includes white canvas around the artwork. Keep
