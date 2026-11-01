@@ -3,6 +3,13 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { pharmacyHostPath } from '@/whatsmedi/pharmacy/host-routing'
 
 export async function middleware(request: NextRequest) {
+  const hostname = request.nextUrl.hostname.toLowerCase()
+  if ((hostname === 'medcaregpt.health' || hostname === 'www.medcaregpt.health') && request.nextUrl.pathname === '/') {
+    const aiUrl = request.nextUrl.clone()
+    aiUrl.pathname = '/medcaregpt'
+    return NextResponse.rewrite(aiUrl)
+  }
+
   // The private synthetic workspace owns its session and CSRF boundary. In an
   // isolated local preview it must remain usable even when Supabase is not
   // configured; never bypass Supabase for normal routes or non-development
