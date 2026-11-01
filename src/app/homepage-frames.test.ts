@@ -47,6 +47,18 @@ describe('homepage three-frame structure', () => {
     expect(actions).not.toContain('Illustrative conversation');
   });
 
+  it('uses canonical provider destinations in CareNetwork and audience-specific final CTAs', () => {
+    const care = source.slice(source.indexOf('id="homepage-section-07-carenetwork"'), source.indexOf('id="homepage-section-08-providers"'));
+    expect(care).toContain('PROVIDER_JOURNEYS.slice(0, 7)');
+    expect(care).toContain('href={href}');
+    expect(care).not.toContain('href="/providers" className="rounded-xl border');
+    const closing = source.slice(source.indexOf('id="homepage-section-12-journey-cta"'));
+    expect(closing).toContain('For seekers');
+    expect(closing).toContain('For providers');
+    expect(closing).toContain('buildWhatsAppHandoff("provider")');
+    expect(closing).toContain('/signup?role=provider');
+  });
+
   it('uses one responsive min-height token for all twelve homepage sections', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/app/globals.css'), 'utf8');
     expect(css).toContain('--homepage-frame-min-height');
