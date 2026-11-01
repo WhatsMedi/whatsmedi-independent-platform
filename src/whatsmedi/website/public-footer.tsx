@@ -2,13 +2,13 @@ import Link from "next/link";
 
 import {
   CORE_PRODUCT_DETAILS,
-  SHARED_INTELLIGENCE,
   PROVIDER_JOURNEYS,
   SEEKER_JOURNEYS,
   byFamily,
   families,
   HEALTHCARE_SOLUTIONS,
   AI_PLATFORM_DEVELOPER_SECTIONS,
+  MEDIMITRA_FOOTER_LINKS,
   type WebsiteFamily,
 } from "@/whatsmedi/website/public-catalog";
 
@@ -52,28 +52,25 @@ export function PublicFooter() {
 
   const groups: Array<[string, FooterLink[]]> = [
     ["Products", CORE_PRODUCT_DETAILS.map(([slug, label]) => ({ label, href: `/products/${slug}` }))],
-    ["Powered by MedCareGPT™", SHARED_INTELLIGENCE.map(([slug]) => ({ label: "MedCareGPT™", href: `/products/${slug}` }))],
     ["For Seekers", SEEKER_JOURNEYS.map(([slug, label]) => ({ label, href: `/seekers/${slug}` }))],
     ["For Providers", providerLinks],
     ["Healthcare Solutions", [
       { label: "All Healthcare Solutions", href: "/solutions" },
       ...HEALTHCARE_SOLUTIONS.map((solution) => ({ label: solution.title, href: solution.href })),
     ]],
-    ...(["ai-platform", "resources", "trust", "company"] as WebsiteFamily[]).map(
+    ["AI Platform & Developers", AI_PLATFORM_DEVELOPER_SECTIONS.flatMap((section) => [
+      { label: section.label, href: familyRoutes["ai-platform"], sectionHeading: true },
+      ...section.links,
+    ])],
+    ["MediMitra™", MEDIMITRA_FOOTER_LINKS.map((link) => ({ label: link.label, href: link.href }))],
+    ...(["resources", "trust", "company"] as WebsiteFamily[]).map(
       (family): [string, FooterLink[]] => [
         families[family].title,
         [
-          ...(family === "ai-platform"
-            ? AI_PLATFORM_DEVELOPER_SECTIONS.flatMap((section) => [
-                { label: section.label, href: familyRoutes[family], sectionHeading: true },
-                ...section.links,
-              ])
-            : [
-                { label: families[family].title, href: familyRoutes[family] },
-                ...byFamily(family)
-                  .filter((item) => item.id !== "page" && item.id !== "company")
-                  .map((item) => ({ label: item.title, href: `/explore/${item.id}` })),
-              ]),
+          { label: families[family].title, href: familyRoutes[family] },
+          ...byFamily(family)
+            .filter((item) => item.id !== "page" && item.id !== "company")
+            .map((item) => ({ label: item.title, href: `/explore/${item.id}` })),
           ...(family === "company"
             ? [{ label: "GloJal Foundation", href: "https://www.glojal.org/", external: true }]
             : []),

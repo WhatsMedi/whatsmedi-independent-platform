@@ -22,6 +22,13 @@ import {
   savePublicProviderEntry,
 } from '@/whatsmedi/provider-experience/public-provider-entry';
 
+type SignupRole = 'seeker' | 'provider' | 'developer';
+const signupRoles: ReadonlyArray<{ id: SignupRole; title: string; description: string; next: string }> = [
+  { id: 'seeker', title: 'Public Seeker', description: 'Explore your own health and family-care pathways.', next: '/early-access/seeker' },
+  { id: 'provider', title: 'Healthcare Provider', description: 'Register interest in a verified provider workspace.', next: '/early-access/provider_organization' },
+  { id: 'developer', title: 'Developer / Integration Partner', description: 'Register interest in governed sandbox integrations.', next: '/early-access/developer_partner' },
+];
+
 // `useSearchParams` opts the component out of static prerendering
 // unless wrapped in Suspense — same pattern as /login.
 export default function SignupPage() {
@@ -44,6 +51,10 @@ function SignupPageInner() {
     providerType: searchParams.get('providerType'),
     source: searchParams.get('source'),
   });
+  const requestedRole = searchParams.get('role');
+  const initialRole = signupRoles.some((item) => item.id === requestedRole)
+    ? (requestedRole as SignupRole)
+    : 'seeker';
   const loginHref = inviteToken
     ? `/login?invite=${encodeURIComponent(inviteToken)}`
     : publicProviderLoginHref(publicProviderEntry);
@@ -56,6 +67,7 @@ function SignupPageInner() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [role, setRole] = useState<SignupRole>(initialRole);
   const supabase = createClient();
 
   const handleSignup = async (e: React.FormEvent) => {
@@ -108,6 +120,7 @@ function SignupPageInner() {
   };
 
   if (success) {
+    const selectedRole = signupRoles.find((item) => item.id === role) ?? signupRoles[0];
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md border-border bg-card">
@@ -126,6 +139,12 @@ function SignupPageInner() {
                 ),
               })}
             </CardDescription>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Next step for <strong className="text-foreground">{selectedRole.title}</strong>: confirm your interest through the existing, fail-closed Early Access path.
+            </p>
+            <Link href={selectedRole.next} className="mt-2 inline-flex rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
+              Continue to role-specific Early Access
+            </Link>
           </CardHeader>
           <CardContent>
             <Link href={loginHref}>
@@ -167,6 +186,20 @@ function SignupPageInner() {
                 {error}
               </div>
             )}
+
+            <fieldset className="grid gap-2">
+              <legend className="text-sm font-medium text-muted-foreground">Choose your WhatsMedi entry</legend>
+              <p className="text-xs leading-5 text-muted-foreground">This selection describes your onboarding intent only. Server-side identity, role, tenant and membership checks remain authoritative.</p>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {signupRoles.map((item) => (
+                  <label key={item.id} className={`cursor-pointer rounded-xl border p-3 text-left transition-colors ${role === item.id ? 'border-teal-600 bg-teal-50' : 'border-border bg-muted'}`}>
+                    <input type="radio" name="signup-role" value={item.id} checked={role === item.id} onChange={() => setRole(item.id)} className="sr-only" />
+                    <span className="block text-sm font-semibold text-foreground">{item.title}</span>
+                    <span className="mt-1 block text-xs leading-5 text-muted-foreground">{item.description}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
             <div className="flex flex-col gap-2">
               <Label htmlFor="fullName" className="text-muted-foreground">

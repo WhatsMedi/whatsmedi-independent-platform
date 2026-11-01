@@ -31,6 +31,28 @@ export const AI_PLATFORM_DEVELOPER_SECTIONS: readonly NavigationSection[] = [
   ] },
 ] as const;
 
+/** Footer-only MediMitra entry points. Restricted capabilities remain clearly labelled. */
+export const MEDIMITRA_FOOTER_LINKS: readonly NavigationLink[] = [
+  { label: "Explore MediMitra™", href: "/medimitra" },
+  { label: "Become a WAHealthPreneur™ · Early Access", href: "/early-access/developer_partner" },
+  { label: "My MediMitra Network · Planned", href: "/medimitra" },
+  { label: "My Provider Network · Planned", href: "/medimitra" },
+  { label: "Earnings & Growth · Planned", href: "/medimitra" },
+  { label: "Partner Login / My WhatsMedi Space · Early Access", href: "/login" },
+] as const;
+
+export const PUBLIC_FOOTER_SECTION_ORDER = [
+  "Products",
+  "For Seekers",
+  "For Providers",
+  "Healthcare Solutions",
+  "AI Platform & Developers",
+  "MediMitra™",
+  "Resources & Learning",
+  "Trust, Safety & Privacy",
+  "Company",
+] as const;
+
 /** Canonical six-family solution taxonomy shared by the hub and navigation. */
 export const HEALTHCARE_SOLUTIONS: readonly HealthcareSolution[] = [
   { id: "personal-family-health", title: "Personal & Family Health", href: "/seekers", summary: "Health understanding, family coordination and continuity pathways.", capabilities: ["Health questions and understanding", "Family-health coordination", "Follow-up pathways"], availability: "Early Access" },
