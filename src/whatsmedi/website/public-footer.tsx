@@ -81,13 +81,13 @@ export function PublicFooter() {
 
   return (
     <footer className="border-t border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-14">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
           {groups.map(([title, links]) => (
             <section
               key={title}
               aria-labelledby={`footer-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              className="min-w-0 rounded-xl border border-slate-200 bg-white px-5 py-5"
+              className="min-w-0"
             >
               <h2
                 id={`footer-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
@@ -95,7 +95,7 @@ export function PublicFooter() {
               >
                 {title}
               </h2>
-              <div className="mt-4 grid gap-2.5">
+              <div className="mt-4 grid gap-2">
                 {uniqueLinks(links).map((link) =>
                   link.sectionHeading ? (
                     <p key={`${link.href}-${link.label}`} className="pt-2 text-xs font-semibold uppercase tracking-wide text-teal-700">
