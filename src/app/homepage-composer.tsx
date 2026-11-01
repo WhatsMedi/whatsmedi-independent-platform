@@ -39,6 +39,24 @@ const additionalActions = [
   ['BeatNCD™', 'https://wa.me/917060112112?text=Start%20BeatNCD'],
 ] as const
 
+const platformPathway = [
+  {
+    label: 'Structure',
+    title: 'One governed platform',
+    description: 'Seeker, provider, MedCareGPT and WhatsApp entry points share the same identity, consent and role boundaries.',
+  },
+  {
+    label: 'Process',
+    title: 'A clear next step',
+    description: 'Start with a question, choose WhatsApp or secure web, confirm what you share, then continue only through an authorised workflow.',
+  },
+  {
+    label: 'Outcome',
+    title: 'Traceable progress',
+    description: 'Supported actions remain visible as drafts or pending states until the required verification, provider review and consent checks are complete.',
+  },
+] as const
+
 export function HomepageActions() {
   const [expanded, setExpanded] = useState(false)
 
@@ -49,6 +67,24 @@ export function HomepageActions() {
       {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     </div>}
     <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
+    <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
+      <div className="rounded-2xl border border-slate-200/90 bg-white/75 p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">How WhatsMedi works</p>
+            <h2 id="homepage-pathway-heading" className="mt-1 text-lg font-semibold text-slate-950">Structure → process → outcome</h2>
+          </div>
+          <span className="text-xs text-slate-500">Every step follows its function.</span>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {platformPathway.map((step) => <article key={step.label} className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{step.label}</p>
+            <h3 className="mt-1 text-sm font-semibold text-slate-900">{step.title}</h3>
+            <p className="mt-1 text-xs leading-5 text-slate-600">{step.description}</p>
+          </article>)}
+        </div>
+      </div>
+    </section>
   </div>
 }
 
