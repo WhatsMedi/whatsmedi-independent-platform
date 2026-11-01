@@ -37,6 +37,16 @@ describe('homepage three-frame structure', () => {
     expect(source).toContain('Continue on Secure Web');
   });
 
+  it('keeps the AI conversation illustration distinct from the governed action lifecycle', () => {
+    const ai = source.slice(source.indexOf('id="homepage-section-05-ai-actions"'), source.indexOf('id="homepage-section-06-health-context"'));
+    const actions = source.slice(source.indexOf('id="homepage-section-09-actions"'), source.indexOf('id="homepage-section-10-family-health"'));
+    expect(ai).toContain('Illustrative conversation');
+    expect(ai).toContain('NOT SUBMITTED');
+    expect(actions).toContain('Synthetic lifecycle example');
+    expect(actions).toContain('Request pending');
+    expect(actions).not.toContain('Illustrative conversation');
+  });
+
   it('uses one responsive min-height token for all twelve homepage sections', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/app/globals.css'), 'utf8');
     expect(css).toContain('--homepage-frame-min-height');
