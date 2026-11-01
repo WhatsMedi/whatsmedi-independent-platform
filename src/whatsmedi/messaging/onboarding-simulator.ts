@@ -9,6 +9,11 @@ export type NormalizedInboundEvent = Readonly<{
 }>;
 
 export type SimulatedDelivery = Readonly<{ eventId: string; status: "queued" | "sent" | "delivered" | "failed"; reason?: string }>;
+export type OnboardingSimulatorSnapshot = Readonly<{
+  sessions: readonly OnboardingSession[];
+  seenEventIds: readonly string[];
+  deliveries: readonly SimulatedDelivery[];
+}>;
 
 /** Development-only provider simulator. It requires signed events and never calls a messaging vendor. */
 export function signSimulatorEvent(rawBody: string, secret: string) {
@@ -26,6 +31,12 @@ export class OnboardingSimulator {
   private readonly sessions = new Map<string, OnboardingSession>();
   private readonly seen = new Set<string>();
   private readonly deliveries = new Map<string, SimulatedDelivery>();
+
+  constructor(snapshot?: OnboardingSimulatorSnapshot) {
+    for (const session of snapshot?.sessions ?? []) this.sessions.set(session.sender.channelUserId, session);
+    for (const eventId of snapshot?.seenEventIds ?? []) this.seen.add(eventId);
+    for (const delivery of snapshot?.deliveries ?? []) this.deliveries.set(delivery.eventId, delivery);
+  }
 
   receive(rawBody: string, signature: string | null, secret: string) {
     if (!verifySimulatorSignature(rawBody, signature, secret)) throw new Error("Invalid inbound signature");
@@ -47,4 +58,12 @@ export class OnboardingSimulator {
   }
 
   session(senderId: string) { return this.sessions.get(senderId) ?? null; }
+
+  snapshot(): OnboardingSimulatorSnapshot {
+    return {
+      sessions: [...this.sessions.values()],
+      seenEventIds: [...this.seen],
+      deliveries: [...this.deliveries.values()],
+    };
+  }
 }

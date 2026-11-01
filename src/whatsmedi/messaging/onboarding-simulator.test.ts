@@ -24,4 +24,15 @@ describe("provider-independent onboarding simulator", () => {
     expect(result.session?.tenantId).toBe("tenant-b");
     expect(result.session?.role).toBeUndefined();
   });
+
+  it("rehydrates the onboarding session and delivery state after restart", () => {
+    const secret = "restart-test-secret";
+    const body = JSON.stringify({ eventId: "evt-restart", senderId: "sender-restart", tenantId: "tenant-restart", input: {} });
+    const first = new OnboardingSimulator();
+    const result = first.receive(body, signSimulatorEvent(body, secret), secret);
+    const reopened = new OnboardingSimulator(first.snapshot());
+    expect(reopened.session("sender-restart")?.id).toBe(result.session?.id);
+    expect(reopened.receive(body, signSimulatorEvent(body, secret), secret).duplicate).toBe(true);
+    expect(reopened.callback(result.outbox!.eventId, "delivered").status).toBe("delivered");
+  });
 });
