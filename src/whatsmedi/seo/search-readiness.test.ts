@@ -5,6 +5,7 @@ import {
   OAI_SEARCH_CRAWLER_ENABLED,
   PROHIBITED_ANALYTICS_FIELDS,
   canRecordEarlyAccessSuccess,
+  createPublicPlgEvent,
   searchCrawlerDisallow,
 } from "./search-readiness";
 
@@ -22,5 +23,15 @@ describe("search readiness release controls", () => {
     ]);
     expect(PROHIBITED_ANALYTICS_FIELDS).toContain("health_question");
     expect(canRecordEarlyAccessSuccess(true)).toBe(false);
+  });
+
+  it("requires explicit consent before creating a public PLG event", () => {
+    expect(createPublicPlgEvent({ name: "whatsapp_handoff_click", surface: "whatsapp", consented: false })).toBeNull();
+    expect(createPublicPlgEvent({ name: "first_value_activation", surface: "journey", consented: true, occurredAt: "2026-11-01T00:00:00.000Z" })).toEqual({
+      name: "first_value_activation",
+      surface: "journey",
+      consented: true,
+      occurredAt: "2026-11-01T00:00:00.000Z",
+    });
   });
 });

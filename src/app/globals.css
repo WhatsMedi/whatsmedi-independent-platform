@@ -9,7 +9,7 @@
 :root {
   --font-sans: Arial, Helvetica, sans-serif;
   --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --homepage-frame-min-height: max(520px, calc(100svh - 82px));
+  --homepage-frame-min-height: max(420px, min(720px, calc(100svh - 82px)));
 }
 
 /* Shared visible frame rhythm for the public homepage. The viewport-based
@@ -23,7 +23,7 @@
 
 @media (max-width: 768px) {
   :root {
-    --homepage-frame-min-height: max(460px, calc(100svh - 72px));
+    --homepage-frame-min-height: max(420px, min(640px, calc(100svh - 72px)));
   }
 }
 

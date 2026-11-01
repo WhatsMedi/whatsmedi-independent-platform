@@ -34,7 +34,7 @@ export const AI_PLATFORM_DEVELOPER_SECTIONS: readonly NavigationSection[] = [
 /** Footer-only MediMitra entry points. Restricted capabilities remain clearly labelled. */
 export const MEDIMITRA_FOOTER_LINKS: readonly NavigationLink[] = [
   { label: "Explore MediMitra™", href: "/medimitra" },
-  { label: "Become a WAHealthPreneur™ · Early Access", href: "/early-access/developer_partner" },
+  { label: "Become a WAHealthPreneur™ · Early Access", href: "/medimitra" },
   { label: "My MediMitra Network · Planned", href: "/medimitra" },
   { label: "My Provider Network · Planned", href: "/medimitra" },
   { label: "Earnings & Growth · Planned", href: "/medimitra" },

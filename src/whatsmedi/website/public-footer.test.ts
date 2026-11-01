@@ -38,5 +38,6 @@ describe("canonical public footer structure", () => {
       "Earnings & Growth · Planned",
       "Partner Login / My WhatsMedi Space · Early Access",
     ]);
+    expect(MEDIMITRA_FOOTER_LINKS[1].href).toBe("/medimitra");
   });
 });
