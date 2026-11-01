@@ -7,6 +7,7 @@ import {
   SEEKER_JOURNEYS,
   byFamily,
   families,
+  HEALTHCARE_SOLUTIONS,
   type WebsiteFamily,
 } from "@/whatsmedi/website/public-catalog";
 
@@ -53,7 +54,11 @@ export function PublicFooter() {
     ["Powered by MedCareGPT™", SHARED_INTELLIGENCE.map(([slug]) => ({ label: "MedCareGPT™", href: `/products/${slug}` }))],
     ["For Seekers", SEEKER_JOURNEYS.map(([slug, label]) => ({ label, href: `/seekers/${slug}` }))],
     ["For Providers", providerLinks],
-    ...(["solutions", "ai-platform", "resources", "trust", "company"] as WebsiteFamily[]).map(
+    ["Healthcare Solutions", [
+      { label: "All Healthcare Solutions", href: "/solutions" },
+      ...HEALTHCARE_SOLUTIONS.map((solution) => ({ label: solution.title, href: solution.href })),
+    ]],
+    ...(["ai-platform", "resources", "trust", "company"] as WebsiteFamily[]).map(
       (family): [string, FooterLink[]] => [
         families[family].title,
         [

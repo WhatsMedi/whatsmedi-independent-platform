@@ -2,6 +2,25 @@ import type { SitemapCategoryId } from "@/whatsmedi/seo/sitemap-registry";
 
 export type WebsiteFamily = "products" | "seekers" | "providers" | "solutions" | "ai-platform" | "resources" | "trust" | "company";
 export type CatalogEntry = Readonly<{ id: SitemapCategoryId; family: WebsiteFamily; title: string; audience: string; summary: string; journey: readonly string[]; source: "approved-positioning" | "reviewable-local-draft" }>;
+export type SolutionAvailability = "Available" | "Limited Beta" | "Early Access" | "Planned";
+export type HealthcareSolution = Readonly<{
+  id: string;
+  title: string;
+  href: string;
+  summary: string;
+  capabilities: readonly string[];
+  availability: SolutionAvailability;
+}>;
+
+/** Canonical six-family solution taxonomy shared by the hub and navigation. */
+export const HEALTHCARE_SOLUTIONS: readonly HealthcareSolution[] = [
+  { id: "personal-family-health", title: "Personal & Family Health", href: "/seekers", summary: "Health understanding, family coordination and continuity pathways.", capabilities: ["Health questions and understanding", "Family-health coordination", "Follow-up pathways"], availability: "Early Access" },
+  { id: "provider-solutions", title: "Healthcare Provider Solutions", href: "/providers", summary: "Accountable tools for clinicians, organisations and care teams.", capabilities: ["Provider category entry points", "Provider workspace direction", "Governed care coordination"], availability: "Early Access" },
+  { id: "service-networks", title: "Healthcare Service Networks", href: "/explore/care-navigation", summary: "Discover and connect approved healthcare services responsibly.", capabilities: ["Care navigation", "Provider-network discovery", "Service continuity"], availability: "Planned" },
+  { id: "enterprise-population-health", title: "Enterprise & Population Health", href: "/explore/enterprise", summary: "A future direction for organisation-level health programmes.", capabilities: ["Population-health programmes", "Organisation coordination", "Reviewable outcome pathways"], availability: "Planned" },
+  { id: "insurance-payer", title: "Insurance & Payer Solutions", href: "/explore/payers", summary: "A future payer and benefits coordination direction.", capabilities: ["Payer journey coordination", "Benefits navigation", "Human-reviewed eligibility pathways"], availability: "Planned" },
+  { id: "healthcare-ai-integrations", title: "Healthcare AI & Integrations", href: "/ai-platform", summary: "Governed AI and integration foundations for healthcare teams.", capabilities: ["MedCareGPT shared intelligence", "Governed AI routing", "Authorised integration patterns"], availability: "Limited Beta" },
+] as const;
 
 const entry = (id: SitemapCategoryId, family: WebsiteFamily, title: string, audience: string, summary: string, source: CatalogEntry["source"] = "reviewable-local-draft"): CatalogEntry => ({ id, family, title, audience, summary, source, journey: ["Understand the intended experience and its current availability.", "Register interest through the existing Early Access path when appropriate.", "Use an approved service only after identity, consent and release controls are available."] });
 
