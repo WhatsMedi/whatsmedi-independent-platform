@@ -127,10 +127,10 @@ export function PublicHeader() {
           <Image
             src={WHATSMEDI_BRAND_ASSETS.websiteLight}
             alt="WhatsMedi — Healthcare on WhatsApp"
-            width={1600}
-            height={400}
+            width={1380}
+            height={893}
             priority
-            className="h-11 w-auto object-contain"
+            className="h-12 max-h-[3.5rem] w-auto object-contain sm:h-14"
           />
         </Link>
         <nav

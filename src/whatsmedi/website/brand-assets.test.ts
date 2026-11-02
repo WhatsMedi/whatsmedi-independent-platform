@@ -34,4 +34,13 @@ describe('WhatsMedi brand lock', () => {
     expect(source).not.toContain('/brand/whatsmedi-founder-logo.jpeg')
     expect(source).toContain('WHATSMEDI_BRAND_ASSETS.websiteLight')
   })
+
+  it('keeps the full approved lockup proportionate inside the public header', () => {
+    const header = readFileSync(path.join(process.cwd(), 'src', 'whatsmedi', 'website', 'public-header.tsx'), 'utf8')
+
+    expect(header).toContain('width={1380}')
+    expect(header).toContain('height={893}')
+    expect(header).toContain('max-h-[3.5rem]')
+    expect(header).toContain('object-contain')
+  })
 })
