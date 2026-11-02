@@ -50,7 +50,7 @@ export const isUuid = (value: unknown): value is string =>
     value
   );
 export function secretFor(b: Binding) {
-  if (!/^WACRM_BRIDGE_KEY_[A-Z0-9_]+$/.test(b.secret_ref))
+  if (!/^WHATSMEDI_BRIDGE_KEY_[A-Z0-9_]+$/.test(b.secret_ref))
     throw new BridgeError('binding_config_invalid', 503);
   const secret = process.env[b.secret_ref];
   if (!secret || secret.length < 32)

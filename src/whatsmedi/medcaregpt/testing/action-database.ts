@@ -16,6 +16,14 @@ export async function createActionDatabase() {
     create schema extensions; create schema auth;
     create function extensions.uuid_generate_v4() returns uuid language sql as 'select gen_random_uuid()';
     create function auth.role() returns text language sql as 'select ''service_role''::text';
+    -- Supabase exposes auth.users before application migrations are applied.
+    -- Keep the disposable fixture's dependency ordering identical so identity,
+    -- authorization and provider-request migrations can create valid FKs.
+    create table auth.users(
+      id uuid primary key,
+      phone text,
+      phone_confirmed_at timestamptz
+    );
     create table accounts(id uuid primary key);
     create table contacts(id uuid primary key, account_id uuid references accounts(id), phone text, name text, unique(account_id,id));
     create function update_updated_at_column() returns trigger language plpgsql as $$ begin new.updated_at=now(); return new; end $$;
@@ -25,6 +33,10 @@ export async function createActionDatabase() {
     '044_whatsmedi_identity_resolution.sql',
     '045_whatsmedi_healthos_core.sql',
     '047_whatsmedi_person_authorization.sql',
+    // The action and Gate 5 RPCs resolve through the WhatsMedi-owned mapping
+    // boundary. Load it in the same order as the hosted migration chain so
+    // disposable runs exercise the real identity contract (not a stub).
+    '20261101120000_whatsmedi_owned_identity.sql',
     '20260921170237_whatsmedi_ai_tenant_data.sql',
     '20260924231049_whatsmedi_gate2_transactions.sql',
     '20260926090000_whatsmedi_action_execution.sql',

@@ -17,7 +17,7 @@ export async function createOperationalDatabase() {
       file_size_limit integer,
       allowed_mime_types text[]
     );
-    create table auth.users(id uuid primary key,phone text,phone_confirmed_at timestamptz);
+    create table if not exists auth.users(id uuid primary key,phone text,phone_confirmed_at timestamptz);
     alter table accounts add column owner_user_id uuid references auth.users(id);
     create table profiles(user_id uuid primary key references auth.users(id),account_id uuid references accounts(id),account_role text);
     do $$ begin
