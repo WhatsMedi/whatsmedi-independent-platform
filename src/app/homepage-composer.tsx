@@ -67,32 +67,19 @@ export function HomepageActions() {
     const closeOnEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape') {
         setExpanded(false)
-        moreButtonRef.current?.focus()
+        window.requestAnimationFrame(() => moreButtonRef.current?.focus())
       }
     }
-    const closeOnOutsidePointer = (event: globalThis.PointerEvent) => {
-      if (!actionsRef.current?.contains(event.target as Node)) setExpanded(false)
-    }
     window.addEventListener('keydown', closeOnEscape)
-    document.addEventListener('pointerdown', closeOnOutsidePointer)
-    const firstAction = actionsRef.current?.querySelector<HTMLAnchorElement>('[data-homepage-more-action]')
-    firstAction?.focus()
     return () => {
       window.removeEventListener('keydown', closeOnEscape)
-      document.removeEventListener('pointerdown', closeOnOutsidePointer)
     }
   }, [expanded])
 
-  const closeAfterNavigation = () => setExpanded(false)
-
   return <div ref={actionsRef} className="mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
     {primaryActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-    <button ref={moreButtonRef} type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((open) => !open)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{expanded ? 'Less' : 'More'}</button>
-    {expanded && <div id="homepage-more-actions" role="region" aria-label="More WhatsMedi starting points" className="basis-full mt-2 w-full rounded-2xl border border-slate-200/90 bg-white/80 p-3 text-left sm:p-4">
-      <div className="grid gap-2 sm:grid-cols-2">
-        {additionalActions.map(([label, href]) => <Link key={label} data-homepage-more-action href={href} onClick={closeAfterNavigation} className="rounded-xl border border-slate-200/80 bg-white px-3 py-3 text-sm text-slate-700 transition-colors hover:border-teal-600/60 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-      </div>
-    </div>}
+    {!expanded && <button ref={moreButtonRef} type="button" aria-expanded={false} aria-controls="homepage-more-action" onClick={() => setExpanded(true)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">More</button>}
+    {expanded && <Link id="homepage-more-action" href={additionalActions[0][1]} aria-label={`More action: ${additionalActions[0][0]}`} className="rounded-full border border-teal-200 bg-teal-50/70 px-4 py-2 text-sm text-teal-800 transition-colors hover:border-teal-600/60 hover:bg-teal-100 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{additionalActions[0][0]}</Link>}
     <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
     <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
       <div className="rounded-2xl border border-slate-200/90 bg-white/75 p-4 sm:p-5">

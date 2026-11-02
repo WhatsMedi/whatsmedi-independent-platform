@@ -6,24 +6,21 @@ const source = readFileSync(resolve(process.cwd(), 'src/app/homepage-composer.ts
 
 describe('homepage composer interactions', () => {
   it('keeps More actions accessible and dismissible', () => {
-    expect(source).toContain('aria-expanded={expanded}')
-    expect(source).toContain('aria-controls="homepage-more-actions"')
+    expect(source).toContain('aria-expanded={false}')
+    expect(source).toContain('aria-controls="homepage-more-action"')
     expect(source).toContain("window.addEventListener('keydown'")
-    expect(source).toContain("document.addEventListener('pointerdown'")
     expect(source).toContain("event.key === 'Escape'")
-    expect(source).toContain("{expanded ? 'Less' : 'More'}")
-    expect(source).toContain('basis-full mt-2 w-full')
+    expect(source).toContain("{expanded && <Link id=\"homepage-more-action\"")
   })
 
-  it('renders expanded actions in normal document flow with existing destinations', () => {
+  it('replaces More inline with the next approved action without a panel', () => {
     expect(source).not.toContain('DropdownMenuContent')
+    expect(source).not.toContain('homepage-more-actions')
     expect(source).not.toContain('position: fixed')
     expect(source).not.toContain('absolute')
-    for (const [label, path] of [['Explore Health Topics', '/explore'], ['Healthcare AI', '/products/healthcare-ai-platform'], ['Pharmacy Network', '/providers/pharmacies']] as const) {
-      expect(source).toContain(label)
-      expect(source).toContain(`['${label}', '${path}']`)
-    }
-    expect(source).toContain('https://wa.me/917060112112?text=Start%20BeatNCD')
+    expect(source).toContain("additionalActions[0][0]")
+    expect(source).toContain("additionalActions[0][1]")
+    expect(source).toContain("['Explore Health Topics', '/explore']")
   })
 
   it('exposes only existing healthcare routes from the tools menu', () => {
