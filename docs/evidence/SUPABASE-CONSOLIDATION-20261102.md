@@ -39,3 +39,9 @@ Both projects have RLS enabled. The source security advisor reports legacy `SECU
 
 No source mutation, destination data write, Auth migration, production change or WACRM connection occurred.
 
+## Verification update (2026-11-02)
+
+- Independent boundary scan: PASS (`npm run test:independence`; 791 source files checked, tests/fixtures excluded).
+- Local synthetic Gate 5/provider workflow regression: PASS (`NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321 npx vitest run src/whatsmedi/carenetwork/gate5.test.ts src/whatsmedi/carenetwork/provider-workflow-execution.test.ts`; 2 files, 28 tests).
+- Hosted migration/data transfer: NOT RUN. The backup/export and identity/consent mapping blockers above remain in force.
+
