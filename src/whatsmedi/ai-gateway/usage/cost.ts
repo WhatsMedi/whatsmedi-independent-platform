@@ -13,6 +13,11 @@ const PRICING: Record<string, AiPricing> = {
     inputPerMillion: 0,
     outputPerMillion: 0,
   },
+  // Pricing is intentionally zero until an approved commercial rate card is configured.
+  'claude-3-5-sonnet-latest': {
+    inputPerMillion: 0,
+    outputPerMillion: 0,
+  },
 }
 
 export function estimateAiCost(

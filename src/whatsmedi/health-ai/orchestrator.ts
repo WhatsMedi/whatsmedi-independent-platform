@@ -1,6 +1,7 @@
 ﻿import type { SupabaseClient } from '@supabase/supabase-js'
 import { TenantAiService } from '../ai-gateway/tenant-service'
 import type { AiGateway } from '../ai-gateway/gateway'
+import type { AiProvider } from '../ai-gateway/types'
 
 export interface ClinicalAiRequest {
   accountId: string
@@ -38,7 +39,7 @@ export class ClinicalAiOrchestrator {
     request: ClinicalAiRequest
     context: ClinicalAiContext
     gateway: AiGateway
-    managedKeys: Partial<Record<'openai' | 'google', string>>
+    managedKeys: Partial<Record<AiProvider, string>>
   }): Promise<ClinicalAiResult> {
     const { request, context } = input
 

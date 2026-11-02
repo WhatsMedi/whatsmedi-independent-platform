@@ -3,6 +3,7 @@ import { ClinicalAiOrchestrator } from './orchestrator'
 import { AiGateway } from '../ai-gateway/gateway'
 import { OpenAiAdapter } from '../ai-gateway/providers/openai'
 import { GoogleAdapter } from '../ai-gateway/providers/google'
+import { AnthropicAdapter } from '../ai-gateway/providers/anthropic'
 
 export interface HealthInformationAiExecutionInput {
   accountId: string
@@ -26,7 +27,7 @@ export async function executeHealthInformationAi(
 ): Promise<HealthInformationAiExecutionResult> {
   const orchestrator = new ClinicalAiOrchestrator(db)
 
-  const gateway = new AiGateway([new OpenAiAdapter(), new GoogleAdapter()])
+  const gateway = new AiGateway([new OpenAiAdapter(), new GoogleAdapter(), new AnthropicAdapter()])
 
   return orchestrator.execute({
     request: {
@@ -44,6 +45,7 @@ export async function executeHealthInformationAi(
     managedKeys: {
       openai: process.env.OPENAI_API_KEY ?? '',
       google: process.env.GOOGLE_API_KEY ?? '',
+      anthropic: process.env.ANTHROPIC_API_KEY ?? '',
     },
   })
 }
