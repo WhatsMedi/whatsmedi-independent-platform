@@ -24,6 +24,31 @@ export const UNIVERSAL_PROVIDER_STACK = [
 
 export type ProviderCapabilityState = 'AVAILABLE_IN_CONTRACT' | 'RESTRICTED_PREVIEW' | 'EARLY_ACCESS';
 
+export type ProviderAuthorizationSnapshot = Readonly<{
+  authenticated: boolean;
+  actorAccountId: string | null;
+  requestedAccountId: string | null;
+  providerType: ProviderType | null;
+  verificationStatus: 'verified' | 'pending' | 'rejected';
+  credentialsComplete: boolean;
+  organisationVerified: boolean;
+  paused: boolean;
+}>;
+
+export type ProviderAuthorizationDecision =
+  | Readonly<{ permitted: true; profile: UniversalProviderProfile }>
+  | Readonly<{
+      permitted: false;
+      profile: UniversalProviderProfile | null;
+      reason:
+        | 'unauthenticated'
+        | 'unknown_category'
+        | 'cross_account'
+        | 'restricted_preview'
+        | 'category_mismatch'
+        | 'provider_ineligible';
+    }>;
+
 type CategoryScope = Readonly<{
   regulatedScope: string;
   approvedRoles: readonly string[];
@@ -112,4 +137,39 @@ export const UNIVERSAL_PROVIDER_PROFILES: readonly UniversalProviderProfile[] =
 
 export function universalProviderProfile(slug: string) {
   return UNIVERSAL_PROVIDER_PROFILES.find((profile) => profile.slug === slug) ?? null;
+}
+
+/**
+ * Server-side category gate. Public category slugs are discovery inputs only;
+ * this decision requires the authenticated account, verified provider type,
+ * organisation checks and an account match before any workspace capability is
+ * considered. Restricted categories remain preview-only.
+ */
+export function authorizeProviderCategory(
+  requestedSlug: string,
+  snapshot: ProviderAuthorizationSnapshot,
+): ProviderAuthorizationDecision {
+  const profile = universalProviderProfile(requestedSlug);
+  if (!profile) return { permitted: false, profile: null, reason: 'unknown_category' };
+  if (!snapshot.authenticated || !snapshot.actorAccountId) {
+    return { permitted: false, profile, reason: 'unauthenticated' };
+  }
+  if (!snapshot.requestedAccountId || snapshot.actorAccountId !== snapshot.requestedAccountId) {
+    return { permitted: false, profile, reason: 'cross_account' };
+  }
+  if (profile.state !== 'AVAILABLE_IN_CONTRACT') {
+    return { permitted: false, profile, reason: 'restricted_preview' };
+  }
+  if (!profile.providerType || snapshot.providerType !== profile.providerType) {
+    return { permitted: false, profile, reason: 'category_mismatch' };
+  }
+  if (
+    snapshot.verificationStatus !== 'verified' ||
+    !snapshot.credentialsComplete ||
+    !snapshot.organisationVerified ||
+    snapshot.paused
+  ) {
+    return { permitted: false, profile, reason: 'provider_ineligible' };
+  }
+  return { permitted: true, profile };
 }

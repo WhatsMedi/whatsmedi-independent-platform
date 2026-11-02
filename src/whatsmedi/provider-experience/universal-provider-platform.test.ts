@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  authorizeProviderCategory,
   UNIVERSAL_PROVIDER_PROFILES,
   UNIVERSAL_PROVIDER_STACK,
   universalProviderProfile,
@@ -38,6 +39,36 @@ describe('universal provider technology contract', () => {
     expect(doctors?.state).toBe('AVAILABLE_IN_CONTRACT');
     expect(doctors?.workflowIds).toContain('consultation');
     expect(doctors?.requiredCredentials).toContain('professional_registration');
+  });
+
+  it('requires server-bound account, category and verification before provider access', () => {
+    const base = {
+      authenticated: true,
+      actorAccountId: 'account-a',
+      requestedAccountId: 'account-a',
+      providerType: 'DOCTOR' as const,
+      verificationStatus: 'verified' as const,
+      credentialsComplete: true,
+      organisationVerified: true,
+      paused: false,
+    };
+    expect(authorizeProviderCategory('doctors', base).permitted).toBe(true);
+    expect(authorizeProviderCategory('doctors', { ...base, requestedAccountId: 'account-b' })).toMatchObject({
+      permitted: false,
+      reason: 'cross_account',
+    });
+    expect(authorizeProviderCategory('hospitals', base)).toMatchObject({
+      permitted: false,
+      reason: 'category_mismatch',
+    });
+    expect(authorizeProviderCategory('optical', { ...base, providerType: null })).toMatchObject({
+      permitted: false,
+      reason: 'restricted_preview',
+    });
+    expect(authorizeProviderCategory('doctors', { ...base, verificationStatus: 'pending' })).toMatchObject({
+      permitted: false,
+      reason: 'provider_ineligible',
+    });
   });
 
   it('provides scope, roles, capability status, AI boundary and audit mapping for every category', () => {
