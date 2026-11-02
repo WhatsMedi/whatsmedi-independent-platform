@@ -4,7 +4,7 @@ create table public.wm_bridge_bindings (
  id uuid primary key, account_id uuid not null references public.accounts(id),
  provider_id uuid not null references public.whatsmedi_providers(id), branch_id text not null,
  issuer text not null, waba_id text not null, phone_number_id text not null,
- secret_ref text not null check(secret_ref ~ '^WACRM_BRIDGE_KEY_[A-Z0-9_]+$'),
+ secret_ref text not null check(secret_ref ~ '^WHATSMEDI_BRIDGE_KEY_[A-Z0-9_]+$'),
  active boolean not null default false, unique(issuer,waba_id,phone_number_id), unique(id,account_id),
  review_user_id uuid references auth.users(id),review_credential_reference text,
  review_verified_by uuid references auth.users(id),review_expires_at timestamptz

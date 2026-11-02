@@ -167,7 +167,7 @@ describe('Bridge authority, transactions, durable workers and generic CRM projec
     await f
       .sql()
       .query(
-        "insert into wm_bridge_bindings(id,account_id,provider_id,branch_id,issuer,waba_id,phone_number_id,secret_ref,active,review_user_id,review_credential_reference,review_verified_by,review_expires_at) values($1,$2,$3,'branch','fixture','waba','number','WACRM_BRIDGE_KEY_FIXTURE',true,$4,'SYNTHETIC_REVIEW_CREDENTIAL',$5,now()+interval '1 day')",
+        "insert into wm_bridge_bindings(id,account_id,provider_id,branch_id,issuer,waba_id,phone_number_id,secret_ref,active,review_user_id,review_credential_reference,review_verified_by,review_expires_at) values($1,$2,$3,'branch','fixture','waba','number','WHATSMEDI_BRIDGE_KEY_FIXTURE',true,$4,'SYNTHETIC_REVIEW_CREDENTIAL',$5,now()+interval '1 day')",
         [b, account, provider, customer, reviewer]
       );
     await f
@@ -188,7 +188,7 @@ describe('Bridge authority, transactions, durable workers and generic CRM projec
       },
     });
     vi.stubEnv(
-      'WACRM_BRIDGE_KEY_FIXTURE',
+      'WHATSMEDI_BRIDGE_KEY_FIXTURE',
       'synthetic-fixture-key-at-least-32-characters'
     );
   }, 30000);
@@ -549,7 +549,7 @@ describe('Bridge authority, transactions, durable workers and generic CRM projec
       'x-whatsmedi-timestamp': ts,
       'x-whatsmedi-signature':
         'sha256=' +
-        createHmac('sha256', process.env.WACRM_BRIDGE_KEY_FIXTURE!)
+        createHmac('sha256', process.env.WHATSMEDI_BRIDGE_KEY_FIXTURE!)
           .update(ts + '.' + raw)
           .digest('hex'),
     };
