@@ -1,0 +1,35 @@
+source_table,destination_table,source_rows,destination_rows,disposition,checksum,evidence
+whatsmedi_ai_config,whatsmedi_ai_config,0,0,ALREADY_PRESENT,not-computed,read-only table inventory
+whatsmedi_ai_usage,whatsmedi_ai_usage,0,0,ALREADY_PRESENT,not-computed,read-only table inventory
+whatsmedi_ai_audit,whatsmedi_ai_audit,313,0,BLOCKED,withheld-sensitive,AI audit history requires provenance/tenant mapping
+whatsmedi_health_events,whatsmedi_health_events,95,0,BLOCKED,withheld-sensitive,health records excluded from synthetic destination
+whatsmedi_persons,whatsmedi_persons,27,0,BLOCKED,withheld-sensitive,identity/Auth mapping and consent required
+whatsmedi_person_accounts,whatsmedi_person_accounts,27,0,BLOCKED,withheld-sensitive,identity and tenant membership mapping required
+whatsmedi_person_authorizations,whatsmedi_person_authorizations,21,0,BLOCKED,withheld-sensitive,authorization grants cannot be copied blindly
+whatsmedi_consent_evidence,whatsmedi_consent_evidence,27,0,BLOCKED,withheld-sensitive,consent provenance must be re-established
+whatsmedi_organisations,whatsmedi_organisations,13,0,BLOCKED,withheld-sensitive,provider ownership and verification mapping required
+whatsmedi_clinics,whatsmedi_clinics,13,0,BLOCKED,withheld-sensitive,provider ownership and tenant mapping required
+whatsmedi_providers,whatsmedi_providers,13,0,BLOCKED,withheld-sensitive,verification and account mapping required
+whatsmedi_provider_clinics,whatsmedi_provider_clinics,13,0,BLOCKED,withheld-sensitive,foreign-key ownership mapping required
+whatsmedi_provider_types,whatsmedi_provider_types,14,0,ADAPT,not-computed,canonical taxonomy exists; no row copy performed
+whatsmedi_services,whatsmedi_services,8,0,ADAPT,not-computed,canonical service contracts exist; verify before seeding
+whatsmedi_provider_activation_profiles,whatsmedi_provider_activation_profiles,0,0,ALREADY_PRESENT,not-computed,empty source and destination schema present
+whatsmedi_provider_credentials,whatsmedi_provider_credentials,0,0,BLOCKED,not-applicable,credential-bearing table; never migrate raw credentials
+whatsmedi_provider_credential_documents,whatsmedi_provider_credential_documents,0,0,BLOCKED,not-applicable,private documents require explicit authorization
+whatsmedi_supply_slots,whatsmedi_supply_slots,6,0,ALREADY_PRESENT,not-computed,corrected Gate 5 destination schema; source rows held
+whatsmedi_marketplace_offerings,whatsmedi_marketplace_offerings,6,0,ALREADY_PRESENT,not-computed,corrected Gate 5 destination schema; source rows held
+whatsmedi_marketplace_matches,whatsmedi_marketplace_matches,5,0,ALREADY_PRESENT,not-computed,corrected Gate 5 destination schema; source rows held
+whatsmedi_provider_requests,whatsmedi_provider_requests,2,0,ALREADY_PRESENT,not-computed,corrected Gate 5 destination schema; source rows held
+whatsmedi_appointments,whatsmedi_appointments,5,0,ALREADY_PRESENT,not-computed,destination schema present; protected records not copied
+whatsmedi_follow_ups,whatsmedi_follow_ups,5,0,ALREADY_PRESENT,not-computed,destination schema present; protected records not copied
+whatsmedi_action_executions,whatsmedi_action_executions,7,0,ALREADY_PRESENT,not-computed,destination schema present; protected records not copied
+whatsmedi_health_ingests,whatsmedi_health_ingests,20,0,BLOCKED,withheld-sensitive,health ingestion records require provenance and consent
+whatsmedi_pharmacy_intake_requests,whatsmedi_pharmacy_intake_requests,32,0,BLOCKED,withheld-sensitive,sensitive prescription/request data excluded
+whatsmedi_pharmacy_documents,whatsmedi_pharmacy_documents,11,0,BLOCKED,withheld-sensitive,private document references excluded
+whatsmedi_pharmacy_requests,whatsmedi_pharmacy_requests,33,0,EXCLUDE,withheld-sensitive,legacy WACRM-linked operational mapping
+whatsmedi_integration_events,whatsmedi_integration_events,33,0,EXCLUDE,withheld-sensitive,legacy WACRM-linked event envelope
+whatsmedi_care_circles,whatsmedi_care_circles,0,0,ALREADY_PRESENT,not-computed,empty source and destination schema present
+whatsmedi_care_circle_memberships,whatsmedi_care_circle_memberships,0,0,ALREADY_PRESENT,not-computed,empty source and destination schema present
+whatsmedi_care_circle_invitations,whatsmedi_care_circle_invitations,0,0,ALREADY_PRESENT,not-computed,empty source and destination schema present
+storage.provider-credentials-private,storage.provider-credentials-private,unknown,absent,BLOCKED,not-computed,private bucket exists only in source; credentials/documents not copied
+storage.whatsmedi-prescriptions,storage.whatsmedi-prescriptions,unknown,absent,BLOCKED,not-computed,private bucket exists only in source; prescription files not copied

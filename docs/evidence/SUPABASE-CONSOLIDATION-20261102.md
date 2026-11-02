@@ -9,6 +9,12 @@ No data migration was executed. The connected Supabase management surface provid
 
 ## Schema reconciliation
 
+The detailed table-level ledger is maintained in
+[`SUPABASE-CONSOLIDATION-LEDGER.csv`](./SUPABASE-CONSOLIDATION-LEDGER.csv).
+Checksums are intentionally withheld for protected identity, health,
+prescription, credential and WACRM-linked records; row counts alone are not
+treated as migration evidence.
+
 | Capability | Source rows | Destination rows | Disposition |
 |---|---:|---:|---|
 | Gate 5 supply slots | 6 | 0 | Schema already present; data held pending backup/provenance approval |
@@ -26,6 +32,12 @@ No data migration was executed. The connected Supabase management surface provid
 | WACRM-linked integration/pharmacy mappings | 33/33 | 0/0 | Operational dependency explicitly excluded |
 
 Source has 91 public tables; destination has the independent WhatsMedi schema plus corrected Gate 5 objects. Source migration history includes the original Gate 5, provider activation, pharmacy intake, CareCircle and transaction bridge migrations. Destination already contains the compatible independent migrations through Gate 5 account-safe correction.
+
+Storage reconciliation is read-only: source has five buckets (`avatars`,
+`chat-media`, `flow-media`, `provider-credentials-private`,
+`whatsmedi-prescriptions`); destination has the first three only. The two
+private source buckets are intentionally held because no authorized encrypted
+backup or document/identity mapping is available.
 
 ## Security findings
 
