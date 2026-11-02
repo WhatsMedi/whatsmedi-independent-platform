@@ -27,16 +27,18 @@
   }
 }
 
-/* The founder-supplied JPEG includes white canvas around the artwork. Keep
-   the asset unchanged while making the rendered header mark readable. */
+/* Keep the founder-approved full lockup inside the header without changing
+   its artwork, crop, or aspect ratio. */
 header > div > a[aria-label="WhatsMedi home"] img {
-  width: 220px;
-  height: auto;
+  width: auto;
+  height: 3rem;
+  max-height: 3.5rem;
+  object-fit: contain;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 641px) {
   header > div > a[aria-label="WhatsMedi home"] img {
-    width: 180px;
+    height: 3.5rem;
   }
 }
 

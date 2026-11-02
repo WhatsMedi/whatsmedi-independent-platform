@@ -37,6 +37,7 @@ describe('WhatsMedi brand lock', () => {
 
   it('keeps the full approved lockup proportionate inside the public header', () => {
     const header = readFileSync(path.join(process.cwd(), 'src', 'whatsmedi', 'website', 'public-header.tsx'), 'utf8')
+    const globalStyles = readFileSync(path.join(process.cwd(), 'src', 'app', 'globals.css'), 'utf8')
 
     expect(header).toContain('width={1380}')
     expect(header).toContain('height={893}')
@@ -44,5 +45,8 @@ describe('WhatsMedi brand lock', () => {
     expect(header).toContain('sm:w-[87px]')
     expect(header).toContain('max-h-[3.5rem]')
     expect(header).toContain('object-contain')
+    expect(globalStyles).toContain('width: auto;')
+    expect(globalStyles).not.toContain('width: 220px;')
+    expect(globalStyles).not.toContain('width: 180px;')
   })
 })
