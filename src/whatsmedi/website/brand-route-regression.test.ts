@@ -38,7 +38,7 @@ describe('route-wide WhatsMedi brand lock', () => {
 
     expect(layout).toContain('WHATSMEDI_BRAND_ASSETS.favicon')
     expect(layout).toContain('WHATSMEDI_BRAND_ASSETS.appleTouchIcon')
-    expect(icon).toContain('icon-512x512.png')
+    expect(icon).toContain('whatsmedi-symbol-square-transparent-512.png')
     expect(manifest).toContain('/brand/pwa/icon-192x192.png')
     expect(manifest).toContain('/brand/pwa/icon-512x512.png')
   })

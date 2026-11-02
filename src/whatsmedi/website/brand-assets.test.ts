@@ -18,7 +18,7 @@ describe('WhatsMedi brand lock', () => {
   it('does not retain the former generated purple icon implementation', () => {
     const iconSource = readFileSync(path.join(process.cwd(), 'src', 'app', 'icon.tsx'), 'utf8')
     expect(iconSource).not.toContain('#7c3aed')
-    expect(iconSource).toContain("icon-512x512.png")
+    expect(iconSource).toContain("whatsmedi-symbol-square-transparent-512.png")
   })
 
   it('rejects the obsolete green-only master from active logo surfaces', () => {

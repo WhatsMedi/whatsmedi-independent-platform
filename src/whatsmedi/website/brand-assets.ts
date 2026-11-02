@@ -5,6 +5,7 @@ export const WHATSMEDI_BRAND_ASSETS = Object.freeze({
   headerLight: '/brand/website/whatsmedi-header-light-1600x400.png',
   headerDark: '/brand/website/whatsmedi-header-dark-1600x400.png',
   symbol: '/brand/icon/whatsmedi-infinity-symbol-transparent-original.png',
+  faviconSymbol: '/brand/icon/whatsmedi-symbol-square-transparent-512.png',
   favicon: '/brand/favicon/favicon.ico',
   appleTouchIcon: '/brand/pwa/apple-touch-icon-180x180.png',
   icon192: '/brand/pwa/icon-192x192.png',
