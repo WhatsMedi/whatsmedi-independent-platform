@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 function filesUnder(directory: string): string[] {
@@ -33,12 +33,14 @@ describe('route-wide WhatsMedi brand lock', () => {
 
   it('keeps the canonical metadata and icon surfaces wired to the registry', () => {
     const layout = readFileSync(path.join(process.cwd(), 'src', 'app', 'layout.tsx'), 'utf8')
-    const icon = readFileSync(path.join(process.cwd(), 'src', 'app', 'icon.tsx'), 'utf8')
     const manifest = readFileSync(path.join(process.cwd(), 'public', 'brand', 'manifest.webmanifest'), 'utf8')
 
     expect(layout).toContain('WHATSMEDI_BRAND_ASSETS.favicon')
     expect(layout).toContain('WHATSMEDI_BRAND_ASSETS.appleTouchIcon')
-    expect(icon).toContain('whatsmedi-symbol-square-transparent-512.png')
+    expect(existsSync(path.join(process.cwd(), 'src', 'app', 'icon.tsx'))).toBe(false)
+    expect(layout).toContain("/brand/favicon/favicon-16x16.png")
+    expect(layout).toContain("/brand/favicon/favicon-32x32.png")
+    expect(layout).toContain("/brand/favicon/favicon-48x48.png")
     expect(manifest).toContain('/brand/pwa/icon-192x192.png')
     expect(manifest).toContain('/brand/pwa/icon-512x512.png')
   })

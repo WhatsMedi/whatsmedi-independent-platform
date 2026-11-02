@@ -15,10 +15,11 @@ describe('WhatsMedi brand lock', () => {
     }
   })
 
-  it('does not retain the former generated purple icon implementation', () => {
-    const iconSource = readFileSync(path.join(process.cwd(), 'src', 'app', 'icon.tsx'), 'utf8')
-    expect(iconSource).not.toContain('#7c3aed')
-    expect(iconSource).toContain("whatsmedi-symbol-square-transparent-512.png")
+  it('uses static approved icon derivatives instead of a conflicting generated icon route', () => {
+    expect(existsSync(path.join(process.cwd(), 'src', 'app', 'icon.tsx'))).toBe(false)
+    for (const size of [16, 32, 48]) {
+      expect(existsSync(path.join(process.cwd(), 'public', 'brand', 'favicon', `favicon-${size}x${size}.png`))).toBe(true)
+    }
   })
 
   it('rejects the obsolete green-only master from active logo surfaces', () => {

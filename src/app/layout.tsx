@@ -26,9 +26,14 @@ export const metadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: [{ url: WHATSMEDI_BRAND_ASSETS.favicon, type: 'image/x-icon' }],
+    icon: [
+      { url: '/brand/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/brand/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicon/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: WHATSMEDI_BRAND_ASSETS.favicon, sizes: 'any', type: 'image/x-icon' },
+    ],
+    shortcut: [WHATSMEDI_BRAND_ASSETS.favicon],
     apple: [{ url: WHATSMEDI_BRAND_ASSETS.appleTouchIcon, type: 'image/png' }],
-    other: [{ rel: 'mask-icon', url: WHATSMEDI_BRAND_ASSETS.symbol }],
   },
   manifest: WHATSMEDI_BRAND_ASSETS.manifest,
   formatDetection: {
