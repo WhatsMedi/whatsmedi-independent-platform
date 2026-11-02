@@ -125,10 +125,10 @@ export function PublicHeader() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label="WhatsMedi home" className="shrink-0">
           <Image
-            src={WHATSMEDI_BRAND_ASSETS.master}
+            src={WHATSMEDI_BRAND_ASSETS.websiteLight}
             alt="WhatsMedi — Healthcare on WhatsApp"
             width={1600}
-            height={544}
+            height={400}
             priority
             className="h-11 w-auto object-contain"
           />

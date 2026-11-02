@@ -12,7 +12,8 @@ All `page.tsx`, `layout.tsx`, `error.tsx`, `not-found.tsx`, and `loading.tsx` mo
 
 ## Canonical surfaces
 
-- Master wordmark: `/brand/whatsmedi-founder-logo.jpeg`
+- Master artwork: `/brand/master/whatsmedi-full-original-proportions-transparent.png`
+- Website header wordmark: `/brand/website/whatsmedi-header-light-1600x400.png`
 - Approved infinity symbol: `/brand/icon/whatsmedi-infinity-symbol-transparent-original.png`
 - Favicon: `/brand/favicon/favicon.ico`
 - Apple/PWA icons: `/brand/pwa/*`

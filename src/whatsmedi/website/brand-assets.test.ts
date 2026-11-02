@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { WHATSMEDI_BRAND_ASSETS } from './brand-assets'
@@ -19,5 +19,19 @@ describe('WhatsMedi brand lock', () => {
     const iconSource = readFileSync(path.join(process.cwd(), 'src', 'app', 'icon.tsx'), 'utf8')
     expect(iconSource).not.toContain('#7c3aed')
     expect(iconSource).toContain("icon-512x512.png")
+  })
+
+  it('rejects the obsolete green-only master from active logo surfaces', () => {
+    const sourceRoots = [
+      path.join(process.cwd(), 'src', 'app'),
+      path.join(process.cwd(), 'src', 'components'),
+      path.join(process.cwd(), 'src', 'whatsmedi'),
+    ]
+    const source = sourceRoots.flatMap((root) => {
+      const entries = readdirSync(root, { recursive: true, encoding: 'utf8' }) as string[]
+      return entries.filter((entry) => /\.(tsx?|jsx?)$/.test(entry)).map((entry) => readFileSync(path.join(root, entry), 'utf8'))
+    }).join('\n')
+    expect(source).not.toContain('/brand/whatsmedi-founder-logo.jpeg')
+    expect(source).toContain('WHATSMEDI_BRAND_ASSETS.websiteLight')
   })
 })

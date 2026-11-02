@@ -1,5 +1,7 @@
 export const WHATSMEDI_BRAND_ASSETS = Object.freeze({
-  master: '/brand/whatsmedi-founder-logo.jpeg',
+  master: '/brand/master/whatsmedi-full-original-proportions-transparent.png',
+  websiteLight: '/brand/website/whatsmedi-header-light-1600x400.png',
+  websiteDark: '/brand/website/whatsmedi-header-dark-1600x400.png',
   headerLight: '/brand/website/whatsmedi-header-light-1600x400.png',
   headerDark: '/brand/website/whatsmedi-header-dark-1600x400.png',
   symbol: '/brand/icon/whatsmedi-infinity-symbol-transparent-original.png',
@@ -9,7 +11,7 @@ export const WHATSMEDI_BRAND_ASSETS = Object.freeze({
   icon512: '/brand/pwa/icon-512x512.png',
   openGraph: '/brand/social/whatsmedi-open-graph-1200x630.jpg',
   manifest: '/brand/manifest.webmanifest',
-  checksumSha256: 'F6B6EA908E6DE1ED96D5CBEE797BA215CD40A48BFD7192378F7AB8AE4DBBBCC4',
+  checksumSha256: '942A84470CDE126B7ED63D7C1D45C6C5B7F9B937E457683F703FD6B1502FAC5F',
 } as const)
 
 export const MEDCAREGPT_PAGE_TITLE = 'MedCareGPT™ — Healthcare AI by WhatsMedi™'
