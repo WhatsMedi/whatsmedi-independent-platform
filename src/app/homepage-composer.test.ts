@@ -11,6 +11,7 @@ describe('homepage composer interactions', () => {
     expect(source).toContain("window.addEventListener('keydown'")
     expect(source).toContain("event.key === 'Escape'")
     expect(source).toContain("{expanded && <Link id=\"homepage-more-action\"")
+    expect(source).not.toContain("'Less'")
   })
 
   it('replaces More inline with the next approved action without a panel', () => {
@@ -18,9 +19,9 @@ describe('homepage composer interactions', () => {
     expect(source).not.toContain('homepage-more-actions')
     expect(source).not.toContain('position: fixed')
     expect(source).not.toContain('absolute')
-    expect(source).toContain("additionalActions[0][0]")
-    expect(source).toContain("additionalActions[0][1]")
-    expect(source).toContain("['Explore Health Topics', '/explore']")
+    expect(source).toContain("const inlineMoreAction = ['Explore Health Topics', '/explore']")
+    expect(source).toContain('href={inlineMoreAction[1]}')
+    expect(source).toContain('{inlineMoreAction[0]}')
   })
 
   it('exposes only existing healthcare routes from the tools menu', () => {

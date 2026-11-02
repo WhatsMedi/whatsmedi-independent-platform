@@ -32,12 +32,7 @@ const primaryActions = [
   ['MedCareGPT', '/products/medcaregpt'],
 ] as const
 
-const additionalActions = [
-  ['Explore Health Topics', '/explore'],
-  ['Healthcare AI', '/products/healthcare-ai-platform'],
-  ['Pharmacy Network', '/providers/pharmacies'],
-  ['BeatNCD™', 'https://wa.me/917060112112?text=Start%20BeatNCD'],
-] as const
+const inlineMoreAction = ['Explore Health Topics', '/explore'] as const
 
 const platformPathway = [
   {
@@ -59,7 +54,6 @@ const platformPathway = [
 
 export function HomepageActions() {
   const [expanded, setExpanded] = useState(false)
-  const actionsRef = useRef<HTMLDivElement>(null)
   const moreButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -76,10 +70,10 @@ export function HomepageActions() {
     }
   }, [expanded])
 
-  return <div ref={actionsRef} className="mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
+  return <div className="mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
     {primaryActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     {!expanded && <button ref={moreButtonRef} type="button" aria-expanded={false} aria-controls="homepage-more-action" onClick={() => setExpanded(true)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">More</button>}
-    {expanded && <Link id="homepage-more-action" href={additionalActions[0][1]} aria-label={`More action: ${additionalActions[0][0]}`} className="rounded-full border border-teal-200 bg-teal-50/70 px-4 py-2 text-sm text-teal-800 transition-colors hover:border-teal-600/60 hover:bg-teal-100 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{additionalActions[0][0]}</Link>}
+    {expanded && <Link id="homepage-more-action" href={inlineMoreAction[1]} aria-label={`More action: ${inlineMoreAction[0]}`} className="rounded-full border border-teal-200 bg-teal-50/70 px-4 py-2 text-sm text-teal-800 transition-colors hover:border-teal-600/60 hover:bg-teal-100 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{inlineMoreAction[0]}</Link>}
     <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
     <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
       <div className="rounded-2xl border border-slate-200/90 bg-white/75 p-4 sm:p-5">
