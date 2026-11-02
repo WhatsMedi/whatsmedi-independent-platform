@@ -59,12 +59,31 @@ const platformPathway = [
 
 export function HomepageActions() {
   const [expanded, setExpanded] = useState(false)
+  const menu = useRef<HTMLDivElement>(null)
 
-  return <div className="relative mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
+  useEffect(() => {
+    if (!expanded) return
+    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') setExpanded(false)
+    }
+    const closeOnOutsidePointer = (event: globalThis.PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node)) setExpanded(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    window.addEventListener('pointerdown', closeOnOutsidePointer)
+    const firstItem = menu.current?.querySelector<HTMLElement>('[role="menuitem"]')
+    firstItem?.focus()
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('pointerdown', closeOnOutsidePointer)
+    }
+  }, [expanded])
+
+  return <div ref={menu} className="relative mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
     {primaryActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-    <button type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">More</button>
-    {expanded && <div id="homepage-more-actions" className="absolute top-full z-20 mt-2 grid w-[min(92vw,23rem)] grid-cols-1 gap-1 rounded-2xl border border-slate-200 bg-white p-2 text-left shadow-[0_14px_35px_rgba(15,23,42,.14)]">
-      {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
+    <button type="button" aria-haspopup="menu" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">More</button>
+    {expanded && <div id="homepage-more-actions" role="menu" aria-label="More WhatsMedi journeys" className="absolute top-full z-20 mt-2 grid w-[min(92vw,23rem)] grid-cols-1 gap-1 rounded-2xl border border-slate-200 bg-white p-2 text-left shadow-[0_14px_35px_rgba(15,23,42,.14)]">
+      {additionalActions.map(([label, href]) => <Link key={label} role="menuitem" href={href} onKeyDown={(event) => { if (event.key === 'Escape') setExpanded(false) }} className="rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     </div>}
     <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
     <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
@@ -256,7 +275,7 @@ export function HomepageComposer() {
 
   return <div className="mx-auto mt-4 w-full max-w-[770px] sm:mt-5">
     <form ref={form} action="/whatsmedi-ai" method="get" onSubmit={handleWorkspaceHandoff} className="flex min-h-[88px] w-full items-center gap-2 rounded-[2rem] border border-slate-200/90 bg-white px-4 py-3 text-left shadow-[0_12px_42px_rgba(15,23,42,.075)] transition-shadow focus-within:border-teal-600/70 focus-within:shadow-[0_16px_48px_rgba(15,23,42,.11)] focus-within:ring-2 focus-within:ring-teal-600/15 max-[359px]:gap-1.5 max-[359px]:px-3 sm:min-h-[106px] sm:gap-4 sm:px-5 sm:py-4">
-      <button type="button" aria-expanded={attachmentDetailsOpen} aria-controls="attachment-unavailable" aria-label="Add attachment — open secure workspace details" title="Add attachment" onClick={() => setAttachmentDetailsOpen((open) => !open)} className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-100 bg-slate-50 text-3xl font-light leading-none text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600 max-[359px]:size-9 max-[359px]:text-2xl sm:size-12 sm:text-4xl">+</button>
+      <button type="button" aria-haspopup="menu" aria-expanded={attachmentDetailsOpen} aria-controls="workspace-tools" aria-label="Open healthcare tools" title="Healthcare tools" onClick={() => setAttachmentDetailsOpen((open) => !open)} className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-100 bg-slate-50 text-3xl font-light leading-none text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600 max-[359px]:size-9 max-[359px]:text-2xl sm:size-12 sm:text-4xl">+</button>
       <input ref={attachmentInput} type="file" accept="image/*,.pdf,.doc,.docx,.txt" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) setSelectedAttachment({ name: file.name, size: file.size, type: file.type }); setAttachmentDetailsOpen(true) }} />
       <label htmlFor="homepage-workspace-prompt" className="sr-only">Describe what you would like to explore in the private workspace</label>
       <textarea ref={textarea} id="homepage-workspace-prompt" name="prompt" rows={1} value={draft} aria-invalid={feedback ? 'true' : 'false'} aria-describedby={feedback ? 'homepage-workspace-feedback' : undefined} onChange={onChange} onKeyDown={onKeyDown} className="block min-h-8 min-w-0 flex-1 resize-none border-0 bg-transparent px-0 py-1 text-base leading-6 text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0 max-[359px]:text-sm sm:text-xl" placeholder={promptExamples[promptExampleIndex]} />
@@ -276,6 +295,6 @@ export function HomepageComposer() {
       {dictationState === 'idle' && <p>Start dictation to add an editable transcript to your question. You review and submit it yourself.</p>}
     </div>}
     {selectedAttachment && <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-left text-xs text-teal-900"><span className="min-w-0 truncate">{selectedAttachment.name} <span className="text-teal-700">· selected locally, not uploaded</span></span><button type="button" className="shrink-0 font-semibold underline underline-offset-2" onClick={() => { setSelectedAttachment(null); if (attachmentInput.current) attachmentInput.current.value = '' }}>Remove</button></div>}
-    {attachmentDetailsOpen && <div id="attachment-unavailable" role="status" className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left text-xs leading-5 text-slate-600"><p>Choose a document or image to keep it ready in this browser. Secure upload and analysis require an authenticated, consented workspace.</p><div className="mt-2 flex flex-wrap gap-2"><button type="button" className="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white" onClick={() => attachmentInput.current?.click()}>Choose file</button><Link href="/login?returnTo=%2Fwhatsmedi-ai" className="rounded-lg border border-slate-300 px-3 py-2 font-semibold text-slate-700">Continue to secure workspace</Link></div></div>}
+    {attachmentDetailsOpen && <div id="workspace-tools" role="menu" aria-label="Healthcare tools" className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left text-xs leading-5 text-slate-600"><p className="font-semibold text-slate-900">Choose a supported starting point</p><div className="mt-2 grid gap-1 sm:grid-cols-2"><Link role="menuitem" href="/seekers/understand-medical-report" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Understand a report</Link><Link role="menuitem" href="/seekers/understand-symptom" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Understand a symptom</Link><Link role="menuitem" href="/seekers/find-care" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Find care</Link><Link role="menuitem" href="/seekers/family-health" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Family health</Link><Link role="menuitem" href="/seekers/follow-up" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Follow up</Link><Link role="menuitem" href="/providers" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Provider handoff</Link></div><p className="mt-3">Secure document upload and analysis require an authenticated, consented workspace.</p><div className="mt-2 flex flex-wrap gap-2"><button type="button" className="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white" onClick={() => attachmentInput.current?.click()}>Choose file</button><Link href="/login?returnTo=%2Fwhatsmedi-ai" className="rounded-lg border border-slate-300 px-3 py-2 font-semibold text-slate-700">Continue to secure workspace</Link></div></div>}
   </div>
 }
