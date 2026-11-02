@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HomepageComposer } from "@/app/homepage-composer";
 import { MedCareGPTActions } from "./medcaregpt-actions";
 import { MEDCAREGPT_ATTRIBUTION, MEDCAREGPT_EXPERIENCES } from "@/whatsmedi/website/medcaregpt-content";
+import { WHATSMEDI_BRAND_ASSETS } from '@/whatsmedi/website/brand-assets';
 
 export const metadata: Metadata = {
   title: "MedCareGPT™ — Healthcare AI by WhatsMedi™",
@@ -17,7 +18,7 @@ export default function MedCareGPTPage() {
       <header className="border-b border-slate-100 bg-white">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/medcaregpt" aria-label="MedCareGPT home" className="shrink-0">
-            <Image src="/brand/whatsmedi-founder-logo.jpeg" alt="WhatsMedi — Healthcare on WhatsApp" width={1600} height={544} priority className="h-10 w-auto object-contain" />
+            <Image src={WHATSMEDI_BRAND_ASSETS.master} alt="WhatsMedi — Healthcare on WhatsApp" width={1600} height={544} priority className="h-10 w-auto object-contain" />
           </Link>
           <Link href="/" className="text-sm font-medium text-slate-700 hover:text-teal-700">WhatsMedi platform</Link>
         </div>

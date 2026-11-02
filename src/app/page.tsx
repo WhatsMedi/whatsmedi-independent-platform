@@ -6,6 +6,7 @@ import { PublicFooter } from "@/whatsmedi/website/public-footer";
 import { buildWhatsAppHandoff } from "@/whatsmedi/messaging/whatsapp-handoff";
 import { MEDCAREGPT_HOMEPAGE_CAPABILITIES } from "@/whatsmedi/website/medcaregpt-content";
 import { PROVIDER_JOURNEYS, SEEKER_JOURNEYS } from "@/whatsmedi/website/public-catalog";
+import { WHATSMEDI_BRAND_ASSETS } from '@/whatsmedi/website/brand-assets';
 
 export const metadata: Metadata = {
   title: "WhatsMedi™ — The Interface of Healthcare",
@@ -16,14 +17,14 @@ export const metadata: Metadata = {
     description: "Healthcare is fragmented. WhatsMedi connects the dots.",
     url: "https://whatsmedi.com/",
     siteName: "WhatsMedi",
-    images: [{ url: "https://whatsmedi.com/brand/whatsmedi-founder-logo.jpeg", width: 1600, height: 544, alt: "WhatsMedi — Healthcare on WhatsApp" }],
+    images: [{ url: WHATSMEDI_BRAND_ASSETS.openGraph, width: 1200, height: 630, alt: "WhatsMedi — Healthcare on WhatsApp" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "WhatsMedi™ — The Interface of Healthcare",
     description: "Healthcare is fragmented. WhatsMedi connects the dots.",
-    images: ["https://whatsmedi.com/brand/whatsmedi-founder-logo.jpeg"],
+    images: [WHATSMEDI_BRAND_ASSETS.openGraph],
   },
 };
 

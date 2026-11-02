@@ -7,6 +7,7 @@ import {
   HEALTHCARE_SOLUTIONS,
   PROVIDER_JOURNEYS,
 } from './public-catalog';
+import { WHATSMEDI_BRAND_ASSETS } from './brand-assets';
 type Item = { label: string; href: string; sectionHeading?: boolean };
 const groups: { label: string; items: Item[] }[] = [
   {
@@ -124,7 +125,7 @@ export function PublicHeader() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label="WhatsMedi home" className="shrink-0">
           <Image
-            src="/brand/whatsmedi-founder-logo.jpeg"
+            src={WHATSMEDI_BRAND_ASSETS.master}
             alt="WhatsMedi — Healthcare on WhatsApp"
             width={1600}
             height={544}
