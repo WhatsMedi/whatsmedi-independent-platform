@@ -8,9 +8,9 @@ describe('homepage composer interactions', () => {
   it('keeps More actions accessible and dismissible', () => {
     expect(source).toContain('aria-haspopup="menu"')
     expect(source).toContain('role="menu"')
-    expect(source).toContain("event.key === 'Escape'")
-    expect(source).toContain("window.addEventListener('pointerdown'")
-    expect(source).toContain('role="menuitem"')
+    expect(source).toContain('DropdownMenuContent')
+    expect(source).toContain("window.addEventListener('scroll'")
+    expect(source).toContain('DropdownMenuItem')
   })
 
   it('exposes only existing healthcare routes from the tools menu', () => {

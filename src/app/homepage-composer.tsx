@@ -4,6 +4,7 @@ import { ChangeEvent, FormEvent, KeyboardEvent, MouseEvent, useEffect, useRef, u
 import Image from 'next/image'
 import Link from 'next/link'
 import { Mic, MicOff } from 'lucide-react'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff'
 import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer'
 
@@ -59,32 +60,26 @@ const platformPathway = [
 
 export function HomepageActions() {
   const [expanded, setExpanded] = useState(false)
-  const menu = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!expanded) return
-    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') setExpanded(false)
-    }
-    const closeOnOutsidePointer = (event: globalThis.PointerEvent) => {
-      if (!menu.current?.contains(event.target as Node)) setExpanded(false)
-    }
-    window.addEventListener('keydown', closeOnEscape)
-    window.addEventListener('pointerdown', closeOnOutsidePointer)
-    const firstItem = menu.current?.querySelector<HTMLElement>('[role="menuitem"]')
-    firstItem?.focus()
+    // Base UI keeps the popup collision-aware and anchored. Closing on scroll
+    // prevents a portal popup from lingering over unrelated page content.
+    const closeOnScroll = () => setExpanded(false)
+    window.addEventListener('scroll', closeOnScroll, { capture: true, passive: true })
     return () => {
-      window.removeEventListener('keydown', closeOnEscape)
-      window.removeEventListener('pointerdown', closeOnOutsidePointer)
+      window.removeEventListener('scroll', closeOnScroll, true)
     }
   }, [expanded])
 
-  return <div ref={menu} className="relative mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
+  return <div className="relative mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
     {primaryActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-    <button type="button" aria-haspopup="menu" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">More</button>
-    {expanded && <div id="homepage-more-actions" role="menu" aria-label="More WhatsMedi journeys" className="absolute top-full z-20 mt-2 grid w-[min(92vw,23rem)] grid-cols-1 gap-1 rounded-2xl border border-slate-200 bg-white p-2 text-left shadow-[0_14px_35px_rgba(15,23,42,.14)]">
-      {additionalActions.map(([label, href]) => <Link key={label} role="menuitem" href={href} onKeyDown={(event) => { if (event.key === 'Escape') setExpanded(false) }} className="rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-    </div>}
+    <DropdownMenu open={expanded} onOpenChange={setExpanded}>
+      <DropdownMenuTrigger aria-haspopup="menu" className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">More</DropdownMenuTrigger>
+      <DropdownMenuContent id="homepage-more-actions" align="center" side="bottom" sideOffset={8} className="grid w-[min(92vw,23rem)] grid-cols-1 gap-1 rounded-2xl border border-slate-200 bg-white p-2 text-left text-slate-700 shadow-[0_14px_35px_rgba(15,23,42,.14)]">
+        {additionalActions.map(([label, href]) => <DropdownMenuItem key={label} render={<Link href={href} className="rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30" />}>{label}</DropdownMenuItem>)}
+      </DropdownMenuContent>
+    </DropdownMenu>
     <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
     <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
       <div className="rounded-2xl border border-slate-200/90 bg-white/75 p-4 sm:p-5">
