@@ -40,6 +40,8 @@ describe('WhatsMedi brand lock', () => {
 
     expect(header).toContain('width={1380}')
     expect(header).toContain('height={893}')
+    expect(header).toContain('w-[74px]')
+    expect(header).toContain('sm:w-[87px]')
     expect(header).toContain('max-h-[3.5rem]')
     expect(header).toContain('object-contain')
   })
