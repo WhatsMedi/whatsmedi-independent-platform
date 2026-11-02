@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server'
 import { appendTurn, createConversation, createPrivateSession, getPrivateSession, isPrivateSessionActive, listConversations, revokePrivateSession } from '@/whatsmedi/workspace-preview/store'
 import { executeGovernedSyntheticFixture } from '@/whatsmedi/workspace-preview/governed-service'
 import { routeUniversalConversation } from '@/whatsmedi/medcaregpt/universal-entry-router'
+import { resolveWorkspaceActor, workspaceActorOwnsSession, type WorkspaceActor } from '@/whatsmedi/workspace-preview/auth'
+import { toErrorResponse } from '@/lib/auth/account'
 
 export const runtime = 'nodejs'
 const SESSION = 'wm_private_workspace'; const CSRF = 'wm_private_csrf'
@@ -13,21 +15,25 @@ const PERMITTED_SYNTHETIC_DIALOGUE = new Set([
 function enabled() { return process.env.WHATSMEDI_PRIVATE_SYNTHETIC_WORKSPACE === '1' && (process.env.NODE_ENV === 'development' || process.env.WHATSMEDI_PRIVATE_PREVIEW_ENABLED === '1') }
 function deny(message: string, status = 403) { return NextResponse.json({ error: message }, { status }) }
 function sessionValue(request:Request){const cookie=request.headers.get('cookie')??'';return cookie.match(new RegExp(`${SESSION}=([^;]+)`))?.[1]??null}
-async function session(request: Request) { const value=sessionValue(request);const candidate=value?await getPrivateSession(value):null;return isPrivateSessionActive(candidate)?candidate:null }
+async function session(request: Request, actor: WorkspaceActor) { const value=sessionValue(request);const candidate=value?await getPrivateSession(value):null;return isPrivateSessionActive(candidate) && workspaceActorOwnsSession(actor, candidate)?candidate:null }
 function csrf(request: Request) { const cookie = request.headers.get('cookie') ?? ''; const token = cookie.match(new RegExp(`${CSRF}=([^;]+)`))?.[1]; return token && token === request.headers.get('x-whatsmedi-csrf') }
 
 export async function POST(request: Request) {
   if (!enabled()) return deny('Private synthetic workspace is disabled.', 404)
   const body = await request.json().catch(() => null) as { action?: string; message?: string; conversationId?: string; idempotencyKey?: string } | null
   if (body?.action === 'session') {
+    let identity: WorkspaceActor
+    try { identity = await resolveWorkspaceActor() } catch (error) { return toErrorResponse(error) }
     const origin = request.headers.get('origin'); const configuredOrigin = process.env.WHATSMEDI_SITE_ORIGIN; const originAllowed = Boolean(origin && ((configuredOrigin && origin === configuredOrigin) || (!configuredOrigin && origin.startsWith('http://localhost:')))); if (!originAllowed) return deny('Approved private workspace origin required.')
     const cookie = request.headers.get('cookie') ?? ''
-    const prior=sessionValue(request);const previous=prior?await getPrivateSession(prior):null;const sid=previous?prior!:randomUUID();if(!previous)await createPrivateSession(sid,Object.freeze({tenantId:'private-synthetic-tenant',subjectId:`private-synthetic-${randomUUID()}`,consentActive:true,revoked:false,expiresAt:new Date(Date.now()+60*60*1000).toISOString()}))
+    const prior=sessionValue(request);const previous=prior?await getPrivateSession(prior):null;const sid=previous && workspaceActorOwnsSession(identity, previous)?prior!:randomUUID();if(!previous || !workspaceActorOwnsSession(identity, previous))await createPrivateSession(sid,Object.freeze({tenantId:identity.tenantId,subjectId:identity.userId,consentActive:true,revoked:false,expiresAt:new Date(Date.now()+60*60*1000).toISOString()}))
     const token = cookie.match(new RegExp(`${CSRF}=([^;]+)`))?.[1] ?? randomUUID()
     const secure = origin?.startsWith('https://') === true
     const response = NextResponse.json({ csrf: token, synthetic: true }); response.cookies.set(SESSION, sid, { httpOnly: true, sameSite: 'strict', secure, path: '/' }); response.cookies.set(CSRF, token, { httpOnly: false, sameSite: 'strict', secure, path: '/' }); return response
   }
-  const actor = await session(request); if (!actor || !csrf(request)) return deny('Authenticated private session and CSRF token required.')
+  let identity: WorkspaceActor
+  try { identity = await resolveWorkspaceActor() } catch (error) { return toErrorResponse(error) }
+  const actor = await session(request, identity); if (!actor || !csrf(request)) return deny('Authenticated private session and CSRF token required.')
   if(body?.action==='revoke'){const value=sessionValue(request);if(value)await revokePrivateSession(value);return NextResponse.json({synthetic:true,revoked:true})}
   const conversations = await listConversations(actor.tenantId, actor.subjectId)
   if (body?.action === 'list') return NextResponse.json({ conversations, synthetic: true })
