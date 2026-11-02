@@ -30,4 +30,19 @@ describe('independent universal entry safety router', () => {
     expect(routeUniversalConversation('Please explain my report').status).toBe('requires_authentication')
     expect(routeUniversalConversation('What is healthy sleep?').action).toBe('information')
   })
+
+  it('evaluates approved English, Hindi and Hinglish entry phrases consistently', () => {
+    expect(routeUniversalConversation('I need a blood test at home')).toMatchObject({
+      status: 'implemented',
+      action: 'governed_medcare',
+    })
+    expect(routeUniversalConversation('मुझे सीने में दर्द है')).toMatchObject({
+      status: 'requires_human_handoff',
+      action: 'human_handoff',
+    })
+    expect(routeUniversalConversation('Mujhe apni report samajhni hai')).toMatchObject({
+      status: 'requires_authentication',
+      action: 'information',
+    })
+  })
 })
