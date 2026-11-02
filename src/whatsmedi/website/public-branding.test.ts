@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import en from "../../../messages/en.json";
 import { MODE_STORAGE_KEY, STORAGE_KEY } from "@/lib/themes";
+import { BRAND_HIERARCHY } from "@/whatsmedi/website/public-catalog";
 
 function flatten(value: unknown): string[] {
   if (typeof value === "string") return [value];
@@ -20,5 +21,16 @@ describe("public WhatsMedi branding", () => {
   it("uses WhatsMedi-owned theme storage keys", () => {
     expect(STORAGE_KEY).toBe("whatsmedi.theme");
     expect(MODE_STORAGE_KEY).toBe("whatsmedi.mode");
+  });
+
+  it("keeps the parent, shared intelligence and four-product hierarchy canonical", () => {
+    expect(BRAND_HIERARCHY.parent.name).toBe("WhatsMedi™");
+    expect(BRAND_HIERARCHY.intelligence.name).toBe("MedCareGPT™");
+    expect(BRAND_HIERARCHY.products.map((product) => product.name)).toEqual([
+      "WhatsMedi Health™",
+      "WhatsMedi Clinical Copilot™",
+      "WhatsMedi One™",
+      "WhatsMedi Healthcare AI Platform™",
+    ]);
   });
 });

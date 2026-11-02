@@ -15,6 +15,18 @@ export type HealthcareSolution = Readonly<{
 export type NavigationLink = Readonly<{ label: string; href: string }>;
 export type NavigationSection = Readonly<{ label: string; links: readonly NavigationLink[] }>;
 
+/** Canonical brand hierarchy used by public copy and navigation. */
+export const BRAND_HIERARCHY = {
+  parent: { name: "WhatsMedi™", description: "The parent healthcare platform." },
+  intelligence: { name: "MedCareGPT™", description: "Flagship conversational healthcare AI and shared intelligence." },
+  products: [
+    { name: "WhatsMedi Health™", audience: "Seeker experiences." },
+    { name: "WhatsMedi Clinical Copilot™", audience: "Clinician workflows." },
+    { name: "WhatsMedi One™", audience: "Provider workspace and operations." },
+    { name: "WhatsMedi Healthcare AI Platform™", audience: "Developer and enterprise integration." },
+  ],
+} as const;
+
 /** Canonical AI Platform & Developers structure shared by header and footer. */
 export const AI_PLATFORM_DEVELOPER_SECTIONS: readonly NavigationSection[] = [
   { label: "CORE PLATFORM", links: [
