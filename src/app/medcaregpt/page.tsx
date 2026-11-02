@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { HomepageComposer } from "@/app/homepage-composer";
+import { MedCareGPTActions } from "./medcaregpt-actions";
 import { MEDCAREGPT_ATTRIBUTION, MEDCAREGPT_EXPERIENCES } from "@/whatsmedi/website/medcaregpt-content";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function MedCareGPTPage() {
           <p className="text-sm font-medium text-teal-700">{MEDCAREGPT_ATTRIBUTION}</p>
           <h1 className="mt-4 text-4xl font-medium tracking-tight sm:text-6xl">Healthcare intelligence with accountable boundaries.</h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">A dedicated AI-first experience for questions, knowledge, report preparation, clinician assistance and governed healthcare workflows.</p>
+          <MedCareGPTActions />
           <HomepageComposer />
           <p className="mx-auto mt-4 max-w-xl text-xs leading-5 text-slate-500">The composer continues to the existing authenticated WhatsMedi workspace. It does not provide diagnosis, treatment or autonomous clinical decisions.</p>
         </div>
