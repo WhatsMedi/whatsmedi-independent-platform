@@ -1,30 +1,34 @@
 ﻿import type {
   Person,
   WhatsAppIdentity,
-  WacrmContactMapping,
+  ExternalContactMapping,
   ResolvedIdentityContext,
-  WacrmContactInput,
+  ExternalContactInput,
 } from './types'
 
 export interface IdentityRepository {
+  /** @deprecated archived fixture compatibility; use resolveFromExternalContact. */
+  resolveFromWacrmContact?: (input: ExternalContactInput) => Promise<ResolvedIdentityContext>
   /**
    * Atomically resolves the complete identity context. Implementations must
    * never expose the individual Person / identity / mapping writes as a
    * production provisioning path.
    */
-  resolveFromWacrmContact(
-    input: WacrmContactInput
+  resolveFromExternalContact(
+    input: ExternalContactInput
   ): Promise<ResolvedIdentityContext>
 
-  findMappingByWacrmContactId(
+  findMappingByExternalContactId(
     accountId: string,
-    wacrmContactId: string
-  ): Promise<WacrmContactMapping | null>
+    externalContactId: string
+  ): Promise<ExternalContactMapping | null>
+  /** @deprecated archived fixture compatibility; use findMappingByExternalContactId. */
+  findMappingByWacrmContactId?: (accountId: string, contactId: string) => Promise<ExternalContactMapping | null>
 
   findMappingByPersonId(
     accountId: string,
     personId: string
-  ): Promise<WacrmContactMapping | null>
+  ): Promise<ExternalContactMapping | null>
 
   findPersonById(personId: string): Promise<Person | null>
 }
@@ -36,16 +40,16 @@ export interface IdentityRepository {
 export class InMemoryIdentityRepository implements IdentityRepository {
   private readonly persons = new Map<string, Person>()
   private readonly identities = new Map<string, WhatsAppIdentity>()
-  private readonly mappings = new Map<string, WacrmContactMapping>()
+  private readonly mappings = new Map<string, ExternalContactMapping>()
 
-  async resolveFromWacrmContact(
-    input: WacrmContactInput
+  async resolveFromExternalContact(
+    input: ExternalContactInput
   ): Promise<ResolvedIdentityContext> {
     const phoneNumber = input.phoneNormalized ?? input.phone
     const whatsappUserId = input.waUserId ?? null
-    const existingMapping = await this.findMappingByWacrmContactId(
+    const existingMapping = await this.findMappingByExternalContactId(
       input.accountId,
-      input.wacrmContactId
+      input.externalContactId ?? input.wacrmContactId ?? ''
     )
 
     if (existingMapping) {
@@ -87,7 +91,7 @@ export class InMemoryIdentityRepository implements IdentityRepository {
         (mapping) => mapping.accountId === input.accountId && mapping.whatsappIdentityId === existingIdentity.id
       )
       if (alreadyMapped) {
-        throw new Error('WhatsApp identity is already mapped to another WACRM contact')
+        throw new Error('WhatsApp identity is already mapped to another external contact')
       }
       const person = await this.findPersonById(existingIdentity.personId)
       if (!person) throw new Error('Identity is missing its Person')
@@ -126,15 +130,20 @@ export class InMemoryIdentityRepository implements IdentityRepository {
     return { person: { ...person }, whatsappIdentity: { ...identity }, mapping, isNewPerson: true }
   }
 
+  async resolveFromWacrmContact(input: import('./types').WacrmContactInput) {
+    return this.resolveFromExternalContact({ ...input, externalContactId: input.externalContactId ?? input.wacrmContactId ?? '' })
+  }
+
   private newMapping(
-    input: WacrmContactInput,
+    input: ExternalContactInput,
     identity: import('./types').WhatsAppIdentity
-  ): WacrmContactMapping {
+  ): ExternalContactMapping {
     const now = new Date().toISOString()
-    const mapping: WacrmContactMapping = {
-      id: crypto.randomUUID() as WacrmContactMapping['id'],
+    const mapping: ExternalContactMapping = {
+      id: crypto.randomUUID() as ExternalContactMapping['id'],
       accountId: input.accountId,
-      wacrmContactId: input.wacrmContactId,
+      externalContactId: input.externalContactId,
+      wacrmContactId: input.externalContactId,
       personId: identity.personId,
       whatsappIdentityId: identity.id,
       createdAt: now,
@@ -144,16 +153,20 @@ export class InMemoryIdentityRepository implements IdentityRepository {
     return { ...mapping }
   }
 
-  async findMappingByWacrmContactId(
+  async findMappingByExternalContactId(
     accountId: string,
-    wacrmContactId: string
-  ): Promise<WacrmContactMapping | null> {
+    externalContactId: string
+  ): Promise<ExternalContactMapping | null> {
     for (const mapping of this.mappings.values()) {
-      if (mapping.accountId === accountId && mapping.wacrmContactId === wacrmContactId) {
+      if (mapping.accountId === accountId && mapping.externalContactId === externalContactId) {
         return { ...mapping }
       }
     }
     return null
+  }
+
+  async findMappingByWacrmContactId(accountId: string, contactId: string) {
+    return this.findMappingByExternalContactId(accountId, contactId)
   }
 
   private async findWhatsAppIdentityByPhone(
@@ -185,7 +198,7 @@ export class InMemoryIdentityRepository implements IdentityRepository {
   async findMappingByPersonId(
     accountId: string,
     personId: string
-  ): Promise<WacrmContactMapping | null> {
+  ): Promise<ExternalContactMapping | null> {
     for (const mapping of this.mappings.values()) {
       if (mapping.accountId === accountId && mapping.personId === personId) {
         return { ...mapping }

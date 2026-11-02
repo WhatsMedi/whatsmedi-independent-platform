@@ -4,7 +4,7 @@
  * MedCareGPT-facing boundary over the existing WhatsMedi
  * IdentityRepository.
  *
- * The WACRM contact input type is intentionally derived from the
+ * The external contact input type is intentionally derived from the
  * existing repository method rather than re-exported or duplicated.
  *
  * This adapter deliberately contains no Supabase access and
@@ -16,26 +16,35 @@ export class MedCareGPTIdentityAdapter {
   ) {}
 
   async resolveWhatsMediContact(
-    input: Parameters<IdentityRepository['resolveFromWacrmContact']>[0],
+    input: Parameters<IdentityRepository['resolveFromExternalContact']>[0],
   ) {
-    return this.identityRepository.resolveFromWacrmContact(input)
+    return this.identityRepository.resolveFromExternalContact(input)
   }
 
-  /** @deprecated test/legacy compatibility only; runtime uses resolveWhatsMediContact. */
-  async resolveFromWacrmContact(
-    input: Parameters<IdentityRepository['resolveFromWacrmContact']>[0],
+  async resolveFromExternalContact(
+    input: Parameters<IdentityRepository['resolveFromExternalContact']>[0],
   ) {
     return this.resolveWhatsMediContact(input)
   }
 
-  async findMappingByWacrmContactId(
+  /** @deprecated Archived fixture compatibility only. */
+  async resolveFromWacrmContact(input: Parameters<IdentityRepository['resolveFromExternalContact']>[0]) {
+    return this.resolveFromExternalContact(input)
+  }
+
+  async findMappingByExternalContactId(
     accountId: string,
-    wacrmContactId: string,
+    externalContactId: string,
   ) {
-    return this.identityRepository.findMappingByWacrmContactId(
+    return this.identityRepository.findMappingByExternalContactId(
       accountId,
-      wacrmContactId,
+      externalContactId,
     )
+  }
+
+  /** @deprecated Archived fixture compatibility only. */
+  async findMappingByWacrmContactId(accountId: string, contactId: string) {
+    return this.findMappingByExternalContactId(accountId, contactId)
   }
 
   async findPersonById(personId: string) {

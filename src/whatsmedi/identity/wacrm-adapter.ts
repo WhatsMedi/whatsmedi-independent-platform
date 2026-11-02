@@ -1,5 +1,5 @@
 import type { Contact } from '@/types'
-import type { IdentitySource, WacrmContactInput } from './types'
+import type { IdentitySource, ExternalContactInput } from './types'
 
 /**
  * Pure translation adapter that maps a canonical WACRM Contact record
@@ -8,13 +8,13 @@ import type { IdentitySource, WacrmContactInput } from './types'
  * Preserves core WACRM identifiers without modifying or augmenting
  * unrelated fields.
  */
-export function toWacrmContactInput(
+export function toExternalContactInput(
   contact: Contact,
   source: IdentitySource
-): WacrmContactInput {
+): ExternalContactInput {
   return {
     accountId: contact.account_id,
-    wacrmContactId: contact.id,
+    externalContactId: contact.id,
     phone: contact.phone,
     phoneNormalized: contact.phone_normalized ?? null,
     waUserId: contact.wa_user_id ?? null,
@@ -22,3 +22,6 @@ export function toWacrmContactInput(
     source,
   }
 }
+
+/** @deprecated archived fixture compatibility only; use toExternalContactInput. */
+export const toWacrmContactInput = toExternalContactInput

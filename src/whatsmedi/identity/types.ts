@@ -11,7 +11,7 @@ export type IdentitySource = 'whatsapp' | 'manual' | 'import'
 /**
  * The canonical human identity inside WhatsMedi.
  *
- * Person is intentionally NOT a WACRM Contact and contains
+ * Person contains
  * no clinical/health information.
  *
  * Conceptually global: can later be granted cross-account authorizations,
@@ -48,16 +48,15 @@ export interface WhatsAppIdentity {
 }
 
 /**
- * Explicit bridge between WACRM communication records
- * and the WhatsMedi identity layer.
- *
- * WACRM remains responsible for communication infrastructure.
- * WhatsMedi remains responsible for identity.
+ * Explicit bridge between an external channel record and the WhatsMedi
+ * identity layer. The channel is replaceable; WhatsMedi owns identity.
  */
-export interface WacrmContactMapping {
+export interface ExternalContactMapping {
   id: ContactMappingId
   accountId: string
-  wacrmContactId: string
+  externalContactId?: string
+  /** @deprecated archived fixture compatibility only. */
+  wacrmContactId?: string
   personId: PersonId
   whatsappIdentityId: WhatsAppIdentityId
   createdAt: string
@@ -65,11 +64,13 @@ export interface WacrmContactMapping {
 }
 
 /**
- * Read-only contact input provided from WACRM into the identity resolver.
+ * Read-only contact input provided by a verified external channel adapter.
  */
-export interface WacrmContactInput {
+export interface ExternalContactInput {
   accountId: string
-  wacrmContactId: string
+  externalContactId?: string
+  /** @deprecated archived fixture compatibility only. */
+  wacrmContactId?: string
   phone: string
   phoneNormalized?: string | null
   waUserId?: string | null
@@ -77,13 +78,18 @@ export interface WacrmContactInput {
   source?: IdentitySource
 }
 
+/** @deprecated Compatibility type for archived fixtures only. Runtime code uses ExternalContactInput. */
+export type WacrmContactInput = ExternalContactInput
+/** @deprecated Compatibility type for archived fixtures only. */
+export type WacrmContactMapping = ExternalContactMapping & { wacrmContactId?: string }
+
 /**
  * Output of the identity resolution workflow.
  */
 export interface ResolvedIdentityContext {
   person: Person
   whatsappIdentity: WhatsAppIdentity
-  mapping: WacrmContactMapping
+  mapping: ExternalContactMapping
   isNewPerson: boolean
 }
 

@@ -3,6 +3,7 @@ import { verifyMetaWebhookSignature } from '@/lib/whatsapp/webhook-signature';
 import { sendMessageToConversation } from '@/lib/whatsapp/send-message';
 import { authorizeAccountAccess } from '@/whatsmedi/operations/account-authorization';
 import { createProviderHandoff, recognisedProviderSummary } from './service';
+import { assertWhatsMediOrigin } from '@/lib/independent-runtime';
 
 type SignedEnvelope = { entry?: { changes?: { value?: { metadata?: { phone_number_id?: string }; messages?: { id?: string; from?: string; from_user_id?: string; type?: string; text?: { body?: string } }[] } }[] }[] };
 
@@ -27,7 +28,7 @@ export async function handleSignedProviderInbound(db: SupabaseClient, input: {
   // An origin is server configuration, never derived from a sender-controlled Host header.
   const configuredOrigin=process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL;
   let origin: URL;
-  try { origin=new URL(configuredOrigin||''); if(origin.protocol!=='https:' && !(origin.protocol==='http:' && ['localhost','127.0.0.1'].includes(origin.hostname))) throw new Error();
+  try { origin=new URL(assertWhatsMediOrigin(configuredOrigin||'')); if(origin.protocol!=='https:' && !(origin.protocol==='http:' && ['localhost','127.0.0.1'].includes(origin.hostname))) throw new Error();
     if(origin.username||origin.password) throw new Error();
   } catch { return audit('workspace_origin_unconfigured'); }
   const { data, error }=await db.rpc('whatsmedi_claim_provider_inbound',{

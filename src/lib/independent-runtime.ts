@@ -15,4 +15,13 @@ export function assertIndependentRuntime(env: NodeJS.ProcessEnv = process.env): 
   }
 }
 
+/** Reject legacy WACRM/hosted origins whenever a server builds a link. */
+export function assertWhatsMediOrigin(value: string): string {
+  const url = new URL(value)
+  if (url.username || url.password || /wacrm|railway\.app/i.test(url.hostname)) {
+    throw new Error('Independent WhatsMedi runtime forbids legacy external origins')
+  }
+  return url.origin
+}
+
 export const independentRuntimeEnvKeys = FORBIDDEN_WACRM_ENV

@@ -6,8 +6,8 @@ import type {
   IdentityStatus,
   Person,
   WhatsAppIdentity,
-  WacrmContactMapping,
-  WacrmContactInput,
+  ExternalContactMapping,
+  ExternalContactInput,
   ResolvedIdentityContext,
 } from './types'
 import type { IdentityRepository } from './repository'
@@ -95,10 +95,11 @@ function toWhatsAppIdentity(row: WhatsAppIdentityRow): WhatsAppIdentity {
   }
 }
 
-function toMapping(row: ContactMappingRow): WacrmContactMapping {
+function toMapping(row: ContactMappingRow): ExternalContactMapping {
   return {
     id: createWhatsMediId(row.id),
     accountId: row.account_id,
+    externalContactId: row.external_contact_id,
     wacrmContactId: row.external_contact_id,
     personId: createWhatsMediId(row.person_id),
     whatsappIdentityId: createWhatsMediId(row.whatsapp_identity_id),
@@ -148,13 +149,15 @@ function toResolvedIdentity(row: ResolvedIdentityRow): ResolvedIdentityContext {
 export class SupabaseIdentityRepository implements IdentityRepository {
   constructor(private readonly supabase: SupabaseClient) {}
 
-  async resolveFromWacrmContact(
-    input: WacrmContactInput
+  async resolveFromExternalContact(
+    input: ExternalContactInput
   ): Promise<ResolvedIdentityContext> {
     const phone = input.phoneNormalized ?? input.phone
     const { data, error } = await this.supabase.rpc('resolve_whatsmedi_identity', {
       p_account_id: input.accountId,
-      p_wacrm_contact_id: input.wacrmContactId,
+      // The hosted function parameter remains migration-compatibility-only;
+      // no external WACRM service is contacted by this adapter.
+      p_wacrm_contact_id: input.externalContactId ?? input.wacrmContactId,
       p_phone_number: phone,
       p_whatsapp_user_id: input.waUserId ?? null,
       p_display_name: input.name?.trim() || null,
@@ -184,25 +187,33 @@ export class SupabaseIdentityRepository implements IdentityRepository {
     return data ? toWhatsAppIdentity(data as WhatsAppIdentityRow) : null
   }
 
-  async findMappingByWacrmContactId(
+  async findMappingByExternalContactId(
     accountId: string,
-    wacrmContactId: string
-  ): Promise<WacrmContactMapping | null> {
+    externalContactId: string
+  ): Promise<ExternalContactMapping | null> {
     const { data, error } = await this.supabase
       .from('whatsmedi_contact_mappings')
       .select('*')
       .eq('account_id', accountId)
-      .eq('external_contact_id', wacrmContactId)
+      .eq('external_contact_id', externalContactId)
       .maybeSingle()
 
     if (error) throw new SupabaseIdentityRepositoryError('finding contact mapping', error)
     return data ? toMapping(data as ContactMappingRow) : null
   }
 
+  async resolveFromWacrmContact(input: import('./types').WacrmContactInput) {
+    return this.resolveFromExternalContact({ ...input, externalContactId: input.externalContactId ?? input.wacrmContactId })
+  }
+
+  async findMappingByWacrmContactId(accountId: string, contactId: string) {
+    return this.findMappingByExternalContactId(accountId, contactId)
+  }
+
   async findMappingByPersonId(
     accountId: string,
     personId: string
-  ): Promise<WacrmContactMapping | null> {
+  ): Promise<ExternalContactMapping | null> {
     const { data, error } = await this.supabase
       .from('whatsmedi_contact_mappings')
       .select('*')
