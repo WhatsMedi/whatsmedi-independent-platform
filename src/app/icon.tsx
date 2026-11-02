@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import symbol from '../../public/brand/icon/whatsmedi-symbol-square-transparent-512.png';
+import symbol from '../../public/brand/pwa/icon-512x512.png';
 
 // Retained for compatibility with the existing Next.js icon route. The
 // rendered mark is the locked blue-green infinity derivative, never a
