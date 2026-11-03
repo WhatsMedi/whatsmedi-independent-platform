@@ -5,7 +5,7 @@ import { MemoryEarlyAccessStore } from '@/whatsmedi/early-access/service';
 
 const origin = 'http://localhost:3120';
 const tenant = '11111111-1111-4111-8111-111111111111';
-const runtime: EarlyAccessRuntimeConfig = { enabled: true, tenantId: tenant, noticeVersion: 'synthetic-v1', expectedOrigin: origin, production: false };
+const runtime: EarlyAccessRuntimeConfig = { enabled: true, tenantId: tenant, noticeVersion: 'synthetic-v1', allowedOrigins: [origin], production: false };
 const testStore = new MemoryEarlyAccessStore();
 const post = createEarlyAccessPost(() => runtime, testStore);
 let counter = 0;
@@ -30,8 +30,14 @@ describe('POST /api/v1/early-access/registrations', () => {
   it('allows explicitly configured Vercel Preview collection while keeping production blocked', () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('VERCEL_ENV', 'preview');
-    expect(runtimeConfig(request(body('seeker', 'preview'))).production).toBe(false);
+    expect(runtimeConfig().production).toBe(false);
     vi.stubEnv('VERCEL_ENV', 'production');
-    expect(runtimeConfig(request(body('seeker', 'prod'))).production).toBe(true);
+    expect(runtimeConfig().production).toBe(true);
+  });
+  it('uses only an explicit server-side origin allowlist', () => {
+    vi.stubEnv('EARLY_ACCESS_ALLOWED_ORIGINS', `${origin}, https://preview.example.invalid`);
+    expect(runtimeConfig().allowedOrigins).toEqual([origin, 'https://preview.example.invalid']);
+    vi.stubEnv('EARLY_ACCESS_ALLOWED_ORIGINS', 'not-an-origin');
+    expect(runtimeConfig().allowedOrigins).toEqual([]);
   });
 });

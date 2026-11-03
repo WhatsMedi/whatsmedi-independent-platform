@@ -13,18 +13,26 @@ export interface EarlyAccessRuntimeConfig {
   enabled: boolean;
   tenantId?: string;
   noticeVersion?: string;
-  expectedOrigin: string;
+  allowedOrigins: readonly string[];
   production: boolean;
 }
-export function runtimeConfig(request: Request): EarlyAccessRuntimeConfig {
+function configuredOrigins() {
+  return (env('EARLY_ACCESS_ALLOWED_ORIGINS') ?? '')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(origin => {
+      try { return new URL(origin).origin === origin; } catch { return false; }
+    });
+}
+export function runtimeConfig(): EarlyAccessRuntimeConfig {
   // Vercel Preview runs with NODE_ENV=production. Keep public production
   // collection blocked, while allowing an explicitly configured Preview to
   // use the same server-only persistence and abuse controls.
   const vercelEnvironment = env('VERCEL_ENV');
   const production = vercelEnvironment === 'production' || (env('NODE_ENV') === 'production' && vercelEnvironment !== 'preview');
-  return { enabled: enabled(), tenantId: env('EARLY_ACCESS_COLLECTION_TENANT_ID'), noticeVersion: env('EARLY_ACCESS_PRIVACY_NOTICE_VERSION'), expectedOrigin: env('NEXT_PUBLIC_SITE_URL') ?? new URL(request.url).origin, production };
+  return { enabled: enabled(), tenantId: env('EARLY_ACCESS_COLLECTION_TENANT_ID'), noticeVersion: env('EARLY_ACCESS_PRIVACY_NOTICE_VERSION'), allowedOrigins: configuredOrigins(), production };
 }
-function originAllowed(request: Request, config: EarlyAccessRuntimeConfig) { const origin = request.headers.get('origin'); return !!origin && origin === config.expectedOrigin; }
+function originAllowed(request: Request, config: EarlyAccessRuntimeConfig) { const origin = request.headers.get('origin'); return !!origin && config.allowedOrigins.includes(origin); }
 function clientAddress(request: Request) { return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'; }
 
 export function createEarlyAccessPost(
