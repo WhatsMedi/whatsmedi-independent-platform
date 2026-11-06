@@ -1,7 +1,7 @@
-﻿import { NextResponse, after } from 'next/server'
+﻿import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
-import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
+import { getMediaUrl } from '@/lib/whatsapp/meta-api'
 import { mirrorInboundMedia } from '@/lib/whatsapp/mirror-inbound-media'
 import { normalizePhone } from '@/lib/whatsapp/phone-utils'
 import {
@@ -23,16 +23,16 @@ import { handleWhatsAppHealthRequest } from '@/whatsmedi/agent-runtime/whatsapp-
 import { handleSignedProviderInbound } from '@/whatsmedi/provider-experience/whatsapp-handoff'
 import { handleSignedGate4Inbound } from '@/whatsmedi/medcaregpt/gate4-signed-inbound'
 import { sendMessageToConversation } from '@/lib/whatsapp/send-message'
+import { assertIsolatedTestTarget } from '@/whatsmedi/operations/testing/production-target-guard'
 import { createServiceRoleIdentityRepository } from '@/whatsmedi/identity/supabase-repository'
 import {
   handleTemplateWebhookChange,
   isTemplateWebhookField,
 } from '@/lib/whatsapp/template-webhook'
 
-// The `after()` callback in POST runs within this route's max duration.
-// Inbound processing can fan out to per-media Meta verification calls, so
-// give it headroom beyond the platform default (Vercel clamps this to the
-// plan's ceiling). Tune as needed.
+// Inbound processing is awaited through its durable idempotency boundary.
+// Media verification and downstream work can be involved, so keep headroom
+// beyond the platform default (Vercel clamps this to the plan's ceiling).
 export const maxDuration = 60
 
 // Lazy-initialized to avoid build-time crash when env vars are missing
@@ -53,7 +53,7 @@ let _whatsMediIdentityService: IdentityService | null = null
 /**
  * Deterministic first vertical slice.
  *
- * `/health ...` is intentionally explicit so normal WACRM AI
+ * `/health ...` is intentionally explicit so normal WhatsMedi AI
  * traffic is not changed while the WhatsMedi health path is
  * being brought into production.
  */
@@ -71,6 +71,26 @@ function whatsMediIdentityService() {
     )
   }
   return _whatsMediIdentityService
+}
+
+/**
+ * The hosted Gate 5 certification injects its inbound event into a local,
+ * non-production app process. It must never turn that certification into a
+ * real outbound Meta delivery. A malformed flag, a production process, or an
+ * unsafe target is an intake failure: it must happen before the durable
+ * receipt and before the Gate 5 action can execute.
+ */
+function requireIsolatedSyntheticGate5NoopOutbound() {
+  const flag = process.env.WHATSMEDI_SYNTHETIC_GATE5_E2E
+  if (flag === undefined) return false
+  if (flag !== '1') {
+    throw new Error('Invalid synthetic Gate 5 outbound mode')
+  }
+  if (process.env.NODE_ENV !== 'test' && process.env.NODE_ENV !== 'development') {
+    throw new Error('Synthetic Gate 5 outbound mode is not available in this runtime')
+  }
+  assertIsolatedTestTarget()
+  return true
 }
 
 interface WhatsAppMessage {
@@ -269,29 +289,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
   }
 
-  // Process AFTER the response so we ack Meta within their ~20s timeout
-  // (a slow ack triggers Meta retries + duplicate inserts), while still
-  // guaranteeing the work runs to completion.
-  //
-  // This MUST use `after()` rather than a detached `processWebhook(body)`
-  // promise: on serverless platforms (we run on Vercel) the function can
-  // be frozen or terminated the moment the response is sent, so a floating
-  // promise's DB writes are not guaranteed to finish. That dropped a
-  // non-deterministic *subset* of inbound messages â€” contacts/conversations
-  // were created but the message insert never landed, leaving conversations
-  // that show in the inbox with an empty thread, and no logs to explain it
-  // (see issue #301). `after()` hands the callback to the runtime, which
-  // keeps the function alive until it resolves (within the route's
-  // maxDuration).
-  after(async () => {
-    try {
-      await processWebhook(body, { rawBody, signature })
-    } catch (error) {
-      console.error('Error processing webhook:', error)
-    }
-  })
-
-  return NextResponse.json({ status: 'received' }, { status: 200 })
+  // Acknowledge only after durable processing reaches the idempotency
+  // boundary. A database failure before that boundary must be retryable.
+  try {
+    await processWebhook(body, { rawBody, signature })
+    return NextResponse.json({ status: 'received' }, { status: 200 })
+  } catch (error) {
+    console.error('Retryable webhook intake failure:', error)
+    return NextResponse.json(
+      { error: 'Temporary webhook intake failure' },
+      { status: 503, headers: { 'Retry-After': '1' } },
+    )
+  }
 }
 
 async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }, signed: { rawBody: string; signature: string | null }) {
@@ -349,7 +358,7 @@ async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }, signed: 
           phoneNumberId,
           configError
         )
-        continue
+        throw new Error('Inbound configuration lookup failed')
       }
 
       if (!configRows || configRows.length === 0) {
@@ -719,18 +728,23 @@ async function processMessage(
     configOwnerUserId,
     identity
   )
-  if (!contactOutcome) return
+  if (!contactOutcome) {
+    // No 2xx before the durable intake boundary. A database failure while
+    // resolving the contact leaves no replayable message receipt, so Meta
+    // must retry this delivery rather than silently losing it.
+    throw new Error('Durable inbound contact resolution failed')
+  }
   const contactRecord = contactOutcome.contact
 
-  // The WACRM contact remains the source of truth for message delivery.
+  // The verified channel contact remains the source of truth for message delivery.
   // Identity provisioning is transactional inside WhatsMedi, but an
   // unavailable identity dependency must never cause Meta to retry or drop a
-  // valid WACRM message. A later delivery for this contact safely retries the
+  // valid WhatsMedi message. A later delivery for this contact safely retries the
   // idempotent resolver.
   try {
     await whatsMediIdentityService().resolveWhatsMediContact({
       accountId,
-      wacrmContactId: contactRecord.id,
+      externalContactId: contactRecord.id,
       phone: contactRecord.phone ?? '',
       phoneNormalized: contactRecord.phone_normalized ?? null,
       waUserId: contactRecord.wa_user_id ?? null,
@@ -739,7 +753,7 @@ async function processMessage(
     })
   } catch {
     // Do not include contact or identifier values in logs: they are healthcare
-    // adjacent personal data and the WACRM delivery has already succeeded.
+    // adjacent personal data and the channel delivery has already succeeded.
     console.error('[webhook] WhatsMedi identity provisioning failed')
   }
 
@@ -749,19 +763,12 @@ async function processMessage(
     configOwnerUserId,
     contactRecord.id
   )
-  if (!convResult) return
-  const conversation = convResult.conversation
-
-  // Emit conversation.created as soon as the thread is opened â€” BEFORE
-  // the reaction short-circuit below â€” so a conversation first opened by
-  // a reaction still fires the event, and a subscriber always sees the
-  // thread open before its first message.received.
-  if (convResult.created) {
-    await dispatchWebhookEvent(supabaseAdmin(), accountId, 'conversation.created', {
-      conversation_id: conversation.id,
-      contact_id: contactRecord.id,
-    })
+  if (!convResult) {
+    // The message receipt is scoped to a conversation. Treat an unavailable
+    // conversation persistence boundary exactly like an unavailable receipt.
+    throw new Error('Durable inbound conversation resolution failed')
   }
+  const conversation = convResult.conversation
 
   // Reactions short-circuit here â€” they aren't messages. We never insert
   // into `messages`, never bump unread_count, never update last_message_text.
@@ -778,6 +785,16 @@ async function processMessage(
       accessToken,
       mirrorMedia ? { accountId } : null
     )
+
+  // Validate the explicit non-production outbound seam before accepting a
+  // Gate 5 command. A bad isolation declaration must leave no durable receipt
+  // or action that a later retry could misinterpret as a successful run.
+  const isGate5Command =
+    message.type === 'text' &&
+    /^\/health\s+supply\.appointment(?:\s|$)/i.test(contentText?.trim() ?? '')
+  const suppressGate5Outbound = isGate5Command
+    ? requireIsolatedSyntheticGate5NoopOutbound()
+    : false
 
   // Resolve swipe-reply context if present. A missing parent is fine â€”
   // we just store NULL and the UI renders the message without a quote.
@@ -866,7 +883,7 @@ async function processMessage(
 
   if (msgError) {
     console.error('Error inserting message:', msgError)
-    return
+    throw new Error('Durable inbound message receipt failed')
   }
 
   // Replayed delivery: the message already exists, so acknowledge it as a
@@ -881,15 +898,27 @@ async function processMessage(
     return
   }
 
+  // The receipt is committed. It is now safe to announce a newly created
+  // conversation: a persistence failure before this point remains retryable
+  // and cannot leave a downstream event without a durable inbound record.
+  if (convResult.created) {
+    await dispatchWebhookEvent(supabaseAdmin(), accountId, 'conversation.created', {
+      conversation_id: conversation.id,
+      contact_id: contactRecord.id,
+    })
+  }
+
   if (message.type === 'text' && /^\/health\s+(workflow|supply)\.appointment(?:\s|$)/i.test(contentText?.trim() ?? '')) {
     try {
       const result = await handleSignedGate4Inbound(supabaseAdmin(), {
         ...signed, accountId, contactId: contactRecord.id,
         conversationId: conversation.id, messageId: message.id,
-      }, /^\/health\s+supply\.appointment/i.test(contentText?.trim() ?? '') ? 'gate5' : 'gate4')
-      await sendMessageToConversation(supabaseAdmin(), accountId, {
-        conversationId: conversation.id, messageType: 'text', contentText: result.message,
-      })
+      }, isGate5Command ? 'gate5' : 'gate4')
+      if (!suppressGate5Outbound) {
+        await sendMessageToConversation(supabaseAdmin(), accountId, {
+          conversationId: conversation.id, messageType: 'text', contentText: result.message,
+        })
+      }
     } catch {
       console.error('[webhook] Gate 4 operational request requires reconciliation')
     }
@@ -1014,14 +1043,11 @@ async function processMessage(
   // listens to only one trigger runs only when that trigger matches.
   if (contactOutcome.wasCreated) automationTriggers.unshift('new_contact_created')
   if (isFirstInboundMessage) automationTriggers.unshift('first_inbound_message')
-  // Awaited â€” not fire-and-forget. We're inside the route's `after()`
-  // block, which only keeps the function alive for promises it can see, so
-  // a detached dispatch can be frozen part-way through: the log row is
-  // inserted, then the steps never run. That is issue #301's failure mode
-  // recurring one level down, and it's what issue #409 reported as runs
-  // logging zero steps. `runAutomationsForTrigger` owns its own try/catch
-  // and never throws; the `.catch` is belt-and-braces so one trigger
-  // type's failure can't skip the rest of the loop.
+  // Awaited â€” not fire-and-forget. This keeps the processing path
+  // observable and prevents a detached dispatch from being frozen part-way
+  // through. `runAutomationsForTrigger` owns its own try/catch and never
+  // throws; the `.catch` is belt-and-braces so one trigger type's failure
+  // can't skip the rest of the loop.
   for (const triggerType of automationTriggers) {
     await runAutomationsForTrigger({
       accountId,
@@ -1039,11 +1065,10 @@ async function processMessage(
 
   // AI auto-reply. Runs only for plain-text inbound the deterministic
   // flow runner did NOT consume (flows win over the LLM), and only when
-  // the account has enabled it. Awaited inside `after()` (same reason as
-  // the webhook dispatch below); `dispatchInboundToAiReply` owns its
-  // eligibility gates + try/catch and never throws.
+  // the account has enabled it. It is awaited; `dispatchInboundToAiReply`
+  // owns its eligibility gates + try/catch and never throws.
       // WhatsMedi controlled health vertical slice.
-    // Normal WACRM AI remains unchanged for all other messages.
+    // Normal WhatsMedi AI remains unchanged for all other messages.
     if (
       !flowConsumed &&
       !interactiveReplyId &&
@@ -1059,7 +1084,7 @@ async function processMessage(
             whatsMediIdentityService(),
             {
               accountId,
-              wacrmContactId: contactRecord.id,
+              externalContactId: contactRecord.id,
               phone: contactRecord.phone ?? '',
               phoneNormalized: contactRecord.phone_normalized ?? null,
               waUserId: contactRecord.wa_user_id ?? null,
@@ -1078,7 +1103,7 @@ async function processMessage(
           if (healthResult.status === 'completed') {
             /*
              * WhatsMedi vertical slice:
-             * Health Runtime -> existing WACRM WhatsApp sender.
+             * Health Runtime -> configured WhatsMedi WhatsApp sender.
              *
              * The runtime result is converted to text here so the
              * existing WhatsApp delivery path remains authoritative.
@@ -1164,10 +1189,8 @@ if (!flowConsumed && !interactiveReplyId && inboundText.trim()) {
     })
   }
 
-  // message.received webhook (public API). Awaited â€” not fire-and-forget
-  // â€” because we're inside the route's `after()` block, which only keeps
-  // the function alive for promises it can see; a detached promise could
-  // be frozen before it delivers. `dispatchWebhookEvent` early-exits
+  // message.received webhook (public API). Awaited rather than detached so
+  // processing remains observable. `dispatchWebhookEvent` early-exits
   // when the account has no matching endpoint and never throws.
   // (conversation.created is emitted earlier, right after the thread is
   // opened.)

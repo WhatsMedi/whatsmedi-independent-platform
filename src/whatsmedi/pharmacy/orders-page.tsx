@@ -1,0 +1,3 @@
+import Link from 'next/link'
+import { PharmacyEmptyState, PharmacyPageHeader, PharmacyPageShell } from '@/components/pharmacy/pharmacy-page-primitives'
+export function PharmacyOrdersPage() { return <PharmacyPageShell><PharmacyPageHeader title="Pharmacy orders" purpose="Orders are shown only from your authenticated Pharmacy transaction history." /><PharmacyEmptyState message="No Pharmacy orders yet. Start with an authorised Pharmacy request." /><p className="mt-5 flex gap-4 text-sm font-semibold"><Link href="/pharmacy/find" className="text-teal-700">Find a Pharmacy</Link><Link href="/pharmacy/request" className="text-slate-900">Request medicines</Link></p></PharmacyPageShell> }

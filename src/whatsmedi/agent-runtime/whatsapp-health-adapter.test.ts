@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-const resolveFromWacrmContact = vi.fn();
+const resolveWhatsMediContact = vi.fn();
 const runWhatsMediHealthInformation = vi.fn();
 
 vi.mock('../identity/service', () => ({
@@ -12,8 +12,8 @@ vi.mock('./whatsapp-health-information', () => ({
 }));
 
 describe('handleWhatsAppHealthRequest', () => {
-  it('resolves the WACRM contact to a WhatsMedi person before execution', async () => {
-    resolveFromWacrmContact.mockResolvedValue({
+  it('resolves the external WhatsApp contact to a WhatsMedi person before execution', async () => {
+    resolveWhatsMediContact.mockResolvedValue({
       person: {
         id: 'person-456',
       },
@@ -25,7 +25,7 @@ describe('handleWhatsAppHealthRequest', () => {
       },
       mapping: {
         accountId: 'account-123',
-        wacrmContactId: 'contact-789',
+        externalContactId: 'contact-789',
         personId: 'person-456',
         whatsappIdentityId: 'identity-1',
       },
@@ -40,7 +40,7 @@ describe('handleWhatsAppHealthRequest', () => {
       await import('./whatsapp-health-adapter');
 
     const identityService = {
-      resolveFromWacrmContact,
+      resolveWhatsMediContact,
     } as never;
 
     const db = {} as never;
@@ -50,7 +50,7 @@ describe('handleWhatsAppHealthRequest', () => {
       identityService,
       {
         accountId: 'account-123',
-        wacrmContactId: 'contact-789',
+        externalContactId: 'contact-789',
         phone: '+919999999999',
         phoneNormalized: '+919999999999',
         waUserId: 'wa-user-789',
@@ -66,9 +66,9 @@ describe('handleWhatsAppHealthRequest', () => {
       }
     );
 
-    expect(resolveFromWacrmContact).toHaveBeenCalledWith({
+    expect(resolveWhatsMediContact).toHaveBeenCalledWith({
       accountId: 'account-123',
-      wacrmContactId: 'contact-789',
+      externalContactId: 'contact-789',
       phone: '+919999999999',
       phoneNormalized: '+919999999999',
       waUserId: 'wa-user-789',

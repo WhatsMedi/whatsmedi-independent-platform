@@ -13,7 +13,7 @@ const durable = () => Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.en
 const fileFixture = () => Boolean(process.env.WHATSMEDI_WORKSPACE_STORE)
 function requireDurable() { if (!durable()) throw new Error('WHATSMEDI_WORKSPACE_PERSISTENCE_UNAVAILABLE') }
 function requirePersistence() { if (!durable() && !fileFixture()) throw new Error('WHATSMEDI_WORKSPACE_PERSISTENCE_UNAVAILABLE') }
-async function load(): Promise<State> { try { return JSON.parse(await readFile(file(), 'utf8')) as State } catch { return { conversations: [], idempotency: {} } } }
+async function load(): Promise<State> { try { return JSON.parse(await readFile(/* turbopackIgnore: true */ file(), 'utf8')) as State } catch { return { conversations: [], idempotency: {} } } }
 async function save(state: State) { const target = file(); await mkdir(dirname(target), { recursive: true }); const tmp = `${target}.${randomUUID()}.tmp`; await writeFile(tmp, JSON.stringify(state), 'utf8'); await rename(tmp, target) }
 function owned(c: WorkspaceConversation, tenantId: string, subjectId: string) { return c.tenantId === tenantId && c.subjectId === subjectId }
 

@@ -3,6 +3,7 @@ import type {
   AgentExecutor,
 } from './types'
 import type { AgentModel } from './model'
+import { healthAssistantSystemIdentity } from '../health-ai/assistant-identity'
 
 export class HealthInformationAgentExecutor implements AgentExecutor {
   private readonly now: () => string
@@ -32,7 +33,8 @@ export class HealthInformationAgentExecutor implements AgentExecutor {
     }
 
     const systemPrompt = [
-      'You are WhatsMedi Health Information Agent.',
+      healthAssistantSystemIdentity(),
+      'Perform the health-information explanation capability within that identity.',
       'Explain health information clearly and conservatively.',
       'Use only the health context supplied to you.',
       'Do not invent clinical facts.',
@@ -48,6 +50,7 @@ export class HealthInformationAgentExecutor implements AgentExecutor {
     const response = await this.model.generate({
       systemPrompt,
       userMessage: context.request.message,
+      healthContext,
     })
 
     return {

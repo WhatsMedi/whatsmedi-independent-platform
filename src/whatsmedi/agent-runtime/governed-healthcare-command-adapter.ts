@@ -32,6 +32,38 @@ export type TrustedWhatsAppCommandContext = Readonly<{
 }>;
 
 type SeekerRequestInput = Parameters<ProviderWorkflowExecutionAdapter['submitSeeker']>[1];
+
+/**
+ * The provider implementation delegates to the existing inbox/decision
+ * service. It receives a freshly server-issued actor and never a provider id
+ * selected by the inbound message.
+ */
+export type ProviderWhatsAppRequestSummary = Readonly<{
+  requestId: string;
+  state: string;
+  version: number;
+}>;
+
+export type ProviderWhatsAppDecision = Readonly<{
+  requestId: string;
+  state: 'accepted' | 'rejected';
+  version: number;
+}>;
+
+export interface ProviderWhatsAppActionPort {
+  viewRequests(actor: AccountAuthorization): Promise<readonly ProviderWhatsAppRequestSummary[]>;
+  decideRequest(
+    actor: AccountAuthorization,
+    input: Readonly<{
+      requestId: string;
+      state: 'accepted' | 'rejected';
+      version: number;
+      evidence: string;
+      idempotencyKey: string;
+    }>,
+  ): Promise<ProviderWhatsAppDecision>;
+}
+
 /** Only server-resolved, policy-complete command intents reach this adapter. */
 export type GovernedHealthcareCommand =
   | Readonly<{ intent: 'SEEKER_REQUEST_STATUS'; requestId: string }>
@@ -39,6 +71,9 @@ export type GovernedHealthcareCommand =
   | Readonly<{ intent: 'SEEKER_CANCEL_REQUEST'; requestId: string; version: number; policy: WorkflowResolveInput }>
   | Readonly<{ intent: 'SEEKER_FOLLOW_UP_DECISION'; opportunityId: string; decision: Extract<FollowUpDecision, 'ACCEPTED' | 'DECLINED'>; policy: WorkflowResolveInput }>
   | Readonly<{ intent: 'SEEKER_REQUEST_SERVICE'; confirmed: true; policy: WorkflowResolveInput; request: SeekerRequestInput }>
+  | Readonly<{ intent: 'PROVIDER_VIEW_REQUESTS' }>
+  | Readonly<{ intent: 'PROVIDER_ACCEPT_REQUEST'; requestId: string; version: number; evidence: string; idempotencyKey: string }>
+  | Readonly<{ intent: 'PROVIDER_REJECT_REQUEST'; requestId: string; version: number; evidence: string; idempotencyKey: string }>
   // J2 currently permits provider referrals only from provider_workspace.
   // They remain deliberately unavailable to this WhatsApp ingress boundary.
   | Readonly<{ intent: 'PROVIDER_REFERRAL_STATUS' }>
@@ -46,7 +81,7 @@ export type GovernedHealthcareCommand =
 
 export type CommandResponseProposal = Readonly<{
   delivery: 'NO_SEND';
-  kind: 'request_status' | 'episode_status' | 'request_submitted' | 'request_cancelled' | 'follow_up_decision' | 'referral_status' | 'referral_submitted' | 'denied' | 'unsupported';
+  kind: 'request_status' | 'episode_status' | 'request_submitted' | 'request_cancelled' | 'follow_up_decision' | 'provider_requests' | 'provider_decision' | 'referral_status' | 'referral_submitted' | 'denied' | 'unsupported';
   correlationId: string;
   data?: Readonly<Record<string, string | number>>;
 }>;
@@ -80,6 +115,7 @@ export class GovernedHealthcareCommandAdapter {
     private readonly seekerProvider: SeekerProviderJourney,
     private readonly episodes: CareEpisodeJourney,
     private readonly recovery: ClosedLoopRecovery,
+    private readonly providerActions?: ProviderWhatsAppActionPort,
   ) {}
 
   async execute(
@@ -145,6 +181,30 @@ export class GovernedHealthcareCommandAdapter {
           return this.result(context, command.intent, 'denied', 'policy_denied', actor);
         return this.result(context, command.intent, 'completed', null, actor, 'request_submitted', execution.request);
       }
+      case 'PROVIDER_VIEW_REQUESTS': {
+        if (!this.providerActions)
+          return this.result(context, command.intent, 'denied', 'provider_channel_unsupported', actor);
+        const requests = await this.providerActions.viewRequests(actor);
+        return this.result(context, command.intent, 'completed', null, actor, 'provider_requests', {
+          requestCount: requests.length,
+        });
+      }
+      case 'PROVIDER_ACCEPT_REQUEST':
+      case 'PROVIDER_REJECT_REQUEST': {
+        if (!this.providerActions)
+          return this.result(context, command.intent, 'denied', 'provider_channel_unsupported', actor);
+        if (!validProviderDecision(command))
+          return this.result(context, command.intent, 'denied', 'invalid_provider_decision', actor);
+        const state = command.intent === 'PROVIDER_ACCEPT_REQUEST' ? 'accepted' : 'rejected';
+        const decision = await this.providerActions.decideRequest(actor, {
+          requestId: command.requestId,
+          version: command.version,
+          evidence: command.evidence,
+          idempotencyKey: command.idempotencyKey,
+          state,
+        });
+        return this.result(context, command.intent, 'completed', null, actor, 'provider_decision', decision);
+      }
       case 'PROVIDER_REFERRAL_STATUS':
       case 'PROVIDER_SUBMIT_REFERRAL':
         return this.result(context, command.intent, 'denied', 'provider_channel_unsupported', actor);
@@ -193,4 +253,18 @@ export class GovernedHealthcareCommandAdapter {
 
 function nonEmpty(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function validProviderDecision(value: Readonly<{
+  requestId: string;
+  version: number;
+  evidence: string;
+  idempotencyKey: string;
+}>) {
+  return nonEmpty(value.requestId)
+    && Number.isInteger(value.version)
+    && value.version > 0
+    && nonEmpty(value.evidence)
+    && nonEmpty(value.idempotencyKey)
+    && value.idempotencyKey.length <= 200;
 }

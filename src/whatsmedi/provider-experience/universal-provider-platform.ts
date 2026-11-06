@@ -22,6 +22,32 @@ export const UNIVERSAL_PROVIDER_STACK = [
   'Value Ledger and usage accounting',
 ] as const;
 
+/**
+ * Reconciled from the historical ProviderVerse lifecycle. This is descriptive
+ * guidance only: every operational transition remains gated by the existing
+ * server-side identity, consent, credential, verification and activation
+ * contracts.
+ */
+export type UniversalProviderLifecycleStage = Readonly<{
+  stage: string;
+  action: string;
+  result: string;
+}>;
+
+export const UNIVERSAL_PROVIDER_LIFECYCLE: readonly UniversalProviderLifecycleStage[] = [
+  { stage: 'Discover', action: 'Choose a provider category and review its governed service direction.', result: 'Relevant provider pathway' },
+  { stage: 'Register', action: 'Create an authenticated account and organisation through secure web or an approved WhatsApp handoff.', result: 'Provider account and organisation' },
+  { stage: 'Verify', action: 'Submit category-specific credentials for independent review.', result: 'Reviewable scope and activation eligibility' },
+  { stage: 'Set up', action: 'Configure only approved services, locations, availability, team access and permissions.', result: 'Prepared private workspace' },
+  { stage: 'Activate', action: 'Complete server-authorized readiness checks before any approved capability is enabled.', result: 'Private WhatsMedi Digital Space; publication remains separately controlled' },
+  { stage: 'Receive requests', action: 'Receive only consent-scoped, traceable service enquiries through approved WhatsMedi channels.', result: 'Request with a responsible provider and visible status' },
+  { stage: 'Review and confirm', action: 'An authorized provider confirms suitability, capacity, timing, preparation, price and responsibility where applicable.', result: 'Accepted service, alternative or referral' },
+  { stage: 'Assign and deliver', action: 'Authorized staff perform only their approved category-specific scope with required professional review.', result: 'Documented service completion' },
+  { stage: 'Close and reconcile', action: 'Capture authorized completion evidence and resolve outstanding issues; commercial reconciliation is separately enabled.', result: 'Closure evidence and a clear next state' },
+  { stage: 'Follow up', action: 'Verify fulfilment and unresolved needs, then agree consent-scoped aftercare or next actions.', result: 'Continuity and authorized record updates where enabled' },
+  { stage: 'Grow', action: 'Review outcomes and improve operations through consented, approved provider relationships.', result: 'Sustainable provider operations' },
+] as const;
+
 export type ProviderCapabilityState = 'AVAILABLE_IN_CONTRACT' | 'RESTRICTED_PREVIEW' | 'EARLY_ACCESS';
 
 export type ProviderAuthorizationSnapshot = Readonly<{
@@ -66,6 +92,7 @@ export type UniversalProviderProfile = Readonly<{
   providerType: ProviderType | null;
   state: ProviderCapabilityState;
   structure: readonly string[];
+  lifecycle: readonly UniversalProviderLifecycleStage[];
   process: readonly string[];
   outcomes: readonly string[];
   evidence: readonly string[];
@@ -114,6 +141,7 @@ const profileFor = (category: typeof PROVIDER_ONBOARDING_CATEGORIES[number]): Un
     providerType,
     state: supported ? 'AVAILABLE_IN_CONTRACT' : 'RESTRICTED_PREVIEW',
     structure: [...UNIVERSAL_PROVIDER_STACK],
+    lifecycle: UNIVERSAL_PROVIDER_LIFECYCLE,
     process: supported
       ? ['Discover', 'Register', 'Verify identity and organisation', 'Configure services', 'Receive request', 'Review and decide']
       : ['Discover', 'Register interest', 'Complete independent review', 'Use restricted preview until activation is approved'],

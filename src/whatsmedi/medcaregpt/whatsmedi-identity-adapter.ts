@@ -18,7 +18,16 @@ export class MedCareGPTIdentityAdapter {
   async resolveWhatsMediContact(
     input: Parameters<IdentityRepository['resolveFromExternalContact']>[0],
   ) {
-    return this.identityRepository.resolveFromExternalContact(input)
+    const repository = this.identityRepository as Partial<IdentityRepository>
+    if (typeof repository.resolveFromExternalContact === 'function') {
+      return repository.resolveFromExternalContact(input)
+    }
+    // Compatibility is deliberately one-way: only archived local fixtures
+    // can use this method name. No external service is contacted.
+    if (typeof repository.resolveFromWacrmContact === 'function') {
+      return repository.resolveFromWacrmContact(input)
+    }
+    throw new Error('Identity repository has no external-contact resolver')
   }
 
   async resolveFromExternalContact(
@@ -36,10 +45,14 @@ export class MedCareGPTIdentityAdapter {
     accountId: string,
     externalContactId: string,
   ) {
-    return this.identityRepository.findMappingByExternalContactId(
-      accountId,
-      externalContactId,
-    )
+    const repository = this.identityRepository as Partial<IdentityRepository>
+    if (typeof repository.findMappingByExternalContactId === 'function') {
+      return repository.findMappingByExternalContactId(accountId, externalContactId)
+    }
+    if (typeof repository.findMappingByWacrmContactId === 'function') {
+      return repository.findMappingByWacrmContactId(accountId, externalContactId)
+    }
+    throw new Error('Identity repository has no external-contact mapping lookup')
   }
 
   /** @deprecated Archived fixture compatibility only. */

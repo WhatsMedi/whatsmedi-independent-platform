@@ -85,7 +85,7 @@ beforeAll(() => {
 
 describe('universal service-request contract', () => {
   it('validates every registry category and rejects unknown categories', () => {
-    expect(PROVIDER_TYPES).toHaveLength(12);
+    expect(PROVIDER_TYPES).toHaveLength(14);
     for (const category of PROVIDER_TYPES)
       expect(isProviderEligible(eligibility(category))).toBe(true);
     expect(isProviderEligible(eligibility('UNSUPPORTED'))).toBe(false);

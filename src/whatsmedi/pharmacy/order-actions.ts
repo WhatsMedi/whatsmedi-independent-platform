@@ -1,0 +1,3 @@
+export type PharmacyOrderState = 'ORDERED' | 'PAYMENT_PENDING' | 'COD_CONFIRMED' | 'PAID' | 'FULFILMENT' | 'COMPLETED' | 'EXCEPTION'
+export type PharmacyOrderAction = 'CHECKOUT' | 'TRACK' | 'DETAILS' | 'REFILL_REORDER' | 'SUPPORT'
+export function permittedOrderActions(state: PharmacyOrderState): PharmacyOrderAction[] { switch (state) { case 'ORDERED': case 'PAYMENT_PENDING': return ['CHECKOUT', 'DETAILS']; case 'COD_CONFIRMED': case 'PAID': case 'FULFILMENT': return ['TRACK', 'DETAILS']; case 'COMPLETED': return ['DETAILS', 'REFILL_REORDER']; case 'EXCEPTION': return ['SUPPORT', 'DETAILS'] } }

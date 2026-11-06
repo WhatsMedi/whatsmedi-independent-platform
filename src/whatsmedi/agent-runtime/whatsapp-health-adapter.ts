@@ -1,13 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { IdentityService } from '../identity/service';
 import { runWhatsMediHealthInformation } from './whatsapp-health-information';
-import type { WacrmContactInput } from '../identity/types';
+import type { ExternalContactInput } from '../identity/types';
 import type { WhatsAppHealthRequest } from './whatsapp-request';
 
 export async function handleWhatsAppHealthRequest(
   db: SupabaseClient,
   identityService: IdentityService,
-  input: WacrmContactInput,
+  input: ExternalContactInput,
   request: Omit<WhatsAppHealthRequest, 'personId'>
 ) {
   if (request.accountId !== input.accountId) {
@@ -27,7 +27,7 @@ export async function handleWhatsAppHealthRequest(
       if (!body || typeof body !== 'object' || Array.isArray(body) || request.actorType !== 'patient') throw new Error('Invalid patient command');
     } catch {
       await new SupabaseAiUsageRepository(db).recordAudit({ accountId: request.accountId, correlationId: request.correlationId,
-        action: 'healthcare.action.denied', metadata: { contactId: input.wacrmContactId, actorId: request.actorId, reason: 'Invalid appointment command' } });
+        action: 'healthcare.action.denied', metadata: { contactId: input.externalContactId, actorId: request.actorId, reason: 'Invalid appointment command' } });
       throw new Error('Invalid appointment request.');
     }
     const startedAt = new Date().toISOString();
@@ -52,7 +52,7 @@ export async function handleWhatsAppHealthRequest(
   // The verified webhook supplies the sender's CRM contact ID. Translate only
   // that identity (or the same canonical person), never an unrelated actor.
   if (request.actorType === 'patient') {
-    if (actorId !== input.wacrmContactId && actorId !== identity.person.id) {
+    if (actorId !== input.externalContactId && actorId !== identity.person.id) {
       throw new Error(
         'Patient actor does not match the resolved WhatsApp identity'
       );
@@ -60,7 +60,7 @@ export async function handleWhatsAppHealthRequest(
     if (
       identity.whatsappIdentity.status !== 'active' ||
       identity.mapping.accountId !== input.accountId ||
-      identity.mapping.wacrmContactId !== input.wacrmContactId ||
+      identity.mapping.externalContactId !== input.externalContactId ||
       identity.mapping.personId !== identity.person.id ||
       identity.whatsappIdentity.accountId !== input.accountId ||
       identity.whatsappIdentity.personId !== identity.person.id ||

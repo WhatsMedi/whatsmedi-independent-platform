@@ -1,3 +1,5 @@
+import { assertWhatsMediOrigin } from '@/lib/independent-runtime'
+
 const CALLBACK_PATH = '/auth/callback'
 
 export function getPasswordRecoveryBaseUrl(
@@ -14,7 +16,7 @@ export function getPasswordRecoveryBaseUrl(
     throw new Error('invalid_recovery_origin')
   }
   if (url.username || url.password) throw new Error('invalid_recovery_origin')
-  return url.origin
+  return assertWhatsMediOrigin(url.origin)
 }
 
 export function getPasswordRecoveryRedirectUrl(

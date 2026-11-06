@@ -131,6 +131,12 @@ export interface HealthOSState {
   }[];
   timeline: HealthOSEvent[];
   nextActions: HealthOSNextAction[];
+  /**
+   * Consent-qualified health engagement candidates. They are not queued,
+   * transported, or user-visible messages; a channel-specific boundary must
+   * independently bind a recipient and delivery policy before any send.
+   */
+  engagementCandidates: HealthOSEngagementCandidate[];
 }
 
 export type HealthOSNextActionKind =
@@ -144,6 +150,16 @@ export interface HealthOSNextAction {
   kind: HealthOSNextActionKind;
   entityId: string;
   reason: string;
+}
+
+export interface HealthOSEngagementCandidate {
+  kind: 'follow_up_due';
+  entityId: string;
+  personId: PersonId;
+  purpose: 'follow_up';
+  scheduledAt: string;
+  reason: string;
+  delivery: 'candidate_only';
 }
 
 export interface HealthOSCreate {

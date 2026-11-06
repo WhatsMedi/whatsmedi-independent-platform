@@ -94,7 +94,9 @@ describe('J4.1 policy-gated execution adapter', () => {
       const result = await adapter.submitSeeker(policy(category), seekerRequest(category));
       expect(result).toMatchObject({ executed: true, path: 'J1', request: { state: 'SUBMITTED' } });
     }
-    expect(network.routes).toHaveLength(12);
+    expect(network.routes).toHaveLength(PROVIDER_TYPES.length);
+    expect(new Set(network.routes.map((request) => request.providerCategory)).size).toBe(PROVIDER_TYPES.length);
+    expect(network.routes.map((request) => request.providerCategory).sort()).toEqual([...PROVIDER_TYPES].sort());
   });
   it('denies policy before J1 routing for consent, tenant, pause, service, and professional failures', async () => {
     build();

@@ -4,7 +4,7 @@ export default defineConfig({
   ...isolated,
   test: {
     ...isolated.test,
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
     exclude: [
       '**/*production*e2e.test.ts',
       '**/*live*.test.ts',

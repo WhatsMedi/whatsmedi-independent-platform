@@ -7,6 +7,7 @@ const context: HealthContext = {
   personId: 'person' as HealthContext['personId'],
   generatedAt: '2026-10-03T00:00:00Z',
   purpose: 'appointment_booking',
+  activeActor: { type: 'patient', id: 'person' },
   items: [],
 };
 const request: ProductionAppointmentRequest = {

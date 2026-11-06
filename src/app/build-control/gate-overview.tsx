@@ -1,4 +1,8 @@
 import type { Gate } from '@/whatsmedi/build-control/gates';
+import {
+  hasCurrentClosureEvidence,
+  summarizeGates,
+} from '@/whatsmedi/build-control/gate-summary';
 
 export function GateOverview({
   gates,
@@ -7,7 +11,8 @@ export function GateOverview({
   gates: Gate[] | null;
   error: string;
 }) {
-  const current = gates?.find((g) => g.closureState !== 'CLOSED');
+  const summary = gates ? summarizeGates(gates) : null;
+  const current = summary?.current;
   return (
     <section
       aria-labelledby="gate-heading"
@@ -17,9 +22,11 @@ export function GateOverview({
         BUILD SOURCE OF TRUTH
       </p>
       <h2 id="gate-heading" className="mt-2 text-2xl font-bold">
-        The 8-Gate model
+        The universal 8-gate model
       </h2>
       <p className="mt-2 text-sm text-gray-400">
+        All eight gates apply to every healthcare provider category. A workflow
+        result covers only the provider category and journey tested.
         Repository evidence is evaluated on the server. Refresh reads evidence;
         it does not run tests or certify live systems.
       </p>
@@ -29,28 +36,33 @@ export function GateOverview({
         </p>
       )}
       {!gates && !error && <p>Loading evidence…</p>}
-      {gates && (
+      {gates && summary && (
         <>
           <p className="mt-4 text-lg font-bold">
-            {gates.filter((g) => g.closureState === 'CLOSED').length} / 8 CLOSED
-            · {gates.filter((g) => g.state === 'IN_PROGRESS').length} IN
-            PROGRESS · {gates.filter((g) => g.state === 'NOT_STARTED').length}{' '}
-            NOT STARTED
+            Recorded closures: {summary.recordedClosed} / 8 · Current closure
+            evidence: {error ? 'UNKNOWN' : `${summary.verifiedClosed} / 8`} ·{' '}
+            {summary.inProgress} IN PROGRESS · {summary.notStarted} NOT STARTED
           </p>
           <p className="mt-2 text-purple-200">
-            CURRENT GATE:{' '}
+            SEQUENCE GATE:{' '}
             {current
               ? `GATE ${current.number} — ${current.number === 3 ? 'HEALTH OS' : current.title}`
-              : 'ALL CLOSED'}
+              : 'ALL CLOSURES RECORDED'}
           </p>
           <p className="text-purple-200">
-            CURRENT PHASE: {current?.phase ?? 'COMPLETE'}
+            SEQUENCE PHASE: {current?.phase ?? 'ALL CLOSURES RECORDED'}
           </p>
           <p className="mt-2 text-xs text-gray-400">
             Repository refreshed: <time>{gates[0].checkedAt}</time> · CURRENT
             means evidence within 72 hours, not live E2E. Historical closure
             does not expire.
           </p>
+          {!error && summary.firstRecordedClosureNeedingReview !== null && (
+            <p className="mt-2 text-amber-200">
+              Review recorded closure for Gate{' '}
+              {summary.firstRecordedClosureNeedingReview}.
+            </p>
+          )}
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {gates.map((gate) => (
               <article
@@ -59,9 +71,18 @@ export function GateOverview({
               >
                 <h3 className="font-bold">Gate {gate.number}</h3>
                 <p className="mt-2 font-semibold">{gate.title}</p>
+                <details className="mt-2 text-xs text-gray-300">
+                  <summary className="cursor-pointer">
+                    {gate.programme.title}
+                  </summary>
+                  <p className="mt-1">{gate.programme.acceptanceScope}</p>
+                  <p className="mt-1">
+                    Applies to: {gate.programme.appliesTo}
+                  </p>
+                </details>
                 <p
                   className={
-                    gate.closureState === 'CLOSED'
+                    !error && hasCurrentClosureEvidence(gate)
                       ? 'mt-2 text-emerald-300'
                       : 'mt-2 text-amber-200'
                   }
@@ -69,7 +90,13 @@ export function GateOverview({
                   STATUS: {gate.state.replaceAll('_', ' ')}
                 </p>
                 <p className="text-xs">
-                  Closure: {gate.closureState} {gate.locked ? '· LOCKED' : ''}
+                  Recorded closure: {gate.closureState}{' '}
+                  {gate.locked ? '· LOCKED' : ''}
+                </p>
+                <p className="mt-2 text-xs text-gray-400">
+                  Workflow attribution:{' '}
+                  {gate.workflowAttribution.testedProviderCategory ??
+                    'Shared platform evidence — no provider-category workflow verified'}
                 </p>
                 {gate.closedOn && (
                   <p className="mt-2 text-xs text-emerald-300">
@@ -88,7 +115,7 @@ export function GateOverview({
                   Implementation: {gate.implementation}
                 </p>
                 <p className="mt-3 text-sm font-semibold">
-                  Verified closure evidence:{' '}
+                  Recorded acceptance checklist:{' '}
                   {gate.acceptance
                     ? `${gate.acceptance.proven} / ${gate.acceptance.total} (${Math.round((gate.acceptance.proven / gate.acceptance.total) * 100)}%)`
                     : 'UNKNOWN — no current checklist denominator certified'}

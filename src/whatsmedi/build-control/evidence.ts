@@ -38,6 +38,53 @@ export const gateEvidence = {
   },
 } as const;
 
+// Current proof is intentionally separate from the sealed 26 September
+// historical closure bundle. It records only reproducible local results and
+// cannot convert an incomplete hosted acceptance into a Gate 1 closure.
+const gate1CurrentRoot = 'docs/gates/gate-1/current-20261104/';
+export const gate1CurrentPublicEvidence = {
+  'gate1-current-verification': {
+    label: 'Gate 1 current local verification record',
+    file: gate1CurrentRoot + 'verification.json',
+  },
+  'gate1-current-typecheck': {
+    label: 'Gate 1 current typecheck',
+    file: gate1CurrentRoot + 'typecheck.log',
+  },
+  'gate1-current-targeted': {
+    label: 'Gate 1 current bounded composition',
+    file: gate1CurrentRoot + 'targeted.json',
+  },
+  'gate1-current-local-db': {
+    label: 'Gate 1 current durable local database integration',
+    file: gate1CurrentRoot + 'local-db.json',
+  },
+  'gate1-current-build': {
+    label: 'Gate 1 current production build',
+    file: gate1CurrentRoot + 'build.log',
+  },
+  'gate1-current-regression': {
+    label: 'Gate 1 current offline regression',
+    file: gate1CurrentRoot + 'regression.json',
+  },
+  'gate1-current-independence': {
+    label: 'Gate 1 current runtime independence',
+    file: gate1CurrentRoot + 'independence.log',
+  },
+} as const;
+// This artifact embeds immutable machine stdout, including retired synthetic
+// identifiers. It is accepted by the server evaluator but intentionally is
+// not exposed through the public evidence endpoint.
+export const gate1CurrentEvidence = {
+  ...gate1CurrentPublicEvidence,
+  'gate1-current-hosted-certification': {
+    label: 'Gate 1 hosted synthetic certification (restricted)',
+    file:
+      gate1CurrentRoot +
+      'hosted-gate5-G5CERT-20261104114446-0551e12e.json',
+  },
+} as const;
+
 export type EvidenceId = keyof typeof gateEvidence;
 export const gate2Evidence = {
   'gate2-closure': {
@@ -186,6 +233,7 @@ export const gate6Evidence = {
   },
 } as const;
 export const publicGateEvidence = {
+  ...gate1CurrentPublicEvidence,
   ...gate6Evidence,
   ...gate4ClosureEvidence,
   ...gate4Evidence,

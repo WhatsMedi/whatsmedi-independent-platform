@@ -104,7 +104,7 @@ export function createDistributedRateLimiter(
     }
     const keyHash = createHash('sha256').update(key).digest('hex');
     const response = await client.eval(WINDOW_SCRIPT, {
-      keys: [`wacrm:rate:v1:${keyHash}`],
+      keys: [`whatsmedi:rate:v1:${keyHash}`],
       arguments: [String(windowMs)],
     });
     if (!Array.isArray(response) || response.length !== 2) {

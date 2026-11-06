@@ -33,8 +33,8 @@ beforeAll(async () => { fixture = await createOperationalDatabase(); seeker = aw
 afterAll(async () => fixture?.close());
 
 describe('J4 universal provider workflow packs', () => {
-  it('defines and resolves all twelve authoritative categories', () => {
-    expect(allProviderWorkflowPacks()).toHaveLength(12);
+  it('defines and resolves every canonical provider type', () => {
+    expect(allProviderWorkflowPacks()).toHaveLength(PROVIDER_TYPES.length);
     for (const category of PROVIDER_TYPES) {
       const result = resolveProviderWorkflow(inputFor(category));
       expect(result).toMatchObject({ permitted: true, pack: { category }, service: { id: serviceFor(category).id } });
@@ -46,6 +46,8 @@ describe('J4 universal provider workflow packs', () => {
     expect(PROVIDER_WORKFLOW_PACKS.HOSPITAL.services.map((item) => item.id)).toContain('discharge_coordination');
     expect(PROVIDER_WORKFLOW_PACKS.AMBULANCE_SERVICE.function).toContain('never emergency dispatch');
     expect(PROVIDER_WORKFLOW_PACKS.DIAGNOSTIC_LAB.services.map((item) => item.id)).toContain('approved_result_lifecycle');
+    expect(PROVIDER_WORKFLOW_PACKS.OPTICAL_PRACTICE.function).toContain('never autonomous diagnosis');
+    expect(PROVIDER_WORKFLOW_PACKS.SPECIALTY_CARE.function).toContain('no generic specialty grants unrestricted healthcare authority');
   });
   it('denies unknown category and service', () => {
     expect(resolveProviderWorkflow(inputFor('DOCTOR', { category: 'UNKNOWN' }))).toEqual({ permitted: false, reason: 'unknown_category' });

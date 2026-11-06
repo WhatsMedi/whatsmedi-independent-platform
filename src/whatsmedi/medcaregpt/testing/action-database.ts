@@ -40,6 +40,7 @@ export async function createActionDatabase() {
     '20260921170237_whatsmedi_ai_tenant_data.sql',
     '20260924231049_whatsmedi_gate2_transactions.sql',
     '20260926090000_whatsmedi_action_execution.sql',
+    '20261103170000_whatsmedi_action_patient_actor.sql',
   ])
     await pg.exec(
       (
@@ -51,13 +52,18 @@ export async function createActionDatabase() {
     );
 
   let failFinish = false;
+  let loseGate5ProviderResponse = false;
   const transport: typeof fetch = async (input, init) => {
     try {
       const url = new URL(String(input));
       const name = url.pathname.split('/').at(-1)!;
       const body = init?.body ? JSON.parse(String(init.body)) : null;
       if (url.pathname.includes('/rpc/')) {
-        if (failFinish && name === 'finish_whatsmedi_action')
+        if (
+          failFinish &&
+          (name === 'finish_whatsmedi_action' ||
+            name === 'finish_whatsmedi_gate5_action')
+        )
           return Response.json(
             { message: 'Injected transport outage' },
             { status: 503 }
@@ -89,6 +95,18 @@ export async function createActionDatabase() {
             params
           )
         ).rows;
+        // Simulate an ambiguous network loss only after the RPC transaction
+        // has committed. This is intentionally distinct from an injected
+        // provider-write failure, which must roll back before any request is
+        // durable.
+        if (
+          loseGate5ProviderResponse &&
+          name === 'create_whatsmedi_gate5_appointment'
+        )
+          return Response.json(
+            { message: 'Injected committed provider response loss' },
+            { status: 503 }
+          );
         return Response.json(rows[0].value);
       }
       if ((init?.method ?? 'GET') === 'POST') {
@@ -159,6 +177,9 @@ export async function createActionDatabase() {
     sql: () => pg,
     setFinishFailure(value: boolean) {
       failFinish = value;
+    },
+    setGate5ProviderResponseLoss(value: boolean) {
+      loseGate5ProviderResponse = value;
     },
     async reopen() {
       await pg.close();

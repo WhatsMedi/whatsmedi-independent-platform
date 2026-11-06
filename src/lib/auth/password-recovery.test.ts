@@ -13,8 +13,8 @@ describe('password recovery URLs and marker', () => {
   it('uses the canonical production callback even if the request origin is localhost', () => {
     expect(getPasswordRecoveryRedirectUrl('http://localhost:3000', {
       nodeEnv: 'production',
-      siteUrl: 'https://wacrm-production-4ab2.up.railway.app',
-    })).toBe('https://wacrm-production-4ab2.up.railway.app/auth/callback')
+      siteUrl: 'https://app.whatsmedi.example',
+    })).toBe('https://app.whatsmedi.example/auth/callback')
   })
 
   it('preserves localhost callback URLs in local development', () => {
@@ -30,10 +30,10 @@ describe('password recovery URLs and marker', () => {
   })
 
   it('keeps callback destinations fixed and ignores arbitrary external next URLs', () => {
-    expect(getPasswordRecoveryDestination('https://wacrm-production-4ab2.up.railway.app', 'reset'))
-      .toBe('https://wacrm-production-4ab2.up.railway.app/reset-password')
-    expect(getPasswordRecoveryDestination('https://wacrm-production-4ab2.up.railway.app', 'expired'))
-      .toBe('https://wacrm-production-4ab2.up.railway.app/forgot-password?error=link_expired')
+    expect(getPasswordRecoveryDestination('https://app.whatsmedi.example', 'reset'))
+      .toBe('https://app.whatsmedi.example/reset-password')
+    expect(getPasswordRecoveryDestination('https://app.whatsmedi.example', 'expired'))
+      .toBe('https://app.whatsmedi.example/forgot-password?error=link_expired')
   })
 
   it('signs short-lived recovery markers and rejects expired or forged markers', () => {

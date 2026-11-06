@@ -172,7 +172,7 @@ describe('IdentityService', () => {
           phone: '+91 98765 43210',
           name: 'Second Record',
         })
-      ).rejects.toThrow('already mapped to another WACRM contact')
+      ).rejects.toThrow('already mapped to another external contact')
     })
 
     it('handles BSUID-only contact (without phone number)', async () => {
@@ -212,7 +212,7 @@ describe('IdentityService', () => {
           wacrmContactId: '',
           phone: '919876543210',
         })
-      ).rejects.toThrow('wacrmContactId is required')
+      ).rejects.toThrow('externalContactId is required')
 
       await expect(
         service.resolveFromWacrmContact({

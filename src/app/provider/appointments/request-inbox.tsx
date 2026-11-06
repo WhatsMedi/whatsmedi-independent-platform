@@ -21,6 +21,16 @@ export function RequestInbox({ requests }: { requests: ProviderRequest[] }) {
     </div>
   );
 }
+
+/** The intake inbox deliberately exposes only the first provider decision. */
+export function providerInboxActions(
+  request: Pick<ProviderRequest, 'state' | 'reservationExpired'>
+): Array<Extract<ProviderState, 'accepted' | 'rejected'>> {
+  return request.state === 'reserved' && !request.reservationExpired
+    ? ['accepted', 'rejected']
+    : [];
+}
+
 function RequestCard({ request }: { request: ProviderRequest }) {
   const router = useRouter();
   const [evidence, setEvidence] = useState('');
@@ -65,14 +75,7 @@ function RequestCard({ request }: { request: ProviderRequest }) {
       setBusy(false);
     }
   }
-  const actions: ProviderState[] =
-    request.state === 'reserved'
-      ? request.reservationExpired
-        ? ['cancelled']
-        : ['accepted', 'rejected', 'cancelled']
-      : request.state === 'accepted'
-        ? ['completed', 'cancelled', 'failed']
-        : [];
+  const actions = providerInboxActions(request);
   return (
     <article className="space-y-3 rounded border p-5">
       <h2 className="font-semibold">
@@ -104,13 +107,7 @@ function RequestCard({ request }: { request: ProviderRequest }) {
               >
                 {state === 'accepted'
                   ? 'Accept'
-                  : state === 'rejected'
-                    ? 'Reject'
-                    : state === 'completed'
-                      ? 'Record completion'
-                      : state === 'cancelled'
-                        ? 'Cancel'
-                        : 'Record failure'}
+                  : 'Reject'}
               </button>
             ))}
           </div>

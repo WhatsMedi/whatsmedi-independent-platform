@@ -4,6 +4,30 @@ import { ClinicalAgentModel } from './clinical-agent-model'
 import { ClinicalAiOrchestrator } from './orchestrator'
 import { MockAiAdapter } from '../ai-gateway/providers/mock'
 import type { TenantAiService } from '../ai-gateway/tenant-service'
+import { HealthContextService } from '../health-context/service'
+import { HealthContextAccessPolicy } from '../health-context/access-policy'
+import { HealthContextAuthorizationPolicy } from '../health-context/authorization-policy'
+import type { HealthContextRepository } from '../health-context/repository'
+import type { PersonId } from '../identity/types'
+
+async function trustedContext(accountId: string, personId: string) {
+  const repository: HealthContextRepository = {
+    getPersonAccountMembership: async () => 'active',
+    getAuthorization: async () => null,
+    getHealthContextItems: async () => [],
+  }
+  return new HealthContextService(
+    repository,
+    new HealthContextAccessPolicy(),
+    new HealthContextAuthorizationPolicy(repository),
+  ).getContext({
+    accountId,
+    personId: personId as PersonId,
+    actorType: 'patient',
+    actorId: personId,
+    purpose: 'clinical_conversation',
+  })
+}
 
 describe('WhatsMedi local health AI vertical E2E', () => {
   it('executes HealthInformationAgentExecutor through Clinical AI and returns local AI text', async () => {
@@ -45,6 +69,7 @@ describe('WhatsMedi local health AI vertical E2E', () => {
 
     const executor = new HealthInformationAgentExecutor(model)
 
+    const healthContext = await trustedContext(accountId, personId)
     const result = await executor.execute({
       request: {
         accountId,
@@ -57,10 +82,7 @@ describe('WhatsMedi local health AI vertical E2E', () => {
         requestedCapability: 'health_information.explain',
         correlationId,
       },
-      healthContext: {
-        purpose: 'clinical_conversation',
-        items: [],
-      },
+      healthContext,
       agent: {
         id: 'health-information',
       },

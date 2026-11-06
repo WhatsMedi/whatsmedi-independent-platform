@@ -6,25 +6,25 @@
     "concurrency": 8,
     "succeeded": 128,
     "failed": 0,
-    "elapsedMs": 811.3119000000006,
-    "requestsPerSecond": 157.76916374578002,
-    "p50Ms": 45.241400000000795,
-    "p95Ms": 78.08120000000054,
-    "maxMs": 139.1895999999997
+    "elapsedMs": 265.71429999999964,
+    "requestsPerSecond": 481.7204042085811,
+    "p50Ms": 13.348699999999553,
+    "p95Ms": 39.537100000000464,
+    "maxMs": 70.78580000000056
   },
   "duplicateWrites": {
     "count": 64,
     "concurrency": 8,
     "succeeded": 64,
     "failed": 0,
-    "elapsedMs": 405.97530000000006,
-    "requestsPerSecond": 157.64505870184712,
-    "p50Ms": 45.747300000000905,
-    "p95Ms": 67.15040000000045,
-    "maxMs": 80.53739999999925
+    "elapsedMs": 69.24250000000029,
+    "requestsPerSecond": 924.2878290067478,
+    "p50Ms": 8.278400000000147,
+    "p95Ms": 10.80410000000029,
+    "maxMs": 12.774599999999737
   },
-  "rssBeforeBytes": 373653504,
-  "rssAfterBytes": 575131648,
+  "rssBeforeBytes": 385671168,
+  "rssAfterBytes": 577777664,
   "duplicateCommandsPersisted": 1,
   "backup": {
     "mechanism": "PGlite dumpDataDir snapshot",
@@ -38,8 +38,8 @@
       "events": 1,
       "handoffs": 1
     },
-    "restoreMs": 1134.7318000000014,
-    "snapshotBytes": 5183612,
+    "restoreMs": 752.5862999999999,
+    "snapshotBytes": 5313867,
     "rpoAssumption": "snapshot cutoff only; one post-snapshot account intentionally excluded",
     "hostedBackupConfigured": "UNPROVEN",
     "hostedRestoreProven": false

@@ -22,6 +22,7 @@ describe('Health Information Agent E2E', () => {
       personId: createWhatsMediId('person-1'),
       purpose: 'clinical_conversation',
       generatedAt: '2026-09-20T10:00:00.000Z',
+      activeActor: { type: 'patient', id: 'person-1' },
       items: [],
     }
 

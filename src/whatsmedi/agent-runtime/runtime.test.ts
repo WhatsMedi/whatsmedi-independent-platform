@@ -49,6 +49,7 @@ const createRuntime = (agent?: AgentDefinition) => {
       personId: 'person-1' as PersonId,
       generatedAt: '2026-09-20T13:00:00.000Z',
       purpose: 'clinical_conversation' as const,
+      activeActor: { type: 'patient' as const, id: 'person-1' },
       items: [],
     }),
   }

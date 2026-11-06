@@ -1,3 +1,7 @@
+import { PGlite } from '@electric-sql/pglite'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 // Shared, hoisted state the module mocks close over. Reset per test.
@@ -7,10 +11,24 @@ const h = vi.hoisted(() => ({
   dispatchInboundToAiReply: vi.fn(),
   dispatchWebhookEvent: vi.fn(),
   gate4Inbound: vi.fn(),
+    assertIsolatedTestTarget: vi.fn(),
   state: {
     // Result the message upsert's .select() resolves to. A genuine insert
     // returns the row; a replayed delivery conflicts and returns [].
     messageUpsertResult: [{ id: 'msg-1' }] as { id: string }[],
+    messageUpsertError: null as { message: string } | null,
+    persistedMessageIds: new Set<string>(),
+    receiptPersistence: null as null | { persist: (messageId: string) => Promise<boolean> },
+    signatureValid: true,
+    configRows: [
+      {
+        account_id: 'acc-1',
+        user_id: 'user-1',
+        access_token: 'enc',
+        mirror_inbound_media: true as boolean | undefined,
+      },
+    ] as Record<string, unknown>[],
+    contactInsertError: null as { message: string } | null,
     priorCustomerMsgCount: 0,
     /** Row `lookupInternalIdByMetaId` resolves for a `context.id`. */
     replyContextParent: null as { id: string } | null,
@@ -50,7 +68,11 @@ vi.mock('next/server', () => ({
     h.state.afterCallbacks.push(cb)
   },
   NextResponse: {
-    json: (body: unknown, init?: { status?: number }) => ({ body, init }),
+    json: (body: unknown, init?: { status?: number }) => ({
+      body,
+      init,
+      status: init?.status ?? 200,
+    }),
   },
 }))
 
@@ -63,14 +85,10 @@ vi.mock('@supabase/supabase-js', () => ({
             select: () => ({
               eq: () =>
                 Promise.resolve({
-                  data: [
-                    {
-                      account_id: 'acc-1',
-                      user_id: 'user-1',
-                      access_token: 'enc',
-                      mirror_inbound_media: h.state.mirrorInboundMedia,
-                    },
-                  ],
+                  data: h.state.configRows.map((row) => ({
+                    ...row,
+                    mirror_inbound_media: h.state.mirrorInboundMedia,
+                  })),
                   error: null,
                 }),
             }),
@@ -149,6 +167,17 @@ vi.mock('@supabase/supabase-js', () => ({
               }
             },
             insert: (row: Record<string, unknown>) => {
+              if (h.state.contactInsertError) {
+                return {
+                  select: () => ({
+                    single: () =>
+                      Promise.resolve({
+                        data: null,
+                        error: h.state.contactInsertError,
+                      }),
+                  }),
+                }
+              }
               h.state.contactInserts.push(row)
               return {
                 select: () => ({
@@ -203,6 +232,33 @@ vi.mock('@supabase/supabase-js', () => ({
             // Idempotent insert: upsert(...).select('id')
             upsert: (row: Record<string, unknown>, options: unknown) => {
               h.state.upsertCalls.push({ row, options })
+              if (h.state.messageUpsertError) {
+                return {
+                  select: () =>
+                    Promise.resolve({
+                      data: null,
+                      error: h.state.messageUpsertError,
+                    }),
+                }
+              }
+              if (h.state.receiptPersistence) {
+                return {
+                  select: async () => ({
+                    data: (await h.state.receiptPersistence!.persist(String(row.message_id)))
+                      ? [{ id: 'msg-1' }]
+                      : [],
+                    error: null,
+                  }),
+                }
+              }
+              if (h.state.persistedMessageIds.has(String(row.message_id))) {
+                return {
+                  select: () => Promise.resolve({ data: [], error: null }),
+                }
+              }
+              if (h.state.messageUpsertResult.length > 0) {
+                h.state.persistedMessageIds.add(String(row.message_id))
+              }
               return {
                 select: () =>
                   Promise.resolve({
@@ -211,6 +267,22 @@ vi.mock('@supabase/supabase-js', () => ({
                   }),
               }
             },
+          }
+        case 'whatsmedi_contact_mappings':
+        case 'whatsmedi_persons':
+        case 'whatsmedi_whatsapp_identities':
+          // The canonical owned identity lookup precedes the compatibility
+          // resolver. These route fixtures deliberately have no owned row so
+          // the existing resolver mock remains the fallback under test.
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => ({
+                  maybeSingle: () => Promise.resolve({ data: null, error: null }),
+                }),
+                maybeSingle: () => Promise.resolve({ data: null, error: null }),
+              }),
+            }),
           }
         default:
           throw new Error(`unexpected table: ${table}`)
@@ -291,7 +363,7 @@ vi.mock('@/lib/contacts/dedupe', () => ({
 }))
 
 vi.mock('@/lib/whatsapp/webhook-signature', () => ({
-  verifyMetaWebhookSignature: () => true,
+  verifyMetaWebhookSignature: () => h.state.signatureValid,
 }))
 vi.mock('@/lib/whatsapp/template-webhook', () => ({
   isTemplateWebhookField: (field: string) =>
@@ -313,6 +385,9 @@ vi.mock('@/lib/webhooks/deliver', () => ({
 vi.mock('@/whatsmedi/medcaregpt/gate4-signed-inbound', () => ({
   handleSignedGate4Inbound: h.gate4Inbound,
 }))
+vi.mock('@/whatsmedi/operations/testing/production-target-guard', () => ({
+  assertIsolatedTestTarget: h.assertIsolatedTestTarget,
+}))
 vi.mock('@/lib/whatsapp/send-message', () => ({
   sendMessageToConversation: vi.fn(async () => ({ success: true })),
 }))
@@ -321,6 +396,7 @@ import { POST } from './route'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
 import { findExistingContact } from '@/lib/contacts/dedupe'
 import { handleTemplateWebhookChange } from '@/lib/whatsapp/template-webhook'
+import { sendMessageToConversation } from '@/lib/whatsapp/send-message'
 
 const mockGetMediaUrl = vi.mocked(getMediaUrl)
 const mockDownloadMedia = vi.mocked(downloadMedia)
@@ -339,6 +415,7 @@ const LEGACY_CONTACTS = [{ wa_id: '15551230000', profile: { name: 'Ada' } }]
 function inboundRequest(
   message: Record<string, unknown> = TEXT_MESSAGE,
   contacts: Record<string, unknown>[] = LEGACY_CONTACTS,
+  phoneNumberId = 'pn-1',
 ) {
   const body = {
     entry: [
@@ -347,7 +424,7 @@ function inboundRequest(
           {
             field: 'messages',
             value: {
-              metadata: { phone_number_id: 'pn-1' },
+              metadata: { phone_number_id: phoneNumberId },
               contacts,
               messages: [message],
             },
@@ -401,6 +478,17 @@ beforeEach(() => {
   vi.clearAllMocks()
   h.gate4Inbound.mockResolvedValue({ status: 'completed', message: 'Request recorded; provider confirmation pending.' })
   h.state.messageUpsertResult = [{ id: 'msg-1' }]
+  h.state.messageUpsertError = null
+  h.state.persistedMessageIds = new Set()
+  h.state.receiptPersistence = null
+  h.state.signatureValid = true
+  h.state.configRows = [{
+    account_id: 'acc-1',
+    user_id: 'user-1',
+    access_token: 'enc',
+    mirror_inbound_media: true,
+  }]
+  h.state.contactInsertError = null
   h.state.priorCustomerMsgCount = 0
   h.state.replyContextParent = null
   h.state.conversation = { id: 'conv-1', unread_count: 0, account_id: 'acc-1' }
@@ -447,6 +535,103 @@ beforeEach(() => {
 })
 
 describe('inbound webhook: idempotent insert (#367)', () => {
+  it('uses a durable local receipt across outage, restart, duplicate and foreign deliveries', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'whatsmedi-webhook-receipt-'))
+    let receiptDb: PGlite | undefined
+    const receiptCount = async () =>
+      Number((await receiptDb!.query<{ count: number }>('select count(*)::int as count from webhook_receipts')).rows[0].count)
+    const attachReceiptStore = () => {
+      h.state.receiptPersistence = {
+        persist: async (messageId) => {
+          const result = await receiptDb!.query<{ message_id: string }>(
+            `insert into webhook_receipts(message_id, account_id)
+             values ($1, 'acc-1')
+             on conflict (message_id) do nothing
+             returning message_id`,
+            [messageId],
+          )
+          return result.rows.length === 1
+        },
+      }
+    }
+
+    try {
+      receiptDb = new PGlite(join(root, 'database'))
+      await receiptDb.waitReady
+      await receiptDb.exec(`
+        create table webhook_receipts (
+          message_id text primary key,
+          account_id text not null
+        );
+      `)
+      attachReceiptStore()
+
+      // This is a database failure before the durable intake receipt.
+      h.state.messageUpsertError = { message: 'synthetic database outage' }
+      const failed = await POST(inboundRequest())
+      expect(failed.status).toBe(503)
+      expect(await receiptCount()).toBe(0)
+      expect(h.dispatchInboundToFlows).not.toHaveBeenCalled()
+      expect(h.dispatchWebhookEvent).not.toHaveBeenCalled()
+
+      // Reopen the same on-disk database to prove the receipt is not process
+      // state, then redeliver once and concurrently replay the same envelope.
+      h.state.messageUpsertError = null
+      await receiptDb.close()
+      receiptDb = new PGlite(join(root, 'database'))
+      await receiptDb.waitReady
+      attachReceiptStore()
+
+      const first = await POST(inboundRequest())
+      expect(first.status).toBe(200)
+      const duplicates = await Promise.all([
+        POST(inboundRequest()),
+        POST(inboundRequest()),
+        POST(inboundRequest()),
+      ])
+      expect(duplicates.map((response) => response.status)).toEqual([200, 200, 200])
+      expect(await receiptCount()).toBe(1)
+      expect(h.dispatchInboundToFlows).toHaveBeenCalledTimes(1)
+      expect(h.dispatchWebhookEvent).toHaveBeenCalledTimes(1)
+
+      // The tenant comes only from the server-side phone mapping. An
+      // unbound/foreign phone cannot create a receipt or action in acc-1.
+      h.state.configRows = []
+      const foreign = await POST(inboundRequest(
+        { ...TEXT_MESSAGE, id: 'wamid.FOREIGN' },
+        LEGACY_CONTACTS,
+        'pn-foreign',
+      ))
+      expect(foreign.status).toBe(200)
+      expect(await receiptCount()).toBe(1)
+      expect(h.dispatchInboundToFlows).toHaveBeenCalledTimes(1)
+      expect(h.dispatchWebhookEvent).toHaveBeenCalledTimes(1)
+
+      // The route sees the invalid signature before any persistence lookup.
+      h.state.signatureValid = false
+      const forged = await POST(inboundRequest({ ...TEXT_MESSAGE, id: 'wamid.FORGED' }))
+      expect(forged.status).toBe(401)
+      expect(await receiptCount()).toBe(1)
+      expect(h.dispatchInboundToFlows).toHaveBeenCalledTimes(1)
+    } finally {
+      h.state.receiptPersistence = null
+      await receiptDb?.close()
+      await rm(root, { recursive: true, force: true })
+    }
+  }, 30000)
+
+  it('returns retryable when contact persistence fails before the message receipt', async () => {
+    mockFindExistingContact.mockResolvedValue(null)
+    h.state.contactInsertError = { message: 'synthetic contact insert outage' }
+
+    const response = await POST(inboundRequest())
+
+    expect(response.status).toBe(503)
+    expect(h.state.upsertCalls).toHaveLength(0)
+    expect(h.dispatchInboundToFlows).not.toHaveBeenCalled()
+    expect(h.dispatchWebhookEvent).not.toHaveBeenCalled()
+  })
+
   it('routes a persisted Gate 4 command with trusted envelope context and stops duplicate deliveries', async () => {
     const message = { ...TEXT_MESSAGE, text: { body: '/health workflow.appointment {}' } }
     await runWebhook(message)
@@ -458,6 +643,99 @@ describe('inbound webhook: idempotent insert (#367)', () => {
     h.state.messageUpsertResult = []
     await runWebhook(message)
     expect(h.gate4Inbound).toHaveBeenCalledTimes(1)
+  })
+  it('suppresses only the locally guarded synthetic Gate 5 acknowledgement', async () => {
+    vi.stubEnv('WHATSMEDI_SYNTHETIC_GATE5_E2E', '1')
+    vi.stubEnv('NODE_ENV', 'test')
+    try {
+      const response = await runWebhook({
+        ...TEXT_MESSAGE,
+        text: { body: '/health supply.appointment {}' },
+      })
+
+      expect(response.status).toBe(200)
+      expect(h.gate4Inbound).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.anything(),
+        'gate5',
+      )
+      expect(h.assertIsolatedTestTarget).toHaveBeenCalledTimes(1)
+      expect(sendMessageToConversation).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+  it('fails before receipt or action when synthetic mode is enabled in production', async () => {
+    vi.stubEnv('WHATSMEDI_SYNTHETIC_GATE5_E2E', '1')
+    vi.stubEnv('NODE_ENV', 'production')
+    try {
+      const response = await runWebhook({
+        ...TEXT_MESSAGE,
+        text: { body: '/health supply.appointment {}' },
+      })
+
+      expect(response.status).toBe(503)
+      expect(h.assertIsolatedTestTarget).not.toHaveBeenCalled()
+      expect(h.gate4Inbound).not.toHaveBeenCalled()
+      expect(sendMessageToConversation).not.toHaveBeenCalled()
+      expect(h.state.upsertCalls).toHaveLength(0)
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+  it('fails before receipt or action when the isolated target guard rejects', async () => {
+    vi.stubEnv('WHATSMEDI_SYNTHETIC_GATE5_E2E', '1')
+    vi.stubEnv('NODE_ENV', 'test')
+    h.assertIsolatedTestTarget.mockImplementationOnce(() => {
+      throw new Error('unsafe target')
+    })
+    try {
+      const response = await runWebhook({
+        ...TEXT_MESSAGE,
+        text: { body: '/health supply.appointment {}' },
+      })
+
+      expect(response.status).toBe(503)
+      expect(h.gate4Inbound).not.toHaveBeenCalled()
+      expect(sendMessageToConversation).not.toHaveBeenCalled()
+      expect(h.state.upsertCalls).toHaveLength(0)
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+  it('does not change Gate 4 acknowledgement behavior in synthetic mode', async () => {
+    vi.stubEnv('WHATSMEDI_SYNTHETIC_GATE5_E2E', '1')
+    vi.stubEnv('NODE_ENV', 'test')
+    try {
+      const response = await runWebhook({
+        ...TEXT_MESSAGE,
+        text: { body: '/health workflow.appointment {}' },
+      })
+
+      expect(response.status).toBe(200)
+      expect(h.assertIsolatedTestTarget).not.toHaveBeenCalled()
+      expect(sendMessageToConversation).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+  it('fails closed for malformed synthetic outbound mode values', async () => {
+    vi.stubEnv('WHATSMEDI_SYNTHETIC_GATE5_E2E', 'true')
+    vi.stubEnv('NODE_ENV', 'test')
+    try {
+      const response = await runWebhook({
+        ...TEXT_MESSAGE,
+        text: { body: '/health supply.appointment {}' },
+      })
+
+      expect(response.status).toBe(503)
+      expect(h.assertIsolatedTestTarget).not.toHaveBeenCalled()
+      expect(h.gate4Inbound).not.toHaveBeenCalled()
+      expect(sendMessageToConversation).not.toHaveBeenCalled()
+      expect(h.state.upsertCalls).toHaveLength(0)
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
   it('a genuine first delivery persists once and fans out downstream', async () => {
     await runWebhook()

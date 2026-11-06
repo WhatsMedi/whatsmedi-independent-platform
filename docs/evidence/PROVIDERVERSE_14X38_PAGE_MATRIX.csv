@@ -1,0 +1,15 @@
+category,discovery,services_transactions,relationships,provider_operations,trust_support,public_route,availability
+Hospitals,category entry; provider directory,department enquiry only,referral follow-up planned,organisation membership and CRM,consent and audit,/providers/hospitals,Early Access
+Doctors,category entry; provider directory,consultation enquiry only,referral follow-up planned,verified professional workspace,consent and audit,/providers/doctors,Early Access
+Clinics,category entry; provider directory,team enquiry only,recalls planned,tenant-scoped CRM,consent and audit,/providers/clinics,Early Access
+Optical,category entry; provider directory,service enquiry only,customer follow-up planned,restricted onboarding,qualification and scope,/providers/optical,Restricted Preview
+Dental,category entry; provider directory,dental enquiry only,aftercare planned,verified practice workspace,consent and audit,/providers/dental,Early Access
+Diagnostics,test discovery,collection enquiry only,repeat-test planned,laboratory verification,chain of custody and consent,/providers/diagnostics,Early Access
+PhlebGo,collection discovery,collection onboarding only,lab handoff planned,qualification and partnership review,specimen custody,/providers/phlebotomists,Restricted Preview
+Pharmacies,pharmacy network,permitted request only,refills planned,pharmacist review,secure Rx boundary,/providers/pharmacies,Restricted Preview
+Homecare,service-area discovery,enquiry only,recurring care planned,worker verification,consent and family boundary,/providers/homecare,Early Access
+Ambulance Services,transport information,enquiry only,trip tracking planned,licence and crew review,non-emergency boundary,/providers/ambulance-services,Restricted Preview
+Rehabilitation,programme discovery,enquiry only,session follow-up planned,professional review,consent and no autonomous treatment,/providers/rehabilitation,Early Access
+Wellness,programme discovery,goal enquiry only,habit continuity planned,scope declaration,non-clinical boundary,/providers/wellness,Early Access
+Allied Healthcare,service discovery,handoff only,follow-up planned,professional scope,consent and membership,/providers/allied-healthcare,Early Access
+Specialty Care,specialty discovery,enquiry only,aftercare planned,referral review,specialty verification,/providers/specialty-care,Early Access

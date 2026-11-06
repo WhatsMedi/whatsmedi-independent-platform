@@ -7,8 +7,9 @@ export async function createOperationalDatabase() {
   const fixture = await createActionDatabase();
   await fixture.sql().exec(`
     -- Supabase owns this schema in a real project. The disposable PGlite
-    -- fixture creates only the bucket catalog required by the private
-    -- credential migration; it never models storage objects or public URLs.
+    -- fixture models only the bucket/object RLS surface needed to prove that
+    -- a private Health Vault bucket remains denied even beside a broad client
+    -- policy; it never creates a public URL or object transport.
     create schema storage;
     create table storage.buckets(
       id text primary key,
@@ -17,6 +18,13 @@ export async function createOperationalDatabase() {
       file_size_limit integer,
       allowed_mime_types text[]
     );
+    create table storage.objects(
+      id uuid primary key default gen_random_uuid(),
+      bucket_id text not null references storage.buckets(id),
+      name text not null,
+      owner uuid
+    );
+    alter table storage.objects enable row level security;
     create table if not exists auth.users(id uuid primary key,phone text,phone_confirmed_at timestamptz);
     alter table accounts add column owner_user_id uuid references auth.users(id);
     create table profiles(user_id uuid primary key references auth.users(id),account_id uuid references accounts(id),account_role text);
@@ -39,6 +47,9 @@ export async function createOperationalDatabase() {
     create table whatsapp_config(account_id uuid references accounts(id),phone_number_id text,status text);
   `);
   for (const name of [
+    // Health OS ingest ledger and guarded record/snapshot RPCs are required
+    // by the canonical Vault and processing-authority fixtures below.
+    '20260927090000_whatsmedi_health_os_transactions.sql',
     '048_whatsmedi_crm_actions.sql',
     '20260926120000_whatsmedi_operational_spines.sql',
     '20260926121000_whatsmedi_one_value_foundation.sql',

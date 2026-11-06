@@ -1,9 +1,27 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { pharmacyHostPath } from '@/whatsmedi/pharmacy/host-routing'
+import { assertIndependentRuntime } from '@/lib/independent-runtime'
 
 export async function middleware(request: NextRequest) {
+  // The independent platform must never boot with a legacy WACRM origin,
+  // API key, or callback configured. Fail closed before auth, rewrites, or
+  // route handlers can turn that configuration into a runtime dependency.
+  try {
+    assertIndependentRuntime()
+  } catch {
+    return NextResponse.json(
+      { error: 'Independent WhatsMedi runtime is unavailable.' },
+      { status: 503 }
+    )
+  }
   const hostname = request.nextUrl.hostname.toLowerCase()
+  if (/wacrm|railway\.app/i.test(hostname)) {
+    return NextResponse.json(
+      { error: 'This independent WhatsMedi application is not hosted on a legacy origin.' },
+      { status: 410 }
+    )
+  }
   if ((hostname === 'medcaregpt.health' || hostname === 'www.medcaregpt.health') && request.nextUrl.pathname === '/') {
     const aiUrl = request.nextUrl.clone()
     aiUrl.pathname = '/medcaregpt'
@@ -22,6 +40,25 @@ export async function middleware(request: NextRequest) {
     (request.nextUrl.pathname === '/whatsmedi-ai' ||
       request.nextUrl.pathname.startsWith('/api/private-workspace'));
   if (syntheticPreviewOnly) return NextResponse.next({ request });
+
+  // Public WhatsMedi pages remain renderable when development auth is not
+  // configured. Protected routes fail closed below instead of crashing the
+  // entire site while constructing a Supabase client with empty settings.
+  const hasAuthConfig = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+  const protectedRoute =
+    request.nextUrl.pathname.startsWith('/api/') ||
+    ['/dashboard', '/inbox', '/contacts', '/pipelines', '/broadcasts', '/automations', '/settings', '/pharmacy'].some(
+      (path) => request.nextUrl.pathname === path || request.nextUrl.pathname.startsWith(`${path}/`)
+    ) || request.nextUrl.pathname === '/provider' || request.nextUrl.pathname.startsWith('/provider/')
+    ;
+  if (!hasAuthConfig) {
+    return protectedRoute
+      ? NextResponse.json({ error: 'Development authentication is unavailable.' }, { status: 503 })
+      : NextResponse.next({ request });
+  }
 
   let supabaseResponse = NextResponse.next({ request })
 

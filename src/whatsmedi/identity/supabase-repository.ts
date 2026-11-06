@@ -149,9 +149,69 @@ function toResolvedIdentity(row: ResolvedIdentityRow): ResolvedIdentityContext {
 export class SupabaseIdentityRepository implements IdentityRepository {
   constructor(private readonly supabase: SupabaseClient) {}
 
+  /**
+   * The canonical owned mapping is sufficient to resolve an established
+   * channel identity. Prefer it before the historical compatibility resolver
+   * so normal runtime reads do not require a legacy contact bridge.
+   */
+  private async resolveOwnedMapping(
+    input: ExternalContactInput
+  ): Promise<ResolvedIdentityContext | null> {
+    const externalContactId = input.externalContactId ?? input.wacrmContactId
+    if (!externalContactId) return null
+
+    const mapping = await this.findMappingByExternalContactId(
+      input.accountId,
+      externalContactId
+    )
+    if (!mapping) return null
+
+    const [person, whatsappIdentity] = await Promise.all([
+      this.findPersonById(String(mapping.personId)),
+      this.findWhatsAppIdentity(
+        input.accountId,
+        String(mapping.whatsappIdentityId)
+      ),
+    ])
+    if (
+      !person ||
+      !whatsappIdentity ||
+      whatsappIdentity.personId !== mapping.personId
+    ) {
+      throw new SupabaseIdentityRepositoryError('reading owned contact mapping', {
+        message: 'identity mapping is inconsistent',
+      })
+    }
+
+    const phoneNumber = input.phoneNormalized ?? input.phone
+    if (
+      phoneNumber &&
+      whatsappIdentity.phoneNumber &&
+      whatsappIdentity.phoneNumber !== phoneNumber
+    ) {
+      throw new SupabaseIdentityRepositoryError('reading owned contact mapping', {
+        message: 'phone number does not match the established identity',
+      })
+    }
+    if (
+      input.waUserId &&
+      whatsappIdentity.whatsappUserId &&
+      whatsappIdentity.whatsappUserId !== input.waUserId
+    ) {
+      throw new SupabaseIdentityRepositoryError('reading owned contact mapping', {
+        message: 'WhatsApp user ID does not match the established identity',
+      })
+    }
+
+    return { person, whatsappIdentity, mapping, isNewPerson: false }
+  }
+
   async resolveFromExternalContact(
     input: ExternalContactInput
   ): Promise<ResolvedIdentityContext> {
+    const owned = await this.resolveOwnedMapping(input)
+    if (owned) return owned
+
     const phone = input.phoneNormalized ?? input.phone
     const { data, error } = await this.supabase.rpc('resolve_whatsmedi_identity', {
       p_account_id: input.accountId,

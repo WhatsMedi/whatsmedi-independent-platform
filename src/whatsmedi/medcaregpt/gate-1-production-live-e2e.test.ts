@@ -41,11 +41,11 @@ describe('Gate 1 live Supabase production composition', () => {
       const identity = new IdentityService(new SupabaseIdentityRepository(db));
       const contact = {
         accountId,
-        wacrmContactId: contactId,
+        externalContactId: contactId,
         phone,
         name: correlationId,
       };
-      const resolved = await identity.resolveFromWacrmContact(contact);
+      const resolved = await identity.resolveWhatsMediContact(contact);
       expect(resolved.isNewPerson).toBe(true);
       personId = resolved.person.id;
       const membership = await db

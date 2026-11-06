@@ -1,42 +1,24 @@
 import { it, expect } from 'vitest';
 import { getBuildGates, readEvidenceFile, summarizeGates } from './gates';
 
-it('preserves Gate 5 pilot status and closes Gate 6 only from hosted reviewed evidence', async () => {
+it('keeps Gates 5 and 6 locked until their current predecessor evidence is certified', async () => {
   const gates = await getBuildGates();
-  expect(summarizeGates(gates)).toMatchObject({
-    closed: 5,
-    inProgress: 1,
-    notStarted: 2,
-  });
-  expect(gates.slice(0, 4).map((g) => g.closureState)).toEqual([
-    'CLOSED',
-    'CLOSED',
-    'CLOSED',
-    'CLOSED',
-  ]);
-  expect(gates[4]).toMatchObject({
+  expect(summarizeGates(gates).recordedClosed).toBe(2);
+  expect(gates[0]).toMatchObject({
     state: 'IN_PROGRESS',
-    closureState: 'OPEN',
-    phase: 'TECHNICALLY CERTIFIED — REAL-WORLD PILOT PENDING',
-    locked: false,
-  });
-  expect(gates[4].blockers).toEqual(
-    expect.arrayContaining([
-      'G5.9 Genuine Healthcare Supply',
-      'G5.10 Genuine Healthcare Fulfilment',
-      'Actual consultation',
-    ])
-  );
-  expect(gates[5]).toMatchObject({
-    state: 'CLOSED',
     closureState: 'CLOSED',
-    phase: 'SECURITY + PRIVACY + SAFETY + AUDIT — VERIFIED',
-    locked: false,
-    acceptance: { proven: 12, total: 12, reported: 12 },
+    phase: 'CURRENT LOCAL CERTIFICATION / HOSTED RECERTIFICATION PENDING',
   });
-  expect(gates[5].evidence).toEqual(expect.arrayContaining([
-    expect.objectContaining({ label: 'Gate 6 hosted Supabase boundary certification', available: true }),
-  ]));
+  expect(gates[4]).toMatchObject({
+    state: 'NOT_STARTED',
+    closureState: 'OPEN',
+    locked: true,
+  });
+  expect(gates[5]).toMatchObject({
+    state: 'NOT_STARTED',
+    closureState: 'OPEN',
+    locked: true,
+  });
   expect(gates.slice(6).every((g) => g.state === 'NOT_STARTED' && g.locked)).toBe(true);
 });
 

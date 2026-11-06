@@ -3,15 +3,15 @@ import { ClinicalAiOrchestrator } from './orchestrator'
 import { AiGateway } from '../ai-gateway/gateway'
 import { OpenAiAdapter } from '../ai-gateway/providers/openai'
 import { GoogleAdapter } from '../ai-gateway/providers/google'
-import { AnthropicAdapter } from '../ai-gateway/providers/anthropic'
+import type { HealthContext } from '../health-context/types'
 
 export interface HealthInformationAiExecutionInput {
   accountId: string
   personId: string
   message: string
   correlationId: string
-  authorized: boolean
-  context: Record<string, unknown>
+  /** Obtained only through HealthContextService; raw caller booleans are invalid. */
+  healthContext: HealthContext
 }
 
 export interface HealthInformationAiExecutionResult {
@@ -27,7 +27,7 @@ export async function executeHealthInformationAi(
 ): Promise<HealthInformationAiExecutionResult> {
   const orchestrator = new ClinicalAiOrchestrator(db)
 
-  const gateway = new AiGateway([new OpenAiAdapter(), new GoogleAdapter(), new AnthropicAdapter()])
+  const gateway = new AiGateway([new OpenAiAdapter(), new GoogleAdapter()])
 
   return orchestrator.execute({
     request: {
@@ -36,16 +36,11 @@ export async function executeHealthInformationAi(
       message: input.message,
       correlationId: input.correlationId,
     },
-    context: {
-      personId: input.personId,
-      authorized: input.authorized,
-      context: input.context,
-    },
+    context: input.healthContext,
     gateway,
     managedKeys: {
       openai: process.env.OPENAI_API_KEY ?? '',
       google: process.env.GOOGLE_API_KEY ?? '',
-      anthropic: process.env.ANTHROPIC_API_KEY ?? '',
     },
   })
 }

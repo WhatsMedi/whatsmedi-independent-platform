@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { routeUniversalConversation } from './universal-entry-router'
+import {
+  parseStructuredHealthcareIntent,
+  routeStructuredHealthcareIntent,
+  routeUniversalConversation,
+  structuredHealthcareIntentResponseContract,
+} from './universal-entry-router'
 
 describe('independent universal entry safety router', () => {
   it('keeps all ecosystem outcomes closed and deterministic', () => {
@@ -44,5 +49,27 @@ describe('independent universal entry safety router', () => {
       status: 'requires_authentication',
       action: 'information',
     })
+  })
+
+  it('accepts only exact structured-intent output before producing a non-authoritative route', () => {
+    expect(parseStructuredHealthcareIntent({
+      schemaVersion: 'whatsmedi.intent.v1', intent: 'diagnostic',
+    })).toEqual({ schemaVersion: 'whatsmedi.intent.v1', intent: 'diagnostic' })
+    expect(routeStructuredHealthcareIntent({
+      schemaVersion: 'whatsmedi.intent.v1', intent: 'clinic_booking',
+    })).toMatchObject({ status: 'implemented', action: 'governed_medcare' })
+    expect(structuredHealthcareIntentResponseContract.schema.additionalProperties).toBe(false)
+  })
+
+  it('fails closed for malformed or expanded structured output and hands off unsafe classifications', () => {
+    expect(parseStructuredHealthcareIntent({ schemaVersion: 'whatsmedi.intent.v1', intent: 'diagnostic', action: 'execute' })).toBeNull()
+    expect(parseStructuredHealthcareIntent({ schemaVersion: 'future-version', intent: 'diagnostic' })).toBeNull()
+    expect(routeStructuredHealthcareIntent({ schemaVersion: 'whatsmedi.intent.v1', intent: 'emergency' })).toMatchObject({
+      status: 'requires_human_handoff', action: 'human_handoff',
+    })
+    expect(routeStructuredHealthcareIntent({ schemaVersion: 'whatsmedi.intent.v1', intent: 'unsafe' })).toMatchObject({
+      status: 'requires_human_handoff', action: 'human_handoff',
+    })
+    expect(routeStructuredHealthcareIntent({ schemaVersion: 'whatsmedi.intent.v1', intent: 'unknown' }).action).toBe('unavailable')
   })
 })

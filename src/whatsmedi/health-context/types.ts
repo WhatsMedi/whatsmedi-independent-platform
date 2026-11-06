@@ -55,5 +55,14 @@ export interface HealthContext {
   personId: PersonId
   generatedAt: string
   purpose: HealthContextPurpose
+  /**
+   * Server-derived role context for governed presentation. It is intentionally
+   * separate from the person whose facts were retrieved: a caregiver or
+   * provider can never become that person merely by entering a prompt.
+   */
+  activeActor: Readonly<{
+    type: HealthContextActorType
+    id: string
+  }>
   items: HealthContextItem[]
 }

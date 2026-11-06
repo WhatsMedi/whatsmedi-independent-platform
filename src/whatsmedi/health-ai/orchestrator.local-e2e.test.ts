@@ -2,6 +2,30 @@
 import { AiGateway } from '../ai-gateway/gateway'
 import { MockAiAdapter } from '../ai-gateway/providers/mock'
 import { ClinicalAiOrchestrator } from './orchestrator'
+import { HealthContextService } from '../health-context/service'
+import { HealthContextAccessPolicy } from '../health-context/access-policy'
+import { HealthContextAuthorizationPolicy } from '../health-context/authorization-policy'
+import type { HealthContextRepository } from '../health-context/repository'
+import type { PersonId } from '../identity/types'
+
+async function trustedContext(accountId: string, personId: string) {
+  const repository: HealthContextRepository = {
+    getPersonAccountMembership: async () => 'active',
+    getAuthorization: async () => null,
+    getHealthContextItems: async () => [],
+  }
+  return new HealthContextService(
+    repository,
+    new HealthContextAccessPolicy(),
+    new HealthContextAuthorizationPolicy(repository),
+  ).getContext({
+    accountId,
+    personId: personId as PersonId,
+    actorType: 'patient',
+    actorId: personId,
+    purpose: 'clinical_conversation',
+  })
+}
 
 describe('WhatsMedi Health AI local E2E', () => {
   it('runs authorized healthcare request through orchestration and Mock AI', async () => {
@@ -30,6 +54,7 @@ describe('WhatsMedi Health AI local E2E', () => {
       tenantAi as never,
     )
 
+    const context = await trustedContext('test-account', 'person-001')
     const result = await orchestrator.execute({
       request: {
         accountId: 'test-account',
@@ -37,14 +62,7 @@ describe('WhatsMedi Health AI local E2E', () => {
         message: 'What is WhatsMedi?',
         correlationId: 'health-e2e-001',
       },
-      context: {
-        personId: 'person-001',
-        authorized: true,
-        context: {
-          source: 'local-e2e',
-          purpose: 'clinical_conversation',
-        },
-      },
+      context,
       gateway,
       managedKeys: {
         openai: 'local-test-key',
@@ -73,11 +91,7 @@ describe('WhatsMedi Health AI local E2E', () => {
         message: 'test',
         correlationId: 'health-e2e-002',
       },
-      context: {
-        personId: 'person-001',
-        authorized: false,
-        context: {},
-      },
+      context: { personId: 'person-001' } as never,
       gateway: {} as never,
       managedKeys: {},
     })

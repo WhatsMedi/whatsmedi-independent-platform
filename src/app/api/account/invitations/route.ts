@@ -18,6 +18,7 @@
 // ============================================================
 
 import { NextResponse } from "next/server";
+import { assertWhatsMediOrigin } from "@/lib/independent-runtime";
 
 import { requireRole, toErrorResponse } from "@/lib/auth/account";
 import {
@@ -90,7 +91,7 @@ function isHostAllowed(
 
 function getBaseUrl(request: Request): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/+$/, "");
+  if (explicit) return assertWhatsMediOrigin(explicit.replace(/\/+$/, ""));
 
   const allowList = parseAllowedHosts();
   const forwardedHost = request.headers
@@ -129,7 +130,7 @@ function getBaseUrl(request: Request): string {
     );
   }
   // An independent deployment must never publish links to an unrelated
-  // WACRM host. If no trusted origin is available, fail closed instead.
+  // WhatsMedi host. If no trusted origin is available, fail closed instead.
   throw new Error("A trusted WhatsMedi site URL is required to create invitation links");
 }
 

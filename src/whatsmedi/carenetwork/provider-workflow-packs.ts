@@ -154,6 +154,22 @@ export const PROVIDER_WORKFLOW_PACKS: Readonly<Record<ProviderType, ProviderWork
     services: [service('imaging_booking', 'Imaging booking', 'appointment_booking', 'Authorised booking or attendance evidence', 'Imaging follow-up'), service('qualified_reporting', 'Qualified imaging reporting coordination', 'care_coordination', 'Qualified reporting evidence', 'Authorised provider return')],
     forward: ['intake', 'consent', 'J1 request', 'imaging acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'authorised follow-up'], cancellation: 'Seeker may cancel pending request.', escalation: 'Escalate to imaging governance.', contracts: ['J0', 'J1', 'J2', 'J3'],
   }),
+  OPTICAL_PRACTICE: standard('OPTICAL_PRACTICE', {
+    function: 'Optical examination, eyewear, and service coordination; never autonomous diagnosis or prescription modification.',
+    requesterRoles: ['SEEKER', 'PROVIDER'], responsibleRole: 'Verified optical practice professional',
+    professionalApproval: 'A verified optical practice must review the request and any completion evidence.',
+    externalAdapter: 'No prescription, retail checkout, fulfilment, or clinical record adapter is activated by this pack.',
+    services: [service('optical_exam_coordination', 'Optical examination coordination', 'appointment_booking', 'Verified practice attendance or response evidence', 'Optical follow-up'), service('eyewear_service_coordination', 'Eyewear service coordination', 'appointment_booking', 'Verified optical service evidence', 'Optical follow-up')],
+    forward: ['intake', 'consent', 'J1 request', 'verified optical acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'authorised follow-up'], cancellation: 'Seeker may cancel pending request.', escalation: 'Escalate red-flag eye symptoms and clinical decisions to qualified human care.', contracts: ['J0', 'J1', 'J2'],
+  }),
+  OPTOMETRIST: standard('OPTOMETRIST', {
+    function: 'Optometry consultation coordination under verified professional judgement.',
+    requesterRoles: ['SEEKER', 'PROVIDER'], responsibleRole: 'Verified optometrist',
+    professionalApproval: 'A verified optometrist must review every service response and completion assertion.',
+    externalAdapter: 'No autonomous diagnosis, prescription modification, or clinical record adapter is activated by this pack.',
+    services: [service('optometry_consultation', 'Optometry consultation coordination', 'appointment_booking', 'Verified professional response or attendance evidence', 'Optometry follow-up')],
+    forward: ['intake', 'consent', 'J1 request', 'verified optometrist acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'authorised follow-up'], cancellation: 'Seeker may cancel pending request.', escalation: 'Escalate urgent eye concerns to qualified human care.', contracts: ['J0', 'J1', 'J2'],
+  }),
   DENTIST: standard('DENTIST', {
     function: 'Dental appointments, care stages, and aftercare coordination.',
     requesterRoles: ['SEEKER'], responsibleRole: 'Registered dentist',
@@ -193,6 +209,14 @@ export const PROVIDER_WORKFLOW_PACKS: Readonly<Record<ProviderType, ProviderWork
     externalAdapter: 'No mental-health record or crisis-service adapter is activated by this pack.',
     services: [service('confidential_consultation', 'Confidential consultation coordination', 'appointment_booking', 'Qualified professional outcome evidence', 'Confidential authorised follow-up', { requiresEnhancedAccess: true }), service('confidential_follow_up', 'Confidential follow-up coordination', 'care_coordination', 'Qualified professional follow-up evidence', 'Escalation only through approved channels', { requiresEnhancedAccess: true })],
     forward: ['intake', 'enhanced consent', 'J1 request', 'professional acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'confidential follow-up'], cancellation: 'Seeker may cancel pending request.', escalation: 'Escalate only through approved professional pathways.', contracts: ['J0', 'J1', 'J2'],
+  }),
+  SPECIALTY_CARE: standard('SPECIALTY_CARE', {
+    function: 'Configured specialty consultation and follow-up coordination; no generic specialty grants unrestricted healthcare authority.',
+    requesterRoles: ['SEEKER', 'PROVIDER'], responsibleRole: 'Verified specialty professional',
+    professionalApproval: 'A verified specialty professional must review the named specialty/service binding and outcome evidence.',
+    externalAdapter: 'No specialty clinical-system, diagnosis, prescription, or procedure adapter is activated by this pack.',
+    services: [service('specialty_consultation', 'Specialty consultation coordination', 'appointment_booking', 'Verified specialty response or attendance evidence', 'Specialty follow-up'), service('specialty_follow_up', 'Specialty follow-up coordination', 'appointment_booking', 'Verified specialty follow-up evidence', 'Authorised specialty return')],
+    forward: ['intake', 'named specialty consent', 'J1 request', 'verified specialist acknowledgement', 'accept or decline'], reverse: ['acknowledgement', 'accept or decline', 'authorised follow-up'], cancellation: 'Seeker may cancel pending request.', escalation: 'Unknown specialty, clinical decisions, and urgent concerns require qualified human escalation.', contracts: ['J0', 'J1', 'J2'],
   }),
   AMBULANCE_SERVICE: standard('AMBULANCE_SERVICE', {
     function: 'Authorised transport requests and receiving-facility handoff coordination; never emergency dispatch.',

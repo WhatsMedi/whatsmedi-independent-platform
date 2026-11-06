@@ -1,0 +1,6 @@
+source_root,file_count,role,operational_status,decision,evidence
+C:\Users\pc\WhatsMedi\whatsmedi-home-public-review-recovered,7236,Recovered public/provider/pharmacy source,read-only reference,MERGE selectively,ProviderVerse and Pharmacy reference files inspected
+C:\Users\pc\WhatsMedi\wacrm\release-consolidation-20261011,5229,Historical CRM/provider source,offline reference only,RETAIN,No runtime connection permitted
+C:\Users\pc\Documents\ChatGPT\MAKE IT WHATSMEDI WEBSITE\whatsmedi-wacrm-ai-workspace,2022,Historical WACRM-linked implementation,offline reference only,RETAIN/ADAPT,Portable business rules only
+C:\Users\pc\Documents\ChatGPT\MAKE IT WHATSMEDI WEBSITE QCLINIC\whatsmedi-platform,294,Historical website/package source,offline reference only,RETAIN,Do not make runtime
+C:\Users\pc\Documents\ChatGPT\WhatsMedi\whatsmedi-independent-platform,canonical,Independent Next.js platform,active canonical,MERGE,Current branch codex/independent-preview

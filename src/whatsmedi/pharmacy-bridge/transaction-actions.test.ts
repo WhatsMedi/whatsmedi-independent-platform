@@ -14,8 +14,8 @@ describe('pharmacy transaction action validation', () => {
     expect(parseProviderTransactionAction({
       action: 'quote', requestId, quote: { reference: 'QUOTE-20261016', version: 1, currency: 'INR', totalMinor: 12345, expiresAt: '2026-10-17T00:00:00.000Z' },
     })).toMatchObject({ action: 'quote', requestId });
-    expect(parseProviderTransactionAction({ action: 'fulfilment', requestId })).toEqual({ action: 'fulfilment', requestId });
-    expect(parseProviderTransactionAction({ action: 'exception', requestId })).toEqual({ action: 'exception', requestId });
+    expect(parseProviderTransactionAction({ action: 'fulfilment', requestId, stage: 'PICKING', evidence: { source: 'fixture' } })).toMatchObject({ action: 'fulfilment', requestId, stage: 'PICKING' });
+    expect(parseProviderTransactionAction({ action: 'exception', requestId, code: 'OUT_OF_STOCK', reason: 'fixture', recoverable: true })).toMatchObject({ action: 'exception', requestId, code: 'OUT_OF_STOCK' });
   });
 
   it('fails closed for payment/completion claims, invalid money and malformed identifiers', () => {
@@ -29,7 +29,7 @@ describe('pharmacy transaction action validation', () => {
   it('requires a current quote reference and a transport-safe idempotency event id for customer acceptance', () => {
     expect(parseCustomerQuoteAcceptance({ bindingId, requestId, reference: 'QUOTE-20261016', version: 1 })).toMatchObject({ bindingId, requestId, version: 1 });
     expect(() => parseCustomerQuoteAcceptance({ bindingId, requestId, reference: 'bad', version: 1 })).toThrow(BridgeError);
-    expect(idempotencyEventId('acceptance:fixture-1')).toBe('acceptance:fixture-1');
+    expect(idempotencyEventId('acceptance:fixture-1')).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(() => idempotencyEventId('bad key with spaces')).toThrow(BridgeError);
   });
 });

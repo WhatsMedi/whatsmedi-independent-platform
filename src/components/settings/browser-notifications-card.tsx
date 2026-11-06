@@ -88,8 +88,8 @@ export function BrowserNotificationsCard({ className }: { className?: string }) 
     try {
       new Notification(t('testTitle'), {
         body: t('testBody'),
-        icon: '/brand/pwa/icon-192x192.png',
-        tag: 'wacrm-test-notification',
+        icon: '/icon',
+        tag: 'whatsmedi-test-notification',
       });
     } catch {
       toast.error(t('unsupported'));

@@ -25,7 +25,7 @@ let identity: IdentityService;
 let personId: string;
 const contact = {
   accountId,
-  wacrmContactId: contactId,
+  externalContactId: contactId,
   phone: '15551234567',
   name: 'Gate 1 synthetic patient',
 };
@@ -40,7 +40,7 @@ beforeAll(async () => {
       contact.phone,
     ]);
   identity = new IdentityService(new SupabaseIdentityRepository(f.db));
-  personId = (await identity.resolveFromWacrmContact(contact)).person.id;
+  personId = (await identity.resolveWhatsMediContact(contact)).person.id;
   await f
     .sql()
     .query(

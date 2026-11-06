@@ -219,7 +219,10 @@ export function createWhatsMediGate1ProductionRuntime(
             input,
             personId
           );
-          context = Object.assign(context, { operationalContext });
+          // Health Context is deliberately immutable once its server-side
+          // membership and consent proof has been attached. Operational
+          // context is audit-only here; appointment interpretation consumes
+          // the trusted health snapshot rather than mutating that authority.
           event('operational_context', operationalContext);
         } catch {
           return reject(
@@ -336,6 +339,32 @@ export function createWhatsMediGate1ProductionRuntime(
         return claim.result as ProductionActionResult;
       }
       if (claim.state !== 'claimed') {
+        // Gate 5 persists its provider request in a separate, idempotent
+        // database transaction. If that write committed but the final result
+        // response or projection was lost, recover only from those durable
+        // rows. A missing/incompatible request remains an ambiguous claim and
+        // still fails closed below; no retry may repeat the provider write.
+        if (options.operational?.workflow === 'gate5') {
+          const { data: recovered, error: recoveryError } = await db.rpc(
+            'reconcile_whatsmedi_gate5_action',
+            { p_execution_id: executionId }
+          );
+          if (!recoveryError && recovered) {
+            await audit.recordAudit({
+              accountId: input.contact.accountId,
+              correlationId: input.correlationId,
+              action: 'healthcare.action.recovered',
+              metadata: {
+                executionId,
+                personId,
+                actorId: personId,
+                idempotencyKey: input.idempotencyKey,
+                trace,
+              },
+            });
+            return recovered as ProductionActionResult;
+          }
+        }
         await audit.recordAudit({
           accountId: input.contact.accountId,
           correlationId: input.correlationId,

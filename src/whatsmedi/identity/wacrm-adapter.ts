@@ -1,5 +1,5 @@
 import type { Contact } from '@/types'
-import type { IdentitySource, ExternalContactInput } from './types'
+import type { IdentitySource, ExternalContactInput, WacrmContactInput } from './types'
 
 /**
  * Pure translation adapter that maps a canonical WACRM Contact record
@@ -23,5 +23,15 @@ export function toExternalContactInput(
   }
 }
 
-/** @deprecated archived fixture compatibility only; use toExternalContactInput. */
-export const toWacrmContactInput = toExternalContactInput
+/**
+ * @deprecated Archived-fixture compatibility only; new runtime code must use
+ * `toExternalContactInput`. Keep the legacy shape exact so archived callers
+ * do not accidentally receive a new field they neither asked for nor persist.
+ */
+export function toWacrmContactInput(
+  contact: Contact,
+  source: IdentitySource,
+): WacrmContactInput {
+  const { externalContactId, ...input } = toExternalContactInput(contact, source)
+  return { ...input, wacrmContactId: externalContactId }
+}

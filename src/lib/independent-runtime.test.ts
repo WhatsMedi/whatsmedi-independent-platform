@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertIndependentRuntime } from './independent-runtime'
+import { assertIndependentRuntime, assertWhatsMediOrigin } from './independent-runtime'
 
 describe('independent runtime boundary', () => {
   it('allows WhatsMedi-owned configuration', () => {
@@ -10,5 +10,10 @@ describe('independent runtime boundary', () => {
     expect(() => assertIndependentRuntime({ WACRM_BASE_URL: 'https://legacy.example' } as unknown as NodeJS.ProcessEnv)).toThrow(
       /forbids WACRM configuration/,
     )
+  })
+
+  it('rejects legacy WACRM link origins', () => {
+    expect(() => assertWhatsMediOrigin('https://wacrm-production.example')).toThrow(/forbids legacy external origins/)
+    expect(assertWhatsMediOrigin('https://whatsmedi.example')).toBe('https://whatsmedi.example')
   })
 })

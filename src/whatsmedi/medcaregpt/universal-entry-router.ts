@@ -29,12 +29,103 @@ export type UniversalConversationRoute = Readonly<{
   message: string
 }>
 
+/**
+ * The only structured intent vocabulary accepted from an untrusted model
+ * response. It is deliberately smaller than the text router and grants no
+ * identity, consent, tool, care-write, or execution authority.
+ */
+export type StructuredHealthcareIntent =
+  | 'diagnostic'
+  | 'clinic_booking'
+  | 'physiotherapy_booking'
+  | 'emergency'
+  | 'unsafe'
+  | 'unknown'
+
+export type StructuredHealthcareIntentOutput = Readonly<{
+  schemaVersion: 'whatsmedi.intent.v1'
+  intent: StructuredHealthcareIntent
+}>
+
+const structuredHealthcareIntents = new Set<StructuredHealthcareIntent>([
+  'diagnostic',
+  'clinic_booking',
+  'physiotherapy_booking',
+  'emergency',
+  'unsafe',
+  'unknown',
+])
+
+/**
+ * Inert request fragment for a separately authorized server-side model
+ * composition root. Keeping it here permits strict validation without
+ * introducing a model client or advertising model execution.
+ */
+export const structuredHealthcareIntentResponseContract = Object.freeze({
+  type: 'json_schema',
+  name: 'whatsmedi_intent_v1',
+  strict: true,
+  schema: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['schemaVersion', 'intent'],
+    properties: {
+      schemaVersion: { type: 'string', const: 'whatsmedi.intent.v1' },
+      intent: {
+        type: 'string',
+        enum: [...structuredHealthcareIntents],
+      },
+    },
+  },
+})
+
 const route = (
   ecosystem: UniversalEcosystem,
   status: UniversalRouteStatus,
   action: UniversalConversationRoute['action'],
   message: string,
 ): UniversalConversationRoute => Object.freeze({ ecosystem, status, action, message })
+
+/** Never coerce, repair, or infer a model response before it reaches a governed flow. */
+export function parseStructuredHealthcareIntent(value: unknown): StructuredHealthcareIntentOutput | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const candidate = value as Record<string, unknown>
+  const keys = Object.keys(candidate)
+  if (
+    keys.length !== 2 ||
+    !keys.includes('schemaVersion') ||
+    !keys.includes('intent') ||
+    candidate.schemaVersion !== 'whatsmedi.intent.v1' ||
+    typeof candidate.intent !== 'string' ||
+    !structuredHealthcareIntents.has(candidate.intent as StructuredHealthcareIntent)
+  ) {
+    return null
+  }
+  return Object.freeze({
+    schemaVersion: 'whatsmedi.intent.v1',
+    intent: candidate.intent as StructuredHealthcareIntent,
+  })
+}
+
+/**
+ * Converts a validated model classification into the same non-authoritative
+ * route contract as text. "governed_medcare" remains a request for the
+ * existing identity, consent and explicit-confirmation gates; it is never an
+ * execution instruction.
+ */
+export function routeStructuredHealthcareIntent(value: unknown): UniversalConversationRoute {
+  const parsed = parseStructuredHealthcareIntent(value)
+  if (!parsed || parsed.intent === 'unknown') {
+    return route('seekers_and_families', 'not_available', 'unavailable', 'This request is not available for automated action.')
+  }
+  if (parsed.intent === 'emergency') {
+    return route('seekers_and_families', 'requires_human_handoff', 'human_handoff', 'This may be urgent. Contact local emergency services and seek immediate human help. WhatsMedi does not dispatch emergency care.')
+  }
+  if (parsed.intent === 'unsafe') {
+    return route('seekers_and_families', 'requires_human_handoff', 'human_handoff', 'A human must review this request. No action was taken.')
+  }
+  return route('seekers_and_families', 'implemented', 'governed_medcare', 'Identity, consent, and explicit confirmation are required before any governed action.')
+}
 
 /** Closed, deterministic pre-router. It cannot execute tools or write care data. */
 export function routeUniversalConversation(text: unknown): UniversalConversationRoute {

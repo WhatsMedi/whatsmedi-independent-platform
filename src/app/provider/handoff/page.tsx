@@ -23,7 +23,15 @@ export default function HandoffPage() {
       if (response.ok) {
         sessionStorage.removeItem('whatsmedi-handoff');
         window.history.replaceState(null, '', '/provider/handoff');
-        window.location.assign(result.data.destination);
+        const destination = typeof result.data?.destination === 'string' ? result.data.destination : '';
+        // Handoffs are always same-origin WhatsMedi paths. Never allow a
+        // server/configuration regression or attacker-controlled value to
+        // send a provider to a legacy external origin.
+        if (!destination.startsWith('/') || destination.startsWith('//') || /wacrm|railway\.app/i.test(destination)) {
+          setMessage('This secure workspace handoff is unavailable. Please sign in again.');
+          return;
+        }
+        window.location.assign(destination);
       } else setMessage(result.error?.message ?? 'Handoff unavailable');
     } catch {
       setMessage('Unable to open this handoff. Please try again.');

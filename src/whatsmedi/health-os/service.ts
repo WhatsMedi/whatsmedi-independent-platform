@@ -5,7 +5,10 @@ import {
 } from '../operations/account-authorization';
 import type { PersonId } from '../identity/types';
 import type { HealthContextPurpose } from '../health-context/types';
-import { deriveNextActions } from './next-action';
+import {
+  deriveEligibleFollowUpCandidates,
+  deriveNextActions,
+} from './next-action';
 import { orderTimeline } from './order';
 import type { HealthOSRepository } from './repository';
 import type { HealthOSCommand, HealthOSState } from './types';
@@ -96,6 +99,14 @@ export class HealthOSService {
       timeline,
       audit: body.audit,
       nextActions: deriveNextActions(partial, now),
+      engagementCandidates: deriveEligibleFollowUpCandidates(
+        {
+          person: boundary.person!,
+          consent: boundary.consent,
+          followUps: body.followUps,
+        },
+        now
+      ),
     };
   }
 }

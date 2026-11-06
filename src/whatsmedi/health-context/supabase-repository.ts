@@ -28,7 +28,6 @@ interface HealthRecordRow {
   display_text?: string | null
   medication_name?: string | null
   allergen?: string | null
-  observation_text?: string | null
   encounter_type?: string | null
   procedure_name?: string | null
   document_type?: string | null
@@ -40,7 +39,6 @@ interface HealthRecordRow {
   measured_at?: string | null
   occurred_at?: string | null
   document_date?: string | null
-  start_date?: string | null
 }
 
 type HealthDomainTable =
@@ -78,7 +76,7 @@ const DOMAIN_CONFIG: Record<
   observation: {
     table: 'whatsmedi_health_observations',
     select:
-      'id,observation_text,measured_at,source,source_reference,verification_status,recorded_at',
+      'id,display_text,measured_at,source,source_reference,verification_status,recorded_at',
   },
   encounter: {
     table: 'whatsmedi_health_encounters',
@@ -98,7 +96,7 @@ const DOMAIN_CONFIG: Record<
   event: {
     table: 'whatsmedi_health_events',
     select:
-      'id,event_type,start_date,source,source_reference,verification_status,recorded_at',
+      'id,event_type,occurred_at,source,source_reference,verification_status,recorded_at',
   },
 }
 
@@ -239,7 +237,6 @@ export class SupabaseHealthContextRepository
       row.display_text ??
       row.medication_name ??
       row.allergen ??
-      row.observation_text ??
       row.encounter_type ??
       row.procedure_name ??
       row.document_type ??
@@ -250,7 +247,6 @@ export class SupabaseHealthContextRepository
       row.measured_at ??
       row.occurred_at ??
       row.document_date ??
-      row.start_date ??
       null
 
     return {
