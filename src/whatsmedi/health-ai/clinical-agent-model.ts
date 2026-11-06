@@ -9,7 +9,6 @@ import type { TenantAiService } from '../ai-gateway/tenant-service'
 import { AiGateway } from '../ai-gateway/gateway'
 import { OpenAiAdapter } from '../ai-gateway/providers/openai'
 import { GoogleAdapter } from '../ai-gateway/providers/google'
-import { AnthropicAdapter } from '../ai-gateway/providers/anthropic'
 
 export class ClinicalAgentModel implements AgentModel {
   private readonly orchestrator: ClinicalAiOrchestrator
@@ -30,7 +29,6 @@ export class ClinicalAgentModel implements AgentModel {
     const gateway = new AiGateway([
       new OpenAiAdapter(),
       new GoogleAdapter(),
-      new AnthropicAdapter(),
     ])
 
     const result = await this.orchestrator.execute({
@@ -46,7 +44,6 @@ export class ClinicalAgentModel implements AgentModel {
       managedKeys: {
         openai: process.env.OPENAI_API_KEY ?? '',
         google: process.env.GOOGLE_API_KEY ?? '',
-        anthropic: process.env.ANTHROPIC_API_KEY ?? '',
       },
     })
 

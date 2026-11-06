@@ -16,7 +16,7 @@ export interface EarlyAccessRuntimeConfig {
   expectedOrigin: string;
   production: boolean;
 }
-function runtimeConfig(_request: Request): EarlyAccessRuntimeConfig {
+export function runtimeConfig(_request: Request): EarlyAccessRuntimeConfig {
   return {
     enabled: isEarlyAccessConfigured(process.env),
     tenantId: env('EARLY_ACCESS_COLLECTION_TENANT_ID'),
