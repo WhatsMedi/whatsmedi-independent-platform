@@ -1,0 +1,6 @@
+historical_route,canonical_status,evidence_or_reason
+35 historical Pharmacy URLs,REFERENCE_ONLY,Recovered source contains the historical directory; canonical app exposes only routes with verified current contracts
+/providers/pharmacies,INTEGRATED,Canonical provider template and restricted pharmacy entry
+/pharmacy,INTEGRATED,Account-only permitted request flow
+/pharmacy/* secure transaction pages,RESTRICTED_PREVIEW,Prescription storage quote payment fulfilment and delivery require separate approved contracts
+remaining historical Pharmacy URLs,NOT_PROMOTED,No safe canonical equivalent was verified without WACRM/runtime or unapproved migration

@@ -31,7 +31,7 @@ export function createGate4Runtime(db: SupabaseClient) {
         const { data, error } = await db.rpc('whatsmedi_gate4_context', {
           p_account: input.contact.accountId,
           p_person: personId,
-          p_contact: input.contact.wacrmContactId,
+          p_contact: input.contact.externalContactId,
           p_provider: input.providerId,
           p_service: input.serviceId ?? null,
         });

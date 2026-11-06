@@ -136,13 +136,35 @@ export async function requestHandler(request: Request) {
       body.documentIds.some((x: unknown) => !isUuid(x))
     )
       throw new BridgeError('invalid_documents', 400);
+    const origin = body.origin ?? 'STANDARD';
+    if (!['STANDARD', 'REFILL', 'REORDER'].includes(origin))
+      throw new BridgeError('invalid_request_origin', 400);
+    if (origin !== 'STANDARD') {
+      if (body.currentNeedConfirmed !== true || typeof body.sourceOrderId !== 'string' || !body.sourceOrderId || typeof body.idempotencyKey !== 'string' || !body.idempotencyKey) {
+        throw new BridgeError('repeat_request_confirmation_required', 400);
+      }
+      if (body.sourceRequestId !== undefined && (typeof body.sourceRequestId !== 'string' || !body.sourceRequestId))
+        throw new BridgeError('invalid_source_request', 400);
+    }
     const key = request.headers.get('idempotency-key');
     if (!key || key.length > 100)
       throw new BridgeError('idempotency_key_required', 400);
+    if (origin !== 'STANDARD' && body.idempotencyKey !== key)
+      throw new BridgeError('idempotency_key_mismatch', 400);
     const grant = body.documentIds.length
       ? verifyGrant(String(body.uploadGrant ?? ''), p, b.id, secretFor(b))
       : null;
-    const payload = { items: body.items, documentIds: body.documentIds },
+    const payload = {
+        items: body.items,
+        documentIds: body.documentIds,
+        repeat: origin === 'STANDARD' ? undefined : {
+          origin,
+          sourceOrderId: body.sourceOrderId,
+          sourceRequestId: body.sourceRequestId ?? null,
+          currentNeedConfirmed: true,
+          idempotencyKey: body.idempotencyKey,
+        },
+      },
       fingerprint = digest(JSON.stringify({ bindingId: b.id, payload }));
     const result = await rpc(db, 'wm_bridge_submit', {
       p_request: {

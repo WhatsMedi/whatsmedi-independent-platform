@@ -8,6 +8,15 @@ import type { ServiceRequestState } from './service-request-contract';
 
 export type ProviderState =
   'reserved' | 'accepted' | 'rejected' | 'cancelled' | 'failed' | 'completed';
+/** The only provider-originated mutations exposed by the versioned Gate 5 contract. */
+export const PROVIDER_REQUEST_ACTIONS = [
+  'ACCEPT',
+  'REJECT',
+  'REQUEST_CLARIFICATION',
+  'UPDATE_STATUS',
+  'COMPLETE',
+] as const;
+export type ProviderRequestAction = (typeof PROVIDER_REQUEST_ACTIONS)[number];
 /** Legacy supply states are intentionally distinct from the universal request contract. */
 export type ProviderRequestContractState = Extract<
   ServiceRequestState,
@@ -83,5 +92,57 @@ export function providerDecision(
     p_version: input.version,
     p_state: input.state,
     p_evidence: input.evidence,
+  });
+}
+
+/**
+ * Additive provider action authority.  The RPC, not browser input, checks the
+ * provider owner, request tenant, consent, version, idempotency and state
+ * transition.  Payload is intentionally constrained by the RPC to the named
+ * action's exact schema.
+ */
+export function providerRequestAction(
+  db: SupabaseClient,
+  actor: AccountAuthorization,
+  input: {
+    requestId: string;
+    key: string;
+    version: number;
+    action: ProviderRequestAction;
+    evidence: string;
+    payload?: Record<string, string>;
+  }
+) {
+  // The wrapper resolves request → slot → service → independently reviewed
+  // binding → verified activation profile inside PostgreSQL. No browser or
+  // application-supplied provider type is part of this authority boundary.
+  return supplyRpc(db, actor, 'whatsmedi_provider_category_request_action', {
+    p_request: input.requestId,
+    p_key: input.key,
+    p_version: input.version,
+    p_action: input.action,
+    p_evidence: input.evidence,
+    p_payload: input.payload ?? {},
+  });
+}
+
+/** Server-derived seeker reply to one durable clarification interaction. */
+export function seekerClarificationReply(
+  db: SupabaseClient,
+  actor: AccountAuthorization,
+  input: {
+    requestId: string;
+    key: string;
+    version: number;
+    clarificationId: string;
+    reply: string;
+  }
+) {
+  return supplyRpc(db, actor, 'whatsmedi_seeker_reply_to_provider_clarification', {
+    p_request: input.requestId,
+    p_key: input.key,
+    p_version: input.version,
+    p_clarification_event: input.clarificationId,
+    p_reply: input.reply,
   });
 }

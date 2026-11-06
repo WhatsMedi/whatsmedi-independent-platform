@@ -14,8 +14,8 @@ vi.mock('next/headers', () => ({ cookies: vi.fn(async () => ({ get: () => ({ val
 import { createPasswordRecoveryMarker } from '@/lib/auth/password-recovery-marker'
 import { GET, POST } from './route'
 
-function request(method: 'GET' | 'POST', body?: unknown, origin = 'https://wacrm-production-4ab2.up.railway.app') {
-  return new Request('https://wacrm-production-4ab2.up.railway.app/api/auth/password-reset', {
+function request(method: 'GET' | 'POST', body?: unknown, origin = 'https://preview.whatsmedi.example') {
+  return new Request('https://preview.whatsmedi.example/api/auth/password-reset', {
     method,
     headers: { origin, ...(body ? { 'content-type': 'application/json' } : {}) },
     ...(body ? { body: JSON.stringify(body) } : {}),
@@ -25,7 +25,7 @@ function request(method: 'GET' | 'POST', body?: unknown, origin = 'https://wacrm
 describe('/api/auth/password-reset', () => {
   beforeEach(() => {
     process.env.ENCRYPTION_KEY = 'ef'.repeat(32)
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://wacrm-production-4ab2.up.railway.app'
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://preview.whatsmedi.example'
     cookieState.value = createPasswordRecoveryMarker()
     auth.getUser.mockReset().mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null })
     auth.updateUser.mockReset().mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null })

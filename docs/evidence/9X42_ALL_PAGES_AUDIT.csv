@@ -1,0 +1,11 @@
+dimension,scope,result,evidence
+Route existence,14 category routes,PASS,generateStaticParams and public catalog
+Category scope,14,PASS,CATEGORY_SCOPE contracts
+Unique content,14,PASS,editorial content plus scope-specific profile
+CTA and next step,14,PASS,WhatsApp handoff and secure web onboarding
+Permission accuracy,14,PASS,server-authorized wording and restricted states
+Backend action truthfulness,14,PASS,planned/restricted states where unverified
+Responsive layout,14,NOT VERIFIED,requires browser screenshots
+Keyboard accessibility,14,NOT VERIFIED,requires browser run
+Negative authorization,shared,STAGING,provider contract tests available
+Deployment integrity,canonical,NOT VERIFIED,no protected preview deployed in this slice

@@ -7,7 +7,13 @@ import {
   type AccountAuthorization,
 } from '../operations/account-authorization';
 import { operate } from '../operations/service';
-import { manageSupply, providerDecision, providerInbox } from './service';
+import {
+  manageSupply,
+  providerDecision,
+  providerInbox,
+  providerRequestAction,
+  seekerClarificationReply,
+} from './service';
 import { matchSupply, type MarketplaceMatch } from '../marketplace/service';
 import {
   createGate5Runtime,
@@ -15,10 +21,14 @@ import {
 } from '../medcaregpt/gate5-runtime';
 import { handleSignedGate4Inbound } from '../medcaregpt/gate4-signed-inbound';
 import { readGate5NextLoop } from '../medcaregpt/gate5-next-readback';
+import type { PersonId } from '../identity/types';
+import { HealthEngagementService } from '../health-os/engagement-candidates';
+import { SupabaseHealthEngagementRepository } from '../health-os/supabase-engagement-candidate-repository';
 
 let f: Awaited<ReturnType<typeof createOperationalDatabase>>,
   actor: AccountAuthorization,
-  reviewer: AccountAuthorization;
+  reviewer: AccountAuthorization,
+  foreign: AccountAuthorization;
 const account = randomUUID(),
   user = randomUUID(),
   reviewerId = randomUUID(),
@@ -51,6 +61,13 @@ beforeAll(async () => {
     '20260927110000_whatsmedi_gate4_operational_execution.sql',
     '20261003120000_whatsmedi_gate5_supply.sql',
     '20261101150000_whatsmedi_gate5_account_safe.sql',
+    '20261103180000_whatsmedi_gate5_recovery.sql',
+    '20261104153000_whatsmedi_provider_request_actions.sql',
+    '20261104190000_whatsmedi_gate5_category_service_binding.sql',
+    '20261105010000_caregiver_authority.sql',
+    '20261105020000_whatsmedi_medication_reminders.sql',
+    '20261105030000_health_os_engagement_candidates.sql',
+    '20261105051000_provider_response_engagement_admissions.sql',
   ])
     await f.sql().exec(await readFile('supabase/migrations/' + name, 'utf8'));
   await f
@@ -78,11 +95,10 @@ beforeAll(async () => {
     ]);
   await f
     .sql()
-    .query("insert into profiles values($1,$2,'owner'),($3,$2,'admin')", [
-      user,
-      account,
-      reviewerId,
-    ]);
+    .query(
+      "insert into profiles values($1,$2,'owner'),($3,$2,'admin'),($4,$5,'owner')",
+      [user, account, reviewerId, otherOwner, other]
+    );
   actor = await authorizeAccountAccess(f.db, {
     userId: user,
     requestedAccountId: account,
@@ -90,6 +106,10 @@ beforeAll(async () => {
   reviewer = await authorizeAccountAccess(f.db, {
     userId: reviewerId,
     requestedAccountId: account,
+  });
+  foreign = await authorizeAccountAccess(f.db, {
+    userId: otherOwner,
+    requestedAccountId: other,
   });
   provider = await operate(f.db, actor, randomUUID(), 'provision', {
     displayName: 'SYNTHETIC G5 provider',
@@ -163,6 +183,10 @@ beforeAll(async () => {
     timezone: 'Asia/Kolkata',
     capacity: 1,
   });
+  // Every provider action below must pass the same independently reviewed
+  // service binding that production uses; no test can rely on a caller type.
+  await setVerifiedCategory('IMAGING_CENTRE');
+  await bindProviderServicePolicy('imaging_booking');
   vi.stubEnv('META_APP_SECRET', secret);
   await f
     .sql()
@@ -196,6 +220,55 @@ async function execute(match: MarketplaceMatch, key = randomUUID()) {
     userConfirmed: true,
   });
 }
+async function createGovernedProviderRequest(daysFromNow: number) {
+  const start = Date.now() + daysFromNow * 86400000;
+  await manage('slot', {
+    startsAt: new Date(start).toISOString(),
+    endsAt: new Date(start + 1800000).toISOString(),
+    timezone: 'Asia/Kolkata',
+    capacity: 1,
+  });
+  const [match] = await matchSupply(f.db, actor, entry.personId, {
+    ...requirement,
+    from: new Date(start).toISOString(),
+    to: new Date(start + 1800000).toISOString(),
+  });
+  const key = randomUUID();
+  const result = await execute(match, key);
+  expect(result).toMatchObject({ status: 'completed', executionId: expect.any(String) });
+  return { requestId: result.executionId!, correlationId: key };
+}
+async function setVerifiedCategory(providerType: string) {
+  await f.sql().query(
+    `insert into whatsmedi_provider_activation_profiles(
+       account_id,provider_id,provider_type,private_presence_path,lifecycle_state,verification_status
+     ) values($1,$2,$3,$4,'pending_review','verified')
+     on conflict(account_id) do update
+       set provider_id=excluded.provider_id,
+           provider_type=excluded.provider_type,
+           lifecycle_state=excluded.lifecycle_state,
+           verification_status=excluded.verification_status,
+           updated_at=now()`,
+    [account, provider.providerId, providerType, `/provider/${provider.providerId}`]
+  );
+}
+async function bindProviderServicePolicy(
+  canonicalServiceId: string,
+  specialtyCode: string | null = null
+) {
+  const { data, error } = await f.db.rpc('whatsmedi_bind_provider_service_policy', {
+    p_account: account,
+    p_actor: reviewer.userId,
+    p_provider: provider.providerId,
+    p_service: service.serviceId,
+    p_canonical_service_id: canonicalServiceId,
+    p_specialty_code: specialtyCode,
+    p_key: randomUUID(),
+    p_reason: `SYNTHETIC independent review for ${canonicalServiceId}`,
+  });
+  if (error) throw error;
+  return data as { bindingId: string; policyVersion: number };
+}
 let acceptedId: string, rejectedId: string;
 it('matches persisted canonical supply with terms, verification and slot provenance', async () => {
   const [m] = await matches();
@@ -208,6 +281,14 @@ it('matches persisted canonical supply with terms, verification and slot provena
     clinicalEligibilityEstablished: false,
   });
   expect(m.matchId).toBeTruthy();
+});
+it('excludes a provider outside the requested service area', async () => {
+  expect(
+    await matchSupply(f.db, actor, entry.personId, {
+      ...requirement,
+      location: 'SYNTHETIC-OUTSIDE-SERVICE-AREA',
+    })
+  ).toEqual([]);
 });
 it('denies self-verification and account-member impersonation of provider', async () => {
   await expect(
@@ -384,6 +465,496 @@ it('composes signed input through Next, agent, executor, match and provider requ
     ])
   );
 });
+it('denies a provider decision after the provider staff role is revoked', async () => {
+  await f
+    .sql()
+    .query("update profiles set account_role='viewer' where user_id=$1", [user]);
+  try {
+    await expect(
+      providerDecision(f.db, actor, {
+        requestId: acceptedId,
+        key: randomUUID(),
+        version: 1,
+        state: 'rejected',
+        evidence: 'SYNTHETIC revoked staff attempt',
+      })
+    ).rejects.toThrow(/operator|role/i);
+  } finally {
+    await f
+      .sql()
+      .query("update profiles set account_role='owner' where user_id=$1", [user]);
+  }
+});
+it('denies a governed provider action after the provider staff role is revoked', async () => {
+  const governed = await createGovernedProviderRequest(17);
+  await f
+    .sql()
+    .query("update profiles set account_role='viewer' where user_id=$1", [user]);
+  try {
+    await expect(
+      providerRequestAction(f.db, actor, {
+        requestId: governed.requestId,
+        key: randomUUID(),
+        version: 1,
+        action: 'ACCEPT',
+        evidence: 'SYNTHETIC revoked staff governed-action attempt',
+      })
+    ).rejects.toThrow(/operator|role/i);
+  } finally {
+    await f
+      .sql()
+      .query("update profiles set account_role='owner' where user_id=$1", [user]);
+  }
+});
+it('binds sensitive provider actions to independently reviewed category/service policy', async () => {
+  for (const [offset, category] of [
+    { providerType: 'IMAGING_CENTRE', canonicalServiceId: 'imaging_booking', specialtyCode: null },
+    { providerType: 'OPTICAL_PRACTICE', canonicalServiceId: 'optical_exam_coordination', specialtyCode: null },
+    { providerType: 'PHYSIOTHERAPIST', canonicalServiceId: 'rehabilitation_session', specialtyCode: null },
+    { providerType: 'NURSING_PROVIDER', canonicalServiceId: 'authorised_nursing_service', specialtyCode: null },
+    { providerType: 'SPECIALTY_CARE', canonicalServiceId: 'specialty_consultation', specialtyCode: 'cardiology' },
+  ].entries()) {
+    const { providerType, canonicalServiceId, specialtyCode } = category;
+    await setVerifiedCategory(providerType);
+    expect(await bindProviderServicePolicy(canonicalServiceId, specialtyCode)).toMatchObject({
+      bindingId: expect.any(String),
+      policyVersion: 1,
+    });
+    const request = await createGovernedProviderRequest(18 + offset);
+    const accepted = await providerRequestAction(f.db, actor, {
+      requestId: request.requestId,
+      key: randomUUID(),
+      version: 1,
+      action: 'ACCEPT',
+      evidence: `SYNTHETIC verified ${providerType} acceptance`,
+      payload: {},
+    });
+    await expect(
+      providerRequestAction(f.db, actor, {
+        requestId: request.requestId,
+        key: randomUUID(),
+        version: (accepted as { version: number }).version,
+        action: 'COMPLETE',
+        evidence: `SYNTHETIC verified ${providerType} completion`,
+        payload: {},
+      })
+    ).resolves.toMatchObject({
+      requestId: request.requestId,
+      state: 'completed',
+      action: 'COMPLETE',
+    });
+  }
+
+  await setVerifiedCategory('IMAGING_CENTRE');
+  await bindProviderServicePolicy('imaging_booking');
+  const imaging = await createGovernedProviderRequest(22);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      requestId: imaging.requestId,
+      key: randomUUID(),
+      version: 1,
+      action: 'REQUEST_CLARIFICATION',
+      evidence: 'SYNTHETIC verified imaging clarification',
+      payload: { question: 'Please confirm the synthetic imaging slot.' },
+    })
+  ).resolves.toMatchObject({
+    requestId: imaging.requestId,
+    state: 'reserved',
+    action: 'REQUEST_CLARIFICATION',
+  });
+  await setVerifiedCategory('PHYSIOTHERAPIST');
+  const mismatchedProfile = await createGovernedProviderRequest(23);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      requestId: mismatchedProfile.requestId,
+      key: randomUUID(),
+      version: 1,
+      action: 'REQUEST_CLARIFICATION',
+      evidence: 'SYNTHETIC mismatched server profile attempt',
+      payload: { question: 'Synthetic question' },
+    })
+  ).rejects.toThrow(/binding mismatch/i);
+  await setVerifiedCategory('DOCTOR');
+  const unconfiguredCategory = await createGovernedProviderRequest(24);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      requestId: unconfiguredCategory.requestId,
+      key: randomUUID(),
+      version: 1,
+      action: 'REQUEST_CLARIFICATION',
+      evidence: 'SYNTHETIC unconfigured category attempt',
+      payload: { question: 'Synthetic question' },
+    })
+  ).rejects.toThrow(/binding mismatch/i);
+  await setVerifiedCategory('IMAGING_CENTRE');
+  await bindProviderServicePolicy('imaging_booking');
+});
+it('keeps category-policy binding independent and unavailable to browser roles', async () => {
+  await setVerifiedCategory('IMAGING_CENTRE');
+  await bindProviderServicePolicy('imaging_booking');
+  const bindingCount = (
+    await f.sql().query<{ count: number }>(
+      'select count(*)::int as count from whatsmedi_provider_service_bindings where account_id=$1 and provider_id=$2',
+      [account, provider.providerId]
+    )
+  ).rows[0].count;
+  const auditCount = (
+    await f.sql().query<{ count: number }>(
+      "select count(*)::int as count from whatsmedi_ai_audit where account_id=$1 and action='provider.service_policy.bound'",
+      [account]
+    )
+  ).rows[0].count;
+  const selfBinding = await f.db.rpc('whatsmedi_bind_provider_service_policy', {
+    p_account: account,
+    p_actor: user,
+    p_provider: provider.providerId,
+    p_service: service.serviceId,
+    p_canonical_service_id: 'imaging_booking',
+    p_specialty_code: null,
+    p_key: randomUUID(),
+    p_reason: 'SYNTHETIC prohibited provider self-binding',
+  });
+  expect(selfBinding.error?.message).toMatch(/self-binding/i);
+  expect(
+    (
+      await f.sql().query<{ count: number }>(
+        'select count(*)::int as count from whatsmedi_provider_service_bindings where account_id=$1 and provider_id=$2',
+        [account, provider.providerId]
+      )
+    ).rows[0].count
+  ).toBe(bindingCount);
+  expect(
+    (
+      await f.sql().query<{ count: number }>(
+        "select count(*)::int as count from whatsmedi_ai_audit where account_id=$1 and action='provider.service_policy.bound'",
+        [account]
+      )
+    ).rows[0].count
+  ).toBe(auditCount);
+
+  const directAction = `select public.whatsmedi_provider_category_request_action('${account}'::uuid,'${user}'::uuid,'${randomUUID()}'::uuid,'browser-direct',1,'ACCEPT','synthetic', '{}'::jsonb)`;
+  const directBinding = `select public.whatsmedi_bind_provider_service_policy('${account}'::uuid,'${reviewer.userId}'::uuid,'${provider.providerId}'::uuid,'${service.serviceId}'::uuid,'imaging_booking',null,'browser-direct','synthetic reviewer evidence')`;
+  for (const role of ['anon', 'authenticated']) {
+    try {
+      await expect(f.sql().exec(`set role ${role}; ${directAction}`)).rejects.toThrow();
+      await expect(f.sql().exec(`set role ${role}; ${directBinding}`)).rejects.toThrow();
+    } finally {
+      await f.sql().exec('reset role');
+    }
+  }
+
+  await setVerifiedCategory('SPECIALTY_CARE');
+  await expect(
+    bindProviderServicePolicy('specialty_consultation', 'unconfigured_specialty')
+  ).rejects.toThrow(/configured category service policy/i);
+  await setVerifiedCategory('IMAGING_CENTRE');
+  await bindProviderServicePolicy('imaging_booking');
+});
+it('fails closed before category action mutations and recovers only through a fresh binding', async () => {
+  await setVerifiedCategory('IMAGING_CENTRE');
+  await bindProviderServicePolicy('imaging_booking');
+  const governed = await createGovernedProviderRequest(25);
+  const snapshot = async () =>
+    (
+      await f.sql().query<{
+        state: string;
+        version: number;
+        interaction_count: number;
+        event_count: number;
+        command_count: number;
+      }>(
+        `select requests.state, requests.version,
+                (select count(*)::int from whatsmedi_provider_request_interactions where request_id=requests.id) as interaction_count,
+                (select count(*)::int from whatsmedi_health_events where source_reference=requests.id::text) as event_count,
+                (select count(*)::int from whatsmedi_operational_commands where account_id=$1 and operation='provider.request_action' and payload->>'requestId'=requests.id::text) as command_count
+           from whatsmedi_provider_requests requests
+          where requests.id=$2`,
+        [account, governed.requestId]
+      )
+    ).rows[0];
+  const before = await snapshot();
+  const action = () =>
+    providerRequestAction(f.db, actor, {
+      requestId: governed.requestId,
+      key: randomUUID(),
+      version: 1,
+      action: 'REQUEST_CLARIFICATION',
+      evidence: 'SYNTHETIC category boundary denial',
+      payload: { question: 'Synthetic question' },
+    });
+
+  await f.sql().query(
+    "update whatsmedi_provider_activation_profiles set verification_status='suspended' where account_id=$1 and provider_id=$2",
+    [account, provider.providerId]
+  );
+  try {
+    await expect(action()).rejects.toThrow(/verified active provider/i);
+    expect(await snapshot()).toEqual(before);
+  } finally {
+    await f.sql().query(
+      "update whatsmedi_provider_activation_profiles set verification_status='verified' where account_id=$1 and provider_id=$2",
+      [account, provider.providerId]
+    );
+  }
+
+  await f.sql().query(
+    `update whatsmedi_provider_service_bindings
+        set status='revoked', revoked_by=$1, revoked_at=now(), revoked_reason='SYNTHETIC category binding revocation'
+      where account_id=$2 and provider_id=$3 and service_id=$4 and status='active'`,
+    [reviewer.userId, account, provider.providerId, service.serviceId]
+  );
+  try {
+    await expect(action()).rejects.toThrow(/active category service binding/i);
+    expect(await snapshot()).toEqual(before);
+  } finally {
+    await bindProviderServicePolicy('imaging_booking');
+  }
+
+  await expect(
+    providerRequestAction(f.db, foreign, {
+      requestId: governed.requestId,
+      key: randomUUID(),
+      version: 1,
+      action: 'REQUEST_CLARIFICATION',
+      evidence: 'SYNTHETIC foreign category action',
+      payload: { question: 'Synthetic question' },
+    })
+  ).rejects.toThrow(/outside account/i);
+  expect(await snapshot()).toEqual(before);
+
+  await f.sql().query(
+    `insert into whatsmedi_provider_category_service_policies(
+       provider_type, canonical_service_id, specialty_code, policy_version, allowed_actions, consent_purpose
+     )
+     select provider_type, canonical_service_id, specialty_code, policy_version + 1, allowed_actions, consent_purpose
+       from whatsmedi_provider_category_service_policies
+      where provider_type='IMAGING_CENTRE' and canonical_service_id='imaging_booking'
+        and specialty_code is null and policy_version=1`
+  );
+  await expect(action()).rejects.toThrow(/stale provider category policy binding/i);
+  expect(await snapshot()).toEqual(before);
+  await expect(bindProviderServicePolicy('imaging_booking')).resolves.toMatchObject({
+    policyVersion: 2,
+  });
+  await expect(action()).resolves.toMatchObject({
+    requestId: governed.requestId,
+    state: 'reserved',
+    version: 2,
+    action: 'REQUEST_CLARIFICATION',
+  });
+});
+it('reconciles a lost finalization response after restart without duplicating the provider request', async () => {
+  const start = Date.now() + 4 * 86400000;
+  await manage('slot', {
+    startsAt: new Date(start).toISOString(),
+    endsAt: new Date(start + 1800000).toISOString(),
+    timezone: 'Asia/Kolkata',
+    capacity: 1,
+  });
+  const request = {
+    ...requirement,
+    from: new Date(start).toISOString(),
+    to: new Date(start + 1800000).toISOString(),
+  };
+  const [match] = await matchSupply(f.db, actor, entry.personId, request);
+  const key = randomUUID();
+  f.setGate5ProviderResponseLoss(true);
+  try {
+    await expect(execute(match, key)).rejects.toThrow(/reconciliation/);
+  } finally {
+    f.setGate5ProviderResponseLoss(false);
+  }
+  const execution = (
+    await f
+      .sql()
+      .query<{ id: string; status: string }>(
+        'select id,status from whatsmedi_action_executions where account_id=$1 and idempotency_key=$2',
+        [account, key]
+      )
+  ).rows[0];
+  expect(execution.status).toBe('executing');
+  expect(
+    (
+      await f
+        .sql()
+        .query('select id from whatsmedi_provider_requests where id=$1', [
+          execution.id,
+        ])
+    ).rows
+  ).toHaveLength(1);
+  // An unfinished action is not shown to the provider as a usable request.
+  expect(await providerInbox(f.db, actor, provider.providerId)).not.toEqual(
+    expect.arrayContaining([expect.objectContaining({ requestId: execution.id })])
+  );
+
+  await f.reopen();
+  actor = await authorizeAccountAccess(f.db, {
+    userId: user,
+    requestedAccountId: account,
+  });
+  const recovered = await execute(match, key);
+  expect(recovered).toMatchObject({
+    status: 'completed',
+    executionId: execution.id,
+  });
+  expect(
+    (
+      await f
+        .sql()
+        .query('select status from whatsmedi_action_executions where id=$1', [
+          execution.id,
+        ])
+    ).rows
+  ).toEqual([{ status: 'completed' }]);
+  const inbox = await providerInbox(f.db, actor, provider.providerId);
+  expect(inbox.filter((item) => item.requestId === execution.id)).toHaveLength(1);
+  expect(
+    (
+      await f
+        .sql()
+        .query(
+          'select id from whatsmedi_provider_requests where id=$1 and provider_account_id=$2',
+          [execution.id, other]
+        )
+    ).rows
+  ).toEqual([]);
+  await expect(providerInbox(f.db, foreign, provider.providerId)).rejects.toThrow(
+    /outside account|ownership/i
+  );
+});
+it('fails a provider write before commit and replays the truthful failed result after restart', async () => {
+  const start = Date.now() + 5 * 86400000;
+  await manage('slot', {
+    startsAt: new Date(start).toISOString(),
+    endsAt: new Date(start + 1800000).toISOString(),
+    timezone: 'Asia/Kolkata',
+    capacity: 1,
+  });
+  const request = {
+    ...requirement,
+    from: new Date(start).toISOString(),
+    to: new Date(start + 1800000).toISOString(),
+  };
+  const [match] = await matchSupply(f.db, actor, entry.personId, request);
+  const key = randomUUID();
+  await f
+    .sql()
+    .exec(
+      "create function gate5_provider_write_fault() returns trigger language plpgsql as $$ begin raise exception 'Synthetic provider write failure'; end $$; create trigger gate5_provider_write_fault before insert on whatsmedi_provider_requests for each row execute function gate5_provider_write_fault();"
+    );
+  let failed: { status: string; executionId?: string };
+  try {
+    failed = await execute(match, key);
+  } finally {
+    await f
+      .sql()
+      .exec(
+        'drop trigger gate5_provider_write_fault on whatsmedi_provider_requests; drop function gate5_provider_write_fault();'
+      );
+  }
+  expect(failed.status).toBe('failed');
+  expect(
+    (
+      await f
+        .sql()
+        .query('select id from whatsmedi_provider_requests where id=$1', [
+          failed.executionId,
+        ])
+    ).rows
+  ).toEqual([]);
+  expect(
+    (
+      await f
+        .sql()
+        .query('select id from whatsmedi_appointments where id=$1', [
+          failed.executionId,
+        ])
+    ).rows
+  ).toEqual([]);
+
+  await f.reopen();
+  actor = await authorizeAccountAccess(f.db, {
+    userId: user,
+    requestedAccountId: account,
+  });
+  expect(await execute(match, key)).toMatchObject({
+    status: 'failed',
+    executionId: failed.executionId,
+  });
+  expect(
+    (
+      await f
+        .sql()
+        .query(
+          'select id from whatsmedi_provider_requests where provider_account_id=$1',
+          [other]
+        )
+    ).rows
+  ).toEqual([]);
+});
+it('recovers a post-commit status-projection failure from the single durable request', async () => {
+  const start = Date.now() + 6 * 86400000;
+  await manage('slot', {
+    startsAt: new Date(start).toISOString(),
+    endsAt: new Date(start + 1800000).toISOString(),
+    timezone: 'Asia/Kolkata',
+    capacity: 1,
+  });
+  const request = {
+    ...requirement,
+    from: new Date(start).toISOString(),
+    to: new Date(start + 1800000).toISOString(),
+  };
+  const [match] = await matchSupply(f.db, actor, entry.personId, request);
+  const key = randomUUID();
+  await f
+    .sql()
+    .exec(
+      "create function gate5_projection_fault() returns trigger language plpgsql as $$ begin if new.event_type='provider_request_created' then raise exception 'Synthetic status projection failure'; end if; return new; end $$; create trigger gate5_projection_fault before insert on whatsmedi_health_events for each row execute function gate5_projection_fault();"
+    );
+  try {
+    await expect(execute(match, key)).rejects.toThrow(/reconciliation/);
+  } finally {
+    await f
+      .sql()
+      .exec(
+        'drop trigger gate5_projection_fault on whatsmedi_health_events; drop function gate5_projection_fault();'
+      );
+  }
+  const execution = (
+    await f
+      .sql()
+      .query<{ id: string; status: string }>(
+        'select id,status from whatsmedi_action_executions where account_id=$1 and idempotency_key=$2',
+        [account, key]
+      )
+  ).rows[0];
+  expect(execution.status).toBe('executing');
+  expect(
+    (
+      await f
+        .sql()
+        .query('select id from whatsmedi_provider_requests where id=$1', [
+          execution.id,
+        ])
+    ).rows
+  ).toHaveLength(1);
+
+  await f.reopen();
+  actor = await authorizeAccountAccess(f.db, {
+    userId: user,
+    requestedAccountId: account,
+  });
+  expect(await execute(match, key)).toMatchObject({
+    status: 'completed',
+    executionId: execution.id,
+  });
+  expect(
+    (await providerInbox(f.db, actor, provider.providerId)).filter(
+      (item) => item.requestId === execution.id
+    )
+  ).toHaveLength(1);
+});
 it('capacity cannot be oversold and downstream failure does not create success rows', async () => {
   // Create second match against the same persisted slot to exercise locked execution, not matching filters.
   const rows = await f
@@ -463,8 +1034,58 @@ it('provider accepts idempotently; fresh Health Orbit yields Next without changi
     state: 'accepted' as const,
     evidence: 'SYNTHETIC provider decision',
   };
-  const result = await providerDecision(f.db, actor, command);
+  const result = (await providerDecision(f.db, actor, command)) as {
+    requestId: string;
+    state: string;
+    eventId: string;
+    actorId: string;
+  };
   expect(await providerDecision(f.db, actor, command)).toEqual(result);
+  expect(result).toMatchObject({
+    requestId: acceptedId,
+    state: 'accepted',
+    eventId: expect.any(String),
+    actorId: user,
+  });
+  const audit = await f
+    .sql()
+    .query<{
+      account_id: string;
+      person_id: string;
+      event_type: string;
+      source_reference: string;
+      metadata: Record<string, unknown>;
+    }>(
+      'select account_id,person_id,event_type,source_reference,metadata from whatsmedi_health_events where id=$1',
+      [result.eventId]
+    );
+  expect(audit.rows).toEqual([
+    expect.objectContaining({
+      account_id: account,
+      person_id: entry.personId,
+      event_type: 'provider_operational_state',
+      source_reference: acceptedId,
+      metadata: expect.objectContaining({
+        requestId: acceptedId,
+        providerId: provider.providerId,
+        providerActor: user,
+        providerState: 'accepted',
+      }),
+    }),
+  ]);
+  const commandRecord = await f
+    .sql()
+    .query<{ operation: string; actor_id: string; result: Record<string, unknown> }>(
+      'select operation,actor_id,result from whatsmedi_operational_commands where account_id=$1 and command_key=$2',
+      [account, command.key]
+    );
+  expect(commandRecord.rows).toEqual([
+    expect.objectContaining({
+      operation: 'provider.decide',
+      actor_id: user,
+      result: expect.objectContaining({ requestId: acceptedId, state: 'accepted' }),
+    }),
+  ]);
   await f.reopen();
   actor = await authorizeAccountAccess(f.db, {
     userId: user,
@@ -632,6 +1253,16 @@ it('expired reservations cannot be accepted and no longer consume capacity', asy
       evidence: 'late',
     })
   ).rejects.toThrow(/expired/);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      requestId: r.executionId!,
+      key: randomUUID(),
+      version: 1,
+      action: 'REQUEST_CLARIFICATION',
+      evidence: 'SYNTHETIC expired clarification attempt',
+      payload: { question: 'Synthetic question' },
+    })
+  ).rejects.toThrow(/expired/);
   expect(await matchSupply(f.db, actor, entry.personId, req)).toHaveLength(1);
 });
 it('cross-account supply grants request-only access to the assigned provider', async () => {
@@ -740,4 +1371,492 @@ it('cross-account supply grants request-only access to the assigned provider', a
     (await readGate5NextLoop(f.db, actor, entry.personId, r.executionId!)).next
       .providerState
   ).toBe('accepted');
+});
+
+it('persists one authorized provider clarification, binds one seeker reply, and exposes neither interaction across providers or tenants', async () => {
+  const { requestId, correlationId } = await createGovernedProviderRequest(12);
+  const command = {
+    requestId,
+    key: randomUUID(),
+    version: 1,
+    action: 'REQUEST_CLARIFICATION' as const,
+    evidence: 'SYNTHETIC provider clarification evidence',
+    payload: { question: 'Please confirm the synthetic appointment slot.' },
+  };
+  const result = (await providerRequestAction(f.db, actor, command)) as {
+    requestId: string;
+    state: string;
+    version: number;
+    eventId: string;
+    clarificationId: string;
+  };
+  expect(await providerRequestAction(f.db, actor, command)).toEqual(result);
+  expect(result).toMatchObject({ requestId, state: 'reserved', version: 2 });
+  expect(result.clarificationId).toEqual(expect.any(String));
+  expect(
+    (
+      await f.sql().query<{ metadata: string }>(
+        "select state,question,reply from whatsmedi_provider_request_interactions where id=$1",
+        [result.clarificationId]
+      )
+    ).rows
+  ).toEqual([
+    {
+      state: 'awaiting_seeker_reply',
+      question: 'Please confirm the synthetic appointment slot.',
+      reply: null,
+    },
+  ]);
+  expect(
+    (
+      await f.sql().query<{ metadata: string }>(
+        "select metadata::text as metadata from whatsmedi_health_events where id=$1",
+        [result.eventId]
+      )
+    ).rows[0].metadata
+  ).not.toContain('Please confirm the synthetic appointment slot.');
+  await expect(
+    providerRequestAction(f.db, reviewer, {
+      ...command,
+      key: randomUUID(),
+    })
+  ).rejects.toThrow(/ownership/i);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      ...command,
+      key: randomUUID(),
+    })
+  ).rejects.toThrow(/stale/i);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      ...command,
+      key: randomUUID(),
+      version: 2,
+    })
+  ).rejects.toThrow(/outstanding provider clarification/i);
+  const foreignAction = await f.db.rpc('whatsmedi_provider_request_action', {
+    p_account: other,
+    p_actor: user,
+    p_request: requestId,
+    p_key: randomUUID(),
+    p_version: 2,
+    p_action: 'REQUEST_CLARIFICATION',
+    p_evidence: 'SYNTHETIC foreign attempt',
+    p_payload: { question: 'Synthetic' },
+  });
+  expect(foreignAction.error).toBeTruthy();
+
+  const conversationId = randomUUID();
+  await f.sql().query(
+    "insert into profiles(user_id,account_id,account_role) values($1,$2,'agent') on conflict (user_id) do nothing",
+    [entry.personId, account]
+  );
+  await f.sql().query(
+    'insert into conversations(id,account_id,user_id,contact_id) values($1,$2,$3,$4)',
+    [conversationId, account, entry.personId, entry.contactId]
+  );
+  await f.sql().query(
+    "insert into messages(conversation_id,sender_type,message_id,content_text,status) values($1,'customer',$2,'SYNTHETIC initial request','received')",
+    [conversationId, correlationId]
+  );
+  await f.reopen();
+  actor = await authorizeAccountAccess(f.db, { userId: user, requestedAccountId: account });
+  const seeker = await authorizeAccountAccess(f.db, {
+    userId: entry.personId,
+    requestedAccountId: account,
+    minimumRole: 'agent',
+  });
+  const reply = await seekerClarificationReply(f.db, seeker, {
+    requestId,
+    key: randomUUID(),
+    version: 2,
+    clarificationId: result.clarificationId,
+    reply: 'The synthetic appointment slot is confirmed.',
+  });
+  expect(reply).toMatchObject({ requestId, state: 'reserved', version: 3 });
+  const inbox = await providerInbox(f.db, actor, provider.providerId);
+  expect(inbox).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        requestId,
+        clarification: expect.objectContaining({
+          interactionId: result.clarificationId,
+          status: 'seeker_replied',
+          reply: 'The synthetic appointment slot is confirmed.',
+        }),
+      }),
+    ])
+  );
+  await expect(providerInbox(f.db, foreign, provider.providerId)).rejects.toThrow(/outside account|ownership/i);
+  await expect(
+    seekerClarificationReply(f.db, foreign, {
+      requestId,
+      key: randomUUID(),
+      version: 3,
+      clarificationId: result.clarificationId,
+      reply: 'foreign tenant reply',
+    })
+  ).rejects.toThrow(/outside account/i);
+});
+
+it('keeps provider status updates and completion versioned, idempotent, and terminal-state fail-closed', async () => {
+  const failed = await createGovernedProviderRequest(13);
+  const update = {
+    requestId: failed.requestId,
+    key: randomUUID(),
+    version: 1,
+    action: 'UPDATE_STATUS' as const,
+    evidence: 'SYNTHETIC provider failed-status evidence',
+    payload: { status: 'failed' },
+  };
+  const failedResult = await providerRequestAction(f.db, actor, update);
+  expect(await providerRequestAction(f.db, actor, update)).toEqual(failedResult);
+  expect(failedResult).toMatchObject({ state: 'failed', version: 2, action: 'UPDATE_STATUS' });
+  await expect(
+    providerRequestAction(f.db, actor, {
+      requestId: failed.requestId,
+      key: randomUUID(),
+      version: 2,
+      action: 'ACCEPT',
+      evidence: 'SYNTHETIC illegal reopening attempt',
+      payload: {},
+    })
+  ).rejects.toThrow(/transition/i);
+
+  const completed = await createGovernedProviderRequest(14);
+  await providerRequestAction(f.db, actor, {
+    requestId: completed.requestId,
+    key: randomUUID(),
+    version: 1,
+    action: 'ACCEPT',
+    evidence: 'SYNTHETIC provider acceptance evidence',
+    payload: {},
+  });
+  const completion = {
+    requestId: completed.requestId,
+    key: randomUUID(),
+    version: 2,
+    action: 'COMPLETE' as const,
+    evidence: 'SYNTHETIC completion evidence only',
+    payload: {},
+  };
+  const completionResult = await providerRequestAction(f.db, actor, completion);
+  expect(await providerRequestAction(f.db, actor, completion)).toEqual(completionResult);
+  expect(completionResult).toMatchObject({ state: 'completed', version: 3, action: 'COMPLETE' });
+  expect(
+    (
+      await f.sql().query(
+        "select metadata->>'providerAction' as action,metadata->>'fulfilmentIndependentlyVerified' as independently_verified from whatsmedi_health_events where source_reference=$1 order by occurred_at desc limit 1",
+        [completed.requestId]
+      )
+    ).rows
+  ).toEqual([{ action: 'COMPLETE', independently_verified: 'false' }]);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      requestId: completed.requestId,
+      key: randomUUID(),
+      version: 3,
+      action: 'UPDATE_STATUS',
+      evidence: 'SYNTHETIC terminal reopen attempt',
+      payload: { status: 'failed' },
+    })
+  ).rejects.toThrow(/transition/i);
+});
+
+it('blocks a provider action after booking consent is revoked before it can create an interaction', async () => {
+  const governed = await createGovernedProviderRequest(15);
+  await f.sql().query(
+    "update whatsmedi_person_authorizations set status='revoked' where account_id=$1 and person_id=$2 and purpose='appointment_booking'",
+    [account, entry.personId]
+  );
+  try {
+    await expect(
+      providerRequestAction(f.db, actor, {
+        requestId: governed.requestId,
+        key: randomUUID(),
+        version: 1,
+        action: 'REQUEST_CLARIFICATION',
+        evidence: 'SYNTHETIC revoked-consent attempt',
+        payload: { question: 'Synthetic question' },
+      })
+    ).rejects.toThrow(/authorization|consent/i);
+    expect(
+      (
+        await f.sql().query(
+          'select id from whatsmedi_provider_request_interactions where request_id=$1',
+          [governed.requestId]
+        )
+      ).rows
+    ).toEqual([]);
+  } finally {
+    await f.sql().query(
+      "update whatsmedi_person_authorizations set status='active' where account_id=$1 and person_id=$2 and purpose='appointment_booking'",
+      [account, entry.personId]
+    );
+  }
+});
+
+it('atomically admits one immutable provider response and revalidates its current request version and self-consent for engagement', async () => {
+  const governed = await createGovernedProviderRequest(26);
+  const command = {
+    requestId: governed.requestId,
+    key: randomUUID(),
+    version: 1,
+    action: 'REJECT' as const,
+    evidence: 'SYNTHETIC provider response admission evidence',
+    payload: {},
+  };
+  const response = (await providerRequestAction(f.db, actor, command)) as {
+    requestId: string;
+    state: string;
+    version: number;
+    eventId: string;
+    correlationId: string;
+  };
+  expect(response).toMatchObject({
+    requestId: governed.requestId,
+    state: 'rejected',
+    version: 2,
+    correlationId: governed.correlationId,
+  });
+  expect(await providerRequestAction(f.db, actor, command)).toEqual(response);
+
+  const admissions = await f.sql().query<{
+    id: string;
+    account_id: string;
+    person_id: string;
+    request_id: string;
+    provider_account_id: string;
+    provider_id: string;
+    provider_actor_id: string;
+    request_version: number;
+    provider_action: string;
+    provider_state: string;
+    event_id: string;
+    command_key: string;
+    correlation_id: string;
+  }>(
+    `select id,account_id,person_id,request_id,provider_account_id,provider_id,
+            provider_actor_id,request_version,provider_action,provider_state,
+            event_id,command_key,correlation_id
+       from public.whatsmedi_provider_response_admissions
+      where request_id=$1`,
+    [governed.requestId]
+  );
+  expect(admissions.rows).toEqual([
+    expect.objectContaining({
+      account_id: account,
+      person_id: entry.personId,
+      request_id: governed.requestId,
+      provider_account_id: account,
+      provider_id: provider.providerId,
+      provider_actor_id: user,
+      request_version: 2,
+      provider_action: 'REJECT',
+      provider_state: 'rejected',
+      event_id: response.eventId,
+      command_key: command.key,
+      correlation_id: governed.correlationId,
+    }),
+  ]);
+  const admission = admissions.rows[0];
+  const protection = await f.sql().query<{
+    rls: boolean;
+    anon_select: boolean;
+    authenticated_select: boolean;
+    service_select: boolean;
+    service_insert: boolean;
+    public_trigger_execute: boolean;
+    service_trigger_execute: boolean;
+  }>(
+    `select
+       (select relrowsecurity from pg_class where oid='public.whatsmedi_provider_response_admissions'::regclass) rls,
+       has_table_privilege('anon','public.whatsmedi_provider_response_admissions','select') anon_select,
+       has_table_privilege('authenticated','public.whatsmedi_provider_response_admissions','select') authenticated_select,
+       has_table_privilege('service_role','public.whatsmedi_provider_response_admissions','select') service_select,
+       has_table_privilege('service_role','public.whatsmedi_provider_response_admissions','insert') service_insert,
+       has_function_privilege('public','public.whatsmedi_admit_provider_response_from_command()','execute') public_trigger_execute,
+       has_function_privilege('service_role','public.whatsmedi_admit_provider_response_from_command()','execute') service_trigger_execute`
+  );
+  expect(protection.rows).toEqual([
+    {
+      rls: true,
+      anon_select: false,
+      authenticated_select: false,
+      service_select: true,
+      service_insert: false,
+      public_trigger_execute: false,
+      service_trigger_execute: false,
+    },
+  ]);
+  await expect(
+    f.sql().query(
+      "update public.whatsmedi_provider_response_admissions set correlation_id='tampered' where id=$1",
+      [admission.id]
+    )
+  ).rejects.toThrow(/immutable/i);
+  await expect(
+    f.sql().query(
+      'delete from public.whatsmedi_provider_response_admissions where id=$1',
+      [admission.id]
+    )
+  ).rejects.toThrow(/immutable/i);
+
+  // Wrong-provider and stale/terminal attempts never create a second source.
+  await expect(
+    providerRequestAction(f.db, foreign, {
+      ...command,
+      key: randomUUID(),
+      version: 2,
+    })
+  ).rejects.toThrow(/outside account|ownership/i);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      ...command,
+      key: randomUUID(),
+      action: 'ACCEPT',
+      version: 1,
+    })
+  ).rejects.toThrow(/stale/i);
+  await expect(
+    providerRequestAction(f.db, actor, {
+      ...command,
+      key: randomUUID(),
+      action: 'ACCEPT',
+      version: 2,
+    })
+  ).rejects.toThrow(/transition/i);
+  expect(
+    (
+      await f.sql().query<{ count: number }>(
+        'select count(*)::int as count from public.whatsmedi_provider_response_admissions where request_id=$1',
+        [governed.requestId]
+      )
+    ).rows[0].count
+  ).toBe(1);
+
+  const engagement = new HealthEngagementService(
+    new SupabaseHealthEngagementRepository(f.db)
+  );
+  const seekerPersonId = entry.personId as PersonId;
+  const candidate = await engagement.materialize(actor, {
+    personId: seekerPersonId,
+    commandKey: `provider-response-engagement-${randomUUID()}`,
+    kind: 'PROVIDER_RESPONSE',
+    sourceType: 'provider_response',
+    sourceId: admission.id,
+  });
+  expect(candidate).toMatchObject({
+    kind: 'PROVIDER_RESPONSE',
+    sourceType: 'provider_response',
+    sourceId: admission.id,
+    consentPurpose: 'appointment_booking',
+    priority: 85,
+    deliveryStatus: 'delivery_pending',
+  });
+
+  // A restart keeps the response trace but never turns it into standing
+  // authority: cross-tenant callers and revoked consent remain denied.
+  await f.reopen();
+  actor = await authorizeAccountAccess(f.db, {
+    userId: user,
+    requestedAccountId: account,
+  });
+  foreign = await authorizeAccountAccess(f.db, {
+    userId: foreign.userId,
+    requestedAccountId: other,
+  });
+  const afterRestart = new HealthEngagementService(
+    new SupabaseHealthEngagementRepository(f.db)
+  );
+  expect(await afterRestart.read(actor, seekerPersonId)).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        candidateId: candidate.candidateId,
+        kind: 'PROVIDER_RESPONSE',
+        sourceId: admission.id,
+      }),
+    ])
+  );
+  await expect(
+    afterRestart.materialize(foreign, {
+      personId: seekerPersonId,
+      commandKey: `provider-response-foreign-${randomUUID()}`,
+      kind: 'PROVIDER_RESPONSE',
+      sourceType: 'provider_response',
+      sourceId: admission.id,
+    })
+  ).rejects.toMatchObject({ code: '42501' });
+  expect(
+    (
+      await f.sql().query<{ count: number }>(
+        'select count(*)::int as count from public.whatsmedi_health_engagement_candidates where account_id=$1',
+        [other]
+      )
+    ).rows[0].count
+  ).toBe(0);
+
+  await f.sql().query(
+    `update public.whatsmedi_person_authorizations
+        set status='revoked'
+      where account_id=$1 and person_id=$2 and actor_type='patient'
+        and actor_id=$3 and purpose='appointment_booking'`,
+    [account, entry.personId, entry.personId]
+  );
+  await expect(
+    afterRestart.materialize(actor, {
+      personId: seekerPersonId,
+      commandKey: `provider-response-revoked-${randomUUID()}`,
+      kind: 'PROVIDER_RESPONSE',
+      sourceType: 'provider_response',
+      sourceId: admission.id,
+    })
+  ).rejects.toMatchObject({ code: '42501' });
+  expect(
+    (await afterRestart.read(actor, seekerPersonId)).find(
+      (row) => row.candidateId === candidate.candidateId
+    )
+  ).toBeUndefined();
+  await f.sql().query(
+    `update public.whatsmedi_person_authorizations
+        set status='active'
+      where account_id=$1 and person_id=$2 and actor_type='patient'
+        and actor_id=$3 and purpose='appointment_booking'`,
+    [account, entry.personId, entry.personId]
+  );
+
+  // The snapshot checks the live request version/state as well as the
+  // immutable admission. A later version hides this now-stale response.
+  await f.sql().query(
+    'update public.whatsmedi_provider_requests set version=version+1 where id=$1',
+    [governed.requestId]
+  );
+  expect(
+    (await afterRestart.read(actor, seekerPersonId)).find(
+      (row) => row.candidateId === candidate.candidateId
+    )
+  ).toBeUndefined();
+
+  // The projection cannot be populated by a generic command write: malformed
+  // provider-response command provenance fails atomically with no new row.
+  await expect(
+    f.sql().query(
+      `insert into public.whatsmedi_operational_commands(
+         account_id,command_key,actor_id,operation,payload,result
+       ) values(
+         $1,$2,$3,'provider.request_action',
+         jsonb_build_object('requestId',$4::text),
+         jsonb_build_object('requestId',$4::text)
+       )`,
+      [account, `forged-provider-response-${randomUUID()}`, user, governed.requestId]
+    )
+  ).rejects.toThrow(/provider response admission/i);
+  expect(
+    (
+      await f.sql().query<{ count: number }>(
+        'select count(*)::int as count from public.whatsmedi_provider_response_admissions where request_id=$1',
+        [governed.requestId]
+      )
+    ).rows[0].count
+  ).toBe(1);
 });

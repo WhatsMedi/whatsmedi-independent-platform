@@ -1,0 +1,5 @@
+scope,route_count,source_result,browser_result,decision
+Canonical provider categories,14,Source contracts present,Not run due EPERM,PARTIAL
+Historical Pharmacy routes,35 reference URLs,Disposition recorded,Not deployed,PARTIAL
+Shared auth/workspace routes,shared,Existing routes preserved,Not run due EPERM,PARTIAL
+WACRM isolation,50 pages + 91 APIs,No external destinations,Static scan PASS,PARTIAL

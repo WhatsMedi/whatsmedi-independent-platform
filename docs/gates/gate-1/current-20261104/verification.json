@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "gate": 1,
+  "verifiedAt": "2026-11-04T14:45:35.5050756+05:30",
+  "scope": "CURRENT_SYNTHETIC_WITH_HOSTED",
+  "commandExitCodes": {
+    "typecheck": 0,
+    "targeted": 0,
+    "localDb": 0,
+    "build": 0,
+    "regression": 0,
+    "independence": 0
+  },
+  "sha256": {
+    "gate1-current-typecheck": "24cf193bf15bbb681a618b484324e9aa4dd67e4f229ee9fc5185618efbf04f30",
+    "gate1-current-targeted": "43739f02128bb7fdc844c4e72357d73104c4db65a940a45da51dd28081d42937",
+    "gate1-current-local-db": "f8079ba594f3fcd2ad1c286ebda5a8f5401efeaaa7a292025b914e1fd3113fe6",
+    "gate1-current-build": "6f546b941fe6a56ed83752b029c56f1e184b291b7658b35df5c06c7420786cd0",
+    "gate1-current-regression": "ae7adb1795786625f97fd02493039832c70111955709f3f8267832a712cd717a",
+    "gate1-current-independence": "82677a8619c90b926771c3027c662d8748fb7ff00ea91d34d70fad83b1a3e9e3"
+  },
+  "hostedEvidence": {
+    "artifactId": "gate1-current-hosted-certification",
+    "sha256": "8708D37BACF733CE1C58EE29AEDDB062DE6B8BA1F7B29643E34351EAE1FD4FC8",
+    "runId": "G5CERT-20261104114446-0551e12e",
+    "projectId": "kcwfjvyjpypysxqznqnc"
+  }
+}

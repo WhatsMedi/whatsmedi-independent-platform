@@ -5,6 +5,7 @@ import { requireSameOrigin } from '@/whatsmedi/pharmacy/programme';
 import { DigitalGrowthService, profileFromActivation, type DigitalGrowthStore } from '@/whatsmedi/pharmacy/digital-growth-service';
 import { OperationalError } from '@/whatsmedi/operations/service';
 import { parseDigitalGrowthAction } from './parse-action';
+import { assertWhatsMediOrigin } from '@/lib/independent-runtime';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -12,7 +13,7 @@ export const dynamic = 'force-dynamic';
 function trustedOrigin() {
   const value = process.env.WHATSMEDI_DIGITAL_GROWTH_ORIGIN ?? process.env.NEXT_PUBLIC_SITE_URL;
   if (!value) throw new OperationalError('Private partner origin is not configured', 'P0001');
-  return value;
+  return assertWhatsMediOrigin(value);
 }
 function unavailableStore(): DigitalGrowthStore {
   return {

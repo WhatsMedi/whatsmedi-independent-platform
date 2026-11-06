@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { IdentityService } from '../identity/service';
 import { SupabaseIdentityRepository } from '../identity/supabase-repository';
-import type { WacrmContactInput } from '../identity/types';
+import type { ExternalContactInput } from '../identity/types';
 import { SupabaseHealthContextRepository } from '../health-context/supabase-repository';
 import { HealthContextService } from '../health-context/service';
 import { HealthContextAccessPolicy } from '../health-context/access-policy';
@@ -37,7 +37,7 @@ import {
 } from './next';
 
 export interface ProductionAppointmentRequest {
-  contact: WacrmContactInput;
+  contact: ExternalContactInput;
   actorId: string | null;
   correlationId: string;
   idempotencyKey: string;
@@ -126,7 +126,7 @@ export function createWhatsMediGate1ProductionRuntime(
           metadata: {
             actorId: input.actorId,
             personId: personId || null,
-            contactId: input.contact.wacrmContactId,
+            contactId: input.contact.externalContactId,
             idempotencyKey: input.idempotencyKey,
             trace,
             result: denied,
@@ -144,12 +144,12 @@ export function createWhatsMediGate1ProductionRuntime(
       personId = resolved.person.id;
       const mapping = resolved.mapping;
       if (
-        (input.actorId !== input.contact.wacrmContactId &&
+        (input.actorId !== input.contact.externalContactId &&
           input.actorId !== personId) ||
         resolved.whatsappIdentity.status !== 'active' ||
         mapping.accountId !== input.contact.accountId ||
         mapping.personId !== personId ||
-        mapping.wacrmContactId !== input.contact.wacrmContactId ||
+        mapping.externalContactId !== input.contact.externalContactId ||
         resolved.whatsappIdentity.accountId !== input.contact.accountId ||
         resolved.whatsappIdentity.personId !== personId ||
         mapping.whatsappIdentityId !== resolved.whatsappIdentity.id
@@ -159,7 +159,7 @@ export function createWhatsMediGate1ProductionRuntime(
       event('identity', {
         personId,
         actorId: personId,
-        contactId: mapping.wacrmContactId,
+        contactId: mapping.externalContactId,
         identityId: resolved.whatsappIdentity.id,
       });
       const consent = await healthRepository.getAuthorization(
@@ -219,7 +219,10 @@ export function createWhatsMediGate1ProductionRuntime(
             input,
             personId
           );
-          context = Object.assign(context, { operationalContext });
+          // Health Context is deliberately immutable once its server-side
+          // membership and consent proof has been attached. Operational
+          // context is audit-only here; appointment interpretation consumes
+          // the trusted health snapshot rather than mutating that authority.
           event('operational_context', operationalContext);
         } catch {
           return reject(
@@ -287,7 +290,7 @@ export function createWhatsMediGate1ProductionRuntime(
       const durableRequest = {
         accountId: input.contact.accountId,
         personId,
-        contactId: mapping.wacrmContactId,
+        contactId: mapping.externalContactId,
         actorId: personId,
         actionId: input.actionId,
         correlationId: input.correlationId,
@@ -300,7 +303,7 @@ export function createWhatsMediGate1ProductionRuntime(
           JSON.stringify({
             personId,
             actorId: personId,
-            contactId: mapping.wacrmContactId,
+        contactId: mapping.externalContactId,
             actionId: input.actionId,
             input: normalized,
           })
@@ -336,6 +339,32 @@ export function createWhatsMediGate1ProductionRuntime(
         return claim.result as ProductionActionResult;
       }
       if (claim.state !== 'claimed') {
+        // Gate 5 persists its provider request in a separate, idempotent
+        // database transaction. If that write committed but the final result
+        // response or projection was lost, recover only from those durable
+        // rows. A missing/incompatible request remains an ambiguous claim and
+        // still fails closed below; no retry may repeat the provider write.
+        if (options.operational?.workflow === 'gate5') {
+          const { data: recovered, error: recoveryError } = await db.rpc(
+            'reconcile_whatsmedi_gate5_action',
+            { p_execution_id: executionId }
+          );
+          if (!recoveryError && recovered) {
+            await audit.recordAudit({
+              accountId: input.contact.accountId,
+              correlationId: input.correlationId,
+              action: 'healthcare.action.recovered',
+              metadata: {
+                executionId,
+                personId,
+                actorId: personId,
+                idempotencyKey: input.idempotencyKey,
+                trace,
+              },
+            });
+            return recovered as ProductionActionResult;
+          }
+        }
         await audit.recordAudit({
           accountId: input.contact.accountId,
           correlationId: input.correlationId,

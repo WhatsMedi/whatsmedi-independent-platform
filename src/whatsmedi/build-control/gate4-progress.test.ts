@@ -2,7 +2,7 @@ import { it, expect } from 'vitest';
 import { getBuildGates, readEvidenceFile, summarizeGates } from './gates';
 import { gate4Evidence } from './evidence';
 
-it('reports authorized Gate 4 work without claiming hosted closure or authorizing Gate 5', async () => {
+it('keeps Gate 4 locked when predecessor current certification is incomplete', async () => {
   const gates = await getBuildGates(
     async (path) =>
       path === gate4Evidence['gate4-progress'].file
@@ -10,16 +10,14 @@ it('reports authorized Gate 4 work without claiming hosted closure or authorizin
             'docs/gates/gate-4/reconciliation-20261003/inherited-PROGRESS.json'
           )
         : readEvidenceFile(path),
-    new Date('2026-09-27T12:00:00Z')
+    new Date('2026-11-04T14:00:00+05:30')
   );
-  expect(summarizeGates(gates)).toMatchObject({
-    closed: 3,
-    inProgress: 1,
-    notStarted: 4,
-  });
+  expect(summarizeGates(gates).recordedClosed).toBe(2);
+  expect(gates[0]).toMatchObject({ state: 'IN_PROGRESS' });
   expect(gates[3]).toMatchObject({
-    state: 'IN_PROGRESS',
+    state: 'REGRESSION_DETECTED',
     closureState: 'OPEN',
+    locked: true,
   });
   expect(gates[4]).toMatchObject({ state: 'NOT_STARTED', locked: true });
 });

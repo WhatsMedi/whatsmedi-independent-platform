@@ -34,7 +34,7 @@ function createSupabaseMock() {
     whatsmedi_health_observations: [
       {
         id: 'observation-1',
-        observation_text: 'HbA1c',
+        display_text: 'HbA1c',
         measured_at: '2026-09-19T00:00:00.000Z',
         source: 'provider_entered',
         source_reference: 'lab-1',
@@ -49,6 +49,7 @@ function createSupabaseMock() {
       {
         id: 'event-1',
         event_type: 'Annual health check',
+        occurred_at: '2026-09-19T01:00:00.000Z',
         source: 'system_recorded',
         source_reference: 'system-1',
         verification_status: 'verified',
@@ -58,13 +59,17 @@ function createSupabaseMock() {
   }
 
   const queriedTables: string[] = []
+  const selectedColumns: Record<string, string[]> = {}
 
   const supabase = {
     from: vi.fn((table: string) => {
       queriedTables.push(table)
 
       const query = {
-        select: vi.fn(() => query),
+        select: vi.fn((columns: string) => {
+          selectedColumns[table] = columns.split(',')
+          return query
+        }),
         eq: vi.fn(() => query),
 
         maybeSingle: vi.fn(async () => ({
@@ -92,7 +97,7 @@ function createSupabaseMock() {
     }),
   } as unknown as SupabaseClient
 
-  return { supabase, queriedTables }
+  return { supabase, queriedTables, selectedColumns }
 }
 
 describe('SupabaseHealthContextRepository', () => {
@@ -106,7 +111,7 @@ describe('SupabaseHealthContextRepository', () => {
   })
 
   it('normalizes only the requested health domains', async () => {
-    const { supabase, queriedTables } = createSupabaseMock()
+    const { supabase, queriedTables, selectedColumns } = createSupabaseMock()
     const repository = new SupabaseHealthContextRepository(supabase)
 
     const items = await repository.getHealthContextItems(
@@ -151,6 +156,28 @@ describe('SupabaseHealthContextRepository', () => {
     expect(queriedTables).not.toContain('whatsmedi_health_procedures')
     expect(queriedTables).not.toContain('whatsmedi_health_documents')
     expect(queriedTables).not.toContain('whatsmedi_health_events')
+    expect(selectedColumns.whatsmedi_health_observations).toContain('display_text')
+    expect(selectedColumns.whatsmedi_health_observations).not.toContain('observation_text')
+  })
+
+  it('uses canonical event columns when event context is explicitly requested', async () => {
+    const { supabase, selectedColumns } = createSupabaseMock()
+    const repository = new SupabaseHealthContextRepository(supabase)
+
+    const [event] = await repository.getHealthContextItems(
+      'account-1',
+      personId,
+      'care_coordination',
+      'patient',
+      ['event'],
+    )
+
+    expect(event).toMatchObject({
+      displayText: 'Annual health check',
+      effectiveAt: '2026-09-19T01:00:00.000Z',
+    })
+    expect(selectedColumns.whatsmedi_health_events).toContain('occurred_at')
+    expect(selectedColumns.whatsmedi_health_events).not.toContain('start_date')
   })
 
   it('wraps Supabase membership errors', async () => {

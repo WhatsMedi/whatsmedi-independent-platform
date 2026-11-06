@@ -9,6 +9,10 @@ import {
   type GovernedHealthcareCommand,
   type TrustedWhatsAppCommandContext,
 } from './governed-healthcare-command-adapter';
+import {
+  isGovernedWhatsAppCapability,
+  type GovernedWhatsAppCapability,
+} from './whatsapp-healthcare-contract';
 
 /**
  * This server-only bridge begins after the signed webhook and canonical sender
@@ -24,12 +28,7 @@ export type VerifiedWhatsAppInbound = Readonly<{
   commandVersion: string;
 }>;
 
-export type GovernedCommandCapability =
-  | 'SEEKER_REQUEST_STATUS'
-  | 'SEEKER_EPISODE_STATUS'
-  | 'SEEKER_CANCEL_REQUEST'
-  | 'SEEKER_FOLLOW_UP_DECISION'
-  | 'SEEKER_REQUEST_SERVICE';
+export type GovernedCommandCapability = GovernedWhatsAppCapability;
 
 export type CommandPrincipal = Readonly<{
   id: string;
@@ -213,11 +212,7 @@ function commandIntent(command: unknown): string | null {
 }
 
 function isGovernedCommandCapability(value: string): value is GovernedCommandCapability {
-  return value === 'SEEKER_REQUEST_STATUS'
-    || value === 'SEEKER_EPISODE_STATUS'
-    || value === 'SEEKER_CANCEL_REQUEST'
-    || value === 'SEEKER_FOLLOW_UP_DECISION'
-    || value === 'SEEKER_REQUEST_SERVICE';
+  return isGovernedWhatsAppCapability(value);
 }
 
 function fingerprint(version: string, command: unknown): string {

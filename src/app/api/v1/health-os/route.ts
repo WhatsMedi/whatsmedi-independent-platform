@@ -55,6 +55,15 @@ export async function POST(request: Request) {
     if (!body || typeof body !== 'object' || Array.isArray(body))
       throw new HealthOSError('Command required', '22023');
     checkBodyAccount(body, authorization.accountId);
+    // `document_extracted` is reserved for a future private, document-linked
+    // extraction boundary. This generic operator endpoint has no immutable
+    // source-page, storage, or extractor provenance to substantiate that
+    // claim, so accepting it here would let a caller forge clinical origin.
+    if ((body as { source?: unknown }).source === 'document_extracted')
+      throw new HealthOSError(
+        'Document extraction requires the dedicated provenance boundary',
+        '22023'
+      );
     const data = await new HealthOSService(
       new SupabaseHealthOSRepository(db)
     ).record(authorization, body as HealthOSCommand);

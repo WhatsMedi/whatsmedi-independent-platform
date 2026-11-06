@@ -70,7 +70,7 @@ function fixture(active = true) {
 }
 const contact = {
   accountId: 'account-1',
-  wacrmContactId: 'contact-1',
+  externalContactId: 'contact-1',
   phone: '15551234567',
 };
 const request = {
@@ -189,7 +189,7 @@ describe('Gate 1 existing production composition (bounded proof)', () => {
     );
     const runtime = createWhatsMediGate1ProductionRuntime({ db: f.db });
     const result = await runtime.execute({
-      contact, actorId: contact.wacrmContactId,
+      contact, actorId: contact.externalContactId,
       correlationId: 'gate1-action', idempotencyKey: 'gate1-action',
       actionId: 'appointment.create', userConfirmed: true,
       providerId: 'provider-1', scheduledAt: '2026-10-01T10:00:00Z', appointmentType: 'consultation',

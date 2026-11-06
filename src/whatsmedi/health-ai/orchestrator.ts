@@ -1,6 +1,9 @@
 ﻿import type { SupabaseClient } from '@supabase/supabase-js'
 import { TenantAiService } from '../ai-gateway/tenant-service'
 import type { AiGateway } from '../ai-gateway/gateway'
+import { isTrustedHealthContext } from '../health-context/service'
+import type { HealthContext } from '../health-context/types'
+import { healthAssistantSystemIdentity } from './assistant-identity'
 
 export interface ClinicalAiRequest {
   accountId: string
@@ -8,12 +11,6 @@ export interface ClinicalAiRequest {
   message: string
   correlationId: string
   system?: string
-}
-
-export interface ClinicalAiContext {
-  personId: string
-  authorized: boolean
-  context: Record<string, unknown>
 }
 
 export interface ClinicalAiResult {
@@ -36,19 +33,30 @@ export class ClinicalAiOrchestrator {
 
   async execute(input: {
     request: ClinicalAiRequest
-    context: ClinicalAiContext
+    /** Must originate from HealthContextService after membership/consent checks. */
+    context: HealthContext
     gateway: AiGateway
     managedKeys: Partial<Record<'openai' | 'google', string>>
   }): Promise<ClinicalAiResult> {
     const { request, context } = input
 
-    if (!context.authorized) {
+    if (!isTrustedHealthContext(context)) {
       return {
         status: 'denied',
         response: null,
         ai: null,
         correlationId: request.correlationId,
         reason: 'health_context_not_authorized',
+      }
+    }
+
+    if (context.accountId !== request.accountId) {
+      return {
+        status: 'denied',
+        response: null,
+        ai: null,
+        correlationId: request.correlationId,
+        reason: 'health_context_account_mismatch',
       }
     }
 
@@ -62,14 +70,29 @@ export class ClinicalAiOrchestrator {
       }
     }
 
-    const contextualSystem =
-      request.system ??
-      [
-        'You are the WhatsMedi healthcare information assistant.',
-        'Answer only within the authorized healthcare context.',
-        'Do not invent clinical facts.',
-        'For emergencies, direct the person to appropriate emergency care.',
-      ].join(' ')
+    if (context.purpose !== 'clinical_conversation') {
+      return {
+        status: 'denied',
+        response: null,
+        ai: null,
+        correlationId: request.correlationId,
+        reason: 'health_context_purpose_mismatch',
+      }
+    }
+
+    // Capability-specific instructions can narrow the assistant's work, but
+    // cannot replace the canonical identity or deterministic authority
+    // boundary. In particular, a legacy capability prompt must never turn
+    // MedCareGPT into the user-facing assistant identity.
+    const contextualSystem = [
+      healthAssistantSystemIdentity(),
+      `The active authorized role is ${context.activeActor.type}; do not change the role or person context.`,
+      request.system?.trim(),
+      'Answer only within the authorized healthcare context.',
+      'For emergencies, direct the person to appropriate emergency care.',
+    ]
+      .filter((instruction): instruction is string => Boolean(instruction))
+      .join(' ')
 
     try {
       const result = await this.tenantAi.execute({

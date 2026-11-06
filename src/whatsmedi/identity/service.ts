@@ -1,14 +1,14 @@
 import type { IdentityRepository } from './repository'
 import type {
   PersonId,
-  WacrmContactMapping,
-  WacrmContactInput,
+  ExternalContactMapping,
+  ExternalContactInput,
   ResolvedIdentityContext,
 } from './types'
 
 /**
  * Strips all non-digit characters to yield canonical digits-only phone numbers.
- * Matches WACRM's standard phone normalization behavior.
+ * Matches the platform's canonical phone normalization behavior.
  */
 export function normalizePhoneNumber(raw: string | null | undefined): string {
   if (!raw) return ''
@@ -37,40 +37,40 @@ export class IdentityService {
    * fixtures only; runtime callers should use this boundary.
    */
   async resolveWhatsMediContact(
-    input: WacrmContactInput
+    input: ExternalContactInput
   ): Promise<ResolvedIdentityContext> {
-    return this.resolveFromWacrmContact(input)
+    return this.resolveFromExternalContact(input)
   }
 
   async getMappingByExternalContactId(
     accountId: string,
     externalContactId: string
-  ): Promise<WacrmContactMapping | null> {
-    return this.repo.findMappingByWacrmContactId(accountId, externalContactId)
+  ): Promise<ExternalContactMapping | null> {
+    return this.repo.findMappingByExternalContactId(accountId, externalContactId)
   }
 
   /**
    * Resolves or provisions a canonical Person and WhatsAppIdentity
-   * for a given WACRM Contact within an account context.
+   * for a given external contact within an account context.
    *
    * Invariants enforced:
    * 1. Resolution is strictly account-scoped — zero cross-account identity disclosure.
-   * 2. Idempotent: repeated lookups with the same WACRM contact resolve the existing mapping.
+   * 2. Idempotent: repeated lookups with the same external contact resolve the existing mapping.
    * 3. Channels discovered within the account are deduplicated without leaking to other accounts.
    * 4. Family sharing and multiple-person-per-WhatsApp-identity are NOT implemented in Phase 1
    *    and are reserved for a future governed relationship model (Phase 1 maintains 1:1 identity).
    */
-  async resolveFromWacrmContact(
-    input: WacrmContactInput
+  async resolveFromExternalContact(
+    input: ExternalContactInput
   ): Promise<ResolvedIdentityContext> {
     const accountId = input.accountId?.trim()
-    const wacrmContactId = input.wacrmContactId?.trim()
+    const externalContactId = (input.externalContactId ?? input.wacrmContactId)?.trim()
 
     if (!accountId) {
       throw new Error('accountId is required for identity resolution')
     }
-    if (!wacrmContactId) {
-      throw new Error('wacrmContactId is required for identity resolution')
+    if (!externalContactId) {
+      throw new Error('externalContactId is required for identity resolution')
     }
 
     const phoneNumber = normalizePhoneNumber(input.phoneNormalized || input.phone)
@@ -82,9 +82,9 @@ export class IdentityService {
       )
     }
 
-    return this.repo.resolveFromWacrmContact({
+    return this.repo.resolveFromExternalContact({
       accountId,
-      wacrmContactId,
+      externalContactId,
       phone: phoneNumber,
       phoneNormalized: phoneNumber,
       waUserId: whatsappUserId,
@@ -93,14 +93,18 @@ export class IdentityService {
     })
   }
 
+  /** @deprecated Archived fixture compatibility only; runtime uses resolveFromExternalContact. */
+  async resolveFromWacrmContact(input: import('./types').WacrmContactInput) {
+    return this.resolveFromExternalContact({ ...input, externalContactId: input.externalContactId ?? input.wacrmContactId ?? '' })
+  }
+
   async getPersonById(personId: PersonId) {
     return this.repo.findPersonById(personId)
   }
 
-  async getMappingByWacrmContactId(
-    accountId: string,
-    wacrmContactId: string
-  ): Promise<WacrmContactMapping | null> {
-    return this.repo.findMappingByWacrmContactId(accountId, wacrmContactId)
+  /** @deprecated Archived fixture compatibility only. */
+  async getMappingByWacrmContactId(accountId: string, contactId: string) {
+    return this.getMappingByExternalContactId(accountId, contactId)
   }
+
 }

@@ -41,4 +41,47 @@ describe("WhatsApp-first onboarding contract", () => {
     expect(result.outbox.status).toBe("queued");
     expect(result.outbox.template).toBe("opt_out_confirmed");
   });
+
+  it("records category-neutral provider details and keeps review sender-driven state fail-closed", () => {
+    let session = createOnboardingSession("tenant", normalizeWhatsAppSender("provider-001"), "provider-session");
+    for (const input of [
+      { eventId: "p1" },
+      { eventId: "p2" },
+      { eventId: "p3", name: "Synthetic Provider" },
+      { eventId: "p4", language: "English" },
+      { eventId: "p5", role: "provider" as const },
+      { eventId: "p6", consent: { necessary: true, messaging: true, noticeVersion: "whatsapp-onboarding-v1" } },
+    ]) session = advanceOnboarding(session, input).session;
+
+    expect(() => advanceOnboarding(session, {
+      eventId: "forbidden-document",
+      providerDetails: {
+        categorySlug: "pharmacies",
+        organisationName: "Synthetic Pharmacy Organisation",
+        workspaceName: "Synthetic Pharmacy Digital Space",
+        drugLicenceDocument: "forbidden-in-chat",
+      },
+    })).toThrow(/secure authenticated handoff/i);
+
+    session = advanceOnboarding(session, {
+      eventId: "p7",
+      providerDetails: {
+        categorySlug: "pharmacies",
+        organisationName: "Synthetic Pharmacy Organisation",
+        workspaceName: "Synthetic Pharmacy Digital Space",
+      },
+    }).session;
+    session = advanceOnboarding(session, { eventId: "p8", text: "CONFIRM" }).session;
+    session = advanceOnboarding(session, { eventId: "p9" }).session;
+    session = advanceOnboarding(session, { eventId: "p10" }).session;
+
+    expect(session.state).toBe("VERIFY_PENDING");
+    expect(session.providerDetails).toEqual({
+      categorySlug: "pharmacies",
+      providerType: "PHARMACY",
+      organisationName: "Synthetic Pharmacy Organisation",
+      workspaceName: "Synthetic Pharmacy Digital Space",
+    });
+    expect(JSON.stringify(session.providerDetails)).not.toMatch(/licen[cs]e|credential|document/i);
+  });
 });

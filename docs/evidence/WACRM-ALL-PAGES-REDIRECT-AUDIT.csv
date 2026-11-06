@@ -1,0 +1,9 @@
+Category,Route or module,Source,Trigger or reference,User-visible effect,Canonical replacement,Status
+A,/pharmacy,src/components/pharmacy/seeker-pharmacy-request.tsx,Rendered copy named the canonical WACRM request API,Users could be misled about ownership,WhatsMedi pharmacy request service,Fixed
+B,/provider/handoff,src/whatsmedi/provider-experience/service.ts,Server handoff destination validation,External destinations rejected,Relative WhatsMedi route,Verified
+C,/api/whatsapp/webhook,src/app/api/whatsapp/webhook/route.ts,No WACRM host or URL; Meta signature path only,None,WhatsMedi-owned adapter boundary,No external WACRM call found
+D,shared identity and CRM adapters,src/whatsmedi/identity/*;src/whatsmedi/medcaregpt/*,Legacy mapping/RPC identifiers,No direct page navigation; compatibility dependency remains,WhatsMedi-owned identity/contact mapping,Open migration
+D,webhook compatibility,src/lib/webhooks/*;src/app/api/v1/webhooks/route.ts,Legacy header/key names,No WACRM host call,WhatsMedi webhook contract,Open migration
+D,pharmacy bridge,src/whatsmedi/pharmacy-bridge/authority.ts,Legacy secret_ref naming,No WACRM host call,WhatsMedi bridge credentials,Open migration
+E,historical evidence,docs/**;apps/master-website/**,Historical source and reports,Not shipped as canonical runtime,Preserve as reference,Preserved
+F,tests and fixtures,**/*.test.*;testing/**,Synthetic legacy strings and hosts,Not shipped as runtime,Keep isolated from production,Excluded by scanner

@@ -54,7 +54,7 @@ describe('CRM appointment adapter: attribution and truthful outcome', () => {
         ...request,
         contactId: 'contact-1',
       })
-    ).rejects.toThrow('No WACRM');
+    ).rejects.toThrow('No WhatsMedi');
     expect(io.insert).not.toHaveBeenCalled();
   });
   it('does not turn database failure into appointment success', async () => {

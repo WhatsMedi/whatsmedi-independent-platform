@@ -33,16 +33,100 @@ const resolutionRow = {
 function makeDb(result: { data: unknown; error: { message: string } | null }) {
   const calls: Array<{ name: string; args: unknown }> = []
   const builder = { single: () => Promise.resolve(result) }
+  const emptyQuery = {
+    select: () => emptyQuery,
+    eq: () => emptyQuery,
+    maybeSingle: () => Promise.resolve({ data: null, error: null }),
+  }
   const db = {
     rpc(name: string, args: unknown) {
       calls.push({ name, args })
       return builder
+    },
+    from: () => emptyQuery,
+  } as unknown as SupabaseClient
+  return { db, calls }
+}
+
+function makeOwnedMappingDb() {
+  const calls: Array<{ table: string; filters: Record<string, string> }> = []
+  const rows: Record<string, Record<string, unknown>> = {
+    whatsmedi_contact_mappings: {
+      id: 'mapping-1',
+      account_id: 'account-1',
+      external_contact_id: 'contact-1',
+      person_id: 'person-1',
+      whatsapp_identity_id: 'identity-1',
+      created_at: '2026-01-01T00:00:00.000Z',
+      updated_at: '2026-01-02T00:00:00.000Z',
+    },
+    whatsmedi_persons: {
+      id: 'person-1',
+      display_name: 'Jane Doe',
+      created_at: '2026-01-01T00:00:00.000Z',
+      updated_at: '2026-01-02T00:00:00.000Z',
+    },
+    whatsmedi_whatsapp_identities: {
+      id: 'identity-1',
+      account_id: 'account-1',
+      person_id: 'person-1',
+      phone_number: '14155550123',
+      whatsapp_user_id: 'US.13491208655302741918',
+      status: 'active',
+      source: 'whatsapp',
+      created_at: '2026-01-01T00:00:00.000Z',
+      updated_at: '2026-01-02T00:00:00.000Z',
+    },
+  }
+  const db = {
+    rpc: () => {
+      throw new Error('legacy resolver must not be called for an owned mapping')
+    },
+    from(table: string) {
+      const filters: Record<string, string> = {}
+      const query = {
+        select: () => query,
+        eq: (column: string, value: string) => {
+          filters[column] = value
+          return query
+        },
+        maybeSingle: () => {
+          calls.push({ table, filters: { ...filters } })
+          return Promise.resolve({ data: rows[table] ?? null, error: null })
+        },
+      }
+      return query
     },
   } as unknown as SupabaseClient
   return { db, calls }
 }
 
 describe('SupabaseIdentityRepository', () => {
+  it('resolves an established owned mapping without invoking the legacy resolver', async () => {
+    const { db, calls } = makeOwnedMappingDb()
+    const repository = new SupabaseIdentityRepository(db)
+
+    await expect(
+      repository.resolveFromExternalContact({
+        accountId: 'account-1',
+        externalContactId: 'contact-1',
+        phone: '14155550123',
+        waUserId: 'US.13491208655302741918',
+      })
+    ).resolves.toMatchObject({
+      isNewPerson: false,
+      person: { id: 'person-1' },
+      whatsappIdentity: { id: 'identity-1', accountId: 'account-1' },
+      mapping: { externalContactId: 'contact-1' },
+    })
+
+    expect(calls.map((call) => call.table).sort()).toEqual([
+      'whatsmedi_contact_mappings',
+      'whatsmedi_persons',
+      'whatsmedi_whatsapp_identities',
+    ])
+  })
+
   it('uses the atomic resolver RPC and maps its single result to the domain', async () => {
     const { db, calls } = makeDb({ data: resolutionRow, error: null })
     const repository = new SupabaseIdentityRepository(db)

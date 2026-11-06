@@ -32,17 +32,19 @@ export class WhatsMediCrmAppointmentAdapter implements AppointmentAdapter {
 
     if (!mapping) {
       throw new Error(
-        `No WACRM contact mapping found for person ${request.personId}.`
+        `No WhatsMedi contact mapping found for person ${request.personId}.`
       );
     }
 
-    if (request.contactId && request.contactId !== mapping.wacrmContactId) {
+    // Current mappings are channel-neutral. The fallback retains read-only
+    // compatibility with an archived fixture row without reintroducing any
+    // legacy runtime dependency.
+    const contactId = mapping.externalContactId ?? mapping.wacrmContactId;
+    if (request.contactId && request.contactId !== contactId) {
       throw new Error(
         'Contact does not match the account-scoped person mapping.'
       );
     }
-    const contactId = mapping.wacrmContactId;
-
     if (request.executionId) {
       if (!this.db) throw new Error('Durable appointment execution requires its database client.');
       const { data, error } = await this.db.rpc('create_whatsmedi_action_appointment', { p_execution_id: request.executionId });
@@ -52,7 +54,7 @@ export class WhatsMediCrmAppointmentAdapter implements AppointmentAdapter {
 
     if (!contactId) {
       throw new Error(
-        `No WACRM contactId available for person ${request.personId}.`
+        `No WhatsMedi contact ID available for person ${request.personId}.`
       );
     }
 

@@ -1,4 +1,8 @@
 import crypto from "node:crypto";
+import {
+  PROVIDER_ONBOARDING_CATEGORIES,
+  type ProviderType,
+} from "@/whatsmedi/provider-experience/provider-type-registry";
 
 export const ONBOARDING_STATES = [
   "FIRST_CONTACT", "WELCOME", "NAME", "LANGUAGE", "ROLE", "CONSENT",
@@ -24,6 +28,7 @@ export type OnboardingSession = Readonly<{
   language?: string;
   consent?: { necessary: boolean; messaging: boolean; noticeVersion: string };
   roleDetails?: Record<string, string>;
+  providerDetails?: ProviderOnboardingDetails;
   eventIds: readonly string[];
   updatedAt: string;
 }>;
@@ -36,7 +41,27 @@ export type OnboardingInput = Readonly<{
   role?: StakeholderRole;
   consent?: { necessary: boolean; messaging: boolean; noticeVersion: string };
   roleDetails?: Record<string, string>;
+  providerDetails?: ProviderOnboardingDetailsInput;
   command?: "interrupt" | "resume" | "correct" | "decline" | "opt_out";
+}>;
+
+/**
+ * Non-sensitive provider intent captured during the short WhatsApp intake.
+ * Credential evidence is deliberately not part of this contract: it belongs
+ * in the existing authenticated, private document handoff.
+ */
+export type ProviderOnboardingDetails = Readonly<{
+  categorySlug: string;
+  providerType: ProviderType | null;
+  organisationName: string;
+  workspaceName: string;
+}>;
+
+export type ProviderOnboardingDetailsInput = Readonly<{
+  categorySlug?: unknown;
+  organisationName?: unknown;
+  workspaceName?: unknown;
+  [key: string]: unknown;
 }>;
 
 export type OnboardingResult = Readonly<{
@@ -55,8 +80,31 @@ export function normalizeWhatsAppSender(channelUserId: string): NormalizedWhatsA
 const nextState: Partial<Record<OnboardingState, OnboardingState>> = {
   FIRST_CONTACT: "WELCOME", WELCOME: "NAME", NAME: "LANGUAGE", LANGUAGE: "ROLE",
   ROLE: "CONSENT", CONSENT: "ROLE_DETAILS", ROLE_DETAILS: "REVIEW", REVIEW: "ONBOARDING_RECORDED",
-  ONBOARDING_RECORDED: "VERIFY_PENDING", VERIFY_PENDING: "ELIGIBLE",
+  ONBOARDING_RECORDED: "VERIFY_PENDING",
 };
+
+function boundedText(value: unknown, field: string) {
+  if (typeof value !== "string" || !value.trim()) throw new Error(`${field} is required`);
+  return value.trim().slice(0, 160);
+}
+
+function providerDetails(input: ProviderOnboardingDetailsInput | undefined): ProviderOnboardingDetails {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("Provider category and organisation details are required");
+  }
+  if (Object.keys(input).some((key) => /credential|licen[cs]e|document|upload|file/i.test(key))) {
+    throw new Error("Credential documents must be submitted through the secure authenticated handoff");
+  }
+  const categorySlug = boundedText(input.categorySlug, "Provider category");
+  const category = PROVIDER_ONBOARDING_CATEGORIES.find((candidate) => candidate.slug === categorySlug);
+  if (!category) throw new Error("Choose a supported provider category");
+  return {
+    categorySlug: category.slug,
+    providerType: category.providerType,
+    organisationName: boundedText(input.organisationName, "Organisation name"),
+    workspaceName: boundedText(input.workspaceName, "Digital Space name"),
+  };
+}
 
 function outbox(session: OnboardingSession, template: string) {
   return { eventId: crypto.createHash("sha256").update(`${session.id}:${session.updatedAt}:${template}`).digest("hex"), status: "queued" as const, template };
@@ -81,7 +129,14 @@ export function advanceOnboarding(session: OnboardingSession, input: OnboardingI
   if (input.command === "interrupt" || input.command === "resume") return { session, reply: "Your WhatsMedi onboarding state is saved. We can continue with the next question when you are ready.", outbox: outbox(session, "resume") };
 
   const state = session.state;
-  const patch: { name?: string; language?: string; role?: StakeholderRole; consent?: OnboardingSession["consent"]; roleDetails?: Record<string, string> } = {};
+  const patch: {
+    name?: string;
+    language?: string;
+    role?: StakeholderRole;
+    consent?: OnboardingSession["consent"];
+    roleDetails?: Record<string, string>;
+    providerDetails?: ProviderOnboardingDetails;
+  } = {};
   let reply = "";
   if (state === "FIRST_CONTACT") reply = "Welcome to WhatsMedi. I will ask a few short questions, one at a time.";
   else if (state === "WELCOME") reply = "What name should we use for your WhatsMedi profile?";
@@ -89,10 +144,25 @@ export function advanceOnboarding(session: OnboardingSession, input: OnboardingI
   else if (state === "LANGUAGE") { if (!input.language?.trim()) throw new Error("A language is required"); patch.language = input.language.trim().slice(0, 40); reply = "Which WhatsMedi path fits you: seeker, provider, MediMitra or developer?"; }
   else if (state === "ROLE") { if (!input.role) throw new Error("Choose a supported stakeholder path"); patch.role = input.role; reply = "Do you consent to necessary onboarding processing and WhatsApp replies?"; }
   else if (state === "CONSENT") { if (!input.consent?.necessary || !input.consent.noticeVersion) throw new Error("Necessary consent is required"); patch.consent = input.consent; reply = "Tell us the minimum role details needed for your selected path."; }
-  else if (state === "ROLE_DETAILS") { if (!input.roleDetails || Object.keys(input.roleDetails).length === 0) throw new Error("Role details are required"); patch.roleDetails = input.roleDetails; reply = "Please review your details. Reply CONFIRM to record onboarding interest."; }
-  else if (state === "REVIEW") { if (input.text?.trim().toLowerCase() !== "confirm") throw new Error("Reply CONFIRM to record onboarding interest"); reply = "Your onboarding interest is recorded. Verification is still required before any privileged workspace access."; }
+  else if (state === "ROLE_DETAILS") {
+    if (session.role === "provider") {
+      patch.providerDetails = providerDetails(input.providerDetails);
+      reply = patch.providerDetails.providerType
+        ? "Please review your provider category and Digital Space details. Reply CONFIRM to record your onboarding interest. Credentials are submitted only after secure sign-in."
+        : "This category is currently Early Access. Please review your details and reply CONFIRM to record interest; no workspace or services will be activated.";
+    } else {
+      if (!input.roleDetails || Object.keys(input.roleDetails).length === 0) throw new Error("Role details are required");
+      patch.roleDetails = input.roleDetails;
+      reply = "Please review your details. Reply CONFIRM to record onboarding interest.";
+    }
+  }
+  else if (state === "REVIEW") { if (input.text?.trim().toLowerCase() !== "confirm") throw new Error("Reply CONFIRM to record onboarding interest"); reply = "Your onboarding interest is recorded. Secure sign-in, private credential handoff and independent review are required before any provider workspace capability is authorized."; }
   else if (state === "ONBOARDING_RECORDED") { reply = "Your identity and role are pending independent verification."; }
-  else if (state === "VERIFY_PENDING") { reply = "Verification is required before activation."; }
+  // This is intentionally terminal for sender-driven messages. Only the
+  // server-side provider authorization path can make workspace capabilities
+  // available after authenticated identity, private evidence and independent
+  // review have all succeeded.
+  else if (state === "VERIFY_PENDING") { reply = "Independent verification is pending. No provider workspace capability has been authorized."; }
   else if (state === "ELIGIBLE") { reply = "Your approved WhatsMedi workspace is ready when the verified membership is active."; }
   const next = { ...session, ...patch, state: nextState[state] ?? state, eventIds: [...session.eventIds, input.eventId], updatedAt: new Date().toISOString() };
   return { session: next, reply, outbox: outbox(next, templateFor(next.role)) };

@@ -7,7 +7,7 @@ import type {
   AgentModelResponse,
 } from './model';
 
-export class WacrmAgentModel implements AgentModel {
+export class WhatsMediAgentModel implements AgentModel {
   constructor(
     private readonly db: SupabaseClient,
     private readonly accountId: string
@@ -38,3 +38,6 @@ export class WacrmAgentModel implements AgentModel {
     };
   }
 }
+
+/** @deprecated archived fixture compatibility only; use WhatsMediAgentModel. */
+export const WacrmAgentModel = WhatsMediAgentModel

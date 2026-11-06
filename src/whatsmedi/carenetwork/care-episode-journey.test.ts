@@ -61,7 +61,7 @@ describe('J3 multi-provider episode composition', () => {
     expect(await x.episode.prepareFollowUp(seeker, x.episodeId, ready.version, true)).toMatchObject({ status: 'prepared', writeHealthOS: false });
   });
   it('keeps provider status projections tenant-scoped and category registry universal', async () => {
-    expect(PROVIDER_TYPES).toHaveLength(12); const x = await begun();
+    expect(PROVIDER_TYPES).toHaveLength(14); const x = await begun();
     expect((await x.episode.providerView(doctor, x.episodeId)).requests).toHaveLength(1);
     await expectCode(() => x.episode.providerView(outsider, x.episodeId), 'forbidden');
     expect((await x.episode.seekerView(seeker, x.episodeId)).requests).toHaveLength(1);

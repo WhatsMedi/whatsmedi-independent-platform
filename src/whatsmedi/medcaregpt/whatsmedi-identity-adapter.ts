@@ -4,7 +4,7 @@
  * MedCareGPT-facing boundary over the existing WhatsMedi
  * IdentityRepository.
  *
- * The WACRM contact input type is intentionally derived from the
+ * The external contact input type is intentionally derived from the
  * existing repository method rather than re-exported or duplicated.
  *
  * This adapter deliberately contains no Supabase access and
@@ -16,26 +16,48 @@ export class MedCareGPTIdentityAdapter {
   ) {}
 
   async resolveWhatsMediContact(
-    input: Parameters<IdentityRepository['resolveFromWacrmContact']>[0],
+    input: Parameters<IdentityRepository['resolveFromExternalContact']>[0],
   ) {
-    return this.identityRepository.resolveFromWacrmContact(input)
+    const repository = this.identityRepository as Partial<IdentityRepository>
+    if (typeof repository.resolveFromExternalContact === 'function') {
+      return repository.resolveFromExternalContact(input)
+    }
+    // Compatibility is deliberately one-way: only archived local fixtures
+    // can use this method name. No external service is contacted.
+    if (typeof repository.resolveFromWacrmContact === 'function') {
+      return repository.resolveFromWacrmContact(input)
+    }
+    throw new Error('Identity repository has no external-contact resolver')
   }
 
-  /** @deprecated test/legacy compatibility only; runtime uses resolveWhatsMediContact. */
-  async resolveFromWacrmContact(
-    input: Parameters<IdentityRepository['resolveFromWacrmContact']>[0],
+  async resolveFromExternalContact(
+    input: Parameters<IdentityRepository['resolveFromExternalContact']>[0],
   ) {
     return this.resolveWhatsMediContact(input)
   }
 
-  async findMappingByWacrmContactId(
+  /** @deprecated Archived fixture compatibility only. */
+  async resolveFromWacrmContact(input: Parameters<IdentityRepository['resolveFromExternalContact']>[0]) {
+    return this.resolveFromExternalContact(input)
+  }
+
+  async findMappingByExternalContactId(
     accountId: string,
-    wacrmContactId: string,
+    externalContactId: string,
   ) {
-    return this.identityRepository.findMappingByWacrmContactId(
-      accountId,
-      wacrmContactId,
-    )
+    const repository = this.identityRepository as Partial<IdentityRepository>
+    if (typeof repository.findMappingByExternalContactId === 'function') {
+      return repository.findMappingByExternalContactId(accountId, externalContactId)
+    }
+    if (typeof repository.findMappingByWacrmContactId === 'function') {
+      return repository.findMappingByWacrmContactId(accountId, externalContactId)
+    }
+    throw new Error('Identity repository has no external-contact mapping lookup')
+  }
+
+  /** @deprecated Archived fixture compatibility only. */
+  async findMappingByWacrmContactId(accountId: string, contactId: string) {
+    return this.findMappingByExternalContactId(accountId, contactId)
   }
 
   async findPersonById(personId: string) {

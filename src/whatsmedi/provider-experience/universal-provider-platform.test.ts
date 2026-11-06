@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   authorizeProviderCategory,
+  UNIVERSAL_PROVIDER_LIFECYCLE,
   UNIVERSAL_PROVIDER_PROFILES,
   UNIVERSAL_PROVIDER_STACK,
   universalProviderProfile,
@@ -27,10 +28,21 @@ describe('universal provider technology contract', () => {
     )).toBe(true);
   });
 
-  it('keeps categories without an approved activation pack restricted', () => {
-    expect(universalProviderProfile('optical')?.state).toBe('RESTRICTED_PREVIEW');
+  it('preserves the recovered eleven-stage lifecycle without turning it into entitlement', () => {
+    expect(UNIVERSAL_PROVIDER_LIFECYCLE.map((stage) => stage.stage)).toEqual([
+      'Discover', 'Register', 'Verify', 'Set up', 'Activate', 'Receive requests',
+      'Review and confirm', 'Assign and deliver', 'Close and reconcile', 'Follow up', 'Grow',
+    ]);
+    expect(UNIVERSAL_PROVIDER_PROFILES.every((profile) => profile.lifecycle === UNIVERSAL_PROVIDER_LIFECYCLE)).toBe(true);
+    expect(UNIVERSAL_PROVIDER_LIFECYCLE.map((stage) => stage.action).join(' ')).toContain('server-authorized readiness checks');
+    expect(UNIVERSAL_PROVIDER_LIFECYCLE.map((stage) => stage.action).join(' ')).toContain('consent-scoped');
+  });
+
+  it('keeps only categories without an approved activation pack restricted', () => {
+    expect(universalProviderProfile('optical')?.state).toBe('AVAILABLE_IN_CONTRACT');
+    expect(universalProviderProfile('specialty-care')?.state).toBe('AVAILABLE_IN_CONTRACT');
     expect(universalProviderProfile('phlebotomists')?.state).toBe('RESTRICTED_PREVIEW');
-    expect(universalProviderProfile('optical')?.workflowIds).toEqual([]);
+    expect(universalProviderProfile('optical')?.workflowIds).toContain('optical_exam_coordination');
     expect(universalProviderProfile('phlebotomists')?.workflowIds).toEqual([]);
   });
 
@@ -62,6 +74,13 @@ describe('universal provider technology contract', () => {
       reason: 'category_mismatch',
     });
     expect(authorizeProviderCategory('optical', { ...base, providerType: null })).toMatchObject({
+      permitted: false,
+      reason: 'category_mismatch',
+    });
+    expect(authorizeProviderCategory('optical', { ...base, providerType: 'OPTICAL_PRACTICE' })).toMatchObject({
+      permitted: true,
+    });
+    expect(authorizeProviderCategory('phlebotomists', { ...base, providerType: null })).toMatchObject({
       permitted: false,
       reason: 'restricted_preview',
     });

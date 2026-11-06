@@ -1,0 +1,7 @@
+workflow,canonical_surface,backend_state,evidence,status
+Provider category discovery,/providers/:category,Static catalog and editorial contract,14 frozen routes and tests,VERIFIED_SOURCE
+Provider WhatsApp handoff,/providers/:category,Explicit user-controlled link,Relative/WhatsApp handoff contract,STAGING
+Secure provider workspace,/provider and /provider/handoff,Server authorization and membership,Provider experience tests,STAGING
+Pharmacy request,/pharmacy,Account/consent/RLS gated,Pharmacy bridge contracts,RESTRICTED_PREVIEW
+Provider acceptance,Provider CRM,Requires operational Gate 5 schema/credentials,No durable production evidence,NOT_VERIFIED
+Payment/delivery,Pharmacy transaction paths,External approvals required,No live adapter evidence,BLOCKED

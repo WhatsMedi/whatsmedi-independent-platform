@@ -1,0 +1,9 @@
+check,scope,result,evidence
+Frozen provider order,14 categories,PASS,PROVIDER_JOURNEYS in src/whatsmedi/website/public-catalog.ts
+Distinct Optical and Dental routes,2,PASS,/providers/optical and /providers/dental
+PhlebGo route,1,PASS,/providers/phlebotomists and dedicated component
+Pharmacy route,1,PASS,/providers/pharmacies and dedicated component
+Structure/function/process/outcome evidence,14,PASS,shared provider template plus category scope contracts
+Secure provider handoff,shared,STAGING,server authorization and relative destination guard
+Live booking/dispatch/payment,14,NOT VERIFIED,correctly marked planned/restricted
+WACRM runtime dependency,canonical app,BLOCKED,legacy compatibility contracts remain and are documented separately

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "GATE1_HOSTED_SYNTHETIC_CERTIFICATION",
+  "environment": {
+    "identifier": "supabase-isolated-synthetic",
+    "projectId": "kcwfjvyjpypysxqznqnc",
+    "classification": "NON_PRODUCTION_SYNTHETIC"
+  },
+  "certification": {
+    "runId": "G5CERT-20261104114446-0551e12e",
+    "executedAt": "2026-11-04T11:44:46.000Z",
+    "producer": {
+      "id": "gate5-hosted-certification/stdout-v1",
+      "version": 1
+    },
+    "outcome": "PASS"
+  },
+  "migrations": [
+    {
+      "id": "20261104113343",
+      "sourcePath": "supabase/migrations/20261104113000_whatsmedi_provider_experience_context_recovery.sql",
+      "sha256": "945506623E23EEA5586CCFD329AB5E1A3CBB9ED33BFA371F2A54F53B2C138F0A"
+    },
+    {
+      "id": "20261103180000",
+      "sourcePath": "supabase/migrations/20261103180000_whatsmedi_gate5_recovery.sql",
+      "sha256": "463E49C78E75673ABE67187C129CD6C12EE810146D27276C6339EA4D0E0DA6D8"
+    }
+  ],
+  "requiredCheckIds": [
+    "signed_webhook_intake",
+    "durable_provider_request",
+    "authenticated_provider_inbox",
+    "provider_authorization_negatives",
+    "provider_decision_idempotency",
+    "consent_revocation",
+    "authoritative_readback",
+    "audit_lineage",
+    "tenant_isolation",
+    "fixture_retirement"
+  ],
+  "authoritativeReadback": {
+    "providerRequestCount": 1,
+    "executionId": "4f356b45-0987-4119-985d-30b5c33ae09b",
+    "providerRequestId": "4f356b45-0987-4119-985d-30b5c33ae09b",
+    "healthEventId": "d11e99f2-5184-42e4-ab47-2af395e49bc9",
+    "decisionCommandKey": "G5CERT-20261104114446-0551e12e-accept",
+    "auditActions": [
+      "healthcare.action.claimed",
+      "healthcare.action.finished"
+    ],
+    "foreignProviderRequestCount": 0,
+    "retiredSyntheticAuthUserCount": 5
+  },
+  "securityNegatives": {
+    "unauthenticatedProviderStatus": 401,
+    "invalidSessionStatus": 401,
+    "providerInboxStatus": 200,
+    "sameAccountNonProviderStatus": 403,
+    "wrongProviderStatus": 403,
+    "forgedProviderStatus": 400,
+    "forgedAccountStatus": 403,
+    "revokedStaffStatus": 403,
+    "acceptedDecisionStatus": 200,
+    "duplicateDecisionStatus": 200,
+    "revokedConsentStatus": 200
+  },
+  "sourceArtifact": {
+    "encoding": "base64",
+    "sha256": "78DF65655C2E7321034D916A667CB165A003F47107CC086489F4EC7A8142CCFE",
+    "bytesBase64": "ew0KICAicnVuVGFnIjogIkc1Q0VSVC0yMDI2MTEwNDExNDQ0Ni0wNTUxZTEyZSIsDQogICJ0YXJnZXQiOiAia2N3Zmp2eWpweXB5c3hxem5xbmMiLA0KICAid2ViaG9vayI6IHsNCiAgICAiY29uY3VycmVudFN0YXR1c2VzIjogWw0KICAgICAgMjAwLA0KICAgICAgMjAwLA0KICAgICAgMjAwDQogICAgXSwNCiAgICAicmVwbGF5U3RhdHVzIjogMjAwLA0KICAgICJkdXJhYmxlUHJvdmlkZXJSZXF1ZXN0Q291bnQiOiAxDQogIH0sDQogICJodHRwIjogew0KICAgICJ1bmF1dGhlbnRpY2F0ZWRQcm92aWRlclN0YXR1cyI6IDQwMSwNCiAgICAiaW52YWxpZFNlc3Npb25TdGF0dXMiOiA0MDEsDQogICAgInByb3ZpZGVySW5ib3hTdGF0dXMiOiAyMDAsDQogICAgInNhbWVBY2NvdW50Tm9uUHJvdmlkZXJTdGF0dXMiOiA0MDMsDQogICAgIndyb25nUHJvdmlkZXJTdGF0dXMiOiA0MDMsDQogICAgImZvcmdlZFByb3ZpZGVyU3RhdHVzIjogNDAwLA0KICAgICJmb3JnZWRBY2NvdW50U3RhdHVzIjogNDAzLA0KICAgICJyZXZva2VkU3RhZmZTdGF0dXMiOiA0MDMsDQogICAgImFjY2VwdGVkRGVjaXNpb25TdGF0dXMiOiAyMDAsDQogICAgImR1cGxpY2F0ZURlY2lzaW9uU3RhdHVzIjogMjAwLA0KICAgICJyZXZva2VkQ29uc2VudFN0YXR1cyI6IDIwMA0KICB9LA0KICAiZHVyYWJsZSI6IHsNCiAgICAiZXhlY3V0aW9uSWQiOiAiNGYzNTZiNDUtMDk4Ny00MTE5LTk4NWQtMzBiNWMzM2FlMDliIiwNCiAgICAicHJvdmlkZXJSZXF1ZXN0SWQiOiAiNGYzNTZiNDUtMDk4Ny00MTE5LTk4NWQtMzBiNWMzM2FlMDliIiwNCiAgICAiaGVhbHRoRXZlbnRJZCI6ICJkMTFlOTlmMi01MTg0LTQyZTQtYWI0Ny0yYWYzOTVlNDliYzkiLA0KICAgICJkZWNpc2lvbkNvbW1hbmRLZXkiOiAiRzVDRVJULTIwMjYxMTA0MTE0NDQ2LTA1NTFlMTJlLWFjY2VwdCIsDQogICAgImF1ZGl0QWN0aW9ucyI6IFsNCiAgICAgICJoZWFsdGhjYXJlLmFjdGlvbi5jbGFpbWVkIiwNCiAgICAgICJoZWFsdGhjYXJlLmFjdGlvbi5maW5pc2hlZCINCiAgICBdLA0KICAgICJmb3JlaWduUHJvdmlkZXJSZXF1ZXN0Q291bnQiOiAwDQogIH0sDQogICJyZXRpcmVkU3ludGhldGljQXV0aFVzZXJJZHMiOiBbDQogICAgImMzNTNmMTM3LTM4MmMtNGMxYi1hYWM0LWNjMGZmNTJiYjc1NyIsDQogICAgImEyNzNkODU4LWVlZjktNGIzYy04MGQ2LTZhZTRkMTU1M2VjNyIsDQogICAgImY2MDE0NzYwLTBhZDMtNGQ5OS1iOWU0LWM2Y2ExZDk4NzMwNyIsDQogICAgIjc1MjlkMTM0LTM0Y2EtNDFkNC05ZGQ2LWQwZWE3ZGMwOTJjMSIsDQogICAgImNkYWVmMWEyLTE2NTAtNDE3ZS04Nzc5LTc4ZWE3YTRlMDI0ZCINCiAgXQ0KfQ0K"
+  },
+  "provenance": {
+    "kind": "LOCAL_AUTHENTICATED_CERTIFICATION_STDOUT",
+    "capturedAt": "2026-11-04T11:45:15.951Z"
+  },
+  "expiresAt": "2026-11-07T11:44:46.000Z"
+}

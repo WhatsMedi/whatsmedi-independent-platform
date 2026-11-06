@@ -121,6 +121,20 @@ describe('governed WhatsApp command principal bridge', () => {
     expect((await fixture.sql().query('select * from public.whatsmedi_whatsapp_command_receipts where message_id=$1', [input.messageId])).rows).toHaveLength(1);
   });
 
+  it('admits a provider Accept only through an independently enrolled capability and keeps duplicate/revoked delivery non-consequential', async () => {
+    const input = inbound();
+    await enrol(actor, input.senderRef, { capabilities: ['PROVIDER_ACCEPT_REQUEST'] });
+    const command = { intent: 'PROVIDER_ACCEPT_REQUEST', requestId: 'synthetic-request', version: 1, evidence: 'SYNTHETIC capacity confirmed', idempotencyKey: 'provider-accept-1' };
+    const before = calls;
+    const [first, second] = await Promise.all([bridge().execute(input, command), bridge().execute(input, command)]);
+    expect([first.outcome, second.outcome]).toContain('completed');
+    expect(calls).toBe(before + 1);
+    const revoked = inbound();
+    await enrol(actor, revoked.senderRef, { capabilities: ['PROVIDER_ACCEPT_REQUEST'], revokedAt: new Date() });
+    await expect(bridge().execute(revoked, command)).resolves.toMatchObject({ outcome: 'denied', reason: 'principal_not_active' });
+    expect(calls).toBe(before + 1);
+  });
+
   it('keeps receipt and audit correlation tenant-scoped and never invokes transport or external side effects', async () => {
     const a = inbound(); const b = inbound({ messageId: a.messageId }); await enrol(actor, a.senderRef); await enrol(other, b.senderRef);
     await expect(bridge().execute(a, command())).resolves.toMatchObject({ outcome: 'completed', delivery: 'NO_SEND' });

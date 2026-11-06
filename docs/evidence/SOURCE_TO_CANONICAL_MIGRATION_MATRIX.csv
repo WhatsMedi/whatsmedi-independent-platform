@@ -1,0 +1,7 @@
+source,source_component,canonical_destination,decision,status,evidence
+whatsmedi-home-public-review-recovered/src/provider-category-registry.js,14-category registry,src/whatsmedi/website/public-catalog.ts,MERGE,INTEGRATED,Canonical frozen PROVIDER_JOURNEYS
+whatsmedi-home-public-review-recovered/src/providerverse.js,ProviderVerse presentation,src/app/providers/[category]/page.tsx,ADAPT,INTEGRATED,Shared page with category-specific scope
+whatsmedi-home-public-review-recovered/src/provider-solutions.js,Provider solution copy,src/whatsmedi/website/editorial-content.ts,MERGE,REPRESENTED,Category editorial content
+whatsmedi-home-public-review-recovered/src/pharmacy*.html,Pharmacy historical pages,src/whatsmedi/website/pharmacy-provider-page.tsx,ADAPT,PARTIAL,Only approved restricted flows promoted
+wacrm/release-consolidation-20261011,CRM/provider transaction code,src/whatsmedi operations and provider experience,ADAPT,RESTRICTED,WACRM runtime excluded
+whatsmedi-wacrm-ai-workspace,identity and Gate 5 contracts,src/whatsmedi identity/carenetwork,REVIEW,OPEN,Requires independent schema/security review

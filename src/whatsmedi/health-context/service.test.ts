@@ -59,6 +59,7 @@ describe('HealthContextService', () => {
     expect(result.accountId).toBe(accountId)
     expect(result.personId).toBe(personId)
     expect(result.purpose).toBe('clinical_conversation')
+    expect(result.activeActor).toEqual({ type: 'patient', id: personId })
 
     expect(authorizationPolicy.isAuthorized).toHaveBeenCalledWith({
       accountId,
@@ -148,6 +149,31 @@ describe('HealthContextService', () => {
     })
 
     expect(repository.getHealthContextItems).not.toHaveBeenCalled()
+  })
+
+  it('keeps a caregiver role server-derived and rejects a missing actor even if a custom checker returns true', async () => {
+    const repository = createRepository()
+    const service = createService(repository, true)
+
+    const caregiver = await service.getContext({
+      accountId,
+      personId,
+      purpose: 'clinical_conversation',
+      actorType: 'caregiver',
+      actorId: 'caregiver-1',
+    })
+    expect(caregiver.activeActor).toEqual({ type: 'caregiver', id: 'caregiver-1' })
+    expect(caregiver.personId).toBe(personId)
+
+    await expect(
+      service.getContext({
+        accountId,
+        personId,
+        purpose: 'clinical_conversation',
+        actorType: 'caregiver',
+        actorId: null,
+      }),
+    ).rejects.toThrow('Authenticated actor identity is required')
   })
 
   it('denies health-context access when the requested account does not own the person', async () => {

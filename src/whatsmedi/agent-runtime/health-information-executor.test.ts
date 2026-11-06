@@ -68,6 +68,7 @@ describe('HealthInformationAgentExecutor', () => {
       personId: createWhatsMediId('person-1'),
       generatedAt: '2026-09-20T10:00:00.000Z',
       purpose: 'clinical_conversation' as const,
+      activeActor: { type: 'patient' as const, id: 'person-1' },
       items: [
         {
           domain: 'observation' as const,
@@ -100,6 +101,10 @@ describe('HealthInformationAgentExecutor', () => {
 
     expect(request.userMessage).toBe('What does my health information mean?');
     expect(request.systemPrompt).toContain(JSON.stringify(healthContext));
+    expect(request.systemPrompt).toContain('WhatsMedi™ Health Assistant');
+    expect(request.systemPrompt).toContain('identify yourself simply as WhatsMedi');
+    expect(request.systemPrompt).toContain('server-authorized role and person or organization context');
+    expect(request.systemPrompt).not.toContain('You are WhatsMedi Health Information Agent.');
     expect(request.systemPrompt).toContain('Do not invent clinical facts.');
     expect(request.systemPrompt).toContain('Do not diagnose or prescribe.');
 
@@ -127,6 +132,7 @@ describe('HealthInformationAgentExecutor', () => {
           personId: createWhatsMediId('person-1'),
           generatedAt: '2026-09-20T10:00:00.000Z',
           purpose: 'clinical_conversation',
+          activeActor: { type: 'patient', id: 'person-1' },
           items: [],
         })
       )

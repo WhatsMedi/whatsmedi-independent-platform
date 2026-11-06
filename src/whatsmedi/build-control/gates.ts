@@ -3,11 +3,17 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import certificates from './historical-closures.json';
 import hashes from './gate1-evidence-hashes.json';
-import { gateEvidence, gate2Evidence, gate2NonBlockingDebt } from './evidence';
+import {
+  gate1CurrentEvidence,
+  gateEvidence,
+  gate2Evidence,
+  gate2NonBlockingDebt,
+} from './evidence';
 import { gate3ClosureEvidence } from './evidence';
 import { gate4Evidence, gate4ClosureEvidence, gate6Evidence } from './evidence';
 import { applyGate4Closure } from './gate4-closure';
 import { applyGate3Closure } from './gate3-closure';
+import { applyGate1CurrentEvidence } from './gate1-current';
 export {
   publicGateEvidence,
   readPublicGateEvidence,
@@ -34,6 +40,21 @@ export type Check = {
 export type Gate = {
   number: number;
   title: string;
+  /** Historical programme contract; it is not a current gate certification. */
+  programme: {
+    title: string;
+    acceptanceScope: string;
+    appliesTo: 'ALL_HEALTHCARE_PROVIDERS';
+  };
+  /**
+   * Scope of the evidence represented by this registry row. `null` is
+   * deliberate: no provider-category workflow may be implied from shared
+   * platform checks or a historical closure.
+   */
+  workflowAttribution: {
+    testedProviderCategory: string | null;
+    resultScope: 'SHARED_PLATFORM' | 'CATEGORY_SPECIFIC';
+  };
   state: GateState;
   closureState: 'CLOSED' | 'OPEN';
   closedOn: string | null;
@@ -63,15 +84,56 @@ export const gate3Sources = {
   report: 'docs/gates/gate-3/CONTINUATION-REPORT.md',
   audit: 'docs/gates/gate-3/control-room-pre-live-audit.json',
 };
-const titles = [
-  'Architecture, Contracts & Core Intelligence',
-  'CRM + Patient Journey E2E',
-  'Health OS Operational Layer',
-  'MedCareGPT → Agent → Action → Provider E2E',
-  'Real Healthcare Supply / Provider Network',
-  'Security / Privacy / Clinical Safety',
-  'Deployment / Reliability / Scale',
-  'Controlled Real-User Pilot',
+// Original G1–G8 contracts. Current acceptance remains evidence-driven below.
+const gateDefinitions = [
+  {
+    shortTitle: 'Architecture, Contracts & Core Intelligence',
+    title: 'Architecture, Foundations and Contracts',
+    acceptanceScope:
+      'Verify domain ownership, versioned API and event contracts, tenant isolation, and migration controls.',
+  },
+  {
+    shortTitle: 'CRM + Patient Journey E2E',
+    title: 'CRM, Identity, Provider Onboarding and Patient Journeys',
+    acceptanceScope:
+      'Verify identity, consent, isolated provider onboarding, conversation routing, and patient journey handoffs.',
+  },
+  {
+    shortTitle: 'Health OS Operational Layer',
+    title: 'WhatsMedi Health OS and Health Orbit™',
+    acceptanceScope:
+      'Verify healthcare identity, family permissions, longitudinal context, provenance, and revocation.',
+  },
+  {
+    shortTitle: 'MedCareGPT → Agent → Action → Provider E2E',
+    title: 'MedCareGPT™, WhatsMedi Next™, AI Workforce and Governed Action',
+    acceptanceScope:
+      'Verify intent routing, model safety, scoped tool permissions, independent approvals, and auditable actions.',
+  },
+  {
+    shortTitle: 'Real Healthcare Supply / Provider Network',
+    title: 'CareNetwork™, Provider Infrastructure and Healthcare Commerce',
+    acceptanceScope:
+      'Verify provider eligibility, service routing, fulfilment, and reconciliation for each supported provider category.',
+  },
+  {
+    shortTitle: 'Security / Privacy / Clinical Safety',
+    title: 'Security, Privacy, Clinical Safety and Audit',
+    acceptanceScope:
+      'Verify access controls, clinical escalation, privacy protections, webhook security, audit, and incident response.',
+  },
+  {
+    shortTitle: 'Deployment / Reliability / Scale',
+    title: 'Production, Reliability, Operations and Scale',
+    acceptanceScope:
+      'Verify deployment reproducibility, readiness, dependency failure, restart recovery, scale, and hosted HTTPS readback.',
+  },
+  {
+    shortTitle: 'Controlled Real-User Pilot',
+    title: 'Controlled Real-User Pilot, Acceptance and Scale',
+    acceptanceScope:
+      'Obtain controlled pilot evidence for real users, verified providers, service outcomes, operational exceptions, and sign-off.',
+  },
 ];
 export const FRESHNESS_MS = 72 * 60 * 60 * 1000;
 export const readEvidenceFile: Reader = async (file) => {
@@ -103,14 +165,7 @@ function freshness(timestamp: string | null, now: number): Freshness {
       ? 'STALE'
       : 'CURRENT';
 }
-export function summarizeGates(gates: Gate[]) {
-  return {
-    closed: gates.filter((g) => g.closureState === 'CLOSED').length,
-    inProgress: gates.filter((g) => g.state === 'IN_PROGRESS').length,
-    notStarted: gates.filter((g) => g.state === 'NOT_STARTED').length,
-    current: gates.find((g) => g.closureState !== 'CLOSED') ?? null,
-  };
-}
+export { summarizeGates } from './gate-summary';
 export function enforceSequence(gates: Gate[]): Gate[] {
   return gates.map((gate, index) => {
     // Gate 6 is allowed to begin after Gate 5's software slice is certified.
@@ -149,6 +204,7 @@ export async function getBuildGates(
 ): Promise<Gate[]> {
   const paths = [
     ...Object.values(gateEvidence).map((e) => e.file),
+    ...Object.values(gate1CurrentEvidence).map((e) => e.file),
     ...Object.values(gate2Evidence).map((e) => e.file),
     ...Object.values(gate3Sources),
     ...Object.values(gate3ClosureEvidence).map((e) => e.file),
@@ -168,9 +224,18 @@ export async function getBuildGates(
   );
   const files = new Map(loaded);
   const checkedAt = now.toISOString();
-  const gates: Gate[] = titles.map((title, index) => ({
+  const gates: Gate[] = gateDefinitions.map((definition, index) => ({
     number: index + 1,
-    title,
+    title: definition.shortTitle,
+    programme: {
+      title: definition.title,
+      acceptanceScope: definition.acceptanceScope,
+      appliesTo: 'ALL_HEALTHCARE_PROVIDERS',
+    },
+    workflowAttribution: {
+      testedProviderCategory: null,
+      resultScope: 'SHARED_PLATFORM',
+    },
     state: 'NOT_STARTED',
     closureState: 'OPEN',
     closedOn: null,
@@ -456,6 +521,7 @@ export async function getBuildGates(
         result:
           'No current result parsed for this gate; historical closure is separate',
       });
+  applyGate1CurrentEvidence(gates[0], files, now);
   applyGate3Closure(gates[2], files, now);
   const gate4Progress = parse(
     files.get(gate4Evidence['gate4-progress'].file)?.text

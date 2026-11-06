@@ -46,9 +46,13 @@ import {
 import { operate } from '../operations/service';
 import { HealthOSService } from './service';
 import { SupabaseHealthOSRepository } from './supabase-repository';
+import { SupabaseHealthContextRepository } from '../health-context/supabase-repository';
 import type { HealthOSCommand, HealthOSDomain } from './types';
 import type { PersonId } from '../identity/types';
-import { deriveNextActions } from './next-action';
+import {
+  deriveEligibleFollowUpCandidates,
+  deriveNextActions,
+} from './next-action';
 import { orderTimeline } from './order';
 import { retireSyntheticRun } from './testing/synthetic-cleanup';
 
@@ -92,7 +96,7 @@ describe('Health OS local PostgreSQL integration', () => {
       .sql()
       .exec(
         await readFile(
-          'supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql',
+          'supabase/migrations/20261103112247_health_os_reconciliation.sql',
           'utf8'
         )
       );
@@ -855,6 +859,15 @@ describe('Health OS local PostgreSQL integration', () => {
       );
     expect((await post({ ...c, accountId: randomUUID() })).status).toBe(403);
     expect((await post({ ...c, personId: 'bad' })).status).toBe(400);
+    expect(
+      (
+        await post({
+          ...c,
+          ingestKey: randomUUID(),
+          source: 'document_extracted',
+        })
+      ).status
+    ).toBe(400);
     const first = await post(c);
     expect(first.status).toBe(200);
     expect((await (await post(c)).json()).data.replayed).toBe(true);
@@ -866,6 +879,32 @@ describe('Health OS local PostgreSQL integration', () => {
     expect(read.status).toBe(200);
     expect(read.headers.get('Cache-Control')).toBe('no-store');
     expect((await read.json()).data.person.id).toBe(person);
+  });
+  it('reads observations and events through the canonical Health Context columns', async () => {
+    await service.record(actor, {
+      ...command('observation', 'normal'),
+      change: {
+        kind: 'create',
+        domain: 'observation',
+        status: 'normal',
+        displayText: 'SYNTHETIC canonical observation label',
+        valueNumeric: 42,
+        unit: 'synthetic',
+      },
+    });
+
+    const items = await new SupabaseHealthContextRepository(
+      fixture.db
+    ).getHealthContextItems(
+      account,
+      person,
+      'care_coordination',
+      'patient',
+      ['observation', 'event']
+    );
+
+    expect(items.some((item) => item.displayText === 'SYNTHETIC canonical observation label')).toBe(true);
+    expect(items.some((item) => item.domain === 'event' && item.effectiveAt !== null)).toBe(true);
   });
   it('renders the patient timeline and explicit uncertainty; denied person reveals no facts', async () => {
     session.userId = user;
@@ -904,6 +943,7 @@ describe('Health OS local PostgreSQL integration', () => {
         record: boolean;
         snapshot: boolean;
         guard: boolean;
+        permission: boolean;
         insert: boolean;
         update: boolean;
         delete: boolean;
@@ -912,6 +952,7 @@ describe('Health OS local PostgreSQL integration', () => {
         has_function_privilege($1,'public.whatsmedi_health_os_record(uuid,uuid,jsonb)','execute') record,
         has_function_privilege($1,'public.whatsmedi_health_os_snapshot(uuid,uuid,uuid,text)','execute') snapshot,
         has_function_privilege($1,'public.whatsmedi_health_os_guard(uuid,uuid,uuid,text,boolean)','execute') guard,
+        has_function_privilege($1,'public.whatsmedi_require_permission(uuid,uuid,text)','execute') permission,
         has_table_privilege($1,'public.whatsmedi_health_ingests','insert') "insert",
         has_table_privilege($1,'public.whatsmedi_health_ingests','update') "update",
         has_table_privilege($1,'public.whatsmedi_health_ingests','delete') "delete"`,
@@ -921,11 +962,20 @@ describe('Health OS local PostgreSQL integration', () => {
         record: role === 'service_role',
         snapshot: role === 'service_role',
         guard: false,
+        permission: role === 'service_role',
         insert: false,
         update: false,
         delete: false,
       });
     }
+    await expect(
+      fixture
+        .sql()
+        .query('select public.whatsmedi_require_permission($1,$2,null)', [
+          account,
+          user,
+        ])
+    ).rejects.toMatchObject({ code: '42501' });
     const audit = await fixture
       .sql()
       .query<{ n: number }>(
@@ -1122,4 +1172,48 @@ it('does not fabricate due dates or revive terminal operational work', () => {
       new Date().toISOString()
     )
   ).toEqual([]);
+});
+
+it('creates deterministic no-send follow-up candidates only for active self authorization', () => {
+  const now = '2026-09-27T00:00:00Z';
+  const state = {
+    person: { id: 'person-self' as PersonId, displayName: 'Synthetic seeker' },
+    consent: [
+      {
+        actorType: 'patient',
+        actorId: 'person-self',
+        relationship: 'self',
+        purpose: 'follow_up' as const,
+        status: 'active' as const,
+        expiresAt: null,
+      },
+    ],
+    followUps: [
+      { id: 'later', status: 'scheduled', scheduledAt: '2026-09-28T00:00:00Z' },
+      { id: 'b', status: 'scheduled', scheduledAt: '2026-09-26T00:00:00Z' },
+      { id: 'a', status: 'pending', scheduledAt: '2026-09-26T00:00:00Z' },
+      { id: 'done', status: 'completed', scheduledAt: '2026-09-20T00:00:00Z' },
+    ],
+  };
+  expect(
+    deriveEligibleFollowUpCandidates(state, now).map((candidate) => ({
+      id: candidate.entityId,
+      delivery: candidate.delivery,
+      purpose: candidate.purpose,
+    }))
+  ).toEqual([
+    { id: 'a', delivery: 'candidate_only', purpose: 'follow_up' },
+    { id: 'b', delivery: 'candidate_only', purpose: 'follow_up' },
+  ]);
+
+  for (const consent of [
+    { ...state.consent[0], status: 'revoked' as const },
+    { ...state.consent[0], expiresAt: '2026-09-26T23:59:59Z' },
+    { ...state.consent[0], actorId: 'other-person' },
+    { ...state.consent[0], purpose: 'care_coordination' as const },
+  ]) {
+    expect(
+      deriveEligibleFollowUpCandidates({ ...state, consent: [consent] }, now)
+    ).toEqual([]);
+  }
 });

@@ -1,0 +1,27 @@
+{
+  "repository": "whatsmedi-independent-platform",
+  "branch": "codex/independent-preview",
+  "pageModules": 50,
+  "apiRouteModules": 91,
+  "runtimeSourceFilesScanned": 791,
+  "categories": {
+    "A_userClickNavigation": { "before": 1, "after": 0 },
+    "B_automaticRedirect": { "before": 0, "after": 0 },
+    "C_externalWacrmRequests": { "before": 0, "after": 0 },
+    "D_legacyNamedRuntimeContracts": { "before": 30, "after": 30 },
+    "E_historicalOrTestReferences": { "before": 202, "after": 202 },
+    "F_falsePositives": { "before": 0, "after": 0 }
+  },
+  "effectiveAffectedPageRoutes": { "before": ["/pharmacy"], "after": [] },
+  "guards": [
+    "src/lib/independent-runtime.ts",
+    "src/middleware.ts",
+    "src/whatsmedi/provider-experience/service.ts"
+  ],
+  "regressionCommand": "npm run test:independence",
+  "regressionResult": "PASS: 791 non-test source files scanned",
+  "releaseDecision": "BLOCKED_FOR_FULL_ZERO_WACRM_CLAIM",
+  "blocker": "30 active compatibility-contract files still use legacy WACRM-derived identifiers; no external WACRM host or runtime URL was found.",
+  "secretsPrinted": false,
+  "productionTouched": false
+}

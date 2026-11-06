@@ -98,9 +98,9 @@ export default async function Page({
         <p className="mt-3 text-sm leading-6 text-slate-600">{platformProfile.structure.join(' · ')}</p>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <div>
-            <h3 className="font-semibold text-slate-900">Process</h3>
+            <h3 className="font-semibold text-slate-900">Governed lifecycle</h3>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-600">
-              {platformProfile.process.map((step) => <li key={step}>{step}</li>)}
+              {platformProfile.lifecycle.map((stage) => <li key={stage.stage}><span className="font-medium text-slate-900">{stage.stage}.</span> {stage.action}<span className="block text-slate-500">Outcome: {stage.result}</span></li>)}
             </ol>
           </div>
           <div>
@@ -127,7 +127,7 @@ export default async function Page({
           <div><h3 className="font-semibold text-slate-900">AI and trust boundary</h3><p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.aiPolicy}</p><p className="mt-2 text-sm leading-6 text-slate-600">{platformProfile.trustBoundaries.join(' · ')}</p></div>
           <div><h3 className="font-semibold text-slate-900">Audit and integrations</h3><p className="mt-2 text-sm leading-6 text-slate-600">Audit: {platformProfile.auditEvents.join(' · ')}</p><p className="mt-2 text-sm leading-6 text-slate-600">Integrations: {platformProfile.integrations.join(' · ')}</p></div>
         </div>
-        <p className="mt-5 border-t border-slate-200 pt-4 text-sm font-medium text-slate-700">Capability status: {platformProfile.state === 'AVAILABLE_IN_CONTRACT' ? 'Available in governed contract; activation remains server-authorized.' : 'Restricted preview; privileged provider operations are not enabled.'}</p>
+        <p className="mt-5 border-t border-slate-200 pt-4 text-sm font-medium text-slate-700">Lifecycle descriptions are not permissions. {platformProfile.state === 'AVAILABLE_IN_CONTRACT' ? 'Activation and each capability remain server-authorized.' : 'Restricted preview; privileged provider operations are not enabled.'}</p>
       </section>
       <FoundingProviderOffer categoryLabel={item[1]} />
       <div className="mt-8 flex flex-wrap gap-3">

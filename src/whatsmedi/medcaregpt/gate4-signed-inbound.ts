@@ -152,7 +152,7 @@ export async function handleSignedGate4Inbound(
   return (workflow === 'gate5' ? createGate5Runtime(db) : createGate4Runtime(db)).execute({
     contact: {
       accountId: input.accountId,
-      wacrmContactId: input.contactId,
+      externalContactId: input.contactId,
       phone: contact.data.phone ?? '',
       waUserId: contact.data.wa_user_id ?? null,
       name: contact.data.name ?? null,

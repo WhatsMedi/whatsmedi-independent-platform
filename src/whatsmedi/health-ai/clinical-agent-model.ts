@@ -39,11 +39,7 @@ export class ClinicalAgentModel implements AgentModel {
         correlationId: this.correlationId,
         system: request.systemPrompt,
       },
-      context: {
-        personId: this.personId,
-        authorized: true,
-        context: {},
-      },
+      context: request.healthContext as import('../health-context/types').HealthContext,
       gateway,
       managedKeys: {
         openai: process.env.OPENAI_API_KEY ?? '',
