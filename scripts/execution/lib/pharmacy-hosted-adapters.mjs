@@ -8,10 +8,24 @@ const json = async (response) => {
   return body;
 };
 
-const call = async (baseUrl, session, path, init = {}) => json(await fetch(new URL(path, baseUrl), {
-  ...init,
-  headers: { authorization: `Bearer ${session.access_token}`, 'content-type': 'application/json', ...(process.env.WHATSMEDI_E2E_VERCEL_BYPASS ? { 'x-vercel-protection-bypass': process.env.WHATSMEDI_E2E_VERCEL_BYPASS } : {}), ...(init.headers ?? {}) },
-}));
+const call = async (baseUrl, session, path, init = {}) => {
+  // Deployment protection and application authentication are separate layers.
+  // The share credential is process-local and is never logged or persisted.
+  const url = new URL(path, baseUrl);
+  const share = process.env.WHATSMEDI_E2E_VERCEL_SHARE;
+  if (share) url.searchParams.set('_vercel_share', share);
+  return json(await fetch(url, {
+    ...init,
+    headers: {
+      authorization: `Bearer ${session.access_token}`,
+      'content-type': 'application/json',
+      ...(process.env.WHATSMEDI_E2E_VERCEL_BYPASS
+        ? { 'x-vercel-protection-bypass': process.env.WHATSMEDI_E2E_VERCEL_BYPASS }
+        : {}),
+      ...(init.headers ?? {}),
+    },
+  }));
+};
 
 export async function readOwnedOrders(baseUrl, session) {
   const result = await call(baseUrl, session, '/api/v1/whatsmedi/pharmacy/orders');
