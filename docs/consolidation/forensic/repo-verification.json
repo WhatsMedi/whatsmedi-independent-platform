@@ -1,0 +1,142 @@
+[
+  {
+    "path": "C:\\Users\\pc\\Documents\\ChatGPT\\WhatsMedi\\whatsmedi-independent-platform",
+    "topLevel": "C:/Users/pc/Documents/ChatGPT/WhatsMedi/whatsmedi-independent-platform",
+    "head": "6ab235d91b1ceefc1e0d818688bca089541f787b",
+    "branch": "codex/independent-preview",
+    "dirty": 55,
+    "stashCount": 0,
+    "tagCount": 0,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm",
+    "head": "909c11762700b05e3824d0d014bf50a2c08fb849",
+    "branch": "medcaregpt-platform-20260922",
+    "dirty": 619,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-ci-baseline-v1-pr-checks",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-ci-baseline-v1-pr-checks",
+    "head": "6b3139a98badb94170e335082df9aa170593dce4",
+    "branch": "ci/baseline-v1-pr-checks",
+    "dirty": 0,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-consolidation-baseline-v1",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-consolidation-baseline-v1",
+    "head": "d3b75fabbae4734085c2432dad879587f4d3f7e1",
+    "branch": "integration/openai-safety-parity",
+    "dirty": 3,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-master-website-source-20261016",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-master-website-source-20261016",
+    "head": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+    "branch": "review/master-website-source-20261016",
+    "dirty": 0,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-pharmacy-gate1-preview",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-pharmacy-gate1-preview",
+    "head": "3f9c391794e3c81a236b15b1bf1868dc2aa07419",
+    "branch": "whatsmedi-pharmacy-e2e-20261010",
+    "dirty": 12,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-pr6-safety-review",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-pr6-safety-review",
+    "head": "db9da90a72ee983a2959f5c2fd8d3556cbb06588",
+    "branch": null,
+    "dirty": 0,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-prescription-session-local-20261013",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-prescription-session-local-20261013",
+    "head": "909c11762700b05e3824d0d014bf50a2c08fb849",
+    "branch": "codex/prescription-session-local-20261013",
+    "dirty": 0,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-preview-0a00dba-20261023",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-preview-0a00dba-20261023",
+    "head": "0a00dba0a889b9975bd26f0f741915d0661bdf65",
+    "branch": null,
+    "dirty": 0,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-production-reconcile-20261023",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-production-reconcile-20261023",
+    "head": "0a00dba0a889b9975bd26f0f741915d0661bdf65",
+    "branch": null,
+    "dirty": 1,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-release-live-20261023",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-release-live-20261023",
+    "head": "0a00dba0a889b9975bd26f0f741915d0661bdf65",
+    "branch": null,
+    "dirty": 1,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-release-token-fix-20261023",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-release-token-fix-20261023",
+    "head": "64a77c15991f1e3e622790df45370c41e2f358b0",
+    "branch": null,
+    "dirty": 0,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\wacrm-universal-provider-b1-20261015",
+    "topLevel": "C:/Users/pc/WhatsMedi/wacrm-universal-provider-b1-20261015",
+    "head": "a4415b2d7119570cabd5281ad6501fb817d3d788",
+    "branch": "review/universal-consolidation-20261016",
+    "dirty": 6,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  },
+  {
+    "path": "C:\\Users\\pc\\WhatsMedi\\WhatsMedi-E2E-20260921-153628",
+    "topLevel": "C:/Users/pc/WhatsMedi/WhatsMedi-E2E-20260921-153628",
+    "head": "c7fe316e75c30678e4be3da5ef413e46505a0bf2",
+    "branch": "recovery-last-known-good-20260921-152733",
+    "dirty": 8,
+    "stashCount": 0,
+    "tagCount": 4,
+    "verified": true
+  }
+]

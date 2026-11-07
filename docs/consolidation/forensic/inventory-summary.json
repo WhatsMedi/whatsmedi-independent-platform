@@ -1,0 +1,13 @@
+{
+  "repositoriesFound": 14,
+  "independentRepositories": 14,
+  "nestedOrRecoveryRepos": 0,
+  "worktreesFound": 280,
+  "localBranchesFound": 711,
+  "remoteBranchesFound": 4008,
+  "filesHashed": 754,
+  "archivesFound": 20,
+  "errors": 0,
+  "unscannedPaths": 0,
+  "inventoryComplete": true
+}

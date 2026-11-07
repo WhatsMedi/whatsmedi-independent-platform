@@ -1,0 +1,18 @@
+{
+  "Need": "historical evidence only",
+  "Request": "historical evidence only",
+  "Match": "historical evidence only",
+  "ProviderResponse": "historical evidence only",
+  "Review": "historical evidence only",
+  "QuoteOffer": "historical evidence only",
+  "Acceptance": "historical evidence only",
+  "Payment": "historical evidence only",
+  "Fulfilment": "historical evidence only",
+  "DeliveryPickup": "historical evidence only",
+  "Completion": "historical evidence only",
+  "Cancellation": "historical evidence only",
+  "Refund": "historical evidence only",
+  "Dispute": "historical evidence only",
+  "FollowUp": "historical evidence only",
+  "Outcome": "historical evidence only"
+}
