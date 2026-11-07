@@ -33,10 +33,10 @@ const primaryActions = [
 ] as const
 
 const additionalActions = [
-  ['Explore Health Topics', '/explore'],
-  ['Healthcare AI', '/products/healthcare-ai-platform'],
+  ['Find Care', '/seekers/find-care'],
+  ['Health Check', '/seekers/health-check'],
+  ['Family Health', '/seekers/family-health'],
   ['Pharmacy Network', '/providers/pharmacies'],
-  ['BeatNCD™', 'https://wa.me/917060112112?text=Start%20BeatNCD'],
 ] as const
 
 const platformPathway = [
@@ -62,9 +62,9 @@ export function HomepageActions() {
 
   return <div className="relative mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
     {primaryActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-    <button type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">More</button>
-    {expanded && <div id="homepage-more-actions" className="absolute top-full z-20 mt-2 grid w-[min(92vw,23rem)] grid-cols-1 gap-1 rounded-2xl border border-slate-200 bg-white p-2 text-left shadow-[0_14px_35px_rgba(15,23,42,.14)]">
-      {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
+    <button type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{expanded ? 'Less' : 'More'}</button>
+    {expanded && <div id="homepage-more-actions" className="contents">
+      {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     </div>}
     <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
     <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
