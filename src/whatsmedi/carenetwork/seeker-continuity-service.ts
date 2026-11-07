@@ -12,7 +12,7 @@ const optionalRows = async (table: string, seeker: AuthenticatedSeeker, columns:
   const result = await query
   // Older Preview schemas may not have every continuity source yet. Treat that as
   // unavailable evidence rather than inventing an item or failing the whole read.
-  return result.error ? [] : ((result.data ?? []) as SourceRow[])
+  return result.error ? [] : ((result.data ?? []) as unknown as SourceRow[])
 }
 
 export async function loadActiveJourneySources(seeker: AuthenticatedSeeker): Promise<readonly ContinuityInput[]> {
