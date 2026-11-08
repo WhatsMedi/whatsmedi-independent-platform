@@ -1,5 +1,12 @@
 begin;
 
+-- Tenant-scoped invitation FKs require the exact composite keys. The UUID
+-- primary keys already make these pairs unique; explicit indexes let fresh
+-- installs enforce the same cross-account boundary as the existing Preview.
+create unique index if not exists wm_bridge_requests_id_account_unique
+  on public.wm_bridge_requests(id, account_id);
+
+
 create table public.wm_bridge_provider_invitations (
   id uuid primary key default gen_random_uuid(),
   request_id uuid not null references public.wm_bridge_requests(id),
