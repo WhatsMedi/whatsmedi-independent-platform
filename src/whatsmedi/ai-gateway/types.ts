@@ -1,4 +1,4 @@
-export type AiProvider = 'openai' | 'google' | 'mock' | 'mock' | 'mock'
+export type AiProvider = 'openai' | 'anthropic' | 'google' | 'mock'
 
 export type AiMode = 'managed' | 'byo'
 

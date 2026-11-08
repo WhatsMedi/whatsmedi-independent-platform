@@ -7,6 +7,7 @@ import { ArrowUp, CheckCircle2, ChevronRight, CircleHelp, Clock3, HeartPulse, Me
 import { whatsMediHealthAssistantIdentity as identity } from '@/whatsmedi/health-ai/assistant-identity';
 import { isConversation, SYNTHETIC_STARTERS, workspaceRequest, type WorkspaceConversation } from '@/whatsmedi/workspace-preview/ui-client';
 import { ContinuityReadback } from '@/app/seekers/continuity-readback';
+import { WHATSMEDI_BRAND_ASSETS } from '@/whatsmedi/website/brand-assets';
 
 type View = 'Ask' | 'Today' | 'Next' | 'My Health' | 'My Care' | 'Family';
 const areas = [
@@ -100,7 +101,7 @@ export default function WhatsMediAiWorkspace() {
     <div className="flex min-h-dvh">
       {drawer && <button onClick={() => setDrawer(false)} aria-label="Close navigation overlay" className="fixed inset-0 z-20 bg-slate-950/30 lg:hidden" />}
       <aside id="workspace-navigation" aria-label="Workspace navigation" className={`${drawer ? 'fixed inset-y-0 left-0 z-30 flex' : 'hidden'} w-72 shrink-0 flex-col border-r border-slate-200 bg-[#f3f8f6] p-5 lg:sticky lg:top-0 lg:flex lg:h-dvh`}>
-        <div className="flex items-center justify-between"><Link href="/" aria-label="WhatsMedi home" className={focusRing}><Image src="/brand/whatsmedi-founder-logo.jpeg" alt="WhatsMedi — Healthcare on WhatsApp" width={1600} height={544} className="h-auto w-44 object-contain" priority /></Link><button onClick={() => setDrawer(false)} aria-label="Close navigation" className={`rounded-lg p-2 lg:hidden ${focusRing}`}><X size={20}/></button></div>
+        <div className="flex items-center justify-between"><Link href="/" aria-label="WhatsMedi home" className={focusRing}><Image src={WHATSMEDI_BRAND_ASSETS.websiteLight} alt="WhatsMedi — Healthcare on WhatsApp" width={1380} height={893} className="h-auto w-44 object-contain" priority /></Link><button onClick={() => setDrawer(false)} aria-label="Close navigation" className={`rounded-lg p-2 lg:hidden ${focusRing}`}><X size={20}/></button></div>
         <p className="mt-7 text-xs font-semibold uppercase tracking-widest text-slate-500">Your healthcare companion</p>
         <nav aria-label="Health workspace" className="mt-3 grid gap-1">{areas.map(({ name, icon: Icon }) => <button key={name} onClick={() => { setView(name); setDrawer(false); }} aria-current={view === name ? 'page' : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${view === name ? 'bg-white font-semibold text-teal-800 shadow-sm' : 'text-slate-600 hover:bg-white/70'} ${focusRing}`}><Icon size={18} aria-hidden="true"/>{name}{planned[name] && <span className="ml-auto text-[10px] text-slate-500">Planned</span>}</button>)}</nav>
         <div className="mt-7 flex items-center justify-between"><h2 className="text-xs font-semibold uppercase tracking-widest text-slate-500">Conversations</h2><button onClick={newChat} disabled={!connected || busy || !consent} aria-label="New synthetic conversation" className={`rounded-lg p-2 disabled:opacity-40 ${focusRing}`}><Plus size={18}/></button></div>

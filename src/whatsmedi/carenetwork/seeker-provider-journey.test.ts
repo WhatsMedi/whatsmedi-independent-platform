@@ -108,8 +108,8 @@ beforeAll(async () => {
 afterAll(async () => fixture?.close());
 
 describe('J1 seeker-provider composition', () => {
-  it('executes one shared submission path for all fourteen provider categories', async () => {
-    expect(PROVIDER_TYPES).toHaveLength(14);
+  it('executes one shared submission path for all canonical provider categories', async () => {
+    expect(PROVIDER_TYPES).toHaveLength(17);
     for (const category of PROVIDER_TYPES) {
       const { journey, careNetwork } = createJourney();
       const submitted = await journey.submit(seeker, request(category));

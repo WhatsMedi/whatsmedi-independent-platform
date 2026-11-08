@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { PUBLIC_NAVIGATION as groups, type PublicNavigationItem as Item } from './navigation-registry';
+import { WHATSMEDI_BRAND_ASSETS } from './brand-assets';
 const renderNavigationItem = (item: Item, close: () => void) =>
   item.sectionHeading ? (
     <p
@@ -50,12 +51,12 @@ export function PublicHeader() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label="WhatsMedi home" className="shrink-0">
           <Image
-            src="/brand/whatsmedi-founder-logo.jpeg"
+            src={WHATSMEDI_BRAND_ASSETS.master}
             alt="WhatsMedi — Healthcare on WhatsApp"
-            width={1600}
-            height={544}
+            width={1380}
+            height={893}
             priority
-            className="h-11 w-auto object-contain"
+            className="h-auto w-[74px] object-contain sm:w-[87px]"
           />
         </Link>
         <nav

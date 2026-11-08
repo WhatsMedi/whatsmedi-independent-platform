@@ -19,5 +19,6 @@ describe('AI cost calculation', () => {
   it('exposes configured pricing models', () => {
     expect(supportedPricingModels()).toContain('gpt-5.6')
     expect(supportedPricingModels()).toContain('gemini-2.5-flash')
+    expect(supportedPricingModels()).toContain('claude-3-5-sonnet-latest')
   })
 })
