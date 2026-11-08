@@ -1,0 +1,10 @@
+{
+  "pr": 7,
+  "testedSourceCommit": "1777f2c48868105c64f5c7ecf7d0c6b5b1b29eb8",
+  "workflowRun": 42470698332,
+  "attempts": 2,
+  "result": "BLOCKED: setup-cli failed downloading Bun 1.3.10 (HTTP 504) on both attempts",
+  "cleanMigrationReplay": "NOT EXECUTED",
+  "canonicalBranchMerge": "NOT PERFORMED",
+  "productionDeployment": "NOT PERFORMED"
+}

@@ -33,3 +33,6 @@ Status: PARTIAL. This source consolidation is not a production release or a clai
 - No Vercel deployment or alias change performed. Production deployment remains a separate approval after review and outstanding checks.
 
 Final broad result: **2,188 total; 2,154 passed; 11 failed; 23 skipped**. All remaining failing suites/individual assertions were reproduced on the unchanged baseline. See validation.json. Production release remains BLOCKED.
+
+## GitHub merge-check outcome
+The clean-database check failed twice before schema execution: supabase/setup-cli@v3 could not download Bun 1.3.10 (HTTP 504). Retrying the failed job did not resolve it. No migration replay or schema verification ran. PR #7 is retained as a draft; the canonical branch has NOT been merged and no deployment has occurred. Resolve this infrastructure failure and outstanding baseline assertions before release acceptance. See ci-status.json.
