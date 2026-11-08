@@ -36,7 +36,9 @@ describe('frozen public provider navigation', () => {
   it('uses the canonical list in shared navigation consumers', () => {
     const header = readFileSync(resolve(process.cwd(), 'src/whatsmedi/website/public-header.tsx'), 'utf8');
     const footer = readFileSync(resolve(process.cwd(), 'src/whatsmedi/website/public-footer.tsx'), 'utf8');
-    expect(header).toContain('...PROVIDER_JOURNEYS.map');
+    const registry = readFileSync(resolve(process.cwd(), 'src/whatsmedi/website/navigation-registry.ts'), 'utf8');
+    expect(header).toContain('PUBLIC_NAVIGATION as groups');
+    expect(registry).toContain('...PROVIDER_JOURNEYS.map');
     expect(footer).toContain('PROVIDER_JOURNEYS.map');
     expect(header).not.toContain("{ label: 'Optical'");
     expect(footer).not.toContain('dentalOpticalSpecialtyRoute');

@@ -25,7 +25,8 @@ export const metadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: [{ url: "/icon" }],
+    icon: [{ url: "/brand/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" }],
+    shortcut: "/brand/favicon/favicon-32x32.png",
   },
   formatDetection: {
     email: false,

@@ -62,7 +62,11 @@
     ".next-gate1-api-73619f9e9c3f458cb72c5c52b0d1afc5/types/**/*.ts",
     ".next-gate1-api-73619f9e9c3f458cb72c5c52b0d1afc5/dev/types/**/*.ts",
     ".next-healthmap-20261105/types/**/*.ts",
-    ".next-healthmap-20261105/dev/types/**/*.ts"
+    ".next-healthmap-20261105/dev/types/**/*.ts",
+    ".next-ia-20261107-190734/types/**/*.ts",
+    ".next-ia-20261107-190734/dev/types/**/*.ts",
+    ".next-ui-20261107-192608/types/**/*.ts",
+    ".next-ui-20261107-192608/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

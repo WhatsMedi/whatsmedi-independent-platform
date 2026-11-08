@@ -2,81 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import {
-  AI_PLATFORM_DEVELOPER_SECTIONS,
-  HEALTHCARE_SOLUTIONS,
-  PROVIDER_JOURNEYS,
-} from './public-catalog';
-type Item = { label: string; href: string; sectionHeading?: boolean };
-const groups: { label: string; items: Item[] }[] = [
-  {
-    label: 'Products',
-    items: [
-      { label: 'Products overview', href: '/products' },
-      { label: 'WhatsMedi Health™', href: '/products/whatsmedi-health' },
-      {
-        label: 'WhatsMedi Clinical Copilot™',
-        href: '/products/clinical-copilot',
-      },
-      { label: 'WhatsMedi One™', href: '/products/whatsmedi-one' },
-      {
-        label: 'WhatsMedi Healthcare AI Platform™',
-        href: '/products/healthcare-ai-platform',
-      },
-      {
-        label: 'Powered by MedCareGPT™ — shared intelligence',
-        href: '/products/medcaregpt',
-      },
-    ],
-  },
-  {
-    label: 'Seekers',
-    items: [
-      { label: 'For seekers', href: '/seekers' },
-      { label: 'Ask a Health Question', href: '/seekers/ask-health-question' },
-      { label: 'Understand a Symptom', href: '/seekers/understand-symptom' },
-      {
-        label: 'Understand a Medical Report',
-        href: '/seekers/understand-medical-report',
-      },
-      { label: 'Take a Health Check', href: '/seekers/health-check' },
-      { label: 'Build Healthier Habits', href: '/seekers/healthier-habits' },
-      { label: 'Manage Family Health', href: '/seekers/family-health' },
-      { label: 'Find and Navigate Care', href: '/seekers/find-care' },
-      { label: 'Follow Up and Stay Connected', href: '/seekers/follow-up' },
-    ],
-  },
-  {
-    label: 'Providers',
-    items: [
-      { label: 'For providers', href: '/providers' },
-      ...PROVIDER_JOURNEYS.map(([, label, href]) => ({ label, href })),
-    ],
-  },
-  {
-    label: 'Solutions',
-    items: [
-      { label: 'All Healthcare Solutions', href: '/solutions' },
-      ...HEALTHCARE_SOLUTIONS.map((solution) => ({
-        label: solution.title,
-        href: solution.href,
-      })),
-    ],
-  },
-  {
-    label: 'Explore',
-    items: [
-      { label: 'AI Platform & Developers', href: '/ai-platform' },
-      ...AI_PLATFORM_DEVELOPER_SECTIONS.flatMap((section) => [
-        { label: section.label, href: '#', sectionHeading: true },
-        ...section.links,
-      ]),
-      { label: 'Resources & Learning', href: '/resources' },
-      { label: 'Trust, Safety & Privacy', href: '/trust' },
-      { label: 'Company', href: '/about' },
-    ],
-  },
-];
+import { PUBLIC_NAVIGATION as groups, type PublicNavigationItem as Item } from './navigation-registry';
 const renderNavigationItem = (item: Item, close: () => void) =>
   item.sectionHeading ? (
     <p
@@ -177,10 +103,10 @@ export function PublicHeader() {
             Log in
           </Link>
           <Link
-            href="/signup"
+            href="/whatsmedi-ai"
             className="hidden rounded-lg bg-slate-950 px-3 py-2 text-sm font-medium text-white sm:inline"
           >
-            Early Access
+            Ask WhatsMedi
           </Link>
           <button
             onClick={() => setMobile(!mobile)}
@@ -226,11 +152,11 @@ export function PublicHeader() {
                 Log in
               </Link>
               <Link
-                href="/signup"
+                href="/whatsmedi-ai"
                 onClick={() => setMobile(false)}
                 className="rounded-lg bg-slate-950 px-3 py-3 text-center text-sm text-white"
               >
-                Early Access
+                Ask WhatsMedi
               </Link>
             </div>
           </div>

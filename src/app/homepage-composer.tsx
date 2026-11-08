@@ -3,7 +3,7 @@
 import { ChangeEvent, FormEvent, KeyboardEvent, MouseEvent, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Mic, MicOff } from 'lucide-react'
+import { ArrowUp, Mic, MicOff } from 'lucide-react'
 import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff'
 import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer'
 
@@ -60,11 +60,11 @@ const platformPathway = [
 export function HomepageActions() {
   const [expanded, setExpanded] = useState(false)
 
-  return <div className="relative mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
-    {primaryActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-    <button type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{expanded ? 'Less' : 'More'}</button>
+  return <div className="relative mt-5 flex flex-wrap justify-center gap-1.5" aria-label="WhatsMedi starting points">
+    {primaryActions.map(([label, href]) => <Link key={label} href={href} className="whitespace-nowrap rounded-full border border-slate-200/90 bg-white/80 px-3 py-1.5 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
+    <button type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="whitespace-nowrap rounded-full border border-slate-200/90 bg-white/80 px-3 py-1.5 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{expanded ? 'Less' : 'More'}</button>
     {expanded && <div id="homepage-more-actions" className="contents">
-      {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
+      {additionalActions.map(([label, href]) => <Link key={label} href={href} className="whitespace-nowrap rounded-full border border-slate-200/90 bg-white/80 px-3 py-1.5 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     </div>}
     <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
     <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
@@ -260,6 +260,7 @@ export function HomepageComposer() {
       <input ref={attachmentInput} type="file" accept="image/*,.pdf,.doc,.docx,.txt" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) setSelectedAttachment({ name: file.name, size: file.size, type: file.type }); setAttachmentDetailsOpen(true) }} />
       <label htmlFor="homepage-workspace-prompt" className="sr-only">Describe what you would like to explore in the private workspace</label>
       <textarea ref={textarea} id="homepage-workspace-prompt" name="prompt" rows={1} value={draft} aria-invalid={feedback ? 'true' : 'false'} aria-describedby={feedback ? 'homepage-workspace-feedback' : undefined} onChange={onChange} onKeyDown={onKeyDown} className="block min-h-8 min-w-0 flex-1 resize-none border-0 bg-transparent px-0 py-1 text-base leading-6 text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0 max-[359px]:text-sm sm:text-xl" placeholder={promptExamples[promptExampleIndex]} />
+      <button type="submit" aria-label="Continue securely on web" title="Continue securely on web" disabled={isSubmitting} className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-100 bg-slate-50 text-slate-700 transition hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 disabled:cursor-wait disabled:opacity-60 max-[359px]:size-9 sm:size-12"><ArrowUp aria-hidden="true" size={21} /></button>
       <button type="button" aria-pressed={dictationState === 'listening'} aria-expanded={dictationDetailsOpen} aria-controls="dictation-details" aria-label={dictationState === 'listening' ? 'Stop dictation' : 'Start microphone dictation'} title={dictationState === 'listening' ? 'Stop dictation' : 'Start dictation'} onClick={handleDictationClick} className={`grid size-10 shrink-0 place-items-center rounded-full border border-slate-100 ${dictationState === 'listening' ? 'bg-teal-50 text-teal-700 ring-2 ring-teal-600' : 'bg-slate-50 text-slate-500'} hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600 max-[359px]:size-9 sm:size-12`}>{dictationState === 'unsupported' || dictationState === 'denied' ? <MicOff aria-hidden="true" size={21} /> : <Mic aria-hidden="true" size={21} />}</button>
       <a href={whatsappDestination} target="_blank" rel="noreferrer" onClick={handleWhatsAppContinue} aria-label="Connect with WhatsMedi on WhatsApp" title="Connect with WhatsMedi on WhatsApp" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#25D366] transition hover:bg-[#1da851] focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 max-[359px]:size-10 sm:size-14"><Image src="/brand/whatsapp-symbol-white.svg" alt="" width={22} height={22} aria-hidden="true" />{isSubmitting && <span className="sr-only">Continuing to workspace</span>}</a>
     </form>

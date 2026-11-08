@@ -22,4 +22,24 @@ describe('seeker continuity derivation', () => {
     expect(result.next).toEqual([])
     expect(result.later).toEqual([])
   })
+
+  it('orders competing actionable items deterministically and deduplicates the same source', () => {
+    const result = deriveSeekerContinuity('person-1', [
+      { ...base, id: 'follow-up-1', kind: 'follow_up', sourceType: 'FOLLOW_UP', sourceId: 'f1', priority: 80, bucket: 'now' },
+      { ...base, id: 'provider-1', kind: 'provider', sourceType: 'PROVIDER_DECISION', sourceId: 'p1', priority: 60, bucket: 'now' },
+      { ...base, id: 'provider-duplicate', kind: 'provider', sourceType: 'PROVIDER_DECISION', sourceId: 'p1', priority: 10, bucket: 'now' },
+      { ...base, id: 'journey-1', kind: 'journey', sourceType: 'SERVICE_REQUEST', sourceId: 'j1', priority: 50, bucket: 'next' },
+    ])
+    expect(result.now.map((item) => item.id)).toEqual(['follow-up-1', 'provider-1'])
+    expect(result.next.map((item) => item.id)).toEqual(['journey-1'])
+  })
+
+  it('keeps completed outcomes later than pending work', () => {
+    const result = deriveSeekerContinuity('person-1', [
+      { ...base, id: 'completed', kind: 'outcome', sourceType: 'OUTCOME', sourceId: 'o1', priority: 10, actionable: false, bucket: 'later' },
+      { ...base, id: 'pending', kind: 'journey', sourceType: 'SERVICE_REQUEST', sourceId: 'j1', priority: 90, bucket: 'now' },
+    ])
+    expect(result.now.map((item) => item.id)).toEqual(['pending'])
+    expect(result.later.map((item) => item.id)).toEqual(['completed'])
+  })
 })
