@@ -29,7 +29,7 @@ describe('WhatsMedi brand lock', () => {
     ]
     const source = sourceRoots.flatMap((root) => {
       const entries = readdirSync(root, { recursive: true, encoding: 'utf8' }) as string[]
-      return entries.filter((entry) => /\.(tsx?|jsx?)$/.test(entry)).map((entry) => readFileSync(path.join(root, entry), 'utf8'))
+      return entries.filter((entry) => /\.(tsx?|jsx?)$/.test(entry) && !/\.test\.[tj]sx?$/.test(entry)).map((entry) => readFileSync(path.join(root, entry), 'utf8'))
     }).join('\n')
     expect(source).not.toContain('/brand/whatsmedi-founder-logo.jpeg')
     expect(source).toContain('WHATSMEDI_BRAND_ASSETS.websiteLight')

@@ -56,7 +56,7 @@ export function PublicHeader() {
             width={1380}
             height={893}
             priority
-            className="h-auto w-[74px] object-contain sm:w-[87px]"
+            className="h-auto max-h-[3.5rem] w-[74px] object-contain sm:w-[87px]"
           />
         </Link>
         <nav
