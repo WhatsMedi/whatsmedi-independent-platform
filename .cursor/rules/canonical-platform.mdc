@@ -1,0 +1,20 @@
+---
+description: Enforce the single canonical WhatsMedi platform, deployment target, and evidence-based consolidation workflow.
+alwaysApply: true
+---
+
+# Canonical WhatsMedi Platform
+
+The sole canonical public-platform target is the Vercel project and URL:
+
+`https://whatsmedi-independent-platform-drsmhealth-2137.vercel.app/`
+
+All work from 16 September 2026 onward, and all future WhatsMedi work, must be accounted for against this platform.
+
+- Do not create a competing website, duplicate public product, or replace the canonical tree with a historical folder or ZIP.
+- Before implementing a capability, search the canonical project and consolidation inventory for an existing implementation, migration, contract, test, or route.
+- Preserve unique historical value by recording a disposition: `active_canonical`, `merged`, `supporting`, `superseded`, `deferred`, or `blocked`.
+- Merge the smallest verified capability into the existing canonical implementation. Never blindly overwrite source trees, migrations, authentication, routing, or deployment configuration.
+- Public claims must be truthful: only state that a healthcare, AI, provider, pharmacy, payment, delivery, or WhatsApp action is live when its current end-to-end evidence exists.
+- Keep unverified capabilities clearly labelled as Early Access, preview, or future scope. Never expose credentials, patient data, or private workspaces to indexing.
+- Treat the canonical Git branch and an immutable reviewed release candidate as the only deployable sources. Validate build, routes, registration/authentication behavior, security boundaries, and production-domain behavior before promotion.
