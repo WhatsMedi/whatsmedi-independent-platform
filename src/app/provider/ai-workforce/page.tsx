@@ -1,4 +1,4 @@
-﻿import Link from "next/link"
+import Link from "next/link"
 import { whatsMediAgentWorkforce } from "@/whatsmedi/agent-runtime/agents/workforce"
 
 export default function AiWorkforcePage() {
@@ -15,7 +15,7 @@ export default function AiWorkforcePage() {
           </p>
           <h1 className="mt-2 text-3xl font-semibold">AI Workforce</h1>
           <p className="mt-2 max-w-2xl text-slate-600">
-            Healthcare agents available to the Provider Portal.
+            Planned healthcare assistants. Live model execution is not connected in this workspace.
           </p>
         </header>
 
@@ -34,7 +34,7 @@ export default function AiWorkforcePage() {
                 </div>
 
                 <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
-                  Active
+                  Not connected
                 </span>
               </div>
 

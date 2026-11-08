@@ -1,0 +1,106 @@
+[
+  {
+    "name": "WhatsMedi™-To 10000 Journeys(2).pdf",
+    "size": 1773424,
+    "sha256": "b92d8fadac32e2a31654e2ee72df20321edb6b4e75d1c967f69e7d167d3f7eb5",
+    "matches": []
+  },
+  {
+    "name": "WhatsMedi™ Canonical Platform, Product & Operating Architecture(5).pdf",
+    "size": 2975957,
+    "sha256": "58b3762315d035249ac7ee6e787b8e6ff699626f79861b39adaaab6f88b87ccf",
+    "matches": []
+  },
+  {
+    "name": "WhatsMedi_Reconciled_Source_Candidate_20261108 (1)(1).zip",
+    "size": 17464969,
+    "sha256": "2e24c918673c22f96a66c080713b93f2ca03a4d157a1a876e3012f048c5b4c3a",
+    "matches": [
+      "WhatsMedi_Reconciled_Source_Candidate_20261108.zip"
+    ]
+  },
+  {
+    "name": "WhatsMedi_Reconciled_Source_Candidate_20261108(2).zip",
+    "size": 15672084,
+    "sha256": "fb8e70a2b3d8466b51534d3cfc70699903c88b7255cc6003de287411bf21bb08",
+    "matches": []
+  },
+  {
+    "name": "WhatsMedi™-To 10000 Journeys (1)(4).pdf",
+    "size": 1895190,
+    "sha256": "fe2d7bca1746c17a48bcc75a738b09c099bf4587a92d9783c0ec661c33b85fde",
+    "matches": []
+  },
+  {
+    "name": "Master Asset Register draft for WhatsMedi(3).pdf",
+    "size": 245027,
+    "sha256": "90d328ecad6c3ee73622f6bde80ffd2377d24eaea22fa78846c8cbf90355a9fe",
+    "matches": []
+  },
+  {
+    "name": "WhatsMedi_Reconciliation_Report_20261108 (2)(1).html",
+    "size": 74832,
+    "sha256": "7afc28228d7ea02cda3e24c6ce33405030e3c5b1f6bbd2f2a0019496c5c325a7",
+    "matches": [
+      "WhatsMedi_Reconciliation_Report_20261108.html"
+    ]
+  },
+  {
+    "name": "whatsmedi-ux-audit-2026-11-08(2).zip",
+    "size": 105244,
+    "sha256": "0b7f20c9d54d0876ccc3cabd23d569d349b3bca0ae50af5afa463a7ca6addee0",
+    "matches": [
+      "recovered/whatsmedi-ux-audit-2026-11-08.zip"
+    ]
+  },
+  {
+    "name": "WhatsMedi™ — Master Product & Engineering Blueprint(8).pdf",
+    "size": 340151,
+    "sha256": "b26cfcd2eeee9f4ada13e2f3b242f71c3aa8a1725725b6195adb9fdae6bbdda2",
+    "matches": []
+  },
+  {
+    "name": "WhatsMedi-Canonical-IA-Step1(2).zip",
+    "size": 31005,
+    "sha256": "dbc57979d5dedee2fe3988f7a52b1e95ea67404af78ab14932f1802bb8fdea6a",
+    "matches": [
+      "recovered/WhatsMedi-Canonical-IA-Step1.zip"
+    ]
+  },
+  {
+    "name": "WhatsMedi_Reconciliation_Report_20261108 (1)(1).html",
+    "size": 50612,
+    "sha256": "cef250d78f7c41a38fea1c4089c5d7860a755744df612ff0c01f925500bca22c",
+    "matches": []
+  },
+  {
+    "name": "WhatsMedi_Reconciliation_Report_20261108(2).html",
+    "size": 50612,
+    "sha256": "cef250d78f7c41a38fea1c4089c5d7860a755744df612ff0c01f925500bca22c",
+    "matches": []
+  },
+  {
+    "name": "WhatsMedi-blueprint-implementation-release(2).json",
+    "size": 31914,
+    "sha256": "a3b045322c3111ccd08590e6e41156990882481474959e61d8291dbc935ef96f",
+    "matches": [
+      "recovered/WhatsMedi-blueprint-implementation-release.json"
+    ]
+  },
+  {
+    "name": "WhatsMedi-IA-PLG-Patch(2).zip",
+    "size": 54133,
+    "sha256": "e5b951c11ff4d930bda3617598707d1ac52b646a36523cf0c3606098094ebb0b",
+    "matches": [
+      "recovered/WhatsMedi-IA-PLG-Patch.zip"
+    ]
+  },
+  {
+    "name": "WhatsMedi-IA-PLG-Patch (1)(1).zip",
+    "size": 54133,
+    "sha256": "e5b951c11ff4d930bda3617598707d1ac52b646a36523cf0c3606098094ebb0b",
+    "matches": [
+      "recovered/WhatsMedi-IA-PLG-Patch.zip"
+    ]
+  }
+]

@@ -29,14 +29,17 @@ export type SeekerContinuitySnapshot = {
   provenance: Array<{ sourceType: ContinuitySource; sourceId?: string; provenance: string }>
 }
 
-const priority = (item: ContinuityInput) => item.priority
-
 export function deriveSeekerContinuity(personId: string, inputs: readonly ContinuityInput[], generatedAt = new Date().toISOString()): SeekerContinuitySnapshot {
-  const items = Array.from(new Map(inputs
-    .filter((item) => item.provenance.trim().length > 0)
-    .map(({ priority: _priority, bucket, ...item }) => ({ ...item, state: bucket ?? (item.actionable ? 'now' : 'later') } as ContinuityItem))
-    .map((item) => [`${item.kind}:${item.sourceId ?? item.id}`, item] as const)).values())
-    .sort((a, b) => (priority(inputs.find((input) => input.id === b.id)!) - priority(inputs.find((input) => input.id === a.id)!)) || a.recordedAt.localeCompare(b.recordedAt))
+  const ordered = inputs.filter((item) => item.provenance.trim().length > 0)
+    .sort((a, b) => b.priority - a.priority || a.recordedAt.localeCompare(b.recordedAt) || a.id.localeCompare(b.id))
+  const seen = new Set<string>()
+  const items: ContinuityItem[] = []
+  for (const { priority: _priority, bucket, ...item } of ordered) {
+    const key = JSON.stringify([item.sourceType, item.kind, item.sourceId ?? item.id])
+    if (seen.has(key)) continue
+    seen.add(key)
+    items.push({ ...item, state: bucket ?? (item.actionable ? 'now' : 'later') })
+  }
   const now = items.filter((item) => item.state === 'now')
   const next = items.filter((item) => item.state === 'next')
   const later = items.filter((item) => item.state === 'later')

@@ -29,6 +29,8 @@ export type OnboardingSession = Readonly<{
   consent?: { necessary: boolean; messaging: boolean; noticeVersion: string };
   roleDetails?: Record<string, string>;
   providerDetails?: ProviderOnboardingDetails;
+  providerDraft?: Partial<Pick<ProviderOnboardingDetails, 'categorySlug' | 'organisationName' | 'workspaceName'>>;
+  editReturnState?: OnboardingState;
   eventIds: readonly string[];
   updatedAt: string;
 }>;
@@ -107,7 +109,7 @@ function providerDetails(input: ProviderOnboardingDetailsInput | undefined): Pro
 }
 
 function outbox(session: OnboardingSession, template: string) {
-  return { eventId: crypto.createHash("sha256").update(`${session.id}:${session.updatedAt}:${template}`).digest("hex"), status: "queued" as const, template };
+  return { eventId: crypto.createHash("sha256").update(`${session.tenantId}:${session.id}:${session.eventIds.at(-1) ?? ''}:${template}`).digest("hex"), status: "queued" as const, template };
 }
 
 function templateFor(role?: StakeholderRole) {
@@ -119,7 +121,7 @@ export function advanceOnboarding(session: OnboardingSession, input: OnboardingI
   if (session.eventIds.includes(input.eventId)) return { session, reply: "This message was already processed.", outbox: outbox(session, "duplicate") };
   if (input.command === "opt_out") {
     const next = { ...session, state: "OPTED_OUT" as const, eventIds: [...session.eventIds, input.eventId], updatedAt: new Date().toISOString() };
-    return { session: next, reply: "You are opted out of WhatsMedi WhatsApp messages. You can restart later through an explicit web or WhatsApp request.", outbox: outbox(next, "opt_out_confirmed") };
+    return { session: next, reply: "You are opted out of WhatsMedi WhatsApp onboarding messages. Reply START if you later decide to restart onboarding.", outbox: outbox(next, "opt_out_confirmed") };
   }
   if (input.command === "decline") {
     const next = { ...session, state: "DECLINED" as const, eventIds: [...session.eventIds, input.eventId], updatedAt: new Date().toISOString() };
@@ -142,7 +144,7 @@ export function advanceOnboarding(session: OnboardingSession, input: OnboardingI
   else if (state === "WELCOME") reply = "What name should we use for your WhatsMedi profile?";
   else if (state === "NAME") { if (!input.name?.trim()) throw new Error("A name is required"); patch.name = input.name.trim().slice(0, 120); reply = "Which language would you prefer for this conversation?"; }
   else if (state === "LANGUAGE") { if (!input.language?.trim()) throw new Error("A language is required"); patch.language = input.language.trim().slice(0, 40); reply = "Which WhatsMedi path fits you: seeker, provider, MediMitra or developer?"; }
-  else if (state === "ROLE") { if (!input.role) throw new Error("Choose a supported stakeholder path"); patch.role = input.role; reply = "Do you consent to necessary onboarding processing and WhatsApp replies?"; }
+  else if (state === "ROLE") { if (!input.role || !['seeker', 'provider', 'medimitra', 'developer'].includes(input.role)) throw new Error("Choose a supported stakeholder path"); patch.role = input.role; reply = "Do you consent to necessary onboarding processing and WhatsApp replies?"; }
   else if (state === "CONSENT") { if (!input.consent?.necessary || !input.consent.noticeVersion) throw new Error("Necessary consent is required"); patch.consent = input.consent; reply = "Tell us the minimum role details needed for your selected path."; }
   else if (state === "ROLE_DETAILS") {
     if (session.role === "provider") {
@@ -156,7 +158,7 @@ export function advanceOnboarding(session: OnboardingSession, input: OnboardingI
       reply = "Please review your details. Reply CONFIRM to record onboarding interest.";
     }
   }
-  else if (state === "REVIEW") { if (input.text?.trim().toLowerCase() !== "confirm") throw new Error("Reply CONFIRM to record onboarding interest"); reply = "Your onboarding interest is recorded. Secure sign-in, private credential handoff and independent review are required before any provider workspace capability is authorized."; }
+  else if (state === "REVIEW") { if (input.text?.trim().toLowerCase() !== "confirm") throw new Error("Reply CONFIRM to record onboarding interest"); reply = session.role === 'provider' ? "Your provider onboarding details are recorded. Secure identity linking, private credential handoff and independent review are required before any provider workspace capability is authorized." : "Your onboarding preferences are recorded. Secure identity linking and purpose-specific consent are required before accessing personal records or carrying out healthcare actions."; }
   else if (state === "ONBOARDING_RECORDED") { reply = "Your identity and role are pending independent verification."; }
   // This is intentionally terminal for sender-driven messages. Only the
   // server-side provider authorization path can make workspace capabilities

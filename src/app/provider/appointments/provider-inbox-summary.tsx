@@ -2,10 +2,10 @@ import type { ProviderInboxItem } from '@/whatsmedi/provider-experience/provider
 import Link from 'next/link'
 
 export function ProviderInboxSummary({ items, partial = false }: { items: ProviderInboxItem[]; partial?: boolean }) {
-  if (partial) return <p role="alert">Some provider sources are unavailable. Retry to refresh the inbox.</p>
-  if (items.length === 0) return <p>No operational work is currently assigned.</p>
+  if (items.length === 0 && !partial) return <p>No operational work is currently assigned.</p>
   return (
     <section aria-label="Unified provider inbox" className="space-y-3">
+      {partial && <p role="status">Some work sources are unavailable. Available assigned work is shown below; this is not a complete workload.</p>}
       {items.map((item) => (
         <article key={item.itemId} className="rounded border p-4">
           <p className="text-sm font-medium">{item.sourceType} · {item.state}</p>

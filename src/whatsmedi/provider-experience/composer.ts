@@ -121,18 +121,22 @@ export function composeDashboard(
           },
         ]
       : [];
-  const navigation: DashboardLink[] = [];
+  const navigation: DashboardLink[] = [{ label: 'Overview', href: '/provider' }];
+  if (active && context.providerId && has('operations:read'))
+    navigation.push({ label: 'Work', href: '/provider/appointments' });
+  if (has('operations:read')) navigation.push({ label: 'HealthMap', href: '/provider/health-map' });
+  if (has('value:read')) navigation.push({ label: 'Value', href: '/provider#value' });
   if (active && context.activatedCapabilities.crm && has('operations:read'))
-    navigation.push({ label: 'CRM inbox', href: '/inbox' });
+    navigation.push({ label: 'Inbox', href: '/inbox' });
   if (active && context.activatedCapabilities.caredesk && has('clinical:read'))
     navigation.push({
-      label: 'Patients and journeys',
+      label: 'Patients',
       href: '/provider/patients',
     });
   if (has('settings:write'))
     navigation.push(
-      { label: 'Clinic services', href: '/provider/services' },
-      { label: 'Account settings', href: '/settings' }
+      { label: 'Services', href: '/provider/services' },
+      { label: 'Settings', href: '/settings' }
     );
   return {
     title: composition.title,

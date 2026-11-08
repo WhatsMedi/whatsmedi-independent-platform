@@ -15,6 +15,8 @@ export const PLG_JOURNEYS = {
 } as const;
 
 export const PUBLIC_UTILITY_LINKS = [
+  { label: "Healthcare on WhatsApp", href: "/whatsapp" },
+  { label: "Site map", href: "/site-map" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Plans & pricing", href: "/pricing" },
   { label: "Help", href: "/help" },

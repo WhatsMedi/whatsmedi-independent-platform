@@ -129,8 +129,20 @@
       "dynamic": false
     },
     {
+      "route": "/api/auth/name",
+      "source": "src/app/api/auth/name/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
       "route": "/api/auth/password-reset",
       "source": "src/app/api/auth/password-reset/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/auth/providers",
+      "source": "src/app/api/auth/providers/route.ts",
       "kind": "handler",
       "dynamic": false
     },
@@ -285,6 +297,12 @@
       "dynamic": false
     },
     {
+      "route": "/api/provider/health-map",
+      "source": "src/app/api/provider/health-map/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
       "route": "/api/provider/inbox",
       "source": "src/app/api/provider/inbox/route.ts",
       "kind": "handler",
@@ -327,6 +345,12 @@
       "dynamic": false
     },
     {
+      "route": "/api/seeker/records",
+      "source": "src/app/api/seeker/records/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
       "route": "/api/seeker/requests/[requestId]",
       "source": "src/app/api/seeker/requests/[requestId]/route.ts",
       "kind": "handler",
@@ -337,6 +361,12 @@
       "source": "src/app/api/seeker/requests/[requestId]/clarification/route.ts",
       "kind": "handler",
       "dynamic": true
+    },
+    {
+      "route": "/api/seeker/setup",
+      "source": "src/app/api/seeker/setup/route.ts",
+      "kind": "handler",
+      "dynamic": false
     },
     {
       "route": "/api/seeker/turn",
@@ -609,6 +639,24 @@
       "dynamic": false
     },
     {
+      "route": "/auth/confirm",
+      "source": "src/app/auth/confirm/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/auth/name",
+      "source": "src/app/auth/name/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/auth/social",
+      "source": "src/app/auth/social/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
       "route": "/automations",
       "source": "src/app/(dashboard)/automations/page.tsx",
       "kind": "page",
@@ -813,6 +861,12 @@
       "dynamic": false
     },
     {
+      "route": "/provider/health-map",
+      "source": "src/app/provider/health-map/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
       "route": "/provider/patients",
       "source": "src/app/provider/patients/page.tsx",
       "kind": "page",
@@ -891,6 +945,12 @@
       "dynamic": false
     },
     {
+      "route": "/site-map",
+      "source": "src/app/site-map/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
       "route": "/sitemap.xml",
       "source": "src/app/sitemap.xml/route.ts",
       "kind": "handler",
@@ -917,6 +977,12 @@
     {
       "route": "/trust",
       "source": "src/app/trust/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/whatsapp",
+      "source": "src/app/whatsapp/page.tsx",
       "kind": "page",
       "dynamic": false
     },

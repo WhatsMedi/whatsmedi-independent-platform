@@ -26,7 +26,7 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionLike
 type SpeechRecognitionWindow = Window & { SpeechRecognition?: SpeechRecognitionConstructor; webkitSpeechRecognition?: SpeechRecognitionConstructor }
 
 const primaryActions = [
-  ['Ask WhatsMedi', '/whatsmedi-ai'],
+  ['Ask WhatsMedi', buildWhatsAppHandoff('general')],
   ['Understand Reports', '/seekers/understand-medical-report'],
   ['For Providers', '/providers'],
   ['MedCareGPT', '/products/medcaregpt'],
@@ -77,7 +77,7 @@ export function HomepageActions() {
 
   return <div className="mt-5 flex flex-wrap justify-center gap-2" aria-label="WhatsMedi starting points">
     {primaryActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
-    <button type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{expanded ? 'Less' : 'More'}</button>
+    <button ref={moreButtonRef} type="button" aria-expanded={expanded} aria-controls="homepage-more-actions" onClick={() => setExpanded((value) => !value)} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{expanded ? 'Less' : 'More'}</button>
     {expanded && <div id="homepage-more-actions" className="contents">
       {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     </div>}

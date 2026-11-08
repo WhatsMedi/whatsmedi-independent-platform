@@ -76,6 +76,8 @@ export const PUBLIC_NAVIGATION: { label: string; items: PublicNavigationItem[] }
       { label: 'Service availability', href: '/status' },
       { label: 'Trust, Safety & Privacy', href: '/trust' },
       { label: 'Company', href: '/about' },
+      { label: 'Healthcare on WhatsApp', href: '/whatsapp' },
+      { label: 'Site map', href: '/site-map' },
     ],
   },
 ];

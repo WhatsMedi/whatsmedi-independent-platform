@@ -42,4 +42,15 @@ describe('seeker continuity derivation', () => {
     expect(result.now.map((item) => item.id)).toEqual(['pending'])
     expect(result.later.map((item) => item.id)).toEqual(['completed'])
   })
+
+  it('is stable across input order and keeps different source systems distinct', () => {
+    const inputs = [
+      { ...base, id: 'b', sourceId: 'shared', priority: 40 },
+      { ...base, id: 'a', sourceId: 'shared', priority: 40 },
+      { ...base, id: 'report', sourceType: 'REPORT' as const, sourceId: 'shared', priority: 20 },
+    ]
+    const first = deriveSeekerContinuity('person-1', inputs, 'fixed')
+    expect(first.now.map(item => item.id)).toEqual(['a', 'report'])
+    expect(deriveSeekerContinuity('person-1', [...inputs].reverse(), 'fixed')).toEqual(first)
+  })
 })

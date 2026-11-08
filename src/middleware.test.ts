@@ -54,6 +54,16 @@ const ROTATED = {
 };
 
 describe("middleware — refreshed auth cookies survive redirects", () => {
+  it.each([
+    ['/login?next=%2Fprovider', '/provider'],
+    ['/login?next=%2Fwhatsmedi-ai%3Fview%3DNext', '/whatsmedi-ai?view=Next'],
+    ['/signup?role=provider', '/provider'],
+    ['/login?next=https%3A%2F%2Fevil.test', '/whatsmedi-ai?view=Today'],
+  ])('preserves safe product intent for a signed-in user: %s', async (path, destination) => {
+    mockUser = {id: 'user-1'};
+    const response = await middleware(new NextRequest(`https://app.test${path}`));
+    expect(response.headers.get('location')).toBe(`https://app.test${destination}`);
+  });
   it("carries the rotated token when redirecting a signed-in user off /login", async () => {
     mockUser = { id: "user-1" };
     refreshedCookies = [ROTATED];
@@ -62,9 +72,9 @@ describe("middleware — refreshed auth cookies survive redirects", () => {
       new NextRequest("https://app.test/login"),
     );
 
-    // Redirect to /dashboard…
+    // Return to the personal WhatsMedi workspace…
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toContain("/dashboard");
+    expect(res.headers.get("location")).toContain("/whatsmedi-ai?view=Today");
     // …and the rotated cookie MUST ride along, otherwise the browser keeps
     // replaying the now-consumed refresh token and the session wedges until
     // the user manually clears cookies.

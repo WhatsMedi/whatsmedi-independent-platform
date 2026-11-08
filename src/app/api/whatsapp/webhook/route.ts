@@ -1,4 +1,4 @@
-﻿import { NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
 import { getMediaUrl } from '@/lib/whatsapp/meta-api'
@@ -21,6 +21,7 @@ import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
 import { IdentityService } from '@/whatsmedi/identity/service'
 import { handleWhatsAppHealthRequest } from '@/whatsmedi/agent-runtime/whatsapp-health-adapter'
 import { handleSignedProviderInbound } from '@/whatsmedi/provider-experience/whatsapp-handoff'
+import { handleSignedOnboarding } from '@/whatsmedi/messaging/signed-onboarding'
 import { handleSignedGate4Inbound } from '@/whatsmedi/medcaregpt/gate4-signed-inbound'
 import { sendMessageToConversation } from '@/lib/whatsapp/send-message'
 import { assertIsolatedTestTarget } from '@/whatsmedi/operations/testing/production-target-guard'
@@ -886,6 +887,15 @@ async function processMessage(
     throw new Error('Durable inbound message receipt failed')
   }
 
+  // Optional conversational intake: process retries too, because an earlier
+  // attempt may have committed the inbound message but not the onboarding state.
+  // Delivery stays queued until an approved transport worker is connected.
+  const onboarding = process.env.WHATSMEDI_WHATSAPP_ONBOARDING === '1' && message.type === 'text'
+    ? await handleSignedOnboarding(supabaseAdmin(), {
+        ...signed, accountId, conversationId: conversation.id, messageId: message.id,
+      })
+    : null
+
   // Replayed delivery: the message already exists, so acknowledge it as a
   // no-op. Returning here is what keeps a retry from double-bumping unread,
   // re-advancing flows, re-firing automations, re-invoking AI handling, and
@@ -907,6 +917,8 @@ async function processMessage(
       contact_id: contactRecord.id,
     })
   }
+
+  if (onboarding?.handled) return
 
   if (message.type === 'text' && /^\/health\s+(workflow|supply)\.appointment(?:\s|$)/i.test(contentText?.trim() ?? '')) {
     try {

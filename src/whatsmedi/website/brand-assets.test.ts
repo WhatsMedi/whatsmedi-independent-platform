@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
+import Icon from '@/app/icon'
 import { WHATSMEDI_BRAND_ASSETS } from './brand-assets'
 
 describe('WhatsMedi brand lock', () => {
@@ -15,10 +16,14 @@ describe('WhatsMedi brand lock', () => {
     }
   })
 
-  it('does not retain the former generated purple icon implementation', () => {
+  it('serves the approved icon derivative verbatim without generating a replacement', async () => {
     const iconSource = readFileSync(path.join(process.cwd(), 'src', 'app', 'icon.tsx'), 'utf8')
     expect(iconSource).not.toContain('#7c3aed')
-    expect(iconSource).toContain("whatsmedi-symbol-square-transparent-512.png")
+    expect(iconSource).toContain('WHATSMEDI_BRAND_ASSETS.faviconSymbol')
+    expect(iconSource).not.toContain('ImageResponse')
+    const response = await Icon()
+    expect(response.headers.get('Content-Type')).toBe('image/png')
+    expect(Buffer.from(await response.arrayBuffer())).toEqual(readFileSync(path.join(process.cwd(), 'public', WHATSMEDI_BRAND_ASSETS.faviconSymbol)))
   })
 
   it('rejects the obsolete green-only master from active logo surfaces', () => {
@@ -29,7 +34,7 @@ describe('WhatsMedi brand lock', () => {
     ]
     const source = sourceRoots.flatMap((root) => {
       const entries = readdirSync(root, { recursive: true, encoding: 'utf8' }) as string[]
-      return entries.filter((entry) => /\.(tsx?|jsx?)$/.test(entry) && !/\.test\.[tj]sx?$/.test(entry)).map((entry) => readFileSync(path.join(root, entry), 'utf8'))
+      return entries.filter((entry) => /\.(tsx?|jsx?)$/.test(entry) && !/\.(test|spec)\./.test(entry)).map((entry) => readFileSync(path.join(root, entry), 'utf8'))
     }).join('\n')
     expect(source).not.toContain('/brand/whatsmedi-founder-logo.jpeg')
     expect(source).toContain('WHATSMEDI_BRAND_ASSETS.websiteLight')

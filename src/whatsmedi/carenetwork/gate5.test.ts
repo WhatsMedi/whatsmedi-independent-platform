@@ -57,7 +57,6 @@ const matches = () => matchSupply(f.db, actor, entry.personId, entry.personId, r
 beforeAll(async () => {
   f = await createOperationalDatabase();
   for (const name of [
-    '20260927090000_whatsmedi_health_os_transactions.sql',
     '20260927110000_whatsmedi_gate4_operational_execution.sql',
     '20261003120000_whatsmedi_gate5_supply.sql',
     '20261101150000_whatsmedi_gate5_account_safe.sql',
@@ -65,6 +64,7 @@ beforeAll(async () => {
     '20261104153000_whatsmedi_provider_request_actions.sql',
     '20261104190000_whatsmedi_gate5_category_service_binding.sql',
     '20261105010000_caregiver_authority.sql',
+    '20261105070000_seeker_person_provisioning_and_selection.sql',
     '20261105020000_whatsmedi_medication_reminders.sql',
     '20261105030000_health_os_engagement_candidates.sql',
     '20261105051000_provider_response_engagement_admissions.sql',

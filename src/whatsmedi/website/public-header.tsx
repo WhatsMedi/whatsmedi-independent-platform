@@ -1,9 +1,10 @@
 'use client';
 import Image from 'next/image';
+import { buildWhatsAppHandoff } from '../messaging/whatsapp-handoff';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { PUBLIC_NAVIGATION as groups, type PublicNavigationItem as Item } from './navigation-registry';
 import { WHATSMEDI_BRAND_ASSETS } from './brand-assets';
+import { PUBLIC_NAVIGATION as groups, type PublicNavigationItem as Item } from './navigation-registry';
 const renderNavigationItem = (item: Item, close: () => void) =>
   item.sectionHeading ? (
     <p
@@ -32,8 +33,10 @@ export function PublicHeader() {
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        const trigger = root.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]');
         setOpen(null);
         setMobile(false);
+        trigger?.focus();
       }
     };
     document.addEventListener('mousedown', outside);
@@ -46,17 +49,20 @@ export function PublicHeader() {
   return (
     <header
       ref={root}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(null);
+      }}
       className="relative z-20 border-b border-slate-100 bg-white"
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label="WhatsMedi home" className="shrink-0">
           <Image
-            src={WHATSMEDI_BRAND_ASSETS.master}
+            src={WHATSMEDI_BRAND_ASSETS.websiteLight}
             alt="WhatsMedi — Healthcare on WhatsApp"
             width={1380}
             height={893}
             priority
-            className="h-auto max-h-[3.5rem] w-[74px] object-contain sm:w-[87px]"
+            className="h-12 w-[74px] max-h-[3.5rem] object-contain sm:h-14 sm:w-[87px]"
           />
         </Link>
         <nav
@@ -67,7 +73,7 @@ export function PublicHeader() {
             <div key={group.label}>
               <button
                 aria-expanded={open === group.label}
-                aria-haspopup="true"
+                aria-controls={`public-nav-${group.label.toLowerCase()}`}
                 onClick={() =>
                   setOpen(open === group.label ? null : group.label)
                 }
@@ -76,7 +82,7 @@ export function PublicHeader() {
                 {group.label}
               </button>
               {open === group.label && (
-                <div className="absolute top-[4.75rem] left-1/2 w-[min(42rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+                <div id={`public-nav-${group.label.toLowerCase()}`} className="absolute top-[4.75rem] left-1/2 max-h-[calc(100dvh-6rem)] w-[min(42rem,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
                   <p className="text-xs font-semibold tracking-wide text-teal-700 uppercase">
                     {group.label}
                   </p>
@@ -104,7 +110,7 @@ export function PublicHeader() {
             Log in
           </Link>
           <Link
-            href="/whatsmedi-ai"
+            href={buildWhatsAppHandoff('general')}
             className="hidden rounded-lg bg-slate-950 px-3 py-2 text-sm font-medium text-white sm:inline"
           >
             Ask WhatsMedi
@@ -153,7 +159,7 @@ export function PublicHeader() {
                 Log in
               </Link>
               <Link
-                href="/whatsmedi-ai"
+                href={buildWhatsAppHandoff('general')}
                 onClick={() => setMobile(false)}
                 className="rounded-lg bg-slate-950 px-3 py-3 text-center text-sm text-white"
               >

@@ -1,0 +1,366 @@
+{
+  "project": "kcwfjvyjpypysxqznqnc",
+  "scope": "Migration statements only; no user/patient data exported. SQL is serialized from applied schema_migrations statements.",
+  "records": [
+    {
+      "version": "20261106061327",
+      "name": "merge_main_unique_capabilities_into_preview",
+      "sha256": "1c643593e9086a7e8f9db4d3be4127d2c48ab360a3fea8bcece529d904217cfe",
+      "source": "docs/database-history/preview-synthetic/20261106061327_merge_main_unique_capabilities_into_preview.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106065929",
+      "name": "harden_pharmacy_preview_server_boundary",
+      "sha256": "f73af68a27d6bf6c7c2d0b1a26d4cdaccb1225a9ec9be1de030037001fa5abf4",
+      "source": "docs/database-history/preview-synthetic/20261106065929_harden_pharmacy_preview_server_boundary.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261106065929_harden_pharmacy_preview_server_boundary.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106070438",
+      "name": "activate_pharmacy_bridge_core",
+      "sha256": "d18d90635026f371ddff86efe22abdf3d6a2028b887f3d12d89cc75d7f83d812",
+      "source": "docs/database-history/preview-synthetic/20261106070438_activate_pharmacy_bridge_core.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106070614",
+      "name": "harden_pharmacy_bridge_direct_access",
+      "sha256": "ebc274d218acb54c655a4d607ae0a1c3daeccd10ae12c52fcb8ff84578a18649",
+      "source": "docs/database-history/preview-synthetic/20261106070614_harden_pharmacy_bridge_direct_access.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106071703",
+      "name": "add_pharmacy_native_principal_resolver",
+      "sha256": "72d201224a8a91a9faf103e527a9e9ca2bf0763442fa410bf03865417912682b",
+      "source": "docs/database-history/preview-synthetic/20261106071703_add_pharmacy_native_principal_resolver.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106072301",
+      "name": "complete_pharmacy_post_order_spine",
+      "sha256": "1ee9cdc3b22ac28cbfbd60982e8d961028c69012ea035c403c0bd846bda41347",
+      "source": "docs/database-history/preview-synthetic/20261106072301_complete_pharmacy_post_order_spine.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106072336",
+      "name": "fix_pharmacy_fulfilment_initial_stage",
+      "sha256": "2360c04b478612abca47a4a82134df226562732f5f5a59cf450acce84cc715d6",
+      "source": "docs/database-history/preview-synthetic/20261106072336_fix_pharmacy_fulfilment_initial_stage.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106072438",
+      "name": "reconcile_wm_bridge_bindings_runtime_contract",
+      "sha256": "eb28b369b284cb9ae84e6b834a772e123d0b94a0af576636e57efd97d0c40fb7",
+      "source": "docs/database-history/preview-synthetic/20261106072438_reconcile_wm_bridge_bindings_runtime_contract.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261106072351_reconcile_wm_bridge_bindings_runtime_contract.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106072751",
+      "name": "project_pharmacy_completion_into_crm_value_outcome",
+      "sha256": "bf3e0f12232b4423b7762f5df90cf88f1e1d273729ff3248b22e28bc01431279",
+      "source": "docs/database-history/preview-synthetic/20261106072751_project_pharmacy_completion_into_crm_value_outcome.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106073557",
+      "name": "harden_pharmacy_prescription_grants",
+      "sha256": "42029f37c95ec75409c072ed5e2c12454d4437fea6fdcf06b9423d69ae1dd6de",
+      "source": "docs/database-history/preview-synthetic/20261106073557_harden_pharmacy_prescription_grants.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106074256",
+      "name": "harden_pharmacy_document_attachment_ownership",
+      "sha256": "70af4b695fbd2b9a8144824d35263363268789efd70c27d9d9242bd4ffe752f3",
+      "source": "docs/database-history/preview-synthetic/20261106074256_harden_pharmacy_document_attachment_ownership.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106083009",
+      "name": "add_pharmacy_customer_request_readback",
+      "sha256": "6add48fffdf920716a32292d0c1e32fb9f6bced26c1cbd10bddb75296db8bce7",
+      "source": "docs/database-history/preview-synthetic/20261106083009_add_pharmacy_customer_request_readback.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106100416",
+      "name": "restrict_pharmacy_prescription_attachment_states",
+      "sha256": "8d57e1c8fd0b0985e4316d7b1a55b34a88c825d3e5a3816cf67f3abffaf3cc88",
+      "source": "docs/database-history/preview-synthetic/20261106100416_restrict_pharmacy_prescription_attachment_states.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106102010",
+      "name": "harden_pharmacy_provider_inbox_scope",
+      "sha256": "15d5530c707d6128be8e00e7a56bad5bc01ce9c622da8c1c791d9217818f73f4",
+      "source": "docs/database-history/preview-synthetic/20261106102010_harden_pharmacy_provider_inbox_scope.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106104639",
+      "name": "add_pharmacy_publication_gate",
+      "sha256": "18254645bccca02d650590e2472d8e1d9a79c46f22ab130ae839365ac54dfaa9",
+      "source": "docs/database-history/preview-synthetic/20261106104639_add_pharmacy_publication_gate.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106110237",
+      "name": "harden_pharmacy_provider_write_scope",
+      "sha256": "a5b5b6740e8fa658a921ea4bd552a9203f55fe39f1452fe6720edb3e4ca33875",
+      "source": "docs/database-history/preview-synthetic/20261106110237_harden_pharmacy_provider_write_scope.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106110406",
+      "name": "harden_pharmacy_provider_write_execute_grants",
+      "sha256": "69b7a364ea9d6f0c97d2d7991f2ca7ca3695fd7da14d15798560b56950f0c970",
+      "source": "docs/database-history/preview-synthetic/20261106110406_harden_pharmacy_provider_write_execute_grants.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106110650",
+      "name": "fix_pharmacy_binding_read_scope",
+      "sha256": "719ca3b4f0583ca2f2fb04f544718086f6bc77171b4b4a9722dc753937b2b879",
+      "source": "docs/database-history/preview-synthetic/20261106110650_fix_pharmacy_binding_read_scope.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106110733",
+      "name": "fix_pharmacy_binding_read_helper",
+      "sha256": "d583e9c4b0cf9177de20d1b1c44696bae9096ca668896254763bc472b0cfe0cc",
+      "source": "docs/database-history/preview-synthetic/20261106110733_fix_pharmacy_binding_read_helper.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106122629",
+      "name": "repair_wm_bridge_bindings_composite_key",
+      "sha256": "198e4708717036ebfcd31a00d2ffa39f981b728f3f3024aad358b5c5a48c26e6",
+      "source": "docs/database-history/preview-synthetic/20261106122629_repair_wm_bridge_bindings_composite_key.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106122701",
+      "name": "repair_wm_bridge_requests_composite_key",
+      "sha256": "b4dbf61dec5f4d1e7511f48805b0bd6bb70a51562a0bea73734d974ac53f043c",
+      "source": "docs/database-history/preview-synthetic/20261106122701_repair_wm_bridge_requests_composite_key.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106122710",
+      "name": "pharmacy_provider_invitations",
+      "sha256": "751d60896a6761038b779312dca85cc3585dba60821aebc647be5e366f0f1bbf",
+      "source": "docs/database-history/preview-synthetic/20261106122710_pharmacy_provider_invitations.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261106120000_pharmacy_provider_invitations.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261106122720",
+      "name": "pharmacy_marketplace_options_read",
+      "sha256": "c8ad0f2d68a1beb31495d5284c17608a382fcc4cd7d0d31a45e17867bde0fa6a",
+      "source": "docs/database-history/preview-synthetic/20261106122720_pharmacy_marketplace_options_read.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261106121000_pharmacy_marketplace_options_read.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107031804",
+      "name": "pharmacy_orders_read_repeat_provenance",
+      "sha256": "a7cc5699cfbf353a902a9ba9c822720adabec49d76c29ce372058db002ce52ae",
+      "source": "docs/database-history/preview-synthetic/20261107031804_pharmacy_orders_read_repeat_provenance.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261106114000_pharmacy_orders_read_repeat_provenance.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107060301",
+      "name": "20261106113000_pharmacy_orders_read",
+      "sha256": "9e04f997d90f52d3a2107dd5729533ce01acf8076f6557ecf1775995d93cdadd",
+      "source": "docs/database-history/preview-synthetic/20261107060301_20261106113000_pharmacy_orders_read.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261106113000_pharmacy_orders_read.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107060306",
+      "name": "20261106114000_pharmacy_orders_read_repeat_provenance",
+      "sha256": "a7cc5699cfbf353a902a9ba9c822720adabec49d76c29ce372058db002ce52ae",
+      "source": "docs/database-history/preview-synthetic/20261107060306_20261106114000_pharmacy_orders_read_repeat_provenance.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261106114000_pharmacy_orders_read_repeat_provenance.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107061341",
+      "name": "repair_pharmacy_orders_read_bridge_contract",
+      "sha256": "a84ede1f8eec687d280fa5f10535b7e3cc7c723a6fd51e47698b22d9777fea83",
+      "source": "docs/database-history/preview-synthetic/20261107061341_repair_pharmacy_orders_read_bridge_contract.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107064404",
+      "name": "20261107102000_restore_wm_bridge_customer_person",
+      "sha256": "5ecbf0d8a156bb2bae023331083b3b008a4583cdd704688fcb44acd6daa939e1",
+      "source": "docs/database-history/preview-synthetic/20261107064404_20261107102000_restore_wm_bridge_customer_person.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261107102000_restore_wm_bridge_customer_person.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107101352",
+      "name": "marketplace_eligibility_inputs",
+      "sha256": "c9c621cbcd3ce47e77b0e60d945991fc1c6e4fb471c2169f5cbc8680dfd05b3c",
+      "source": "docs/database-history/preview-synthetic/20261107101352_marketplace_eligibility_inputs.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261107170000_marketplace_eligibility_inputs.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107101443",
+      "name": "drop_marketplace_legacy_overload",
+      "sha256": "3cf9d53c565e5f88eb19f2e15e53da5fc562563af9ca0aa3720b1954238f24c8",
+      "source": "docs/database-history/preview-synthetic/20261107101443_drop_marketplace_legacy_overload.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261107171000_drop_marketplace_legacy_overload.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107102417",
+      "name": "seeker_person_provisioning_and_selection",
+      "sha256": "2f4c20f29886f8d03c4a3f8c6094ccfdb1b27237a04fe8a4a217df4e4b106e4c",
+      "source": "docs/database-history/preview-synthetic/20261107102417_seeker_person_provisioning_and_selection.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261105070000_seeker_person_provisioning_and_selection.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107102612",
+      "name": "marketplace_supply_consent_subject_actor",
+      "sha256": "7c9f2716ad51d5411fe83bab374fe99d3bdbd2b6835f9d6d31d7aac693bd392d",
+      "source": "docs/database-history/preview-synthetic/20261107102612_marketplace_supply_consent_subject_actor.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107102643",
+      "name": "marketplace_eligibility_runtime_fixes",
+      "sha256": "ab4c36d23fe3b8147b14baefd0b9fb808ff6cfb2ba895c86f25ace518f84fb2e",
+      "source": "docs/database-history/preview-synthetic/20261107102643_marketplace_eligibility_runtime_fixes.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103159",
+      "name": "provider_rematch_transaction",
+      "sha256": "98422ff0129ec5c3facb047d736114002afb09d489df50f5a131f906ffe7c25d",
+      "source": "docs/database-history/preview-synthetic/20261107103159_provider_rematch_transaction.sql",
+      "relatedMigrationPaths": [
+        "supabase/migrations/20261107180000_provider_rematch_transaction.sql"
+      ],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103249",
+      "name": "provider_assignment_rematch_runtime",
+      "sha256": "3f8384f851981968725be8e526e9ffe80d1d6558d2817e5d66c849d3afda3ef1",
+      "source": "docs/database-history/preview-synthetic/20261107103249_provider_assignment_rematch_runtime.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103309",
+      "name": "marketplace_self_care_coordination_consent",
+      "sha256": "681c05fb0760f7366c88c39b28b71381cb095f8bf08ab2e1b9ea91492a5be394",
+      "source": "docs/database-history/preview-synthetic/20261107103309_marketplace_self_care_coordination_consent.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103325",
+      "name": "marketplace_self_binding_consent_fix",
+      "sha256": "6a4a98c5bf67f7c70f93e7aadda6cf641f2227ebff9741888ebb8bf1fae156d5",
+      "source": "docs/database-history/preview-synthetic/20261107103325_marketplace_self_binding_consent_fix.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103502",
+      "name": "seeker_self_provision_legacy_regrant_fix",
+      "sha256": "b9f5f36bd8c43d07ef35c0b93ca4492dfef1eec5d9d5f9c7ebe759b25a8151f7",
+      "source": "docs/database-history/preview-synthetic/20261107103502_seeker_self_provision_legacy_regrant_fix.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103540",
+      "name": "seeker_self_provision_legacy_provenance_fix",
+      "sha256": "53aba10d94cc68c1cda0ed04fea3eeb6bff50637b5d9f2268ce0fd4222b2fb74",
+      "source": "docs/database-history/preview-synthetic/20261107103540_seeker_self_provision_legacy_provenance_fix.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103612",
+      "name": "gate5_match_provenance_compatibility",
+      "sha256": "cb3c4c2a4a2448e713a1ccd9e22781c5479b5113b08a3621451f1e337218170e",
+      "source": "docs/database-history/preview-synthetic/20261107103612_gate5_match_provenance_compatibility.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103726",
+      "name": "drop_legacy_provider_rematch_overload",
+      "sha256": "9cbdfc5afa878ddc83711cebc3ba0fea5045f14aa65a3270849ad1840617099d",
+      "source": "docs/database-history/preview-synthetic/20261107103726_drop_legacy_provider_rematch_overload.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    },
+    {
+      "version": "20261107103813",
+      "name": "provider_rematch_idempotency_replay_fix",
+      "sha256": "c5673754caf839c7dc5a6a46c5a0ac524526143bca520be8f3be1eaa9a9cab21",
+      "source": "docs/database-history/preview-synthetic/20261107103813_provider_rematch_idempotency_replay_fix.sql",
+      "relatedMigrationPaths": [],
+      "status": "READ_ONLY_HISTORY_REFERENCE"
+    }
+  ]
+}

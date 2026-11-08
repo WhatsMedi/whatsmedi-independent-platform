@@ -6,22 +6,19 @@ const source = readFileSync(resolve(process.cwd(), 'src/app/homepage-composer.ts
 
 describe('homepage composer interactions', () => {
   it('keeps More actions accessible and dismissible', () => {
-    expect(source).toContain('aria-expanded={false}')
-    expect(source).toContain('aria-controls="homepage-more-action"')
+    expect(source).toContain('aria-expanded={expanded}')
+    expect(source).toContain('aria-controls="homepage-more-actions"')
     expect(source).toContain("window.addEventListener('keydown'")
     expect(source).toContain("event.key === 'Escape'")
-    expect(source).toContain("{expanded && <Link id=\"homepage-more-action\"")
-    expect(source).not.toContain("'Less'")
+    expect(source).toContain('{expanded && <div id="homepage-more-actions"')
+    expect(source).toContain("{expanded ? 'Less' : 'More'}")
   })
 
-  it('replaces More inline with the next approved action without a panel', () => {
-    expect(source).not.toContain('DropdownMenuContent')
-    expect(source).not.toContain('homepage-more-actions')
+  it('preserves the current healthcare actions and returns focus on Escape', () => {
+    for (const label of ['Find Care', 'Health Check', 'Family Health', 'Pharmacy Network']) expect(source).toContain(label)
+    expect(source).toContain('ref={moreButtonRef}')
+    expect(source).toContain('moreButtonRef.current?.focus()')
     expect(source).not.toContain('position: fixed')
-    expect(source).not.toContain('absolute')
-    expect(source).toContain("const inlineMoreAction = ['Explore Health Topics', '/explore']")
-    expect(source).toContain('href={inlineMoreAction[1]}')
-    expect(source).toContain('{inlineMoreAction[0]}')
   })
 
   it('exposes only existing healthcare routes from the tools menu', () => {

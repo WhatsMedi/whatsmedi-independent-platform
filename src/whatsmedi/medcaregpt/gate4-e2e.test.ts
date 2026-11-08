@@ -29,7 +29,6 @@ beforeAll(async () => {
   vi.stubEnv('META_APP_SECRET', secret);
   f = await createOperationalDatabase();
   for (const name of [
-    '20260927090000_whatsmedi_health_os_transactions.sql',
     '20260927110000_whatsmedi_gate4_operational_execution.sql',
   ])
     await f.sql().exec(await readFile('supabase/migrations/' + name, 'utf8'));

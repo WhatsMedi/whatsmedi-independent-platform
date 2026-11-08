@@ -35,7 +35,7 @@ export function ProviderDashboard({
             : 'Trial inactive — contact your account owner'}
         </p>
       </header>
-      <nav className="flex flex-wrap gap-3">
+      <nav aria-label="WhatsMedi One workspace" className="flex flex-wrap gap-3">
         {dashboard.navigation.map((item) => (
           <Link
             className="rounded-lg border bg-white px-4 py-3"
@@ -102,7 +102,7 @@ export function ProviderDashboard({
         </div>
       </section>
       {dashboard.valueLedger && (
-        <section className="rounded-2xl border bg-white p-6">
+        <section id="value" className="rounded-2xl border bg-white p-6">
           <div className="flex flex-wrap justify-between gap-3">
             <div>
               <h2 className="text-xl font-semibold">

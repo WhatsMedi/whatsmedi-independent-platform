@@ -1,0 +1,13 @@
+
+> wacrm@0.8.0 test
+> vitest run src/whatsmedi/medcaregpt src/whatsmedi/identity src/whatsmedi/health-context src/whatsmedi/agent-runtime src/whatsmedi/action-engine src/whatsmedi/crm/crm-person-identity-production-e2e.test.ts src/app/api/whatsapp/webhook/route.test.ts
+
+
+ RUN  v4.1.11 C:/Users/pc/WhatsMedi/wacrm
+
+
+ Test Files  42 passed (42)
+      Tests  232 passed (232)
+   Start at  13:41:18
+   Duration  14.53s (transform 2.19s, setup 0ms, import 7.02s, tests 18.63s, environment 8ms)
+

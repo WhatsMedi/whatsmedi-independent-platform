@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "htmlBytes": 228588
+  },
+  {
+    "path": "/login",
+    "status": 200,
+    "htmlBytes": 97387
+  },
+  {
+    "path": "/help",
+    "status": 200,
+    "htmlBytes": 156748
+  },
+  {
+    "path": "/pricing",
+    "status": 200,
+    "htmlBytes": 158750
+  },
+  {
+    "path": "/site-map",
+    "status": 200,
+    "htmlBytes": 195762
+  },
+  {
+    "path": "/whatsapp",
+    "status": 200,
+    "htmlBytes": 162754
+  }
+]

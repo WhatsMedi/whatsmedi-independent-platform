@@ -180,23 +180,21 @@ describe('Gate 1 current local evidence', () => {
     });
   });
 
-  it('ingests the checked-in hosted artifact through the actual evaluator', async () => {
+  it('rejects an incomplete historical bundle even when the checked-in hosted artifact reports success', async () => {
     const gates = await getBuildGates(
       readEvidenceFile,
       new Date('2026-11-04T13:00:00.000Z')
     );
 
+    // Five original logs are recovered by their unchanged hashes. The build
+    // log is still unavailable, so a successful hosted record cannot certify
+    // this incomplete historical package. Never replace its verification pin.
     expect(gates[0]).toMatchObject({
-      state: 'CLOSED',
-      warning: null,
-      acceptance: { proven: 9, total: 9, reported: 9 },
+      state: 'REGRESSION_DETECTED',
+      closureState: 'CLOSED',
+      acceptance: null,
     });
-    expect(gates[0].checks.find((check) => check.label === 'Hosted DB')).toMatchObject({
-      status: 'PASS',
-    });
-    expect(
-      gates[0].checks.find((check) => check.label === 'Live read-back')
-    ).toMatchObject({ status: 'PASS' });
-    expect(gates[1].locked).toBe(false);
+    expect(gates[0].warning).toContain('integrity is UNKNOWN or changed');
+    expect(gates[1].locked).toBe(true);
   });
 });

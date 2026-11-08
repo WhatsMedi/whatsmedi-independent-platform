@@ -5,7 +5,7 @@ import { authorizeAccountAccess, type AccountAuthorization } from '../operations
 import type { HealthContextAuthorization, HealthContextAuthorizationRepository } from '../health-context/authorization';
 import type { HealthContextPurpose } from '../health-context/types';
 import type { PersonId } from '../identity/types';
-import { PROVIDER_TYPES, type ProviderType } from '../provider-experience/provider-type-registry';
+import { PROVIDER_TYPES, PROVIDER_ONBOARDING_CATEGORIES, type ProviderType } from '../provider-experience/provider-type-registry';
 import { ServiceRequestContractEngine, type ProviderEligibility, type ServiceRequest } from './service-request-contract';
 import { HealthContextConsentAuthority, SeekerProviderJourney, type CareNetworkRequestPort, type JourneyProjectionPort, type ProviderTargetResolver } from './seeker-provider-journey';
 import { ProviderReferralJourney, type ReferralSourceResolver, type ReferralTargetResolver } from './provider-referral-journey';
@@ -61,7 +61,8 @@ describe('J3 multi-provider episode composition', () => {
     expect(await x.episode.prepareFollowUp(seeker, x.episodeId, ready.version, true)).toMatchObject({ status: 'prepared', writeHealthOS: false });
   });
   it('keeps provider status projections tenant-scoped and category registry universal', async () => {
-    expect(PROVIDER_TYPES).toHaveLength(14); const x = await begun();
+    expect(PROVIDER_ONBOARDING_CATEGORIES).toHaveLength(14);
+    expect(PROVIDER_TYPES).toEqual(expect.arrayContaining(PROVIDER_ONBOARDING_CATEGORIES.flatMap(item => item.providerType ? [item.providerType] : []))); const x = await begun();
     expect((await x.episode.providerView(doctor, x.episodeId)).requests).toHaveLength(1);
     await expectCode(() => x.episode.providerView(outsider, x.episodeId), 'forbidden');
     expect((await x.episode.seekerView(seeker, x.episodeId)).requests).toHaveLength(1);

@@ -6,41 +6,41 @@ export type ContinuitySourceLoader = (seeker: AuthenticatedSeeker) => Promise<re
 
 type SourceRow = Record<string, unknown>
 const text = (row: SourceRow, key: string) => typeof row[key] === 'string' ? row[key] as string : null
-const optionalRows = async (table: string, seeker: AuthenticatedSeeker, columns: string, statuses?: string[]) => {
+const sourceRows = async (table: string, seeker: AuthenticatedSeeker, columns: string, statuses?: string[], statusColumn = 'status') => {
   let query = supabaseAdmin().from(table).select(columns).eq('account_id', seeker.accountId).eq('person_id', seeker.personId)
-  if (statuses?.length) query = query.in('status', statuses)
+  if (statuses?.length) query = query.in(statusColumn, statuses)
   const result = await query
-  // Older Preview schemas may not have every continuity source yet. Treat that as
-  // unavailable evidence rather than inventing an item or failing the whole read.
-  return result.error ? [] : ((result.data ?? []) as unknown as SourceRow[])
+  if (result.error) throw new Error(`Continuity source unavailable: ${table}`)
+  return (result.data ?? []) as unknown as SourceRow[]
 }
 
 export async function loadActiveJourneySources(seeker: AuthenticatedSeeker): Promise<readonly ContinuityInput[]> {
-  const rows = await optionalRows('whatsmedi_journeys', seeker, 'id,status,title,updated_at,provider_id,metadata', ['pending', 'active', 'in_progress', 'waiting'])
+  const rows = await sourceRows('whatsmedi_journeys', seeker, 'id,state,definition_code,updated_at', ['CREATED', 'INTAKE', 'NEED_IDENTIFIED', 'SERVICE_SELECTED', 'ACTION_PENDING', 'ACTION_COMPLETED', 'ACTION_FAILED', 'FOLLOW_UP_DUE', 'FOLLOW_UP_COMPLETED'], 'state')
   return rows.map((row) => {
-    const status = text(row, 'status') ?? 'pending'
-    const bucket = ['waiting', 'pending'].includes(status) ? 'now' : 'next'
-    return { id: `journey:${String(row.id)}`, kind: 'active_journey', title: text(row, 'title') ?? 'Care journey in progress', summary: status, state: bucket, sourceType: 'SERVICE_REQUEST' as const, sourceId: String(row.id), recordedAt: text(row, 'updated_at') ?? new Date().toISOString(), actionable: bucket === 'now', actionType: bucket === 'now' ? 'continue_journey' : 'review_journey', providerId: text(row, 'provider_id'), journeyId: String(row.id), provenance: 'whatsmedi_journeys', priority: bucket === 'now' ? 90 : 50, bucket: bucket as 'now' | 'next' }
+    const status = text(row, 'state') ?? 'CREATED'
+    // Existing commitments belong in Today; Next is reserved for proposed actions.
+    const bucket = ['ACTION_COMPLETED', 'FOLLOW_UP_COMPLETED'].includes(status) ? 'later' : 'now'
+    return { id: `journey:${String(row.id)}`, kind: 'active_journey', title: text(row, 'definition_code') ?? 'Care journey in progress', summary: status, state: bucket, sourceType: 'SERVICE_REQUEST' as const, sourceId: String(row.id), recordedAt: text(row, 'updated_at') ?? new Date().toISOString(), actionable: bucket === 'now', actionType: bucket === 'now' ? 'continue_journey' : 'review_journey', journeyId: String(row.id), provenance: 'whatsmedi_journeys', priority: bucket === 'now' ? 90 : 50, bucket: bucket as 'now' | 'later' }
   })
 }
 
 export async function loadOutcomeSources(seeker: AuthenticatedSeeker): Promise<readonly ContinuityInput[]> {
-  const rows = await optionalRows('whatsmedi_outcomes', seeker, 'id,outcome_type,result,created_at,journey_id,appointment_id,status', ['completed', 'verified', 'recorded'])
+  const rows = await sourceRows('whatsmedi_outcomes', seeker, 'id,outcome_type,result,created_at,journey_id,appointment_id,status', ['recorded', 'closed'])
   return rows.map((row) => ({ id: `outcome:${String(row.id)}`, kind: 'outcome', title: text(row, 'outcome_type') ?? 'Outcome recorded', summary: text(row, 'result') ?? undefined, sourceType: 'OUTCOME' as const, sourceId: String(row.id), recordedAt: text(row, 'created_at') ?? new Date().toISOString(), actionable: false, journeyId: text(row, 'journey_id'), provenance: 'whatsmedi_outcomes', priority: 10, bucket: 'later' as const }))
 }
 
 export async function loadReportSources(seeker: AuthenticatedSeeker): Promise<readonly ContinuityInput[]> {
-  const rows = await optionalRows('whatsmedi_health_vault_documents', seeker, 'id,document_type,status,created_at,metadata', ['uploaded', 'processing', 'processed', 'review_pending'])
-  return rows.filter((row) => ['report', 'diagnostic_document'].includes(text(row, 'document_type') ?? '')).map((row) => {
-    const status = text(row, 'status') ?? 'uploaded'
-    const pending = ['uploaded', 'processing', 'review_pending'].includes(status)
-    return { id: `report:${String(row.id)}`, kind: 'report', title: pending ? 'Report awaiting review' : 'Report available', summary: status, sourceType: 'REPORT' as const, sourceId: String(row.id), recordedAt: text(row, 'created_at') ?? new Date().toISOString(), actionable: pending, actionType: pending ? 'review_report' : 'view_report', provenance: 'whatsmedi_health_vault_documents', priority: pending ? 75 : 15, bucket: pending ? 'now' as const : 'later' as const }
+  const rows = await sourceRows('whatsmedi_health_documents', seeker, 'id,document_type,title,extraction_status,verification_status,recorded_at')
+  return rows.filter((row) => ['report', 'lab_report', 'diagnostic_report', 'diagnostic_document'].includes(text(row, 'document_type') ?? '')).map((row) => {
+    const status = text(row, 'extraction_status') ?? 'not_processed'
+    const pending = status !== 'completed'
+    return { id: `report:${String(row.id)}`, kind: 'report', title: status === 'failed' ? 'Report processing failed' : pending ? 'Report awaiting processing' : 'Report record available', summary: `${status}; verification: ${text(row, 'verification_status') ?? 'unknown'}`, sourceType: 'REPORT' as const, sourceId: String(row.id), recordedAt: text(row, 'recorded_at') ?? new Date().toISOString(), actionable: pending, actionType: pending ? 'review_report' : 'view_report', provenance: 'whatsmedi_health_documents', priority: pending ? 75 : 15, bucket: pending ? 'now' as const : 'later' as const }
   })
 }
 
 export async function loadProviderRelationshipSources(seeker: AuthenticatedSeeker): Promise<readonly ContinuityInput[]> {
-  const rows = await optionalRows('whatsmedi_appointments', seeker, 'id,provider_id,status,scheduled_at,updated_at', ['pending', 'confirmed', 'completed'])
-  return rows.filter((row) => text(row, 'provider_id')).map((row) => ({ id: `provider:${String(row.provider_id)}`, kind: 'provider_relationship', title: 'Care provider relationship', summary: text(row, 'status') ?? undefined, sourceType: 'PROVIDER_DECISION' as const, sourceId: String(row.id), recordedAt: text(row, 'updated_at') ?? text(row, 'scheduled_at') ?? new Date().toISOString(), actionable: false, providerId: text(row, 'provider_id'), provenance: 'whatsmedi_appointments', priority: 12, bucket: 'later' as const }))
+  const rows = await sourceRows('whatsmedi_appointments', seeker, 'id,provider_id,status,scheduled_at,updated_at', ['pending', 'confirmed', 'completed'])
+  return rows.filter((row) => text(row, 'provider_id')).map((row) => ({ id: `provider:${String(row.id)}`, kind: 'provider_relationship', title: 'Care provider relationship', summary: text(row, 'status') ?? undefined, sourceType: 'PROVIDER_DECISION' as const, sourceId: String(row.id), recordedAt: text(row, 'updated_at') ?? text(row, 'scheduled_at') ?? new Date().toISOString(), actionable: false, providerId: text(row, 'provider_id'), provenance: 'whatsmedi_appointments', priority: 12, bucket: 'later' as const }))
 }
 
 export async function loadSeekerContinuitySources(seeker: AuthenticatedSeeker): Promise<readonly ContinuityInput[]> {

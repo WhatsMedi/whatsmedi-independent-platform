@@ -18,14 +18,15 @@ const migrations = [
 describe('Gate 6 local security proof', () => {
   it('proves sensitive database tables have RLS and deny direct public access', async () => {
     const fixture = await createOperationalDatabase();
-    for (const file of migrations.slice(2)) {
+    for (const file of migrations.slice(3)) {
       const sql = (await readFile(path.join(root, 'supabase/migrations', file), 'utf8'))
         .replace(/^\uFEFF/, '')
         .replace(/^begin;\s*/i, '')
         .replace(/commit;\s*$/i, '');
       await fixture.sql().exec(sql);
     }
-    for (const table of ['whatsmedi_health_ingests', 'whatsmedi_action_executions', 'whatsmedi_supply_slots', 'whatsmedi_provider_requests']) {
+    await fixture.sql().exec(await readFile(path.join(root, 'supabase/migrations/20261106065929_harden_pharmacy_preview_server_boundary.sql'), 'utf8'));
+    for (const table of ['whatsmedi_health_ingests', 'whatsmedi_action_executions', 'whatsmedi_supply_slots', 'whatsmedi_provider_requests', 'whatsmedi_value_events']) {
       const result = await fixture.sql().query<{ rls: boolean; anonSelect: boolean; authWrite: boolean }>(
         `select c.relrowsecurity rls, has_table_privilege('anon','public.${table}','select') "anonSelect", has_table_privilege('authenticated','public.${table}','insert') "authWrite" from pg_class c where c.oid='public.${table}'::regclass`
       );
