@@ -13,10 +13,11 @@ import {
   STORAGE_KEY,
   THEME_IDS,
 } from "@/lib/themes";
+import { WHATSMEDI_BRAND_ASSETS, WHATSMEDI_PAGE_TITLE } from '@/whatsmedi/website/brand-assets';
 
 export const metadata: Metadata = {
   title: {
-    default: "WhatsMedi™ — The Interface of Healthcare",
+    default: WHATSMEDI_PAGE_TITLE,
     template: "%s — WhatsMedi™",
   },
   description: "WhatsMedi connects people and providers through a governed healthcare experience.",
@@ -25,8 +26,11 @@ export const metadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: [{ url: "/icon" }],
+    icon: [{ url: WHATSMEDI_BRAND_ASSETS.favicon, type: 'image/x-icon' }],
+    apple: [{ url: WHATSMEDI_BRAND_ASSETS.appleTouchIcon, type: 'image/png' }],
+    other: [{ rel: 'mask-icon', url: WHATSMEDI_BRAND_ASSETS.symbol }],
   },
+  manifest: WHATSMEDI_BRAND_ASSETS.manifest,
   formatDetection: {
     email: false,
     address: false,

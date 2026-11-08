@@ -47,4 +47,13 @@ describe('AI provider health check', () => {
 
     vi.unstubAllGlobals()
   })
+
+  it('uses Anthropic server-side health headers', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+    const result = await providerHealthCheck('anthropic', 'server-only-test-key')
+    expect(result.healthy).toBe(true)
+    expect(fetchMock).toHaveBeenCalledWith('https://api.anthropic.com/v1/models', expect.objectContaining({ headers: { 'x-api-key': 'server-only-test-key', 'anthropic-version': '2023-06-01' } }))
+    vi.unstubAllGlobals()
+  })
 })

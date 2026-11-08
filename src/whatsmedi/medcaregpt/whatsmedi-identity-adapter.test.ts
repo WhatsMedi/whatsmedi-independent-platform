@@ -2,10 +2,11 @@
 import { MedCareGPTIdentityAdapter } from './whatsmedi-identity-adapter'
 
 describe('MedCareGPTIdentityAdapter', () => {
-  it('delegates WACRM contact identity resolution', async () => {
+  it('delegates independent external-contact identity resolution', async () => {
     const input = {
       accountId: 'account-1',
-      wacrmContactId: 'contact-1',
+      externalContactId: 'contact-1',
+      phone: '+10000000000',
     } as never
 
     const resolved = {
@@ -16,41 +17,41 @@ describe('MedCareGPTIdentityAdapter', () => {
     }
 
     const repository = {
-      resolveFromWacrmContact: vi.fn().mockResolvedValue(resolved),
-      findMappingByWacrmContactId: vi.fn(),
+      resolveFromExternalContact: vi.fn().mockResolvedValue(resolved),
+      findMappingByExternalContactId: vi.fn(),
       findPersonById: vi.fn(),
     }
 
     const adapter = new MedCareGPTIdentityAdapter(repository as never)
 
-    const result = await adapter.resolveFromWacrmContact(input)
+    const result = await adapter.resolveFromExternalContact(input)
 
-    expect(repository.resolveFromWacrmContact)
+    expect(repository.resolveFromExternalContact)
       .toHaveBeenCalledWith(input)
 
     expect(result).toEqual(resolved)
   })
 
-  it('delegates WACRM contact mapping lookup with account and contact IDs', async () => {
+  it('delegates external contact mapping lookup with account and contact IDs', async () => {
     const mapping = {
       personId: 'person-1',
     }
 
     const repository = {
-      resolveFromWacrmContact: vi.fn(),
-      findMappingByWacrmContactId: vi.fn().mockResolvedValue(mapping),
+      resolveFromExternalContact: vi.fn(),
+      findMappingByExternalContactId: vi.fn().mockResolvedValue(mapping),
       findPersonById: vi.fn(),
     }
 
     const adapter = new MedCareGPTIdentityAdapter(repository as never)
 
     const result =
-      await adapter.findMappingByWacrmContactId(
+      await adapter.findMappingByExternalContactId(
         'account-1',
         'contact-1',
       )
 
-    expect(repository.findMappingByWacrmContactId)
+    expect(repository.findMappingByExternalContactId)
       .toHaveBeenCalledWith(
         'account-1',
         'contact-1',
@@ -65,8 +66,8 @@ describe('MedCareGPTIdentityAdapter', () => {
     }
 
     const repository = {
-      resolveFromWacrmContact: vi.fn(),
-      findMappingByWacrmContactId: vi.fn(),
+      resolveFromExternalContact: vi.fn(),
+      findMappingByExternalContactId: vi.fn(),
       findPersonById: vi.fn().mockResolvedValue(person),
     }
 
