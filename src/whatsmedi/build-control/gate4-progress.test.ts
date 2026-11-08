@@ -13,7 +13,8 @@ it('keeps Gate 4 locked when predecessor current certification is incomplete', a
     new Date('2026-11-04T14:00:00+05:30')
   );
   expect(summarizeGates(gates).recordedClosed).toBe(2);
-  expect(gates[0]).toMatchObject({ state: 'IN_PROGRESS' });
+  expect(gates[0]).toMatchObject({ state: 'REGRESSION_DETECTED' });
+  expect(gates[0].warning).toContain('integrity is UNKNOWN or changed');
   expect(gates[3]).toMatchObject({
     state: 'REGRESSION_DETECTED',
     closureState: 'OPEN',

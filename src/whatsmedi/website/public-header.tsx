@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { buildWhatsAppHandoff } from '../messaging/whatsapp-handoff';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { WHATSMEDI_BRAND_ASSETS } from './brand-assets';
@@ -109,7 +110,7 @@ export function PublicHeader() {
             Log in
           </Link>
           <Link
-            href="/whatsmedi-ai"
+            href={buildWhatsAppHandoff('general')}
             className="hidden rounded-lg bg-slate-950 px-3 py-2 text-sm font-medium text-white sm:inline"
           >
             Ask WhatsMedi
@@ -158,7 +159,7 @@ export function PublicHeader() {
                 Log in
               </Link>
               <Link
-                href="/whatsmedi-ai"
+                href={buildWhatsAppHandoff('general')}
                 onClick={() => setMobile(false)}
                 className="rounded-lg bg-slate-950 px-3 py-3 text-center text-sm text-white"
               >

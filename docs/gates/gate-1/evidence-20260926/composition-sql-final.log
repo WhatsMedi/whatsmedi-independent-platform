@@ -1,0 +1,13 @@
+
+> wacrm@0.8.0 test
+> vitest run src/whatsmedi/medcaregpt/gate-1-production-real-e2e.test.ts
+
+
+ RUN  v4.1.11 C:/Users/pc/WhatsMedi/wacrm
+
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  13:30:33
+   Duration  11.26s (transform 394ms, setup 0ms, import 626ms, tests 10.22s, environment 0ms)
+

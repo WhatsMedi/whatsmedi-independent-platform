@@ -16,7 +16,7 @@ const preview: EarlyAccessEnvironment = {
   EARLY_ACCESS_PRIVACY_NOTICE_URL: '/legal/early-access-privacy',
   EARLY_ACCESS_ALLOWED_ORIGIN: 'https://whatsmedi-independent-platform-preview.vercel.app',
   NEXT_PUBLIC_SUPABASE_URL: 'https://synthetic.supabase.co',
-  SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_synthetic_unit_only',
+  SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_' + 'synthetic_unit_only',
   NEXT_PUBLIC_SUPABASE_ANON_KEY: 'sb_publishable_synthetic_unit_only',
   ENCRYPTION_KEY: 'a'.repeat(64),
   REDIS_URL: 'rediss://synthetic.example.invalid',

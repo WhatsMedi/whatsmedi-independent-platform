@@ -5,9 +5,9 @@ it('keeps Gates 5 and 6 locked until their current predecessor evidence is certi
   const gates = await getBuildGates();
   expect(summarizeGates(gates).recordedClosed).toBe(2);
   expect(gates[0]).toMatchObject({
-    state: 'IN_PROGRESS',
+    state: 'REGRESSION_DETECTED',
     closureState: 'CLOSED',
-    phase: 'CURRENT LOCAL CERTIFICATION / HOSTED RECERTIFICATION PENDING',
+    phase: 'HISTORICALLY CLOSED',
   });
   expect(gates[4]).toMatchObject({
     state: 'NOT_STARTED',

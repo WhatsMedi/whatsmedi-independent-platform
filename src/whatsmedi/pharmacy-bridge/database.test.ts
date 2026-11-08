@@ -196,6 +196,17 @@ describe('Bridge authority, transactions, durable workers and generic CRM projec
     if (f) await f.close();
     vi.unstubAllEnvs();
   });
+  it('replays legacy compatibility without weakening the canonical secret-reference constraint', async () => {
+    const sql = await readFile('supabase/migrations/20261106072351_reconcile_wm_bridge_bindings_runtime_contract.sql', 'utf8');
+    await f.sql().exec(sql);
+    await f.sql().exec(sql);
+    const constraint = await f.sql().query<{n:number}>("select count(*)::int n from pg_constraint where conrelid='wm_bridge_bindings'::regclass and conname='wm_bridge_bindings_secret_ref_check'");
+    expect(constraint.rows[0].n).toBe(1);
+    const required = await f.sql().query<{required:boolean}>("select attnotnull as required from pg_attribute where attrelid='wm_bridge_bindings'::regclass and attname='secret_ref'");
+    expect(required.rows[0].required).toBe(true);
+    await expect(f.sql().query("insert into wm_bridge_bindings(id,account_id,provider_id,branch_id,issuer,waba_id,phone_number_id,secret_ref) values($1,$2,$3,'branch','bad-secret-fixture','test','test','not_an_environment_reference')", [randomUUID(),account,provider])).rejects.toThrow(/check constraint/);
+  });
+
   it('atomically queues intake and rejects conflicting replay, unknown/prohibited products and foreign principals', async () => {
     const r = request();
     const first = await submit(r);

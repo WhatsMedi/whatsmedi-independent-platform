@@ -26,7 +26,7 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionLike
 type SpeechRecognitionWindow = Window & { SpeechRecognition?: SpeechRecognitionConstructor; webkitSpeechRecognition?: SpeechRecognitionConstructor }
 
 const primaryActions = [
-  ['Ask WhatsMedi', '/whatsmedi-ai'],
+  ['Ask WhatsMedi', buildWhatsAppHandoff('general')],
   ['Understand Reports', '/seekers/understand-medical-report'],
   ['For Providers', '/providers'],
   ['MedCareGPT', '/products/medcaregpt'],

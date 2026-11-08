@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { createOperationalDatabase } from './testing/database';
 import { authorizeAccountAccess } from './account-authorization';
@@ -16,7 +17,19 @@ import {
 // passing this suite never verifies a real professional or activates a service.
 describe('all provider categories: private setup through independent review', () => {
   let fixture: Awaited<ReturnType<typeof createOperationalDatabase>>;
-  beforeAll(async () => { fixture = await createOperationalDatabase(); }, 30000);
+  beforeAll(async () => {
+    fixture = await createOperationalDatabase();
+    // Use the actual category-policy migration and its prerequisites. The
+    // registry's additional policy identifiers are not fake fixture seeds.
+    for (const name of [
+      '20260927110000_whatsmedi_gate4_operational_execution.sql',
+      '20261003120000_whatsmedi_gate5_supply.sql',
+      '20261101150000_whatsmedi_gate5_account_safe.sql',
+      '20261103180000_whatsmedi_gate5_recovery.sql',
+      '20261104153000_whatsmedi_provider_request_actions.sql',
+      '20261104190000_whatsmedi_gate5_category_service_binding.sql',
+    ]) await fixture.sql().exec(await readFile('supabase/migrations/' + name, 'utf8'));
+  }, 30000);
   afterAll(async () => { await fixture?.close(); });
 
   it.each(PROVIDER_TYPES)('%s preserves credential, reviewer, pause and activation boundaries', async (providerType) => {
