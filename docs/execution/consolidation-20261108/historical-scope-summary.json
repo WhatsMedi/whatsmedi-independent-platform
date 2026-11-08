@@ -1,0 +1,32 @@
+{
+  "scope": "16 September\u20138 November 2026; accessible archive review only, not complete estate certification",
+  "archive_records": 79,
+  "unique_archive_hashes": 75,
+  "crc_verified_member_records": 7273,
+  "dispositions": {
+    "EVIDENCE_OR_DESIGN_REFERENCE": 582,
+    "BYTE_IDENTICAL": 3529,
+    "HISTORICAL_WEBSITE_OR_ASSET_REFERENCE": 1996,
+    "MISSING_CODE_REVIEW_REQUIRED": 315,
+    "DIVERGENT_REVIEW_REQUIRED": 294,
+    "GENERATED_OR_GIT_REFERENCE_NOT_IMPORTED": 547,
+    "EOL_EQUIVALENT": 10
+  },
+  "archive_limitations": [
+    {
+      "archive": "whatsmedi-website-source.zip",
+      "sha256": "fa0052e34d3d927f0f85841ae453614a3ca61bbeb52d4e45aeb23a60d137fbbe",
+      "size": 58337280,
+      "duplicate_of": "",
+      "verified_members": 1597,
+      "limitation": "Truncated deflated member at ./src/whatsmedi/build-control/historical-closures.json"
+    }
+  ],
+  "runtime_source_changes_applied_in_this_audit": 0,
+  "canonical_site_changed": false,
+  "unavailable_sources": [
+    "Current authoritative Windows worktree and Git history",
+    "Original zero-WACRM/quarantine guard",
+    "Other source/deployment artifacts not fully enumerated; large historical clean-site and WACRM audit ZIPs not read in this pass"
+  ]
+}

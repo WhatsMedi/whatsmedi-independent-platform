@@ -8,20 +8,22 @@ describe('MedCareGPT workspace interaction contract', () => {
   it('supports owned history, search, mobile drawer and new chat', () => {
     expect(source).toContain('action: \'list\'')
     expect(source).toContain('Search conversations')
-    expect(source).toContain('conversation-sidebar')
+    expect(source).toContain('workspace-navigation')
     expect(source).toContain('action: \'new\'')
   })
 
   it('provides accessible copy, retry, loading and error states', () => {
     expect(source).toContain('navigator.clipboard.writeText')
     expect(source).toContain('Retry')
-    expect(source).toContain('Working…')
+    expect(source).toContain('Connecting or working…')
     expect(source).toContain('role="alert"')
   })
 
   it('keeps the synthetic boundary explicit', () => {
-    expect(source).toContain('SYNTHETIC PREVIEW')
-    expect(source).toContain('does not provide clinical care')
-    expect(source).toContain('idempotencyKey: crypto.randomUUID()')
+    expect(source).toContain('Synthetic preview')
+    expect(source).toContain('cannot provide clinical care')
+    expect(source).toContain('idempotencyKey: key')
+    expect(source).toContain('key: crypto.randomUUID()')
+    expect(source).toContain('pending.current = null')
   })
 })

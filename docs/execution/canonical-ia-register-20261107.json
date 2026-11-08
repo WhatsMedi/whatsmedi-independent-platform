@@ -1,0 +1,3448 @@
+{
+  "scope": "IA declaration and source existence, not runtime or security acceptance",
+  "products": [
+    {
+      "id": "health",
+      "label": "WhatsMedi Health™",
+      "href": "/products/whatsmedi-health"
+    },
+    {
+      "id": "clinical-copilot",
+      "label": "WhatsMedi Clinical Copilot™",
+      "href": "/products/clinical-copilot"
+    },
+    {
+      "id": "one",
+      "label": "WhatsMedi One™",
+      "href": "/products/whatsmedi-one"
+    },
+    {
+      "id": "ai-platform",
+      "label": "WhatsMedi Healthcare AI Platform™",
+      "href": "/products/healthcare-ai-platform"
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Products",
+      "items": [
+        {
+          "label": "Products overview",
+          "href": "/products"
+        },
+        {
+          "label": "WhatsMedi Health™",
+          "href": "/products/whatsmedi-health"
+        },
+        {
+          "label": "WhatsMedi Clinical Copilot™",
+          "href": "/products/clinical-copilot"
+        },
+        {
+          "label": "WhatsMedi One™",
+          "href": "/products/whatsmedi-one"
+        },
+        {
+          "label": "WhatsMedi Healthcare AI Platform™",
+          "href": "/products/healthcare-ai-platform"
+        },
+        {
+          "label": "Powered by MedCareGPT™ — shared intelligence",
+          "href": "/products/medcaregpt"
+        }
+      ]
+    },
+    {
+      "label": "Seekers",
+      "items": [
+        {
+          "label": "For seekers",
+          "href": "/seekers"
+        },
+        {
+          "label": "How it works",
+          "href": "/how-it-works"
+        },
+        {
+          "label": "Seeker plans",
+          "href": "/pricing#seekers"
+        },
+        {
+          "label": "Ask a Health Question",
+          "href": "/seekers/ask-health-question"
+        },
+        {
+          "label": "Understand a Symptom",
+          "href": "/seekers/understand-symptom"
+        },
+        {
+          "label": "Understand a Medical Report",
+          "href": "/seekers/understand-medical-report"
+        },
+        {
+          "label": "Take a Health Check",
+          "href": "/seekers/health-check"
+        },
+        {
+          "label": "Build Healthier Habits",
+          "href": "/seekers/healthier-habits"
+        },
+        {
+          "label": "Manage Family Health",
+          "href": "/seekers/family-health"
+        },
+        {
+          "label": "Find and Navigate Care",
+          "href": "/seekers/find-care"
+        },
+        {
+          "label": "Follow Up and Stay Connected",
+          "href": "/seekers/follow-up"
+        }
+      ]
+    },
+    {
+      "label": "Providers",
+      "items": [
+        {
+          "label": "For providers",
+          "href": "/providers"
+        },
+        {
+          "label": "Self-service activation",
+          "href": "/signup?role=provider"
+        },
+        {
+          "label": "Provider plans",
+          "href": "/pricing#providers"
+        },
+        {
+          "label": "Hospitals",
+          "href": "/providers/hospitals"
+        },
+        {
+          "label": "Doctors",
+          "href": "/providers/doctors"
+        },
+        {
+          "label": "Clinics",
+          "href": "/providers/clinics"
+        },
+        {
+          "label": "Optical",
+          "href": "/providers/optical"
+        },
+        {
+          "label": "Dental",
+          "href": "/providers/dental"
+        },
+        {
+          "label": "Diagnostics",
+          "href": "/providers/diagnostics"
+        },
+        {
+          "label": "PhlebGo™ — Phlebotomists & PhleboPreneurs™",
+          "href": "/providers/phlebotomists"
+        },
+        {
+          "label": "Pharmacies",
+          "href": "/providers/pharmacies"
+        },
+        {
+          "label": "Homecare",
+          "href": "/providers/homecare"
+        },
+        {
+          "label": "Ambulance Services",
+          "href": "/providers/ambulance-services"
+        },
+        {
+          "label": "Rehabilitation",
+          "href": "/providers/rehabilitation"
+        },
+        {
+          "label": "Wellness",
+          "href": "/providers/wellness"
+        },
+        {
+          "label": "Allied Healthcare",
+          "href": "/providers/allied-healthcare"
+        },
+        {
+          "label": "Specialty Care",
+          "href": "/providers/specialty-care"
+        }
+      ]
+    },
+    {
+      "label": "Solutions",
+      "items": [
+        {
+          "label": "All Healthcare Solutions",
+          "href": "/solutions"
+        },
+        {
+          "label": "Personal & Family Health",
+          "href": "/seekers"
+        },
+        {
+          "label": "Healthcare Provider Solutions",
+          "href": "/providers"
+        },
+        {
+          "label": "Healthcare Service Networks",
+          "href": "/explore/care-navigation"
+        },
+        {
+          "label": "Enterprise & Population Health",
+          "href": "/explore/enterprise"
+        },
+        {
+          "label": "Insurance & Payer Solutions",
+          "href": "/explore/payers"
+        },
+        {
+          "label": "Healthcare AI & Integrations",
+          "href": "/ai-platform"
+        }
+      ]
+    },
+    {
+      "label": "Explore",
+      "items": [
+        {
+          "label": "AI Platform & Developers",
+          "href": "/ai-platform"
+        },
+        {
+          "label": "CORE PLATFORM",
+          "href": "#",
+          "sectionHeading": true
+        },
+        {
+          "label": "WhatsMedi Healthcare AI Platform™",
+          "href": "/products/healthcare-ai-platform"
+        },
+        {
+          "label": "Powered by MedCareGPT™",
+          "href": "/products/medcaregpt"
+        },
+        {
+          "label": "AI CAPABILITIES",
+          "href": "#",
+          "sectionHeading": true
+        },
+        {
+          "label": "Healthcare AI",
+          "href": "/explore/healthcare-ai"
+        },
+        {
+          "label": "Healthcare AI Agents",
+          "href": "/explore/ai-agents"
+        },
+        {
+          "label": "BUILD & INTEGRATE",
+          "href": "#",
+          "sectionHeading": true
+        },
+        {
+          "label": "Developers & APIs",
+          "href": "/explore/developers"
+        },
+        {
+          "label": "Integrations & Interoperability",
+          "href": "/explore/integrations"
+        },
+        {
+          "label": "Resources & Learning",
+          "href": "/resources"
+        },
+        {
+          "label": "Research & Evaluations",
+          "href": "/explore/research"
+        },
+        {
+          "label": "Customer Stories",
+          "href": "/explore/stories"
+        },
+        {
+          "label": "News",
+          "href": "/explore/news"
+        },
+        {
+          "label": "Release Notes",
+          "href": "/explore/release"
+        },
+        {
+          "label": "Help",
+          "href": "/help"
+        },
+        {
+          "label": "Service availability",
+          "href": "/status"
+        },
+        {
+          "label": "Trust, Safety & Privacy",
+          "href": "/trust"
+        },
+        {
+          "label": "Company",
+          "href": "/about"
+        }
+      ]
+    }
+  ],
+  "destinations": [
+    {
+      "id": "home",
+      "label": "WhatsMedi",
+      "href": "/",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Home",
+      "purpose": "Start the healthcare relationship; preserve approved homepage.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-products",
+      "label": "Products",
+      "href": "/products",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Products",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-seekers",
+      "label": "Seekers",
+      "href": "/seekers",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Seekers",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-providers",
+      "label": "Providers",
+      "href": "/providers",
+      "product": "one",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Providers",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-solutions",
+      "label": "Solutions",
+      "href": "/solutions",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Solutions",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-ai-platform",
+      "label": "AI Platform",
+      "href": "/ai-platform",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "AI Platform",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-resources",
+      "label": "Resources",
+      "href": "/resources",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Resources",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-trust",
+      "label": "Trust",
+      "href": "/trust",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Trust",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "hub-about",
+      "label": "Company",
+      "href": "/about",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Company",
+      "purpose": "Explain this area and route to the relevant existing journey.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "product-whatsmedi-health",
+      "label": "WhatsMedi Health™",
+      "href": "/products/whatsmedi-health",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Products",
+      "purpose": "A seeker/family-facing health-understanding direction.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "product-clinical-copilot",
+      "label": "WhatsMedi Clinical Copilot™",
+      "href": "/products/clinical-copilot",
+      "product": "clinical-copilot",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Products",
+      "purpose": "A professional AI-assistance direction for verified clinicians.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "product-whatsmedi-one",
+      "label": "WhatsMedi One™",
+      "href": "/products/whatsmedi-one",
+      "product": "one",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Products",
+      "purpose": "A provider workspace direction for accountable engagement and coordination.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "product-healthcare-ai-platform",
+      "label": "WhatsMedi Healthcare AI Platform™",
+      "href": "/products/healthcare-ai-platform",
+      "product": "ai-platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Products",
+      "purpose": "A governed connectivity and infrastructure direction.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "product-medcaregpt",
+      "label": "MedCareGPT™",
+      "href": "/products/medcaregpt",
+      "product": "shared-intelligence",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Products",
+      "purpose": "Shared healthcare intelligence direction with governed synthetic preview only.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "medcaregpt-experience",
+      "label": "MedCareGPT",
+      "href": "/medcaregpt",
+      "product": "shared-intelligence",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Products",
+      "purpose": "Dedicated intelligence presentation and existing workspace entry; distinct from the product explanation page.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-ask-health-question",
+      "label": "Ask a Health Question",
+      "href": "/seekers/ask-health-question",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A safe, information-first starting point; no diagnosis or treatment is provided.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-understand-symptom",
+      "label": "Understand a Symptom",
+      "href": "/seekers/understand-symptom",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A future guided-understanding journey, subject to safety and clinical review.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-understand-medical-report",
+      "label": "Understand a Medical Report",
+      "href": "/seekers/understand-medical-report",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A future report-understanding direction; no report upload or interpretation is active.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-health-check",
+      "label": "Take a Health Check",
+      "href": "/seekers/health-check",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A future health-check journey; no assessment or medical result is active.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-healthier-habits",
+      "label": "Build Healthier Habits",
+      "href": "/seekers/healthier-habits",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A future continuity and habit-support direction.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-family-health",
+      "label": "Manage Family Health",
+      "href": "/seekers/family-health",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A future consent-based family coordination direction.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-find-care",
+      "label": "Find and Navigate Care",
+      "href": "/seekers/find-care",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A future care-discovery direction; no booking or provider network is active.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "seeker-follow-up",
+      "label": "Follow Up and Stay Connected",
+      "href": "/seekers/follow-up",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "caregivers"
+      ],
+      "section": "Seekers",
+      "purpose": "A future follow-up direction; no messaging service is active.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-hospitals",
+      "label": "Hospitals",
+      "href": "/providers/hospitals",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Hospitals pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-doctors",
+      "label": "Doctors",
+      "href": "/providers/doctors",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Doctors pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-clinics",
+      "label": "Clinics",
+      "href": "/providers/clinics",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Clinics pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-optical",
+      "label": "Optical",
+      "href": "/providers/optical",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Optical pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-dental",
+      "label": "Dental",
+      "href": "/providers/dental",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Dental pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-diagnostics",
+      "label": "Diagnostics",
+      "href": "/providers/diagnostics",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Diagnostics pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-phlebotomists",
+      "label": "PhlebGo™ — Phlebotomists & PhleboPreneurs™",
+      "href": "/providers/phlebotomists",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the PhlebGo™ — Phlebotomists & PhleboPreneurs™ pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-pharmacies",
+      "label": "Pharmacies",
+      "href": "/providers/pharmacies",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Pharmacies pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-homecare",
+      "label": "Homecare",
+      "href": "/providers/homecare",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Homecare pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-ambulance-services",
+      "label": "Ambulance Services",
+      "href": "/providers/ambulance-services",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Ambulance Services pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-rehabilitation",
+      "label": "Rehabilitation",
+      "href": "/providers/rehabilitation",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Rehabilitation pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-wellness",
+      "label": "Wellness",
+      "href": "/providers/wellness",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Wellness pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-allied-healthcare",
+      "label": "Allied Healthcare",
+      "href": "/providers/allied-healthcare",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Allied Healthcare pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "provider-specialty-care",
+      "label": "Specialty Care",
+      "href": "/providers/specialty-care",
+      "product": "one",
+      "audience": [
+        "providers"
+      ],
+      "section": "Providers",
+      "purpose": "Explain the Specialty Care pathway and verification requirements.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-page",
+      "label": "WhatsMedi homepage",
+      "href": "/explore/page",
+      "product": "platform",
+      "audience": [
+        "Seekers, providers and the ecosystem"
+      ],
+      "section": "company",
+      "purpose": "The public starting point for the WhatsMedi pre-launch experience.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-product",
+      "label": "WhatsMedi products",
+      "href": "/explore/product",
+      "product": "platform",
+      "audience": [
+        "Every healthcare relationship"
+      ],
+      "section": "products",
+      "purpose": "Four connected product directions on one shared platform.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-medcaregpt",
+      "label": "Powered by MedCareGPT™",
+      "href": "/explore/medcaregpt",
+      "product": "platform",
+      "audience": [
+        "Shared intelligence engine"
+      ],
+      "section": "ai-platform",
+      "purpose": "The shared healthcare intelligence layer behind the four WhatsMedi products; the public site does not offer live clinical AI.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-seekers",
+      "label": "For seekers and families",
+      "href": "/explore/seekers",
+      "product": "platform",
+      "audience": [
+        "People exploring health information"
+      ],
+      "section": "seekers",
+      "purpose": "A future health-understanding and care-navigation direction.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-providers",
+      "label": "For healthcare providers",
+      "href": "/explore/providers",
+      "product": "platform",
+      "audience": [
+        "Healthcare organizations and clinicians"
+      ],
+      "section": "providers",
+      "purpose": "A future accountable provider-workspace direction.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-provider-categories",
+      "label": "Provider categories",
+      "href": "/explore/provider-categories",
+      "product": "platform",
+      "audience": [
+        "Healthcare service organizations"
+      ],
+      "section": "providers",
+      "purpose": "A local review index for future category journeys; no category service is operational.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-healthcare-ai",
+      "label": "Healthcare AI",
+      "href": "/explore/healthcare-ai",
+      "product": "platform",
+      "audience": [
+        "Healthcare ecosystem"
+      ],
+      "section": "ai-platform",
+      "purpose": "A governed healthcare AI platform direction with safety and authorization boundaries.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-ai-agents",
+      "label": "AI agents",
+      "href": "/explore/ai-agents",
+      "product": "platform",
+      "audience": [
+        "Teams and developers"
+      ],
+      "section": "ai-platform",
+      "purpose": "A local draft describing future governed agent patterns; no agent is publicly available.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-solutions",
+      "label": "Healthcare solutions",
+      "href": "/explore/solutions",
+      "product": "platform",
+      "audience": [
+        "Healthcare ecosystems"
+      ],
+      "section": "solutions",
+      "purpose": "A connected healthcare journey from question to an authorized next step.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-health-conditions",
+      "label": "Health information journeys",
+      "href": "/explore/health-conditions",
+      "product": "platform",
+      "audience": [
+        "Seekers and families"
+      ],
+      "section": "seekers",
+      "purpose": "A reviewable local draft for future health-information navigation; not clinical advice.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-preventive-health",
+      "label": "Preventive health",
+      "href": "/explore/preventive-health",
+      "product": "platform",
+      "audience": [
+        "Seekers and families"
+      ],
+      "section": "seekers",
+      "purpose": "A reviewable local draft for future preventive-health learning journeys.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-family-health",
+      "label": "Family health",
+      "href": "/explore/family-health",
+      "product": "platform",
+      "audience": [
+        "Families and caregivers"
+      ],
+      "section": "seekers",
+      "purpose": "A reviewable local draft for future authorized family-health coordination.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-diagnostics",
+      "label": "Diagnostics",
+      "href": "/explore/diagnostics",
+      "product": "platform",
+      "audience": [
+        "Diagnostic providers"
+      ],
+      "section": "providers",
+      "purpose": "A reviewable local draft for future diagnostic-provider workflows.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-pharmacy-network",
+      "label": "Pharmacy network",
+      "href": "/explore/pharmacy-network",
+      "product": "platform",
+      "audience": [
+        "Pharmacy providers"
+      ],
+      "section": "providers",
+      "purpose": "A reviewable local draft for future pharmacy-network connections.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-homecare",
+      "label": "Home care",
+      "href": "/explore/homecare",
+      "product": "platform",
+      "audience": [
+        "Home-care providers"
+      ],
+      "section": "providers",
+      "purpose": "A reviewable local draft for future home-care coordination.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-care-navigation",
+      "label": "Care navigation",
+      "href": "/explore/care-navigation",
+      "product": "platform",
+      "audience": [
+        "Seekers and families"
+      ],
+      "section": "seekers",
+      "purpose": "A reviewable local draft for future care-discovery and navigation.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-wholehealth",
+      "label": "Whole health",
+      "href": "/explore/wholehealth",
+      "product": "platform",
+      "audience": [
+        "Seekers and families"
+      ],
+      "section": "seekers",
+      "purpose": "A reviewable local draft for future continuity and wellbeing experiences.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-enterprise",
+      "label": "Enterprise solutions",
+      "href": "/explore/enterprise",
+      "product": "platform",
+      "audience": [
+        "Healthcare organizations"
+      ],
+      "section": "solutions",
+      "purpose": "A reviewable local draft for future organization-level workflows.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-payers",
+      "label": "Payer solutions",
+      "href": "/explore/payers",
+      "product": "platform",
+      "audience": [
+        "Payer organizations"
+      ],
+      "section": "solutions",
+      "purpose": "A reviewable local draft; no payer workflow or transaction is active.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-developers",
+      "label": "Developers",
+      "href": "/explore/developers",
+      "product": "platform",
+      "audience": [
+        "Developers and integration partners"
+      ],
+      "section": "ai-platform",
+      "purpose": "A local draft for future governed developer access; documentation is not publicly released.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-integrations",
+      "label": "Integrations",
+      "href": "/explore/integrations",
+      "product": "platform",
+      "audience": [
+        "Integration partners"
+      ],
+      "section": "ai-platform",
+      "purpose": "A local draft for future authorized integration patterns; no integration is active.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-partners",
+      "label": "Partners",
+      "href": "/explore/partners",
+      "product": "platform",
+      "audience": [
+        "Healthcare ecosystem partners"
+      ],
+      "section": "company",
+      "purpose": "A local draft for future partnerships; no partnership is represented as active.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-healthcare-guides",
+      "label": "Healthcare guides",
+      "href": "/explore/healthcare-guides",
+      "product": "platform",
+      "audience": [
+        "Seekers and families"
+      ],
+      "section": "resources",
+      "purpose": "A local draft resource family; it contains no clinical education content.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-provider-guides",
+      "label": "Provider guides",
+      "href": "/explore/provider-guides",
+      "product": "platform",
+      "audience": [
+        "Healthcare providers"
+      ],
+      "section": "resources",
+      "purpose": "A local draft resource family; it contains no operational guidance.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-research",
+      "label": "Research",
+      "href": "/explore/research",
+      "product": "platform",
+      "audience": [
+        "Healthcare ecosystem"
+      ],
+      "section": "resources",
+      "purpose": "A local draft research area; no study or evidence claim is published.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-stories",
+      "label": "Stories",
+      "href": "/explore/stories",
+      "product": "platform",
+      "audience": [
+        "WhatsMedi community"
+      ],
+      "section": "resources",
+      "purpose": "A local draft stories area; no customer or partner story is published.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-news",
+      "label": "News",
+      "href": "/explore/news",
+      "product": "platform",
+      "audience": [
+        "WhatsMedi community"
+      ],
+      "section": "resources",
+      "purpose": "A local draft newsroom area; no announcements are published.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-release",
+      "label": "Release notes",
+      "href": "/explore/release",
+      "product": "platform",
+      "audience": [
+        "Product users"
+      ],
+      "section": "resources",
+      "purpose": "A local draft release area; it does not represent a production release.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-faq",
+      "label": "Frequently asked questions",
+      "href": "/explore/faq",
+      "product": "platform",
+      "audience": [
+        "Website visitors"
+      ],
+      "section": "resources",
+      "purpose": "A local draft navigation area pending approved public answers.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-safety",
+      "label": "Safety",
+      "href": "/explore/safety",
+      "product": "platform",
+      "audience": [
+        "All audiences"
+      ],
+      "section": "trust",
+      "purpose": "WhatsMedi is pre-launch and does not provide clinical diagnosis, treatment or autonomous decisions.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-privacy",
+      "label": "Privacy",
+      "href": "/explore/privacy",
+      "product": "platform",
+      "audience": [
+        "All audiences"
+      ],
+      "section": "trust",
+      "purpose": "A local draft privacy information area pending approved legal text.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-security",
+      "label": "Security",
+      "href": "/explore/security",
+      "product": "platform",
+      "audience": [
+        "All audiences"
+      ],
+      "section": "trust",
+      "purpose": "A local draft security information area pending approved security text.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "explore-company",
+      "label": "Company",
+      "href": "/explore/company",
+      "product": "platform",
+      "audience": [
+        "All audiences"
+      ],
+      "section": "company",
+      "purpose": "WhatsMedi™ — The Interface of Healthcare.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "utility-how-it-works",
+      "label": "How it works",
+      "href": "/how-it-works",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Support",
+      "purpose": "Provide the stated information without implying an operational service.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "utility-pricing",
+      "label": "Plans & pricing",
+      "href": "/pricing",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Support",
+      "purpose": "Provide the stated information without implying an operational service.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "utility-help",
+      "label": "Help",
+      "href": "/help",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Support",
+      "purpose": "Provide the stated information without implying an operational service.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "utility-status",
+      "label": "Service availability",
+      "href": "/status",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Support",
+      "purpose": "Provide the stated information without implying an operational service.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "medimitra",
+      "label": "MediMitra",
+      "href": "/medimitra",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Partners",
+      "purpose": "Explain partner early access and clearly labelled planned capabilities.",
+      "boundary": "public-information",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/whatsmedi-ai",
+        "/signup"
+      ]
+    },
+    {
+      "id": "identity-login",
+      "label": "Log in",
+      "href": "/login",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Identity",
+      "purpose": "Establish or recover identity; signup does not grant provider authority.",
+      "boundary": "identity-entry",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "identity-signup",
+      "label": "Sign up",
+      "href": "/signup",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Identity",
+      "purpose": "Establish or recover identity; signup does not grant provider authority.",
+      "boundary": "identity-entry",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "identity-forgot-password",
+      "label": "Recover access",
+      "href": "/forgot-password",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Identity",
+      "purpose": "Establish or recover identity; signup does not grant provider authority.",
+      "boundary": "identity-entry",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "identity-reset-password",
+      "label": "Reset password",
+      "href": "/reset-password",
+      "product": "platform",
+      "audience": [
+        "seekers",
+        "providers",
+        "ecosystem"
+      ],
+      "section": "Identity",
+      "purpose": "Establish or recover identity; signup does not grant provider authority.",
+      "boundary": "identity-entry",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "ask",
+      "label": "Ask WhatsMedi",
+      "href": "/whatsmedi-ai",
+      "product": "health",
+      "audience": [
+        "seekers",
+        "authorised testers"
+      ],
+      "section": "Seeker workspace",
+      "purpose": "Existing synthetic conversation preview; not evidence of released clinical AI.",
+      "boundary": "restricted-preview",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "provider-workspace",
+      "label": "WhatsMedi One",
+      "href": "/provider",
+      "product": "one",
+      "audience": [
+        "providers",
+        "staff"
+      ],
+      "section": "Provider workspace",
+      "purpose": "Authorised organisation dashboard, onboarding and existing value projection.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "one-patients",
+      "label": "Patients",
+      "href": "/provider/patients",
+      "product": "one",
+      "audience": [
+        "providers",
+        "staff"
+      ],
+      "section": "Provider workspace",
+      "purpose": "Existing route; enforce actual organisation permissions and capability availability.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "one-appointments",
+      "label": "Appointments",
+      "href": "/provider/appointments",
+      "product": "one",
+      "audience": [
+        "providers",
+        "staff"
+      ],
+      "section": "Provider workspace",
+      "purpose": "Existing route; enforce actual organisation permissions and capability availability.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "one-follow-ups",
+      "label": "Follow-ups",
+      "href": "/provider/follow-ups",
+      "product": "one",
+      "audience": [
+        "providers",
+        "staff"
+      ],
+      "section": "Provider workspace",
+      "purpose": "Existing route; enforce actual organisation permissions and capability availability.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "one-services",
+      "label": "Services",
+      "href": "/provider/services",
+      "product": "one",
+      "audience": [
+        "providers",
+        "staff"
+      ],
+      "section": "Provider workspace",
+      "purpose": "Existing route; enforce actual organisation permissions and capability availability.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "one-ai-workforce",
+      "label": "AI Assistant",
+      "href": "/provider/ai-workforce",
+      "product": "one",
+      "audience": [
+        "providers",
+        "staff"
+      ],
+      "section": "Provider workspace",
+      "purpose": "Existing route; enforce actual organisation permissions and capability availability.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "one-handoff",
+      "label": "Handoffs",
+      "href": "/provider/handoff",
+      "product": "one",
+      "audience": [
+        "providers",
+        "staff"
+      ],
+      "section": "Provider workspace",
+      "purpose": "Existing route; enforce actual organisation permissions and capability availability.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-dashboard",
+      "label": "Overview",
+      "href": "/dashboard",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-inbox",
+      "label": "Inbox",
+      "href": "/inbox",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-contacts",
+      "label": "Contacts",
+      "href": "/contacts",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-pipelines",
+      "label": "Pipelines",
+      "href": "/pipelines",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-automations",
+      "label": "Automations",
+      "href": "/automations",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-flows",
+      "label": "Flows",
+      "href": "/flows",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-broadcasts",
+      "label": "Broadcasts",
+      "href": "/broadcasts",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-agents",
+      "label": "AI configuration",
+      "href": "/agents",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-notifications",
+      "label": "Notifications",
+      "href": "/notifications",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "crm-settings",
+      "label": "Settings",
+      "href": "/settings",
+      "product": "one",
+      "audience": [
+        "authorised staff"
+      ],
+      "section": "Operational workspace",
+      "purpose": "Existing account workspace; organisational scope and server authorisation required.",
+      "boundary": "authenticated-organisation",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    },
+    {
+      "id": "build-control",
+      "label": "Build control",
+      "href": "/build-control",
+      "product": "platform",
+      "audience": [
+        "authorised operators"
+      ],
+      "section": "Internal operations",
+      "purpose": "Internal engineering destination; access enforcement requires separate review.",
+      "boundary": "internal-review-required",
+      "implementation": "existing-source",
+      "indexable": false,
+      "entryFrom": [
+        "/"
+      ],
+      "continueTo": [
+        "/help"
+      ]
+    }
+  ],
+  "workspaces": {
+    "seeker": [
+      {
+        "label": "Ask",
+        "destinationId": "ask",
+        "state": "partial",
+        "placement": "Primary sidebar",
+        "requirement": "Existing synthetic preview; authorised personal context and operational actions need independent verification."
+      },
+      {
+        "label": "Today",
+        "destinationId": null,
+        "state": "partial",
+        "placement": "Primary sidebar",
+        "requirement": "Today is available as a panel in /whatsmedi-ai using the existing authenticated continuity API; no dedicated route or new authority is created."
+      },
+      {
+        "label": "Next",
+        "destinationId": null,
+        "state": "partial",
+        "placement": "Primary sidebar",
+        "requirement": "Next is available as a read-only panel in /whatsmedi-ai using authenticated continuity; recommendation review and execution remain separate."
+      },
+      {
+        "label": "My Health",
+        "destinationId": null,
+        "state": "planned",
+        "placement": "Primary sidebar",
+        "requirement": "Authorised Health Orbit/Vault projection; no new health store."
+      },
+      {
+        "label": "My Care",
+        "destinationId": null,
+        "state": "planned",
+        "placement": "Primary sidebar",
+        "requirement": "Unified journey projection over existing requests and transaction records."
+      },
+      {
+        "label": "Family",
+        "destinationId": null,
+        "state": "planned",
+        "placement": "Primary sidebar",
+        "requirement": "Recipient-scoped delegated authority before exposing family records."
+      }
+    ],
+    "provider": [
+      {
+        "label": "Overview",
+        "destinationId": "provider-workspace",
+        "state": "existing",
+        "placement": "Primary navigation",
+        "requirement": "Existing authenticated composition."
+      },
+      {
+        "label": "Inbox",
+        "destinationId": "crm-inbox",
+        "state": "existing",
+        "placement": "Primary navigation",
+        "requirement": "Show only when existing capability and permissions permit."
+      },
+      {
+        "label": "Work",
+        "destinationId": "one-appointments",
+        "state": "partial",
+        "placement": "Primary navigation",
+        "requirement": "Appointments exist; aggregate only supported category workflows, not a universal appointment model."
+      },
+      {
+        "label": "Patients",
+        "destinationId": "one-patients",
+        "state": "existing",
+        "placement": "Primary navigation",
+        "requirement": "Authorised person and organisation scope."
+      },
+      {
+        "label": "Services",
+        "destinationId": "one-services",
+        "state": "existing",
+        "placement": "Primary navigation",
+        "requirement": "Existing service configuration and permissions."
+      },
+      {
+        "label": "AI Assistant",
+        "destinationId": "one-ai-workforce",
+        "state": "partial",
+        "placement": "Primary navigation",
+        "requirement": "Route existence does not prove active agents."
+      },
+      {
+        "label": "Value",
+        "destinationId": "provider-workspace",
+        "state": "partial",
+        "placement": "Overview section",
+        "requirement": "Existing value projection; no fabricated attribution."
+      },
+      {
+        "label": "Settings",
+        "destinationId": "crm-settings",
+        "state": "existing",
+        "placement": "Account navigation",
+        "requirement": "Existing account permissions; complete lifecycle controls require separate verification."
+      }
+    ],
+    "clinician": [
+      {
+        "label": "Clinical Copilot",
+        "destinationId": null,
+        "state": "planned",
+        "placement": "Authorised clinician context",
+        "requirement": "Public product page exists; operational clinician review workspace is a separate acceptance item."
+      }
+    ],
+    "developer": [
+      {
+        "label": "Developer console",
+        "destinationId": null,
+        "state": "planned",
+        "placement": "Authorised developer context",
+        "requirement": "Existing API handlers and documentation directions do not establish a released self-service console."
+      }
+    ]
+  },
+  "sourceInventory": {
+    "schemaVersion": 1,
+    "scope": "Source inventory only; route existence is not proof of availability, authorisation or indexability.",
+    "routes": [
+      {
+        "route": "/",
+        "source": "src/app/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/about",
+        "source": "src/app/about/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/agents",
+        "source": "src/app/(dashboard)/agents/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/ai-platform",
+        "source": "src/app/ai-platform/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/api/account",
+        "source": "src/app/api/account/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/account/api-keys",
+        "source": "src/app/api/account/api-keys/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/account/api-keys/[id]",
+        "source": "src/app/api/account/api-keys/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/account/invitations",
+        "source": "src/app/api/account/invitations/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/account/invitations/[id]",
+        "source": "src/app/api/account/invitations/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/account/members",
+        "source": "src/app/api/account/members/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/account/members/[userId]",
+        "source": "src/app/api/account/members/[userId]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/account/transfer-ownership",
+        "source": "src/app/api/account/transfer-ownership/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/ai/autoreply/[conversationId]",
+        "source": "src/app/api/ai/autoreply/[conversationId]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/ai/config",
+        "source": "src/app/api/ai/config/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/ai/draft",
+        "source": "src/app/api/ai/draft/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/ai/knowledge",
+        "source": "src/app/api/ai/knowledge/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/ai/knowledge/[id]",
+        "source": "src/app/api/ai/knowledge/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/ai/knowledge/reindex",
+        "source": "src/app/api/ai/knowledge/reindex/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/ai/playground",
+        "source": "src/app/api/ai/playground/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/ai/test",
+        "source": "src/app/api/ai/test/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/ai/usage",
+        "source": "src/app/api/ai/usage/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/auth/password-reset",
+        "source": "src/app/api/auth/password-reset/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/automations",
+        "source": "src/app/api/automations/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/automations/[id]",
+        "source": "src/app/api/automations/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/automations/[id]/duplicate",
+        "source": "src/app/api/automations/[id]/duplicate/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/automations/cron",
+        "source": "src/app/api/automations/cron/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/automations/engine",
+        "source": "src/app/api/automations/engine/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/build-gates",
+        "source": "src/app/api/build-gates/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/build-gates/evidence",
+        "source": "src/app/api/build-gates/evidence/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/contacts/[id]/tags",
+        "source": "src/app/api/contacts/[id]/tags/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/flows",
+        "source": "src/app/api/flows/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/flows/[id]",
+        "source": "src/app/api/flows/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/flows/[id]/activate",
+        "source": "src/app/api/flows/[id]/activate/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/flows/[id]/runs",
+        "source": "src/app/api/flows/[id]/runs/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/flows/cron",
+        "source": "src/app/api/flows/cron/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/flows/templates",
+        "source": "src/app/api/flows/templates/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/health",
+        "source": "src/app/api/health/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/invitations/[token]/peek",
+        "source": "src/app/api/invitations/[token]/peek/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/invitations/[token]/redeem",
+        "source": "src/app/api/invitations/[token]/redeem/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/pharmacy/digital-growth",
+        "source": "src/app/api/pharmacy/digital-growth/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/private-workspace",
+        "source": "src/app/api/private-workspace/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/activation",
+        "source": "src/app/api/provider/activation/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/care-circle",
+        "source": "src/app/api/provider/care-circle/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/care-episode-demo",
+        "source": "src/app/api/provider/care-episode-demo/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/credential-review",
+        "source": "src/app/api/provider/credential-review/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/credentials",
+        "source": "src/app/api/provider/credentials/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/experience",
+        "source": "src/app/api/provider/experience/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/inbox",
+        "source": "src/app/api/provider/inbox/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/provision",
+        "source": "src/app/api/provider/provision/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/requests",
+        "source": "src/app/api/provider/requests/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/provider/supply",
+        "source": "src/app/api/provider/supply/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/quick-replies",
+        "source": "src/app/api/quick-replies/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/quick-replies/[id]",
+        "source": "src/app/api/quick-replies/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/seeker/continuity",
+        "source": "src/app/api/seeker/continuity/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/seeker/requests/[requestId]",
+        "source": "src/app/api/seeker/requests/[requestId]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/seeker/requests/[requestId]/clarification",
+        "source": "src/app/api/seeker/requests/[requestId]/clarification/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/seeker/turn",
+        "source": "src/app/api/seeker/turn/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/broadcasts",
+        "source": "src/app/api/v1/broadcasts/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/broadcasts/[id]",
+        "source": "src/app/api/v1/broadcasts/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/v1/contacts",
+        "source": "src/app/api/v1/contacts/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/contacts/[id]",
+        "source": "src/app/api/v1/contacts/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/v1/conversations",
+        "source": "src/app/api/v1/conversations/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/conversations/[id]",
+        "source": "src/app/api/v1/conversations/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/v1/conversations/[id]/messages",
+        "source": "src/app/api/v1/conversations/[id]/messages/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/v1/crm/actions",
+        "source": "src/app/api/v1/crm/actions/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/crm/appointments",
+        "source": "src/app/api/v1/crm/appointments/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/crm/communications",
+        "source": "src/app/api/v1/crm/communications/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/crm/follow-ups",
+        "source": "src/app/api/v1/crm/follow-ups/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/crm/journeys",
+        "source": "src/app/api/v1/crm/journeys/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/crm/outcomes",
+        "source": "src/app/api/v1/crm/outcomes/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/early-access/registrations",
+        "source": "src/app/api/v1/early-access/registrations/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/health-os",
+        "source": "src/app/api/v1/health-os/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/integrations/whatsmedi/events",
+        "source": "src/app/api/v1/integrations/whatsmedi/events/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/integrations/whatsmedi/worker",
+        "source": "src/app/api/v1/integrations/whatsmedi/worker/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/me",
+        "source": "src/app/api/v1/me/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/messages",
+        "source": "src/app/api/v1/messages/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/webhooks",
+        "source": "src/app/api/v1/webhooks/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/webhooks/[id]",
+        "source": "src/app/api/v1/webhooks/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/customer-quote-acceptances",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/customer-quote-acceptances/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/orders",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/orders/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/prescriptions",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/prescriptions/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/provider-actions",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/provider-actions/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/request-options",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/request-options/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/requests",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/requests/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/requests/[requestId]",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/requests/[requestId]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/requests/[requestId]/options",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/requests/[requestId]/options/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/review-approvals",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/review-approvals/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/v1/whatsmedi/pharmacy/upload-grants",
+        "source": "src/app/api/v1/whatsmedi/pharmacy/upload-grants/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/broadcast",
+        "source": "src/app/api/whatsapp/broadcast/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/broadcast/[id]/resume",
+        "source": "src/app/api/whatsapp/broadcast/[id]/resume/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/whatsapp/config",
+        "source": "src/app/api/whatsapp/config/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/config/recover",
+        "source": "src/app/api/whatsapp/config/recover/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/config/verify-registration",
+        "source": "src/app/api/whatsapp/config/verify-registration/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/media/[mediaId]",
+        "source": "src/app/api/whatsapp/media/[mediaId]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/whatsapp/react",
+        "source": "src/app/api/whatsapp/react/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/send",
+        "source": "src/app/api/whatsapp/send/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/templates/[id]",
+        "source": "src/app/api/whatsapp/templates/[id]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/api/whatsapp/templates/submit",
+        "source": "src/app/api/whatsapp/templates/submit/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/templates/sync",
+        "source": "src/app/api/whatsapp/templates/sync/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/api/whatsapp/webhook",
+        "source": "src/app/api/whatsapp/webhook/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/auth/callback",
+        "source": "src/app/auth/callback/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/automations",
+        "source": "src/app/(dashboard)/automations/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/automations/[id]/edit",
+        "source": "src/app/(dashboard)/automations/[id]/edit/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/automations/[id]/logs",
+        "source": "src/app/(dashboard)/automations/[id]/logs/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/automations/new",
+        "source": "src/app/(dashboard)/automations/new/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/broadcasts",
+        "source": "src/app/(dashboard)/broadcasts/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/broadcasts/[id]",
+        "source": "src/app/(dashboard)/broadcasts/[id]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/broadcasts/new",
+        "source": "src/app/(dashboard)/broadcasts/new/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/build-control",
+        "source": "src/app/build-control/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/contacts",
+        "source": "src/app/(dashboard)/contacts/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/dashboard",
+        "source": "src/app/(dashboard)/dashboard/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/early-access/[audience]",
+        "source": "src/app/early-access/[audience]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/explore/[category]",
+        "source": "src/app/explore/[category]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/flows",
+        "source": "src/app/(dashboard)/flows/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/flows/[id]",
+        "source": "src/app/(dashboard)/flows/[id]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/flows/[id]/runs",
+        "source": "src/app/(dashboard)/flows/[id]/runs/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/forgot-password",
+        "source": "src/app/(auth)/forgot-password/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/help",
+        "source": "src/app/help/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/how-it-works",
+        "source": "src/app/how-it-works/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/inbox",
+        "source": "src/app/(dashboard)/inbox/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/join/[token]",
+        "source": "src/app/join/[token]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/login",
+        "source": "src/app/(auth)/login/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/medcaregpt",
+        "source": "src/app/medcaregpt/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/medimitra",
+        "source": "src/app/medimitra/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/notifications",
+        "source": "src/app/(dashboard)/notifications/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/pharmacy/[[...segments]]",
+        "source": "src/app/pharmacy/[[...segments]]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/pipelines",
+        "source": "src/app/(dashboard)/pipelines/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/pricing",
+        "source": "src/app/pricing/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/products",
+        "source": "src/app/products/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/products/[product]",
+        "source": "src/app/products/[product]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/provider",
+        "source": "src/app/provider/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/provider/ai-workforce",
+        "source": "src/app/provider/ai-workforce/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/provider/appointments",
+        "source": "src/app/provider/appointments/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/provider/follow-ups",
+        "source": "src/app/provider/follow-ups/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/provider/handoff",
+        "source": "src/app/provider/handoff/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/provider/patients",
+        "source": "src/app/provider/patients/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/provider/patients/[personId]",
+        "source": "src/app/provider/patients/[personId]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/provider/patients/[personId]/health-os",
+        "source": "src/app/provider/patients/[personId]/health-os/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/provider/pharmacy/[[...segments]]",
+        "source": "src/app/provider/pharmacy/[[...segments]]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/provider/services",
+        "source": "src/app/provider/services/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/providers",
+        "source": "src/app/providers/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/providers/[category]",
+        "source": "src/app/providers/[category]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/reset-password",
+        "source": "src/app/(auth)/reset-password/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/resources",
+        "source": "src/app/resources/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/seekers",
+        "source": "src/app/seekers/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/seekers/[journey]",
+        "source": "src/app/seekers/[journey]/page.tsx",
+        "kind": "page",
+        "dynamic": true
+      },
+      {
+        "route": "/settings",
+        "source": "src/app/(dashboard)/settings/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/signup",
+        "source": "src/app/(auth)/signup/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/sitemap.xml",
+        "source": "src/app/sitemap.xml/route.ts",
+        "kind": "handler",
+        "dynamic": false
+      },
+      {
+        "route": "/sitemap.xml/[category]",
+        "source": "src/app/sitemap.xml/[category]/route.ts",
+        "kind": "handler",
+        "dynamic": true
+      },
+      {
+        "route": "/solutions",
+        "source": "src/app/solutions/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/status",
+        "source": "src/app/status/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/trust",
+        "source": "src/app/trust/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      },
+      {
+        "route": "/whatsmedi-ai",
+        "source": "src/app/whatsmedi-ai/page.tsx",
+        "kind": "page",
+        "dynamic": false
+      }
+    ]
+  }
+}

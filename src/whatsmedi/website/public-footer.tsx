@@ -1,3 +1,4 @@
+import { PUBLIC_UTILITY_LINKS } from "./plg-contract";
 import Link from "next/link";
 
 import {
@@ -143,6 +144,7 @@ export function PublicFooter() {
   return (
     <footer data-footer-frame="unified" aria-label="WhatsMedi site footer" className="border-t border-slate-200 bg-slate-50">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
+        <nav aria-label="Get started and support" className="mb-8 flex flex-wrap gap-5 text-sm font-semibold text-teal-700">{PUBLIC_UTILITY_LINKS.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}</nav>
         <div className="grid gap-x-8 gap-y-8 xl:grid-cols-5">
           <div data-footer-row="primary" className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 md:grid-cols-3 xl:col-span-5 xl:grid-cols-5">
             {groups.slice(0, 5).map(renderGroup)}

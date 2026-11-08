@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "scope": "Source inventory only; route existence is not proof of availability, authorisation or indexability.",
+  "routes": [
+    {
+      "route": "/",
+      "source": "src/app/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/about",
+      "source": "src/app/about/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/agents",
+      "source": "src/app/(dashboard)/agents/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/ai-platform",
+      "source": "src/app/ai-platform/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/api/account",
+      "source": "src/app/api/account/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/account/api-keys",
+      "source": "src/app/api/account/api-keys/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/account/api-keys/[id]",
+      "source": "src/app/api/account/api-keys/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/account/invitations",
+      "source": "src/app/api/account/invitations/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/account/invitations/[id]",
+      "source": "src/app/api/account/invitations/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/account/members",
+      "source": "src/app/api/account/members/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/account/members/[userId]",
+      "source": "src/app/api/account/members/[userId]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/account/transfer-ownership",
+      "source": "src/app/api/account/transfer-ownership/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/ai/autoreply/[conversationId]",
+      "source": "src/app/api/ai/autoreply/[conversationId]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/ai/config",
+      "source": "src/app/api/ai/config/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/ai/draft",
+      "source": "src/app/api/ai/draft/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/ai/knowledge",
+      "source": "src/app/api/ai/knowledge/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/ai/knowledge/[id]",
+      "source": "src/app/api/ai/knowledge/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/ai/knowledge/reindex",
+      "source": "src/app/api/ai/knowledge/reindex/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/ai/playground",
+      "source": "src/app/api/ai/playground/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/ai/test",
+      "source": "src/app/api/ai/test/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/ai/usage",
+      "source": "src/app/api/ai/usage/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/auth/name",
+      "source": "src/app/api/auth/name/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/auth/password-reset",
+      "source": "src/app/api/auth/password-reset/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/auth/providers",
+      "source": "src/app/api/auth/providers/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/automations",
+      "source": "src/app/api/automations/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/automations/[id]",
+      "source": "src/app/api/automations/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/automations/[id]/duplicate",
+      "source": "src/app/api/automations/[id]/duplicate/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/automations/cron",
+      "source": "src/app/api/automations/cron/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/automations/engine",
+      "source": "src/app/api/automations/engine/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/build-gates",
+      "source": "src/app/api/build-gates/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/build-gates/evidence",
+      "source": "src/app/api/build-gates/evidence/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/contacts/[id]/tags",
+      "source": "src/app/api/contacts/[id]/tags/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/flows",
+      "source": "src/app/api/flows/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/flows/[id]",
+      "source": "src/app/api/flows/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/flows/[id]/activate",
+      "source": "src/app/api/flows/[id]/activate/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/flows/[id]/runs",
+      "source": "src/app/api/flows/[id]/runs/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/flows/cron",
+      "source": "src/app/api/flows/cron/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/flows/templates",
+      "source": "src/app/api/flows/templates/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/health",
+      "source": "src/app/api/health/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/invitations/[token]/peek",
+      "source": "src/app/api/invitations/[token]/peek/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/invitations/[token]/redeem",
+      "source": "src/app/api/invitations/[token]/redeem/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/pharmacy/digital-growth",
+      "source": "src/app/api/pharmacy/digital-growth/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/private-workspace",
+      "source": "src/app/api/private-workspace/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/activation",
+      "source": "src/app/api/provider/activation/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/care-circle",
+      "source": "src/app/api/provider/care-circle/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/care-episode-demo",
+      "source": "src/app/api/provider/care-episode-demo/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/credential-review",
+      "source": "src/app/api/provider/credential-review/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/credentials",
+      "source": "src/app/api/provider/credentials/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/experience",
+      "source": "src/app/api/provider/experience/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/health-map",
+      "source": "src/app/api/provider/health-map/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/inbox",
+      "source": "src/app/api/provider/inbox/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/provision",
+      "source": "src/app/api/provider/provision/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/requests",
+      "source": "src/app/api/provider/requests/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/provider/supply",
+      "source": "src/app/api/provider/supply/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/quick-replies",
+      "source": "src/app/api/quick-replies/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/quick-replies/[id]",
+      "source": "src/app/api/quick-replies/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/seeker/continuity",
+      "source": "src/app/api/seeker/continuity/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/seeker/records",
+      "source": "src/app/api/seeker/records/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/seeker/requests/[requestId]",
+      "source": "src/app/api/seeker/requests/[requestId]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/seeker/requests/[requestId]/clarification",
+      "source": "src/app/api/seeker/requests/[requestId]/clarification/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/seeker/setup",
+      "source": "src/app/api/seeker/setup/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/seeker/turn",
+      "source": "src/app/api/seeker/turn/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/broadcasts",
+      "source": "src/app/api/v1/broadcasts/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/broadcasts/[id]",
+      "source": "src/app/api/v1/broadcasts/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/v1/contacts",
+      "source": "src/app/api/v1/contacts/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/contacts/[id]",
+      "source": "src/app/api/v1/contacts/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/v1/conversations",
+      "source": "src/app/api/v1/conversations/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/conversations/[id]",
+      "source": "src/app/api/v1/conversations/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/v1/conversations/[id]/messages",
+      "source": "src/app/api/v1/conversations/[id]/messages/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/v1/crm/actions",
+      "source": "src/app/api/v1/crm/actions/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/crm/appointments",
+      "source": "src/app/api/v1/crm/appointments/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/crm/communications",
+      "source": "src/app/api/v1/crm/communications/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/crm/follow-ups",
+      "source": "src/app/api/v1/crm/follow-ups/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/crm/journeys",
+      "source": "src/app/api/v1/crm/journeys/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/crm/outcomes",
+      "source": "src/app/api/v1/crm/outcomes/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/early-access/registrations",
+      "source": "src/app/api/v1/early-access/registrations/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/health-os",
+      "source": "src/app/api/v1/health-os/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/integrations/whatsmedi/events",
+      "source": "src/app/api/v1/integrations/whatsmedi/events/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/integrations/whatsmedi/worker",
+      "source": "src/app/api/v1/integrations/whatsmedi/worker/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/me",
+      "source": "src/app/api/v1/me/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/messages",
+      "source": "src/app/api/v1/messages/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/webhooks",
+      "source": "src/app/api/v1/webhooks/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/webhooks/[id]",
+      "source": "src/app/api/v1/webhooks/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/customer-quote-acceptances",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/customer-quote-acceptances/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/orders",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/orders/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/prescriptions",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/prescriptions/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/provider-actions",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/provider-actions/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/request-options",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/request-options/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/requests",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/requests/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/requests/[requestId]",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/requests/[requestId]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/requests/[requestId]/options",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/requests/[requestId]/options/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/review-approvals",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/review-approvals/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/v1/whatsmedi/pharmacy/upload-grants",
+      "source": "src/app/api/v1/whatsmedi/pharmacy/upload-grants/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/broadcast",
+      "source": "src/app/api/whatsapp/broadcast/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/broadcast/[id]/resume",
+      "source": "src/app/api/whatsapp/broadcast/[id]/resume/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/whatsapp/config",
+      "source": "src/app/api/whatsapp/config/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/config/recover",
+      "source": "src/app/api/whatsapp/config/recover/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/config/verify-registration",
+      "source": "src/app/api/whatsapp/config/verify-registration/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/media/[mediaId]",
+      "source": "src/app/api/whatsapp/media/[mediaId]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/whatsapp/react",
+      "source": "src/app/api/whatsapp/react/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/send",
+      "source": "src/app/api/whatsapp/send/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/templates/[id]",
+      "source": "src/app/api/whatsapp/templates/[id]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/api/whatsapp/templates/submit",
+      "source": "src/app/api/whatsapp/templates/submit/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/templates/sync",
+      "source": "src/app/api/whatsapp/templates/sync/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/api/whatsapp/webhook",
+      "source": "src/app/api/whatsapp/webhook/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/auth/callback",
+      "source": "src/app/auth/callback/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/auth/confirm",
+      "source": "src/app/auth/confirm/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/auth/name",
+      "source": "src/app/auth/name/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/auth/social",
+      "source": "src/app/auth/social/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/automations",
+      "source": "src/app/(dashboard)/automations/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/automations/[id]/edit",
+      "source": "src/app/(dashboard)/automations/[id]/edit/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/automations/[id]/logs",
+      "source": "src/app/(dashboard)/automations/[id]/logs/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/automations/new",
+      "source": "src/app/(dashboard)/automations/new/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/broadcasts",
+      "source": "src/app/(dashboard)/broadcasts/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/broadcasts/[id]",
+      "source": "src/app/(dashboard)/broadcasts/[id]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/broadcasts/new",
+      "source": "src/app/(dashboard)/broadcasts/new/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/build-control",
+      "source": "src/app/build-control/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/contacts",
+      "source": "src/app/(dashboard)/contacts/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/dashboard",
+      "source": "src/app/(dashboard)/dashboard/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/early-access/[audience]",
+      "source": "src/app/early-access/[audience]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/explore/[category]",
+      "source": "src/app/explore/[category]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/flows",
+      "source": "src/app/(dashboard)/flows/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/flows/[id]",
+      "source": "src/app/(dashboard)/flows/[id]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/flows/[id]/runs",
+      "source": "src/app/(dashboard)/flows/[id]/runs/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/forgot-password",
+      "source": "src/app/(auth)/forgot-password/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/help",
+      "source": "src/app/help/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/how-it-works",
+      "source": "src/app/how-it-works/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/inbox",
+      "source": "src/app/(dashboard)/inbox/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/join/[token]",
+      "source": "src/app/join/[token]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/login",
+      "source": "src/app/(auth)/login/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/medcaregpt",
+      "source": "src/app/medcaregpt/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/medimitra",
+      "source": "src/app/medimitra/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/notifications",
+      "source": "src/app/(dashboard)/notifications/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/pharmacy/[[...segments]]",
+      "source": "src/app/pharmacy/[[...segments]]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/pipelines",
+      "source": "src/app/(dashboard)/pipelines/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/pricing",
+      "source": "src/app/pricing/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/products",
+      "source": "src/app/products/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/products/[product]",
+      "source": "src/app/products/[product]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/provider",
+      "source": "src/app/provider/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/provider/ai-workforce",
+      "source": "src/app/provider/ai-workforce/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/provider/appointments",
+      "source": "src/app/provider/appointments/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/provider/follow-ups",
+      "source": "src/app/provider/follow-ups/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/provider/handoff",
+      "source": "src/app/provider/handoff/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/provider/health-map",
+      "source": "src/app/provider/health-map/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/provider/patients",
+      "source": "src/app/provider/patients/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/provider/patients/[personId]",
+      "source": "src/app/provider/patients/[personId]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/provider/patients/[personId]/health-os",
+      "source": "src/app/provider/patients/[personId]/health-os/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/provider/pharmacy/[[...segments]]",
+      "source": "src/app/provider/pharmacy/[[...segments]]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/provider/services",
+      "source": "src/app/provider/services/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/providers",
+      "source": "src/app/providers/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/providers/[category]",
+      "source": "src/app/providers/[category]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/reset-password",
+      "source": "src/app/(auth)/reset-password/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/resources",
+      "source": "src/app/resources/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/seekers",
+      "source": "src/app/seekers/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/seekers/[journey]",
+      "source": "src/app/seekers/[journey]/page.tsx",
+      "kind": "page",
+      "dynamic": true
+    },
+    {
+      "route": "/settings",
+      "source": "src/app/(dashboard)/settings/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/signup",
+      "source": "src/app/(auth)/signup/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/site-map",
+      "source": "src/app/site-map/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/sitemap.xml",
+      "source": "src/app/sitemap.xml/route.ts",
+      "kind": "handler",
+      "dynamic": false
+    },
+    {
+      "route": "/sitemap.xml/[category]",
+      "source": "src/app/sitemap.xml/[category]/route.ts",
+      "kind": "handler",
+      "dynamic": true
+    },
+    {
+      "route": "/solutions",
+      "source": "src/app/solutions/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/status",
+      "source": "src/app/status/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/trust",
+      "source": "src/app/trust/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/whatsapp",
+      "source": "src/app/whatsapp/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    },
+    {
+      "route": "/whatsmedi-ai",
+      "source": "src/app/whatsmedi-ai/page.tsx",
+      "kind": "page",
+      "dynamic": false
+    }
+  ]
+}

@@ -33,7 +33,7 @@ export class OnboardingSimulator {
   private readonly deliveries = new Map<string, SimulatedDelivery>();
 
   constructor(snapshot?: OnboardingSimulatorSnapshot) {
-    for (const session of snapshot?.sessions ?? []) this.sessions.set(session.sender.channelUserId, session);
+    for (const session of snapshot?.sessions ?? []) this.sessions.set(JSON.stringify([session.tenantId,session.sender.channelUserId]), session);
     for (const eventId of snapshot?.seenEventIds ?? []) this.seen.add(eventId);
     for (const delivery of snapshot?.deliveries ?? []) this.deliveries.set(delivery.eventId, delivery);
   }
@@ -41,11 +41,13 @@ export class OnboardingSimulator {
   receive(rawBody: string, signature: string | null, secret: string) {
     if (!verifySimulatorSignature(rawBody, signature, secret)) throw new Error("Invalid inbound signature");
     const event = JSON.parse(rawBody) as NormalizedInboundEvent;
-    if (this.seen.has(event.eventId)) return { duplicate: true, session: this.sessions.get(event.senderId) ?? null };
-    this.seen.add(event.eventId);
-    const existing = this.sessions.get(event.senderId) ?? createOnboardingSession(event.tenantId, normalizeWhatsAppSender(event.senderId), `sim-${event.senderId}` as string);
+    const senderKey = JSON.stringify([event.tenantId,event.senderId]);
+    const eventKey = JSON.stringify([event.tenantId,event.senderId,event.eventId]);
+    if (this.seen.has(eventKey)) return { duplicate: true, session: this.sessions.get(senderKey) ?? null };
+    const existing = this.sessions.get(senderKey) ?? createOnboardingSession(event.tenantId, normalizeWhatsAppSender(event.senderId), `sim-${crypto.createHash('sha256').update(senderKey).digest('hex')}`);
     const result = advanceOnboarding(existing, { ...event.input, eventId: event.eventId });
-    this.sessions.set(event.senderId, result.session);
+    this.seen.add(eventKey);
+    this.sessions.set(senderKey, result.session);
     this.deliveries.set(result.outbox.eventId, result.outbox);
     return { duplicate: false, session: result.session, reply: result.reply, outbox: result.outbox };
   }
@@ -57,7 +59,12 @@ export class OnboardingSimulator {
     return next;
   }
 
-  session(senderId: string) { return this.sessions.get(senderId) ?? null; }
+  session(senderId: string, tenantId?: string) {
+    if (tenantId) return this.sessions.get(JSON.stringify([tenantId,senderId])) ?? null;
+    const matches = [...this.sessions.values()].filter(session => session.sender.channelUserId === senderId);
+    if (matches.length > 1) throw new Error('Tenant context required');
+    return matches[0] ?? null;
+  }
 
   snapshot(): OnboardingSimulatorSnapshot {
     return {

@@ -1,0 +1,102 @@
+[
+  {
+    "path": "supabase/migrations/20261107105202_qclinic_practice_mode_whatsapp_integration_v2.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107105601_medcaregpt_september_to_final_consolidation.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107171000_drop_marketplace_legacy_overload.sql",
+    "versionPresent": false,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107102000_restore_wm_bridge_customer_person.sql",
+    "versionPresent": false,
+    "namePresent": false
+  },
+  {
+    "path": "supabase/migrations/20261106114000_pharmacy_orders_read_repeat_provenance.sql",
+    "versionPresent": false,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107110017_healthos_access_guard_reconciliation.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107105106_qclinic_provider_queue_reception_integration_v2.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107181340_passwordless_profile_bootstrap.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107174721_whatsapp_conversational_onboarding.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107104641_provider_whatsapp_lifecycle_event_projection.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107104618_provider_whatsapp_onboarding_service_delivery_spine.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107110047_healthmap_supply_freshness_fix.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107160000_provider_assignment_eligibility_wiring.sql",
+    "versionPresent": false,
+    "namePresent": false
+  },
+  {
+    "path": "supabase/migrations/20261107180000_provider_rematch_transaction.sql",
+    "versionPresent": false,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107150000_provider_eligibility_provenance.sql",
+    "versionPresent": false,
+    "namePresent": false
+  },
+  {
+    "path": "supabase/migrations/20261107104306_release_gates_e2e_control_plane.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107105956_healthos_september_to_final_e2e_consolidation.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107105230_provider_whatsapp_request_trigger_ambiguity_fix.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107104701_provider_whatsapp_transport_contract.sql",
+    "versionPresent": true,
+    "namePresent": true
+  },
+  {
+    "path": "supabase/migrations/20261107170000_marketplace_eligibility_inputs.sql",
+    "versionPresent": false,
+    "namePresent": true
+  }
+]

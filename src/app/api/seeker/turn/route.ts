@@ -3,6 +3,7 @@ import { answerSeekerTurn, buildSeekerContext, type SeekerEvidence } from '@/wha
 import { requireAuthenticatedSeeker } from '@/lib/auth/seeker';
 import { toErrorResponse } from '@/lib/auth/account';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
+import { getSeekerContinuitySnapshot } from '@/whatsmedi/carenetwork/seeker-continuity-service';
 type Body = { conversation_id?: string; message?: string; idempotency_key?: string };
 export async function POST(request: Request) {
   try {
@@ -17,10 +18,18 @@ export async function POST(request: Request) {
     if (replay.error) throw replay.error;
     if (prior.data && replay.data) return NextResponse.json({ conversation_id:conversationId, user_turn_id:prior.data.id, assistant_turn_id:replay.data.id, response:replay.data.content, replayed:true });
     const userTurn = prior.data ? { data: prior.data, error: null } : await db.from('whatsmedi_seeker_turns').insert({ conversation_id:conversationId, role:'user', content:body.message.trim(), idempotency_key:body.idempotency_key }).select('id').single(); if (userTurn.error || !userTurn.data) throw userTurn.error ?? new Error('user turn failed');
-    const lineage=await db.from('whatsmedi_health_observation_lineage').select('report_id,observation_id,completion_id,person_id').eq('account_id',seeker.accountId).eq('person_id',seeker.personId).limit(1).maybeSingle(); if (lineage.error || !lineage.data) throw new Error('seeker evidence unavailable');
+    const continuity = await getSeekerContinuitySnapshot();
+    const continuityQuestion = /pending|what should i do next|waiting for me|follow.?up|provider responded|family member|last care journey/i.test(body.message);
+    const lineage=await db.from('whatsmedi_health_observation_lineage').select('report_id,observation_id,completion_id,person_id').eq('account_id',seeker.accountId).eq('person_id',seeker.personId).limit(1).maybeSingle();
+    if ((lineage.error || !lineage.data) && !continuityQuestion) throw new Error('seeker evidence unavailable');
+    if (lineage.error || !lineage.data) {
+      const evidence: SeekerEvidence={ personId:seeker.personId, reportId:'', observationId:'', completionId:'', explanationId:'', nbaId:'', value:0, unit:'%', reportDate:'', continuity };
+      const answer=answerSeekerTurn(body.message,buildSeekerContext(evidence,seeker.personId)); const assistant=await db.from('whatsmedi_seeker_turns').insert({ conversation_id:conversationId, role:'assistant', content:answer.text, idempotency_key:body.idempotency_key, grounded:answer.grounded, safety_result:answer.safety }).select('id').single(); if (assistant.error || !assistant.data) throw assistant.error ?? new Error('assistant turn failed');
+      return NextResponse.json({ conversation_id:conversationId, user_turn_id:userTurn.data.id, assistant_turn_id:assistant.data.id, response:answer.text, grounded:answer.grounded, safety_result:answer.safety, provenance:{ continuity } });
+    }
     const observation=await db.from('whatsmedi_health_observations').select('value_numeric,unit,measured_at').eq('id',lineage.data.observation_id).single(); if (observation.error || !observation.data) throw new Error('seeker observation unavailable');
     const explanation=await db.from('whatsmedi_health_explanations').select('id').eq('observation_id',lineage.data.observation_id).maybeSingle(); const nba=await db.from('whatsmedi_next_best_actions').select('id').eq('completion_id',lineage.data.completion_id).eq('action_type','review_report').eq('status','current').maybeSingle();
-    const evidence: SeekerEvidence={ personId:seeker.personId, reportId:lineage.data.report_id, observationId:lineage.data.observation_id, completionId:lineage.data.completion_id, explanationId:explanation.data?.id ?? '', nbaId:nba.data?.id ?? '', value:Number(observation.data.value_numeric), unit:'%', reportDate:String(observation.data.measured_at).slice(0,10) };
+    const evidence: SeekerEvidence={ personId:seeker.personId, reportId:lineage.data.report_id, observationId:lineage.data.observation_id, completionId:lineage.data.completion_id, explanationId:explanation.data?.id ?? '', nbaId:nba.data?.id ?? '', value:Number(observation.data.value_numeric), unit:'%', reportDate:String(observation.data.measured_at).slice(0,10), continuity };
     const answer=answerSeekerTurn(body.message,buildSeekerContext(evidence,seeker.personId)); const assistant=await db.from('whatsmedi_seeker_turns').insert({ conversation_id:conversationId, role:'assistant', content:answer.text, idempotency_key:body.idempotency_key, report_id:evidence.reportId, observation_id:evidence.observationId, completion_id:evidence.completionId, explanation_id:evidence.explanationId || null, nba_id:evidence.nbaId || null, grounded:answer.grounded, safety_result:answer.safety }).select('id').single(); if (assistant.error || !assistant.data) throw assistant.error ?? new Error('assistant turn failed');
     return NextResponse.json({ conversation_id:conversationId, user_turn_id:userTurn.data.id, assistant_turn_id:assistant.data.id, response:answer.text, grounded:answer.grounded, safety_result:answer.safety, provenance:evidence });
   } catch (error) { return toErrorResponse(error); }

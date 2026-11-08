@@ -11,7 +11,7 @@ import type {
 } from '../health-context/authorization';
 import type { HealthContextPurpose } from '../health-context/types';
 import type { PersonId } from '../identity/types';
-import { PROVIDER_TYPES, type ProviderType } from '../provider-experience/provider-type-registry';
+import { PROVIDER_TYPES, PROVIDER_ONBOARDING_CATEGORIES, type ProviderType } from '../provider-experience/provider-type-registry';
 import { ServiceRequestContractEngine, type ProviderEligibility, type ServiceRequest } from './service-request-contract';
 import {
   HealthContextConsentAuthority,
@@ -108,8 +108,9 @@ beforeAll(async () => {
 afterAll(async () => fixture?.close());
 
 describe('J1 seeker-provider composition', () => {
-  it('executes one shared submission path for all fourteen provider categories', async () => {
-    expect(PROVIDER_TYPES).toHaveLength(14);
+  it('executes one shared submission path for every internal provider type behind the fourteen public categories', async () => {
+    expect(PROVIDER_ONBOARDING_CATEGORIES).toHaveLength(14);
+    expect(PROVIDER_TYPES).toEqual(expect.arrayContaining(PROVIDER_ONBOARDING_CATEGORIES.flatMap(item => item.providerType ? [item.providerType] : [])));
     for (const category of PROVIDER_TYPES) {
       const { journey, careNetwork } = createJourney();
       const submitted = await journey.submit(seeker, request(category));

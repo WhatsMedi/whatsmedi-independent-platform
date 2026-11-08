@@ -2,6 +2,16 @@ import { describe, expect, it } from "vitest";
 import { OnboardingSimulator, signSimulatorEvent } from "./onboarding-simulator";
 
 describe("provider-independent onboarding simulator", () => {
+  it('isolates the same sender and webhook ID across tenants', () => {
+    const simulator = new OnboardingSimulator();
+    for (const tenantId of ['tenant-a','tenant-b']) {
+      const body=JSON.stringify({eventId:'same-id',senderId:'same-sender',tenantId,input:{}});
+      expect(simulator.receive(body,signSimulatorEvent(body,'secret'),'secret').duplicate).toBe(false);
+    }
+    expect(simulator.session('same-sender','tenant-a')?.tenantId).toBe('tenant-a');
+    expect(simulator.session('same-sender','tenant-b')?.tenantId).toBe('tenant-b');
+    expect(()=>simulator.session('same-sender')).toThrow('Tenant context required');
+  });
   it("requires signatures and rejects replay while supporting delivery callbacks", () => {
     const simulator = new OnboardingSimulator();
     const secret = "development-only-simulator-secret";

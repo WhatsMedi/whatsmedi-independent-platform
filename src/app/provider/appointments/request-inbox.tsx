@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type {
   ProviderRequest,
@@ -35,6 +35,7 @@ function RequestCard({ request }: { request: ProviderRequest }) {
   const router = useRouter();
   const [evidence, setEvidence] = useState('');
   const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
   const [message, setMessage] = useState('');
   const [command, setCommand] = useState<{
     state: ProviderState;
@@ -42,6 +43,8 @@ function RequestCard({ request }: { request: ProviderRequest }) {
     evidence: string;
   } | null>(null);
   async function decide(state: ProviderState) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     const current =
       command?.state === state && command.evidence === evidence
         ? command
@@ -51,6 +54,7 @@ function RequestCard({ request }: { request: ProviderRequest }) {
     try {
       const response = await fetch('/api/provider/requests', {
         method: 'POST',
+        signal: AbortSignal.timeout(15000),
         headers: {
           'content-type': 'application/json',
           'idempotency-key': current.key,
@@ -65,13 +69,14 @@ function RequestCard({ request }: { request: ProviderRequest }) {
       const result = await response.json();
       if (!response.ok)
         throw new Error(result.error?.message ?? 'Decision was not recorded');
-      setMessage('Decision recorded.');
+      setMessage(state === 'accepted' ? 'Request accepted. Care has not been marked completed.' : 'Request rejected.');
       router.refresh();
     } catch (error) {
       setMessage(
         error instanceof Error ? error.message : 'Unable to record decision'
       );
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }

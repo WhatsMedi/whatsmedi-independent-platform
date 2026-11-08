@@ -42,13 +42,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install the Supabase CLI
-        uses: supabase/setup-cli@v3
+      - name: Set up Node for the published CLI
+        uses: actions/setup-node@v7
         with:
-          # Pinned rather than `latest`: this check is infrastructure,
-          # and a CLI release changing behaviour should be a deliberate
-          # bump in a PR, not a Tuesday where main goes red.
-          version: 2.113.0
+          node-version: 24
+
+      - name: Install the pinned Supabase CLI from npm
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/whatsmedi-cli" --ignore-scripts --no-audit --no-fund supabase@2.113.0
+          echo "$RUNNER_TEMP/whatsmedi-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          test "$("$RUNNER_TEMP/whatsmedi-cli/node_modules/.bin/supabase" --version)" = "2.113.0"
 
       - name: Start Postgres
         run: supabase db start

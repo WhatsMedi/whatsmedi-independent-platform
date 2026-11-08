@@ -1,0 +1,29 @@
+
+> wacrm@0.8.0 test
+> vitest run
+
+
+ RUN  v4.1.11 C:/Users/pc/WhatsMedi/wacrm
+
+ ❯ src/whatsmedi/crm/crm-runtime-write-e2e.test.ts (4 tests | 4 skipped) 686ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/whatsmedi/crm/crm-runtime-write-e2e.test.ts > WhatsMedi CRM - REAL WRITE PATH E2E
+Error: Gate 2 E2E account fixture unavailable: column accounts.owner_id does not exist
+ ❯ src/whatsmedi/crm/crm-runtime-write-e2e.test.ts:62:13
+     60|
+     61|     if (accountError || !account) {
+     62|       throw new Error(
+       |             ^
+     63|         `Gate 2 E2E account fixture unavailable: ${
+     64|           accountError?.message ?? 'not found'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 146 passed (147)
+      Tests  1242 passed | 4 skipped (1246)
+   Start at  13:42:48
+   Duration  43.03s (transform 5.66s, setup 0ms, import 26.94s, tests 38.94s, environment 60ms)
+

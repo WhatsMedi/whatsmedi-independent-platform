@@ -1,0 +1,63 @@
+{
+  "requestedPeriod": "2026-09-16 through 2026-11-08",
+  "canonicalRepository": "WhatsMedi/whatsmedi-independent-platform",
+  "documents": [
+    {
+      "id": "PDF-01",
+      "originalName": "Master Asset Register draft for WhatsMedi(3).pdf",
+      "originalSha256": "90d328ecad6c3ee73622f6bde80ffd2377d24eaea22fa78846c8cbf90355a9fe",
+      "pages": 22,
+      "extractedSource": "PDF-01.md",
+      "extractedSha256": "a459d0e659c5497c6a34bbc8966471872a049bbab48a99bf2778673ecace8d26",
+      "credentialPatternRedactions": 0,
+      "role": "requirement/reference, not executable code",
+      "acceptance": "NOT_ESTABLISHED_BY_IMPORT"
+    },
+    {
+      "id": "PDF-02",
+      "originalName": "WhatsMedi™ Canonical Platform, Product & Operating Architecture(5).pdf",
+      "originalSha256": "58b3762315d035249ac7ee6e787b8e6ff699626f79861b39adaaab6f88b87ccf",
+      "pages": 311,
+      "extractedSource": "PDF-02.md",
+      "extractedSha256": "8844b482dca089c5f489ef2a7cbfde91a7a98299eba22eb632e3097650a31af8",
+      "credentialPatternRedactions": 0,
+      "role": "requirement/reference, not executable code",
+      "acceptance": "NOT_ESTABLISHED_BY_IMPORT"
+    },
+    {
+      "id": "PDF-03",
+      "originalName": "WhatsMedi™ — Master Product & Engineering Blueprint(8).pdf",
+      "originalSha256": "b26cfcd2eeee9f4ada13e2f3b242f71c3aa8a1725725b6195adb9fdae6bbdda2",
+      "pages": 19,
+      "extractedSource": "PDF-03.md",
+      "extractedSha256": "f918cccc45ecaa8522089bb66f5e54dd2e075b46b05ef0c6fa96db3e3d5d35d1",
+      "credentialPatternRedactions": 0,
+      "role": "requirement/reference, not executable code",
+      "acceptance": "NOT_ESTABLISHED_BY_IMPORT"
+    },
+    {
+      "id": "PDF-04",
+      "originalName": "WhatsMedi™-To 10000 Journeys (1)(4).pdf",
+      "originalSha256": "fe2d7bca1746c17a48bcc75a738b09c099bf4587a92d9783c0ec661c33b85fde",
+      "pages": 283,
+      "extractedSource": "PDF-04.md",
+      "extractedSha256": "77e3e250d6bf9259cd43918f1625ddf9678a74f56dfd2174174f6b1f286b6b03",
+      "credentialPatternRedactions": 0,
+      "role": "requirement/reference, not executable code",
+      "acceptance": "NOT_ESTABLISHED_BY_IMPORT"
+    },
+    {
+      "id": "PDF-05",
+      "originalName": "WhatsMedi™-To 10000 Journeys(2).pdf",
+      "originalSha256": "b92d8fadac32e2a31654e2ee72df20321edb6b4e75d1c967f69e7d167d3f7eb5",
+      "pages": 266,
+      "extractedSource": "PDF-05.md",
+      "extractedSha256": "2a13324d3e253d414bdafd71dd07a7044ab202bdf86273ff75eb881a56af406c",
+      "credentialPatternRedactions": 0,
+      "role": "requirement/reference, not executable code",
+      "acceptance": "NOT_ESTABLISHED_BY_IMPORT"
+    }
+  ],
+  "unavailableAttachment": "WhatsMedi_Collected_Work_16Sep_to_08Nov2026(2).zip",
+  "priorAvailableCollection": "Original collection retained in this session; unavailable upload was not read."
+}

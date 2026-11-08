@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "3eab45bce8490497a65542661e76f00d44edf361",
+  "workflowRun": 42472756665,
+  "status": "PASS",
+  "CLI": "2.113.0 via pinned official npm packages",
+  "cleanMigrationReplay": "PASS",
+  "schemaVerification": "PASS",
+  "hostedDatabaseWrites": false,
+  "liveWebsiteDeployment": false
+}

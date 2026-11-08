@@ -1,0 +1,17 @@
+{
+  "repository": "WhatsMedi/whatsmedi-independent-platform",
+  "baseCommit": "aa631bfe945dbc09229dab4fc6b94cc0f376f06b",
+  "treeComplete": true,
+  "verifiedFiles": 2176,
+  "backupBranch": "backup/pre-consolidation-20261108-aa631bf",
+  "runtimeSource": "canonical GitHub tree; recovered files applied selectively",
+  "homepage": "current canonical src/app/page.tsx and composer preserved",
+  "branding": "current canonical image assets, registry, favicon and metadata preserved",
+  "notIncluded": [
+    "Windows local-only/uncommitted files",
+    "complete historical-repository workflow port",
+    "unverified large archives/deployments"
+  ],
+  "databaseMigrations": "source files recovered; not applied to any hosted database",
+  "productionDeployment": false
+}

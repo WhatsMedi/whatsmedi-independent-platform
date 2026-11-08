@@ -53,11 +53,10 @@ const manage = (operation: string, input: Record<string, unknown>) =>
     serviceId: service.serviceId,
     ...input,
   });
-const matches = () => matchSupply(f.db, actor, entry.personId, requirement);
+const matches = () => matchSupply(f.db, actor, entry.personId, entry.personId, requirement);
 beforeAll(async () => {
   f = await createOperationalDatabase();
   for (const name of [
-    '20260927090000_whatsmedi_health_os_transactions.sql',
     '20260927110000_whatsmedi_gate4_operational_execution.sql',
     '20261003120000_whatsmedi_gate5_supply.sql',
     '20261101150000_whatsmedi_gate5_account_safe.sql',
@@ -65,9 +64,12 @@ beforeAll(async () => {
     '20261104153000_whatsmedi_provider_request_actions.sql',
     '20261104190000_whatsmedi_gate5_category_service_binding.sql',
     '20261105010000_caregiver_authority.sql',
+    '20261105070000_seeker_person_provisioning_and_selection.sql',
     '20261105020000_whatsmedi_medication_reminders.sql',
     '20261105030000_health_os_engagement_candidates.sql',
     '20261105051000_provider_response_engagement_admissions.sql',
+    '20261105220000_gate5_binding_consent_resolution.sql',
+    '20261105221000_gate5_subject_actor_resolution.sql',
   ])
     await f.sql().exec(await readFile('supabase/migrations/' + name, 'utf8'));
   await f
@@ -228,7 +230,7 @@ async function createGovernedProviderRequest(daysFromNow: number) {
     timezone: 'Asia/Kolkata',
     capacity: 1,
   });
-  const [match] = await matchSupply(f.db, actor, entry.personId, {
+  const [match] = await matchSupply(f.db, actor, entry.personId, entry.personId, {
     ...requirement,
     from: new Date(start).toISOString(),
     to: new Date(start + 1800000).toISOString(),
@@ -284,7 +286,7 @@ it('matches persisted canonical supply with terms, verification and slot provena
 });
 it('excludes a provider outside the requested service area', async () => {
   expect(
-    await matchSupply(f.db, actor, entry.personId, {
+    await matchSupply(f.db, actor, entry.personId, entry.personId, {
       ...requirement,
       location: 'SYNTHETIC-OUTSIDE-SERVICE-AREA',
     })
@@ -756,7 +758,7 @@ it('reconciles a lost finalization response after restart without duplicating th
     from: new Date(start).toISOString(),
     to: new Date(start + 1800000).toISOString(),
   };
-  const [match] = await matchSupply(f.db, actor, entry.personId, request);
+  const [match] = await matchSupply(f.db, actor, entry.personId, entry.personId, request);
   const key = randomUUID();
   f.setGate5ProviderResponseLoss(true);
   try {
@@ -835,7 +837,7 @@ it('fails a provider write before commit and replays the truthful failed result 
     from: new Date(start).toISOString(),
     to: new Date(start + 1800000).toISOString(),
   };
-  const [match] = await matchSupply(f.db, actor, entry.personId, request);
+  const [match] = await matchSupply(f.db, actor, entry.personId, entry.personId, request);
   const key = randomUUID();
   await f
     .sql()
@@ -905,7 +907,7 @@ it('recovers a post-commit status-projection failure from the single durable req
     from: new Date(start).toISOString(),
     to: new Date(start + 1800000).toISOString(),
   };
-  const [match] = await matchSupply(f.db, actor, entry.personId, request);
+  const [match] = await matchSupply(f.db, actor, entry.personId, entry.personId, request);
   const key = randomUUID();
   await f
     .sql()
@@ -1145,7 +1147,7 @@ it('rejection releases capacity and reconstructs a non-success Next proposal', a
     from: new Date(second).toISOString(),
     to: new Date(second + 1800000).toISOString(),
   };
-  const [m] = await matchSupply(f.db, actor, entry.personId, req);
+  const [m] = await matchSupply(f.db, actor, entry.personId, entry.personId, req);
   const created = await execute(m);
   expect(created.status).toBe('completed');
   rejectedId = created.executionId!;
@@ -1160,7 +1162,7 @@ it('rejection releases capacity and reconstructs a non-success Next proposal', a
     (await readGate5NextLoop(f.db, actor, entry.personId, rejectedId)).next
       .decision
   ).toBe('seek_alternative_supply');
-  expect(await matchSupply(f.db, actor, entry.personId, req)).toHaveLength(1);
+  expect(await matchSupply(f.db, actor, entry.personId, entry.personId, req)).toHaveLength(1);
   await expect(
     providerDecision(f.db, actor, {
       requestId: rejectedId,
@@ -1209,8 +1211,8 @@ it('competing asynchronous governed requests allocate one capacity unit; cancell
     from: new Date(start).toISOString(),
     to: new Date(start + 1800000).toISOString(),
   };
-  const [a] = await matchSupply(f.db, actor, entry.personId, req),
-    [b] = await matchSupply(f.db, actor, entry.personId, req);
+  const [a] = await matchSupply(f.db, actor, entry.personId, entry.personId, req),
+    [b] = await matchSupply(f.db, actor, entry.personId, entry.personId, req);
   const results = await Promise.all([execute(a), execute(b)]);
   expect(results.map((r) => r.status).sort()).toEqual(['completed', 'failed']);
   const id = results.find((r) => r.status === 'completed')!.executionId!;
@@ -1221,7 +1223,7 @@ it('competing asynchronous governed requests allocate one capacity unit; cancell
     state: 'cancelled',
     evidence: 'SYNTHETIC cancellation',
   });
-  expect(await matchSupply(f.db, actor, entry.personId, req)).toHaveLength(1);
+  expect(await matchSupply(f.db, actor, entry.personId, entry.personId, req)).toHaveLength(1);
 });
 it('expired reservations cannot be accepted and no longer consume capacity', async () => {
   const start = Date.now() + 3 * 86400000;
@@ -1236,7 +1238,7 @@ it('expired reservations cannot be accepted and no longer consume capacity', asy
     from: new Date(start).toISOString(),
     to: new Date(start + 1800000).toISOString(),
   };
-  const [m] = await matchSupply(f.db, actor, entry.personId, req);
+  const [m] = await matchSupply(f.db, actor, entry.personId, entry.personId, req);
   const r = await execute(m);
   await f
     .sql()
@@ -1263,7 +1265,7 @@ it('expired reservations cannot be accepted and no longer consume capacity', asy
       payload: { question: 'Synthetic question' },
     })
   ).rejects.toThrow(/expired/);
-  expect(await matchSupply(f.db, actor, entry.personId, req)).toHaveLength(1);
+  expect(await matchSupply(f.db, actor, entry.personId, entry.personId, req)).toHaveLength(1);
 });
 it('cross-account supply grants request-only access to the assigned provider', async () => {
   const remoteUser = randomUUID(),
@@ -1343,7 +1345,7 @@ it('cross-account supply grants request-only access to the assigned provider', a
     timezone: 'UTC',
     capacity: 1,
   });
-  const [m] = await matchSupply(f.db, actor, entry.personId, {
+  const [m] = await matchSupply(f.db, actor, entry.personId, entry.personId, {
     ...requirement,
     location: 'REMOTE-TEST',
     deliveryMode: 'remote',
