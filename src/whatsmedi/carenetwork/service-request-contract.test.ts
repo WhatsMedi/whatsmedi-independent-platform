@@ -5,7 +5,7 @@ import {
   authorizeAccountAccess,
   type AccountAuthorization,
 } from '../operations/account-authorization';
-import { PROVIDER_TYPES } from '../provider-experience/provider-type-registry';
+import { PROVIDER_TYPES, PROVIDER_ONBOARDING_CATEGORIES } from '../provider-experience/provider-type-registry';
 import {
   ServiceRequestContractEngine,
   ServiceRequestContractError,
@@ -85,7 +85,8 @@ beforeAll(() => {
 
 describe('universal service-request contract', () => {
   it('validates every registry category and rejects unknown categories', () => {
-    expect(PROVIDER_TYPES).toHaveLength(14);
+    expect(PROVIDER_ONBOARDING_CATEGORIES).toHaveLength(14);
+    expect(PROVIDER_TYPES).toEqual(expect.arrayContaining(PROVIDER_ONBOARDING_CATEGORIES.flatMap(item => item.providerType ? [item.providerType] : [])));
     for (const category of PROVIDER_TYPES)
       expect(isProviderEligible(eligibility(category))).toBe(true);
     expect(isProviderEligible(eligibility('UNSUPPORTED'))).toBe(false);

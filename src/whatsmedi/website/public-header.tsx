@@ -2,82 +2,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import {
-  AI_PLATFORM_DEVELOPER_SECTIONS,
-  HEALTHCARE_SOLUTIONS,
-  PROVIDER_JOURNEYS,
-} from './public-catalog';
 import { WHATSMEDI_BRAND_ASSETS } from './brand-assets';
-type Item = { label: string; href: string; sectionHeading?: boolean };
-const groups: { label: string; items: Item[] }[] = [
-  {
-    label: 'Products',
-    items: [
-      { label: 'Products overview', href: '/products' },
-      { label: 'WhatsMedi Health™', href: '/products/whatsmedi-health' },
-      {
-        label: 'WhatsMedi Clinical Copilot™',
-        href: '/products/clinical-copilot',
-      },
-      { label: 'WhatsMedi One™', href: '/products/whatsmedi-one' },
-      {
-        label: 'WhatsMedi Healthcare AI Platform™',
-        href: '/products/healthcare-ai-platform',
-      },
-      {
-        label: 'Powered by MedCareGPT™ — shared intelligence',
-        href: '/products/medcaregpt',
-      },
-    ],
-  },
-  {
-    label: 'Seekers',
-    items: [
-      { label: 'For seekers', href: '/seekers' },
-      { label: 'Ask a Health Question', href: '/seekers/ask-health-question' },
-      { label: 'Understand a Symptom', href: '/seekers/understand-symptom' },
-      {
-        label: 'Understand a Medical Report',
-        href: '/seekers/understand-medical-report',
-      },
-      { label: 'Take a Health Check', href: '/seekers/health-check' },
-      { label: 'Build Healthier Habits', href: '/seekers/healthier-habits' },
-      { label: 'Manage Family Health', href: '/seekers/family-health' },
-      { label: 'Find and Navigate Care', href: '/seekers/find-care' },
-      { label: 'Follow Up and Stay Connected', href: '/seekers/follow-up' },
-    ],
-  },
-  {
-    label: 'Providers',
-    items: [
-      { label: 'For providers', href: '/providers' },
-      ...PROVIDER_JOURNEYS.map(([, label, href]) => ({ label, href })),
-    ],
-  },
-  {
-    label: 'Solutions',
-    items: [
-      { label: 'All Healthcare Solutions', href: '/solutions' },
-      ...HEALTHCARE_SOLUTIONS.map((solution) => ({
-        label: solution.title,
-        href: solution.href,
-      })),
-    ],
-  },
-  {
-    label: 'Explore',
-    items: [
-      { label: 'AI Platform & Developers', href: '/ai-platform' },
-      ...AI_PLATFORM_DEVELOPER_SECTIONS.flatMap((section) => [
-        { label: section.label, href: '#', sectionHeading: true },
-        ...section.links,
-      ]),
-      { label: 'Resources & Learning', href: '/resources' },
-      { label: 'Trust, Safety & Privacy', href: '/trust' },
-      { label: 'Company', href: '/about' },
-    ],
-  },
-];
+import { PUBLIC_NAVIGATION as groups, type PublicNavigationItem as Item } from './navigation-registry';
 const renderNavigationItem = (item: Item, close: () => void) =>
   item.sectionHeading ? (
     <p
@@ -106,8 +32,10 @@ export function PublicHeader() {
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        const trigger = root.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]');
         setOpen(null);
         setMobile(false);
+        trigger?.focus();
       }
     };
     document.addEventListener('mousedown', outside);
@@ -120,6 +48,9 @@ export function PublicHeader() {
   return (
     <header
       ref={root}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(null);
+      }}
       className="relative z-20 border-b border-slate-100 bg-white"
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
@@ -141,7 +72,7 @@ export function PublicHeader() {
             <div key={group.label}>
               <button
                 aria-expanded={open === group.label}
-                aria-haspopup="true"
+                aria-controls={`public-nav-${group.label.toLowerCase()}`}
                 onClick={() =>
                   setOpen(open === group.label ? null : group.label)
                 }
@@ -150,7 +81,7 @@ export function PublicHeader() {
                 {group.label}
               </button>
               {open === group.label && (
-                <div className="absolute top-[4.75rem] left-1/2 w-[min(42rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+                <div id={`public-nav-${group.label.toLowerCase()}`} className="absolute top-[4.75rem] left-1/2 max-h-[calc(100dvh-6rem)] w-[min(42rem,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
                   <p className="text-xs font-semibold tracking-wide text-teal-700 uppercase">
                     {group.label}
                   </p>
@@ -178,10 +109,10 @@ export function PublicHeader() {
             Log in
           </Link>
           <Link
-            href="/signup"
+            href="/whatsmedi-ai"
             className="hidden rounded-lg bg-slate-950 px-3 py-2 text-sm font-medium text-white sm:inline"
           >
-            Early Access
+            Ask WhatsMedi
           </Link>
           <button
             onClick={() => setMobile(!mobile)}
@@ -227,11 +158,11 @@ export function PublicHeader() {
                 Log in
               </Link>
               <Link
-                href="/signup"
+                href="/whatsmedi-ai"
                 onClick={() => setMobile(false)}
                 className="rounded-lg bg-slate-950 px-3 py-3 text-center text-sm text-white"
               >
-                Early Access
+                Ask WhatsMedi
               </Link>
             </div>
           </div>

@@ -1,0 +1,68 @@
+{
+  "numTotalTests": 2188,
+  "numPassedTests": 2154,
+  "numFailedTests": 11,
+  "numPendingTests": 23,
+  "numFailedTestSuites": 13,
+  "failures": [
+    {
+      "path": "src/whatsmedi/build-control/gate1-current.test.ts",
+      "setupError": "",
+      "failedAssertions": [
+        "Gate 1 current local evidence ingests the checked-in hosted artifact through the actual evaluator"
+      ]
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate4-progress.test.ts",
+      "setupError": "",
+      "failedAssertions": [
+        "keeps Gate 4 locked when predecessor current certification is incomplete"
+      ]
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate5-progress.test.ts",
+      "setupError": "",
+      "failedAssertions": [
+        "keeps Gates 5 and 6 locked until their current predecessor evidence is certified"
+      ]
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate6.test.ts",
+      "setupError": "",
+      "failedAssertions": [
+        "Gate 6 local security proof proves sensitive database tables have RLS and deny direct public access",
+        "Gate 6 local security proof does not publish credential-bearing server environment names to browser code or evidence"
+      ]
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate4-e2e.test.ts",
+      "setupError": "relation \"whatsmedi_health_ingests\" already exists",
+      "failedAssertions": []
+    },
+    {
+      "path": "src/whatsmedi/operations/all-provider-activation.test.ts",
+      "setupError": "",
+      "failedAssertions": [
+        "all provider categories: private setup through independent review OPTICAL_PRACTICE preserves credential, reviewer, pause and activation boundaries",
+        "all provider categories: private setup through independent review OPTOMETRIST preserves credential, reviewer, pause and activation boundaries",
+        "all provider categories: private setup through independent review SPECIALTY_CARE preserves credential, reviewer, pause and activation boundaries"
+      ]
+    },
+    {
+      "path": "src/whatsmedi/website/brand-assets.test.ts",
+      "setupError": "",
+      "failedAssertions": [
+        "WhatsMedi brand lock does not retain the former generated purple icon implementation",
+        "WhatsMedi brand lock rejects the obsolete green-only master from active logo surfaces"
+      ]
+    },
+    {
+      "path": "src/whatsmedi/website/brand-route-regression.test.ts",
+      "setupError": "",
+      "failedAssertions": [
+        "route-wide WhatsMedi brand lock keeps the canonical metadata and icon surfaces wired to the registry"
+      ]
+    }
+  ],
+  "classification": "All remaining failing assertions/setup suites also failed in the unchanged baseline comparison; not release acceptance."
+}

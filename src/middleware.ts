@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { pharmacyHostPath } from '@/whatsmedi/pharmacy/host-routing'
 import { assertIndependentRuntime } from '@/lib/independent-runtime'
+import { loginDestination } from '@/lib/auth/login-destination'
 
 export async function middleware(request: NextRequest) {
   // The independent platform must never boot with a legacy WACRM origin,
@@ -121,8 +122,11 @@ export async function middleware(request: NextRequest) {
       url.pathname = `/join/${encodeURIComponent(inviteToken)}`
       url.search = ''
     } else {
-      url.pathname = '/dashboard'
-      url.search = ''
+      const role = request.nextUrl.searchParams.get('role')
+      const next = request.nextUrl.searchParams.get('next') ?? (role === 'provider' ? '/provider' : role === 'developer' ? '/ai-platform' : null)
+      const destination = new URL(loginDestination(next, null), request.url)
+      url.pathname = destination.pathname
+      url.search = destination.search
     }
     return withRefreshedCookies(NextResponse.redirect(url))
   }

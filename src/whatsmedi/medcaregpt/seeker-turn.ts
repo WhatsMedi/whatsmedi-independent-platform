@@ -1,7 +1,9 @@
 import { routeUniversalConversation } from './universal-entry-router';
+import type { SeekerContinuitySnapshot } from '../carenetwork/seeker-continuity';
 
 export type SeekerEvidence = {
   personId: string; reportId: string; observationId: string; completionId: string; explanationId: string; nbaId: string; value: number; unit: '%'; reportDate: string; hasPriorContext?: boolean;
+  continuity?: SeekerContinuitySnapshot;
 };
 
 export function buildSeekerContext(evidence: SeekerEvidence, authenticatedPersonId: string) {
@@ -13,6 +15,11 @@ export function answerSeekerTurn(message: string, context: ReturnType<typeof bui
   const route = routeUniversalConversation(message);
   if (route.status === 'requires_human_handoff') return { text: route.message, grounded: false, safety: 'handoff' as const };
   const value = message.toLowerCase();
+  if (/pending|what should i do next|waiting for me|follow.?up/.test(value) && context.continuity) {
+    const current = context.continuity.now[0] ?? context.continuity.next[0];
+    if (!current) return { text: 'I do not have a verified pending action or follow-up for you right now.', grounded: true, safety: 'safe' as const };
+    return { text: `${current.title}. ${current.actionable ? 'Your next step is to continue this follow-up.' : 'I will keep this in your care context.'}`, grounded: true, safety: 'safe' as const };
+  }
   if (/fasting glucose|last year|previous|improved|trend/.test(value)) {
     if (/improved|trend/.test(value)) return { text: 'I have one HbA1c result in this health context, so there is not enough longitudinal evidence to determine a trend.', grounded: true, safety: 'safe' as const };
     return { text: 'I do not have that result in this health context. You can provide an authorised report for review or discuss it with your clinician.', grounded: true, safety: 'safe' as const };

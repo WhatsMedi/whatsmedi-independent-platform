@@ -1,0 +1,29 @@
+{
+  "base": "aa631bfe945dbc09229dab4fc6b94cc0f376f06b",
+  "branches": [
+    {
+      "name": "codex/integrate-canonical-preview",
+      "ahead": 0,
+      "behind": 4,
+      "decision": "already contained in canonical"
+    },
+    {
+      "name": "codex/reconcile-local-remote-final",
+      "ahead": 0,
+      "behind": 1,
+      "decision": "already contained in canonical"
+    },
+    {
+      "name": "codex/whatsmedi-web-live-p0-1b",
+      "ahead": 2,
+      "behind": 5,
+      "decision": "early access change superseded by newer shared availability policy; preserve current branding rather than replay old variants"
+    }
+  ],
+  "dependencyPRs": "automatic dependency upgrades are not recovered feature work; left pending",
+  "historicalRepository": {
+    "name": "WhatsMedi/whatsmedi-platform",
+    "head": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+    "status": "reviewed status/source inventory; SQLite synthetic workflows not ported by blind copy"
+  }
+}

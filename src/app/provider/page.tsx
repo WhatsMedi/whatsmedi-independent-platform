@@ -37,6 +37,7 @@ export default async function ProviderPage({
       authorization.role === 'owner'
     )
       showOnboarding = true;
+    else throw error;
   }
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">

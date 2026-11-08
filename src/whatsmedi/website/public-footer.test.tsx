@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PublicFooter } from "./public-footer";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -33,10 +36,12 @@ describe("unified public footer frame", () => {
   });
 
   it("keeps social destinations in one accessible footer row", () => {
-    expect(source).toContain('aria-label="WhatsMedi social media"');
+    vi.stubGlobal("React", React);
+    const html = renderToStaticMarkup(<PublicFooter />);
+    expect(html).toContain('aria-label="WhatsMedi social media"');
     for (const platform of ["Instagram", "LinkedIn", "Facebook", "WhatsApp Support", "Share WhatsMedi on X"]) {
       expect(source).toContain(`label: "${platform}"`);
-      expect(source).toContain(`aria-label={\`${platform} (opens in a new tab)\`}`);
+      expect(html).toContain(`aria-label="${platform} (opens in a new tab)"`);
     }
     expect(source).toContain("function SocialMark");
     expect(source).toContain('target="_blank"');

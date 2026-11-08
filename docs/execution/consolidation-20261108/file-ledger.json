@@ -1,0 +1,878 @@
+[
+  {
+    "path": "docs/execution/CANONICAL-INFORMATION-ARCHITECTURE.md",
+    "action": "add",
+    "sha256": "44b83a59e046a28b4d9a26dc50696f2ff6d7c891efcabed7bbc1ff8ac49b0dea",
+    "baseBlob": null
+  },
+  {
+    "path": "docs/execution/canonical-ia-register-20261107.json",
+    "action": "add",
+    "sha256": "8fa20b998b1fe41d510f3ec18f282e6d5589f5a1db3b6f7b6d33cdecaa41a743",
+    "baseBlob": null
+  },
+  {
+    "path": "docs/execution/consolidation-20261108/branch-reconciliation.json",
+    "action": "add",
+    "sha256": "93bb0d17041983b3b0e6d2003968cb3723e6c999f00fc03d99ca80f2ce42c6cd",
+    "baseBlob": null
+  },
+  {
+    "path": "docs/execution/consolidation-20261108/historical-archive-register.csv",
+    "action": "add",
+    "sha256": "d2eb96e20648fb145cc942e4077bfbfda3bd694840a0198ababdb2ddd5c01d3c",
+    "baseBlob": null
+  },
+  {
+    "path": "docs/execution/consolidation-20261108/historical-library-source-map.json",
+    "action": "add",
+    "sha256": "4f61872ba453cfbb5f608bd57e0704516126b8389f7aa72376064ee1983b4354",
+    "baseBlob": null
+  },
+  {
+    "path": "docs/execution/consolidation-20261108/historical-scope-summary.json",
+    "action": "add",
+    "sha256": "8fe7a6f1ac537798835ecb745824961f1bee9c82ad4d02bb842b308a4e6a95bb",
+    "baseBlob": null
+  },
+  {
+    "path": "docs/execution/consolidation-20261108/source-baseline.json",
+    "action": "add",
+    "sha256": "46c975cded65bb8aa0a40466dd54255295b5c1b0dd112918033db30f1cc33bf4",
+    "baseBlob": null
+  },
+  {
+    "path": "docs/execution/plg-ia-migration-reconciliation-20261107.json",
+    "action": "add",
+    "sha256": "bfd8b7e11eb1bf30c3c6062c6cd294a9b0c95db1b789748186da29e4928cca36",
+    "baseBlob": null
+  },
+  {
+    "path": "scripts/execution/canonical-ia-inventory.mjs",
+    "action": "add",
+    "sha256": "354848a0579cd3bdd4e4149de8edabf1e4da0208b028473771f300499b1d0bdc",
+    "baseBlob": null
+  },
+  {
+    "path": "scripts/execution/lib/pharmacy-e2e-fixtures.mjs",
+    "action": "add",
+    "sha256": "8f09be292cff8153a6caba653be8b4517075a595e84082fa310b4928ffee300f",
+    "baseBlob": null
+  },
+  {
+    "path": "scripts/execution/lib/pharmacy-hosted-adapters.mjs",
+    "action": "add",
+    "sha256": "6209e2d8e21e3ab13eb5c84ee428a119ad1c1e7a8ec7f33f520459a4742bf7a2",
+    "baseBlob": null
+  },
+  {
+    "path": "scripts/execution/pharmacy-e2e-hosted-one-shot.mjs",
+    "action": "add",
+    "sha256": "63e3bc4097898da07c6538d0514727353af5c62eb9966ed27041847c57b53da4",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/(auth)/login/login-ui.test.tsx",
+    "action": "add",
+    "sha256": "12cd97fc20560c15201128f5e26c0618d4230669c23120960dfb091175976737",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/(auth)/login/page.tsx",
+    "action": "modify",
+    "sha256": "4d504d2038c8e2db00d651cdaa7eb5b8b377d358ab70a10bb1580be6b25cc60c",
+    "baseBlob": "fae6e38e33e63df19748aa5bb5201942e03d893f"
+  },
+  {
+    "path": "src/app/(auth)/signup/page.tsx",
+    "action": "modify",
+    "sha256": "d76a3feebc91cdd3a070ecbb3c738a2c9145f2a0471aa0ed330034c3e3bd044e",
+    "baseBlob": "886b55ed8b19b781980c4bdc1cfc7d5d6df675ff"
+  },
+  {
+    "path": "src/app/api/auth/name/route.test.ts",
+    "action": "add",
+    "sha256": "ae7ac54de82c4962d36387fa3d9314495debd0e356362cc3e53b6b755972f63e",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/auth/name/route.ts",
+    "action": "add",
+    "sha256": "b5d6d8fd0b22c164f0fa58d7de3c90cfb03d956af0d0c48de8aeeb2ea33b0b5e",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/auth/providers/route.test.ts",
+    "action": "add",
+    "sha256": "d7d13ee1d622ffdda75881f95ae12c1e9d13710e207e38c4a766f9c749f7d3d5",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/auth/providers/route.ts",
+    "action": "add",
+    "sha256": "e8ff5bdb50525b676a43a5c4a1da8f04930dee4bb1c9474aa66004a99f2520a7",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/provider/health-map/route.test.ts",
+    "action": "add",
+    "sha256": "983befdb3ffba66a259b36033bc5ba458108cce0e1332beae3aa810d9f282404",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/provider/health-map/route.ts",
+    "action": "add",
+    "sha256": "2078bbde61717899bc0549111f9e7778a8697f974d96abe302e4406c6002ec2b",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/provider/inbox/route.ts",
+    "action": "add",
+    "sha256": "69ab31901bf847a11e61fa4cd4c86299a0b601a993be4cdc7436a996e8fd58cc",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/seeker/continuity/route.ts",
+    "action": "add",
+    "sha256": "3798dc5f820e03c97ee6aa9d2ba866696bf3c20eba44abab185d7c8dfba37e9c",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/seeker/records/route.test.ts",
+    "action": "add",
+    "sha256": "ec62328877474656e219a033163f23763f6cac15808ebe53c78cf8a8cc908bf7",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/seeker/records/route.ts",
+    "action": "add",
+    "sha256": "60804efed407f782956e61b0aa4e5ab241244455af08d3cbf6d3281cd89a4e17",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/seeker/setup/route.test.ts",
+    "action": "add",
+    "sha256": "a51c8d5150209863c08b8de14bc119102de3532bb099d657bb38ed68d60fbd41",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/seeker/setup/route.ts",
+    "action": "add",
+    "sha256": "c55026317c8224afc1f5243f6aadef1458efbb5afe20ef034f5f1a64b7cdfdd5",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/seeker/turn/route.ts",
+    "action": "modify",
+    "sha256": "ddb3955c18e121adfa36e8db877ce23fdaf2897795eadfa90b7d1e2ba633219c",
+    "baseBlob": "594d93d5292589b5ab3893953bc8ae353a74d3bc"
+  },
+  {
+    "path": "src/app/api/v1/whatsmedi/pharmacy/orders/route.ts",
+    "action": "add",
+    "sha256": "2a1a63ecd6cfa240f1e60ddde5676fe0db838b3535724c64be4dadecc7fc320b",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/api/whatsapp/webhook/route.ts",
+    "action": "modify",
+    "sha256": "ecfbed20ed751cd708fe7cb58369698c79bd6d6d90e4434085f81a10e21473ac",
+    "baseBlob": "cab73ea58a571752d6f61e05bf09f61f4ef83278"
+  },
+  {
+    "path": "src/app/auth/confirm/route.test.ts",
+    "action": "add",
+    "sha256": "210cafbf58fae19fb066825a93e303fe01effa41ec2c43cb73bd37f572df954a",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/auth/confirm/route.ts",
+    "action": "add",
+    "sha256": "3cbc9675c00573856bed26bd40378b2d8270a7465275a5bd4d83d1f758d621ba",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/auth/name/name-form.tsx",
+    "action": "add",
+    "sha256": "5e6f6158d43ccd553296274fa4922ecf1469ac77a210317b5799a278776b6cf7",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/auth/name/page.tsx",
+    "action": "add",
+    "sha256": "559df0bfee5653b01210cc572c46120d72d357e60f3b6b2032a3cdf2906a4cbf",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/auth/social/route.test.ts",
+    "action": "add",
+    "sha256": "7fa903effe62a624f3ebad8216670e0c39a21c8baa66017f6eec0f0f87da3b27",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/auth/social/route.ts",
+    "action": "add",
+    "sha256": "a2ffbe3858b42fd56661b44270ab8b580cf09cc3226597a13adef3afbc9bc428",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/help/page.tsx",
+    "action": "add",
+    "sha256": "78232b6c4e9c9d00481635c87f6e68580d00a585699a8a80a718c37bcd1e4b86",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/homepage-composer.test.ts",
+    "action": "modify",
+    "sha256": "cd15b19dade62d310e1b3a947a81274df98ed1fc975c8a9eea0871b461eb4670",
+    "baseBlob": "54d93c1a6c5f360461cc84ebe52bd8476b26a91c"
+  },
+  {
+    "path": "src/app/homepage-composer.tsx",
+    "action": "modify",
+    "sha256": "52f58315fc0a0a9af7d1ef4407c2891ba101707ae6308fe27807d0516903a039",
+    "baseBlob": "c97fde67983893ae5af1d9fe2521d0af8a2cc698"
+  },
+  {
+    "path": "src/app/how-it-works/page.tsx",
+    "action": "add",
+    "sha256": "73ab160758c630f007fe54c32d6564ae8eef2cbc69dc25302c870f40531d14a3",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/pricing/page.tsx",
+    "action": "add",
+    "sha256": "0b7e280cb4e5d4f4480be94e78066d4288fd926e3845c482df95a277e28d4028",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/ai-workforce/page.tsx",
+    "action": "modify",
+    "sha256": "92e20ba59c3abbf86f2421c11c324004d0fe488825f892c104193949d4ee22b8",
+    "baseBlob": "dbc9b9591a0e087d1cd77977307c5e920b1c1066"
+  },
+  {
+    "path": "src/app/provider/appointments/error.tsx",
+    "action": "add",
+    "sha256": "ebd17b301ddb3600a5455a46e6f4820573477bfde50235fcb0a14dbf4b493699",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/appointments/loading.tsx",
+    "action": "add",
+    "sha256": "14c8242c47dc99a165f7df1a70c914be7d87e648d38e9f5b9b466c27291a1543",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/appointments/page.tsx",
+    "action": "modify",
+    "sha256": "18608af51d7e19bb07df66a6cb2c030740503ec903ba11173bd033d6390581d5",
+    "baseBlob": "98d25fdad668b4bb769b4655d1e54d2221278dab"
+  },
+  {
+    "path": "src/app/provider/appointments/provider-inbox-summary.tsx",
+    "action": "add",
+    "sha256": "a44212260394bd3c30f7481479ce7894439d33a46af26f1b273738f14bcb1812",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/appointments/request-inbox.tsx",
+    "action": "modify",
+    "sha256": "16c5709a1c352e7583d9c5f517492290b080db46c7c6f6212026e07eb8f71c07",
+    "baseBlob": "52111af6b94b76ada64133a31a1245825ec89b15"
+  },
+  {
+    "path": "src/app/provider/appointments/workflow-wiring.test.tsx",
+    "action": "add",
+    "sha256": "b1e4cec8068fdfcb4145d1873bfd3e5ad3a660b0028aee283e881ee270a1ef74",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/dashboard-view.tsx",
+    "action": "modify",
+    "sha256": "bdd0a68beb3a2e18241b8411848061912e95e799f2b01aaf494da7da662c4dac",
+    "baseBlob": "c1d62288be62d62415219b546ee2fa321eda46b8"
+  },
+  {
+    "path": "src/app/provider/error.tsx",
+    "action": "add",
+    "sha256": "3c2af2441eda59f2e05d9cab08e865537850da3b721fb939f0badd9721f2de40",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/health-map/page.tsx",
+    "action": "add",
+    "sha256": "db3fd937f0ed1cbb9095b1fb2527cc53130df921f749e857b32041c110ca49e7",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/health-map/refresh.tsx",
+    "action": "add",
+    "sha256": "225946fd7b27941ff49eb0828335b2dd26541e27a89d16a1d8511bc8605beaf0",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/provider/page.tsx",
+    "action": "modify",
+    "sha256": "9e594064efa27ada19cde74b8609aabf2c5b8a8ee20c9033dcdc6e4c950debad",
+    "baseBlob": "948bca045c47aece42b90140d22cc56dfbec51c1"
+  },
+  {
+    "path": "src/app/providers/page.tsx",
+    "action": "modify",
+    "sha256": "f45709617b2e4b42f39b42db0e548d46f0dfb29476063dcf960cc7b9d0d74e0f",
+    "baseBlob": "9f50b9de0fd8c0e4e2c6e703625fc96690714187"
+  },
+  {
+    "path": "src/app/seekers/continuity-readback.tsx",
+    "action": "add",
+    "sha256": "3a908832b30090b8ae74515936b323b4162651bf868c3185ae392aa2eebe3cc0",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/seekers/page.tsx",
+    "action": "modify",
+    "sha256": "2c1c3a9a9eb37cf31e39389b9ece2be49f0500209868770df6593706c3242679",
+    "baseBlob": "94356e1845f67b86ad3f8b16a87ec98e88d3bba0"
+  },
+  {
+    "path": "src/app/site-map/page.tsx",
+    "action": "add",
+    "sha256": "501daa7eda77859cf7e192bf406a575b844434ba888566034c5bfea516c8ae65",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/status/page.tsx",
+    "action": "add",
+    "sha256": "b962965e766e9938a9c1da94f3c3bb04f02bcfa56d0851b1d7999b8773e9593b",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/whatsapp/page.test.tsx",
+    "action": "add",
+    "sha256": "652ec68f588f9714f21006a563567afed65a8b68a18a4947fc56348226ca121c",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/whatsapp/page.tsx",
+    "action": "add",
+    "sha256": "258bce47a2281a0fbd20c302db55d1f45051e08c694aab17e3b308409335c50b",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/whatsmedi-ai/page.test.ts",
+    "action": "modify",
+    "sha256": "c583ceb3d1d518f3108c1ad5390cf24e91fc9dbb593b6b04fa7e71a7732bfc40",
+    "baseBlob": "1035f1990d120db9beee1bfd9998c922327d0da9"
+  },
+  {
+    "path": "src/app/whatsmedi-ai/page.tsx",
+    "action": "modify",
+    "sha256": "4d96e11bd575ff0e105e6f6d01c57e30e1d4c03018414090c0c5ceb7d2a62016",
+    "baseBlob": "8ce2fda2171173a7c40f7dfb861a7e305c4e8e02"
+  },
+  {
+    "path": "src/app/whatsmedi-ai/personal-records.test.tsx",
+    "action": "add",
+    "sha256": "4a5297249f26f9b42c4dbff5544e611e23a8b088a373be4769a3c6be038206cd",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/whatsmedi-ai/personal-records.tsx",
+    "action": "add",
+    "sha256": "ce52a3cf35e03ef7b84c077cbc47434489efa963ca42098232371d4dc30922d3",
+    "baseBlob": null
+  },
+  {
+    "path": "src/app/whatsmedi-ai/workspace-ui.test.tsx",
+    "action": "add",
+    "sha256": "0bb5540518dcbf86b4308a3c46c198d08e2506bcdb10f075652b6c877213db37",
+    "baseBlob": null
+  },
+  {
+    "path": "src/lib/auth/login-destination.test.ts",
+    "action": "add",
+    "sha256": "a8fbdda6a37b9fec9d5a742a4b504705d48c8bff1d642289b01393747c7e2b99",
+    "baseBlob": null
+  },
+  {
+    "path": "src/lib/auth/login-destination.ts",
+    "action": "add",
+    "sha256": "62ea40dc43df6e81737d6a5bb57e9b26c48567c7f35ab6eae82fe443a4655bb3",
+    "baseBlob": null
+  },
+  {
+    "path": "src/lib/auth/profile-bootstrap.test.ts",
+    "action": "add",
+    "sha256": "066fd07a07c249e6f8a7c4db47e51251d0bfd066fe0ec1db1789ebd5b328489f",
+    "baseBlob": null
+  },
+  {
+    "path": "src/lib/auth/seeker.test.ts",
+    "action": "add",
+    "sha256": "bacbc2558ab0d72bbdddbed216fc913bd38e51f3c93cd7d39591d27252e0a41f",
+    "baseBlob": null
+  },
+  {
+    "path": "src/lib/auth/seeker.ts",
+    "action": "modify",
+    "sha256": "a57fe8d03a76a61b49e4d29502b945cf2eff324c5d0cbfee7063857a2914a712",
+    "baseBlob": "c8bed356ac82c51eefbb1a21710db9cbe91527ba"
+  },
+  {
+    "path": "src/lib/auth/signup-confirmation.ts",
+    "action": "add",
+    "sha256": "8da80be3ff3f93c25569d387679a5fc408b5bf27239cee7e405e61ae5ad4f3cf",
+    "baseBlob": null
+  },
+  {
+    "path": "src/lib/auth/social.test.ts",
+    "action": "add",
+    "sha256": "c8ca901612c33d1e3c8956928af4ba5c6e7c99348be6a979ca4f4d3537feb837",
+    "baseBlob": null
+  },
+  {
+    "path": "src/lib/auth/social.ts",
+    "action": "add",
+    "sha256": "94cd1335ec0eea2d6d937b039bf52c6df79101f1fb49c1c451f490d81af4867c",
+    "baseBlob": null
+  },
+  {
+    "path": "src/middleware.test.ts",
+    "action": "modify",
+    "sha256": "29c3b78830c2b0fa014992d3d8458a66716606716e32c49fcc0b5eebd4486394",
+    "baseBlob": "9c1a2e40fd4badcc795313148d067e4f70f86ed1"
+  },
+  {
+    "path": "src/middleware.ts",
+    "action": "modify",
+    "sha256": "30d0e9b9018a79996df4b4015a3dae0ffd9ccaf1586d95a074c322d9c4c04384",
+    "baseBlob": "6c0578069d67d99d7ce5a92d5a80c69bbd53b51c"
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/care-episode-journey.test.ts",
+    "action": "modify",
+    "sha256": "d2f47a4b6b9f3ea1b2f180d42b395778da6a90aa41967831cecc5cd1a3da9d4b",
+    "baseBlob": "aee042ae03d4669bf9c439a2b8946018b702afa1"
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/gate5.test.ts",
+    "action": "modify",
+    "sha256": "d8eda64d8ffca8355ca11dbbf00c262301d3083a1234454e206158ee19c021ce",
+    "baseBlob": "e63b88fd86bce042e38acab624c9c35d1a5b8615"
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/personal-records.test.ts",
+    "action": "add",
+    "sha256": "af16066fe3ce5ac9c4403667451e4646183c085cd8323b6415f4a28cecec27a2",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/personal-records.ts",
+    "action": "add",
+    "sha256": "479c14248bb70eb324f11f734bad1a90dbfc0e36e27c1300cdc3490c4e9fb300",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/seeker-continuity-service.test.ts",
+    "action": "add",
+    "sha256": "8489b5f190ede4cb7eb5eec5b5697ac64b4cb8040f1c138ca3a1602e806baa5f",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/seeker-continuity-service.ts",
+    "action": "add",
+    "sha256": "6ba2304816f0c9d624edf84dca00f9bf8cd240966442830cf816a27b6c245fe8",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/seeker-continuity-sources.test.ts",
+    "action": "add",
+    "sha256": "042d619616f4f652087595b722df1fe43362dd6d12ce02627e19c93f038b9d6a",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/seeker-continuity.test.ts",
+    "action": "add",
+    "sha256": "8fbe4fa4108091ab0e016bd0a3ae7ce56ebbc9715eb50c5da1fe2fe4edacad4a",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/seeker-continuity.ts",
+    "action": "add",
+    "sha256": "26d6d3c5d10a455a3607ad2169e904ad6b18e40d5dab4facd96c9107ec1c58da",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/seeker-provider-journey.test.ts",
+    "action": "modify",
+    "sha256": "9a19947dfe8b7adde51a3db7a8daa9022f1d2c06be1ca08a97bf7b65fe8aba7c",
+    "baseBlob": "8c5115ba5a268ea3e8a157a687ee5d93f1065d9e"
+  },
+  {
+    "path": "src/whatsmedi/carenetwork/service-request-contract.test.ts",
+    "action": "modify",
+    "sha256": "b503a5b89871a546c2763c1ef894616a373bc17630cd1d4d6de63d2a7b6dd545",
+    "baseBlob": "67b8321742e80c9c238279de6a331ade5657bcac"
+  },
+  {
+    "path": "src/whatsmedi/health-os/health-map-capabilities.ts",
+    "action": "add",
+    "sha256": "fb796d55c883dd15140e8d56b62b9fe8ac6c49c95a2014d7832f6f8c7b89efd2",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/health-os/operational-health-map.test.ts",
+    "action": "add",
+    "sha256": "847d59498ecdf7bcf2c0b78009a613a82f7d224510bec85449655484b72588f7",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/health-os/operational-health-map.ts",
+    "action": "add",
+    "sha256": "8ec7c7789267f9d8532498ed8a2bea4643e9283ff48b18e129688f179886477e",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/marketplace/service.ts",
+    "action": "modify",
+    "sha256": "eed105461368d1c90637fa66a9bf128242796736e354c87dcbe2ceebe1498a8d",
+    "baseBlob": "ed00e54e73c6d42fafc42e89760a30da00c31850"
+  },
+  {
+    "path": "src/whatsmedi/medcaregpt/seeker-turn.ts",
+    "action": "modify",
+    "sha256": "06b78537b1083de4bc531763f1f19e3518b700d4d31a68976a0e306722beb6bc",
+    "baseBlob": "b11b22390ef38cb18ac69773011bdf98103b3fa8"
+  },
+  {
+    "path": "src/whatsmedi/messaging/onboarding-persistence.test.ts",
+    "action": "add",
+    "sha256": "451aaa2e91f803bda8396dfd217dd022837d55a2e8dfaf1273fae15a70750621",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/messaging/onboarding-simulator.test.ts",
+    "action": "modify",
+    "sha256": "39de9fa3ef67281cd674fa84610ca8c1dee7a00144894dc8f3bed2aa40d212fc",
+    "baseBlob": "ceab00a40d9e977227d4a2ad3a99b12431718d6a"
+  },
+  {
+    "path": "src/whatsmedi/messaging/onboarding-simulator.ts",
+    "action": "modify",
+    "sha256": "6e332a887818675f1541238d4450f0c472f4d699798ef055b46a2d1e3a674750",
+    "baseBlob": "30cb2e1972ced250b4083af8e4ece8f73843551b"
+  },
+  {
+    "path": "src/whatsmedi/messaging/onboarding-state.ts",
+    "action": "modify",
+    "sha256": "e496bf7a1b732800481ffa061ef723491dc3c7032494ecd97b96ac671ccd866b",
+    "baseBlob": "9f4bc7afdfdc9657cd7c8f024a746b1b4ca25bab"
+  },
+  {
+    "path": "src/whatsmedi/messaging/onboarding-text.test.ts",
+    "action": "add",
+    "sha256": "aa508c853091a80f65ffad33d749844922fb7f58bc1d533684d891d262eaf3ec",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/messaging/onboarding-text.ts",
+    "action": "add",
+    "sha256": "8732afc8e713b732ab947ae074db817c2308945686f1eca99f3607fc115b9035",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/messaging/signed-onboarding.test.ts",
+    "action": "add",
+    "sha256": "afb461b61feb252ad119868b4c6f3018569e889965d953a48990c67ea90a55f6",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/messaging/signed-onboarding.ts",
+    "action": "add",
+    "sha256": "5ff2361cee692a18943616e64d4e40f4cd68563faaf5df2aa735fa4146ab4482",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/messaging/whatsapp-handoff.test.ts",
+    "action": "modify",
+    "sha256": "74c50864afaea4da7209a6c6fdbff62eb6af7144730e740fff775393173c5b15",
+    "baseBlob": "46db2286d82d3878e9a5fe5acc07ceba6f7ed5b0"
+  },
+  {
+    "path": "src/whatsmedi/messaging/whatsapp-handoff.ts",
+    "action": "modify",
+    "sha256": "7e8d821d832ab29fd37f68f6260a87d50fe1652e9973462f51fb00e3f50c4897",
+    "baseBlob": "43462196273ec23bca2f0ffe403ab9982f898d36"
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/composer.ts",
+    "action": "modify",
+    "sha256": "da825036d908d05697b36cc8d8f1f7f2cbe745c030903b7a16f9e17641e3ca90",
+    "baseBlob": "0ff0f8d18e4a999ec5bf88b87e5b6031e4f7b5e8"
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/context-recovery.test.ts",
+    "action": "modify",
+    "sha256": "6f27635d6489cbe2a85315798d119d56e073e5c6034fe8b3047576cc2daf626f",
+    "baseBlob": "634cd2badeb375a88cb0dff32a18e043e0cd3834"
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/provider-availability.test.ts",
+    "action": "add",
+    "sha256": "2016829d7bd8d3f59638e5c0856eab8837456a38b488cb1834abcc678150aa10",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/provider-availability.ts",
+    "action": "add",
+    "sha256": "b02896d77635f28769348bcc797ae9136077d66a1702b8202365210f4db966df",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/provider-eligibility-assignment-rematch.test.ts",
+    "action": "add",
+    "sha256": "b22a76a68e83dfc2362d7c3d7ace0b1b2540dbd96f6ad712fc6a85fbb8369a03",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/provider-eligibility-runtime.test.ts",
+    "action": "add",
+    "sha256": "ce83c9ae9c1a7174061d2dbd930d782e8941cc722ce8a68468c03758f7435e49",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/provider-eligibility-runtime.ts",
+    "action": "add",
+    "sha256": "587ee56cd88991c3e276ac9323aaa2628f7cc54f19de0e906a9eba62127d34eb",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/provider-inbox.test.ts",
+    "action": "add",
+    "sha256": "bde80ed543c1485c9dfd8c93e4ee2ecc2a04c33b2de216eb919c393123ca9987",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/provider-experience/provider-inbox.ts",
+    "action": "add",
+    "sha256": "3171b781fb92157bbe21aecd2307d8e1274967ea918063d54e988c70e1a1f734",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/canonical-ia.test.ts",
+    "action": "add",
+    "sha256": "a75d6fcaaed84e26d20c05165a254eccf3a8ff033293566e2083365a66afe8a7",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/canonical-ia.ts",
+    "action": "add",
+    "sha256": "a57fbe1e14adee0c0a45e6a764e50e0ac01114270c14c315a7a738a0d019c3c7",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/founding-provider-offer.test.tsx",
+    "action": "modify",
+    "sha256": "0cb8ed05bec3cf78ca3a2dc6af9f1c08851cec471bd8b178e017113a8d1cf554",
+    "baseBlob": "7bb461769d3f769b5cd68e6a92440b16cfd914ba"
+  },
+  {
+    "path": "src/whatsmedi/website/navigation-registry.ts",
+    "action": "add",
+    "sha256": "f89359a06ec061523a05cc1bbdb18f5cba0e17de22a98cd72134e3c71370bd5b",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/plg-contract.ts",
+    "action": "add",
+    "sha256": "00baa941a4c387e96aa5ee988f5714c2742eeb4b2a5288aea7eeae0e2629e9b8",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/plg-integration.test.tsx",
+    "action": "add",
+    "sha256": "c1eb42be59ff4bb6f3743676682f00194948629308b89b734e04132cbf9cf769",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/plg-journey.tsx",
+    "action": "add",
+    "sha256": "b3337bd8a4e04fb6b43f5a440bdac2703e2c8a3cfda6a53ddb837e9d392bc505",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/provider-navigation.test.ts",
+    "action": "modify",
+    "sha256": "fa32eb31d21d8c8599545f214de5b4afb3e6502e71033163983c14c5130f0c5e",
+    "baseBlob": "fabf730016db7b35c41f7368721690f40db19ae8"
+  },
+  {
+    "path": "src/whatsmedi/website/public-footer.test.tsx",
+    "action": "modify",
+    "sha256": "86e5719b1a12ef3cebeef45805cf46617b4898dca63fc305acb78e8dc3a1561d",
+    "baseBlob": "930820f42f305e1209c7453f9effbd0a2dc9ce61"
+  },
+  {
+    "path": "src/whatsmedi/website/public-footer.tsx",
+    "action": "modify",
+    "sha256": "fe6f477efa4b1aaa7801c242969b7721f3d07e67d21f9164cdf574f089ceb00c",
+    "baseBlob": "e4155f3a0f338517d3241de1cf2ce4b78a197e7a"
+  },
+  {
+    "path": "src/whatsmedi/website/public-header.tsx",
+    "action": "modify",
+    "sha256": "6914c1636748c8e85c04f2d9919f2293b97edc2c6bfc61d89eec0e728d59263a",
+    "baseBlob": "036f8ffe657fce2e8e1cef1f0fb73b8ea93503a2"
+  },
+  {
+    "path": "src/whatsmedi/website/route-inventory.json",
+    "action": "add",
+    "sha256": "437d70bc4de36b45a01d351799bbdd4578f3e4e57b9f15ad801a3a3964f19335",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/site-map.test.ts",
+    "action": "add",
+    "sha256": "467f1f7c6117f1880cad578033f668c559fdcdff638171c7f91b049e4b6c9143",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/website/site-map.ts",
+    "action": "add",
+    "sha256": "7138177f35de2a28c263ad587c8faf542463b58fe2e5c96170d29794095e8e67",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/workspace-preview/ui-client.test.ts",
+    "action": "add",
+    "sha256": "e6f2d602e6014375434f23d59e06abe973e340352ea7857736b11b1e18b33a0f",
+    "baseBlob": null
+  },
+  {
+    "path": "src/whatsmedi/workspace-preview/ui-client.ts",
+    "action": "add",
+    "sha256": "6c29347ed1d58c8f30ddf9f63e175073c6cea5d0562d3e802ece4ec322d6897e",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261106114000_pharmacy_orders_read_repeat_provenance.sql",
+    "action": "add",
+    "sha256": "e6628238de04e58ebab1cf34d6e1ed86219d3c431038ab5eacf69cb81b090cbe",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107102000_restore_wm_bridge_customer_person.sql",
+    "action": "add",
+    "sha256": "09d6e63dd12e7369ee10bcd7354c6f402193209c679ca9f55eea86937716250a",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107104306_release_gates_e2e_control_plane.sql",
+    "action": "add",
+    "sha256": "e8025d1fe197ed029e22881c2e1c5cd0b05ca7bc8bb63d6e0885372209633174",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107104618_provider_whatsapp_onboarding_service_delivery_spine.sql",
+    "action": "add",
+    "sha256": "5eafedd3a01991b5b8ce01ff842b5f3e5ebc54237627c1b4408c00038e036b02",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107104641_provider_whatsapp_lifecycle_event_projection.sql",
+    "action": "add",
+    "sha256": "3d35e524b02164b46827507c9cc982cfaebadbbbd2d048e333fc4bbadbb19eff",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107104701_provider_whatsapp_transport_contract.sql",
+    "action": "add",
+    "sha256": "1b63eab16837368b0d580249374bb18862d40d6044f9e1feeba9440dee51f7b0",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107105106_qclinic_provider_queue_reception_integration_v2.sql",
+    "action": "add",
+    "sha256": "3689718c9c57440b8544705638bc1ea1aa77f13e120fbb0ebefef349678d381a",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107105202_qclinic_practice_mode_whatsapp_integration_v2.sql",
+    "action": "add",
+    "sha256": "d9805bb85187dd92030acc7c60f3085b213dfcac1638c17618245e4d3192c5b6",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107105230_provider_whatsapp_request_trigger_ambiguity_fix.sql",
+    "action": "add",
+    "sha256": "64b05683a31213578102149acf574631008df48b4c784a118ec5b4748ebabde8",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107105601_medcaregpt_september_to_final_consolidation.sql",
+    "action": "add",
+    "sha256": "2a665a04d5b87c61eae83b80237599758525456e5db818c6aaa6bbe211ef099d",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107105956_healthos_september_to_final_e2e_consolidation.sql",
+    "action": "add",
+    "sha256": "ce5b22efe24b06f694181bd54d6542fbd481a318a3981deec5a228186ddefba3",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107110017_healthos_access_guard_reconciliation.sql",
+    "action": "add",
+    "sha256": "b585df7b99afbd644d9e98965781ed8a4c9844e98359fab532c11ce517558b49",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107110047_healthmap_supply_freshness_fix.sql",
+    "action": "add",
+    "sha256": "6dbda78314ef054ba2026e3c2a0bd71c1f293434ed36500f48feeb2243d4b1fc",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107150000_provider_eligibility_provenance.sql",
+    "action": "add",
+    "sha256": "f485ea8a062db7af096341e1a542bfe2ba3d71e82547bfc00f83d7febb950148",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107160000_provider_assignment_eligibility_wiring.sql",
+    "action": "add",
+    "sha256": "1105abf0c42b6788daa2d00feeb4a92b136d80007aa7616e575a8496fdd60689",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107170000_marketplace_eligibility_inputs.sql",
+    "action": "add",
+    "sha256": "5879f6be0d5a1399206f6d72e50e6906158bfe2ffce972ccae34c5c78af8eced",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107171000_drop_marketplace_legacy_overload.sql",
+    "action": "add",
+    "sha256": "eb261d15b28b09abbfe3a7f8d6b79cab0e9e4f9de27b0ac21f6de1455a4e17d6",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107174721_whatsapp_conversational_onboarding.sql",
+    "action": "add",
+    "sha256": "bb67d7945710df871635b337c879cddd534b7e828b4bd492247ad8284f7af66b",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107180000_provider_rematch_transaction.sql",
+    "action": "add",
+    "sha256": "c2924a30b2b21cd0ef6dec17311d5ffb5ee783dcf373aa412d0ca43542baf074",
+    "baseBlob": null
+  },
+  {
+    "path": "supabase/migrations/20261107181340_passwordless_profile_bootstrap.sql",
+    "action": "add",
+    "sha256": "99b310059ef7c6930e7211dc3df7db65706e65f1d37eb35ff4077208ffa31321",
+    "baseBlob": null
+  }
+]
