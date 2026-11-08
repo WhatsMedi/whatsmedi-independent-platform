@@ -1,10 +1,10 @@
 {
-  "pr": 7,
-  "testedSourceCommit": "1777f2c48868105c64f5c7ecf7d0c6b5b1b29eb8",
-  "workflowRun": 42470698332,
-  "attempts": 2,
-  "result": "BLOCKED: setup-cli failed downloading Bun 1.3.10 (HTTP 504) on both attempts",
-  "cleanMigrationReplay": "NOT EXECUTED",
-  "canonicalBranchMerge": "NOT PERFORMED",
-  "productionDeployment": "NOT PERFORMED"
+  "sourceCommit": "3eab45bce8490497a65542661e76f00d44edf361",
+  "workflowRun": 42472756665,
+  "status": "PASS",
+  "CLI": "2.113.0 via pinned official npm packages",
+  "cleanMigrationReplay": "PASS",
+  "schemaVerification": "PASS",
+  "hostedDatabaseWrites": false,
+  "liveWebsiteDeployment": false
 }

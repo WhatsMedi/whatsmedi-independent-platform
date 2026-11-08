@@ -30,7 +30,7 @@ Five original Gate 1 logs were restored only after matching existing SHA-256 pin
 - Production build and TypeScript pass. Zero-WACRM scan passes.
 - Actual local Chromium checks pass: universal WhatsApp entry, More/Escape/focus, approved icon bytes, anonymous login behavior, six public routes, 390px mobile navigation and no browser JavaScript exceptions.
 - CI installer failure was resolved using pinned official npm CLI 2.113.0 packages. Existing real Postgres replay/schema checks were preserved.
-- Clean CI replay 42472427219 passed at 89ecee546dee5e02188ea7241bbfc5a639e9034e. Final replay including recovered gate/outbox migrations is recorded separately.
+- Clean CI replay 42472427219 passed at 89ecee546dee5e02188ea7241bbfc5a639e9034e. Final replay including recovered gate/outbox migrations PASSED in run 42472756665 at 3eab45bce8490497a65542661e76f00d44edf361.
 - Optional historical Pharmacy tables are hardened when present; no duplicate legacy identity/store was recreated. Existing stricter bridge secret constraints are preserved. Invitation composite FK now has its required tenant-scoped unique index.
 
 ## Explicit remaining limits
@@ -39,4 +39,8 @@ Five original Gate 1 logs were restored only after matching existing SHA-256 pin
 - Historical whatsmedi-platform SQLite caregiver, commercial, Homecare and Imaging workflows have not been automatically ported into the Supabase runtime. Historical source preservation and requirement indexing are not runtime integration.
 - All 639 draft assets are not 639 live capabilities. Fresh hosted/real-user acceptance remains required per feature.
 - WhatsApp web identity, real OAuth configuration, real OpenAI/WaPilot roundtrip, transport delivery, regulated-provider activation and patient E2E are not certified by local tests.
-- No hosted database writes, Vercel deployment/alias switch or live messaging activation occurred. The merge/deployment result is recorded in merge-status.json.
+- No hosted database writes, Vercel deployment/alias switch or live messaging activation occurred. GitHub PR #7 is the authoritative source-merge status; deployment is separate.
+
+## File-level scope at the tested source commit
+
+The file-ledger.json pins all 230 changed files to base and consolidated Git blob hashes at source snapshot 3eab45bce8490497a65542661e76f00d44edf361: 70 application files, 55 automated-test files, 25 migration files, 75 reference/evidence files and 5 tooling files. Documentation-only result updates do not alter that tested runtime source. Every file retains a source classification and explicit hosted-acceptance boundary.

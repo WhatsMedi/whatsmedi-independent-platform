@@ -84,5 +84,14 @@
     "result": "PASS",
     "head": "89ecee546dee5e02188ea7241bbfc5a639e9034e"
   },
-  "finalMigrationCI": "Pending check including two exact recovered applied migration records"
+  "finalMigrationCI": {
+    "run": 42472756665,
+    "head": "3eab45bce8490497a65542661e76f00d44edf361",
+    "status": "PASS",
+    "steps": [
+      "Start Postgres",
+      "Replay every migration from scratch",
+      "Verify the resulting schema"
+    ]
+  }
 }

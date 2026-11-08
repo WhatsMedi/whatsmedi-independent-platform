@@ -1,878 +1,2795 @@
-[
-  {
-    "path": "docs/execution/CANONICAL-INFORMATION-ARCHITECTURE.md",
-    "action": "add",
-    "sha256": "44b83a59e046a28b4d9a26dc50696f2ff6d7c891efcabed7bbc1ff8ac49b0dea",
-    "baseBlob": null
-  },
-  {
-    "path": "docs/execution/canonical-ia-register-20261107.json",
-    "action": "add",
-    "sha256": "8fa20b998b1fe41d510f3ec18f282e6d5589f5a1db3b6f7b6d33cdecaa41a743",
-    "baseBlob": null
-  },
-  {
-    "path": "docs/execution/consolidation-20261108/branch-reconciliation.json",
-    "action": "add",
-    "sha256": "93bb0d17041983b3b0e6d2003968cb3723e6c999f00fc03d99ca80f2ce42c6cd",
-    "baseBlob": null
-  },
-  {
-    "path": "docs/execution/consolidation-20261108/historical-archive-register.csv",
-    "action": "add",
-    "sha256": "d2eb96e20648fb145cc942e4077bfbfda3bd694840a0198ababdb2ddd5c01d3c",
-    "baseBlob": null
-  },
-  {
-    "path": "docs/execution/consolidation-20261108/historical-library-source-map.json",
-    "action": "add",
-    "sha256": "4f61872ba453cfbb5f608bd57e0704516126b8389f7aa72376064ee1983b4354",
-    "baseBlob": null
-  },
-  {
-    "path": "docs/execution/consolidation-20261108/historical-scope-summary.json",
-    "action": "add",
-    "sha256": "8fe7a6f1ac537798835ecb745824961f1bee9c82ad4d02bb842b308a4e6a95bb",
-    "baseBlob": null
-  },
-  {
-    "path": "docs/execution/consolidation-20261108/source-baseline.json",
-    "action": "add",
-    "sha256": "46c975cded65bb8aa0a40466dd54255295b5c1b0dd112918033db30f1cc33bf4",
-    "baseBlob": null
-  },
-  {
-    "path": "docs/execution/plg-ia-migration-reconciliation-20261107.json",
-    "action": "add",
-    "sha256": "bfd8b7e11eb1bf30c3c6062c6cd294a9b0c95db1b789748186da29e4928cca36",
-    "baseBlob": null
-  },
-  {
-    "path": "scripts/execution/canonical-ia-inventory.mjs",
-    "action": "add",
-    "sha256": "354848a0579cd3bdd4e4149de8edabf1e4da0208b028473771f300499b1d0bdc",
-    "baseBlob": null
-  },
-  {
-    "path": "scripts/execution/lib/pharmacy-e2e-fixtures.mjs",
-    "action": "add",
-    "sha256": "8f09be292cff8153a6caba653be8b4517075a595e84082fa310b4928ffee300f",
-    "baseBlob": null
-  },
-  {
-    "path": "scripts/execution/lib/pharmacy-hosted-adapters.mjs",
-    "action": "add",
-    "sha256": "6209e2d8e21e3ab13eb5c84ee428a119ad1c1e7a8ec7f33f520459a4742bf7a2",
-    "baseBlob": null
-  },
-  {
-    "path": "scripts/execution/pharmacy-e2e-hosted-one-shot.mjs",
-    "action": "add",
-    "sha256": "63e3bc4097898da07c6538d0514727353af5c62eb9966ed27041847c57b53da4",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/(auth)/login/login-ui.test.tsx",
-    "action": "add",
-    "sha256": "12cd97fc20560c15201128f5e26c0618d4230669c23120960dfb091175976737",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/(auth)/login/page.tsx",
-    "action": "modify",
-    "sha256": "4d504d2038c8e2db00d651cdaa7eb5b8b377d358ab70a10bb1580be6b25cc60c",
-    "baseBlob": "fae6e38e33e63df19748aa5bb5201942e03d893f"
-  },
-  {
-    "path": "src/app/(auth)/signup/page.tsx",
-    "action": "modify",
-    "sha256": "d76a3feebc91cdd3a070ecbb3c738a2c9145f2a0471aa0ed330034c3e3bd044e",
-    "baseBlob": "886b55ed8b19b781980c4bdc1cfc7d5d6df675ff"
-  },
-  {
-    "path": "src/app/api/auth/name/route.test.ts",
-    "action": "add",
-    "sha256": "ae7ac54de82c4962d36387fa3d9314495debd0e356362cc3e53b6b755972f63e",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/auth/name/route.ts",
-    "action": "add",
-    "sha256": "b5d6d8fd0b22c164f0fa58d7de3c90cfb03d956af0d0c48de8aeeb2ea33b0b5e",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/auth/providers/route.test.ts",
-    "action": "add",
-    "sha256": "d7d13ee1d622ffdda75881f95ae12c1e9d13710e207e38c4a766f9c749f7d3d5",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/auth/providers/route.ts",
-    "action": "add",
-    "sha256": "e8ff5bdb50525b676a43a5c4a1da8f04930dee4bb1c9474aa66004a99f2520a7",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/provider/health-map/route.test.ts",
-    "action": "add",
-    "sha256": "983befdb3ffba66a259b36033bc5ba458108cce0e1332beae3aa810d9f282404",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/provider/health-map/route.ts",
-    "action": "add",
-    "sha256": "2078bbde61717899bc0549111f9e7778a8697f974d96abe302e4406c6002ec2b",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/provider/inbox/route.ts",
-    "action": "add",
-    "sha256": "69ab31901bf847a11e61fa4cd4c86299a0b601a993be4cdc7436a996e8fd58cc",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/seeker/continuity/route.ts",
-    "action": "add",
-    "sha256": "3798dc5f820e03c97ee6aa9d2ba866696bf3c20eba44abab185d7c8dfba37e9c",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/seeker/records/route.test.ts",
-    "action": "add",
-    "sha256": "ec62328877474656e219a033163f23763f6cac15808ebe53c78cf8a8cc908bf7",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/seeker/records/route.ts",
-    "action": "add",
-    "sha256": "60804efed407f782956e61b0aa4e5ab241244455af08d3cbf6d3281cd89a4e17",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/seeker/setup/route.test.ts",
-    "action": "add",
-    "sha256": "a51c8d5150209863c08b8de14bc119102de3532bb099d657bb38ed68d60fbd41",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/seeker/setup/route.ts",
-    "action": "add",
-    "sha256": "c55026317c8224afc1f5243f6aadef1458efbb5afe20ef034f5f1a64b7cdfdd5",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/seeker/turn/route.ts",
-    "action": "modify",
-    "sha256": "ddb3955c18e121adfa36e8db877ce23fdaf2897795eadfa90b7d1e2ba633219c",
-    "baseBlob": "594d93d5292589b5ab3893953bc8ae353a74d3bc"
-  },
-  {
-    "path": "src/app/api/v1/whatsmedi/pharmacy/orders/route.ts",
-    "action": "add",
-    "sha256": "2a1a63ecd6cfa240f1e60ddde5676fe0db838b3535724c64be4dadecc7fc320b",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/api/whatsapp/webhook/route.ts",
-    "action": "modify",
-    "sha256": "ecfbed20ed751cd708fe7cb58369698c79bd6d6d90e4434085f81a10e21473ac",
-    "baseBlob": "cab73ea58a571752d6f61e05bf09f61f4ef83278"
-  },
-  {
-    "path": "src/app/auth/confirm/route.test.ts",
-    "action": "add",
-    "sha256": "210cafbf58fae19fb066825a93e303fe01effa41ec2c43cb73bd37f572df954a",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/auth/confirm/route.ts",
-    "action": "add",
-    "sha256": "3cbc9675c00573856bed26bd40378b2d8270a7465275a5bd4d83d1f758d621ba",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/auth/name/name-form.tsx",
-    "action": "add",
-    "sha256": "5e6f6158d43ccd553296274fa4922ecf1469ac77a210317b5799a278776b6cf7",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/auth/name/page.tsx",
-    "action": "add",
-    "sha256": "559df0bfee5653b01210cc572c46120d72d357e60f3b6b2032a3cdf2906a4cbf",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/auth/social/route.test.ts",
-    "action": "add",
-    "sha256": "7fa903effe62a624f3ebad8216670e0c39a21c8baa66017f6eec0f0f87da3b27",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/auth/social/route.ts",
-    "action": "add",
-    "sha256": "a2ffbe3858b42fd56661b44270ab8b580cf09cc3226597a13adef3afbc9bc428",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/help/page.tsx",
-    "action": "add",
-    "sha256": "78232b6c4e9c9d00481635c87f6e68580d00a585699a8a80a718c37bcd1e4b86",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/homepage-composer.test.ts",
-    "action": "modify",
-    "sha256": "cd15b19dade62d310e1b3a947a81274df98ed1fc975c8a9eea0871b461eb4670",
-    "baseBlob": "54d93c1a6c5f360461cc84ebe52bd8476b26a91c"
-  },
-  {
-    "path": "src/app/homepage-composer.tsx",
-    "action": "modify",
-    "sha256": "52f58315fc0a0a9af7d1ef4407c2891ba101707ae6308fe27807d0516903a039",
-    "baseBlob": "c97fde67983893ae5af1d9fe2521d0af8a2cc698"
-  },
-  {
-    "path": "src/app/how-it-works/page.tsx",
-    "action": "add",
-    "sha256": "73ab160758c630f007fe54c32d6564ae8eef2cbc69dc25302c870f40531d14a3",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/pricing/page.tsx",
-    "action": "add",
-    "sha256": "0b7e280cb4e5d4f4480be94e78066d4288fd926e3845c482df95a277e28d4028",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/ai-workforce/page.tsx",
-    "action": "modify",
-    "sha256": "92e20ba59c3abbf86f2421c11c324004d0fe488825f892c104193949d4ee22b8",
-    "baseBlob": "dbc9b9591a0e087d1cd77977307c5e920b1c1066"
-  },
-  {
-    "path": "src/app/provider/appointments/error.tsx",
-    "action": "add",
-    "sha256": "ebd17b301ddb3600a5455a46e6f4820573477bfde50235fcb0a14dbf4b493699",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/appointments/loading.tsx",
-    "action": "add",
-    "sha256": "14c8242c47dc99a165f7df1a70c914be7d87e648d38e9f5b9b466c27291a1543",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/appointments/page.tsx",
-    "action": "modify",
-    "sha256": "18608af51d7e19bb07df66a6cb2c030740503ec903ba11173bd033d6390581d5",
-    "baseBlob": "98d25fdad668b4bb769b4655d1e54d2221278dab"
-  },
-  {
-    "path": "src/app/provider/appointments/provider-inbox-summary.tsx",
-    "action": "add",
-    "sha256": "a44212260394bd3c30f7481479ce7894439d33a46af26f1b273738f14bcb1812",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/appointments/request-inbox.tsx",
-    "action": "modify",
-    "sha256": "16c5709a1c352e7583d9c5f517492290b080db46c7c6f6212026e07eb8f71c07",
-    "baseBlob": "52111af6b94b76ada64133a31a1245825ec89b15"
-  },
-  {
-    "path": "src/app/provider/appointments/workflow-wiring.test.tsx",
-    "action": "add",
-    "sha256": "b1e4cec8068fdfcb4145d1873bfd3e5ad3a660b0028aee283e881ee270a1ef74",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/dashboard-view.tsx",
-    "action": "modify",
-    "sha256": "bdd0a68beb3a2e18241b8411848061912e95e799f2b01aaf494da7da662c4dac",
-    "baseBlob": "c1d62288be62d62415219b546ee2fa321eda46b8"
-  },
-  {
-    "path": "src/app/provider/error.tsx",
-    "action": "add",
-    "sha256": "3c2af2441eda59f2e05d9cab08e865537850da3b721fb939f0badd9721f2de40",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/health-map/page.tsx",
-    "action": "add",
-    "sha256": "db3fd937f0ed1cbb9095b1fb2527cc53130df921f749e857b32041c110ca49e7",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/health-map/refresh.tsx",
-    "action": "add",
-    "sha256": "225946fd7b27941ff49eb0828335b2dd26541e27a89d16a1d8511bc8605beaf0",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/provider/page.tsx",
-    "action": "modify",
-    "sha256": "9e594064efa27ada19cde74b8609aabf2c5b8a8ee20c9033dcdc6e4c950debad",
-    "baseBlob": "948bca045c47aece42b90140d22cc56dfbec51c1"
-  },
-  {
-    "path": "src/app/providers/page.tsx",
-    "action": "modify",
-    "sha256": "f45709617b2e4b42f39b42db0e548d46f0dfb29476063dcf960cc7b9d0d74e0f",
-    "baseBlob": "9f50b9de0fd8c0e4e2c6e703625fc96690714187"
-  },
-  {
-    "path": "src/app/seekers/continuity-readback.tsx",
-    "action": "add",
-    "sha256": "3a908832b30090b8ae74515936b323b4162651bf868c3185ae392aa2eebe3cc0",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/seekers/page.tsx",
-    "action": "modify",
-    "sha256": "2c1c3a9a9eb37cf31e39389b9ece2be49f0500209868770df6593706c3242679",
-    "baseBlob": "94356e1845f67b86ad3f8b16a87ec98e88d3bba0"
-  },
-  {
-    "path": "src/app/site-map/page.tsx",
-    "action": "add",
-    "sha256": "501daa7eda77859cf7e192bf406a575b844434ba888566034c5bfea516c8ae65",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/status/page.tsx",
-    "action": "add",
-    "sha256": "b962965e766e9938a9c1da94f3c3bb04f02bcfa56d0851b1d7999b8773e9593b",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/whatsapp/page.test.tsx",
-    "action": "add",
-    "sha256": "652ec68f588f9714f21006a563567afed65a8b68a18a4947fc56348226ca121c",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/whatsapp/page.tsx",
-    "action": "add",
-    "sha256": "258bce47a2281a0fbd20c302db55d1f45051e08c694aab17e3b308409335c50b",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/whatsmedi-ai/page.test.ts",
-    "action": "modify",
-    "sha256": "c583ceb3d1d518f3108c1ad5390cf24e91fc9dbb593b6b04fa7e71a7732bfc40",
-    "baseBlob": "1035f1990d120db9beee1bfd9998c922327d0da9"
-  },
-  {
-    "path": "src/app/whatsmedi-ai/page.tsx",
-    "action": "modify",
-    "sha256": "4d96e11bd575ff0e105e6f6d01c57e30e1d4c03018414090c0c5ceb7d2a62016",
-    "baseBlob": "8ce2fda2171173a7c40f7dfb861a7e305c4e8e02"
-  },
-  {
-    "path": "src/app/whatsmedi-ai/personal-records.test.tsx",
-    "action": "add",
-    "sha256": "4a5297249f26f9b42c4dbff5544e611e23a8b088a373be4769a3c6be038206cd",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/whatsmedi-ai/personal-records.tsx",
-    "action": "add",
-    "sha256": "ce52a3cf35e03ef7b84c077cbc47434489efa963ca42098232371d4dc30922d3",
-    "baseBlob": null
-  },
-  {
-    "path": "src/app/whatsmedi-ai/workspace-ui.test.tsx",
-    "action": "add",
-    "sha256": "0bb5540518dcbf86b4308a3c46c198d08e2506bcdb10f075652b6c877213db37",
-    "baseBlob": null
-  },
-  {
-    "path": "src/lib/auth/login-destination.test.ts",
-    "action": "add",
-    "sha256": "a8fbdda6a37b9fec9d5a742a4b504705d48c8bff1d642289b01393747c7e2b99",
-    "baseBlob": null
-  },
-  {
-    "path": "src/lib/auth/login-destination.ts",
-    "action": "add",
-    "sha256": "62ea40dc43df6e81737d6a5bb57e9b26c48567c7f35ab6eae82fe443a4655bb3",
-    "baseBlob": null
-  },
-  {
-    "path": "src/lib/auth/profile-bootstrap.test.ts",
-    "action": "add",
-    "sha256": "066fd07a07c249e6f8a7c4db47e51251d0bfd066fe0ec1db1789ebd5b328489f",
-    "baseBlob": null
-  },
-  {
-    "path": "src/lib/auth/seeker.test.ts",
-    "action": "add",
-    "sha256": "bacbc2558ab0d72bbdddbed216fc913bd38e51f3c93cd7d39591d27252e0a41f",
-    "baseBlob": null
-  },
-  {
-    "path": "src/lib/auth/seeker.ts",
-    "action": "modify",
-    "sha256": "a57fe8d03a76a61b49e4d29502b945cf2eff324c5d0cbfee7063857a2914a712",
-    "baseBlob": "c8bed356ac82c51eefbb1a21710db9cbe91527ba"
-  },
-  {
-    "path": "src/lib/auth/signup-confirmation.ts",
-    "action": "add",
-    "sha256": "8da80be3ff3f93c25569d387679a5fc408b5bf27239cee7e405e61ae5ad4f3cf",
-    "baseBlob": null
-  },
-  {
-    "path": "src/lib/auth/social.test.ts",
-    "action": "add",
-    "sha256": "c8ca901612c33d1e3c8956928af4ba5c6e7c99348be6a979ca4f4d3537feb837",
-    "baseBlob": null
-  },
-  {
-    "path": "src/lib/auth/social.ts",
-    "action": "add",
-    "sha256": "94cd1335ec0eea2d6d937b039bf52c6df79101f1fb49c1c451f490d81af4867c",
-    "baseBlob": null
-  },
-  {
-    "path": "src/middleware.test.ts",
-    "action": "modify",
-    "sha256": "29c3b78830c2b0fa014992d3d8458a66716606716e32c49fcc0b5eebd4486394",
-    "baseBlob": "9c1a2e40fd4badcc795313148d067e4f70f86ed1"
-  },
-  {
-    "path": "src/middleware.ts",
-    "action": "modify",
-    "sha256": "30d0e9b9018a79996df4b4015a3dae0ffd9ccaf1586d95a074c322d9c4c04384",
-    "baseBlob": "6c0578069d67d99d7ce5a92d5a80c69bbd53b51c"
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/care-episode-journey.test.ts",
-    "action": "modify",
-    "sha256": "d2f47a4b6b9f3ea1b2f180d42b395778da6a90aa41967831cecc5cd1a3da9d4b",
-    "baseBlob": "aee042ae03d4669bf9c439a2b8946018b702afa1"
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/gate5.test.ts",
-    "action": "modify",
-    "sha256": "d8eda64d8ffca8355ca11dbbf00c262301d3083a1234454e206158ee19c021ce",
-    "baseBlob": "e63b88fd86bce042e38acab624c9c35d1a5b8615"
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/personal-records.test.ts",
-    "action": "add",
-    "sha256": "af16066fe3ce5ac9c4403667451e4646183c085cd8323b6415f4a28cecec27a2",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/personal-records.ts",
-    "action": "add",
-    "sha256": "479c14248bb70eb324f11f734bad1a90dbfc0e36e27c1300cdc3490c4e9fb300",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/seeker-continuity-service.test.ts",
-    "action": "add",
-    "sha256": "8489b5f190ede4cb7eb5eec5b5697ac64b4cb8040f1c138ca3a1602e806baa5f",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/seeker-continuity-service.ts",
-    "action": "add",
-    "sha256": "6ba2304816f0c9d624edf84dca00f9bf8cd240966442830cf816a27b6c245fe8",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/seeker-continuity-sources.test.ts",
-    "action": "add",
-    "sha256": "042d619616f4f652087595b722df1fe43362dd6d12ce02627e19c93f038b9d6a",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/seeker-continuity.test.ts",
-    "action": "add",
-    "sha256": "8fbe4fa4108091ab0e016bd0a3ae7ce56ebbc9715eb50c5da1fe2fe4edacad4a",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/seeker-continuity.ts",
-    "action": "add",
-    "sha256": "26d6d3c5d10a455a3607ad2169e904ad6b18e40d5dab4facd96c9107ec1c58da",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/seeker-provider-journey.test.ts",
-    "action": "modify",
-    "sha256": "9a19947dfe8b7adde51a3db7a8daa9022f1d2c06be1ca08a97bf7b65fe8aba7c",
-    "baseBlob": "8c5115ba5a268ea3e8a157a687ee5d93f1065d9e"
-  },
-  {
-    "path": "src/whatsmedi/carenetwork/service-request-contract.test.ts",
-    "action": "modify",
-    "sha256": "b503a5b89871a546c2763c1ef894616a373bc17630cd1d4d6de63d2a7b6dd545",
-    "baseBlob": "67b8321742e80c9c238279de6a331ade5657bcac"
-  },
-  {
-    "path": "src/whatsmedi/health-os/health-map-capabilities.ts",
-    "action": "add",
-    "sha256": "fb796d55c883dd15140e8d56b62b9fe8ac6c49c95a2014d7832f6f8c7b89efd2",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/health-os/operational-health-map.test.ts",
-    "action": "add",
-    "sha256": "847d59498ecdf7bcf2c0b78009a613a82f7d224510bec85449655484b72588f7",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/health-os/operational-health-map.ts",
-    "action": "add",
-    "sha256": "8ec7c7789267f9d8532498ed8a2bea4643e9283ff48b18e129688f179886477e",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/marketplace/service.ts",
-    "action": "modify",
-    "sha256": "eed105461368d1c90637fa66a9bf128242796736e354c87dcbe2ceebe1498a8d",
-    "baseBlob": "ed00e54e73c6d42fafc42e89760a30da00c31850"
-  },
-  {
-    "path": "src/whatsmedi/medcaregpt/seeker-turn.ts",
-    "action": "modify",
-    "sha256": "06b78537b1083de4bc531763f1f19e3518b700d4d31a68976a0e306722beb6bc",
-    "baseBlob": "b11b22390ef38cb18ac69773011bdf98103b3fa8"
-  },
-  {
-    "path": "src/whatsmedi/messaging/onboarding-persistence.test.ts",
-    "action": "add",
-    "sha256": "451aaa2e91f803bda8396dfd217dd022837d55a2e8dfaf1273fae15a70750621",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/messaging/onboarding-simulator.test.ts",
-    "action": "modify",
-    "sha256": "39de9fa3ef67281cd674fa84610ca8c1dee7a00144894dc8f3bed2aa40d212fc",
-    "baseBlob": "ceab00a40d9e977227d4a2ad3a99b12431718d6a"
-  },
-  {
-    "path": "src/whatsmedi/messaging/onboarding-simulator.ts",
-    "action": "modify",
-    "sha256": "6e332a887818675f1541238d4450f0c472f4d699798ef055b46a2d1e3a674750",
-    "baseBlob": "30cb2e1972ced250b4083af8e4ece8f73843551b"
-  },
-  {
-    "path": "src/whatsmedi/messaging/onboarding-state.ts",
-    "action": "modify",
-    "sha256": "e496bf7a1b732800481ffa061ef723491dc3c7032494ecd97b96ac671ccd866b",
-    "baseBlob": "9f4bc7afdfdc9657cd7c8f024a746b1b4ca25bab"
-  },
-  {
-    "path": "src/whatsmedi/messaging/onboarding-text.test.ts",
-    "action": "add",
-    "sha256": "aa508c853091a80f65ffad33d749844922fb7f58bc1d533684d891d262eaf3ec",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/messaging/onboarding-text.ts",
-    "action": "add",
-    "sha256": "8732afc8e713b732ab947ae074db817c2308945686f1eca99f3607fc115b9035",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/messaging/signed-onboarding.test.ts",
-    "action": "add",
-    "sha256": "afb461b61feb252ad119868b4c6f3018569e889965d953a48990c67ea90a55f6",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/messaging/signed-onboarding.ts",
-    "action": "add",
-    "sha256": "5ff2361cee692a18943616e64d4e40f4cd68563faaf5df2aa735fa4146ab4482",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/messaging/whatsapp-handoff.test.ts",
-    "action": "modify",
-    "sha256": "74c50864afaea4da7209a6c6fdbff62eb6af7144730e740fff775393173c5b15",
-    "baseBlob": "46db2286d82d3878e9a5fe5acc07ceba6f7ed5b0"
-  },
-  {
-    "path": "src/whatsmedi/messaging/whatsapp-handoff.ts",
-    "action": "modify",
-    "sha256": "7e8d821d832ab29fd37f68f6260a87d50fe1652e9973462f51fb00e3f50c4897",
-    "baseBlob": "43462196273ec23bca2f0ffe403ab9982f898d36"
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/composer.ts",
-    "action": "modify",
-    "sha256": "da825036d908d05697b36cc8d8f1f7f2cbe745c030903b7a16f9e17641e3ca90",
-    "baseBlob": "0ff0f8d18e4a999ec5bf88b87e5b6031e4f7b5e8"
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/context-recovery.test.ts",
-    "action": "modify",
-    "sha256": "6f27635d6489cbe2a85315798d119d56e073e5c6034fe8b3047576cc2daf626f",
-    "baseBlob": "634cd2badeb375a88cb0dff32a18e043e0cd3834"
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/provider-availability.test.ts",
-    "action": "add",
-    "sha256": "2016829d7bd8d3f59638e5c0856eab8837456a38b488cb1834abcc678150aa10",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/provider-availability.ts",
-    "action": "add",
-    "sha256": "b02896d77635f28769348bcc797ae9136077d66a1702b8202365210f4db966df",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/provider-eligibility-assignment-rematch.test.ts",
-    "action": "add",
-    "sha256": "b22a76a68e83dfc2362d7c3d7ace0b1b2540dbd96f6ad712fc6a85fbb8369a03",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/provider-eligibility-runtime.test.ts",
-    "action": "add",
-    "sha256": "ce83c9ae9c1a7174061d2dbd930d782e8941cc722ce8a68468c03758f7435e49",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/provider-eligibility-runtime.ts",
-    "action": "add",
-    "sha256": "587ee56cd88991c3e276ac9323aaa2628f7cc54f19de0e906a9eba62127d34eb",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/provider-inbox.test.ts",
-    "action": "add",
-    "sha256": "bde80ed543c1485c9dfd8c93e4ee2ecc2a04c33b2de216eb919c393123ca9987",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/provider-experience/provider-inbox.ts",
-    "action": "add",
-    "sha256": "3171b781fb92157bbe21aecd2307d8e1274967ea918063d54e988c70e1a1f734",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/canonical-ia.test.ts",
-    "action": "add",
-    "sha256": "a75d6fcaaed84e26d20c05165a254eccf3a8ff033293566e2083365a66afe8a7",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/canonical-ia.ts",
-    "action": "add",
-    "sha256": "a57fbe1e14adee0c0a45e6a764e50e0ac01114270c14c315a7a738a0d019c3c7",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/founding-provider-offer.test.tsx",
-    "action": "modify",
-    "sha256": "0cb8ed05bec3cf78ca3a2dc6af9f1c08851cec471bd8b178e017113a8d1cf554",
-    "baseBlob": "7bb461769d3f769b5cd68e6a92440b16cfd914ba"
-  },
-  {
-    "path": "src/whatsmedi/website/navigation-registry.ts",
-    "action": "add",
-    "sha256": "f89359a06ec061523a05cc1bbdb18f5cba0e17de22a98cd72134e3c71370bd5b",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/plg-contract.ts",
-    "action": "add",
-    "sha256": "00baa941a4c387e96aa5ee988f5714c2742eeb4b2a5288aea7eeae0e2629e9b8",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/plg-integration.test.tsx",
-    "action": "add",
-    "sha256": "c1eb42be59ff4bb6f3743676682f00194948629308b89b734e04132cbf9cf769",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/plg-journey.tsx",
-    "action": "add",
-    "sha256": "b3337bd8a4e04fb6b43f5a440bdac2703e2c8a3cfda6a53ddb837e9d392bc505",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/provider-navigation.test.ts",
-    "action": "modify",
-    "sha256": "fa32eb31d21d8c8599545f214de5b4afb3e6502e71033163983c14c5130f0c5e",
-    "baseBlob": "fabf730016db7b35c41f7368721690f40db19ae8"
-  },
-  {
-    "path": "src/whatsmedi/website/public-footer.test.tsx",
-    "action": "modify",
-    "sha256": "86e5719b1a12ef3cebeef45805cf46617b4898dca63fc305acb78e8dc3a1561d",
-    "baseBlob": "930820f42f305e1209c7453f9effbd0a2dc9ce61"
-  },
-  {
-    "path": "src/whatsmedi/website/public-footer.tsx",
-    "action": "modify",
-    "sha256": "fe6f477efa4b1aaa7801c242969b7721f3d07e67d21f9164cdf574f089ceb00c",
-    "baseBlob": "e4155f3a0f338517d3241de1cf2ce4b78a197e7a"
-  },
-  {
-    "path": "src/whatsmedi/website/public-header.tsx",
-    "action": "modify",
-    "sha256": "6914c1636748c8e85c04f2d9919f2293b97edc2c6bfc61d89eec0e728d59263a",
-    "baseBlob": "036f8ffe657fce2e8e1cef1f0fb73b8ea93503a2"
-  },
-  {
-    "path": "src/whatsmedi/website/route-inventory.json",
-    "action": "add",
-    "sha256": "437d70bc4de36b45a01d351799bbdd4578f3e4e57b9f15ad801a3a3964f19335",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/site-map.test.ts",
-    "action": "add",
-    "sha256": "467f1f7c6117f1880cad578033f668c559fdcdff638171c7f91b049e4b6c9143",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/website/site-map.ts",
-    "action": "add",
-    "sha256": "7138177f35de2a28c263ad587c8faf542463b58fe2e5c96170d29794095e8e67",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/workspace-preview/ui-client.test.ts",
-    "action": "add",
-    "sha256": "e6f2d602e6014375434f23d59e06abe973e340352ea7857736b11b1e18b33a0f",
-    "baseBlob": null
-  },
-  {
-    "path": "src/whatsmedi/workspace-preview/ui-client.ts",
-    "action": "add",
-    "sha256": "6c29347ed1d58c8f30ddf9f63e175073c6cea5d0562d3e802ece4ec322d6897e",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261106114000_pharmacy_orders_read_repeat_provenance.sql",
-    "action": "add",
-    "sha256": "e6628238de04e58ebab1cf34d6e1ed86219d3c431038ab5eacf69cb81b090cbe",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107102000_restore_wm_bridge_customer_person.sql",
-    "action": "add",
-    "sha256": "09d6e63dd12e7369ee10bcd7354c6f402193209c679ca9f55eea86937716250a",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107104306_release_gates_e2e_control_plane.sql",
-    "action": "add",
-    "sha256": "e8025d1fe197ed029e22881c2e1c5cd0b05ca7bc8bb63d6e0885372209633174",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107104618_provider_whatsapp_onboarding_service_delivery_spine.sql",
-    "action": "add",
-    "sha256": "5eafedd3a01991b5b8ce01ff842b5f3e5ebc54237627c1b4408c00038e036b02",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107104641_provider_whatsapp_lifecycle_event_projection.sql",
-    "action": "add",
-    "sha256": "3d35e524b02164b46827507c9cc982cfaebadbbbd2d048e333fc4bbadbb19eff",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107104701_provider_whatsapp_transport_contract.sql",
-    "action": "add",
-    "sha256": "1b63eab16837368b0d580249374bb18862d40d6044f9e1feeba9440dee51f7b0",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107105106_qclinic_provider_queue_reception_integration_v2.sql",
-    "action": "add",
-    "sha256": "3689718c9c57440b8544705638bc1ea1aa77f13e120fbb0ebefef349678d381a",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107105202_qclinic_practice_mode_whatsapp_integration_v2.sql",
-    "action": "add",
-    "sha256": "d9805bb85187dd92030acc7c60f3085b213dfcac1638c17618245e4d3192c5b6",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107105230_provider_whatsapp_request_trigger_ambiguity_fix.sql",
-    "action": "add",
-    "sha256": "64b05683a31213578102149acf574631008df48b4c784a118ec5b4748ebabde8",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107105601_medcaregpt_september_to_final_consolidation.sql",
-    "action": "add",
-    "sha256": "2a665a04d5b87c61eae83b80237599758525456e5db818c6aaa6bbe211ef099d",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107105956_healthos_september_to_final_e2e_consolidation.sql",
-    "action": "add",
-    "sha256": "ce5b22efe24b06f694181bd54d6542fbd481a318a3981deec5a228186ddefba3",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107110017_healthos_access_guard_reconciliation.sql",
-    "action": "add",
-    "sha256": "b585df7b99afbd644d9e98965781ed8a4c9844e98359fab532c11ce517558b49",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107110047_healthmap_supply_freshness_fix.sql",
-    "action": "add",
-    "sha256": "6dbda78314ef054ba2026e3c2a0bd71c1f293434ed36500f48feeb2243d4b1fc",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107150000_provider_eligibility_provenance.sql",
-    "action": "add",
-    "sha256": "f485ea8a062db7af096341e1a542bfe2ba3d71e82547bfc00f83d7febb950148",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107160000_provider_assignment_eligibility_wiring.sql",
-    "action": "add",
-    "sha256": "1105abf0c42b6788daa2d00feeb4a92b136d80007aa7616e575a8496fdd60689",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107170000_marketplace_eligibility_inputs.sql",
-    "action": "add",
-    "sha256": "5879f6be0d5a1399206f6d72e50e6906158bfe2ffce972ccae34c5c78af8eced",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107171000_drop_marketplace_legacy_overload.sql",
-    "action": "add",
-    "sha256": "eb261d15b28b09abbfe3a7f8d6b79cab0e9e4f9de27b0ac21f6de1455a4e17d6",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107174721_whatsapp_conversational_onboarding.sql",
-    "action": "add",
-    "sha256": "bb67d7945710df871635b337c879cddd534b7e828b4bd492247ad8284f7af66b",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107180000_provider_rematch_transaction.sql",
-    "action": "add",
-    "sha256": "c2924a30b2b21cd0ef6dec17311d5ffb5ee783dcf373aa412d0ca43542baf074",
-    "baseBlob": null
-  },
-  {
-    "path": "supabase/migrations/20261107181340_passwordless_profile_bootstrap.sql",
-    "action": "add",
-    "sha256": "99b310059ef7c6930e7211dc3df7db65706e65f1d37eb35ff4077208ffa31321",
-    "baseBlob": null
-  }
-]
+{
+  "sourceSnapshotCommit": "3eab45bce8490497a65542661e76f00d44edf361",
+  "baseCommit": "aa631bfe945dbc09229dab4fc6b94cc0f376f06b",
+  "files": [
+    {
+      "path": ".github/workflows/migrations.yml",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 6,
+      "baseGitBlob": "2875f4c5a51cba4d7ec64118d0916397ae754f72",
+      "consolidatedGitBlob": "10e1d0f971f6ab76b63d104cd3e14d5974df6359",
+      "classification": "TOOLING",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/README.md",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "b665d4bed48ffe9aab5080b44a1eadfc13e196e2",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/manifest.json",
+      "status": "added",
+      "additions": 366,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "b178b3fe02d69a960539dbdcf8677bae68e65cb7",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106061327_merge_main_unique_capabilities_into_preview.sql",
+      "status": "added",
+      "additions": 849,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2809e5add2aff18040fd95b71b9636a374ffe30c",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106065929_harden_pharmacy_preview_server_boundary.sql",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "8c9aeb61baabb8657cc577465cd959f1647fcaef",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106070438_activate_pharmacy_bridge_core.sql",
+      "status": "added",
+      "additions": 429,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "9a2ae111632e22aee65785683876053f103d8b66",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106070614_harden_pharmacy_bridge_direct_access.sql",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "6305e42abafb337d21fc752740b53439a7bde3eb",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106071703_add_pharmacy_native_principal_resolver.sql",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "d4d31095997cab45c6518b63e9bb898f7bc5adbf",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106072301_complete_pharmacy_post_order_spine.sql",
+      "status": "added",
+      "additions": 318,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "b0fd01363780b700f1dcdf462cb2150ffbcf3e92",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106072336_fix_pharmacy_fulfilment_initial_stage.sql",
+      "status": "added",
+      "additions": 119,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "eac0469e5eeb7a0f62411b13bd530585da0d15b2",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106072438_reconcile_wm_bridge_bindings_runtime_contract.sql",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "d7d2bb25908d5399efe513ce7fc7813c6025e98c",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106072751_project_pharmacy_completion_into_crm_value_outcome.sql",
+      "status": "added",
+      "additions": 311,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "10b6dd2d3b1d25d188c3007995363f57e3712e73",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106073557_harden_pharmacy_prescription_grants.sql",
+      "status": "added",
+      "additions": 228,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f6704e5721a3997957332c3363a5646dc8a426ce",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106074256_harden_pharmacy_document_attachment_ownership.sql",
+      "status": "added",
+      "additions": 87,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "7e0a37ddc6a8654cf9162ac8de25d7b4c55de4db",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106083009_add_pharmacy_customer_request_readback.sql",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3df3bb42568ec20e1321ce06ff5a9b077d757e0f",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106100416_restrict_pharmacy_prescription_attachment_states.sql",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "977534959882f897431aff1e0b6b9c60770f95f0",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106102010_harden_pharmacy_provider_inbox_scope.sql",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "604939978898cc02b129c9f1bb88e1596852f6c1",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106104639_add_pharmacy_publication_gate.sql",
+      "status": "added",
+      "additions": 120,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "48403e57172b837769e7606732ef533acdbbd9bc",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106110237_harden_pharmacy_provider_write_scope.sql",
+      "status": "added",
+      "additions": 283,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "40f2bbd9e23e3aefcb80b844af5bdb46e59bccba",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106110406_harden_pharmacy_provider_write_execute_grants.sql",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "07e15c719976de5b0538b51add90063f2998d079",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106110650_fix_pharmacy_binding_read_scope.sql",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "7bb5e859f3f945d505cec708bbf5676703ee409d",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106110733_fix_pharmacy_binding_read_helper.sql",
+      "status": "added",
+      "additions": 69,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3e5d9f0089e2d287c701084b7a4f958da66e64ad",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106122629_repair_wm_bridge_bindings_composite_key.sql",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "810c5a3d9552fbf241ad424d0d20a369416ce660",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106122701_repair_wm_bridge_requests_composite_key.sql",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "869cfea554b357080297f4364d33db618b412c54",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106122710_pharmacy_provider_invitations.sql",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "4c85b40af4bbd2e707b20c7e72d22d17aa7a7267",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261106122720_pharmacy_marketplace_options_read.sql",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2dd5bb02b5c616f8ef05e3e9fb1a5cdb51c58158",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107031804_pharmacy_orders_read_repeat_provenance.sql",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "c4aae4355c863fe61b8dc435b7f602ef3276f5c9",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107060301_20261106113000_pharmacy_orders_read.sql",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "58d4f49996c9d9abc72c4d2989982eefecb00088",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107060306_20261106114000_pharmacy_orders_read_repeat_provenance.sql",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "c4aae4355c863fe61b8dc435b7f602ef3276f5c9",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107061341_repair_pharmacy_orders_read_bridge_contract.sql",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "8f6e5ae789481219d29726da2220f8ec4ab3964a",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107064404_20261107102000_restore_wm_bridge_customer_person.sql",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e7e2ed492496c1483e1e6fc2de86b8a01017bb11",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107101352_marketplace_eligibility_inputs.sql",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f78f8bacb47c42be32003a38bba62114ecc626dd",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107101443_drop_marketplace_legacy_overload.sql",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "6b0242b867419a90ccb32f39cb6cd4285ccec2fc",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107102417_seeker_person_provisioning_and_selection.sql",
+      "status": "added",
+      "additions": 542,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "c4a1d8075baaddc74740e8a619684a9d00243aa5",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107102612_marketplace_supply_consent_subject_actor.sql",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3ec58f8d891ddb2ecf136a2d5881fc15ad8c9934",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107102643_marketplace_eligibility_runtime_fixes.sql",
+      "status": "added",
+      "additions": 126,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5d8048fc75675ef84f6a4c9444d1fcfc3e7924ea",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103159_provider_rematch_transaction.sql",
+      "status": "added",
+      "additions": 131,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "534d77c3c6c8374619e05a6b46857e718b7856dd",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103249_provider_assignment_rematch_runtime.sql",
+      "status": "added",
+      "additions": 922,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "079ec6e24434106cf69156204206a3f805921a58",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103309_marketplace_self_care_coordination_consent.sql",
+      "status": "added",
+      "additions": 171,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "0c6e36f35b060b9f3b7c2eff0b8aa3f192a57861",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103325_marketplace_self_binding_consent_fix.sql",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2947debdc1b83180217771f07225c244b9a4105b",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103502_seeker_self_provision_legacy_regrant_fix.sql",
+      "status": "added",
+      "additions": 171,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "a07980dbd8b484662ca981a793cd644a046d0897",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103540_seeker_self_provision_legacy_provenance_fix.sql",
+      "status": "added",
+      "additions": 171,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "d17ee755496de5239983adad847a2d0e010365cc",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103612_gate5_match_provenance_compatibility.sql",
+      "status": "added",
+      "additions": 83,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "baa12b4ae5e4444056b147fd0543b5d98b72c28d",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103726_drop_legacy_provider_rematch_overload.sql",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e085e7b1c49531b52ccfb88cf0fed0cf2ac85ecf",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/database-history/preview-synthetic/20261107103813_provider_rematch_idempotency_replay_fix.sql",
+      "status": "added",
+      "additions": 302,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5eebdc052a0f0be9f25a43bcca8d01d08d2ea9de",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/CANONICAL-INFORMATION-ARCHITECTURE.md",
+      "status": "added",
+      "additions": 188,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e60d814fcaa1bfdda242e30074325f74eada6669",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1",
+        "WhatsMedi-UI-Workspace-Step2"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/canonical-ia-register-20261107.json",
+      "status": "added",
+      "additions": 3448,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "26f93fc3ed65bd547854624fd10c80a947590206",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1",
+        "WhatsMedi-UI-Workspace-Step2"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/REPORT.md",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2a613ff8f12cebbd47f02a3b1687edc1d44bb098",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/branch-reconciliation.json",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5f0c40c656845a76a2c01ea320b9456a5d04b63a",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/browser-validation.json",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ac5052c112d762b59b3988a0babb37a5b82fcecd",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/canonical-compatibility-tests.json",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "8651a7b419d650fd73becb9d4c50751a5eab9ba8",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/canonical-focused-tests.json",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "35911ea9436d0d038ea3da9a96bf4683f376e66d",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/canonical-http-smoke.json",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "fbb59c89ae8763558d8bf5237ac70f1190a74dae",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/ci-status.json",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "771423d5c4941ad0161fc6379d08ca23d3d364bd",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/file-ledger.json",
+      "status": "added",
+      "additions": 878,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "010fa3e7ceafd18605495693ccbd2bf110f1d203",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/historical-archive-register.csv",
+      "status": "added",
+      "additions": 80,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "084e0b3140caa94277982da6a762d321a2934d18",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/historical-library-source-map.json",
+      "status": "added",
+      "additions": 488,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5fd754a5b8817ddf13f18da9c2e9992e80c40b2e",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/historical-scope-summary.json",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "bbd2f3e80bb86241f8bf486f560a03f41e437c78",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/preview-migration-comparison.json",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "be388984a795d4feeeb04dae81d52b9d17eaa20b",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/source-baseline.json",
+      "status": "added",
+      "additions": 17,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "07bc0660d5a9566f08f0bb5d84f1f0aaa42ea7b0",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/consolidation-20261108/validation.json",
+      "status": "added",
+      "additions": 88,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2e1f55c547f349670dc8598690f595f364841a0e",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/execution/plg-ia-migration-reconciliation-20261107.json",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "59cc35ede1631851f9542df11d7bf22852653c6a",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/gates/gate-1/evidence-20260926/composition-live-final.log",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "dac126509b4f005777156e90b8283c17e69189d8",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/gates/gate-1/evidence-20260926/composition-sql-final.log",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "55516a3820b7d5cfc6ea0228aeb63310096cfec5",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/gates/gate-1/evidence-20260926/continuation-full-tests.log",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "1605c7b00b7f064f7d2828f05d3155bc3f5c059d",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/gates/gate-1/evidence-20260926/continuation-targeted-final.log",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5d64e17322978d63f4eac3fc6052054aeccfe5b6",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/gates/gate-1/evidence-20260926/continuation-typecheck.log",
+      "status": "added",
+      "additions": 4,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "da6cc070494b42a3f97068c3cd784841fe3ea6b3",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/PDF-01.md",
+      "status": "added",
+      "additions": 944,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "745927ca347f93c25f3fcb850b41dc5734926203",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/PDF-02.md",
+      "status": "added",
+      "additions": 14487,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "665c372c4dc86dbb07f0ddc49f75e733ddd4410d",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/PDF-03.md",
+      "status": "added",
+      "additions": 884,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e9de3c2a20adb4fcbc448f09b8a06d4c2d2da543",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/PDF-04.md",
+      "status": "added",
+      "additions": 12420,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2216f321c6080952ea49833cfe35db77e657358d",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/PDF-05.md",
+      "status": "added",
+      "additions": 11686,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "bd030814392f6a59fbd0d1f42b4ad9edddb088e5",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/README.md",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "50893cdfc56d28a996fe150027cc78142fdb4a1e",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/asset-register.json",
+      "status": "added",
+      "additions": 7584,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "b7be7d008a1b89eed71ba515914fb1b45a4ff981",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/attachment-deduplication.json",
+      "status": "added",
+      "additions": 106,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "4a21173f91a8d252a3abe8bc245f76f5e8d3d66b",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "docs/source-material/20261108/source-register.json",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "36b0273791f88c066ac08b1a7e72224d409deaf3",
+      "classification": "REFERENCE_OR_EVIDENCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "scripts/execution/canonical-ia-inventory.mjs",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2e9bfdcc9d91c320945a0e2be77275d4aa5c4766",
+      "classification": "TOOLING",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "scripts/execution/lib/pharmacy-e2e-fixtures.mjs",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ffd3c11c7ff5aac5db889425422ae1c9699df6fa",
+      "classification": "TOOLING",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "scripts/execution/lib/pharmacy-hosted-adapters.mjs",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ad522ffb6cd8d6c48e6ab536adc142f6c3e4c98e",
+      "classification": "TOOLING",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "scripts/execution/pharmacy-e2e-hosted-one-shot.mjs",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "028ab8bc7c8f6922694592345a0fb66afa262f68",
+      "classification": "TOOLING",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/(auth)/login/login-ui.test.tsx",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5ecd131171c3df152c8de60b39d3b7e1dc45fb70",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/(auth)/login/page.tsx",
+      "status": "modified",
+      "additions": 73,
+      "deletions": 162,
+      "baseGitBlob": "fae6e38e33e63df19748aa5bb5201942e03d893f",
+      "consolidatedGitBlob": "8bab931f3576555c8ccf9a299533477c5c780292",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-login-continuity-release.json",
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/(auth)/signup/page.tsx",
+      "status": "modified",
+      "additions": 295,
+      "deletions": 292,
+      "baseGitBlob": "886b55ed8b19b781980c4bdc1cfc7d5d6df675ff",
+      "consolidatedGitBlob": "50036c724428a91cb00cae5e1c97ce80b00a9015",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "Connect existing signup form to restored confirmation destination; original completed signup revision unavailable"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/auth/name/route.test.ts",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "4ab7279f8ca2bc1ae6cae03b7a8439b6d6acf056",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/auth/name/route.ts",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "cf9eb6932767541d1ef0ed38ce7758c11eac48ee",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/auth/providers/route.test.ts",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e68109d740b71d2a38d0b48bd555e1fbeab8f48f",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/auth/providers/route.ts",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "cf9c2f2cf0dbcb25e76b62915a2673a30a76681f",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/provider/health-map/route.test.ts",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f6dead8936e694f306f9bca23cfbedd665b997ae",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/provider/health-map/route.ts",
+      "status": "added",
+      "additions": 17,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "dd4c232b5da54b9539e20024ec8b43a66551aa04",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/provider/inbox/route.ts",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e6cee890d9bf4b68ab6b70d645ef28bc2ef81566",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/seeker/continuity/route.ts",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5d5f4099816b05b58b7cb913e495297579ac2a4f",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/seeker/records/route.test.ts",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "accb701b6da93c0d7406fad981d13c521af2df71",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/seeker/records/route.ts",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ad9191fd689a336d873ff17f7d9378591e0fb0a6",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/seeker/setup/route.test.ts",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "deaf1a3dd06ae5d946b92ccdfb5a243da5d20dc6",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/seeker/setup/route.ts",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "c5fa4d7488756473a34796baa2294c715350e5d4",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/seeker/turn/route.ts",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 2,
+      "baseGitBlob": "594d93d5292589b5ab3893953bc8ae353a74d3bc",
+      "consolidatedGitBlob": "0738d240d8f17e232fa32e76a971a146166442b4",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/v1/whatsmedi/pharmacy/orders/route.ts",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f3fcf82394e22ff871d9d6b76e09058151b44e42",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 1,
+      "baseGitBlob": "cab73ea58a571752d6f61e05bf09f61f4ef83278",
+      "consolidatedGitBlob": "6372b03892d4622ae60fe8ed7c80e58415ac916b",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/auth/confirm/route.test.ts",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "c049a7d82e95443d6872a660119a566b0a569e89",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/auth/confirm/route.ts",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "6087c7a27cdca1b49f96c6fcf7cf767245f16bfa",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "Minimal restoration from existing callback patterns and recovered confirmation tests; original implementation unavailable"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/auth/name/name-form.tsx",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "5691c4777491157a569de79bdf1da7ca3c501ac7",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/auth/name/page.tsx",
+      "status": "added",
+      "additions": 17,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f4ae4b42bf26c3ad3c03886b1605924e597e2bf3",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/auth/social/route.test.ts",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "547e26e0686ddc6eabc27e8729e5116c38c655dc",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/auth/social/route.ts",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "8ff285d177abd576de21bc6dd3f6dc3b3321ec90",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/help/page.tsx",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "84c9d0ee7ef3b5b59fd2a091f9f509e2d860cb92",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/homepage-composer.test.ts",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 11,
+      "baseGitBlob": "54d93c1a6c5f360461cc84ebe52bd8476b26a91c",
+      "consolidatedGitBlob": "b983f13e602f57854c39a58306b61ba7bc133e17",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/homepage-composer.tsx",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "baseGitBlob": "c97fde67983893ae5af1d9fe2521d0af8a2cc698",
+      "consolidatedGitBlob": "a4be36923d28bc1a78c108a47d2c103960033806",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-whatsapp-interface-consolidation-release.json:nested-update"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/how-it-works/page.tsx",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f9801e8779fb4c0060d59b639804c382affa3536",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/icon.tsx",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 29,
+      "baseGitBlob": "f1988633d59aa3ccfb555e6000371bd318b639a7",
+      "consolidatedGitBlob": "3108abc815eb286e0cba1e13df440f18b1ad2422",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-UI-Workspace-Step2"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/pricing/page.tsx",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3d8d2e6d7879ce0b4bfec34689235d7bdb7f0ffe",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/ai-workforce/page.tsx",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "baseGitBlob": "dbc9b9591a0e087d1cd77977307c5e920b1c1066",
+      "consolidatedGitBlob": "2a5d80cc1cb7deea5bd403d4c53db308861c9829",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/appointments/error.tsx",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3d84a8951bedeedb20f555181125576999ea3647",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/appointments/loading.tsx",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "4e1cfea5154504cafd8f9d1a9219aea1672e959e",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/appointments/page.tsx",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 2,
+      "baseGitBlob": "98d25fdad668b4bb769b4655d1e54d2221278dab",
+      "consolidatedGitBlob": "ae86b80e8b06bbdef0c3f1b78dedae602c7d299d",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/appointments/provider-inbox-summary.tsx",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "1949c1aeed02aaf6fbd02ff60740e4ded22e4d35",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/appointments/request-inbox.tsx",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 2,
+      "baseGitBlob": "52111af6b94b76ada64133a31a1245825ec89b15",
+      "consolidatedGitBlob": "6e441729cff587d70f3677e8c4ba0c07aec33117",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/appointments/workflow-wiring.test.tsx",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "06aeeb7195bd97ca6ec7237fc5f116987387f938",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/dashboard-view.tsx",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "baseGitBlob": "c1d62288be62d62415219b546ee2fa321eda46b8",
+      "consolidatedGitBlob": "99ebf4c869907e0a3ee3d913cf06c6dc4bab0867",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/error.tsx",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e121c49b2073ae48b38be8a0183b75e6b50adbf7",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/health-map/page.tsx",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "b0c25462327b3993a34ad010adc831d5d269443b",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/health-map/refresh.tsx",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e8d996c03a2914faa47073f1706f5c3216d207eb",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/provider/page.tsx",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "baseGitBlob": "948bca045c47aece42b90140d22cc56dfbec51c1",
+      "consolidatedGitBlob": "b1298a154d5e4c4bfbb496ce7d92418c2624400b",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/providers/page.tsx",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "baseGitBlob": "9f50b9de0fd8c0e4e2c6e703625fc96690714187",
+      "consolidatedGitBlob": "63eb12a79e158e5f33373a6b2e1973c27dfb4012",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/seekers/continuity-readback.tsx",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "62281471bd06fe7e292624c652da5ee51cfaaca4",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-UI-Workspace-Step2",
+        "WhatsMedi-login-continuity-release.json",
+        "WhatsMedi-functional-repair-release.json",
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/seekers/page.tsx",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "baseGitBlob": "94356e1845f67b86ad3f8b16a87ec98e88d3bba0",
+      "consolidatedGitBlob": "6af4133c42497d84b960028931178febe596a321",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/site-map/page.tsx",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "8205d93b7ecdb9b98a6579f5122172b4a358d5f9",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-site-map-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/status/page.tsx",
+      "status": "added",
+      "additions": 4,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "567dadc60a6dc3a8950a337e2967a192bba1a3f8",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/whatsapp/page.test.tsx",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "7cdd6f6e50e348c0fa9a6383380da49e4e710103",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/whatsapp/page.tsx",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3b4c614369a9b286391e9a78a27b385274957dc8",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/whatsmedi-ai/page.test.ts",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 5,
+      "baseGitBlob": "1035f1990d120db9beee1bfd9998c922327d0da9",
+      "consolidatedGitBlob": "22b9c5eab7e536dfbce24f08991b67dd885cd91b",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/whatsmedi-ai/page.tsx",
+      "status": "modified",
+      "additions": 133,
+      "deletions": 34,
+      "baseGitBlob": "8ce2fda2171173a7c40f7dfb861a7e305c4e8e02",
+      "consolidatedGitBlob": "4ec5c0140afa033cdd8f0dac236a96a68526e101",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-UI-Workspace-Step2",
+        "WhatsMedi-login-continuity-release.json",
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/whatsmedi-ai/personal-records.test.tsx",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "71df4a7621595d0a3bfa084106c269bea490d24c",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/whatsmedi-ai/personal-records.tsx",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f6e79a028de640cc242303083f28520c52efbd99",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/app/whatsmedi-ai/workspace-ui.test.tsx",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "483014b7b8deb496727b9f7daa6eb4af0bd65243",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-UI-Workspace-Step2"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/login-destination.test.ts",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f4b9a45a256d7b510bf5604ea56595966f47abd5",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-login-continuity-release.json",
+        "WhatsMedi-functional-repair-release.json",
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/login-destination.ts",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "cbef9bc56ba78088a8172ae80f6f84746556a216",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-login-continuity-release.json",
+        "WhatsMedi-functional-repair-release.json",
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/profile-bootstrap.test.ts",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3e6ec9495e9f7851858bdb73c837234cdea02b9b",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/seeker.test.ts",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "807bac91448f18faa987f78c699deef67ab4d44d",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/seeker.ts",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 7,
+      "baseGitBlob": "c8bed356ac82c51eefbb1a21710db9cbe91527ba",
+      "consolidatedGitBlob": "262698cd4418c3ad8a687f8d88e40c9c008a59c9",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/signup-confirmation.ts",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "81a39f90ba6850ab8cc212d315fe376cce7bfb94",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "Minimal restoration from existing callback patterns and recovered confirmation tests; original implementation unavailable"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/social.test.ts",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "54d2f19bf64f8ddc788cfa89e6c81c0e7ccc5d94",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/lib/auth/social.ts",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "6886b18a66cb97a7c5030f007a540aa5140542c1",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/middleware.test.ts",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 2,
+      "baseGitBlob": "9c1a2e40fd4badcc795313148d067e4f70f86ed1",
+      "consolidatedGitBlob": "382aad9f16cfc40bf17abd14a01e5cc5414b9a08",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/middleware.ts",
+      "status": "modified",
+      "additions": 164,
+      "deletions": 160,
+      "baseGitBlob": "6c0578069d67d99d7ce5a92d5a80c69bbd53b51c",
+      "consolidatedGitBlob": "ab7b8752dc87d5c4631ab4dddeb847ac11ec8f62",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate1-current.test.ts",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 11,
+      "baseGitBlob": "0a01a9a161710180cdc7b57fa29749832a870811",
+      "consolidatedGitBlob": "86a62734515241d119ce42da32a662cb7f19303f",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate4-progress.test.ts",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "baseGitBlob": "aa9c6d69f3b63e88d82270571e4b26e347d888f0",
+      "consolidatedGitBlob": "b6069edc8c005e7bba548e4d59ffdf300743a6ee",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate5-progress.test.ts",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "baseGitBlob": "694fcfe43d9fe3fed54bd0715bfee60da9526dc9",
+      "consolidatedGitBlob": "c83d3e7b6787e00b5e09572f382f878011e5a514",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/build-control/gate6.test.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "baseGitBlob": "64569b72c37fc3b4225a166c96ef75a0c162a446",
+      "consolidatedGitBlob": "c0c5152bd7c224cff997b348985719c6401998b6",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/care-episode-journey.test.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "baseGitBlob": "aee042ae03d4669bf9c439a2b8946018b702afa1",
+      "consolidatedGitBlob": "d7d90cc4fc2a0d3095306ac647a952e3a3570f22",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/gate5.test.ts",
+      "status": "modified",
+      "additions": 1864,
+      "deletions": 1862,
+      "baseGitBlob": "e63b88fd86bce042e38acab624c9c35d1a5b8615",
+      "consolidatedGitBlob": "8265b7b4d5b38e38df7baa17f46b1303449b1d76",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/personal-records.test.ts",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "65ef19fb90154527820bddb2184e2b202226907d",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/personal-records.ts",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "9c43e90783b95ceb02862ccdbf0d1b4f87f4afd0",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-personal-records-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/seeker-continuity-service.test.ts",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "31f5e39b81b2e9375460b35a4770cb138c1b1468",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/seeker-continuity-service.ts",
+      "status": "added",
+      "additions": 84,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "9a7e6b82bb454c4367d059a6549b73021095c4cb",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/seeker-continuity-sources.test.ts",
+      "status": "added",
+      "additions": 44,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "9d82af319a1f9be84f5432d9a5e94a9a555a897b",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/seeker-continuity.test.ts",
+      "status": "added",
+      "additions": 56,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "d0636adf68444f397afcd74441087ece0c68f2be",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/seeker-continuity.ts",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ec1976f84e50831c18ebf30cb252886e6983324e",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/seeker-provider-journey.test.ts",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "baseGitBlob": "8c5115ba5a268ea3e8a157a687ee5d93f1065d9e",
+      "consolidatedGitBlob": "ff737c4619a3c10c828ba11d309da6ba94c3ab4a",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/carenetwork/service-request-contract.test.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "baseGitBlob": "67b8321742e80c9c238279de6a331ade5657bcac",
+      "consolidatedGitBlob": "7d997f08edad0b6c62a89af9a6d1493117bbacaa",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/early-access/availability.test.ts",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "baseGitBlob": "60f0f0fbf18a2277ffcbf2783bdcdd77c203f8e3",
+      "consolidatedGitBlob": "b7d752886340cc60acc11569154b370fcea2dbc9",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/health-os/health-map-capabilities.ts",
+      "status": "added",
+      "additions": 44,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "364bced6abdc686bc9960c47a9a0b041a00f035b",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/health-os/operational-health-map.test.ts",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "556a639d3b4ca0c69835883634dda5b302af3d9e",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/health-os/operational-health-map.ts",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "7d534304b219f552f583ed5dc2c5a067903936e8",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/marketplace/service.ts",
+      "status": "modified",
+      "additions": 88,
+      "deletions": 48,
+      "baseGitBlob": "ed00e54e73c6d42fafc42e89760a30da00c31850",
+      "consolidatedGitBlob": "d9814ac0ceeff5a896270b92ff9bfc24e5fc7f5f",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/gate4-e2e.test.ts",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "baseGitBlob": "bf33d15ab7f8b4c32ca1f25228ac3ab40a25662e",
+      "consolidatedGitBlob": "020229197d42119c43c803105d510e24a4f386ff",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/seeker-turn.ts",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "baseGitBlob": "b11b22390ef38cb18ac69773011bdf98103b3fa8",
+      "consolidatedGitBlob": "dc96a05ed4b97cb198e8ff9ba5e4290e69bfaf05",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/onboarding-persistence.test.ts",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ea0c2dd1680155d150b34748b7bce77ca2a7048c",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/onboarding-simulator.test.ts",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "baseGitBlob": "ceab00a40d9e977227d4a2ad3a99b12431718d6a",
+      "consolidatedGitBlob": "8f0bc418269ac8250d7361c707edf104090cdf23",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/onboarding-simulator.ts",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 6,
+      "baseGitBlob": "30cb2e1972ced250b4083af8e4ece8f73843551b",
+      "consolidatedGitBlob": "ab0fa424111e31403340077a4eee2ad31d9ddea5",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/onboarding-state.ts",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 4,
+      "baseGitBlob": "9f4bc7afdfdc9657cd7c8f024a746b1b4ca25bab",
+      "consolidatedGitBlob": "7a99002fd21f1f6625f9c563cd174b9fd06b183a",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/onboarding-text.test.ts",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "13e65cf8c5c00418aa11bc67377dd2e45248727c",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/onboarding-text.ts",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "a4fd24cb8e79dedd2cd6ce1ef7801ac14bb45b37",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/signed-onboarding.test.ts",
+      "status": "added",
+      "additions": 46,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "9ee809e2b2ababbe5985ebbf415960ad5333a9f9",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json",
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/signed-onboarding.ts",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f67e04fdce8093e2ef6300ec1bb442a7bde7e0d6",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json",
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/whatsapp-handoff.test.ts",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 1,
+      "baseGitBlob": "46db2286d82d3878e9a5fe5acc07ceba6f7ed5b0",
+      "consolidatedGitBlob": "97cd0b82cf1ed6e0d940cf413f21041cfa77cda2",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/messaging/whatsapp-handoff.ts",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 0,
+      "baseGitBlob": "43462196273ec23bca2f0ffe403ab9982f898d36",
+      "consolidatedGitBlob": "06de9c40c99545df748fbb2e468171efe743e78b",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/operations/all-provider-activation.test.ts",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1,
+      "baseGitBlob": "c922eafdde7941db79f852f7fd4aa2d2d00e8ae8",
+      "consolidatedGitBlob": "5330948c0a0f374728d9b2d644a17a5ff6aabd7f",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy-bridge/database.test.ts",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 0,
+      "baseGitBlob": "f415393da553ad41b8c48c010188ddb67a4e594e",
+      "consolidatedGitBlob": "2bf3677c0c091997b00002e9b698ca99daf973c3",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/composer.ts",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 5,
+      "baseGitBlob": "0ff0f8d18e4a999ec5bf88b87e5b6031e4f7b5e8",
+      "consolidatedGitBlob": "54846b0b1a49b5c7f0951fac5751302134f0edd0",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-blueprint-implementation-release.json",
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/context-recovery.test.ts",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 130,
+      "baseGitBlob": "634cd2badeb375a88cb0dff32a18e043e0cd3834",
+      "consolidatedGitBlob": "33d10c61f0a73a3f1861ae62c81df74f9d2039b9",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-availability.test.ts",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "c5ce6618b93b12aa4458c54a5453a6b79840d542",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-availability.ts",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "96b4ec6c0bcbbf317c2107de9646e9f2e39d09cb",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-eligibility-assignment-rematch.test.ts",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "616d746ee92e5282babed0c7f4b5ff18bed8becc",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-eligibility-runtime.test.ts",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "69ba272e7464a5d306dd093b03e4690ec180ad42",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-eligibility-runtime.ts",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "6aa9e86efced44cca7ab424607ae39619e92fce3",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-inbox.test.ts",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ef58e1ce224e7b4986a9913ef11117289efa29f0",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-inbox.ts",
+      "status": "added",
+      "additions": 122,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "04efea4851747af349a96519b7b7bdc65823b15c",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/brand-assets.test.ts",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 3,
+      "baseGitBlob": "cf60e28ca3b52352924bc2c74e2bfccbb04a6dd3",
+      "consolidatedGitBlob": "a7418cbc902fe260edfad66f2827e324b7c47802",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/brand-route-regression.test.ts",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "baseGitBlob": "ef2f196a7468c27a2bbbb29bb88862ff8c7766d0",
+      "consolidatedGitBlob": "5f4d704418a3f0a183df4b82ff1b33918315f404",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/canonical-ia.test.ts",
+      "status": "added",
+      "additions": 59,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2a4d0d1e9a3bac9b3db9bcdad17745518f7367c8",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/canonical-ia.ts",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "0a554c63314581a368ecda2685d73564603ffc06",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1",
+        "WhatsMedi-UI-Workspace-Step2",
+        "WhatsMedi-personal-records-release.json",
+        "WhatsMedi-passwordless-login-release.json",
+        "WhatsMedi-hyperlocal-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/founding-provider-offer.test.tsx",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "baseGitBlob": "7bb461769d3f769b5cd68e6a92440b16cfd914ba",
+      "consolidatedGitBlob": "24d5642263ef97f08a785b540adf0ada9e909609",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/navigation-registry.ts",
+      "status": "added",
+      "additions": 83,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e8bcd199bf8a81c7a6879ec07974d3d3bb00cb4a",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1",
+        "WhatsMedi-site-map-release.json",
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/plg-contract.ts",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "41cca26f96851fec91aa3e00a92d72c1e1816cb9",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch",
+        "WhatsMedi-site-map-release.json",
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/plg-integration.test.tsx",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2296ae2e2583ad4c56a9e1024e9670c2dbaba491",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/plg-journey.tsx",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "f3ff9b8e804ecc0e14ff287dcd1482ab7caaabaf",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/provider-navigation.test.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "baseGitBlob": "fabf730016db7b35c41f7368721690f40db19ae8",
+      "consolidatedGitBlob": "0e0c4b56c7c1be7ee1fd0cdf9683b042123e2488",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/public-footer.test.tsx",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 3,
+      "baseGitBlob": "930820f42f305e1209c7453f9effbd0a2dc9ce61",
+      "consolidatedGitBlob": "7207df55f3847085168677524bbb39840d831a73",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/public-footer.tsx",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "baseGitBlob": "e4155f3a0f338517d3241de1cf2ce4b78a197e7a",
+      "consolidatedGitBlob": "0400234d5d8d9d6605074b7022026950031f5e80",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/public-header.tsx",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 81,
+      "baseGitBlob": "036f8ffe657fce2e8e1cef1f0fb73b8ea93503a2",
+      "consolidatedGitBlob": "4b80f7212a2592bc8c20b7aa8c90382765ea5481",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch",
+        "WhatsMedi-Canonical-IA-Step1",
+        "WhatsMedi-functional-repair-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/route-inventory.json",
+      "status": "added",
+      "additions": 996,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "730978b0483713979f15183b40d034ce98921d5a",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-Canonical-IA-Step1",
+        "WhatsMedi-functional-repair-release.json",
+        "WhatsMedi-personal-records-release.json",
+        "WhatsMedi-passwordless-login-release.json",
+        "WhatsMedi-site-map-release.json",
+        "WhatsMedi-hyperlocal-consolidation-release.json",
+        "WhatsMedi-whatsapp-interface-consolidation-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/site-map.test.ts",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "c217721edabe36eac40623841d7ee678f53d22d6",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-site-map-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/website/site-map.ts",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "3271718aeccdeb19f18c71b4307eb74f23d0adf5",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-site-map-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/workspace-preview/ui-client.test.ts",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "97d54c77dde9da4efd4beca9027f8965c4e62376",
+      "classification": "AUTOMATED_TEST",
+      "recoveredSources": [
+        "WhatsMedi-UI-Workspace-Step2"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "src/whatsmedi/workspace-preview/ui-client.ts",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ca5edc0fd97ddcb28591a02c7f21149dea488579",
+      "classification": "APPLICATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-UI-Workspace-Step2"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261106065929_harden_pharmacy_preview_server_boundary.sql",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 11,
+      "baseGitBlob": "e5cef04402d3ff5b5f46ffa42e77454d7acb73f0",
+      "consolidatedGitBlob": "7b1695b57e5e96d41d10873c63a0d15c37156d16",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261106072351_reconcile_wm_bridge_bindings_runtime_contract.sql",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 3,
+      "baseGitBlob": "86e50eff738cc9823aec1e27d63420d6256562c8",
+      "consolidatedGitBlob": "21b903aa3b0fa77a0abac3be3176a26356a5f149",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261106114000_pharmacy_orders_read_repeat_provenance.sql",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "738ed7a895b541114fb446600f058c9d1dcdcb66",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261106120000_pharmacy_provider_invitations.sql",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "baseGitBlob": "59bedcdfaec351805c8ec960e4e4c28e1fcb68b0",
+      "consolidatedGitBlob": "a0dbf3af2b1525b0e53736030435054906b98cee",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107102000_restore_wm_bridge_customer_person.sql",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "42eaf5d00590069c12556f2de9fb38a5e6950a02",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107104306_release_gates_e2e_control_plane.sql",
+      "status": "added",
+      "additions": 254,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "e01d2671091bf5208c11bf22aa8f537580a8875d",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107104618_provider_whatsapp_onboarding_service_delivery_spine.sql",
+      "status": "added",
+      "additions": 376,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "127742f6e6598f73fb1d45d2272eb04a7a58bd5b",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107104641_provider_whatsapp_lifecycle_event_projection.sql",
+      "status": "added",
+      "additions": 190,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "d1bc80cc71af0c57d0b164e40a35a08b58fbbf3f",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107104701_provider_whatsapp_transport_contract.sql",
+      "status": "added",
+      "additions": 184,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "0fd3134dd99776f8c55da7af8b09d13032773990",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107105106_qclinic_provider_queue_reception_integration_v2.sql",
+      "status": "added",
+      "additions": 272,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ab0cbe4d7c8c996b255947ab4c1c5765bc2ecd35",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107105202_qclinic_practice_mode_whatsapp_integration_v2.sql",
+      "status": "added",
+      "additions": 407,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "8f2d1e6c71476a48117ababf54fa52a2a96f153e",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107105230_provider_whatsapp_request_trigger_ambiguity_fix.sql",
+      "status": "added",
+      "additions": 69,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "be80215e3345755cf975c672f261eaf016de3310",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107105601_medcaregpt_september_to_final_consolidation.sql",
+      "status": "added",
+      "additions": 345,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2f4de0cf85501e3cea05b8e4cc7a77061bc62e93",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107105956_healthos_september_to_final_e2e_consolidation.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "b3c4a12adf5939370a86dd2bb70cf7c894ccd1bb",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107110017_healthos_access_guard_reconciliation.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "75ef229be925123567c37494faed62ca4e21489d",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107110047_healthmap_supply_freshness_fix.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ba470344faefbbf98b3c86c083a7c3c01f73d569",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-IA-PLG-Patch"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107113657_release_gate_integrity_and_regression_invalidation.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "7fafb006196fedf1aedc90c36a647dd7b64bd974",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107113857_provider_whatsapp_outbox_lease_fencing_and_receipts.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "8c09fba638eb1bef5f1536121cccd7a5563eb5ae",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107150000_provider_eligibility_provenance.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "2a6709d114f863baac1f94bdbf7e82c6987b6e0a",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107160000_provider_assignment_eligibility_wiring.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "ec1f731666c489fdb9c1a3bbec51382b5cc940f4",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107170000_marketplace_eligibility_inputs.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "83ad1aeafff0277ba977037c282136fbf94afd91",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107171000_drop_marketplace_legacy_overload.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "9b5515288d72333554b0649808917206dd03420a",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107174721_whatsapp_conversational_onboarding.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "a3eca55c21f5cc786b2a66ebf43751912a82cbd2",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-WhatsApp-onboarding-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107180000_provider_rematch_transaction.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "764c4c1aa0b666573d96539a6b367ef8f7196a24",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    },
+    {
+      "path": "supabase/migrations/20261107181340_passwordless_profile_bootstrap.sql",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "baseGitBlob": null,
+      "consolidatedGitBlob": "025cee3ae2b8c1501f5f174c54bd87b4db15e771",
+      "classification": "MIGRATION_SOURCE",
+      "recoveredSources": [
+        "WhatsMedi-passwordless-login-release.json"
+      ],
+      "hostedAcceptance": "NOT_ESTABLISHED_BY_SOURCE_MERGE"
+    }
+  ]
+}
