@@ -1,38 +1,42 @@
-# Canonical recovered-source consolidation — 8 November 2026
+# WhatsMedi canonical consolidation — 8 November 2026
 
-Status: PARTIAL. This source consolidation is not a production release or a claim that all work since 16 September is operational.
+## Outcome and exact scope
+Recovered source and all available uploaded specifications are consolidated in the existing canonical repository through PR #7. This is source consolidation, not a claim that every historical requirement is operational or that the website has been deployed.
 
-## Source and preservation
-- Destination: WhatsMedi/whatsmedi-independent-platform, codex/independent-preview.
-- Base: aa631bfe945dbc09229dab4fc6b94cc0f376f06b; backup/pre-consolidation-20261108-aa631bf preserves it.
-- Canonical tree inventory is complete (2,176 file entries). Local reconstruction checked Git blob hashes, including shared brand blobs at each required path.
-- Recovered IA/PLG pages and registry; login/profile/callback continuity; personal health/care readback; provider inbox and eligibility/availability; account aggregate HealthMap; optional WhatsApp conversational onboarding; recovered migration source files.
-- Current homepage architecture, approved canonical branding assets/registry/metadata, AI-provider support, independence guards and existing HMAC/bridge authority preserved.
-- More-button Escape focus restored. Workspace copy, retry and stable retry idempotency retained alongside recovered views.
-- Existing provider context test now exercises the actual operational fixture and verification-only migration, retaining tenant, role and audit assertions.
-- Old early-access branch implementation was NOT replayed: the newer canonical availability policy already checks protected preview, exact origin, privacy notice and infrastructure prerequisites.
+Canonical repository: WhatsMedi/whatsmedi-independent-platform. Destination branch: codex/independent-preview. Website destination: https://whatsmedi-independent-platform-drsmhealth-2137.vercel.app/ . Backup branch backup/pre-consolidation-20261108-aa631bf preserves the original aa631bfe945dbc09229dab4fc6b94cc0f376f06b baseline.
 
-## Validation
-- Production build: PASS after rebuilding disposable build cache.
-- TypeScript: PASS.
-- Zero-WACRM runtime scan: PASS (1,037 source files at initial integration).
-- Focused recovered-feature tests: 238/238 PASS.
-- Compatibility tests after repairs: 17/17 PASS.
-- Webhook regression rerun: 38/38 PASS.
-- Local production server: /, /login, /help, /pricing, /site-map, /whatsapp returned HTTP 200.
-- Automated browser interactions: NOT VERIFIED; browser download returned truncated bytes. HTTP and static-render assertions are narrower evidence.
-- Initial broad run: 2,183 tests, 2,113 passed, 47 failed, 23 skipped. Repairs and isolated reruns supersede some failures; final broad result is recorded separately.
-- Baseline comparison on the affected historical suites also fails: gate evidence expectations, duplicate Health OS fixture migration, provider category fixture and brand assertions. No failing test was skipped or relaxed to manufacture release acceptance.
+## Integrated source
+- Login/profile/confirmation continuity, optional OAuth handling and explicit WhatsApp handoff.
+- Seeker continuity, personal Health/Care readback and shared workspace projections.
+- Provider inbox, workflow wiring, eligibility/availability and account-scoped aggregate HealthMap.
+- Optional signed conversational onboarding and durable state/outbox source, not live transport activation.
+- IA/PLG pages, navigation registry, support/pricing/status/site-map and provider/seeker entry paths.
+- Existing homepage structure, approved logo files/registry/metadata, AI provider support, independent-runtime guard and HMAC bridge authority preserved. Ask WhatsMedi now targets the universal WhatsApp line. More-menu focus, Copy/Retry and retry idempotency remain intact.
+- Icon route serves the exact existing approved derivative bytes; no new artwork.
+- Actual provider-category migrations and operational fixtures replace incomplete synthetic prerequisites. Duplicate Health OS fixture replay removed without removing RLS, role, consent or tenant assertions.
 
-## Not completed / release blockers
-- Windows C drive and local-only/uncommitted work are unavailable.
-- Historical whatsmedi-platform a745db7d029b6c3f4ba15fbc8734b48214934a12 has SQLite-based synthetic provider, caregiver, commercial, Homecare and Imaging workflows. Status/source inventory reviewed; those workflows have NOT been ported into the current Supabase runtime.
-- Historical archive inventory and unresolved scope are included; the 75 unique archived sources are evidence, not 75 accepted runtime implementations.
-- Recovered SQL is source only: no hosted schema changes performed and no clean full migration replay accepted.
-- No real OAuth login, WhatsApp web identity/session bridge, live OpenAI/WaPilot roundtrip, live message delivery or real provider/patient E2E acceptance is claimed.
-- No Vercel deployment or alias change performed. Production deployment remains a separate approval after review and outstanding checks.
+## Uploaded documents and source history
+Five PDFs (901 pages) are searchable, page-numbered source records in docs/source-material/20261108. All 639 numbered draft assets retain source-page references and explicit pending/evidence status. Imported prose does not activate a feature or establish hosted acceptance.
 
-Final broad result: **2,188 total; 2,154 passed; 11 failed; 23 skipped**. All remaining failing suites/individual assertions were reproduced on the unchanged baseline. See validation.json. Production release remains BLOCKED.
+IA/PLG, Step1, UX audit and blueprint JSON uploads match earlier artifacts. One candidate ZIP is identical to the current candidate. The other differs only in report/summary files and contributes no new runtime source. Duplicates are recorded rather than overwriting newer canonical fixes.
 
-## GitHub merge-check outcome
-The clean-database check failed twice before schema execution: supabase/setup-cli@v3 could not download Bun 1.3.10 (HTTP 504). Retrying the failed job did not resolve it. No migration replay or schema verification ran. PR #7 is retained as a draft; the canonical branch has NOT been merged and no deployment has occurred. Resolve this infrastructure failure and outstanding baseline assertions before release acceptance. See ci-status.json.
+Forty-two applied Preview migration records are preserved under docs/database-history as read-only source references. No patient/user data was exported. Two missing 7 November release-gate/outbox-fencing migrations are recovered under their actual original registered versions/names. No hosted migration was applied in this task.
+
+Five original Gate 1 logs were restored only after matching existing SHA-256 pins. The sixth original build log is still unavailable; its truncated Vercel response was rejected. No hash was changed and historical integrity remains UNKNOWN/REGRESSION_DETECTED. Tests now explicitly verify that incomplete evidence cannot certify a gate, rather than expecting a false CLOSED result.
+
+## Verification
+- Offline suite: 2,188 total; 2,177 passed; zero failed; 11 skipped.
+- Additional migration-portability suite: 17/17 passed, including tenant-key/secret-reference preservation. Targeted homepage/navigation checks pass.
+- Production build and TypeScript pass. Zero-WACRM scan passes.
+- Actual local Chromium checks pass: universal WhatsApp entry, More/Escape/focus, approved icon bytes, anonymous login behavior, six public routes, 390px mobile navigation and no browser JavaScript exceptions.
+- CI installer failure was resolved using pinned official npm CLI 2.113.0 packages. Existing real Postgres replay/schema checks were preserved.
+- Clean CI replay 42472427219 passed at 89ecee546dee5e02188ea7241bbfc5a639e9034e. Final replay including recovered gate/outbox migrations is recorded separately.
+- Optional historical Pharmacy tables are hardened when present; no duplicate legacy identity/store was recreated. Existing stricter bridge secret constraints are preserved. Invitation composite FK now has its required tenant-scoped unique index.
+
+## Explicit remaining limits
+- The failed upload WhatsMedi_Collected_Work_16Sep_to_08Nov2026(2).zip was not read. The original prior collection is retained, but equality of the failed copy is unknown.
+- Windows C-drive-only/uncommitted work remains unavailable.
+- Historical whatsmedi-platform SQLite caregiver, commercial, Homecare and Imaging workflows have not been automatically ported into the Supabase runtime. Historical source preservation and requirement indexing are not runtime integration.
+- All 639 draft assets are not 639 live capabilities. Fresh hosted/real-user acceptance remains required per feature.
+- WhatsApp web identity, real OAuth configuration, real OpenAI/WaPilot roundtrip, transport delivery, regulated-provider activation and patient E2E are not certified by local tests.
+- No hosted database writes, Vercel deployment/alias switch or live messaging activation occurred. The merge/deployment result is recorded in merge-status.json.

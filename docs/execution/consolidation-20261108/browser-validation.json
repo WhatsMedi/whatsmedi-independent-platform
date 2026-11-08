@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "local production build, anonymous public pages only; no live identity/provider E2E",
+  "checks": [
+    {
+      "check": "Homepage Ask uses universal WhatsApp line",
+      "status": "PASS",
+      "href": "https://wa.me/917060112112?text=Hello%20WhatsMedi%2C%20I%20would%20like%20to%20learn%20more."
+    },
+    {
+      "check": "More expansion, Escape dismissal and focus restoration",
+      "status": "PASS"
+    },
+    {
+      "check": "Declared icon metadata",
+      "status": "INFO",
+      "icons": [
+        {
+          "href": "/brand/favicon/favicon.ico",
+          "type": "image/x-icon"
+        }
+      ]
+    },
+    {
+      "check": "Icon endpoint returns exact approved derivative bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "/login",
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "check": "Login keeps unavailable OAuth disabled and WhatsApp is a handoff",
+      "status": "PASS"
+    },
+    {
+      "check": "/help",
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "check": "/pricing",
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "check": "/site-map",
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "check": "/whatsapp",
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "check": "390px layout, mobile navigation and Escape",
+      "status": "PASS"
+    },
+    {
+      "check": "Browser JavaScript exceptions",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

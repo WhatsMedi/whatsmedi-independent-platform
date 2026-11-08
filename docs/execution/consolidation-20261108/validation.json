@@ -1,68 +1,88 @@
 {
   "numTotalTests": 2188,
-  "numPassedTests": 2154,
-  "numFailedTests": 11,
-  "numPendingTests": 23,
-  "numFailedTestSuites": 13,
-  "failures": [
-    {
-      "path": "src/whatsmedi/build-control/gate1-current.test.ts",
-      "setupError": "",
-      "failedAssertions": [
-        "Gate 1 current local evidence ingests the checked-in hosted artifact through the actual evaluator"
-      ]
-    },
-    {
-      "path": "src/whatsmedi/build-control/gate4-progress.test.ts",
-      "setupError": "",
-      "failedAssertions": [
-        "keeps Gate 4 locked when predecessor current certification is incomplete"
-      ]
-    },
-    {
-      "path": "src/whatsmedi/build-control/gate5-progress.test.ts",
-      "setupError": "",
-      "failedAssertions": [
-        "keeps Gates 5 and 6 locked until their current predecessor evidence is certified"
-      ]
-    },
-    {
-      "path": "src/whatsmedi/build-control/gate6.test.ts",
-      "setupError": "",
-      "failedAssertions": [
-        "Gate 6 local security proof proves sensitive database tables have RLS and deny direct public access",
-        "Gate 6 local security proof does not publish credential-bearing server environment names to browser code or evidence"
-      ]
-    },
-    {
-      "path": "src/whatsmedi/medcaregpt/gate4-e2e.test.ts",
-      "setupError": "relation \"whatsmedi_health_ingests\" already exists",
-      "failedAssertions": []
-    },
-    {
-      "path": "src/whatsmedi/operations/all-provider-activation.test.ts",
-      "setupError": "",
-      "failedAssertions": [
-        "all provider categories: private setup through independent review OPTICAL_PRACTICE preserves credential, reviewer, pause and activation boundaries",
-        "all provider categories: private setup through independent review OPTOMETRIST preserves credential, reviewer, pause and activation boundaries",
-        "all provider categories: private setup through independent review SPECIALTY_CARE preserves credential, reviewer, pause and activation boundaries"
-      ]
-    },
-    {
-      "path": "src/whatsmedi/website/brand-assets.test.ts",
-      "setupError": "",
-      "failedAssertions": [
-        "WhatsMedi brand lock does not retain the former generated purple icon implementation",
-        "WhatsMedi brand lock rejects the obsolete green-only master from active logo surfaces"
-      ]
-    },
-    {
-      "path": "src/whatsmedi/website/brand-route-regression.test.ts",
-      "setupError": "",
-      "failedAssertions": [
-        "route-wide WhatsMedi brand lock keeps the canonical metadata and icon surfaces wired to the registry"
-      ]
-    }
-  ],
-  "classification": "All remaining failing assertions/setup suites also failed in the unchanged baseline comparison; not release acceptance."
+  "numPassedTests": 2177,
+  "numFailedTests": 0,
+  "numPendingTests": 11,
+  "numFailedTestSuites": 0,
+  "scope": "Local offline source regression; not clinical/live integration acceptance",
+  "failingAssertions": [],
+  "historicalGate1": "REGRESSION_DETECTED: original continuation-build.log remains unavailable; no verification pins changed",
+  "browser": {
+    "status": "PASS",
+    "scope": "local production build, anonymous public pages only; no live identity/provider E2E",
+    "checks": [
+      {
+        "check": "Homepage Ask uses universal WhatsApp line",
+        "status": "PASS",
+        "href": "https://wa.me/917060112112?text=Hello%20WhatsMedi%2C%20I%20would%20like%20to%20learn%20more."
+      },
+      {
+        "check": "More expansion, Escape dismissal and focus restoration",
+        "status": "PASS"
+      },
+      {
+        "check": "Declared icon metadata",
+        "status": "INFO",
+        "icons": [
+          {
+            "href": "/brand/favicon/favicon.ico",
+            "type": "image/x-icon"
+          }
+        ]
+      },
+      {
+        "check": "Icon endpoint returns exact approved derivative bytes",
+        "status": "PASS"
+      },
+      {
+        "check": "/login",
+        "status": "PASS",
+        "httpStatus": 200
+      },
+      {
+        "check": "Login keeps unavailable OAuth disabled and WhatsApp is a handoff",
+        "status": "PASS"
+      },
+      {
+        "check": "/help",
+        "status": "PASS",
+        "httpStatus": 200
+      },
+      {
+        "check": "/pricing",
+        "status": "PASS",
+        "httpStatus": 200
+      },
+      {
+        "check": "/site-map",
+        "status": "PASS",
+        "httpStatus": 200
+      },
+      {
+        "check": "/whatsapp",
+        "status": "PASS",
+        "httpStatus": 200
+      },
+      {
+        "check": "390px layout, mobile navigation and Escape",
+        "status": "PASS"
+      },
+      {
+        "check": "Browser JavaScript exceptions",
+        "status": "PASS",
+        "errors": []
+      }
+    ]
+  },
+  "migrationPortabilityTests": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "priorCleanMigrationCI": {
+    "run": 42472427219,
+    "result": "PASS",
+    "head": "89ecee546dee5e02188ea7241bbfc5a639e9034e"
+  },
+  "finalMigrationCI": "Pending check including two exact recovered applied migration records"
 }
