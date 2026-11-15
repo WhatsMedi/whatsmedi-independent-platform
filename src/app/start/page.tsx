@@ -56,7 +56,6 @@ export default function StartPage() {
   const selectedNeed = NEEDS.find(item => item.id === need) ?? NEEDS[0];
   const category = PROVIDER_ONBOARDING_CATEGORIES.find(item => item.slug === providerKind)
     ?? PROVIDER_ONBOARDING_CATEGORIES[0];
-  const selectedGoal = PROVIDER_GOALS.find(item => item.id === providerGoal) ?? PROVIDER_GOALS[0];
 
   // Only fixed, non-clinical selections appear in this link. No symptoms,
   // personal records, uploaded files or other sensitive details are included.
