@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Mic, MicOff } from 'lucide-react'
 import { buildWhatsAppHandoff } from '@/whatsmedi/messaging/whatsapp-handoff'
-import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer'
 
 type SpeechRecognitionResultEvent = Event & {
   results: { [index: number]: { [index: number]: { transcript: string }; isFinal: boolean }; length: number }
@@ -25,35 +24,36 @@ type SpeechRecognitionLike = {
 type SpeechRecognitionConstructor = new () => SpeechRecognitionLike
 type SpeechRecognitionWindow = Window & { SpeechRecognition?: SpeechRecognitionConstructor; webkitSpeechRecognition?: SpeechRecognitionConstructor }
 
+/** SSRS-01 §§2.2/2.3: exactly eight canonical seeker journeys, compactly surfaced. */
 const primaryActions = [
-  ['Ask WhatsMedi', buildWhatsAppHandoff('general')],
-  ['Understand Reports', '/seekers/understand-medical-report'],
-  ['For Providers', '/providers'],
-  ['MedCareGPT', '/products/medcaregpt'],
+  ['Understand a report', '/seekers/understand-medical-report'],
+  ['Check symptoms', '/seekers/understand-symptom'],
+  ['Improve my health', '/seekers/healthier-habits'],
+  ['Find healthcare', '/seekers/find-care'],
 ] as const
 
 const additionalActions = [
-  ['Find Care', '/seekers/find-care'],
-  ['Health Check', '/seekers/health-check'],
-  ['Family Health', '/seekers/family-health'],
-  ['Pharmacy Network', '/providers/pharmacies'],
+  ['Ask a Health Question', '/seekers/ask-health-question'],
+  ['Take a Health Check', '/seekers/health-check'],
+  ['Manage Family Health', '/seekers/family-health'],
+  ['Follow Up & Stay Connected', '/seekers/follow-up'],
 ] as const
 
 const platformPathway = [
   {
     label: 'Structure',
-    title: 'One governed platform',
-    description: 'Seeker, provider, MedCareGPT and WhatsApp entry points share the same identity, consent and role boundaries.',
+    title: 'One conversation',
+    description: 'Ask WhatsMedi about health, fitness, symptoms, reports or care; no separate bot selection required.',
   },
   {
     label: 'Process',
-    title: 'A clear next step',
-    description: 'Start with a question, choose WhatsApp or secure web, confirm what you share, then continue only through an authorised workflow.',
+    title: 'Safe, relevant next steps',
+    description: 'Understand the request, check safety and permissions, then choose an appropriate supported next step.',
   },
   {
     label: 'Outcome',
-    title: 'Traceable progress',
-    description: 'Supported actions remain visible as drafts or pending states until the required verification, provider review and consent checks are complete.',
+    title: 'Continuity you control',
+    description: 'Only authoritative healthcare actions advance to confirmed or completed; consented follow-up helps you continue.',
   },
 ] as const
 
@@ -81,7 +81,6 @@ export function HomepageActions() {
     {expanded && <div id="homepage-more-actions" className="contents">
       {additionalActions.map(([label, href]) => <Link key={label} href={href} className="rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-sm text-slate-600 transition-colors hover:border-teal-600/60 hover:bg-teal-50/40 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">{label}</Link>)}
     </div>}
-    <div className="basis-full pt-3 text-left"><FoundingProviderOffer compact /></div>
     <section aria-labelledby="homepage-pathway-heading" className="basis-full pt-4 text-left">
       <div className="rounded-2xl border border-slate-200/90 bg-white/75 p-4 sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
@@ -105,10 +104,10 @@ export function HomepageActions() {
 
 export function HomepageComposer() {
   const promptExamples = [
-    'Ask about a health concern',
-    'Help me understand a medical report',
-    'Find care options near me',
-    'Explore healthier habits',
+    'Explore a health question',
+    'Understand a medical report',
+    'Build healthier everyday habits',
+    'Find and navigate healthcare',
   ]
   const form = useRef<HTMLFormElement>(null)
   const textarea = useRef<HTMLTextAreaElement>(null)
@@ -150,15 +149,12 @@ export function HomepageComposer() {
   }, [draft, promptExamples.length])
 
   const handleWorkspaceHandoff = (event: FormEvent<HTMLFormElement>) => {
-    if (!draft.trim()) {
-      event.preventDefault()
-      setFeedback('Enter a question before continuing to the workspace.')
-      textarea.current?.focus()
-      return
-    }
+    // SSRS-ID-003/005: the real-question composer must never transmit free-text
+    // personal health details in the URL to the fictional web workspace.
     if (submitting.current) { event.preventDefault(); return }
     submitting.current = true
     setIsSubmitting(true)
+    setFeedback('The secure web destination is a synthetic preview. Text entered here is not transferred or clinically processed.')
   }
 
   const handleWhatsAppContinue = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -274,11 +270,11 @@ export function HomepageComposer() {
       <button type="button" aria-haspopup="menu" aria-expanded={attachmentDetailsOpen} aria-controls="workspace-tools" aria-label="Open healthcare tools" title="Healthcare tools" onClick={() => setAttachmentDetailsOpen((open) => !open)} className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-100 bg-slate-50 text-3xl font-light leading-none text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600 max-[359px]:size-9 max-[359px]:text-2xl sm:size-12 sm:text-4xl">+</button>
       <input ref={attachmentInput} type="file" accept="image/*,.pdf,.doc,.docx,.txt" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) setSelectedAttachment({ name: file.name, size: file.size, type: file.type }); setAttachmentDetailsOpen(true) }} />
       <label htmlFor="homepage-workspace-prompt" className="sr-only">Describe what you would like to explore in the private workspace</label>
-      <textarea ref={textarea} id="homepage-workspace-prompt" name="prompt" rows={1} value={draft} aria-invalid={feedback ? 'true' : 'false'} aria-describedby={feedback ? 'homepage-workspace-feedback' : undefined} onChange={onChange} onKeyDown={onKeyDown} className="block min-h-8 min-w-0 flex-1 resize-none border-0 bg-transparent px-0 py-1 text-base leading-6 text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0 max-[359px]:text-sm sm:text-xl" placeholder={promptExamples[promptExampleIndex]} />
+      <textarea ref={textarea} id="homepage-workspace-prompt" rows={1} value={draft} aria-invalid={feedback ? 'true' : 'false'} aria-describedby={feedback ? 'homepage-workspace-feedback' : undefined} onChange={onChange} onKeyDown={onKeyDown} className="block min-h-8 min-w-0 flex-1 resize-none border-0 bg-transparent px-0 py-1 text-base leading-6 text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0 max-[359px]:text-sm sm:text-xl" placeholder={promptExamples[promptExampleIndex]} />
       <button type="button" aria-pressed={dictationState === 'listening'} aria-expanded={dictationDetailsOpen} aria-controls="dictation-details" aria-label={dictationState === 'listening' ? 'Stop dictation' : 'Start microphone dictation'} title={dictationState === 'listening' ? 'Stop dictation' : 'Start dictation'} onClick={handleDictationClick} className={`grid size-10 shrink-0 place-items-center rounded-full border border-slate-100 ${dictationState === 'listening' ? 'bg-teal-50 text-teal-700 ring-2 ring-teal-600' : 'bg-slate-50 text-slate-500'} hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600 max-[359px]:size-9 sm:size-12`}>{dictationState === 'unsupported' || dictationState === 'denied' ? <MicOff aria-hidden="true" size={21} /> : <Mic aria-hidden="true" size={21} />}</button>
       <a href={whatsappDestination} target="_blank" rel="noreferrer" onClick={handleWhatsAppContinue} aria-label="Connect with WhatsMedi on WhatsApp" title="Connect with WhatsMedi on WhatsApp" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#25D366] transition hover:bg-[#1da851] focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 max-[359px]:size-10 sm:size-14"><Image src="/brand/whatsapp-symbol-white.svg" alt="" width={22} height={22} aria-hidden="true" />{isSubmitting && <span className="sr-only">Continuing to workspace</span>}</a>
     </form>
-    <p className="sr-only">Continue on Web submits this question to the authorized workspace. Continue on WhatsApp opens the WhatsMedi universal line +91 70601 12112 with your question prefilled; WhatsMedi does not send it automatically.</p>
+    <p className="mt-2 text-left text-xs leading-5 text-slate-500">Web opens a synthetic-only preview without transferring your draft. WhatsApp opens a prefilled message for you to review and send; live clinical AI and care actions are not enabled.</p>
     <p id="homepage-workspace-feedback" role="status" aria-live="assertive" aria-atomic="true" className={feedback ? 'mt-2 text-left text-sm text-rose-700' : 'sr-only'}>{feedback}</p>
     {dictationDetailsOpen && <div id="dictation-details" role="status" className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left text-xs leading-5 text-slate-600">
       {dictationState === 'consent' && <><p>Microphone dictation uses your browser&apos;s speech-recognition service. Audio may be processed by your browser vendor; WhatsMedi does not record or upload it.</p><div className="mt-2 flex flex-wrap gap-2"><button type="button" onClick={startDictation} className="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white">Allow microphone dictation</button><button type="button" onClick={() => { setDictationState('idle'); setDictationDetailsOpen(false) }} className="rounded-lg border border-slate-300 px-3 py-2">Not now</button></div></>}
@@ -291,6 +287,6 @@ export function HomepageComposer() {
       {dictationState === 'idle' && <p>Start dictation to add an editable transcript to your question. You review and submit it yourself.</p>}
     </div>}
     {selectedAttachment && <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-left text-xs text-teal-900"><span className="min-w-0 truncate">{selectedAttachment.name} <span className="text-teal-700">· selected locally, not uploaded</span></span><button type="button" className="shrink-0 font-semibold underline underline-offset-2" onClick={() => { setSelectedAttachment(null); if (attachmentInput.current) attachmentInput.current.value = '' }}>Remove</button></div>}
-    {attachmentDetailsOpen && <div id="workspace-tools" role="menu" aria-label="Healthcare tools" className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left text-xs leading-5 text-slate-600"><p className="font-semibold text-slate-900">Choose a supported starting point</p><div className="mt-2 grid gap-1 sm:grid-cols-2"><Link role="menuitem" href="/seekers/understand-medical-report" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Understand a report</Link><Link role="menuitem" href="/seekers/understand-symptom" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Understand a symptom</Link><Link role="menuitem" href="/seekers/find-care" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Find care</Link><Link role="menuitem" href="/seekers/family-health" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Family health</Link><Link role="menuitem" href="/seekers/follow-up" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Follow up</Link><Link role="menuitem" href="/providers" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Provider handoff</Link></div><p className="mt-3">Secure document upload and analysis require an authenticated, consented workspace.</p><div className="mt-2 flex flex-wrap gap-2"><button type="button" className="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white" onClick={() => attachmentInput.current?.click()}>Choose file</button><Link href="/login?returnTo=%2Fwhatsmedi-ai" className="rounded-lg border border-slate-300 px-3 py-2 font-semibold text-slate-700">Continue to secure workspace</Link></div></div>}
+    {attachmentDetailsOpen && <div id="workspace-tools" role="menu" aria-label="Healthcare tools" className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left text-xs leading-5 text-slate-600"><p className="font-semibold text-slate-900">Choose a supported starting point</p><div className="mt-2 grid gap-1 sm:grid-cols-2"><Link role="menuitem" href="/seekers/understand-medical-report" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Understand a report</Link><Link role="menuitem" href="/seekers/understand-symptom" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Understand a symptom</Link><Link role="menuitem" href="/seekers/find-care" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Find care</Link><Link role="menuitem" href="/seekers/family-health" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Family health</Link><Link role="menuitem" href="/seekers/follow-up" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Follow up</Link><Link role="menuitem" href="/seekers/health-check" className="rounded-lg px-3 py-2 font-medium hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">Take a health check</Link></div><p className="mt-3">Secure document upload and analysis require an authenticated, consented workspace.</p><div className="mt-2 flex flex-wrap gap-2"><button type="button" className="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white" onClick={() => attachmentInput.current?.click()}>Choose file</button><Link href="/login?returnTo=%2Fwhatsmedi-ai" className="rounded-lg border border-slate-300 px-3 py-2 font-semibold text-slate-700">Continue to secure workspace</Link></div></div>}
   </div>
 }
