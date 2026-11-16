@@ -16,15 +16,21 @@ describe('homepage More actions', () => {
   it('keeps additional actions hidden until the client toggles expansion', () => {
     expect(actions).toContain('{expanded && <div id="homepage-more-actions"')
     expect(actions).toContain("setExpanded((value) => !value)")
-    expect(source).toContain('Find Care')
-    expect(source).toContain('Health Check')
-    expect(source).toContain('Family Health')
-    expect(source).toContain('Pharmacy Network')
+    expect(source).toContain('Find healthcare')
+    expect(source).toContain('Take a Health Check')
+    expect(source).toContain('Manage Family Health')
+    expect(source).toContain('Follow Up & Stay Connected')
   })
 
   it('preserves the primary actions and visible focus treatment', () => {
-    for (const label of ['Ask WhatsMedi', 'Understand Reports', 'For Providers', 'MedCareGPT']) expect(source).toContain(label)
+    for (const label of ['Understand a report', 'Check symptoms', 'Improve my health', 'Find healthcare']) expect(source).toContain(label)
     expect(actions).toContain('focus:ring-2')
     expect(actions).toContain('focus:ring-teal-600/30')
+  })
+  it('does not advertise the provider trial in the seeker hero', () => {
+    expect(actions).not.toContain('FoundingProviderOffer')
+    expect(actions).not.toContain('For Providers')
+    expect(actions).not.toContain('MedCareGPT')
+    expect(actions).toContain('/seekers/find-care')
   })
 })
