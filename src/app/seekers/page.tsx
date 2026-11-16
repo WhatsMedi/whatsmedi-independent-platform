@@ -2,6 +2,7 @@ import { PlgJourney } from "@/whatsmedi/website/plg-journey";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SEEKER_JOURNEYS } from "@/whatsmedi/website/public-catalog";
+import { SEEKER_SERVICE_HEADS, SEEKER_DELIVERY_MODES } from "@/whatsmedi/website/seeker-srs-catalog";
 import { Journey, PreviewNotice, PublicPage } from "@/whatsmedi/website/public-site";
 import {
   SEEKER_CONSENT_GUARDRAIL,
@@ -150,6 +151,41 @@ export default function SeekersPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section id="service-heads" aria-labelledby="seeker-service-heads" className="mt-14 scroll-mt-20">
+        <p className="text-sm font-medium text-teal-700">SSRS-01 · Seeker service scope</p>
+        <h2 id="seeker-service-heads" className="mt-2 text-2xl font-semibold">16 service heads. One personal healthcare relationship.</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
+          These describe the approved service catalogue structure, not currently bookable services.
+          Each area begins with truthful information; protected records, provider enquiries and transactions
+          are unlocked individually only after identity, consent and the relevant release gates.
+        </p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {SEEKER_SERVICE_HEADS.map(item => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-teal-700">{item.id}</p>
+              <span className="text-[11px] text-slate-500">{item.lead}</span>
+            </div>
+            <h3 className="mt-2 text-sm font-semibold leading-6 text-slate-950">{item.title}</h3>
+            <p className="mt-2 text-xs leading-5 text-slate-600">{item.summary}</p>
+          </article>)}
+        </div>
+      </section>
+      <section aria-labelledby="seeker-delivery-modes" className="mt-12">
+        <h2 id="seeker-delivery-modes" className="text-2xl font-semibold">Five ways WhatsMedi supports a seeker</h2>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {SEEKER_DELIVERY_MODES.map(mode => <article key={mode.id} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p className="text-xs font-semibold text-teal-700">{mode.id}</p>
+            <h3 className="mt-2 text-sm font-semibold">{mode.title}</h3>
+            <p className="mt-2 text-xs leading-5 text-slate-600">{mode.summary}</p>
+          </article>)}
+        </div>
+        <p className="mt-4 text-xs leading-6 text-slate-600">
+          Delivery modes are not release permissions. Master SRS v3.4 provider tiers apply independently:
+          T0 information; T1 verified enquiry; T2 human-confirmed transaction; T3 separately approved integration.
+          No AI message or sent enquiry is proof of a booking or completed care.
+        </p>
       </section>
 
       <section aria-labelledby="seeker-care-services" className="mt-14">
