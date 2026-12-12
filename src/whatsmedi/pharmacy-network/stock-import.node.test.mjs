@@ -1,0 +1,15 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCSV,importStock} from './stock-import.mjs';
+test('quoted CSV and BOM',()=>assert.deepEqual(parseCSV('\ufeffItem,Qty\r\n"Example, A",2'),[['Item','Qty'],['Example, A','2']]));
+test('retail draft and zero stock',()=>{const r=importStock('Item,Qty\nA,0','RETAIL');assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');assert.equal(r.rows[0].availability,'out of stock');});
+test('hospital validates PTR/PTC',()=>{const r=importStock('Brand,Generic,Manufacturer,Qty,PTR,PTC\nA,B,C,1,20,30','HOSPITAL_ATTACHED');assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');assert.equal(r.rows[0].ptc,30);});
+test('missing hospital columns',()=>assert.throws(()=>importStock('Item,Qty\nA,2','HOSPITAL_ATTACHED')));
+test('negative stock rejected',()=>assert.equal(importStock('Item,Qty\nA,-1','RETAIL').status,'REJECTED'));
+test('ambiguous map rejected',()=>assert.throws(()=>importStock('Item,Brand,Qty\nA,B,1','RETAIL')));
+test('contradictory status rejected',()=>assert.equal(importStock('Item,Qty,Availability\nA,1,out of stock','RETAIL').status,'REJECTED'));
+test('bad quotes rejected',()=>assert.throws(()=>parseCSV('A,B\n"bad')));
+test('manual mapping',()=>assert.equal(importStock('Custom,Qty\nA,1','RETAIL',{brand:'Custom'}).status,'DRAFT_REVIEW_REQUIRED'));
+test('invalid mapping rejected',()=>assert.throws(()=>importStock('Item,Qty\nA,1','RETAIL',{unexpected:'Qty'})));
+test('partially invalid batch returns no importable rows',()=>{const r=importStock('Item,Qty\nA,1\nB,-1','RETAIL');assert.equal(r.status,'REJECTED');assert.deepEqual(r.rows,[]);});
+test('all results deny publication',()=>assert.equal(importStock('Item,Qty\nA,1','RETAIL').publicationAuthorized,false));
+test('oversized batch rejected',()=>assert.throws(()=>importStock('Item,Qty\n'+'A,1\n'.repeat(10001),'RETAIL')));
+test('unsafe numeric magnitude rejected',()=>assert.equal(importStock('Item,Qty\nA,9007199254740992','RETAIL').status,'REJECTED'));
