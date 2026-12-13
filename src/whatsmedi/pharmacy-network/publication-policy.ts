@@ -47,7 +47,8 @@ export function assessPublication(
   const now = Date.parse(ctx.now), asOf = Date.parse(e.stockAsOf);
   if (!Number.isFinite(now) || !Number.isFinite(asOf) || asOf > now ||
       !Number.isFinite(e.maxStockAgeHours) || e.maxStockAgeHours <= 0 ||
-      now - asOf > e.maxStockAgeHours * 3600000) blockers.push('STOCK_STALE_OR_INVALID');
+      e.maxStockAgeHours > 168 || // Provisional weekly pilot ceiling, not legal certification.
+      now - asOf >= e.maxStockAgeHours * 3600000) blockers.push('STOCK_STALE_OR_INVALID');
   return { allowed: blockers.length === 0, blockers };
 }
 /** Intentionally exhaustive deny-list by default: only named informational operations allowed.
