@@ -1,0 +1,78 @@
+/* WhatsMedi brand guidelines v1.3, 27 Nov 2026.
+   Scoped to the existing pharmacy partner and interest pages. */
+:root{--indigo:#112290;--bright:#037CE7;--action:#1259BA;--pale:#EEF5FF;--ink:#152039;--white:#FFFFFF;--line:#D6E2F4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:"Noto Sans","Noto Sans Devanagari",Arial,sans-serif;font-size:16px;line-height:1.65}
+[lang=hi]{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
+img{max-width:100%;height:auto}
+a{color:var(--action);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--bright);outline-offset:4px}
+h1,h2,h3{color:var(--indigo);font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:0 0 14px}
+h1{font-size:clamp(28px,3.3vw,42px)}h2{font-size:clamp(24px,2.7vw,32px)}h3{font-size:20px}
+p{margin:0 0 16px}small{font-size:14px}ul{padding-left:22px;margin:12px 0}
+.shell{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.skip-link{position:absolute;left:12px;top:-100px;background:white;padding:10px;z-index:100}.skip-link:focus{top:12px}
+.topline{background:var(--pale);font-size:13px;font-weight:700;color:var(--indigo)}
+.topline>div{width:min(1160px,calc(100% - 48px));margin:auto;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0}
+.nav{background:white;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px max(24px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;flex-shrink:0;background:white;padding:10px;line-height:1}
+.brand img{display:block;width:210px;height:auto;min-width:160px}
+.nav nav,.nav-actions{display:flex;gap:20px;align-items:center}
+.nav nav a{font-size:14px;font-weight:700;color:var(--indigo);text-decoration:none;white-space:nowrap}
+.nav nav a:hover{text-decoration:underline}
+.btn,.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:10px;background:var(--action);color:white;font-weight:700;font-size:15px;line-height:1.4;text-decoration:none;text-align:center;border:1px solid var(--action);transition:background .15s ease}
+.btn:hover,.cta:hover{background:var(--indigo)}
+.btn.light,.btn.dark{background:white;color:var(--action);border:1px solid var(--action)}
+.btn.light:hover,.btn.dark:hover{background:var(--pale)}
+.mobile-toggle{display:none;color:var(--indigo);font-size:24px;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.mobile-drawer{display:none}.mobile-drawer.open{display:grid;background:white;border-bottom:1px solid var(--line);padding:16px 24px;gap:12px}
+.pp-hero{background:var(--pale);padding:64px 0}
+.pp-grid,.keep-add,.before-after,.feature-split,.ai-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.pp-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:center}
+.pp-lead,.pp-sub{color:var(--ink);font-size:16px;line-height:1.7}
+.eyebrow{font-size:13px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--action)!important;margin-bottom:12px}
+.pp-actions,.choices{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.pp-reassure{display:flex;flex-wrap:wrap;gap:8px}
+.pp-reassure span{background:white;border:1px solid var(--line);border-radius:100px;padding:5px 11px;font-size:13px;color:var(--indigo)}
+.owner-panel,.ka-card,.ba,.feature-panel,.outcome-card,.module-group,.value-card,.price-card,.ob-step,.faq-card,.ai-q{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;overflow-wrap:anywhere}
+.owner-panel{box-shadow:0 8px 26px #1122900d;padding:30px}
+.owner-law{color:var(--indigo);font-size:15px;font-weight:700;border-top:1px solid var(--line);padding-top:18px}
+.pp-section{padding:54px 0}
+.pp-section.alt,.pp-section.cream,.pp-section.dark{background:var(--pale);color:var(--ink)}
+.pp-section.dark .eyebrow{color:var(--action)!important}
+.pp-head{margin:0 auto 28px;max-width:750px}.center{text-align:center}
+.outcome-grid,.module-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.outcome-card{padding:20px}
+.outcome-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--pale);color:var(--indigo);font-weight:700;margin-bottom:16px}
+.outcome-card h3{font-size:16px}
+.ka-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ka-item{padding:11px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:14px}
+.growth-law .big{font-size:clamp(20px,2.2vw,28px);line-height:1.5;color:var(--indigo);font-weight:700;margin:12px 0 18px}
+.module-group b,.value-card b,.ob-step b{color:var(--indigo);font-size:16px}
+.ai-questions{display:grid;gap:10px}.ai-q{padding:14px 18px}
+.value-grid,.onboard-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.value-card small,.ob-step small{display:block;color:var(--ink);margin-top:6px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.price-card{display:flex;flex-direction:column;align-items:flex-start}
+.price-card .btn{margin-top:auto}
+.price-tag{font-size:12px;font-weight:700;color:var(--action);letter-spacing:.08em;margin-bottom:12px}
+.pricing-note,.ob-note,.promise-note{padding:18px;border:1px solid var(--line)!important;border-radius:12px;margin:22px 0;background:white!important;color:var(--ink)!important;font-size:14px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.faq-card h3{font-size:17px}
+.pp-final{padding:52px 0;text-align:center;background:var(--pale)}.pp-final .choices{justify-content:center}
+.brand-footer{border-top:1px solid var(--line);padding:26px 0;background:white;color:var(--ink)}
+.brand-footer .shell{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand-footer nav{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.preview-note{font-size:13px;color:var(--indigo);font-weight:700}
+.join-page{background:var(--pale);min-height:100vh}
+.join-page main{width:min(660px,calc(100% - 32px));margin:40px auto}
+.join-page main section{background:white;border:1px solid var(--line);border-radius:20px;padding:32px}
+.join-page .cta{display:flex;width:100%;margin:12px 0}
+.join-page small{display:block;line-height:1.6;color:var(--ink)}
+.join-page .brand{margin-bottom:16px;padding:12px}
+.join-page .back{display:inline-block;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.nav nav{display:none}.mobile-toggle{display:block}.outcome-grid,.module-groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.shell,.topline>div{width:calc(100% - 32px)}.topline>div{font-size:12px;flex-wrap:wrap;gap:4px}.nav{padding:10px 16px;gap:10px}.brand{padding:8px}.brand img{width:180px}.nav-actions{display:none}.pp-hero{padding:34px 0}.pp-grid,.keep-add,.before-after,.feature-split,.ai-wrap{grid-template-columns:1fr;gap:16px}.pp-section,.pp-final{padding:36px 0}.outcome-grid,.module-groups,.value-grid,.onboard-flow,.pricing-grid,.faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.owner-panel,.ka-card,.ba,.feature-panel,.outcome-card,.module-group,.value-card,.price-card,.ob-step,.faq-card{padding:16px}.pp-actions .btn{flex:1 1 220px}.join-page main{margin:20px auto}.join-page main section{padding:20px}.ka-list{grid-template-columns:1fr}}
+@media(max-width:420px){.outcome-grid,.module-groups,.value-grid,.onboard-flow,.pricing-grid,.faq{grid-template-columns:1fr}.brand img{width:160px}.pp-reassure{gap:5px}.pp-reassure span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
