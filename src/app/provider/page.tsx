@@ -46,6 +46,13 @@ export default async function ProviderPage({
           <>
             <ProviderDashboard context={context} dashboard={composeDashboard(context, ledger)} />
             <ProviderCredentialManager />
+            {context.providerType === 'PHARMACY' && context.providerId && authorization.role === 'owner' ? (
+              <section className="rounded-2xl border bg-white p-6" aria-label="Pharmacy digital readiness">
+                <h2 className="text-xl font-semibold">WhatsMedi Pharmacy One™</h2>
+                <p className="mt-2 text-sm text-slate-600">Continue to your private pharmacy workspace for digital readiness. Credential review and public website approval are separate.</p>
+                <a href="/pharmacy/partner" className="mt-4 inline-block rounded-xl bg-teal-700 px-4 py-2 font-semibold text-white">Open Pharmacy One</a>
+              </section>
+            ) : null}
             <CareCircleManager />
             {careEpisodeDemoEnabled ? <CareEpisodeDemo /> : null}
           </>
