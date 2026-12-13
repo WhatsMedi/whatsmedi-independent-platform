@@ -6,6 +6,7 @@ import { DigitalGrowthService, profileFromActivation, type DigitalGrowthStore } 
 import { OperationalError } from '@/whatsmedi/operations/service';
 import { parseDigitalGrowthAction } from './parse-action';
 import { assertWhatsMediOrigin } from '@/lib/independent-runtime';
+import { projectPharmacyCredentials } from '@/whatsmedi/pharmacy-network/credential-readback';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -29,14 +30,17 @@ function safeFailure(error: unknown) {
 async function serviceFor(actor: Awaited<ReturnType<typeof requireOperator>>) {
   const status = await providerActivationStatus(actor.db, actor.authorization);
   const profile = { ...profileFromActivation(status), accountId: actor.authorization.accountId };
-  return { profile, service: new DigitalGrowthService(unavailableStore(), trustedOrigin()) };
+  return { profile, status, service: new DigitalGrowthService(unavailableStore(), trustedOrigin()) };
 }
 
 export async function GET(request: Request) {
   try {
     const actor = await requireOperator(request, false);
-    const { profile, service } = await serviceFor(actor);
-    return ok(await service.status(actor.authorization, profile));
+    const { profile, status, service } = await serviceFor(actor);
+    const workspace = await service.status(actor.authorization, profile);
+    const response = ok({ ...workspace, credentialReadback: projectPharmacyCredentials(status) });
+    response.headers.set('Cache-Control', 'private, no-store');
+    return response;
   } catch (error) { return safeFailure(error); }
 }
 export async function POST(request: Request) {
