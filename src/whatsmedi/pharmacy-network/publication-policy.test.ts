@@ -39,6 +39,12 @@ describe('WPN offline publication policy (synthetic evidence only)', () => {
       expect(assessPublication({ ...evidence, stockAsOf }, context).blockers).toContain('STOCK_STALE_OR_INVALID');
     }
   });
+  it('enforces the provisional weekly ceiling and exact expiry boundary', () => {
+    expect(assessPublication({ ...evidence, maxStockAgeHours: 169 }, context).blockers).toContain('STOCK_STALE_OR_INVALID');
+    expect(assessPublication({ ...evidence, stockAsOf: '2026-12-06T10:00:00Z' }, context).blockers).toContain('STOCK_STALE_OR_INVALID');
+    expect(assessPublication({ ...evidence, stockAsOf: '2026-12-06T10:00:00.001Z' }, context).allowed).toBe(true);
+    expect(assessPublication({ ...evidence, maxStockAgeHours: 24 }, context).blockers).toContain('STOCK_STALE_OR_INVALID');
+  });
   it('allows only named technology operations, denying unknown and commerce operations', () => {
     expect(isTechnologyOperation('import_stock_draft')).toBe(true);
     for (const action of ['order', 'payment', 'dispense', 'delivery', 'prescription_route', 'publish', 'unknown']) {
