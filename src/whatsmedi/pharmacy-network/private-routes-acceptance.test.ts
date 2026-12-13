@@ -22,8 +22,8 @@ const origin='https://wpn.example.invalid';
 const account='10000000-0000-4000-8000-000000000001';
 const other='10000000-0000-4000-8000-000000000002';
 const user='20000000-0000-4000-8000-000000000001';
-const get=(headers:HeadersInit={})=>new Request(origin+'/api/pharmacy/private-disclosures',{headers});
-const post=(headers:HeadersInit={},body='{}')=>new Request(origin+'/api/pharmacy/private-disclosures',{method:'POST',headers:{origin,'content-type':'application/json',...headers},body});
+const get=(headers:Record<string,string>={})=>new Request(origin+'/api/pharmacy/private-disclosures',{headers});
+const post=(headers:Record<string,string>={},body='{}')=>new Request(origin+'/api/pharmacy/private-disclosures',{method:'POST',headers:{origin,'content-type':'application/json',...headers},body});
 function context(level='aal2',accountId=account){
   return {accountId,userId:user,supabase:{auth:{mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:level},error:null})}}}};
 }
