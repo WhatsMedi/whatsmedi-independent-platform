@@ -27,7 +27,7 @@ describe('UP pharmacy network provider proposition', () => {
 
   it('offers only the intended informational and registration destinations', () => {
     expect(Object.values(PHARMACY_NETWORK_ENTRY)).toEqual([
-      '/early-access/provider_organization', '/login', '/trust',
+      '/join-pharmacy', '/login', '/trust',
     ]);
   });
 
