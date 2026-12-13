@@ -1,0 +1,111 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ForbiddenError, UnauthorizedError } from '@/lib/auth/account';
+
+const mock=vi.hoisted(()=>({
+  role:vi.fn(),admin:vi.fn(),profile:vi.fn(),rpc:vi.fn(),activation:vi.fn(),
+  upload:vi.fn(),storage:vi.fn(),rate:vi.fn(),
+}));
+vi.mock('@/lib/auth/account',async original=>({
+  ...(await original<typeof import('@/lib/auth/account')>()),requireRole:mock.role,
+}));
+vi.mock('@/lib/flows/admin-client',()=>({supabaseAdmin:mock.admin}));
+vi.mock('@/whatsmedi/operations/provider-activation',()=>({
+  providerActivationStatus:mock.activation,uploadCredentialDocument:mock.upload,
+}));
+vi.mock('@/whatsmedi/operations/provider-credential-storage',()=>({wpnPreviewCredentialStorage:mock.storage}));
+vi.mock('@/lib/rate-limit',()=>({checkRateLimit:mock.rate}));
+
+import * as disclosure from '@/app/api/pharmacy/private-disclosures/route';
+import * as credentials from '@/app/api/pharmacy/private-credentials/route';
+
+const origin='https://wpn.example.invalid';
+const account='10000000-0000-4000-8000-000000000001';
+const other='10000000-0000-4000-8000-000000000002';
+const user='20000000-0000-4000-8000-000000000001';
+const get=(headers:HeadersInit={})=>new Request(origin+'/api/pharmacy/private-disclosures',{headers});
+const post=(headers:HeadersInit={},body='{}')=>new Request(origin+'/api/pharmacy/private-disclosures',{method:'POST',headers:{origin,'content-type':'application/json',...headers},body});
+function context(level='aal2',accountId=account){
+  return {accountId,userId:user,supabase:{auth:{mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:level},error:null})}}}};
+}
+beforeEach(()=>{
+  vi.resetAllMocks();
+  vi.stubEnv('VERCEL_ENV','preview');
+  vi.stubEnv('WHATSMEDI_WPN_PRIVATE_DRAFTS_ENABLED','true');
+  vi.stubEnv('WHATSMEDI_WPN_CREDENTIAL_FIXTURES_ENABLED','true');
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL','https://kcwfjvyjpypysxqznqnc.supabase.co');
+  vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY','fictional-test-value');
+  vi.stubEnv('WHATSMEDI_WPN_PRIVATE_ORIGIN',origin);
+  mock.role.mockResolvedValue(context());
+  mock.profile.mockResolvedValue({data:{account_id:account,account_role:'owner'},error:null});
+  mock.rpc.mockResolvedValue({data:null,error:null});
+  mock.admin.mockReturnValue({from:()=>({select:()=>({eq:()=>({maybeSingle:mock.profile})})}),rpc:mock.rpc});
+  mock.activation.mockResolvedValue({provider_type:'PHARMACY',public_listing_enabled:false,regulated_services_enabled:false,lifecycle_state:'pending_review',verification_status:'pending_review',credentials:[]});
+  mock.rate.mockResolvedValue({success:true});
+});
+afterEach(()=>vi.unstubAllEnvs());
+
+describe('mounted WPN private route acceptance — mocked transport only',()=>{
+  it('fails closed for production, wrong project, or disabled fixture flag',async()=>{
+    vi.stubEnv('VERCEL_ENV','production');
+    expect((await disclosure.GET(get())).status).toBe(503);
+    expect((await credentials.GET(get())).status).toBe(503);
+    vi.stubEnv('VERCEL_ENV','preview');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL','https://wrong.example.invalid');
+    expect((await disclosure.POST(post())).status).toBe(503);
+    expect((await credentials.POST(post())).status).toBe(503);
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL','https://kcwfjvyjpypysxqznqnc.supabase.co');
+    vi.stubEnv('WHATSMEDI_WPN_CREDENTIAL_FIXTURES_ENABLED','false');
+    expect((await credentials.GET(get())).status).toBe(503);
+    expect(mock.admin).not.toHaveBeenCalled();
+  });
+  it('rejects caller authorization headers and cross-origin writes before database reads',async()=>{
+    const headers={authorization:'Bearer fictional'};
+    for(const route of [disclosure,credentials]){
+      expect((await route.GET(get(headers))).status).toBe(403);
+      expect((await route.POST(post(headers))).status).toBe(403);
+      expect((await route.POST(post({origin:'https://foreign.example.invalid'}))).status).toBe(403);
+    }
+    expect(mock.role).not.toHaveBeenCalled();
+    expect(mock.rpc).not.toHaveBeenCalled();
+    expect(mock.upload).not.toHaveBeenCalled();
+  });
+  it('denies missing session, inadequate role, MFA or cross-account context',async()=>{
+    for(const route of [disclosure,credentials]){
+      mock.role.mockRejectedValueOnce(new UnauthorizedError());
+      expect((await route.GET(get())).status).toBe(401);
+      mock.role.mockRejectedValueOnce(new ForbiddenError());
+      expect((await route.GET(get())).status).toBe(403);
+      mock.role.mockResolvedValueOnce(context('aal1'));
+      expect((await route.GET(get())).status).toBe(403);
+      mock.role.mockResolvedValueOnce(context('aal2',other));
+      expect((await route.GET(get())).status).toBe(403);
+    }
+    expect(mock.rpc).not.toHaveBeenCalled();
+    expect(mock.activation).not.toHaveBeenCalled();
+  });
+  it('reads the exact verified account and actor and returns a private empty draft',async()=>{
+    const response=await disclosure.GET(get());
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    expect(await response.json()).toEqual({draft:null,publicationAuthorized:false});
+    expect(mock.rpc).toHaveBeenCalledWith('wpn_private_disclosure_v1',{p_account:account,p_actor:user,p_action:'read'});
+  });
+  it('rejects client account and publication claims, and exposes no credential document details',async()=>{
+    expect((await disclosure.POST(post({},JSON.stringify({accountId:other,publicationAuthorized:true})))).status).toBe(400);
+    expect(mock.rpc).not.toHaveBeenCalled();
+    mock.activation.mockResolvedValueOnce({provider_type:'PHARMACY',public_listing_enabled:false,regulated_services_enabled:false,lifecycle_state:'pending_review',verification_status:'pending_review',credentials:[{credential_type:'drug_licence',status:'pending_review',storage_key:'must-not-leak',reviewer_reason:'private'}]});
+    const res=await credentials.GET(get());
+    expect(res.status).toBe(200);
+    const body=await res.json();
+    expect(body).toMatchObject({credentials:{credentials:[{type:'drug_licence',status:'pending_review'},{type:'pharmacist_registration',status:'not_submitted'}],publicationAuthorized:false},publicationAuthorized:false});
+    expect(JSON.stringify(body)).not.toContain('must-not-leak');
+    expect(JSON.stringify(body)).not.toContain('reviewer_reason');
+    mock.activation.mockResolvedValueOnce({provider_type:'PHARMACY',public_listing_enabled:true,regulated_services_enabled:false,lifecycle_state:'active'});
+    expect((await credentials.GET(get())).status).toBe(403);
+  });
+  it('does not accept a non-multipart credential write or touch storage',async()=>{
+    expect((await credentials.POST(post())).status).toBe(415);
+    expect(mock.upload).not.toHaveBeenCalled();
+    expect(mock.storage).not.toHaveBeenCalled();
+  });
+});
