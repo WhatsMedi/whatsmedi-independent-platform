@@ -1,3 +1,4 @@
+import { SupabasePrivateDisclosureRepository } from './supabase-private-disclosure-repository';
 import { createPrivateDisclosureHandlers } from './private-disclosure-http';
 import { PrivateDisclosureRepository } from './private-disclosure-repository';
 import { authorizeAccountAccess } from '../operations/account-authorization';
@@ -152,5 +153,42 @@ describe('private disclosure repository transaction contract',()=>{
     const badContent=new Request(origin+'/private-drafts',{method:'POST',headers:{origin,'content-type':'text/plain'},body:'abc'});
     expect((await handlers.POST(badContent)).status).toBe(415);
     expect((await handlers.POST(post({...input,csv:'x'.repeat(1024*1024)}))).status).toBe(413);
+  });
+
+  it('runs the hosted RPC candidate against the same isolated ownership and schema fixture',async()=>{
+    const rpcSql=readFileSync(resolve(process.cwd(),'docs/wpn/private-disclosure-rpc-candidate.sql'),'utf8');
+    const grantStart=rpcSql.indexOf('grant select, insert on public.wpn_disclosure_draft_versions');
+    expect(grantStart).toBeGreaterThan(0);
+    await db.exec(rpcSql.slice(grantStart));
+    await db.exec('grant select,update on public.whatsmedi_providers, public.whatsmedi_provider_activation_profiles, public.profiles to service_role; alter role service_role bypassrls;');
+    const auth=await actor();
+    const client={rpc:async(name:string,params:Record<string,unknown>)=>{
+      const names=['p_account','p_actor','p_action','p_command','p_expected','p_digest','p_profile','p_stock','p_observed'];
+      const args=names.map(k=>params[k]??null);
+      try {
+        const result=await db.query<{value:unknown}>('select public.'+name+'($1,$2,$3,$4,$5,$6,$7,$8,$9) value',args);
+        return {data:result.rows[0].value,error:null};
+      }catch(error){
+        const e=error as {code?:string;message?:string};
+        return {data:null,error:{code:e.code,message:e.message}};
+      }
+    }} as unknown as import('@supabase/supabase-js').SupabaseClient;
+    const repo=new SupabasePrivateDisclosureRepository(client);
+    for(const role of ['anon','authenticated']){
+      const result=await db.query<{allowed:boolean}>("select has_function_privilege($1,'public.wpn_private_disclosure_v1(uuid,uuid,text,uuid,integer,text,jsonb,jsonb,timestamp with time zone)','EXECUTE') allowed",[role]);
+      expect(result.rows[0].allowed).toBe(false);
+    }
+    const foreign=await actor(outsider,otherAccount);
+    await db.exec('set role service_role');
+    try{
+      expect(await repo.latest(auth)).toBeNull();
+      const first=await repo.save(auth,input,now);
+      expect(first).toMatchObject({version:1,replayed:false,publicationAuthorized:false});
+      expect(await repo.latest(auth)).toMatchObject({id:first.id,stock:[{medicine:'Fictional A',availability:'in_stock'}],observedAt:input.observedAt});
+      expect(await repo.save(auth,input,now)).toMatchObject({id:first.id,replayed:true});
+      await expect(repo.save(auth,{...input,expectedVersion:1},now)).rejects.toThrow('COMMAND_CONFLICT');
+      await expect(repo.save(auth,{...input,commandKey:secondCommand},now)).rejects.toThrow('STALE_VERSION');
+      await expect(repo.latest(foreign)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+    }finally{await db.exec('reset role');}
   });
 });
