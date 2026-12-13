@@ -32,8 +32,9 @@ export function createWebsitePreview(identity: CanonicalIdentity, draft: Website
   const licences = draft.licences.map(row => ({number: text(row.number), holder: text(row.holder)}));
   const pharmacist = draft.pharmacist === null ? null : { name: text(draft.pharmacist.name), registration: text(draft.pharmacist.registration) };
   const stock = draft.stock.map(row => {
-    if (!Object.prototype.hasOwnProperty.call(availabilityLabels, row.availability)) throw new Error('INVALID_AVAILABILITY');
-    return { medicine: text(row.medicine), availability: availabilityLabels[row.availability] };
+    const availability: unknown = row.availability;
+    if (availability !== 'in_stock' && availability !== 'out_of_stock' && availability !== 'unknown') throw new Error('INVALID_AVAILABILITY');
+    return { medicine: text(row.medicine), availability: availabilityLabels[availability] };
   });
   const stockAsOf = draft.stockAsOf === null ? null : text(draft.stockAsOf, 40);
   // These are preview data, not approved public facts or live availability.
