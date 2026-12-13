@@ -95,3 +95,7 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 #fpStatus{font-size:14px;margin-top:12px}
 @media(max-width:1160px){.nav nav{display:none}.mobile-toggle{display:block}}
 @media(max-width:700px){.join-content{padding-top:24px;padding-bottom:24px}.join-content .owner-panel{padding:20px}}
+
+/* Pharmacy-specific original artwork: horizontal lockup only, on white. */
+.brand.pharmacy-brand{padding:0;max-width:100%}.brand.pharmacy-brand img{width:340px;height:auto;min-width:0}.pharmacy-section-logo{display:block;width:min(100%,360px);height:auto;background:#fff;border-radius:8px;margin:0 0 20px}.brand-footer .pharmacy-brand img{width:300px}
+@media(max-width:1160px){.brand.pharmacy-brand img{width:300px}}@media(max-width:700px){.nav .pharmacy-brand{flex:1;min-width:0}.nav .pharmacy-brand img{width:min(100%,300px);min-width:0}.brand-footer .pharmacy-brand img{max-width:100%}}
