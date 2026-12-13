@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { createOperationalDatabase } from '@/whatsmedi/operations/testing/database';
 import { authorizeAccountAccess } from '@/whatsmedi/operations/account-authorization';
 import { beginProviderActivation, providerActivationStatus, uploadCredentialDocument, credentialDocumentAccess, reviewCredentialDocument } from '@/whatsmedi/operations/provider-activation';
 import { parseEarlyAccessInput } from '@/whatsmedi/early-access/contract';
-import { MemoryEarlyAccessStore, registerEarlyAccess } from '@/whatsmedi/early-access/service';
+import { registerEarlyAccess } from '@/whatsmedi/early-access/service';
+import { SupabaseEarlyAccessStore } from '@/whatsmedi/early-access/supabase-store';
 import { DigitalGrowthService, profileFromActivation } from '@/whatsmedi/pharmacy/digital-growth-service';
 import { projectPharmacyCredentials } from './credential-readback';
 
@@ -14,11 +17,26 @@ describe('WPN controlled onboarding integration (isolated fixture, not browser E
     try {
       const owner = randomUUID(), account = randomUUID(), reviewer = randomUUID(), outsider = randomUUID(), otherAccount = randomUUID();
       const input = parseEarlyAccessInput({audience:'provider_organization',fullName:'Fictional owner',email:'wpn-fixture@example.invalid',organizationName:'Fictional UP pharmacy',organizationType:'PHARMACY',contactRole:'owner',privacyNoticeAcknowledged:true,marketingOptIn:false});
-      const interests = new MemoryEarlyAccessStore();
-      const request = {tenantId:randomUUID(),input,idempotencyKey:'wpn-fixture-interest-0001',privacyNoticeVersion:'synthetic-only'};
+      // Load the actual isolated migration, never the hosted database.
+      await fixture.sql().exec('set search_path to public, extensions');
+      await fixture.sql().exec((await readFile(join(process.cwd(),'supabase/migrations/20261031180000_early_access_registrations.sql'),'utf8')).replace(/^\uFEFF/,''));
+      await fixture.sql().exec('reset search_path');
+      const collectionAccount = randomUUID();
+      await fixture.sql().query('insert into accounts(id) values($1)',[collectionAccount]);
+      const interests = new SupabaseEarlyAccessStore(fixture.db);
+      const request = {tenantId:collectionAccount,input,idempotencyKey:'wpn-fixture-interest-0001',privacyNoticeVersion:'synthetic-only'};
       const receipt = await registerEarlyAccess(interests,request);
       expect(receipt.kind).toBe('created');
+      await fixture.reopen();
+      const persisted = await interests.findByIdempotency(collectionAccount,request.idempotencyKey);
+      expect(persisted).toMatchObject({id:receipt.registrationId,correlationId:receipt.correlationId,organizationType:'PHARMACY',privacyNoticeVersion:'synthetic-only',marketingOptIn:false});
       expect(await registerEarlyAccess(interests,request)).toMatchObject({kind:'duplicate',correlationId:receipt.correlationId});
+      await expect(registerEarlyAccess(interests,{...request,input:{...input,organizationName:'Changed premises'}})).rejects.toThrow(/Idempotency key/);
+      expect(await interests.findByIdempotency(otherAccount,request.idempotencyKey)).toBeNull();
+      const audit = await fixture.sql().query<{event_type:string;correlation_id:string}>('select event_type,correlation_id from early_access_registration_audit where registration_id=$1',[receipt.registrationId]);
+      expect(audit.rows).toEqual([{event_type:'recorded',correlation_id:receipt.correlationId}]);
+      const privileges = await fixture.sql().query<{anonymous_read:boolean;authenticated_read:boolean}>("select has_table_privilege('anon','early_access_registrations','SELECT') as anonymous_read, has_table_privilege('authenticated','early_access_registrations','SELECT') as authenticated_read");
+      expect(privileges.rows).toEqual([{anonymous_read:false,authenticated_read:false}]);
       // Explicitly fixture-created accounts and confirmed phone, not granted by the interest receipt.
       await fixture.sql().query('insert into auth.users values($1,$2,now()),($3,$4,now()),($5,$6,now())',[owner,'910000000001',reviewer,'910000000002',outsider,'910000000003']);
       await fixture.sql().query('insert into accounts(id,owner_user_id) values($1,$2),($3,$4)',[account,owner,otherAccount,outsider]);
