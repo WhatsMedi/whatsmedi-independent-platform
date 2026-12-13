@@ -24,6 +24,7 @@ describe('Medication reminder authority (local PostgreSQL)', () => {
   let person: PersonId;
   let medicationId: string;
   let ruleId: string;
+  let resumableEndDate: string;
 
   async function provisionPerson(label: string) {
     const nextAccount = randomUUID();
@@ -55,6 +56,9 @@ describe('Medication reminder authority (local PostgreSQL)', () => {
 
   beforeAll(async () => {
     fixture = await createOperationalDatabase();
+    // Keep the finite test rule resumable regardless of the CI calendar.
+    // The database's own clock governs the production expiry check.
+    resumableEndDate = (await fixture.sql().query<{ end_date: string }>("select greatest(current_date + 7, date '2026-11-08')::text as end_date")).rows[0].end_date;
     await fixture.sql().exec(await readFile('supabase/migrations/20261103112247_health_os_reconciliation.sql', 'utf8'));
     await fixture.sql().exec(await readFile('supabase/migrations/20261105010000_caregiver_authority.sql', 'utf8'));
     await fixture.sql().exec(await readFile('supabase/migrations/20261105020000_whatsmedi_medication_reminders.sql', 'utf8'));
@@ -84,7 +88,7 @@ describe('Medication reminder authority (local PostgreSQL)', () => {
       localTime: '09:00',
       timezone: 'Asia/Kolkata',
       startDate: '2026-11-05',
-      endDate: '2026-11-08',
+      endDate: resumableEndDate,
     };
   }
 
