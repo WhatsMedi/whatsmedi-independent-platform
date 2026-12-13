@@ -22,6 +22,24 @@ describe('Early Access contract', () => {
     expect(first.kind).toBe('created'); expect(second.kind).toBe('duplicate'); expect(store.snapshot()).toHaveLength(1);
     await expect(registerEarlyAccess(store, { tenantId: tenant, input: { ...input, fullName: 'Changed' }, idempotencyKey: key, privacyNoticeVersion: 'synthetic-v1' })).rejects.toBeInstanceOf(EarlyAccessConflictError);
   });
+  it('returns the same durable receipt for two simultaneous pharmacy interest submissions', async () => {
+    const store = new MemoryEarlyAccessStore();
+    const input = parseEarlyAccessInput({ ...base, audience:'provider_organization', organizationName:'Fictional pharmacy', organizationType:'PHARMACY', contactRole:'owner' });
+    const command = { tenantId:tenant, input, idempotencyKey:key, privacyNoticeVersion:'synthetic-v1' };
+    const results = await Promise.all([registerEarlyAccess(store,command),registerEarlyAccess(store,command)]);
+    expect(results.map(r=>r.kind).sort()).toEqual(['created','duplicate']);
+    expect(results[0].correlationId).toBe(results[1].correlationId);
+    expect(store.snapshot()).toHaveLength(1);
+  });
+  it('rejects competing pharmacy submissions with different premises rather than acknowledging the wrong record', async () => {
+    const store = new MemoryEarlyAccessStore();
+    const input = parseEarlyAccessInput({ ...base, audience:'provider_organization', organizationName:'Fictional pharmacy A', organizationType:'PHARMACY', contactRole:'owner' });
+    const command = { tenantId:tenant, input, idempotencyKey:key, privacyNoticeVersion:'synthetic-v1' };
+    const results = await Promise.allSettled([registerEarlyAccess(store,command),registerEarlyAccess(store,{...command,idempotencyKey:'synthetic-idempotency-key-0002',input:{...input,organizationName:'Fictional pharmacy B'}})]);
+    expect(results.filter(r=>r.status==='fulfilled')).toHaveLength(1);
+    expect(results.filter(r=>r.status==='rejected')).toHaveLength(1);
+    expect(store.snapshot()).toHaveLength(1);
+  });
   it('does not merge the same email across tenant or audience', async () => {
     const store = new MemoryEarlyAccessStore(); const seeker = parseEarlyAccessInput(base);
     await registerEarlyAccess(store, { tenantId: tenant, input: seeker, idempotencyKey: key, privacyNoticeVersion: 'synthetic-v1' });
