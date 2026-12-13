@@ -10,6 +10,9 @@ import { registerEarlyAccess } from '@/whatsmedi/early-access/service';
 import { SupabaseEarlyAccessStore } from '@/whatsmedi/early-access/supabase-store';
 import { DigitalGrowthService, profileFromActivation } from '@/whatsmedi/pharmacy/digital-growth-service';
 import { projectPharmacyCredentials } from './credential-readback';
+import { SupabasePrivateDisclosureRepository } from './supabase-private-disclosure-repository';
+import { parseSavedDisclosureReceipt } from './saved-disclosure-view';
+import { createWebsitePreview } from './website-preview';
 
 describe('WPN controlled onboarding integration (isolated fixture, not browser E2E)', () => {
   it('moves from interest to separately authorized owner, private credential review and read-only dashboard without opening publication', async () => {
@@ -71,6 +74,41 @@ describe('WPN controlled onboarding integration (isolated fixture, not browser E
       await expect(growth.status(actor,profile)).resolves.toMatchObject({providerId:provision.providerId,requiresAuthentication:true,publicListingEnabled:false,regulatedServicesEnabled:false});
       await expect(growth.status(foreign,profile)).rejects.toThrow(/Cross-account/);
       await expect(providerActivationStatus(fixture.db,foreign)).rejects.toThrow();
+      // Continue the same provisioned account through the actual RPC candidate,
+      // durable storage and private website readback. No additional identity.
+      await fixture.sql().exec(await readFile(join(process.cwd(),'docs/wpn/private-disclosure-rpc-candidate.sql'),'utf8'));
+      const drafts = new SupabasePrivateDisclosureRepository(fixture.db);
+      const now = new Date();
+      const observedAt = new Date(now.getTime()-60000).toISOString();
+      const draftCommand = {
+        profile:{legalName:'Fictional UP pharmacy',category:'retail',premisesAddress:'Synthetic premises',district:'Gautam Buddha Nagar',pinCode:'201301',jurisdiction:'IN-UP'},
+        csv:'Brand,Quantity\nFictional A,5\nFictional B,0',
+        observedAt,commandKey:randomUUID(),expectedVersion:0,
+      };
+      expect(await drafts.latest(actor)).toBeNull();
+      const saved = await drafts.save(actor,draftCommand,now);
+      expect(saved).toMatchObject({version:1,replayed:false,publicationAuthorized:false,stock:[{medicine:'Fictional A',availability:'in_stock'},{medicine:'Fictional B',availability:'out_of_stock'}]});
+      await fixture.reopen();
+      const persistedDraft = parseSavedDisclosureReceipt(await drafts.latest(actor));
+      expect(persistedDraft).toMatchObject({id:saved.id,version:1,observedAt,publicationAuthorized:false,disclosure:draftCommand.profile,stock:saved.stock});
+      expect(await drafts.save(actor,draftCommand,now)).toMatchObject({id:saved.id,version:1,replayed:true});
+      await expect(drafts.latest(foreign)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+      await expect(drafts.save(independent,draftCommand,now)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+      const privatePage = createWebsitePreview(
+        {accountId:account,providerId:provision.providerId,slug:'fictional-up-pharmacy'},
+        {accountId:account,providerId:provision.providerId,profile:persistedDraft.disclosure,licences:[],pharmacist:null,stock:persistedDraft.stock,stockAsOf:persistedDraft.observedAt},
+      );
+      expect(privatePage).toMatchObject({previewOnly:true,publicationAuthorized:false});
+      expect(privatePage.html).toContain('Fictional A');
+      expect(privatePage.html).toContain('Out of stock');
+      expect(privatePage.html).toContain('Photograph withheld');
+      expect(privatePage.html).not.toContain('synthetic-only-licence');
+      const after = await providerActivationStatus(fixture.db,actor);
+      expect(after).toMatchObject({public_listing_enabled:false,regulated_services_enabled:false});
+      expect(after.documents).toHaveLength(2);
+      const dbProof = await fixture.sql().query<{version:number;provider_id:string}>('select version,provider_id from public.wpn_disclosure_draft_versions where account_id=$1',[account]);
+      expect(dbProof.rows).toEqual([{version:1,provider_id:provision.providerId}]);
+
     } finally { await fixture.close(); }
-  }, 60000);
+  }, 90000);
 });
