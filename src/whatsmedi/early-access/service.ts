@@ -9,22 +9,35 @@ export const hashEarlyAccessPayload = (input: EarlyAccessInput) => createHash('s
 
 export async function registerEarlyAccess(store: EarlyAccessStore, args: { tenantId: string; input: EarlyAccessInput; idempotencyKey: string; privacyNoticeVersion: string; correlationId?: string; now?: () => Date; }): Promise<RegistrationResult> {
   const payloadHash = hashEarlyAccessPayload(args.input);
-  const byKey = await store.findByIdempotency(args.tenantId, args.idempotencyKey);
-  if (byKey) {
-    if (byKey.payloadHash !== payloadHash) throw new EarlyAccessConflictError('Idempotency key cannot be reused for another request');
-    return { kind: 'duplicate', registrationId: byKey.id, correlationId: byKey.correlationId };
-  }
-  const byAudience = await store.findByAudienceEmail(args.tenantId, args.input.audience, args.input.email);
-  if (byAudience) {
-    // The existing schema allows one request per audience/email. Do not
-    // silently acknowledge a second premises or changed pharmacy details.
-    const pharmacy = (value: EarlyAccessInput) => value.audience === 'provider_organization' && value.organizationType?.trim().toUpperCase() === 'PHARMACY';
-    if ((pharmacy(args.input) || pharmacy(byAudience)) && byAudience.payloadHash !== payloadHash)
-      throw new EarlyAccessConflictError('Existing pharmacy interest request differs');
-    return { kind: 'duplicate', registrationId: byAudience.id, correlationId: byAudience.correlationId };
-  }
+  const findExisting = async (): Promise<RegistrationResult | null> => {
+    const byKey = await store.findByIdempotency(args.tenantId, args.idempotencyKey);
+    if (byKey) {
+      if (byKey.payloadHash !== payloadHash) throw new EarlyAccessConflictError('Idempotency key cannot be reused for another request');
+      return { kind: 'duplicate', registrationId: byKey.id, correlationId: byKey.correlationId };
+    }
+    const byAudience = await store.findByAudienceEmail(args.tenantId, args.input.audience, args.input.email);
+    if (byAudience) {
+      // One request per audience/email. Never silently acknowledge changed pharmacy premises.
+      const pharmacy = (value: EarlyAccessInput) => value.audience === 'provider_organization' && value.organizationType?.trim().toUpperCase() === 'PHARMACY';
+      if ((pharmacy(args.input) || pharmacy(byAudience)) && byAudience.payloadHash !== payloadHash)
+        throw new EarlyAccessConflictError('Existing pharmacy interest request differs');
+      return { kind: 'duplicate', registrationId: byAudience.id, correlationId: byAudience.correlationId };
+    }
+    return null;
+  };
+  const existing = await findExisting();
+  if (existing) return existing;
   const record: RegistrationRecord = { ...args.input, id: randomUUID(), tenantId: args.tenantId, idempotencyKey: args.idempotencyKey, payloadHash, correlationId: args.correlationId ?? randomUUID(), privacyNoticeVersion: args.privacyNoticeVersion, status: 'recorded', createdAt: (args.now ?? (() => new Date()))().toISOString() };
-  await store.create(record);
+  try {
+    await store.create(record);
+  } catch (error) {
+    // A concurrent insert can win between the lookup and the unique-constrained insert.
+    // Re-read durable state; return only its confirmed receipt, not a fabricated success.
+    if (!(error instanceof EarlyAccessConflictError)) throw error;
+    const winner = await findExisting();
+    if (!winner) throw error;
+    return winner;
+  }
   return { kind: 'created', registrationId: record.id, correlationId: record.correlationId };
 }
 
