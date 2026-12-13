@@ -4,7 +4,10 @@ on:
   pull_request:
     branches: [main, consolidation/baseline-v1]
   push:
-    branches: [main]
+    branches: [main, codex/wpn-sprint02-foundation]
+
+permissions:
+  contents: read
 
 # Cancel older CI runs for the same branch when a new commit arrives —
 # saves minutes when someone pushes a stack of fixes to one PR.
@@ -52,6 +55,9 @@ jobs:
 
       - name: Test
         run: npm test
+
+      - name: WPN offline Node regression tests
+        run: node --test src/whatsmedi/pharmacy-network/*.node.test.mjs
 
       - name: Test Master Website boundary
         run: |
