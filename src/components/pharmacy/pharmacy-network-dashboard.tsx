@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { PrivateWorkspaceStatus } from './private-workspace-status';
 import { PrivateCredentialWorkspace } from './private-credential-workspace';
 import { PrivateStockWorkspace } from './private-stock-workspace';
 import { assessReadiness } from '@/whatsmedi/pharmacy-network/regulatory-readiness';
@@ -47,6 +48,7 @@ export function PharmacyNetworkDashboard() {
     <div className="grid gap-3 sm:grid-cols-2">
       {WPN_DASHBOARD_MODULES.map(([title, status]) => <article key={title} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-600">{status}</p></article>)}
     </div>
+    <PrivateWorkspaceStatus />
     <PrivateCredentialWorkspace />
     <PrivateStockWorkspace />
     <button type="button" aria-expanded={showDemo} onClick={() => setShowDemo(v => !v)} className="rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-800">{showDemo ? 'Hide fictional example' : 'View fictional readiness example'}</button>
