@@ -12,7 +12,7 @@ export class DomainOutboxWorker {
     if (!this.db.transaction) throw new Error('Transaction support required')
     let claimedEventId: string | null = null
     return this.db.transaction(async (tx) => {
-      const claimed = await tx.query<any>(`update public.whatsmedi_domain_outbox set status='PROCESSING', lease_owner=$1, lease_expires_at=now()+interval '5 minutes', attempt_count=attempt_count+1, updated_at=now() where id=(select id from public.whatsmedi_domain_outbox where (status in ('PENDING','FAILED') or (status='PROCESSING' and lease_expires_at<now())) and available_at<=now() order by created_at for update skip locked limit 1) returning id,tenant_id,aggregate_id,event_type`, [this.workerId])
+      const claimed = await tx.query<{ id: string; tenant_id: string; aggregate_id: string; event_type: string }>(`update public.whatsmedi_domain_outbox set status='PROCESSING', lease_owner=$1, lease_expires_at=now()+interval '5 minutes', attempt_count=attempt_count+1, updated_at=now() where id=(select id from public.whatsmedi_domain_outbox where (status in ('PENDING','FAILED') or (status='PROCESSING' and lease_expires_at<now())) and available_at<=now() order by created_at for update skip locked limit 1) returning id,tenant_id,aggregate_id,event_type`, [this.workerId])
       const event = claimed.rows[0]
       if (!event) return 'none'
       claimedEventId = event.id
@@ -20,7 +20,7 @@ export class DomainOutboxWorker {
         await tx.query(`update public.whatsmedi_domain_outbox set status='COMPLETED',processed_at=now(),updated_at=now() where id=$1`, [event.id])
         return 'ignored'
       }
-      const coverage = await tx.query<any>(`select a.provider_id,a.service_code,a.service_category,a.origin_location_ref,a.active,s.id as service_id from public.whatsmedi_provider_service_areas a left join public.whatsmedi_services s on s.account_id=a.account_id and s.provider_id=a.provider_id and s.capability_code=a.service_code and s.active=true where a.account_id=$1 and a.id=$2`, [event.tenant_id, event.aggregate_id])
+      const coverage = await tx.query<{ provider_id: string; service_code: string; service_category: string; origin_location_ref: string; active: boolean; service_id: string | null }>(`select a.provider_id,a.service_code,a.service_category,a.origin_location_ref,a.active,s.id as service_id from public.whatsmedi_provider_service_areas a left join public.whatsmedi_services s on s.account_id=a.account_id and s.provider_id=a.provider_id and s.capability_code=a.service_code and s.active=true where a.account_id=$1 and a.id=$2`, [event.tenant_id, event.aggregate_id])
       const current = coverage.rows[0]
       if (current?.active) {
         const candidates = await tx.query<{ id: string }>(`select id from public.whatsmedi_healthcare_intents where account_id=$1 and journey_status='UNSERVED' and consent_status='ACTIVE' and service_category=$2 and service_geography_ref=$3 and (distance_km is null or distance_km<=((select radius_km from public.whatsmedi_provider_service_areas where id=$4))) and (expires_at is null or expires_at>now())`, [event.tenant_id, current.service_category, current.origin_location_ref, event.aggregate_id])
