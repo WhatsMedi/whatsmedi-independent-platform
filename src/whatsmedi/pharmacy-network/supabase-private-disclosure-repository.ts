@@ -2,12 +2,20 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { isAccountAuthorization, type AccountAuthorization } from '../operations/account-authorization';
 import { prepareDisclosureCommand, type DisclosureCommand, type PrivateDisclosureRepository } from './private-disclosure-repository';
 
+import { parseSavedDisclosureReceipt } from './saved-disclosure-view';
+
 type Receipt = NonNullable<Awaited<ReturnType<PrivateDisclosureRepository['latest']>>>;
 function parseReceipt(data:unknown):Receipt & {replayed:boolean}{
   if(!data||typeof data!=='object'||Array.isArray(data))throw Error('PERSISTENCE_FAILED');
   const r=data as Record<string,unknown>;
-  if(typeof r.id!=='string'||typeof r.version!=='number'||!Number.isSafeInteger(r.version)||r.version<1||typeof r.observedAt!=='string'||!Array.isArray(r.stock)||r.publicationAuthorized!==false||typeof r.replayed!=='boolean'||!r.disclosure||typeof r.disclosure!=='object')throw Error('PERSISTENCE_FAILED');
-  return {id:r.id,version:r.version,disclosure:r.disclosure,stock:r.stock,observedAt:r.observedAt,publicationAuthorized:false,replayed:r.replayed};
+  if(typeof r.replayed!=='boolean')throw Error('PERSISTENCE_FAILED');
+  try {
+    // Enforce the same stock-only and profile allowlist on the server before
+    // returning any data to the client. Do not leak a drifted RPC response.
+    return {...parseSavedDisclosureReceipt(r),replayed:r.replayed};
+  } catch {
+    throw Error('PERSISTENCE_FAILED');
+  }
 }
 export class SupabasePrivateDisclosureRepository implements Pick<PrivateDisclosureRepository,'save'|'latest'>{
   constructor(private readonly db:SupabaseClient){}
@@ -33,6 +41,10 @@ export class SupabasePrivateDisclosureRepository implements Pick<PrivateDisclosu
     if(!isAccountAuthorization(actor))throw Error('OWNER_AUTHORIZATION_REQUIRED');
     const {profile,snapshot,digest}=prepareDisclosureCommand(input,now);
     const data=await this.call(actor,'save',{p_command:input.commandKey,p_expected:input.expectedVersion,p_digest:digest,p_profile:profile,p_stock:snapshot.rows,p_observed:snapshot.observedAt});
-    return parseReceipt(data);
+    const receipt=parseReceipt(data);
+    if(receipt.version!==input.expectedVersion+1||receipt.observedAt!==snapshot.observedAt||
+      JSON.stringify(receipt.disclosure)!==JSON.stringify(profile)||
+      JSON.stringify(receipt.stock)!==JSON.stringify(snapshot.rows))throw Error('PERSISTENCE_FAILED');
+    return receipt;
   }
 }
