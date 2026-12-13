@@ -24,7 +24,7 @@ describe('private pharmacy website preview', () => {
     expect(() => createWebsitePreview({ ...identity, slug: '../admin' }, draft)).toThrow('INVALID_CANONICAL_SLUG');
   });
   it('escapes all draft text and excludes unrelated internal fields', () => {
-    const r = createWebsitePreview(identity, { ...draft, profile: { ...draft.profile, legalName: '<script>alert(1)</script>' }, licences: [{number: '<img>', holder: 'A & B', privateReference: 'PRIVATE_OBJECT'}] as WebsiteDraft['licences'] });
+    const r = createWebsitePreview(identity, { ...draft, profile: { ...draft.profile, legalName: '<script>alert(1)</script>' }, licences: [{number: '<img>', holder: 'A & B', privateReference: 'PRIVATE_OBJECT'}] as unknown as WebsiteDraft['licences'] });
     expect(r.html).toContain('&lt;script&gt;');
     expect(r.html).toContain('&lt;img&gt;');
     expect(r.html).toContain('A &amp; B');
