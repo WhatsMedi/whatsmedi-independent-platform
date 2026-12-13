@@ -1,3 +1,4 @@
+import { createPrivateDisclosureHandlers } from './private-disclosure-http';
 import { PrivateDisclosureRepository } from './private-disclosure-repository';
 import { authorizeAccountAccess } from '../operations/account-authorization';
 import type { SqlExecutor } from '../health-os/canonical-hyperlocal-repository';
@@ -124,5 +125,32 @@ describe('private disclosure repository transaction contract',()=>{
     await expect(repo.save({...auth},input,now)).rejects.toThrow('OWNER_AUTHORIZATION_REQUIRED');
     await db.exec("update public.whatsmedi_provider_activation_profiles set lifecycle_state='paused'");
     await expect(repo.save(auth,input,now)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+  });
+
+  it('guards the HTTP save/readback path and rejects caller authority, replay conflict and cross-origin writes',async()=>{
+    const auth=await actor(), repo=repository(), origin='https://wpn.example.invalid';
+    const handlers=createPrivateDisclosureHandlers({enabled:true,trustedOrigin:origin,authorizeOwner:async()=>auth,repository:repo,now:()=>now});
+    const post=(body:unknown,source=origin)=>new Request(origin+'/private-drafts',{method:'POST',headers:{origin:source,'content-type':'application/json'},body:JSON.stringify(body)});
+    expect((await handlers.POST(post(input,'https://other.invalid'))).status).toBe(403);
+    expect((await handlers.POST(post({...input,accountId:otherAccount}))).status).toBe(400);
+    expect((await handlers.POST(post({...input,publicationAuthorized:true}))).status).toBe(400);
+    const created=await handlers.POST(post(input));
+    expect(created.status).toBe(201);
+    expect(created.headers.get('cache-control')).toBe('private, no-store');
+    const receipt=await created.json();
+    expect(receipt).toMatchObject({draft:{version:1,replayed:false},publicationAuthorized:false});
+    const readback=await handlers.GET();
+    expect(readback.status).toBe(200);
+    expect(await readback.json()).toMatchObject({draft:{id:receipt.draft.id,stock:[{medicine:'Fictional A',availability:'in_stock'}]},publicationAuthorized:false});
+    expect((await handlers.POST(post(input))).status).toBe(200);
+    expect((await handlers.POST(post({...input,csv:'Brand,Quantity\nFictional A,0'}))).status).toBe(409);
+    const foreign=createPrivateDisclosureHandlers({enabled:true,trustedOrigin:origin,authorizeOwner:()=>actor(outsider,otherAccount),repository:repo});
+    expect((await foreign.GET()).status).toBe(403);
+    const disabled=createPrivateDisclosureHandlers({enabled:false,trustedOrigin:origin,authorizeOwner:async()=>{throw Error('must not authenticate');},repository:repo});
+    expect((await disabled.GET()).status).toBe(503);
+    expect((await disabled.POST(post(input))).status).toBe(503);
+    const badContent=new Request(origin+'/private-drafts',{method:'POST',headers:{origin,'content-type':'text/plain'},body:'abc'});
+    expect((await handlers.POST(badContent)).status).toBe(415);
+    expect((await handlers.POST(post({...input,csv:'x'.repeat(1024*1024)}))).status).toBe(413);
   });
 });
