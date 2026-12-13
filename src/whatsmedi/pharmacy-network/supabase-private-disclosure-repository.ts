@@ -2,9 +2,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { isAccountAuthorization, type AccountAuthorization } from '../operations/account-authorization';
 import { prepareDisclosureCommand, type DisclosureCommand, type PrivateDisclosureRepository } from './private-disclosure-repository';
 
-import { parseSavedDisclosureReceipt } from './saved-disclosure-view';
+import { parseSavedDisclosureReceipt, type SavedDisclosureReceipt } from './saved-disclosure-view';
 
-type Receipt = NonNullable<Awaited<ReturnType<PrivateDisclosureRepository['latest']>>>;
+type Receipt = SavedDisclosureReceipt;
 function parseReceipt(data:unknown):Receipt & {replayed:boolean}{
   if(!data||typeof data!=='object'||Array.isArray(data))throw Error('PERSISTENCE_FAILED');
   const r=data as Record<string,unknown>;
