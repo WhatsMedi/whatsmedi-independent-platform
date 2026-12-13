@@ -76,3 +76,6 @@ p{margin:0 0 16px}small{font-size:14px}ul{padding-left:22px;margin:12px 0}
 @media(max-width:700px){.shell,.topline>div{width:calc(100% - 32px)}.topline>div{font-size:12px;flex-wrap:wrap;gap:4px}.nav{padding:10px 16px;gap:10px}.brand{padding:8px}.brand img{width:180px}.nav-actions{display:none}.pp-hero{padding:34px 0}.pp-grid,.keep-add,.before-after,.feature-split,.ai-wrap{grid-template-columns:1fr;gap:16px}.pp-section,.pp-final{padding:36px 0}.outcome-grid,.module-groups,.value-grid,.onboard-flow,.pricing-grid,.faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.owner-panel,.ka-card,.ba,.feature-panel,.outcome-card,.module-group,.value-card,.price-card,.ob-step,.faq-card{padding:16px}.pp-actions .btn{flex:1 1 220px}.join-page main{margin:20px auto}.join-page main section{padding:20px}.ka-list{grid-template-columns:1fr}}
 @media(max-width:420px){.outcome-grid,.module-groups,.value-grid,.onboard-flow,.pricing-grid,.faq{grid-template-columns:1fr}.brand img{width:160px}.pp-reassure{gap:5px}.pp-reassure span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Official assistant avatar appears only beside the Ask WhatsMedi action. */
+.assistant-avatar{display:block;width:24px;height:24px;object-fit:contain;margin-right:8px;flex-shrink:0}
