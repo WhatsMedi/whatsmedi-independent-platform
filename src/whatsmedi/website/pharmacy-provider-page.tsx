@@ -23,7 +23,7 @@ export const PHARMACY_NETWORK_OFFERINGS = [
   ["Ecosystem connectivity", "Existing provider workspace, approved partner programme and optional seeker connection."],
 ] as const;
 export const PHARMACY_NETWORK_ENTRY = {
-  interest: "/early-access/provider_organization", signIn: "/login", trust: "/trust",
+  interest: "/join-pharmacy", signIn: "/login", trust: "/trust",
 } as const;
 export const PHARMACY_PROVIDER_FAQS = [
   ["Will WhatsMedi change my pharmacy name?", "No. Your pharmacy keeps its independent identity and brand."],
