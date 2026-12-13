@@ -30,6 +30,20 @@ function isApprovedDevelopmentStorage() {
 export function providerCredentialStorage(): ProviderCredentialStorage {
   if (!isApprovedDevelopmentStorage())
     throw new OperationalError('Private credential storage is not configured for an approved development environment', 'P0001');
+  return privateStorage();
+}
+
+/** Dedicated WPN fixture path. Generic storage permissions are unchanged. */
+export function wpnPreviewCredentialStorage(): ProviderCredentialStorage {
+  if (process.env.VERCEL_ENV !== 'preview' ||
+      process.env.WHATSMEDI_WPN_PRIVATE_DRAFTS_ENABLED !== 'true' ||
+      process.env.WHATSMEDI_WPN_CREDENTIAL_FIXTURES_ENABLED !== 'true' ||
+      process.env.NEXT_PUBLIC_SUPABASE_URL !== 'https://kcwfjvyjpypysxqznqnc.supabase.co')
+    throw new OperationalError('WPN credential fixtures are disabled', 'P0001');
+  return privateStorage();
+}
+
+function privateStorage(): ProviderCredentialStorage {
   const storage = supabaseAdmin().storage.from(PROVIDER_CREDENTIAL_BUCKET);
   return {
     async upload(key, bytes, mime) {
