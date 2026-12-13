@@ -108,4 +108,35 @@ describe('mounted WPN private route acceptance — mocked transport only',()=>{
     expect(mock.upload).not.toHaveBeenCalled();
     expect(mock.storage).not.toHaveBeenCalled();
   });
+  it('fails closed if RPC readback includes unexpected disclosure data or invalid stock',async()=>{
+    const receipt={id:'30000000-0000-4000-8000-000000000001',version:1,disclosure:{legalName:'Fictional pharmacy',category:'retail',premisesAddress:'Synthetic address',district:'Gautam Buddha Nagar',pinCode:'201301',jurisdiction:'IN-UP'},stock:[{medicine:'Fictional A',availability:'in_stock'}],observedAt:'2026-01-01T10:00:00.000Z',publicationAuthorized:false,replayed:false};
+    mock.rpc.mockResolvedValueOnce({data:receipt,error:null});
+    const valid=await disclosure.GET(get());
+    expect(valid.status).toBe(200);
+    expect(await valid.json()).toMatchObject({draft:{id:receipt.id,stock:receipt.stock},publicationAuthorized:false});
+    for(const data of [
+      {...receipt,stock:[{...receipt.stock[0],patient:'private-fixture'}]},
+      {...receipt,disclosure:{...receipt.disclosure,licenceDocument:'private-fixture'}},
+      {...receipt,publicationAuthorized:true},
+      {...receipt,observedAt:'invalid-date'},
+    ]){
+      mock.rpc.mockResolvedValueOnce({data,error:null});
+      const res=await disclosure.GET(get());
+      expect(res.status).toBe(503);
+      expect(await res.json()).toEqual({error:'PRIVATE_STORAGE_UNAVAILABLE'});
+    }
+  });
+  it('rejects a valid-looking but mismatched save receipt',async()=>{
+    const profile={legalName:'Fictional pharmacy',category:'retail',premisesAddress:'Synthetic address',district:'Gautam Buddha Nagar',pinCode:'201301',jurisdiction:'IN-UP'};
+    const observedAt='2026-01-01T10:00:00.000Z';
+    const command={profile,csv:'Brand,Quantity\nFictional A,5',observedAt,expectedVersion:0,commandKey:'30000000-0000-4000-8000-000000000002'};
+    const receipt={id:'30000000-0000-4000-8000-000000000001',version:1,disclosure:profile,stock:[{medicine:'Fictional A',availability:'in_stock'}],observedAt,publicationAuthorized:false,replayed:false};
+    mock.rpc.mockResolvedValueOnce({data:receipt,error:null});
+    expect((await disclosure.POST(post({},JSON.stringify(command)))).status).toBe(201);
+    mock.rpc.mockResolvedValueOnce({data:{...receipt,version:2},error:null});
+    const result=await disclosure.POST(post({},JSON.stringify(command)));
+    expect(result.status).toBe(503);
+    expect(await result.json()).toEqual({error:'PRIVATE_STORAGE_UNAVAILABLE'});
+  });
+
 });
