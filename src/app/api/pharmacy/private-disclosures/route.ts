@@ -32,11 +32,16 @@ function handlers(){
     repository:new SupabasePrivateDisclosureRepository(db),
   });
 }
-export async function GET(){
+function sessionRequired(){
+  return Response.json({error:'SESSION_REQUIRED'},{status:403,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+}
+export async function GET(request:Request){
   if(!configured())return unavailable();
+  if(request.headers.has('authorization'))return sessionRequired();
   try{return await handlers().GET();}catch{return unavailable();}
 }
 export async function POST(request:Request){
   if(!configured())return unavailable();
+  if(request.headers.has('authorization'))return sessionRequired();
   try{return await handlers().POST(request);}catch{return unavailable();}
 }
