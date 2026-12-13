@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {modelRevenue} from './revenue-model.mjs';
+const base={pharmacies:10000,smart:1200,pro:600,hospital:200,partnerBasisPoints:2500,baseCost:10000,paidExtraCost:20000,acquisitionCost:5000,fixedCost:60000000};
+test('illustrative annual cohort',()=>assert.deepEqual(modelRevenue(base),{paid:2000,free:8000,revenue:259800000,commission:64950000,cost:250000000,contribution:-55150000}));
+test('zero paid users create costs not revenue',()=>{const r=modelRevenue({...base,smart:0,pro:0,hospital:0});assert.equal(r.revenue,0);assert.equal(r.contribution,-210000000);});
+test('no partner commission when effective rate zero',()=>assert.equal(modelRevenue({...base,partnerBasisPoints:0}).commission,0));
+test('rejects overcount and invalid commission',()=>{assert.throws(()=>modelRevenue({...base,smart:10001}));assert.throws(()=>modelRevenue({...base,partnerBasisPoints:2501}));});
+test('rejects invalid counts and costs',()=>{for(const v of [-1,1.5,NaN,Infinity])assert.throws(()=>modelRevenue({...base,baseCost:v}));});
+test('rejects overflow',()=>assert.throws(()=>modelRevenue({...base,pharmacies:Number.MAX_SAFE_INTEGER}),/OVERFLOW/));
