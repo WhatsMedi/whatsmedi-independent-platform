@@ -190,5 +190,18 @@ describe('private disclosure repository transaction contract',()=>{
       await expect(repo.save(auth,{...input,commandKey:secondCommand},now)).rejects.toThrow('STALE_VERSION');
       await expect(repo.latest(foreign)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
     }finally{await db.exec('reset role');}
+    // Two eligible provider identities for the same actor must never pick
+    // an arbitrary pharmacy or leak its stock. Both adapters must deny.
+    const ambiguousProvider='20000000-0000-4000-8000-000000000002';
+    await db.query('insert into public.whatsmedi_providers(account_id,id,user_id) values ($1,$2,$3)',[account,ambiguousProvider,owner]);
+    await db.query("insert into public.whatsmedi_provider_activation_profiles values ($1,$2,'PHARMACY','pending_review',false,false)",[account,ambiguousProvider]);
+    await expect(repository().latest(auth)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+    await db.exec('set role service_role');
+    try {
+      await expect(repo.latest(auth)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+      await expect(repo.save(auth,{...input,commandKey:secondCommand,expectedVersion:1},now)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+    } finally { await db.exec('reset role'); }
+    const count=await db.query<{n:number}>('select count(*)::int n from public.wpn_disclosure_draft_versions');
+    expect(count.rows[0].n).toBe(1);
   });
 });
