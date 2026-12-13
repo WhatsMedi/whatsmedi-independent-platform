@@ -79,3 +79,19 @@ p{margin:0 0 16px}small{font-size:14px}ul{padding-left:22px;margin:12px 0}
 
 /* Official assistant avatar appears only beside the Ask WhatsMedi action. */
 .assistant-avatar{display:block;width:24px;height:24px;object-fit:contain;margin-right:8px;flex-shrink:0}
+
+/* Shared navigation and journey surfaces for the integrated four-page pilot. */
+.nav nav a[aria-current="page"],.mobile-drawer a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
+.journey-list{list-style:none;padding:0;counter-reset:journey;display:grid;gap:10px;margin:18px 0 24px}
+.journey-list li{counter-increment:journey;display:flex;align-items:center;gap:12px;min-height:42px;color:var(--ink)}
+.journey-list li:before{content:counter(journey);flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--pale);color:var(--indigo);font-weight:700;font-size:14px}
+.journey-partner{background:var(--pale)}.journey-partner .journey-list li:before{background:white}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.join-content{max-width:700px;padding-top:44px;padding-bottom:44px}
+.join-content .cta{display:flex;width:100%;margin:16px 0}
+.join-content small{display:block}.join-content .back{display:inline-block;margin-top:12px}
+.search-preview{font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin:8px 0 12px;background:var(--pale);color:var(--ink)}
+.btn:disabled,.search-preview:disabled{cursor:not-allowed;opacity:1;color:#152039;background:#EEF5FF;border-color:#D6E2F4}
+#fpStatus{font-size:14px;margin-top:12px}
+@media(max-width:1160px){.nav nav{display:none}.mobile-toggle{display:block}}
+@media(max-width:700px){.join-content{padding-top:24px;padding-bottom:24px}.join-content .owner-panel{padding:20px}}
