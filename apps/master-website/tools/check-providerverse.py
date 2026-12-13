@@ -52,6 +52,8 @@ for p,doc in parsed.items():
   if 'providerType' in q:
    assert q['providerType'][0] in ids,(p,href)
    seen.add(q['providerType'][0])
+  if u.path=='/join-pharmacy.html' and p in (site/'providers.html',site/'providers/pharmacies.html'):
+   seen.add('PHARMACY')
   links+=1
 assert seen==ids,(seen,ids)
 sitemap=ET.parse(site/'sitemap.xml');locs=[x.text for x in sitemap.findall('.//{*}loc')]
