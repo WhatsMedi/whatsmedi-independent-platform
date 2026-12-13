@@ -45,21 +45,26 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        id: install
         run: npm ci
 
       - name: Lint
         run: npm run lint
 
       - name: Typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run typecheck
 
       - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
 
       - name: WPN offline Node regression tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: node --test src/whatsmedi/pharmacy-network/*.node.test.mjs
 
       - name: Test Master Website boundary
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           node apps/master-website/tools/test-wm-runtime-config.mjs
           node apps/master-website/tools/test-public-provider-onboarding.mjs
@@ -69,5 +74,6 @@ jobs:
           python3 apps/master-website/tools/check-providerverse.py
 
       - name: Build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build
 
