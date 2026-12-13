@@ -55,6 +55,10 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run typecheck
 
+      - name: WPN controlled onboarding integration
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx --no-install vitest run src/whatsmedi/pharmacy-network/onboarding-integration.test.ts src/app/api/v1/early-access/registrations/route.test.ts src/lib/auth/login-destination.test.ts
+
       - name: Test
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
