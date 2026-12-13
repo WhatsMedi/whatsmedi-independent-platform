@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { prepareStockSnapshot, previewFromStockSnapshot, type StockSnapshot } from './stock-disclosure-draft';
+import type { WebsiteDraft } from './website-preview';
 const sql = readFileSync(resolve(process.cwd(),'docs/wpn/disclosure-stock-persistence-review.md'),'utf8').match(/```sql\r?\n([\s\S]*?)```/)?.[1];
 if (!sql) throw new Error('Missing schema candidate');
 const account = '10000000-0000-4000-8000-000000000001';
@@ -45,5 +47,35 @@ describe('private versioned persistence candidate',()=>{
       const result=await db.query('select has_table_privilege($1,$2,$3) as allowed',[role,'public.wpn_disclosure_draft_versions',privilege]);
       expect(result.rows[0]).toEqual({allowed:false});
     }
+  });
+});
+
+describe('CSV to saved private website draft (synthetic database)',()=>{
+  const observedAt='2026-01-01T10:00:00.000Z';
+  const now=new Date('2026-01-02T10:00:00.000Z');
+  const identity={accountId:account,providerId:provider,slug:'fictional-pharmacy'};
+  const profile:WebsiteDraft['profile']={legalName:'Fictional pharmacy',category:'retail',premisesAddress:'Synthetic premises',district:'Gautam Buddha Nagar',pinCode:'201301',jurisdiction:'IN-UP'};
+  const disclosure={accountId:account,providerId:provider,profile,licences:[],pharmacist:null};
+  it('imports stock, saves normalized rows, reads the same observation back and renders only a private draft',async()=>{
+    const snapshot=prepareStockSnapshot({csv:'Brand,Quantity\nFictional A,5\nFictional B,0',category:'retail',observedAt},now);
+    await insert(1,command,account,JSON.stringify(snapshot.rows),snapshot.observedAt);
+    const result=await db.query<{stock_rows:StockSnapshot['rows'];observed_at:string}>(`select stock_rows,to_char(stock_observed_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as observed_at from public.wpn_disclosure_draft_versions where account_id=$1 and provider_id=$2 and version=1`,[account,provider]);
+    expect(result.rows).toHaveLength(1);
+    const saved=result.rows[0];
+    expect(saved.stock_rows).toEqual(snapshot.rows);
+    expect(saved.observed_at).toBe(observedAt);
+    const preview=previewFromStockSnapshot(identity,disclosure,{rows:saved.stock_rows,observedAt:saved.observed_at,publicationAuthorized:false});
+    expect(preview).toMatchObject({proposedPath:'/p/fictional-pharmacy',previewOnly:true,publicationAuthorized:false});
+    expect(preview.html).toContain('Fictional A');
+    expect(preview.html).toContain('In stock / उपलब्ध');
+    expect(preview.html).toContain('Out of stock / अनुपलब्ध');
+    expect(preview.html).toContain(observedAt);
+    expect(preview.html).not.toContain('https://');
+    expect(()=>previewFromStockSnapshot({...identity,accountId:otherAccount},disclosure,snapshot)).toThrow('TENANT_MISMATCH');
+  });
+  it('rejects invoice fields, future observations and hospital data until separate price review is integrated',()=>{
+    expect(()=>prepareStockSnapshot({csv:'Brand,Quantity,Patient name\nFictional A,5,Private',category:'retail',observedAt},now)).toThrow('STOCK_ONLY_COLUMNS_REQUIRED');
+    expect(()=>prepareStockSnapshot({csv:'Brand,Quantity\nFictional A,5',category:'retail',observedAt:'2027-01-01T10:00:00.000Z'},now)).toThrow('INVALID_STOCK_OBSERVATION');
+    expect(()=>prepareStockSnapshot({csv:'Brand,Quantity\nFictional A,5',category:'hospital_attached',observedAt},now)).toThrow('HOSPITAL_PRICE_LEDGER_REVIEW_REQUIRED');
   });
 });
