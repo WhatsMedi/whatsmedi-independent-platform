@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { randomUUID } from 'node:crypto';
+import { createOperationalDatabase } from '@/whatsmedi/operations/testing/database';
+import { authorizeAccountAccess } from '@/whatsmedi/operations/account-authorization';
+import { beginProviderActivation, providerActivationStatus, uploadCredentialDocument, credentialDocumentAccess, reviewCredentialDocument } from '@/whatsmedi/operations/provider-activation';
+import { parseEarlyAccessInput } from '@/whatsmedi/early-access/contract';
+import { MemoryEarlyAccessStore, registerEarlyAccess } from '@/whatsmedi/early-access/service';
+import { DigitalGrowthService, profileFromActivation } from '@/whatsmedi/pharmacy/digital-growth-service';
+import { projectPharmacyCredentials } from './credential-readback';
+
+describe('WPN controlled onboarding integration (isolated fixture, not browser E2E)', () => {
+  it('moves from interest to separately authorized owner, private credential review and read-only dashboard without opening publication', async () => {
+    const fixture = await createOperationalDatabase();
+    try {
+      const owner = randomUUID(), account = randomUUID(), reviewer = randomUUID(), outsider = randomUUID(), otherAccount = randomUUID();
+      const input = parseEarlyAccessInput({audience:'provider_organization',fullName:'Fictional owner',email:'wpn-fixture@example.invalid',organizationName:'Fictional UP pharmacy',organizationType:'PHARMACY',contactRole:'owner',privacyNoticeAcknowledged:true,marketingOptIn:false});
+      const interests = new MemoryEarlyAccessStore();
+      const request = {tenantId:randomUUID(),input,idempotencyKey:'wpn-fixture-interest-0001',privacyNoticeVersion:'synthetic-only'};
+      const receipt = await registerEarlyAccess(interests,request);
+      expect(receipt.kind).toBe('created');
+      expect(await registerEarlyAccess(interests,request)).toMatchObject({kind:'duplicate',correlationId:receipt.correlationId});
+      // Explicitly fixture-created accounts and confirmed phone, not granted by the interest receipt.
+      await fixture.sql().query('insert into auth.users values($1,$2,now()),($3,$4,now()),($5,$6,now())',[owner,'910000000001',reviewer,'910000000002',outsider,'910000000003']);
+      await fixture.sql().query('insert into accounts(id,owner_user_id) values($1,$2),($3,$4)',[account,owner,otherAccount,outsider]);
+      await fixture.sql().query("insert into profiles values($1,$2,'owner'),($3,$2,'admin'),($4,$5,'owner')",[owner,account,reviewer,outsider,otherAccount]);
+      const actor = await authorizeAccountAccess(fixture.db,{userId:owner,minimumRole:'agent'});
+      const independent = await authorizeAccountAccess(fixture.db,{userId:reviewer,requestedAccountId:account,minimumRole:'admin'});
+      const foreign = await authorizeAccountAccess(fixture.db,{userId:outsider,minimumRole:'agent'});
+      const command = {displayName:input.fullName,organisationName:'Fictional UP pharmacy',clinicName:'Fictional UP pharmacy',providerType:'PHARMACY',channel:'web' as const,credentialReferences:{drug_licence:'synthetic-only-licence',pharmacist_registration:'synthetic-only-pharmacist'}};
+      const provision = await beginProviderActivation(fixture.db,actor,'wpn-fixture-activation-0001',command);
+      const again = await beginProviderActivation(fixture.db,actor,'wpn-fixture-activation-0001',command);
+      expect(again.providerId).toBe(provision.providerId);
+      expect(provision).toMatchObject({providerType:'PHARMACY',publicListingEnabled:false,regulatedServicesEnabled:false});
+      const bytes = new Uint8Array([37,80,68,70,45,49,46,55]);
+      const objects = new Map<string,Uint8Array>();
+      const storage = {upload:async(key:string,value:Uint8Array)=>{objects.set(key,value);},download:async(key:string)=>{const v=objects.get(key);if(!v)throw Error('Missing fixture');return v;},remove:async(key:string)=>{objects.delete(key);}};
+      for(const type of ['drug_licence','pharmacist_registration']){
+        const doc = await uploadCredentialDocument(fixture.db,actor,type,bytes,'application/pdf',storage);
+        expect(objects.has(doc.storageKey)).toBe(true);
+        await expect(credentialDocumentAccess(fixture.db,foreign,doc.documentId)).rejects.toThrow();
+        await expect(reviewCredentialDocument(fixture.db,actor,doc.documentId,'approve','self approval')).rejects.toThrow(/self-approval/i);
+        await expect(reviewCredentialDocument(fixture.db,independent,doc.documentId,'approve','Fictional evidence review')).resolves.toMatchObject({status:'approved'});
+      }
+      const status = await providerActivationStatus(fixture.db,actor);
+      expect(status.documents).toHaveLength(2);
+      expect(status.documents.every(d=>d.status==='approved')).toBe(true);
+      const readback = projectPharmacyCredentials(status);
+      expect(readback.credentials).toHaveLength(2);
+      expect(readback.publicationAuthorized).toBe(false);
+      expect(readback.regulatoryReadiness).toBe('not_assessed');
+      const profile = {...profileFromActivation(status),accountId:actor.accountId};
+      const growth = new DigitalGrowthService({read:async()=>null,save:async()=>{throw Error('Persistence pending');},pause:async()=>undefined},'http://localhost:3111');
+      await expect(growth.status(actor,profile)).resolves.toMatchObject({providerId:provision.providerId,requiresAuthentication:true,publicListingEnabled:false,regulatedServicesEnabled:false});
+      await expect(growth.status(foreign,profile)).rejects.toThrow(/Cross-account/);
+      await expect(providerActivationStatus(fixture.db,foreign)).rejects.toThrow();
+    } finally { await fixture.close(); }
+  }, 60000);
+});
