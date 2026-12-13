@@ -110,7 +110,7 @@ export async function createActionDatabase() {
         return Response.json(rows[0].value);
       }
       if ((init?.method ?? 'GET') === 'POST') {
-        if (name !== 'whatsmedi_ai_audit')
+        if (!['whatsmedi_ai_audit', 'early_access_registrations'].includes(name))
           throw new Error('Unexpected direct insert: ' + name);
         const keys = Object.keys(body);
         await pg.query(
