@@ -33,14 +33,17 @@ create function public.wpn_private_disclosure_v1(
 declare v_provider uuid; v_latest integer; v_row public.wpn_disclosure_draft_versions%rowtype; v_replay boolean:=false;
 begin
   if p_action is null or p_action not in ('read','save') then raise exception 'INVALID_COMMAND' using errcode='22023'; end if;
-  select p.id into v_provider from public.whatsmedi_providers p
+  begin
+  select p.id into strict v_provider from public.whatsmedi_providers p
     join public.whatsmedi_provider_activation_profiles a on a.account_id=p.account_id and a.provider_id=p.id
     join public.profiles m on m.account_id=p.account_id and m.user_id=p.user_id
     where p.account_id=p_account and p.user_id=p_actor and m.account_role in ('owner','admin')
     and a.provider_type='PHARMACY' and a.lifecycle_state in ('pending_credentials','pending_review','active')
     and a.public_listing_enabled=false and a.regulated_services_enabled=false
     for update of p,a,m;
-  if not found then raise exception 'OWNED_PHARMACY_REQUIRED' using errcode='42501'; end if;
+  exception when no_data_found or too_many_rows then
+    raise exception 'OWNED_PHARMACY_REQUIRED' using errcode='42501';
+  end;
   if p_action='read' then
     select * into v_row from public.wpn_disclosure_draft_versions where account_id=p_account and provider_id=v_provider order by version desc limit 1;
     if not found then return null; end if;
