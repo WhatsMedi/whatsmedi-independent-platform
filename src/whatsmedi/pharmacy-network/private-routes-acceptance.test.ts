@@ -17,6 +17,7 @@ vi.mock('@/lib/rate-limit',()=>({checkRateLimit:mock.rate}));
 
 import * as disclosure from '@/app/api/pharmacy/private-disclosures/route';
 import * as credentials from '@/app/api/pharmacy/private-credentials/route';
+import * as workspace from '@/app/api/pharmacy/private-workspace/route';
 
 const origin='https://wpn.example.invalid';
 const account='10000000-0000-4000-8000-000000000001';
@@ -137,6 +138,45 @@ describe('mounted WPN private route acceptance — mocked transport only',()=>{
     const result=await disclosure.POST(post({},JSON.stringify(command)));
     expect(result.status).toBe(503);
     expect(await result.json()).toEqual({error:'PRIVATE_STORAGE_UNAVAILABLE'});
+  });
+
+  it('reads both canonical private stores with the same authenticated account and actor',async()=>{
+    const observedAt='2026-01-01T10:00:00.000Z';
+    mock.rpc.mockResolvedValueOnce({data:{id:'30000000-0000-4000-8000-000000000001',version:2,disclosure:{legalName:'Fictional private name',category:'retail',premisesAddress:'Synthetic address',district:'Gautam Buddha Nagar',pinCode:'201301',jurisdiction:'IN-UP'},stock:[{medicine:'Fictional private item',availability:'in_stock'}],observedAt,publicationAuthorized:false,replayed:false},error:null});
+    mock.activation.mockResolvedValueOnce({provider_type:'PHARMACY',public_listing_enabled:false,regulated_services_enabled:false,lifecycle_state:'pending_review',verification_status:'pending_review',credentials:[{credential_type:'drug_licence',status:'pending_review'}],documents:[{storage_key:'private-fixture'}]});
+    const res=await workspace.GET(get());
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toBe('private, no-store');
+    const body=await res.json();
+    expect(body).toMatchObject({source:'synthetic_private_backend',draft:{version:2,stockRows:1,observedAt,stockStatus:'review_required'},credentials:{credentials:[{type:'drug_licence',status:'pending_review'},{type:'pharmacist_registration',status:'not_submitted'}]},publicationAuthorized:false,publication:'not_published',qr:'not_issued',billing:'disabled'});
+    expect(JSON.stringify(body)).not.toMatch(/Fictional private|private-fixture/);
+    expect(mock.role).toHaveBeenCalledTimes(1);
+    expect(mock.rpc).toHaveBeenCalledWith('wpn_private_disclosure_v1',{p_account:account,p_actor:user,p_action:'read'});
+  });
+  it('returns an explicitly empty draft, never a fictional saved record',async()=>{
+    const res=await workspace.GET(get());
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({draft:null,publicationAuthorized:false,regulatoryReadiness:'not_assessed'});
+  });
+  it('does not disclose a partial workspace on failure of either store',async()=>{
+    mock.activation.mockRejectedValueOnce(Error('unavailable'));
+    expect((await workspace.GET(get())).status).toBe(503);
+    expect(mock.rpc).not.toHaveBeenCalled();
+    mock.rpc.mockResolvedValueOnce({data:null,error:{code:'42501'}});
+    const denied=await workspace.GET(get());
+    expect(denied.status).toBe(403);
+    expect(await denied.json()).toEqual({error:'OWNER_AUTHORIZATION_REQUIRED'});
+  });
+  it('denies unauthorized or non-preview workspace access without touching private stores',async()=>{
+    expect((await workspace.GET(get({authorization:'Bearer fictional'}))).status).toBe(403);
+    mock.role.mockResolvedValueOnce(context('aal1'));
+    expect((await workspace.GET(get())).status).toBe(403);
+    mock.role.mockResolvedValueOnce(context('aal2',other));
+    expect((await workspace.GET(get())).status).toBe(403);
+    vi.stubEnv('VERCEL_ENV','production');
+    expect((await workspace.GET(get())).status).toBe(503);
+    expect(mock.activation).not.toHaveBeenCalled();
+    expect(mock.rpc).not.toHaveBeenCalled();
   });
 
 });
