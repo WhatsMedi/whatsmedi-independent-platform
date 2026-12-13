@@ -1,3 +1,4 @@
+import { parseSavedDisclosureReceipt, filterSavedStock, draftReadiness } from './saved-disclosure-view';
 import { SupabasePrivateDisclosureRepository } from './supabase-private-disclosure-repository';
 import { createPrivateDisclosureHandlers } from './private-disclosure-http';
 import { PrivateDisclosureRepository } from './private-disclosure-repository';
@@ -185,6 +186,14 @@ describe('private disclosure repository transaction contract',()=>{
       const first=await repo.save(auth,input,now);
       expect(first).toMatchObject({version:1,replayed:false,publicationAuthorized:false});
       expect(await repo.latest(auth)).toMatchObject({id:first.id,stock:[{medicine:'Fictional A',availability:'in_stock'}],observedAt:input.observedAt});
+      const readback=parseSavedDisclosureReceipt(await repo.latest(auth));
+      expect(readback).toMatchObject({id:first.id,version:1,publicationAuthorized:false,disclosure:input.profile});
+      expect(filterSavedStock(readback.stock,'fictional','in_stock')).toEqual([{medicine:'Fictional A',availability:'in_stock'}]);
+      expect(filterSavedStock(readback.stock,'fictional','out_of_stock')).toEqual([]);
+      expect(draftReadiness(readback,now)).toMatchObject({profile:'draft_saved',stock:'draft_saved',licence:'not_verified',pharmacist:'not_verified',website:'not_published',qr:'not_issued',publicationAuthorized:false});
+      expect(draftReadiness(readback,new Date('2026-01-08T10:00:00.000Z')).stock).toBe('review_required');
+      expect(()=>parseSavedDisclosureReceipt({...readback,publicationAuthorized:true})).toThrow('Invalid response');
+      expect(()=>parseSavedDisclosureReceipt({...readback,stock:[{medicine:'Fictional A',availability:'in_stock',patient:'must reject'}]})).toThrow('Invalid stock response');
       expect(await repo.save(auth,input,now)).toMatchObject({id:first.id,replayed:true});
       await expect(repo.save(auth,{...input,expectedVersion:1},now)).rejects.toThrow('COMMAND_CONFLICT');
       await expect(repo.save(auth,{...input,commandKey:secondCommand},now)).rejects.toThrow('STALE_VERSION');
