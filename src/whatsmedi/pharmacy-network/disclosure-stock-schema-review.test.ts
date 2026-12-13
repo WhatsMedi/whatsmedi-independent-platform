@@ -1,3 +1,6 @@
+import { PrivateDisclosureRepository } from './private-disclosure-repository';
+import { authorizeAccountAccess } from '../operations/account-authorization';
+import type { SqlExecutor } from '../health-os/canonical-hyperlocal-repository';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
@@ -77,5 +80,49 @@ describe('CSV to saved private website draft (synthetic database)',()=>{
     expect(()=>prepareStockSnapshot({csv:'Brand,Quantity,Patient name\nFictional A,5,Private',category:'retail',observedAt},now)).toThrow('STOCK_ONLY_COLUMNS_REQUIRED');
     expect(()=>prepareStockSnapshot({csv:'Brand,Quantity\nFictional A,5',category:'retail',observedAt:'2027-01-01T10:00:00.000Z'},now)).toThrow('INVALID_STOCK_OBSERVATION');
     expect(()=>prepareStockSnapshot({csv:'Brand,Quantity\nFictional A,5',category:'hospital_attached',observedAt},now)).toThrow('HOSPITAL_PRICE_LEDGER_REVIEW_REQUIRED');
+  });
+});
+
+
+describe('private disclosure repository transaction contract',()=>{
+  const owner='40000000-0000-4000-8000-000000000001';
+  const outsider='40000000-0000-4000-8000-000000000002';
+  const now=new Date('2026-01-02T10:00:00.000Z');
+  const input={profile:{legalName:'Fictional pharmacy',category:'retail',premisesAddress:'Synthetic premises',district:'Gautam Buddha Nagar',pinCode:'201301',jurisdiction:'IN-UP'},csv:'Brand,Quantity\nFictional A,5',observedAt:'2026-01-01T10:00:00.000Z',commandKey:command,expectedVersion:0};
+  beforeEach(async()=>{
+    await db.exec(`alter table public.whatsmedi_providers add column user_id uuid;
+      update public.whatsmedi_providers set user_id='${owner}';
+      create table public.profiles(user_id uuid primary key,account_id uuid,account_role text);
+      insert into public.profiles values ('${owner}','${account}','owner'),('${outsider}','${otherAccount}','owner');
+      create table public.whatsmedi_provider_activation_profiles(account_id uuid,provider_id uuid,provider_type text,lifecycle_state text,public_listing_enabled boolean,regulated_services_enabled boolean);
+      insert into public.whatsmedi_provider_activation_profiles values ('${account}','${provider}','PHARMACY','pending_review',false,false);`);
+  });
+  async function actor(userId=owner,accountId=account){
+    const client={from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{account_id:accountId,account_role:'owner'},error:null})})})})} as unknown as import('@supabase/supabase-js').SupabaseClient;
+    return authorizeAccountAccess(client,{userId,minimumRole:'owner'});
+  }
+  function repository(){
+    const executor:SqlExecutor={
+      query:async<T>(statement:string,params?:readonly unknown[])=>db.query<T>(statement,[...(params??[])]),
+      transaction:async fn=>db.transaction(async tx=>fn({query:async<T>(statement:string,params?:readonly unknown[])=>tx.query<T>(statement,[...(params??[])])}))
+    };
+    return new PrivateDisclosureRepository(executor);
+  }
+  it('saves, reloads, replays identical commands and rejects changed or stale commands',async()=>{
+    const auth=await actor(),repo=repository();
+    const first=await repo.save(auth,input,now);
+    expect(first).toMatchObject({version:1,replayed:false,publicationAuthorized:false,stock:[{medicine:'Fictional A',availability:'in_stock'}],observedAt:input.observedAt});
+    expect(await repo.latest(auth)).toMatchObject({id:first.id,version:1,publicationAuthorized:false});
+    expect(await repo.save(auth,input,now)).toMatchObject({id:first.id,version:1,replayed:true});
+    await expect(repo.save(auth,{...input,csv:'Brand,Quantity\nFictional A,0'},now)).rejects.toThrow('COMMAND_CONFLICT');
+    await expect(repo.save(auth,{...input,commandKey:secondCommand},now)).rejects.toThrow('STALE_VERSION');
+    expect(await repo.save(auth,{...input,commandKey:secondCommand,expectedVersion:1},now)).toMatchObject({version:2,replayed:false});
+  });
+  it('denies foreign owners, forged authority, and paused providers',async()=>{
+    const repo=repository(),auth=await actor();
+    await expect(repo.latest(await actor(outsider,otherAccount))).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
+    await expect(repo.save({...auth},input,now)).rejects.toThrow('OWNER_AUTHORIZATION_REQUIRED');
+    await db.exec("update public.whatsmedi_provider_activation_profiles set lifecycle_state='paused'");
+    await expect(repo.save(auth,input,now)).rejects.toThrow('OWNED_PHARMACY_REQUIRED');
   });
 });
