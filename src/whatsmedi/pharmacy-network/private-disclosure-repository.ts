@@ -8,7 +8,7 @@ import { prepareStockSnapshot } from './stock-disclosure-draft';
  * migration or HTTP endpoint. Only a trusted server can supply actor and SQL
  * executor. No credential documents, publication or commerce are enabled. */
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-type Input = { profile: unknown; csv: string; observedAt: string; commandKey: string; expectedVersion: number };
+export type DisclosureCommand = { profile: unknown; csv: string; observedAt: string; commandKey: string; expectedVersion: number };
 type Saved = { id: string; version: number; payload_digest: string; disclosure: unknown; stock_rows: unknown; stock_observed_at: string };
 const deny = (code: string): never => { throw new Error(code); };
 
@@ -30,17 +30,22 @@ const project = (row: Saved) => ({
 });
 const fields = "id,version,payload_digest,disclosure,stock_rows,to_char(stock_observed_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') as stock_observed_at";
 
+export function prepareDisclosureCommand(input: DisclosureCommand, now: Date) {
+  if (!input || Object.keys(input).some(k=>!['profile','csv','observedAt','commandKey','expectedVersion'].includes(k))) deny('INVALID_COMMAND');
+  if (typeof input.commandKey !== 'string' || !uuid.test(input.commandKey) || !Number.isSafeInteger(input.expectedVersion) || input.expectedVersion<0 || input.expectedVersion>=2147483647) deny('INVALID_COMMAND');
+  if (typeof input.csv!=='string' || Buffer.byteLength(input.csv,'utf8')>10000000) deny('INVALID_STOCK_FILE');
+  const profile = parsePharmacyDraft(input.profile);
+  const snapshot = prepareStockSnapshot({csv:input.csv,category:profile.category,observedAt:input.observedAt},now);
+  const payload = {profile,stock:snapshot.rows,observedAt:snapshot.observedAt,expectedVersion:input.expectedVersion};
+  const digest = createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  return { profile, snapshot, digest };
+}
+
 export class PrivateDisclosureRepository {
   constructor(private readonly db: SqlExecutor) {}
-  async save(actor: AccountAuthorization, input: Input, now = new Date()) {
+  async save(actor: AccountAuthorization, input: DisclosureCommand, now = new Date()) {
     if (!isAccountAuthorization(actor)) deny('OWNER_AUTHORIZATION_REQUIRED');
-    if (!input || Object.keys(input).some(k=>!['profile','csv','observedAt','commandKey','expectedVersion'].includes(k))) deny('INVALID_COMMAND');
-    if (!uuid.test(input.commandKey) || !Number.isSafeInteger(input.expectedVersion) || input.expectedVersion<0 || input.expectedVersion>=2147483647) deny('INVALID_COMMAND');
-    if (typeof input.csv!=='string' || Buffer.byteLength(input.csv,'utf8')>10000000) deny('INVALID_STOCK_FILE');
-    const profile = parsePharmacyDraft(input.profile);
-    const snapshot = prepareStockSnapshot({csv:input.csv,category:profile.category,observedAt:input.observedAt},now);
-    const payload = {profile,stock:snapshot.rows,observedAt:snapshot.observedAt,expectedVersion:input.expectedVersion};
-    const digest = createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+    const { profile, snapshot, digest } = prepareDisclosureCommand(input, now);
     if (!this.db.transaction) throw new Error('TRANSACTION_REQUIRED');
     return this.db.transaction(async tx => {
       const provider = await ownedProvider(tx,actor);
