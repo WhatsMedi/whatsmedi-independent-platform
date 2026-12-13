@@ -541,6 +541,20 @@ describe('Bridge authority, transactions, durable workers and generic CRM projec
       ).status
     ).toBe(403);
   });
+  it('denies authenticated grant issuance when canonical medication consent is revoked', async () => {
+    const grantsBefore=await f.sql().query<{n:number}>('select count(*)::int n from wm_bridge_grants');
+    await f.sql().query("update whatsmedi_person_authorizations set status='revoked' where actor_id=$1 and purpose='medication_action'",[customer]);
+    try {
+      const response=await grantHandler(new Request('http://localhost/api/upload-grants',{
+        method:'POST',headers:{origin:'http://localhost'},body:JSON.stringify({bindingId:b}),
+      }));
+      expect(response.status).toBe(403);
+      const grantsAfter=await f.sql().query<{n:number}>('select count(*)::int n from wm_bridge_grants');
+      expect(grantsAfter.rows[0].n).toBe(grantsBefore.rows[0].n);
+    } finally {
+      await f.sql().query("update whatsmedi_person_authorizations set status='active' where actor_id=$1 and purpose='medication_action'",[customer]);
+    }
+  });
   it('authenticates signed routing dimensions and rejects tampering or legacy single-account events', async () => {
     const raw = JSON.stringify({
         schemaVersion: 2,
