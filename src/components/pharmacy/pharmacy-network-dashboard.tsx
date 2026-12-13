@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { PrivateStockWorkspace } from './private-stock-workspace';
 import { assessReadiness } from '@/whatsmedi/pharmacy-network/regulatory-readiness';
 import { createWebsitePreview } from '@/whatsmedi/pharmacy-network/website-preview';
 import { prepareSyntheticCounterPoster } from '@/whatsmedi/pharmacy-network/counter-poster';
@@ -8,7 +9,7 @@ export const WPN_DASHBOARD_MODULES = [
   ['Digital identity', 'Existing private provider profile'],
   ['Regulatory readiness', 'Private checklist prototype; regulatory review pending'],
   ['Website & disclosures', 'Draft template only; public hosting pending'],
-  ['Stock integration', 'CSV parser foundation; upload and persistence pending'],
+  ['Stock integration', 'Private CSV workspace; hosted activation and browser acceptance pending'],
   ['QR & Health Point', 'Synthetic destinations only; QR issuance pending'],
   ['Partner & distribution', 'Attribution policy prototype; partner registry pending'],
   ['Subscriptions & revenue', 'Illustrative model; billing disabled'],
@@ -40,11 +41,12 @@ export function PharmacyNetworkDashboard() {
     <header>
       <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">WhatsMedi Pharmacy One™</p>
       <h2 id="wpn-dashboard-title" className="mt-2 text-xl font-semibold">Your pharmacy digital readiness workspace</h2>
-      <p className="mt-2 text-sm text-slate-600">Module status, not actual pharmacy readiness. Regulatory records, stock and subscription data are not connected to this dashboard. Public publishing and billing are unavailable.</p>
+      <p className="mt-2 text-sm text-slate-600">Module status, not actual pharmacy readiness. Credential records are displayed by the existing private workspace. Stock drafts use a restricted synthetic preview API when enabled. Public publishing and billing are unavailable.</p>
     </header>
     <div className="grid gap-3 sm:grid-cols-2">
       {WPN_DASHBOARD_MODULES.map(([title, status]) => <article key={title} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-600">{status}</p></article>)}
     </div>
+    <PrivateStockWorkspace />
     <button type="button" aria-expanded={showDemo} onClick={() => setShowDemo(v => !v)} className="rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-800">{showDemo ? 'Hide fictional example' : 'View fictional readiness example'}</button>
     {example && <div className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
       <p className="text-xs font-semibold text-amber-900">FICTIONAL DATA ONLY — NOT YOUR PHARMACY</p>
