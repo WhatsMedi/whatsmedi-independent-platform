@@ -32,7 +32,7 @@ mkdirSync(path.join(root,'providers'),{recursive:true});
 for(const c of categories){
  const p=packs[c.id]; if(!p) throw new Error('Missing pack '+c.id);
  const [slug,headline,audience,services,daily,journey,boundary,setup,exception,outcome]=p;
- const href='/providers/'+slug, join='/partner/onboarding?providerType='+c.id;
+ const href='/providers/'+slug, join=c.id === 'PHARMACY' ? '/join-pharmacy.html' : '/partner/onboarding?providerType='+c.id;
  const actions=`<div class="pv-actions">${link(join,'Prepare my provider setup','pv-btn')}${link(href+'#resources','Read the operating guide','pv-btn pv-secondary')}</div>`;
  const setupList=`<ol><li>Confirm your role and organisation authority.</li><li>${esc(setup)}</li><li>Configure one service, its location or coverage and operating hours.</li><li>Review the summary and continue to authenticated registration.</li><li>Submit the applicable evidence for independent review.</li><li>Start only the services explicitly enabled in your workspace.</li></ol>`;
  const model = serviceModels[c.id];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { continuitySignInHref, loginDestination, signupDestination, isProviderLoginDestination } from './login-destination';
+import { PHARMACY_SETUP_PATH, pharmacySetupSignInHref, continuitySignInHref, loginDestination, signupDestination, isProviderLoginDestination } from './login-destination';
 
 describe('login return journeys', () => {
   it.each(['My%20Health', 'My%20Care'])('returns to the requested personal records panel: %s', view => {
@@ -26,6 +26,16 @@ describe('login return journeys', () => {
     expect(signupDestination('/provider/appointments', null)).toContain('role=provider');
     expect(isProviderLoginDestination('/provider/../admin')).toBe(false);
     expect(signupDestination('//evil.test', null)).toBe('/signup');
+  });
+  it('preserves only the exact pharmacy setup hint through sign-in and signup', () => {
+    const url = new URL(pharmacySetupSignInHref(), 'https://example.test');
+    const target = url.searchParams.get('next');
+    expect(target).toBe(PHARMACY_SETUP_PATH);
+    expect(loginDestination(target, null)).toBe(PHARMACY_SETUP_PATH);
+    expect(signupDestination(target, null)).toContain('role=provider');
+    expect(signupDestination(target, null)).toContain(encodeURIComponent(PHARMACY_SETUP_PATH));
+    expect(loginDestination(PHARMACY_SETUP_PATH + '&accountId=spoof', null)).toBe('/whatsmedi-ai?view=Today');
+    expect(loginDestination(PHARMACY_SETUP_PATH, 'a/b')).toBe('/join/a%2Fb');
   });
   it('keeps seeker continuity and invitations during account creation', () => {
     expect(signupDestination('/whatsmedi-ai?view=Today', null)).toBe('/signup?role=seeker&next=%2Fwhatsmedi-ai%3Fview%3DToday');

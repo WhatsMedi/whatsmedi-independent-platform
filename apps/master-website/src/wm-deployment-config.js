@@ -11,6 +11,7 @@
 
   const config = Object.freeze({
     version: 1,
+    pharmacyJoinEnabled: false,
     wacrmOrigin: null,
     allowedWacrmOrigins: Object.freeze([]),
   });

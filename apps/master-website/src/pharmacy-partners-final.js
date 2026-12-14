@@ -7,7 +7,7 @@
     var a=e.target.closest('a');if(!a)return;
     var href=a.getAttribute('href')||'',txt=(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60);
     var group='pharmacy_partner_navigation';
-    if(href.indexOf('partner/onboarding')>-1)group='join_network';
+    if(href.indexOf('join-pharmacy.html')>-1||href.indexOf('partner/onboarding')>-1)group='join_network';
     else if(href.indexOf('local-presence')>-1)group='local_presence';
     else if(href.indexOf('pharmacy-ai')>-1)group='pharmacy_ai';
     else if(href.indexOf('pricing')>-1||href==='#plans')group='pricing';

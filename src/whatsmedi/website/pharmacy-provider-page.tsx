@@ -1,37 +1,98 @@
 import Link from "next/link";
 import { PreviewNotice, PublicPage } from "@/whatsmedi/website/public-site";
-import { buildWhatsAppHandoff } from "@/whatsmedi/messaging/whatsapp-handoff";
-import { FOUNDING_PROVIDER_OFFER, UNIVERSAL_PROVIDER_TRIAL } from "@/whatsmedi/provider-experience/founding-offer";
-import { PHARMACY_CAPABILITIES, type PharmacyCapabilityStatus } from "@/whatsmedi/pharmacy/workflow-contract";
 
-const badge = (status: PharmacyCapabilityStatus) => <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-600">{status}</span>;
-const supportHref = buildWhatsAppHandoff("general", "Hello WhatsMedi, I need Pharmacy support.");
-const menu = (label: string, items: readonly [string, string][]) => <details className="group relative"><summary className="cursor-pointer list-none rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 outline-none hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-500 [&::-webkit-details-marker]:hidden">{label} <span aria-hidden="true">⌄</span></summary><div className="absolute left-0 top-full z-20 mt-2 grid min-w-[280px] gap-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl" role="menu" aria-label={label + " menu"}>{items.map(([title, href]) => <Link key={title} href={href} role="menuitem" className="rounded-xl px-3 py-2 text-sm hover:bg-teal-50 focus-visible:ring-2 focus-visible:ring-teal-500">{title}</Link>)}</div></details>;
-const seekerActions = [["Request Medicines", "/pharmacy/request", "Start a secure medicine or prescription request."], ["Find Pharmacy", "/pharmacy/marketplace", "See only verified availability when it exists."], ["Refill", "/pharmacy/refill", "Request a fresh pharmacist review for a previous need."], ["Track Request", "/pharmacy/track", "Read the current canonical request state."]] as const;
-
+export const PHARMACY_NETWORK_JOURNEY = [
+  ["Get Digital", "Your own digital presence and independent brand."],
+  ["Get Verified", "Licence and pharmacist details for independent review."],
+  ["Get Compliance Ready", "Regulatory disclosures, stock updates and readiness reminders."],
+  ["Get Connected", "Keep your existing billing and stock software."],
+  ["Get Listed", "A directory profile after approval."],
+  ["Get Discovered", "Information-led local visibility, subject to review."],
+  ["Get Engaged", "Consent-based business communication and feedback."],
+  ["Get Automated", "Administrative reminders and workflow assistance."],
+  ["Get Intelligent", "AI-assisted administrative insights with human review."],
+  ["Retain & Grow", "Measure digital engagement and improve your business presence."],
+] as const;
+export const PHARMACY_NETWORK_OFFERINGS = [
+  ["Digital presence", "Individual website, digital identity, public URL and counter QR."],
+  ["Regulatory readiness", "Licence and pharmacist disclosures, weekly stock updates, applicable hospital price disclosures and readiness dashboard."],
+  ["Software integration", "CSV/Excel stock import and future approved ERP synchronization."],
+  ["Customer engagement", "Consent-based communication, feedback and reputation support."],
+  ["AI & automation", "Document extraction, administrative reminders and business insights."],
+  ["Growth & analytics", "Website and QR engagement, local visibility and Value Ledger."],
+  ["Ecosystem connectivity", "Existing provider workspace, approved partner programme and optional seeker connection."],
+] as const;
+export const PHARMACY_NETWORK_ENTRY = {
+  interest: "/join-pharmacy", signIn: "/login", trust: "/trust",
+} as const;
 export const PHARMACY_PROVIDER_FAQS = [
   ["Will WhatsMedi change my pharmacy name?", "No. Your pharmacy keeps its independent identity and brand."],
   ["Will WhatsMedi own my customers?", "No. The customer–pharmacy relationship remains visible and accountable to the pharmacy."],
   ["Do I have to replace my billing or pharmacy-management system?", "No. WhatsMedi is a digital layer and any integration remains subject to technical and commercial approval."],
-  ["Can I begin before every advanced integration is connected?", "A provider can complete governed onboarding first. Activation, public listing and regulated services remain unavailable until their separate verification and release gates pass."],
-  ["Do prescription medicines transact inside WhatsApp?", "No. WhatsApp is only an approved communication channel when configured. Sensitive request, review, approval and payment steps require secure governed workflows where applicable."],
+  ["Is this a government compliance certificate?", "No. The tools aim to support regulatory readiness; the pharmacy remains responsible for compliance. Applicable requirements and hosting acceptance must be confirmed."],
+  ["Can I begin before every advanced integration is connected?", "Register interest first. Activation and public listing remain unavailable until their separate verification and release gates pass."],
+  ["Does WhatsMedi sell or deliver medicines?", "No. This technology-only network does not offer medicine ordering, prescription fulfilment, quotation, medicine payments or delivery."],
+  ["What will be free?", "The planned introductory offering includes essential website disclosures, a digital identity, basic QR and manual stock updates. Final terms and availability are subject to approval."],
+] as const;
+const plans = [
+  ["Planned free essentials", ["Individual pharmacy website", "Essential disclosure fields", "Digital identity and basic QR", "Manual stock updates", "Basic readiness dashboard"]],
+  ["Optional premium technology services", ["Managed disclosure assistance", "Approved ERP synchronization", "Advanced analytics and administrative automation", "Website customization and digital marketing support"]],
 ] as const;
 
 export function PharmacyProviderPage() {
-  return <PublicPage eyebrow="WhatsMedi Pharmacy™" title="Healthcare on WhatsApp." summary="One simple healthcare interface to understand what you need, find the right next step and act — starting with WhatsMedi Pharmacy™.">
-    <div className="-mx-5 -mt-10 mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-slate-200 bg-white px-5 py-3 text-xs font-semibold text-slate-600 sm:-mx-8 sm:px-8" aria-label="Pharmacy utility bar"><span>Healthcare on WhatsApp.</span><a href={supportHref} target="_blank" rel="noreferrer" className="text-teal-700 hover:underline">WhatsApp Support · +91 70 60 112 112</a></div>
-    <header className="mb-8 flex flex-wrap items-center justify-between gap-4" aria-label="Pharmacy navigation"><Link href="/" className="text-xl font-bold tracking-tight text-slate-950">WhatsMedi<span className="text-teal-600">™</span></Link><nav className="flex flex-wrap items-center gap-1" aria-label="Pharmacy sections">{menu("For You", [["WhatsMedi Saathi™", "/seekers"], ["Refill Medicines", "/pharmacy/refill"], ["Health Check", "/whatsmedi-ai"], ["Family Health", "/seekers/family-health"]])}{menu("Pharmacy", [["My Pharmacy", "/pharmacy/my-pharmacy"], ["Marketplace", "/pharmacy/marketplace"], ["Track Order", "/pharmacy/track"], ["Reorder", "/pharmacy/reorder"]])}{menu("For Pharmacies", [["Partner Overview", "/providers/pharmacies"], ["Join Network", "/early-access/provider_organization"], ["Partner Sign In", "/login"], ["Provider workspace", "/provider"]])}<a href={supportHref} target="_blank" rel="noreferrer" className="rounded-lg px-3 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50">Support</a><span className="hidden rounded-lg px-3 py-2 text-sm text-slate-500 sm:inline">English · हिन्दी</span></nav></header>
-    <section className="rounded-3xl bg-[#effaf7] px-6 py-14 text-center shadow-sm sm:px-12" aria-labelledby="pharmacy-hero-heading"><p className="text-sm font-semibold tracking-wide text-teal-700">WhatsMedi Pharmacy™</p><h2 id="pharmacy-hero-heading" className="mx-auto mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-6xl">Your medicines. Your pharmacy. Your next safe step.</h2><p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">Request, review and follow up through a governed journey. Pharmacists remain responsible for regulated decisions; no inventory, payment or delivery status is fabricated.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/pharmacy/request" className="rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-slate-950">Request Medicines</Link><Link href="/pharmacy/marketplace" className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800">Find a Pharmacy</Link><Link href="/early-access/provider_organization" className="rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white">Join Pharmacy Network</Link><Link href="/pharmacy/marketplace" className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800">Explore Marketplace</Link></div></section>
-    <section className="mt-12" aria-labelledby="need-heading"><h2 id="need-heading" className="text-2xl font-semibold">What do you need?</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{seekerActions.map(([title, href, body]) => <Link key={title} href={href} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p><span className="mt-4 inline-block text-sm font-semibold text-teal-700">Continue →</span></Link>)}</div></section>
-    <section className="mt-12 grid gap-5 lg:grid-cols-2" aria-labelledby="relationship-heading"><article className="rounded-2xl border border-slate-200 bg-white p-6"><p className="text-sm font-semibold text-teal-700">Your Pharmacy</p><h2 id="relationship-heading" className="mt-2 text-2xl font-semibold">Discover → Trust → Save → Return → Refill → Repeat</h2><p className="mt-3 text-sm leading-6 text-slate-600">A preferred Pharmacy appears only after a real authenticated relationship exists.</p><div className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">You haven&apos;t connected a Pharmacy yet. <span className="font-semibold text-slate-900">Find a Pharmacy</span> or start a request.</div><div className="mt-4 flex flex-wrap gap-3"><Link href="/pharmacy/marketplace" className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">Find Pharmacy</Link><Link href="/pharmacy/request" className="rounded-lg bg-slate-950 px-3 py-2 text-sm font-semibold text-white">Request Medicines</Link></div></article><article className="rounded-2xl border border-slate-200 bg-slate-50 p-6"><p className="text-sm font-semibold text-teal-700">How it works</p><h2 className="mt-2 text-2xl font-semibold">A clear, pharmacist-accountable journey.</h2><ol className="mt-5 grid gap-3 text-sm text-slate-600 sm:grid-cols-2">{["Request", "Secure Rx/List", "Pharmacist Review", "Quote", "Customer Approval", "COD / verified payment", "Fulfilment & delivery", "Completion & refill"].map((step, i) => <li key={step}><span className="mr-2 font-semibold text-teal-700">{String(i + 1).padStart(2, "0")}</span>{step}</li>)}</ol></article></section>
-    <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6" aria-labelledby="partner-heading"><p className="text-sm font-semibold text-teal-700">For Pharmacy Owners</p><h2 id="partner-heading" className="mt-2 text-3xl font-semibold">Your Pharmacy. Your Brand. Your Customers. Your Growth.</h2><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{["Get Found", "Get Customers", "Run the Business", "Keep Customers", "Grow Smarter"].map((item) => <div key={item} className="rounded-xl bg-slate-50 p-4 text-sm font-semibold">{item}</div>)}</div><p className="mt-4 text-sm leading-6 text-slate-600">Join the governed onboarding path. Verification, membership and activation are required before Pharmacy workspace access.</p><Link href="/early-access/provider_organization" className="mt-5 inline-flex rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white">Join Pharmacy Network</Link></section>
-    <section className="mt-12" aria-labelledby="os-heading"><p className="text-sm font-semibold text-teal-700">Pharmacy OS™</p><h2 id="os-heading" className="mt-2 text-2xl font-semibold">One accountable provider surface.</h2><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Dashboard", "Requests / Orders", "Prescriptions", "Quotes", "Customers / CRM", "Refills", "Fulfilment", "Exceptions", "Delivery", "Payments", "Settlements", "Analytics", "QR", "Profile", "Support", "Pharmacy AI™"].map((item) => <div key={item} className="rounded-xl border border-slate-200 p-4 text-sm"><p className="font-semibold">{item}</p><p className="mt-1 text-xs leading-5 text-slate-500">Available only through the authorised provider workspace where connected.</p></div>)}</div></section>
-    <section className="mt-12 grid gap-5 md:grid-cols-2" aria-label="Pharmacy capabilities">{PHARMACY_CAPABILITIES.map(([title, body, status]) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-xl font-semibold">{title}</h2>{badge(status)}</div><p className="mt-3 text-sm leading-6 text-slate-600">{body}</p></article>)}</section>
-    <section className="mt-12 rounded-2xl bg-slate-950 p-6 text-white"><p className="text-sm font-semibold text-teal-300">Trust & safety</p><h2 className="mt-2 text-2xl font-semibold">Human accountability at every step.</h2><p className="mt-3 max-w-3xl text-sm leading-6 text-slate-300">Verified roles, secure prescription handling, purpose-specific consent, tenant isolation, audit trails and truthful status are required. AI assists and orchestrates; pharmacists remain responsible for regulated decisions.</p><div className="mt-5 flex flex-wrap gap-3"><Link href="/trust" className="rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold text-white">Trust & privacy</Link><Link href="/pharmacy/request" className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-950">Start a governed request</Link></div></section>
-    <section className="mt-12 rounded-2xl border border-teal-200 bg-teal-50 p-6"><p className="text-xs font-semibold uppercase tracking-wide text-teal-800">Value Ledger™</p><h2 className="mt-2 text-2xl font-semibold">Provider value from persisted events.</h2><p className="mt-3 text-sm leading-6 text-slate-700">Requests, quotes, accepted transactions, repeat customers, refills and follow-ups are reported only from governed records; no public ROI is fabricated.</p></section>
-    <section className="mt-12 rounded-2xl border border-slate-200 p-6" aria-label="Pharmacy partner questions"><p className="text-sm font-semibold text-teal-700">Questions pharmacy owners ask</p><h2 className="mt-2 text-2xl font-semibold">Clear answers before you begin.</h2><dl className="mt-5 grid gap-4 md:grid-cols-2">{PHARMACY_PROVIDER_FAQS.map(([question, answer]) => <div key={question} className="rounded-xl bg-slate-50 p-4"><dt className="font-semibold text-slate-900">{question}</dt><dd className="mt-2 text-sm leading-6 text-slate-600">{answer}</dd></div>)}</dl></section>
-    <div className="mt-8 flex flex-wrap gap-4"><a href={buildWhatsAppHandoff("provider", "Hello WhatsMedi, I would like to start pharmacy provider onboarding.")} target="_blank" rel="noreferrer" className="rounded-xl bg-[#25D366] px-4 py-2 text-sm font-semibold text-slate-950">Start pharmacy onboarding on WhatsApp</a><Link href="/login" className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800">Partner Sign In</Link></div>
-    <section className="mt-8 rounded-2xl border border-teal-200 bg-teal-50 p-6"><p className="text-xs font-semibold uppercase tracking-wide text-teal-800">{UNIVERSAL_PROVIDER_TRIAL.name}</p><h2 className="mt-2 text-xl font-semibold">{FOUNDING_PROVIDER_OFFER.discountPercent}% off the first year, subject to pharmacy verification</h2><p className="mt-2 text-sm leading-6 text-slate-700">The Digital Space trial starts only after server-authorized activation. Pharmacy eligibility and regulated release gates remain separate.</p></section>
-    <PreviewNotice />
-  </PublicPage>;
+  return (
+    <PublicPage eyebrow="WhatsMedi Pharmacy Network™" title="Every Pharmacy. Digitally Connected."
+      summary="A technology-only digital enablement network for independently licensed pharmacies. Initial rollout: Uttar Pradesh.">
+      <section className="rounded-3xl bg-[#0c2723] px-6 py-10 text-white sm:px-12" aria-labelledby="pharmacy-hero-heading">
+        <p className="text-sm font-semibold tracking-wide text-[#80ddaa]">FOR PHARMACIES · INITIAL UP PROGRAMME</p>
+        <h2 id="pharmacy-hero-heading" className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">Get Digital. Get Compliance Ready. Connect. Grow.</h2>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-slate-200">Your Pharmacy. Your Brand. Your Customers. Our Technology.</p>
+        <p className="mt-3 text-sm text-slate-200">Planned free-first digital readiness offering. Registration of interest is not activation or a compliance guarantee.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href={PHARMACY_NETWORK_ENTRY.interest} className="rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-slate-950">Register Interest — Free</Link>
+          <Link href={PHARMACY_NETWORK_ENTRY.signIn} className="rounded-xl border border-white/40 px-5 py-3 text-sm font-semibold text-white">Partner Sign In</Link>
+        </div>
+        <ol className="mt-8 grid gap-x-8 sm:grid-cols-2">
+          {PHARMACY_NETWORK_JOURNEY.map(([title, description], i) => (
+            <li key={title} className="flex gap-3 border-t border-white/15 py-4">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#185344] font-semibold text-[#aae7ca]">{i + 1}</span>
+              <div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm text-slate-200">{description}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="mt-12" aria-labelledby="offer-heading">
+        <p className="text-sm font-semibold text-teal-700">Proposed pharmacy technology capabilities</p>
+        <h2 id="offer-heading" className="mt-2 text-3xl font-semibold">One digital layer for your pharmacy.</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PHARMACY_NETWORK_OFFERINGS.map(([title, description]) => (
+            <article key={title} className="rounded-2xl border border-slate-200 p-5">
+              <h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="mt-12 grid gap-5 md:grid-cols-2" aria-label="Proposed technology plans">
+        {plans.map(([title, items]) => (
+          <article key={title} className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+            <h2 className="text-xl font-semibold">{title}</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-700">{items.map(item => <li key={item}>{item}</li>)}</ul>
+            <p className="mt-4 text-xs text-slate-600">Availability and final terms subject to approval. No medicine-sale charges.</p>
+          </article>
+        ))}
+      </section>
+      <section className="mt-12 rounded-2xl bg-slate-950 p-6 text-white">
+        <h2 className="text-xl font-semibold">Technology provider, not a pharmacy.</h2>
+        <p className="mt-3 text-sm leading-6 text-slate-300">WhatsMedi does not own pharmacy stock, sell medicines, dispense, take medicine orders, collect medicine payments or arrange fulfilment through this network. Pharmacy owners remain responsible for lawful operation. No government endorsement or inspection clearance is implied.</p>
+        <Link href={PHARMACY_NETWORK_ENTRY.trust} className="mt-4 inline-block text-sm font-semibold text-teal-300">Trust & privacy</Link>
+      </section>
+      <section className="mt-12" aria-label="Pharmacy partner questions">
+        <h2 className="text-2xl font-semibold">Clear answers before you begin.</h2>
+        <dl className="mt-5 grid gap-4 md:grid-cols-2">{PHARMACY_PROVIDER_FAQS.map(([question, answer]) => (
+          <div key={question} className="rounded-xl bg-slate-50 p-4"><dt className="font-semibold">{question}</dt><dd className="mt-2 text-sm leading-6 text-slate-600">{answer}</dd></div>
+        ))}</dl>
+      </section>
+      <PreviewNotice />
+    </PublicPage>
+  );
 }
