@@ -6,6 +6,7 @@ import { providerActivationStatus, uploadCredentialDocument } from '@/whatsmedi/
 import { wpnPreviewCredentialStorage } from '@/whatsmedi/operations/provider-credential-storage';
 import { projectPharmacyCredentials } from '@/whatsmedi/pharmacy-network/credential-readback';
 import { boundedBody } from '@/whatsmedi/pharmacy/request-body';
+import { validateFile } from '@/whatsmedi/pharmacy/programme';
 
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -32,6 +33,7 @@ function failure(e:unknown){
   if(e instanceof UnauthorizedError)return reply(401,{error:'SIGN_IN_REQUIRED'});
   if(e instanceof ForbiddenError||(e as {code?:string})?.code==='42501')return reply(403,{error:'OWNER_AUTHORIZATION_REQUIRED'});
   const code=(e as {code?:string})?.code;
+  if(code==='23505')return reply(409,{error:'CREDENTIAL_REVIEW_CONFLICT'});
   if(code==='413')return reply(413,{error:'FILE_TOO_LARGE'});
   if(code==='22023'||code==='22P02'||e instanceof SyntaxError||e instanceof TypeError)return reply(400,{error:'INVALID_CREDENTIAL'});
   return reply(503,{error:'CREDENTIAL_STORAGE_UNAVAILABLE'});
@@ -59,8 +61,11 @@ export async function POST(request:Request){
     if((type!=='drug_licence'&&type!=='pharmacist_registration')||!(file instanceof File)||file.size<4||file.size>5*1024*1024||
       !['application/pdf','image/png','image/jpeg'].includes(file.type))return reply(400,{error:'INVALID_CREDENTIAL'});
     const bytes=new Uint8Array(await file.arrayBuffer());
+    validateFile(bytes,file.type);
     const document=await uploadCredentialDocument(db,actor,type,bytes,file.type,wpnPreviewCredentialStorage());
-    if(!document||typeof document!=='object')return reply(503,{error:'UPLOAD_RECEIPT_UNAVAILABLE'});
+    if(!document||typeof document!=='object'||typeof document.documentId!=='string'||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(document.documentId)||
+      document.status!=='pending_review')return reply(503,{error:'UPLOAD_RECEIPT_UNAVAILABLE'});
     return reply(201,{submissionRecorded:true,publicationAuthorized:false});
   }catch(e){return failure(e);}
 }
