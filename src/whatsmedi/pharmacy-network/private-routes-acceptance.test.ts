@@ -179,4 +179,32 @@ describe('mounted WPN private route acceptance — mocked transport only',()=>{
     expect(mock.rpc).not.toHaveBeenCalled();
   });
 
+  it('accepts only valid fictional multipart bytes and a confirmed canonical upload receipt',async()=>{
+    const storage={upload:vi.fn(),download:vi.fn(),remove:vi.fn()};
+    mock.storage.mockReturnValue(storage);
+    const request=(bytes:string,fictional='yes',extra=false)=>{
+      const form=new FormData();
+      form.set('credentialType','drug_licence');
+      form.set('fictional',fictional);
+      form.set('file',new Blob([bytes],{type:'application/pdf'}),'fixture.pdf');
+      if(extra)form.set('accountId',other);
+      return new Request(origin+'/api/pharmacy/private-credentials',{method:'POST',headers:{origin},body:form});
+    };
+    expect((await credentials.POST(request('not a PDF'))).status).toBe(400);
+    expect((await credentials.POST(request('%PDF-1.7','no'))).status).toBe(400);
+    expect((await credentials.POST(request('%PDF-1.7','yes',true))).status).toBe(400);
+    expect(mock.upload).not.toHaveBeenCalled();
+    mock.upload.mockResolvedValueOnce({});
+    expect((await credentials.POST(request('%PDF-1.7'))).status).toBe(503);
+    mock.upload.mockResolvedValueOnce({documentId:'30000000-0000-4000-8000-000000000001',status:'pending_review',storageKey:'private-fixture'});
+    const result=await credentials.POST(request('%PDF-1.7'));
+    expect(result.status).toBe(201);
+    expect(await result.json()).toEqual({submissionRecorded:true,publicationAuthorized:false});
+    mock.upload.mockRejectedValueOnce(Object.assign(Error('duplicate'),{code:'23505'}));
+    expect((await credentials.POST(request('%PDF-1.7'))).status).toBe(409);
+    mock.rate.mockResolvedValueOnce({success:false});
+    expect((await credentials.POST(request('%PDF-1.7'))).status).toBe(429);
+    expect(mock.upload).toHaveBeenCalledTimes(3);
+  });
+
 });
