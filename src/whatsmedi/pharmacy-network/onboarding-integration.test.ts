@@ -66,7 +66,7 @@ describe('WPN controlled onboarding integration (isolated fixture, not browser E
       expect(status.documents).toHaveLength(2);
       expect(status.documents.every(d=>d.status==='approved')).toBe(true);
       const readback = projectPharmacyCredentials(status);
-      expect(readback.credentials).toHaveLength(2);
+      expect(readback.credentials).toEqual([{type:'drug_licence',status:'approved'},{type:'pharmacist_registration',status:'approved'}]);
       expect(readback.publicationAuthorized).toBe(false);
       expect(readback.regulatoryReadiness).toBe('not_assessed');
       const profile = {...profileFromActivation(status),accountId:actor.accountId};
