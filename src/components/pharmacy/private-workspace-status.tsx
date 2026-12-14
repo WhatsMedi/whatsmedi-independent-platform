@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 type View={checkedAt:string;draft:null|{version:number;stockRows:number;observedAt:string;stockStatus:'draft_saved'|'review_required'};credentials:{credentials:{type:'drug_licence'|'pharmacist_registration';status:string}[]}};
 const types=['drug_licence','pharmacist_registration'] as const;
-const states=['not_submitted','pending_review','verified','rejected','unknown'];
+const states=['not_submitted','pending_review','approved','rejected','correction_requested','expired','unknown'];
 function object(v:unknown):Record<string,unknown>{
   if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid private workspace response');
   return v as Record<string,unknown>;
