@@ -15,7 +15,7 @@ export function projectPharmacyCredentials(status: Record<string, unknown>): Pha
   if (status.provider_type !== 'PHARMACY' || status.public_listing_enabled !== false || status.regulated_services_enabled !== false)
     throw new Error('CONTROLLED_PHARMACY_REQUIRED');
   const records = status.credentials;
-  const credentials = credentialTypes.map(type => {
+  const credentials = credentialTypes.map((type): PharmacyCredentialReadback['credentials'][number] => {
     if (!Array.isArray(records)) return { type, status: 'unknown' as const };
     const matches = records.filter(row => row && typeof row === 'object' && row.credential_type === type);
     if (matches.length === 0) return { type, status: 'not_submitted' as const };
