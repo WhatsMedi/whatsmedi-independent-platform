@@ -47,7 +47,7 @@ export async function providerActivationStatus(db: SupabaseClient, actor: Operat
   if (provider.error || !provider.data) throw new OperationalError('Owned provider required', '42501');
   const profile = await db.from('whatsmedi_provider_activation_profiles').select('provider_id,provider_type,private_presence_path,lifecycle_state,verification_status,public_listing_enabled,regulated_services_enabled').eq('account_id', actor.accountId).eq('provider_id', provider.data.id).single();
   if (profile.error || !profile.data) throw new OperationalError('Activation profile required', '42501');
-  const credentials = await db.from('whatsmedi_provider_credentials').select('credential_type,status,submitted_at,verified_at').eq('account_id', actor.accountId).eq('provider_id', profile.data.provider_id);
+  const credentials = await db.from('whatsmedi_provider_credentials').select('credential_type,status,review_status,submitted_at,verified_at').eq('account_id', actor.accountId).eq('provider_id', profile.data.provider_id);
   if (credentials.error) throw new OperationalError(credentials.error.message, credentials.error.code ?? '22000');
   const documents = await db.from('whatsmedi_provider_credential_documents').select('id,credential_type,status,submitted_at,reviewed_at,reviewer_reason').eq('account_id', actor.accountId).eq('provider_id', profile.data.provider_id);
   if (documents.error) throw new OperationalError(documents.error.message, documents.error.code ?? '22000');
