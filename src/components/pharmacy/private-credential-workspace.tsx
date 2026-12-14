@@ -5,7 +5,7 @@ import type { PharmacyCredentialReadback } from '@/whatsmedi/pharmacy-network/cr
 const endpoint='/api/pharmacy/private-credentials';
 const types=['drug_licence','pharmacist_registration'] as const;
 const labels={drug_licence:'Drug licence / औषधि लाइसेंस',pharmacist_registration:'Pharmacist registration / फार्मासिस्ट पंजीकरण'};
-const states=['not_submitted','pending_review','verified','rejected','unknown'];
+const states=['not_submitted','pending_review','approved','rejected','correction_requested','expired','unknown'];
 function parse(value:unknown):PharmacyCredentialReadback {
   if(!value||typeof value!=='object')throw Error('Invalid response');
   const r=value as {publicationAuthorized?:unknown;credentials?:PharmacyCredentialReadback};
