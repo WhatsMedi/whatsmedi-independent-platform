@@ -1,3 +1,11 @@
+# WhatsMedi™ — Canonical engineering workspace
+
+**Start here: [Single canonical engineering register](docs/consolidation/CANONICAL.md).** All active founder/assistant work enters this repository. Vendor code is excluded. Current state: consolidation and release verification in progress, not production acceptance.
+
+---
+
+## Upstream template documentation (preserved for attribution and technical reference)
+
 # wacrm — CRM Template for WhatsApp
 
 > Self-hostable CRM template for WhatsApp® — shared inbox, contacts,
