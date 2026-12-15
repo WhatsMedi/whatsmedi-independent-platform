@@ -1,5 +1,6 @@
 "use client"
 
+import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/hooks/use-auth'
@@ -40,7 +41,7 @@ type RangeDays = 7 | 30 | 90
 
 export default function DashboardPage() {
   const t = useTranslations('Dashboard.page')
-  const { defaultCurrency } = useAuth()
+  const { defaultCurrency, canEditSettings } = useAuth()
   const [metrics, setMetrics] = useState<MetricsBundle | null>(null)
   const [metricsLoading, setMetricsLoading] = useState(true)
 
@@ -130,6 +131,15 @@ export default function DashboardPage() {
           {t('description')}
         </p>
       </div>
+
+      {canEditSettings && (
+        <Link
+          href="/dashboard/seeker-growth"
+          className="inline-flex rounded-md border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
+        >
+          Seeker growth · 1 crore target
+        </Link>
+      )}
 
       {/* Metric cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
