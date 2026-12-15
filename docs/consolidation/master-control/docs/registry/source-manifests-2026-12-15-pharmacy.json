@@ -1,0 +1,2344 @@
+{
+  "scope": "Founder/assistant project candidates only; provenance pending; metadata only.",
+  "counts": {
+    "deployments": 15,
+    "complete": 15,
+    "entries": 527,
+    "uniqueBlobs": 98
+  },
+  "records": [
+    {
+      "id": "dpl_FN94gfSk2qUid75HaW6virUrvtbJ",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-eni08r0ue-drsmhealth-2137.vercel.app",
+      "created": "2026-12-15T12:29:05.327Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 56,
+        "returnedFiles": 56,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand-nano-v21.css",
+          "uid": "b040da1232d85ffc119fae23f7689f95b84e2f33"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "23600e0fba62cb90148870718c7a4f7bbfe91261"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "e93156616b463d1fc993df39c3ef314824ae1394"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "a81f5380706bffba9e5ff9b790a4e11625375bd4"
+        },
+        {
+          "path": "src/merged-website-v21.css",
+          "uid": "a00a6f4d6942deee556fffe44d6ffcbfc0e2b051"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "dafc58e403196140b6a98f28f676f65553a8dfdf"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-network.html",
+          "uid": "473b707fce442c2646d1d96015296d2798699440"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "117423d8951bde5f17c86c703f72894973e3b7cd"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "13f69ef4a2040af9b12d8f977e60f826f4fc4b79"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "0a08934c78d053d0c311be5d42a487e988a0f5e3"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "8b16eea7414279f46d09105319d89ff27a926535"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "0facb013190d24400c087ad301d0d2cabdc55713"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "eea3d24f664f8c14b2720d4517d58edc92f3ff0e"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "5ee355e8b6f008f3b716d8f2ce6f9d9585824dcf"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_HmYFezsMK9wNg8TVb1VE6CjFfdvD",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-172ico03x-drsmhealth-2137.vercel.app",
+      "created": "2026-12-15T12:27:58.123Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 56,
+        "returnedFiles": 56,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/src/brand-nano-v21.css",
+          "uid": "b040da1232d85ffc119fae23f7689f95b84e2f33"
+        },
+        {
+          "path": "src/src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/src/contact.html",
+          "uid": "23600e0fba62cb90148870718c7a4f7bbfe91261"
+        },
+        {
+          "path": "src/src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/src/index.html",
+          "uid": "e93156616b463d1fc993df39c3ef314824ae1394"
+        },
+        {
+          "path": "src/src/join-pharmacy.html",
+          "uid": "a81f5380706bffba9e5ff9b790a4e11625375bd4"
+        },
+        {
+          "path": "src/src/merged-website-v21.css",
+          "uid": "a00a6f4d6942deee556fffe44d6ffcbfc0e2b051"
+        },
+        {
+          "path": "src/src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/src/pharmacy-brand-v13.css",
+          "uid": "dafc58e403196140b6a98f28f676f65553a8dfdf"
+        },
+        {
+          "path": "src/src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/src/pharmacy-network.html",
+          "uid": "473b707fce442c2646d1d96015296d2798699440"
+        },
+        {
+          "path": "src/src/pharmacy-one.html",
+          "uid": "117423d8951bde5f17c86c703f72894973e3b7cd"
+        },
+        {
+          "path": "src/src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/src/pricing.html",
+          "uid": "13f69ef4a2040af9b12d8f977e60f826f4fc4b79"
+        },
+        {
+          "path": "src/src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/src/readiness-check.html",
+          "uid": "0a08934c78d053d0c311be5d42a487e988a0f5e3"
+        },
+        {
+          "path": "src/src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/src/sitemap.html",
+          "uid": "8b16eea7414279f46d09105319d89ff27a926535"
+        },
+        {
+          "path": "src/src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/src/vercel.json",
+          "uid": "0facb013190d24400c087ad301d0d2cabdc55713"
+        },
+        {
+          "path": "src/src/website-demo.html",
+          "uid": "eea3d24f664f8c14b2720d4517d58edc92f3ff0e"
+        },
+        {
+          "path": "src/src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/src/wpn-public-tools.js",
+          "uid": "5ee355e8b6f008f3b716d8f2ce6f9d9585824dcf"
+        },
+        {
+          "path": "src/src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_Beq8Tyd64nbdPQjoKJe5e9FM4cai",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-roj0qzp3l-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T14:39:51.487Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 6,
+        "returnedFiles": 6,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "61cb2600b859aa28df429e5e56f53c2b1e5b357f"
+        },
+        {
+          "path": "src/site.css",
+          "uid": "fe0f0208f6620f11bbde16e1488a3b81f9ba33f2"
+        },
+        {
+          "path": "src/site.js",
+          "uid": "1c17a3483c0bef97f6b788c5dfb16e3545e98d28"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "6f4e1492ee5787d3fff42d80c1fdb776aae37119"
+        },
+        {
+          "path": "src/workspace.html",
+          "uid": "c23dbfd79e69f9b239a814246ec7e225ee9f6bcd"
+        },
+        {
+          "path": "src/workspace.js",
+          "uid": "83e4af0c1d1ada4b64f309b657325dc09f41b903"
+        }
+      ]
+    },
+    {
+      "id": "dpl_G74hA4RSoxruzqHdPd4ko9AWeW3a",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-cdftfgf8d-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T14:34:40.978Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 4,
+        "returnedFiles": 4,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "f127af1a5105c4a72d67ad853ffa4f7969ecc885"
+        },
+        {
+          "path": "src/site.css",
+          "uid": "fe0f0208f6620f11bbde16e1488a3b81f9ba33f2"
+        },
+        {
+          "path": "src/site.js",
+          "uid": "1c17a3483c0bef97f6b788c5dfb16e3545e98d28"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "d6f9610aa04b51391c197647888e22c54c7a0186"
+        }
+      ]
+    },
+    {
+      "id": "dpl_DGFvkUvzWPekGz9W8UFFRcsmSAtF",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-rgctacv9b-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T14:02:46.877Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 5,
+        "returnedFiles": 5,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "dba379218be3f1daa802cb6b96ef697657e8826f"
+        },
+        {
+          "path": "src/site.css",
+          "uid": "25177906666f1a7c8f869115040df341119b7c7c"
+        },
+        {
+          "path": "src/site.js",
+          "uid": "aabf5912231f18db0023f10d30b8254f361d6c6e"
+        },
+        {
+          "path": "src/stock-template.csv",
+          "uid": "c35f946d79ab45843b5de8469cdd3377298a55fd"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "ffdfef38ef0738a0b12c047c5178addaa0e71241"
+        }
+      ]
+    },
+    {
+      "id": "dpl_39gWwCzvLS5Eq4dpzz5cHc8z8zf2",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-kpxmfgkrh-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T13:54:59.647Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 3,
+        "returnedFiles": 3,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/app.js",
+          "uid": "e8aa146ad5cdafe2cb52c6a77217a327a5c1d6e9"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "a1babe5cc48258776a7b523016ff7e19840033ca"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "ef13db86f12bbff36368c4c3d3d7ffcb78774d1f"
+        }
+      ]
+    },
+    {
+      "id": "dpl_ECrnJaeKs3RdgTiMJr5TDG83z8N9",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-7b0wxrl9o-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T17:15:27.951Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 56,
+        "returnedFiles": 56,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand-nano-v21.css",
+          "uid": "b040da1232d85ffc119fae23f7689f95b84e2f33"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "23600e0fba62cb90148870718c7a4f7bbfe91261"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "4fd68af5231dcb50b3ec26cf79c5fa03d0556277"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "a81f5380706bffba9e5ff9b790a4e11625375bd4"
+        },
+        {
+          "path": "src/merged-website-v21.css",
+          "uid": "a00a6f4d6942deee556fffe44d6ffcbfc0e2b051"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "dafc58e403196140b6a98f28f676f65553a8dfdf"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-network.html",
+          "uid": "473b707fce442c2646d1d96015296d2798699440"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "3db05753cbe42af07d258e26e1404a164b79969a"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "13f69ef4a2040af9b12d8f977e60f826f4fc4b79"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "0a08934c78d053d0c311be5d42a487e988a0f5e3"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "8b16eea7414279f46d09105319d89ff27a926535"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "0facb013190d24400c087ad301d0d2cabdc55713"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "eea3d24f664f8c14b2720d4517d58edc92f3ff0e"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "5ee355e8b6f008f3b716d8f2ce6f9d9585824dcf"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_8WWMzBpaJKZeWTptFUCxKBDzScT4",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-nt3j4wrr8-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T15:13:24.471Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 56,
+        "returnedFiles": 56,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand-nano-v21.css",
+          "uid": "a85eb2cd81ff09a3b488171c81fd73d43a005d3c"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "f99ffbf172435d17e8658335fc817bd29f36ee3e"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "d5074a5f6135707db547ca4a0e247c8f4fd19a7b"
+        },
+        {
+          "path": "src/merged-website-v21.css",
+          "uid": "a00a6f4d6942deee556fffe44d6ffcbfc0e2b051"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "a008e947fc38097ddb16f58c1b6c027783b75772"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-network.html",
+          "uid": "ce4204d1a7180cf880a6f4a65cdc9057bd233091"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "8b17c3a747cba3208c110ede7620b64958a55e33"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "8b16eea7414279f46d09105319d89ff27a926535"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "0facb013190d24400c087ad301d0d2cabdc55713"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "4fcbc1e036ba8ff69a3fcff6494edb66a10a28ba"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "8403b4898181bfe89415c5ea0589e4ef850a742a"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_2oBLxJTEajUFYqwxVPmnqtqtHez1",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-j99uvveps-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T15:12:04.827Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 56,
+        "returnedFiles": 56,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand-nano-v21.css",
+          "uid": "a85eb2cd81ff09a3b488171c81fd73d43a005d3c"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "f99ffbf172435d17e8658335fc817bd29f36ee3e"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "d5074a5f6135707db547ca4a0e247c8f4fd19a7b"
+        },
+        {
+          "path": "src/merged-website-v21.css",
+          "uid": "a00a6f4d6942deee556fffe44d6ffcbfc0e2b051"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "a008e947fc38097ddb16f58c1b6c027783b75772"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-network.html",
+          "uid": "ce4204d1a7180cf880a6f4a65cdc9057bd233091"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "8b17c3a747cba3208c110ede7620b64958a55e33"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "8b16eea7414279f46d09105319d89ff27a926535"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "a9552ce104ee3ef86eaef06714c880d06ff34c48"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "4fcbc1e036ba8ff69a3fcff6494edb66a10a28ba"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "8403b4898181bfe89415c5ea0589e4ef850a742a"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_GM8RGzaVhNzxUAvw1ihFGLvXJLvx",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-25y2do4cl-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T14:26:45.174Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 54,
+        "returnedFiles": 54,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand-nano-v21.css",
+          "uid": "a85eb2cd81ff09a3b488171c81fd73d43a005d3c"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "4638a640b0b8953de9869acb19146364a1abebc1"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "d5074a5f6135707db547ca4a0e247c8f4fd19a7b"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "a008e947fc38097ddb16f58c1b6c027783b75772"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "8b17c3a747cba3208c110ede7620b64958a55e33"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "cb897df9cc1e16a8e4ba1b501504fba576a04612"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "a9552ce104ee3ef86eaef06714c880d06ff34c48"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "4fcbc1e036ba8ff69a3fcff6494edb66a10a28ba"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "8403b4898181bfe89415c5ea0589e4ef850a742a"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_rxZaLF8Q5WU53hSkkj3UQyMpbc9A",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-j514brrxg-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T14:14:36.300Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 54,
+        "returnedFiles": 54,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand-nano-v21.css",
+          "uid": "75cb0141cce640bd8a92d35f4d3c305547e714b1"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "5b114fdddc7c4e6439a32c7aa668de19cfbeb488"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "d5074a5f6135707db547ca4a0e247c8f4fd19a7b"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "c6363f3d4cd403501f1ea2c3d3ea89d88801d2d9"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "8b17c3a747cba3208c110ede7620b64958a55e33"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "cb897df9cc1e16a8e4ba1b501504fba576a04612"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "a9552ce104ee3ef86eaef06714c880d06ff34c48"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "4fcbc1e036ba8ff69a3fcff6494edb66a10a28ba"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "8403b4898181bfe89415c5ea0589e4ef850a742a"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_G6jrxBdCxYLvADAQPwBUEV8cmcfn",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-nzg1wxgxx-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T13:07:34.552Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 53,
+        "returnedFiles": 53,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "f75fc3d8f5ecfe2b7776e41bcf97a98c92ef9646"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "d5074a5f6135707db547ca4a0e247c8f4fd19a7b"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/owner-journey-v21.css",
+          "uid": "bb7d04c4dd98512f24e506ba6d43e312bd4da5c5"
+        },
+        {
+          "path": "src/owner-journey-v21.js",
+          "uid": "d7de52972e24debdfabc20ec762dc79112f73d41"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "e7675763d5a52f28b46975e640ab273f93036646"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "8b17c3a747cba3208c110ede7620b64958a55e33"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "cb897df9cc1e16a8e4ba1b501504fba576a04612"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "a9552ce104ee3ef86eaef06714c880d06ff34c48"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "4fcbc1e036ba8ff69a3fcff6494edb66a10a28ba"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "838bef35d79be8f5066774f730d18b01d791e3e2"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_2Nh8iEnHfFEJQGQ1WVaDDBNvDV9V",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-aokgyncce-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T12:30:45.943Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 51,
+        "returnedFiles": 51,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "f75fc3d8f5ecfe2b7776e41bcf97a98c92ef9646"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "be4149684b1467e195c477282107a1de04c626c6"
+        },
+        {
+          "path": "src/network-v21.css",
+          "uid": "cb8739111a423d973e95772d934d91d4f8198264"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "e7675763d5a52f28b46975e640ab273f93036646"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "ab6870da5f5340b3db76271c0310ce63dfabb5a6"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "cb897df9cc1e16a8e4ba1b501504fba576a04612"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "a9552ce104ee3ef86eaef06714c880d06ff34c48"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "be8996ef24973d821009d7e029d6e4225e1df5e4"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "838bef35d79be8f5066774f730d18b01d791e3e2"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_9tyDywCYnN93Z6gfwLBj7S2ptUoF",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-e38s7g7bd-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T12:19:33.409Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 10,
+        "returnedFiles": 10,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/hybrid.css",
+          "uid": "96328ad7c7c5460a72850a0010ad46232d3c929c"
+        },
+        {
+          "path": "src/hybrid.html",
+          "uid": "49dc09ae9cd583b9a20bfba52ff74966c9af4e69"
+        },
+        {
+          "path": "src/hybrid.js",
+          "uid": "e776df8b76700fd9e368f11d061c68aa2d41d3be"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "64427c6f16a34d4f86f794884c21ffed46636afa"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "ef13db86f12bbff36368c4c3d3d7ffcb78774d1f"
+        }
+      ]
+    },
+    {
+      "id": "dpl_74R5QNAFB6ey65JtyDKp7aPYy1qj",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-rl2ieuzzz-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T11:24:22.548Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 7,
+        "returnedFiles": 7,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/concept-a.html",
+          "uid": "45dbc5123393c3d545e08b4d3826a9565eb62186"
+        },
+        {
+          "path": "src/concept-b.html",
+          "uid": "b5f2c57557dd55ba5766ca53563b1b0ca648f03d"
+        },
+        {
+          "path": "src/concept-c.html",
+          "uid": "0f0b876a94211f0e7703634b24a2d4039237b0d6"
+        },
+        {
+          "path": "src/design.css",
+          "uid": "4dba797d28c2de8a42fa12884a4fe8bfe9007cf9"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "64427c6f16a34d4f86f794884c21ffed46636afa"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "ef13db86f12bbff36368c4c3d3d7ffcb78774d1f"
+        }
+      ]
+    }
+  ]
+}

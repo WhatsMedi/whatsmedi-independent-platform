@@ -1,0 +1,1971 @@
+{
+  "as_of": "2026-12-15",
+  "window_start_ist": "2026-09-16T00:00:00+05:30",
+  "control_repository": "WhatsMedi/whatsmedi",
+  "vercel_team": "drsmhealth-2137",
+  "coverage": {
+    "projects": 39,
+    "deployments": 117,
+    "states": {
+      "READY": 105,
+      "ERROR": 12
+    },
+    "github_repositories": 8,
+    "github_commit_history": "Latest up to 30 returned commits per nonempty repository; not exhaustive; branch history and parity outstanding.",
+    "access_limit": "Personal GitHub returned no installed repositories; other unconnected accounts and non-Vercel infrastructure not covered."
+  },
+  "projects": [
+    {
+      "id": "prj_DacZgajsHn7BtKQCSd62cFxFxs1A",
+      "name": "whatsmedi-pharmacy-brand",
+      "created": "2026-12-14T09:08:03.551Z",
+      "updated": "2026-12-14T09:40:11.351Z",
+      "category": "Brand assets",
+      "disposition": "PORT THEN RETIRE",
+      "reason": "Preserve approved PNG assets; verify hashes, references, and canonical brand parity.",
+      "deployments_in_window": 2,
+      "latest_in_window": {
+        "id": "dpl_LbefGt45JeywXXvQg65ccsEuNgYo",
+        "url": "whatsmedi-pharmacy-brand-1vu593n3d-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_zxZt0G7r1LYl2PD7zU3Hd1jVFsnM",
+      "name": "whatsmedi-october-brand-review",
+      "created": "2026-12-14T04:58:28.524Z",
+      "updated": "2026-12-14T08:22:47.622Z",
+      "category": "Public web",
+      "disposition": "COMPARE THEN RETIRE",
+      "reason": "Latest deployment error; preserve October branding and compare against original/master website.",
+      "deployments_in_window": 25,
+      "latest_in_window": {
+        "id": "dpl_6uD8kihyuynNC1P21stmJF5fhqri",
+        "url": "whatsmedi-october-brand-review-l4z45j1ji-drsmhealth-2137.vercel.app",
+        "state": "ERROR",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_OEfArb1tIuNyvN4Neqe5INBffPAm",
+      "name": "whatsmedi-pharmacy-ui-v2-review",
+      "created": "2026-12-13T11:22:40.142Z",
+      "updated": "2026-12-13T11:34:47.982Z",
+      "category": "Pharmacy",
+      "disposition": "KEEP REVIEW",
+      "reason": "V2.1 + authenticated V8.3 handoff; latest corrected review dpl_FN94gfSk2qUid75HaW6virUrvtbJ. Never delete V8.3 workspace while handoff points to its origin.",
+      "deployments_in_window": 15,
+      "latest_in_window": {
+        "id": "dpl_FN94gfSk2qUid75HaW6virUrvtbJ",
+        "url": "whatsmedi-pharmacy-ui-v2-review-eni08r0ue-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": null
+      }
+    },
+    {
+      "id": "prj_IADvsd3lXA4bBAtkTuKs0KR4mFEJ",
+      "name": "whatsmedi-seeker-test-dec06",
+      "created": "2026-12-06T06:24:22.525Z",
+      "updated": "2026-12-06T06:25:42.618Z",
+      "category": "Seeker",
+      "disposition": "KEEP TEST EVIDENCE",
+      "reason": "Controlled seeker acceptance; compare tests and archive only after source provenance.",
+      "deployments_in_window": 8,
+      "latest_in_window": {
+        "id": "dpl_C9UxWLPsP9dnpv6aNoyPxLgc4Yo4",
+        "url": "whatsmedi-seeker-test-dec06-o7gx04ws3-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": null
+      }
+    },
+    {
+      "id": "prj_fham4VJEoaICW5bMsrBi4JJfOe9F",
+      "name": "medcaregpt-dashboard",
+      "created": "2026-11-19T08:20:23.248Z",
+      "updated": "2026-11-19T08:54:54.238Z",
+      "category": "Clinical intelligence",
+      "disposition": "KEEP ISOLATED",
+      "reason": "Review clinical safety and dashboard source; not equivalent to public web.",
+      "deployments_in_window": 5,
+      "latest_in_window": {
+        "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+        "url": "medcaregpt-dashboard-dtch8bt27-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_aLCS3ZGAW5gpchPojmVDhlJ2safu",
+      "name": "whatsmedi-seeker-ssrs01-html-preview",
+      "created": "2026-11-16T15:31:41.313Z",
+      "updated": "2026-11-16T17:35:25.484Z",
+      "category": "Seeker",
+      "disposition": "PORT THEN RETIRE",
+      "reason": "Preserve SSRS-01 design and acceptance evidence.",
+      "deployments_in_window": 6,
+      "latest_in_window": {
+        "id": "dpl_33PftMRTGRNjKB45dV3eZPYhY6NA",
+        "url": "whatsmedi-seeker-ssrs01-html-preview-4ewfab0a3-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_ATDRocOBH865WKIrchjq0f9CQ6Ze",
+      "name": "whatsmedi-healthmap-public",
+      "created": "2026-11-07T21:11:44.854Z",
+      "updated": "2026-11-08T07:41:45.506Z",
+      "category": "Care discovery",
+      "disposition": "KEEP UNTIL PORTED",
+      "reason": "Verify independent feature and consumers before consolidation.",
+      "deployments_in_window": 3,
+      "latest_in_window": {
+        "id": "dpl_DLCxfh2YaJWo96SqaEnmU1awZHSf",
+        "url": "whatsmedi-healthmap-public-k7mw1t5fi-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_Ckfc9dtFt2kTZdfaNIjCIJXcwxmb",
+      "name": "whatsmedi-independent-platform",
+      "created": "2026-10-31T21:52:25.224Z",
+      "updated": "2026-11-07T22:07:30.177Z",
+      "category": "Core platform",
+      "disposition": "KEEP",
+      "reason": "Application source candidate; validate Git/deploy parity before linking.",
+      "deployments_in_window": 5,
+      "latest_in_window": {
+        "id": "dpl_9qKjh4WD5F4CK61Ckmge5G2ym2eu",
+        "url": "whatsmedi-independent-platform-ow73as9wd-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": null
+      }
+    },
+    {
+      "id": "prj_b6i58XwzTS2IiOJdYuDvfHqiqcMb",
+      "name": "whatsmedi-wacrm",
+      "created": "2026-10-08T12:45:37.006Z",
+      "updated": "2026-11-07T16:36:27.880Z",
+      "category": "Communications",
+      "disposition": "KEEP SEPARATE",
+      "reason": "Independent service boundary; verify Git, webhooks and credentials without copying secrets.",
+      "deployments_in_window": 13,
+      "latest_in_window": {
+        "id": "dpl_AzkTm3tQD91iSUnGSqSUAWZ2KSVm",
+        "url": "whatsmedi-wacrm-p00ntkupr-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_D6TkbIDmB1SwlU4b0YA51gnUkRjI",
+      "name": "whatsmedi-universal-explore-preview",
+      "created": "2026-11-03T10:59:43.144Z",
+      "updated": "2026-11-03T10:59:44.005Z",
+      "category": "Public web",
+      "disposition": "PORT THEN RETIRE",
+      "reason": "Recover explore feature and links.",
+      "deployments_in_window": 1,
+      "latest_in_window": {
+        "id": "dpl_ARnPedzrW7QShV9sk8CSiJCp6smj",
+        "url": "whatsmedi-universal-explore-preview-kz2blhp65-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_viVOI0tg5mPrfeNZ9x0Q0eEWA3KH",
+      "name": ".tmp-solutions-preview-6ca6caa",
+      "created": "2026-11-01T02:08:00.370Z",
+      "updated": "2026-11-01T02:08:00.469Z",
+      "category": "Temporary",
+      "disposition": "CLEANUP CANDIDATE",
+      "reason": "No latest deployment/domain shown. Check complete history, integrations, env-name dependencies and retention before deletion.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_bFhFrPqCj2ffBO3YNUCAykm4OBoS",
+      "name": "whatsmedi-conversation-demo-30oct",
+      "created": "2026-10-30T18:08:02.103Z",
+      "updated": "2026-10-30T18:08:04.967Z",
+      "category": "Seeker",
+      "disposition": "ARCHIVE CANDIDATE",
+      "reason": "Preserve demo and conversation contract evidence; no live data.",
+      "deployments_in_window": 1,
+      "latest_in_window": {
+        "id": "dpl_Gwx6T6VJiPQBfBxxXohEbU724RxK",
+        "url": "whatsmedi-conversation-demo-30oct-5pfigp8mh-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_D7mdDXOyNyr5azjWNmD0koVKN1O6",
+      "name": "whatsmedi-home-public-review",
+      "created": "2026-10-08T07:17:26.568Z",
+      "updated": "2026-10-16T17:32:20.407Z",
+      "category": "Public web",
+      "disposition": "KEEP ORIGINAL",
+      "reason": "Original website baseline; no modifications/deletion until replacement independently accepted.",
+      "deployments_in_window": 26,
+      "latest_in_window": {
+        "id": "dpl_EsyYrDiwJhNecfvxXPAMEzFnXVDn",
+        "url": "whatsmedi-home-public-review-3200jlp7e-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": null
+      }
+    },
+    {
+      "id": "prj_1iBGAaxIQd9ZrIFmyWW2CCPhCKX6",
+      "name": "whatsmedi-hero-refinement-preview",
+      "created": "2026-10-09T11:45:51.403Z",
+      "updated": "2026-10-09T13:56:40.650Z",
+      "category": "Public web",
+      "disposition": "COMPARE THEN RETIRE",
+      "reason": "Preserve unique design changes; verify all references.",
+      "deployments_in_window": 1,
+      "latest_in_window": {
+        "id": "dpl_63RtRFeV8wMWPMLVtyGHzozg13P5",
+        "url": "whatsmedi-hero-refinement-preview-c21nbd3id-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    {
+      "id": "prj_vNW1g8ZF22xRzi8wCb8tSa153qeV",
+      "name": "whatsmedi-launch",
+      "created": "2026-10-07T12:04:14.041Z",
+      "updated": "2026-10-08T07:14:23.409Z",
+      "category": "Public web",
+      "disposition": "KEEP LEGACY BASELINE",
+      "reason": "October original launch snapshot; migrate unique assets and verify active links.",
+      "deployments_in_window": 6,
+      "latest_in_window": {
+        "id": "dpl_4SwUwxzsgacdvYYbRZq4VvTb7jxC",
+        "url": "whatsmedi-launch-fk60h4n14-drsmhealth-2137.vercel.app",
+        "state": "READY",
+        "target": null
+      }
+    },
+    {
+      "id": "prj_qCTAqHbrSw94GtFgleevKv3byipL",
+      "name": "whatsmedi-v1",
+      "created": "2026-09-08T18:24:12.367Z",
+      "updated": "2026-09-08T18:28:53.772Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_ljCAKnnDqJXU7zB3TyWvaEk2jqmR",
+      "name": "whatsmedi-digital-twin",
+      "created": "2026-09-05T11:14:24.159Z",
+      "updated": "2026-09-05T11:14:25.116Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_ElkXG4u3ERiEzn6C3ITHXZxW7CD7",
+      "name": "whatsmedi_global_master_v26_india_funding",
+      "created": "2026-09-03T04:42:56.543Z",
+      "updated": "2026-09-03T04:43:00.700Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_BA9aRIYdgijQKlBS8QnkASdAHg0I",
+      "name": "whatsmedi_global_master_v25_production_fullstack_vercel",
+      "created": "2026-09-02T21:54:37.933Z",
+      "updated": "2026-09-02T21:54:41.757Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_FGfg6rfOa9ds3JY3vK6xjAZrihzi",
+      "name": "whatsmedi_global_master_v24_end_to_end_vercel",
+      "created": "2026-09-02T21:46:34.889Z",
+      "updated": "2026-09-02T21:46:38.432Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_AEjIFN08uZPlgfUv88999vpX33Ct",
+      "name": "whatsmedi_global_master_v23_max_whatsapp_bot_vercel",
+      "created": "2026-09-02T21:41:18.032Z",
+      "updated": "2026-09-02T21:42:15.761Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_BocXHdlPeaT7ghid6aqEeNl4u5cU",
+      "name": "whatsmedi_global_master_v20_fullstack_vercel",
+      "created": "2026-09-02T21:30:45.915Z",
+      "updated": "2026-09-02T21:30:58.166Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_PGEthjO89vQPOo6QVy2HaHBjzkFK",
+      "name": "whatsmedi_vercel_global_master_v19",
+      "created": "2026-09-02T21:25:50.876Z",
+      "updated": "2026-09-02T21:25:54.875Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_tlN9PdpAkGnIvKezGehEbI3K6q3L",
+      "name": "whatsmedi_vercel_global_combined_v18",
+      "created": "2026-09-02T21:20:19.880Z",
+      "updated": "2026-09-02T21:20:24.044Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_KgKyZM4VJ6wqlmJsw8xhaQeuFtnJ",
+      "name": "whatsmedi_vercel_v21",
+      "created": "2026-09-02T21:18:05.063Z",
+      "updated": "2026-09-02T21:18:09.153Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_NDgEUuZaUGXrn8sRxuI8z3kyoByZ",
+      "name": "whatsmedi_vercel_v13_global_usa-1",
+      "created": "2026-09-02T21:13:57.331Z",
+      "updated": "2026-09-02T21:14:04.241Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_EPtIyibqVn0poLAZrwxTknRV1pq1",
+      "name": "whatsmedi_vercel_v17",
+      "created": "2026-09-02T21:04:56.069Z",
+      "updated": "2026-09-02T21:05:00.541Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_hMWiH7I4hVp5ySzpJxsTH4ZTx5zs",
+      "name": "whatsmedi_vercel_v16",
+      "created": "2026-09-02T21:01:17.246Z",
+      "updated": "2026-09-02T21:01:21.551Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_THmfMvUgVxtmA8lkw3z4UdbppsqR",
+      "name": "whatsmedi_final_master_sitemap_v15",
+      "created": "2026-09-02T20:57:49.338Z",
+      "updated": "2026-09-02T20:57:52.981Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_rU2zGfneheHVkXDhEUsplP7LFq9O",
+      "name": "whatsmedi_vercel_clean_v14",
+      "created": "2026-09-02T20:28:27.375Z",
+      "updated": "2026-09-02T20:28:31.421Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_szgOjnNI5LWBb7O7UVOJPC6ack1R",
+      "name": "whatsmedi_vercel_clean_v13",
+      "created": "2026-09-02T20:24:49.737Z",
+      "updated": "2026-09-02T20:24:53.725Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_TeQZ4V6maEVgh3lMeIChiyZEIva9",
+      "name": "whatsmedi_vercel_clean_v12",
+      "created": "2026-09-02T20:16:14.724Z",
+      "updated": "2026-09-02T20:16:18.523Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_zo6tusNtIAfOMmLYDPsrKQu5TY6W",
+      "name": "whatsmedi_vercel_v15_india_best",
+      "created": "2026-09-02T20:08:02.735Z",
+      "updated": "2026-09-02T20:08:06.587Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_qyFGx2p8wHAt6erTlp2sh8HnBWdU",
+      "name": "whatsmedi_vercel_v13_global_usa",
+      "created": "2026-09-02T19:58:14.065Z",
+      "updated": "2026-09-02T19:58:19.497Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_xO3bAk9nsT1gltyXJODp2iDS0SsS",
+      "name": "whatsmedi_vercel_v11_superclean-1",
+      "created": "2026-09-02T19:42:19.074Z",
+      "updated": "2026-09-02T19:42:22.680Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_cB2qsa8RAvw76cNaPKM6SrGmbync",
+      "name": "whatsmedi_vercel_clean_v10",
+      "created": "2026-09-02T19:21:06.544Z",
+      "updated": "2026-09-02T19:21:10.469Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_lRpXo5FOobiYW3eD1N0kt5gLWRqX",
+      "name": "whatsmedi_vercel_ready_v9",
+      "created": "2026-09-02T19:06:21.069Z",
+      "updated": "2026-09-02T19:06:26.132Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_hFQ8KQ7f8Yv1KGZ20VHJdFcb4YCn",
+      "name": "whatsmedi_final_website_v8",
+      "created": "2026-09-02T18:26:43.500Z",
+      "updated": "2026-09-02T18:26:47.995Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    },
+    {
+      "id": "prj_87XUaBGppAZ8bGYbbfllSmYRoak6",
+      "name": "whatsmedi_final_website_v5",
+      "created": "2026-09-02T18:00:38.529Z",
+      "updated": "2026-09-02T18:00:42.702Z",
+      "category": "Historical",
+      "disposition": "HOLD / OUTSIDE CREATION WINDOW",
+      "reason": "Check actual deployment history, source hashes, dependencies and restoration before cleanup.",
+      "deployments_in_window": 0,
+      "latest_in_window": null
+    }
+  ],
+  "repositories": [
+    {
+      "id": "1022750359",
+      "name": "WhatsMedi/whatsmedi",
+      "default_branch": "main",
+      "size_kb": 45,
+      "archived": false,
+      "url": "https://github.com/WhatsMedi/whatsmedi",
+      "disposition": "CONTROL PLANE",
+      "reason": "Canonical registry (main)."
+    },
+    {
+      "id": "1435442108",
+      "name": "WhatsMedi/whatsmedi-platform",
+      "default_branch": "main",
+      "size_kb": 1354,
+      "archived": false,
+      "url": "https://github.com/WhatsMedi/whatsmedi-platform",
+      "disposition": "PORT UNIQUE WORK",
+      "reason": "Scaffold plus later synthetic conversation and caregiver authority commits; compare first."
+    },
+    {
+      "id": "1441370952",
+      "name": "WhatsMedi/whatsmedi-independent-platform",
+      "default_branch": "codex/independent-preview",
+      "size_kb": 15097,
+      "archived": false,
+      "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform",
+      "disposition": "CORE CODE CANDIDATE",
+      "reason": "Default codex/independent-preview; recovered/consolidated source, not production proof."
+    },
+    {
+      "id": "1450291601",
+      "name": "WhatsMedi/WhatsMediGPT-7pixs",
+      "default_branch": "main",
+      "size_kb": 0,
+      "archived": false,
+      "url": "https://github.com/WhatsMedi/WhatsMediGPT-7pixs",
+      "disposition": "HOLD VENDOR HANDOVER",
+      "reason": "Size zero in GitHub inventory; confirm branch/ref and vendor delivery commitments before removal."
+    },
+    {
+      "id": "1450292138",
+      "name": "WhatsMedi/WhatsMediGPT-API-7pixs",
+      "default_branch": "main",
+      "size_kb": 0,
+      "archived": false,
+      "url": "https://github.com/WhatsMedi/WhatsMediGPT-API-7pixs",
+      "disposition": "HOLD VENDOR HANDOVER",
+      "reason": "Size zero in GitHub inventory; confirm branch/ref and vendor delivery commitments before removal."
+    },
+    {
+      "id": "1450292491",
+      "name": "WhatsMedi/WhatsMediGPT-AI-API-7pixs",
+      "default_branch": "main",
+      "size_kb": 0,
+      "archived": false,
+      "url": "https://github.com/WhatsMedi/WhatsMediGPT-AI-API-7pixs",
+      "disposition": "HOLD VENDOR HANDOVER",
+      "reason": "Size zero in GitHub inventory; confirm branch/ref and vendor delivery commitments before removal."
+    },
+    {
+      "id": "1450292946",
+      "name": "WhatsMedi/WhatsMediGPT-APP-7pixs",
+      "default_branch": "main",
+      "size_kb": 0,
+      "archived": false,
+      "url": "https://github.com/WhatsMedi/WhatsMediGPT-APP-7pixs",
+      "disposition": "HOLD VENDOR HANDOVER",
+      "reason": "Size zero in GitHub inventory; confirm branch/ref and vendor delivery commitments before removal."
+    },
+    {
+      "id": "1374314623",
+      "name": "WhatsMediHQ/wacrm",
+      "default_branch": "main",
+      "size_kb": 26904,
+      "archived": false,
+      "url": "https://github.com/WhatsMediHQ/wacrm",
+      "disposition": "KEEP SEPARATE",
+      "reason": "Communications transport service; preserve security, webhook and deployment boundary."
+    }
+  ],
+  "deployment_history": [
+    {
+      "id": "dpl_FN94gfSk2qUid75HaW6virUrvtbJ",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-eni08r0ue-drsmhealth-2137.vercel.app",
+      "created": "2026-12-15T12:29:05.327Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_HmYFezsMK9wNg8TVb1VE6CjFfdvD",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-172ico03x-drsmhealth-2137.vercel.app",
+      "created": "2026-12-15T12:27:58.123Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_Beq8Tyd64nbdPQjoKJe5e9FM4cai",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-roj0qzp3l-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T14:39:51.487Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_G74hA4RSoxruzqHdPd4ko9AWeW3a",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-cdftfgf8d-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T14:34:40.978Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_DGFvkUvzWPekGz9W8UFFRcsmSAtF",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-rgctacv9b-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T14:02:46.877Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_39gWwCzvLS5Eq4dpzz5cHc8z8zf2",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-kpxmfgkrh-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T13:54:59.647Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_LbefGt45JeywXXvQg65ccsEuNgYo",
+      "project": "whatsmedi-pharmacy-brand",
+      "url": "whatsmedi-pharmacy-brand-1vu593n3d-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T09:40:07.864Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_GWBqYhnNEbkciLHdZazwcja83jqB",
+      "project": "whatsmedi-pharmacy-brand",
+      "url": "whatsmedi-pharmacy-brand-my4j70zye-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T09:08:05.708Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_6uD8kihyuynNC1P21stmJF5fhqri",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-l4z45j1ji-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T08:22:47.324Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_EUhQ9MwnH4ANEgmWyf2o9tTRH4L6",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-gsmp8vgdh-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T08:15:44.296Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_7yav3ywiYikYsE5JV7vaQwd9mngM",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-kt9r852rp-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T08:10:29.574Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_GEZTSuQWtFUDFH7LAPK3cfUWxXzP",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-8piqvzemp-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T08:04:03.317Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_Eqn14PNoGzLiKtuLBnNwHdAAVLAA",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-rejtvfgb0-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T07:56:01.965Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_HenXN5abrKc1VM51c4TidztLvVo5",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-7g3skijo6-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T07:36:10.099Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_GhFJ9netFoAogjaoffRuaN186yg3",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-4du4zr1l2-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T06:46:04.961Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_6PvCHsUVjB1yj3wiy2vnc2dLVvrm",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-593qcvfwp-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T06:38:47.659Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_5G13grFMkWyqTn3JpkQ3CFk7a436",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-9pl5ikoj5-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T06:34:33.861Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_DCtrurixy2J9Ws4fUWVTKNVWPLxV",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-17ippvail-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T06:28:10.261Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_4n3VK13qTa4jmnqPf3gAPAvEWJMw",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-3wyf0xl4c-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T06:14:30.640Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_BupJ868WQbypNc9bLbRPmpU9ZEzK",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-lcojhzbaq-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T06:07:35.421Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_6BykTWeQg1gwanPm3RMNH3UMgkt3",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-kebz0u1uy-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T06:02:03.530Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_9PuNE2AxYc3taiyt9TJRUmj2H4Hx",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-jytawm77p-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:56:33.468Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_EuRkhLSTQ3NoffwzLdegQZ8aSbTG",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-8g23j4bb5-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:54:32.497Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_6CGRgNcwqCBfxPJdeSWewctDJTDC",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-p71euvkzn-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:52:10.274Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_4YpMDbmnKYQ7poewLNDbjHNJ4bgn",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-2o90djd79-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:42:43.268Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_EZJgou9JU33SJEe71ALEzsRFbXe9",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-ak9yjhf08-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:40:21.289Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_9ikrgGgWh36L6aGL8PuXxRTCvjAF",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-gvnrg978e-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:35:27.345Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_FxkQZ7hgsFroTz9C8v6AZdWkpZo5",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-h34mc5pzs-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:26:43.573Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_7u67G5ptcguXy6N2t5bNcEg67GMv",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-qakdv1dt7-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:24:31.447Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_4XggsbvEDGzFLMQUdGNRSMJugnc2",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-5d8rjmdqy-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:21:35.714Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_5catCt3JbHkkE3wwySHoDxarbu17",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-na9jae508-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:20:42.968Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_D5CYGtL2fM7tXykzzTJtmgqmfg2Q",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-k1403iirh-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T05:19:34.283Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_8giJkmvipRkAMDWtrZiEtUVsDJ8L",
+      "project": "whatsmedi-october-brand-review",
+      "url": "whatsmedi-october-brand-review-rmnofnhcc-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T04:58:28.729Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_ECrnJaeKs3RdgTiMJr5TDG83z8N9",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-7b0wxrl9o-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T17:15:27.951Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_8WWMzBpaJKZeWTptFUCxKBDzScT4",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-nt3j4wrr8-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T15:13:24.471Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_2oBLxJTEajUFYqwxVPmnqtqtHez1",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-j99uvveps-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T15:12:04.827Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_GM8RGzaVhNzxUAvw1ihFGLvXJLvx",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-25y2do4cl-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T14:26:45.174Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_rxZaLF8Q5WU53hSkkj3UQyMpbc9A",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-j514brrxg-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T14:14:36.300Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_G6jrxBdCxYLvADAQPwBUEV8cmcfn",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-nzg1wxgxx-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T13:07:34.552Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_2Nh8iEnHfFEJQGQ1WVaDDBNvDV9V",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-aokgyncce-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T12:30:45.943Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_9tyDywCYnN93Z6gfwLBj7S2ptUoF",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-e38s7g7bd-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T12:19:33.409Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_74R5QNAFB6ey65JtyDKp7aPYy1qj",
+      "project": "whatsmedi-pharmacy-ui-v2-review",
+      "url": "whatsmedi-pharmacy-ui-v2-review-rl2ieuzzz-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T11:24:22.548Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_EsyYrDiwJhNecfvxXPAMEzFnXVDn",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-3200jlp7e-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T10:18:29.517Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_8ixTZfboE4Kj3czajynfxXXme3h9",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-dwcdyrp40-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:39:40.044Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_H62gzHKzwqm1my3EQ4xeWn9ctKbR",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-kte98vda3-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:23:42.714Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_EE9XbxmWeSShxm1DtKUf7ubqAbkD",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-lp581dlj1-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:17:31.706Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_689afVwjYscwXaejakiXD1BiRWdL",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-p3vj1haiw-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:10:26.937Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_DrV5wCBPYC7qa2gcxGzFoxXxkvLR",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-q88ujqzlg-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T03:59:23.203Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_6q12UdKdJ79UxBZCfefbfhLL4hBM",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-l049iqmgk-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T03:37:03.084Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_C9UxWLPsP9dnpv6aNoyPxLgc4Yo4",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-o7gx04ws3-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T09:45:45.495Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_EPdYwuVgwjBCus6rHAJRjZoa5p6f",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-c27axh7oi-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T08:06:13.348Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_58VvC3mkiYrRihgsaqudrk3yfUsd",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-b9icepbis-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:52:20.778Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_EGddELKcgcJf3NgyT3xfW7YHixcc",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-fww4jynzy-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:45:29.764Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_BwZ7ZE6C9S32WE7wKBy9aHTnhC1E",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-2lbgvrlk6-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:37:45.703Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_daZmN68DWBX21oAPDGDHUhPdm6EP",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-ra2ncmqik-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:32:26.311Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_HoXo2pUeJsSieCqWMXZJwGsejekt",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-a48tb8lhc-drsmhealth-2137.vercel.app",
+      "created": "2026-12-06T07:30:23.090Z",
+      "state": "READY",
+      "target": "staging"
+    },
+    {
+      "id": "dpl_dGJGb8XUX6EUBR1gbrbjg8Ys3CQY",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-anpq059ip-drsmhealth-2137.vercel.app",
+      "created": "2026-12-06T06:25:41.832Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-dtch8bt27-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:54:43.098Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_6grxDXRYmPm4jRHjPQ3SFJDiFDmU",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-ak4ynfknw-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:51:41.831Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_5n1zp58sroAbh2NLLcbYT4yq1nFJ",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-225zbs8bh-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:31:37.652Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_2NBZCcUtnQHZt9KwLgEFYXQLFC4T",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-re6n3hm3h-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:21:36.283Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_Gu1sSf5nPLEPyKHSCLfg1Hi56LhC",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-jbsvvk9ze-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:20:23.448Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_33PftMRTGRNjKB45dV3eZPYhY6NA",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-4ewfab0a3-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T17:35:25.014Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_5D2DGG3kLhDxJW7LE6pGkmjjtH8k",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-f5jt5gtbr-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T17:11:58.868Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_FnhqYLcirYAYYTVihqYbFSSkwWZM",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-8h5l88u9a-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T16:51:07.175Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_GdKWNxoUt842MBhhwFnqDkeN56cN",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-1xvbwkb8p-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T16:37:30.143Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_5rrkEBusr8HWwEVVzyk29mHpCzLg",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-5ppaacsxi-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T15:54:04.549Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_284xWp114P9VaCcdfGAhwcRZx8uy",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-ljol83ian-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T15:31:41.661Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_9qKjh4WD5F4CK61Ckmge5G2ym2eu",
+      "project": "whatsmedi-independent-platform",
+      "url": "whatsmedi-independent-platform-ow73as9wd-drsmhealth-2137.vercel.app",
+      "created": "2026-11-08T09:56:39.737Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_7fZbQQ6t7ashjosUu4vhxrSqitL5",
+      "project": "whatsmedi-independent-platform",
+      "url": "whatsmedi-independent-platform-hb4j2a1el-drsmhealth-2137.vercel.app",
+      "created": "2026-11-08T07:41:54.858Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_DLCxfh2YaJWo96SqaEnmU1awZHSf",
+      "project": "whatsmedi-healthmap-public",
+      "url": "whatsmedi-healthmap-public-k7mw1t5fi-drsmhealth-2137.vercel.app",
+      "created": "2026-11-08T07:41:42.471Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_8i2GGyf1R5j94pxvR5vy8zBU4z33",
+      "project": "whatsmedi-healthmap-public",
+      "url": "whatsmedi-healthmap-public-5q5oy4le6-drsmhealth-2137.vercel.app",
+      "created": "2026-11-08T07:41:13.010Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_4ZK8Ppe9VMaTWZk4s8uUKwAmboqs",
+      "project": "whatsmedi-independent-platform",
+      "url": "whatsmedi-independent-platform-9vf7cfb3x-drsmhealth-2137.vercel.app",
+      "created": "2026-11-07T22:01:39.603Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_4UdZCXtQPtg5MKBviu51Lfk5cgPc",
+      "project": "whatsmedi-healthmap-public",
+      "url": "whatsmedi-healthmap-public-dtmnjl3bi-drsmhealth-2137.vercel.app",
+      "created": "2026-11-07T22:01:17.334Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_ARnPedzrW7QShV9sk8CSiJCp6smj",
+      "project": "whatsmedi-universal-explore-preview",
+      "url": "whatsmedi-universal-explore-preview-kz2blhp65-drsmhealth-2137.vercel.app",
+      "created": "2026-11-03T10:59:43.375Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_Fk1dyjNNpWDy6daGYoaKGCrG4ZWt",
+      "project": "whatsmedi-independent-platform",
+      "url": "whatsmedi-independent-platform-ht0c3o46x-drsmhealth-2137.vercel.app",
+      "created": "2026-11-02T18:47:51.222Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_E2uQc8ApPVG289qksThndnNSacv9",
+      "project": "whatsmedi-independent-platform",
+      "url": "whatsmedi-independent-platform-bbtlgz2p4-drsmhealth-2137.vercel.app",
+      "created": "2026-10-31T22:04:07.048Z",
+      "state": "ERROR",
+      "target": "production"
+    },
+    {
+      "id": "dpl_CKpMAPqBchSW9xkkHRu2QtzR5MU9",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-d9ivsund4-drsmhealth-2137.vercel.app",
+      "created": "2026-10-30T18:35:17.244Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_Gwx6T6VJiPQBfBxxXohEbU724RxK",
+      "project": "whatsmedi-conversation-demo-30oct",
+      "url": "whatsmedi-conversation-demo-30oct-5pfigp8mh-drsmhealth-2137.vercel.app",
+      "created": "2026-10-30T18:08:02.335Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_G41K6Z8Uf79d8Y3wHtyRzfNW6YFo",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-dv01owc5b-drsmhealth-2137.vercel.app",
+      "created": "2026-10-30T18:02:20.856Z",
+      "state": "ERROR",
+      "target": null
+    },
+    {
+      "id": "dpl_AzkTm3tQD91iSUnGSqSUAWZ2KSVm",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-p00ntkupr-drsmhealth-2137.vercel.app",
+      "created": "2026-10-23T18:25:28.608Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_5RdydYjB4Hnhzr4hUmoox5HUHkjg",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-p4172iez4-drsmhealth-2137.vercel.app",
+      "created": "2026-10-23T14:47:02.130Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_AMwaaYW36raCY7yt5rGVFkSn2BkB",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-b034rgcf4-drsmhealth-2137.vercel.app",
+      "created": "2026-10-23T14:02:11.331Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_2PzhCvW18FEtF49XabJLzEpkxszY",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-ocqh432sl-drsmhealth-2137.vercel.app",
+      "created": "2026-10-21T23:45:49.038Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_F31kHGM5k4v4obTkqBY3yAuHoKem",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-1ph2kpqvm-drsmhealth-2137.vercel.app",
+      "created": "2026-10-16T17:32:16.605Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_ahv3ASgPVtyqLxy5rgUSq6V16oAP",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-308y9j8h6-drsmhealth-2137.vercel.app",
+      "created": "2026-10-16T17:28:33.670Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_Ah7YCPcQYjZKwKCFweZ22RFVyaUN",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-avk10ooo0-drsmhealth-2137.vercel.app",
+      "created": "2026-10-16T17:12:52.722Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_dwB4Tgi1Duixcz6x6ErmxV9gfscJ",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-h9c2thcnh-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T22:14:22.910Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_J4ffqY132k9fQYoxxtddP3hX7KPa",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-6jpqpieqy-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T22:08:18.295Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_GxEp47J49yDFDALfBuUGwL2s1DWW",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-67fdnq51o-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T22:02:47.842Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_DR2psWHdMWADcXLP4k1Ldi3SxC3b",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-gmi2n2gbt-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T21:50:55.905Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_3nHJw9krC2GFYpeFrMqHuzrqjbch",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-klc66sdo2-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T21:43:21.468Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_9SrTwV3z3DJVb4dvXhoULhZJFfDY",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-ptmjhj6ke-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T21:30:27.432Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_8kvh1xWkomef2GpmsWhxVN3XW3ae",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-lccr1ijov-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T21:12:00.700Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_9Bd8CRd8XGdNmZSF3sNt2gqcjShX",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-94vo9pu7w-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T20:58:01.593Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_9TjasrYzHgMomK4BPjZSfgBswiAn",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-1yc4cek09-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T16:30:41.340Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_CRxouYCh3qehvhNmQt2P1XPrnEKC",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-n8jlzur2h-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:48:44.712Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_6hozfpknMSqxWxe2m9F3zTzRqTdq",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-nh0aftg3k-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:46:50.768Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_63RtRFeV8wMWPMLVtyGHzozg13P5",
+      "project": "whatsmedi-hero-refinement-preview",
+      "url": "whatsmedi-hero-refinement-preview-c21nbd3id-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:45:51.679Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_GkNLDEbjJahrfkgTKgW5t89i1yyv",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-ljtup1xr3-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:40:25.234Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_EqDPhTD2xnRnCUPa81JpK55PRJrr",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-1nxg55pvs-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:38:58.690Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_GhQcJfzYXLmiepXhyU5ZrbhGyFbm",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-pzbyo58c4-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:36:12.050Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_E1YFroqPrkiDZVUgFgs5gfZ263Pe",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-nnp4xmity-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:33:54.286Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_EAtycF9xXz7Nrj1qcJmJMEmAMhuZ",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-n198emkvq-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:29:39.120Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_FV5cp5nyfS6RN8jB6BqrJ6kycCk5",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-jg9j6gnyq-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:27:40.488Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_DrJUKevVCCCs4MbYJAVKFb5zkAww",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-5yboymawo-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:22:02.713Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_HTjkHZvWp8pk9jM4cz4qPMVvEsMm",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-6c74ktm4g-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T10:19:07.854Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_821paHwyW5AbyAtM7SdxE729oRj8",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-nxpy33mbr-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T10:18:00.183Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_G5wtr9ixXxYkB64EmfSc4gR131o2",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-3319pg4er-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T10:14:34.505Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_BUd2Cojy5k6T6r8nWFgMtCdWGetW",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-7r7l76svv-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T08:39:38.637Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_7M4omKHbg1nfmss5TANhK38K5pcU",
+      "project": "whatsmedi-wacrm",
+      "url": "whatsmedi-wacrm-b403vhl6o-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T07:47:42.749Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_4SwUwxzsgacdvYYbRZq4VvTb7jxC",
+      "project": "whatsmedi-launch",
+      "url": "whatsmedi-launch-fk60h4n14-drsmhealth-2137.vercel.app",
+      "created": "2026-10-08T10:21:18.632Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_HAd5PpApvfpe2JFJNSz7qmKEcu7e",
+      "project": "whatsmedi-launch",
+      "url": "whatsmedi-launch-ku0wgpjip-drsmhealth-2137.vercel.app",
+      "created": "2026-10-08T10:14:41.134Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_sFL8KpTVYF1mjTmDXsk7dmQaoyx7",
+      "project": "whatsmedi-launch",
+      "url": "whatsmedi-launch-haz9bflpx-drsmhealth-2137.vercel.app",
+      "created": "2026-10-08T10:12:47.991Z",
+      "state": "READY",
+      "target": null
+    },
+    {
+      "id": "dpl_GW8tD7jFtKFERXyYUDM1yKrP9aT4",
+      "project": "whatsmedi-launch",
+      "url": "whatsmedi-launch-kob3a24jh-drsmhealth-2137.vercel.app",
+      "created": "2026-10-07T19:22:03.777Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_FcAhkxb4XsBU8kyMXDKaPtHLtXgg",
+      "project": "whatsmedi-launch",
+      "url": "whatsmedi-launch-r6aftuf6w-drsmhealth-2137.vercel.app",
+      "created": "2026-10-07T19:06:25.522Z",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "id": "dpl_DVXaQXY5YTbupUiFnAxB9k59YxV7",
+      "project": "whatsmedi-launch",
+      "url": "whatsmedi-launch-jcczlagdi-drsmhealth-2137.vercel.app",
+      "created": "2026-10-07T18:21:30.136Z",
+      "state": "READY",
+      "target": "production"
+    }
+  ],
+  "recent_commit_evidence": [
+    {
+      "repo": "WhatsMedi/whatsmedi",
+      "limit": 30,
+      "commits": [
+        {
+          "sha": "1a0ef158d2bbc70d870ff02dd5465a0d5127c9e4",
+          "date": "2026-12-12T10:37:29Z",
+          "message": "chore(governance): initialize canonical WhatsMedi source registry without migrating production",
+          "url": "https://github.com/WhatsMedi/whatsmedi/commit/1a0ef158d2bbc70d870ff02dd5465a0d5127c9e4"
+        }
+      ]
+    },
+    {
+      "repo": "WhatsMedi/whatsmedi-platform",
+      "limit": 30,
+      "commits": [
+        {
+          "sha": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+          "date": "2026-10-27T08:21:23Z",
+          "message": "feat: trace synthetic conversation decisions",
+          "url": "https://github.com/WhatsMedi/whatsmedi-platform/commit/a745db7d029b6c3f4ba15fbc8734b48214934a12"
+        },
+        {
+          "sha": "d53169808a5a67f14b1fb5972253c03563f07228",
+          "date": "2026-10-27T08:18:06Z",
+          "message": "feat: add synthetic caregiver authority boundary",
+          "url": "https://github.com/WhatsMedi/whatsmedi-platform/commit/d53169808a5a67f14b1fb5972253c03563f07228"
+        },
+        {
+          "sha": "138f87281d816c54b8ab1b1358c51b5377b2c31e",
+          "date": "2026-10-27T08:10:28Z",
+          "message": "docs: checkpoint active source control setup",
+          "url": "https://github.com/WhatsMedi/whatsmedi-platform/commit/138f87281d816c54b8ab1b1358c51b5377b2c31e"
+        },
+        {
+          "sha": "b8713501feca30ca047097217073ef0ba27b21c6",
+          "date": "2026-10-27T08:07:38Z",
+          "message": "chore: ignore local recovery checkpoint",
+          "url": "https://github.com/WhatsMedi/whatsmedi-platform/commit/b8713501feca30ca047097217073ef0ba27b21c6"
+        },
+        {
+          "sha": "ecbe7fe797f582a4f47c7cc1a116ad904942e181",
+          "date": "2026-10-27T08:07:22Z",
+          "message": "chore: establish WhatsMedi active source baseline",
+          "url": "https://github.com/WhatsMedi/whatsmedi-platform/commit/ecbe7fe797f582a4f47c7cc1a116ad904942e181"
+        }
+      ]
+    },
+    {
+      "repo": "WhatsMedi/whatsmedi-independent-platform",
+      "limit": 30,
+      "commits": [
+        {
+          "sha": "b3f754cf2beff4ed0371b5386d8d71ed287f3673",
+          "date": "2026-11-08T10:54:23Z",
+          "message": "merge: incorporate recovered WhatsMedi source",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/b3f754cf2beff4ed0371b5386d8d71ed287f3673"
+        },
+        {
+          "sha": "7ebe7463b57e2e3daa9d506ae3ab2f57a9fb2c57",
+          "date": "2026-11-08T10:53:18Z",
+          "message": "fix: align canonical brand and provider contracts",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/7ebe7463b57e2e3daa9d506ae3ab2f57a9fb2c57"
+        },
+        {
+          "sha": "c99ba5475655c9ea992eb589d2404a40f4841c4b",
+          "date": "2026-11-08T10:52:21Z",
+          "message": "merge: reconcile remote canonical consolidation\n\n# Conflicts:\n#\tpublic/brand/favicon/favicon-32x32.png\n#\tsrc/app/homepage-composer.tsx\n#\tsrc/app/icon.tsx\n#\tsrc/app/layout.tsx\n#\tsrc/app/whatsmedi-ai/page.tsx\n#\tsrc/whatsmedi/website/public-header.tsx",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/c99ba5475655c9ea992eb589d2404a40f4841c4b"
+        },
+        {
+          "sha": "97b4166341b75e1ab036b8dc98041739eec789b0",
+          "date": "2026-11-08T10:48:53Z",
+          "message": "Merge recovered WhatsMedi source into canonical platform\n\nConsolidate 230 files and uploaded programme sources into codex/independent-preview.\n\nOffline regression: 2177 passed, zero failed, 11 skipped; build/typecheck and real browser checks pass. Clean Postgres migration replay/schema verification passed at 3eab45b; subsequent changes are reports only.\n\nSource consolidation only: no hosted database write, Vercel alias switch or live messaging activation. Historical pending requirements and unavailable work remain explicit.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/97b4166341b75e1ab036b8dc98041739eec789b0"
+        },
+        {
+          "sha": "b66b4bfe08f412625e47bc21a1967b07fe6593dd",
+          "date": "2026-11-08T10:48:35Z",
+          "message": "feat: consolidate September to November E2E platform work",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/b66b4bfe08f412625e47bc21a1967b07fe6593dd"
+        },
+        {
+          "sha": "f717858149876aa25b3b7985a1ff59368a0b4326",
+          "date": "2026-11-08T10:48:22Z",
+          "message": "docs: record successful clean replay and pin all consolidated files\n\n230-file ledger includes base/consolidated blob hashes and provenance.\nClean Postgres replay and schema verification pass at 3eab45b.\nThis commit updates reports only; no runtime or SQL changes.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/f717858149876aa25b3b7985a1ff59368a0b4326"
+        },
+        {
+          "sha": "3eab45bce8490497a65542661e76f00d44edf361",
+          "date": "2026-11-08T10:45:15Z",
+          "message": "docs: reconcile uploaded sources, applied SQL history and verified boundaries\n\nPreserve 42 Preview migration history records outside the migration runner.\nRecover the original missing release-gate integrity and outbox lease-fencing\nmigrations into their canonical sequence. Record green offline regression,\nreal browser checks, clean CI replay and explicit unported/unavailable work.\nNo hosted writes or deployment performed.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/3eab45bce8490497a65542661e76f00d44edf361"
+        },
+        {
+          "sha": "89ecee546dee5e02188ea7241bbfc5a639e9034e",
+          "date": "2026-11-08T10:40:31Z",
+          "message": "fix: supply tenant-scoped bridge request key before invitation foreign key\n\nThe UUID primary key already guarantees uniqueness. Add the explicit\ncomposite index required by the invitation's account-scoped FK on a clean\ninstall; retain existing tenant isolation and RLS.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/89ecee546dee5e02188ea7241bbfc5a639e9034e"
+        },
+        {
+          "sha": "567b755fd76aacd505630f662de6d5d10c9ad826",
+          "date": "2026-11-08T10:36:36Z",
+          "message": "fix: validate recovered source and consolidate uploaded programme documents\n\nRepair fixtures, provider category prerequisites, approved icon serving,\nbrand scans and bridge replay. Restore five hash-pinned historical logs;\nkeep incomplete certification blocked. Route Ask WhatsMedi to the\nuniversal WhatsApp line without changing homepage structure.\nIndex five uploaded PDFs (901 pages), all 639 draft assets, and duplicate\nprovenance. Documentation import is not runtime acceptance.\nOffline regression: 2177 passed, zero failures, 11 skipped; build and\ntypecheck pass. Additional portability checks are retained.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/567b755fd76aacd505630f662de6d5d10c9ad826"
+        },
+        {
+          "sha": "456b02006567c806beafefdbb2260ebb8a7a1e91",
+          "date": "2026-11-08T10:30:56Z",
+          "message": "fix: harden optional historical Pharmacy tables only when present\n\nPreserve all existing-table RLS and privilege revocations. The active\ncanonical bridge uses wm_bridge_*; do not recreate optional legacy stores\nto satisfy an unconditional REVOKE during clean migration replay.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/456b02006567c806beafefdbb2260ebb8a7a1e91"
+        },
+        {
+          "sha": "8d6fa89547cf2e27f613f119df9aad1e92ef7250",
+          "date": "2026-11-08T10:27:25Z",
+          "message": "ci: install verified pinned CLI through official npm packages\n\nCLI 2.113.0 installs and runs locally from npm platform packages without\ninstall scripts. Preserve all real Supabase database replay checks.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/8d6fa89547cf2e27f613f119df9aad1e92ef7250"
+        },
+        {
+          "sha": "e2df7b78d59b325c468848269c20c3c571fc8869",
+          "date": "2026-11-08T10:21:58Z",
+          "message": "ci: pin Node setup action and preserve migration verification",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/e2df7b78d59b325c468848269c20c3c571fc8869"
+        },
+        {
+          "sha": "cceb435acfb502a8ae2c2cb7ce402e176b13c9c4",
+          "date": "2026-11-08T10:19:14Z",
+          "message": "docs: record blocked migration verification without claiming merge",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/cceb435acfb502a8ae2c2cb7ce402e176b13c9c4"
+        },
+        {
+          "sha": "1777f2c48868105c64f5c7ecf7d0c6b5b1b29eb8",
+          "date": "2026-11-08T10:15:50Z",
+          "message": "feat: consolidate recovered seeker, provider and WhatsApp source\n\nRecover login continuity, personal records, provider inbox/eligibility,\nHealthMap, conversational intake and IA/PLG routes into the canonical\nproject while preserving homepage structure, current brand assets,\nindependence guards and existing AI/bridge capabilities.\n\nRecord per-file provenance, baseline regression failures and explicit\nunported historical scope. No hosted migrations or deployment performed.\nValidation: build/typecheck pass; 2154 tests pass, 11 existing failures,\n23 skipped. Production release remains blocked.",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/1777f2c48868105c64f5c7ecf7d0c6b5b1b29eb8"
+        },
+        {
+          "sha": "e74a1fc6502510d8396b4f582464b1e79ca8bd52",
+          "date": "2026-11-08T08:40:52Z",
+          "message": "docs: lock canonical WhatsMedi platform target",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/e74a1fc6502510d8396b4f582464b1e79ca8bd52"
+        },
+        {
+          "sha": "aa631bfe945dbc09229dab4fc6b94cc0f376f06b",
+          "date": "2026-11-07T20:55:17Z",
+          "message": "fix: make homepage more actions healthcare-first",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/aa631bfe945dbc09229dab4fc6b94cc0f376f06b"
+        },
+        {
+          "sha": "1320228dba6969c03791fe74391d4422f68365b0",
+          "date": "2026-11-07T20:53:55Z",
+          "message": "fix: make homepage more actions healthcare-first",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/1320228dba6969c03791fe74391d4422f68365b0"
+        },
+        {
+          "sha": "1fe252feb260bfe816d1db39a7516bb285b74d43",
+          "date": "2026-11-07T08:11:22Z",
+          "message": "fix: satisfy hosted continuity typecheck",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/1fe252feb260bfe816d1db39a7516bb285b74d43"
+        },
+        {
+          "sha": "c0eb0d3f9b300602129bb00e8eed4f0191ab2cf7",
+          "date": "2026-11-07T08:07:26Z",
+          "message": "feat: add authenticated seeker continuity readback",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/c0eb0d3f9b300602129bb00e8eed4f0191ab2cf7"
+        },
+        {
+          "sha": "2bb1fece7b11655ea291761207114f1a1cff9b42",
+          "date": "2026-11-07T07:59:19Z",
+          "message": "fix: use canonical pharmacy principal resolver",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/2bb1fece7b11655ea291761207114f1a1cff9b42"
+        },
+        {
+          "sha": "cab6cf3a7b2068ed0158477a4a11642d062f05c8",
+          "date": "2026-11-07T05:20:00Z",
+          "message": "fix: support preview share access in hosted runner",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/cab6cf3a7b2068ed0158477a4a11642d062f05c8"
+        },
+        {
+          "sha": "a98e10dd70e2eeb2dc1e31c216fe30e6b3ba63d0",
+          "date": "2026-11-07T05:07:31Z",
+          "message": "docs: bind manifest to release commit",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/a98e10dd70e2eeb2dc1e31c216fe30e6b3ba63d0"
+        },
+        {
+          "sha": "585faaf54bed0cde807df6f56cfa073120a5ec73",
+          "date": "2026-11-07T05:07:21Z",
+          "message": "docs: add exact canonical release manifest",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/585faaf54bed0cde807df6f56cfa073120a5ec73"
+        },
+        {
+          "sha": "81e032bccec3be7a369002096c845db16155c16a",
+          "date": "2026-11-07T05:05:05Z",
+          "message": "docs: record canonical release deployment map",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/81e032bccec3be7a369002096c845db16155c16a"
+        },
+        {
+          "sha": "cd6a89876dd6e36e9d8f7473305e8d901ad410e9",
+          "date": "2026-11-07T05:03:53Z",
+          "message": "docs: preserve zero-loss consolidation evidence",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/cd6a89876dd6e36e9d8f7473305e8d901ad410e9"
+        },
+        {
+          "sha": "e0bca62a89386328a78c8d848801699dd8060d91",
+          "date": "2026-11-07T05:03:46Z",
+          "message": "feat: finalize hosted pharmacy release contracts",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/e0bca62a89386328a78c8d848801699dd8060d91"
+        },
+        {
+          "sha": "903b209118811ba0e58bbf1247dd6b5e6df52ea0",
+          "date": "2026-11-06T18:22:28Z",
+          "message": "chore: reconcile local canonical work with remote consolidated branch",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/903b209118811ba0e58bbf1247dd6b5e6df52ea0"
+        },
+        {
+          "sha": "6d028f4a32926f16d5d305efade8a3c9224707bc",
+          "date": "2026-11-06T13:11:29Z",
+          "message": "fix: repair reconciliation build defects",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/6d028f4a32926f16d5d305efade8a3c9224707bc"
+        },
+        {
+          "sha": "30e92205861dd57a2b7fef62ba0ef322c5f73cc1",
+          "date": "2026-11-06T12:59:45Z",
+          "message": "chore: consolidate canonical WhatsMedi preview platform",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/30e92205861dd57a2b7fef62ba0ef322c5f73cc1"
+        },
+        {
+          "sha": "6ab235d91b1ceefc1e0d818688bca089541f787b",
+          "date": "2026-11-06T12:50:17Z",
+          "message": "chore: consolidate canonical WhatsMedi preview platform",
+          "url": "https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/6ab235d91b1ceefc1e0d818688bca089541f787b"
+        }
+      ]
+    },
+    {
+      "repo": "WhatsMediHQ/wacrm",
+      "limit": 30,
+      "commits": [
+        {
+          "sha": "404bd6da5dfe38f30cd936a645d0890745650116",
+          "date": "2026-10-24T08:56:31Z",
+          "message": "Merge pull request #14 from WhatsMediHQ/fix/whatsapp-credential-recovery-ui\n\nfix(whatsapp): recover undecryptable credentials safely",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/404bd6da5dfe38f30cd936a645d0890745650116"
+        },
+        {
+          "sha": "57df12c050cea0e256d162cf8da2485bb28db0c3",
+          "date": "2026-10-24T08:46:22Z",
+          "message": "feat(settings): expose administrator MFA setup in login security",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/57df12c050cea0e256d162cf8da2485bb28db0c3"
+        },
+        {
+          "sha": "d6a0a6935f8b68889e546034fad4978d5ce0145a",
+          "date": "2026-10-24T08:46:09Z",
+          "message": "feat(auth): add owner/admin TOTP enrollment and step-up verification UI",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/d6a0a6935f8b68889e546034fad4978d5ce0145a"
+        },
+        {
+          "sha": "ddaffd341162b2ed8be6ad5f842147000606df8d",
+          "date": "2026-10-24T08:34:25Z",
+          "message": "fix(auth): recognize owner as admin-privileged for MFA recovery",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/ddaffd341162b2ed8be6ad5f842147000606df8d"
+        },
+        {
+          "sha": "cc292ce78b9f05f99ecb74fec446a01fa7b11013",
+          "date": "2026-10-24T07:48:00Z",
+          "message": "fix(health): add public readiness endpoint",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/cc292ce78b9f05f99ecb74fec446a01fa7b11013"
+        },
+        {
+          "sha": "cd5ba3864eeff51886247ba4e41d8b379d113bec",
+          "date": "2026-10-24T07:14:20Z",
+          "message": "fix(auth): add server-side AAL2 enforcement for credential recovery",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/cd5ba3864eeff51886247ba4e41d8b379d113bec"
+        },
+        {
+          "sha": "ca7dd3b926994e5b19dbe24a408029b8310ca5f7",
+          "date": "2026-10-24T07:11:57Z",
+          "message": "fix(test): replace explicit any in recovery MFA test mock",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/ca7dd3b926994e5b19dbe24a408029b8310ca5f7"
+        },
+        {
+          "sha": "fd435e1bf07bf5b5a147ba8aa18ba595c9c9016a",
+          "date": "2026-10-24T07:09:31Z",
+          "message": "ci: trigger recovery release verification",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/fd435e1bf07bf5b5a147ba8aa18ba595c9c9016a"
+        },
+        {
+          "sha": "c2a6fd009a562ddb5b0bfac8ea12f17113413a96",
+          "date": "2026-10-24T07:03:27Z",
+          "message": "fix(whatsapp): require mfa-confirmed credential recovery",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/c2a6fd009a562ddb5b0bfac8ea12f17113413a96"
+        },
+        {
+          "sha": "2193acad97c1b0a88a1b518ef5bd5f3f67db216e",
+          "date": "2026-10-24T06:56:45Z",
+          "message": "fix(whatsapp): remove unreachable duplicate recovery branch causing TS2367",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/2193acad97c1b0a88a1b518ef5bd5f3f67db216e"
+        },
+        {
+          "sha": "5dd088aa72a0c4afddb10678def34043602041b9",
+          "date": "2026-10-24T06:54:29Z",
+          "message": "fix(test): remove explicit any blocking credential recovery CI",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/5dd088aa72a0c4afddb10678def34043602041b9"
+        },
+        {
+          "sha": "f23af070f3a4c2ea968330a54c8dd4afe1e28683",
+          "date": "2026-10-24T05:54:33Z",
+          "message": "fix(whatsapp): recover undecryptable credentials safely",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/f23af070f3a4c2ea968330a54c8dd4afe1e28683"
+        },
+        {
+          "sha": "c914cb3a87d167a28aa1e3ecb98c49a09c1a7cc0",
+          "date": "2026-10-23T19:45:55Z",
+          "message": "fix(whatsapp): stage real channel outside recovery",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/c914cb3a87d167a28aa1e3ecb98c49a09c1a7cc0"
+        },
+        {
+          "sha": "25c42ef92328c21566156e66770dcd3586612cd2",
+          "date": "2026-10-23T19:45:22Z",
+          "message": "fix(gate-7): add safe WhatsApp credential recovery",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/25c42ef92328c21566156e66770dcd3586612cd2"
+        },
+        {
+          "sha": "d3c03e8b55cee3dbd260e7d71bea693b40adc644",
+          "date": "2026-10-23T18:23:26Z",
+          "message": "fix(whatsapp): verify subscribed app identity and distinguish local registration marker (#13)",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/d3c03e8b55cee3dbd260e7d71bea693b40adc644"
+        },
+        {
+          "sha": "8e83018c8ffffdca14e9d6eca5fddfa242975a42",
+          "date": "2026-10-23T13:37:16Z",
+          "message": "fix: align WACRM inbox connection badge with Meta verification\n\n* fix(inbox): align WhatsApp connection banner with Meta credential health endpoint\n\n* fix(i18n): restore missing pt contact-import messages for CI\n\n* fix(i18n): restore missing es contact-import messages for CI",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/8e83018c8ffffdca14e9d6eca5fddfa242975a42"
+        },
+        {
+          "sha": "80c3f9a1aecdaf21b98311f230fdaaaec7d85f7d",
+          "date": "2026-09-13T17:16:51Z",
+          "message": "Merge pull request #529 from karlmarxmint/fix/contacts-import-error-visibility\n\nfix(contacts): surface the real reason a CSV import row failed",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/80c3f9a1aecdaf21b98311f230fdaaaec7d85f7d"
+        },
+        {
+          "sha": "4ebe0849e7e3542b9e5e5bc8d6123f167383032d",
+          "date": "2026-09-13T17:16:44Z",
+          "message": "Merge pull request #510 from ArnasDon/dependabot/npm_and_yarn/xyflow/react-12.11.3\n\nchore(deps): bump @xyflow/react from 12.11.2 to 12.11.3",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/4ebe0849e7e3542b9e5e5bc8d6123f167383032d"
+        },
+        {
+          "sha": "56855a3f4680b785bf2d4adb262b9ca8d88b10a2",
+          "date": "2026-09-13T17:13:26Z",
+          "message": "Merge pull request #506 from ArnasDon/dependabot/github_actions/supabase/setup-cli-3\n\nchore(deps): bump supabase/setup-cli from 1 to 3",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/56855a3f4680b785bf2d4adb262b9ca8d88b10a2"
+        },
+        {
+          "sha": "6ab7ad7afa5a8983234bbc3b696d423ea94cfe43",
+          "date": "2026-09-13T16:11:59Z",
+          "message": "Merge pull request #579 from ArnasDon/feat/375-locales-pt-es\n\ni18n: add Brazilian Portuguese and Spanish catalogues (#375)",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/6ab7ad7afa5a8983234bbc3b696d423ea94cfe43"
+        },
+        {
+          "sha": "bbb6ff1a56500c3292757547642a7145a9b096a4",
+          "date": "2026-09-13T16:09:28Z",
+          "message": "i18n: translate the 236 keys added by #375 parts A/B into pt and es\n\nParts A and B (#577, #578) grew en.json from 1494 to 1730 leaf keys —\nnew namespaces SignupPage, ForgotPasswordPage, JoinPage, Notifications,\nAgents, Interactive, DashboardShell, Flows.header, plus toasts and\naria-labels inside Settings.whatsapp, Settings.members, Inbox and the\nbroadcast wizard. pt.json and es.json now cover all 1730 keys and pass\nthe placeholder-parity test.\n\nPart of #375\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/bbb6ff1a56500c3292757547642a7145a9b096a4"
+        },
+        {
+          "sha": "a8d8a12c97570ee05cbffa380b6bab4c5b9711cc",
+          "date": "2026-09-13T16:06:12Z",
+          "message": "i18n: add Brazilian Portuguese and Spanish catalogues (#375)\n\nAdd messages/pt.json (pt-BR) and messages/es.json (neutral Latin\nAmerican Spanish, informal \"tú\") as full key-for-key translations of\nen.json — 1494 leaf keys each, same structure and order.\n\nWire them into the parity test (TRANSLATED_LOCALES = ko, pt, es) and\nadd a placeholder-parity check: every translated string must keep the\nexact set of ICU {argument} names and rich-text <tag> names of its\nen counterpart, parse as ICU when en does, and carry the same literal\n{{n}} tokens when en is deliberately ICU-hostile. Uses a small\nself-contained ICU tokenizer (the formatjs parser is only a transitive\ndependency) whose agreement with next-intl's own parser is asserted.\n\nDocument NEXT_PUBLIC_APP_LOCALE (en | ko | pt | es) in\n.env.local.example, README and docs/docker.md. <html lang> already\nfollows getLocale(), so no layout change was needed.\n\nPart of #375\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/a8d8a12c97570ee05cbffa380b6bab4c5b9711cc"
+        },
+        {
+          "sha": "24d05d20f2ec92a74f7fbe70379968d4bb89dd80",
+          "date": "2026-09-13T16:05:46Z",
+          "message": "Merge pull request #578 from ArnasDon/feat/375-i18n-leftovers\n\ni18n: translate the remaining hardcoded toasts, labels and aria-labels (#375)",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/24d05d20f2ec92a74f7fbe70379968d4bb89dd80"
+        },
+        {
+          "sha": "50c11b24ffa5224439231a8fc7a864dfe2279ab3",
+          "date": "2026-09-13T15:56:21Z",
+          "message": "i18n: translate the remaining hardcoded toasts, labels and aria-labels (#375)\n\nPart B of #375 — the leftovers in components that already call\nuseTranslations. Every key lands inside the namespace the component\nalready opens, with matching Korean.\n\nSettings: whatsapp-config (22 toasts/confirm/placeholders, and the\n\"Stored token can't be decrypted\" banner now uses the existing\ntokenCorrupted key), members-tab, invite-member-dialog, ai-knowledge,\ntemplate-manager, settings-rail, appearance-panel, profile-form.\n\nInbox: composer AI/voice toasts; message-thread send/reaction/assignment\ntoasts plus the \"Customer\"/\"Unknown\" fallbacks.\n\nFlows: node-config-form (reuses the existing bodyText/pickTag keys),\nflow-editor-shell, and the delete confirm in flow-editor-state.\n\nAutomations: builder placeholder/aria-labels/step-kind captions; the\nlist row now reads the trigger name from the existing\nAutomations.builder.triggers.<id>.label keys, and formatRelative takes\na translator for the new Automations.relative keys (the module stays\nReact-free). The logs page passes the same translator.\n\nBroadcasts: step 2/3/4 (confirm dialog and unmapped-placeholder warning\nvia t.rich with ICU number/plural), broadcasts page, contacts page and\nsidebar aria-labels.\n\nDead English removed rather than translated: NODE_META.label/blurb and\nNODE_CATEGORIES labels in flows/shared.tsx were only used to seed\nnode_key slugs — the field is now slugSeed and documented as\ndeliberately untranslated; STATUS_META.label in flows/[id]/runs was\nnever referenced.\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/50c11b24ffa5224439231a8fc7a864dfe2279ab3"
+        },
+        {
+          "sha": "fce83f480e708bdb2b8f34ccb95cab21649cb94c",
+          "date": "2026-09-13T15:55:45Z",
+          "message": "Merge pull request #577 from ArnasDon/feat/375-i18n-pages\n\ni18n: translate the signup, forgot-password, join, notifications, agents, flow header and interactive builder screens (#375)",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/fce83f480e708bdb2b8f34ccb95cab21649cb94c"
+        },
+        {
+          "sha": "30d9c90db8357ad59519bed76320f148ebd514a4",
+          "date": "2026-09-13T15:55:42Z",
+          "message": "Merge pull request #575 from ArnasDon/feat/500-multi-app-secrets\n\nfeat(whatsapp): accept several Meta app secrets and document multi-WABA setups (#500)",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/30d9c90db8357ad59519bed76320f148ebd514a4"
+        },
+        {
+          "sha": "a4eb921d37ddce8868b8dbcd0e769d630243f516",
+          "date": "2026-09-13T15:51:28Z",
+          "message": "feat(whatsapp): accept several Meta app secrets and document multi-WABA setups (#500)\n\nwhatsapp_config is already per account (phone_number_id, waba_id,\nencrypted access_token), so many accounts connecting many WABAs works\ntoday — as long as every WABA sits under the ONE Meta App whose secret\nis in META_APP_SECRET. Meta signs each webhook delivery with the secret\nof the app the WABA is subscribed to, and the verifier compared against\na single secret, so WABAs under a second app were rejected with 401\nbefore the body was read.\n\n- META_APP_SECRET may now hold several secrets separated by commas\n  (trimmed, empties dropped). A delivery is accepted when its\n  X-Hub-Signature-256 matches any of them; every candidate is compared\n  with timingSafeEqual and the loop does not short-circuit. An unset,\n  empty or comma-only value still fails closed. `parseAppSecrets` is\n  exported for tests.\n- webhook-signature.test.ts gains multi-secret, wrong-secret,\n  empty-slot, tampering and comma-only cases.\n- META_APP_ID stays a single value: it is only used for the app-scoped\n  Resumable Upload behind image-header templates. The limitation is\n  spelled out in .env.local.example and docs/multi-waba.md (setup C).\n- docs/multi-waba.md describes the three setups — one app / many\n  WABAs (works out of the box, and how), WABAs under different apps\n  (comma-separated secrets, same callback URL in every app), and the\n  per-account app id that is not supported — plus how to check a\n  deployment. Linked from README's Documentation section.\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/a4eb921d37ddce8868b8dbcd0e769d630243f516"
+        },
+        {
+          "sha": "07023e59bfdcd9572ed5d6a2db6c37b6fca266d2",
+          "date": "2026-09-13T15:50:07Z",
+          "message": "Merge pull request #574 from ArnasDon/fix/505-whatsapp-connect-errors\n\nfix(whatsapp): explain why a Meta connection fails and validate WABA/phone pairing (#505)",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/07023e59bfdcd9572ed5d6a2db6c37b6fca266d2"
+        },
+        {
+          "sha": "af31c065c9a54ed64a309edc1765b7c46c50582e",
+          "date": "2026-09-13T15:50:03Z",
+          "message": "Merge pull request #567 from ArnasDon/fix/535-status-webhook-error-reason\n\nfix(webhook): persist Meta's failure reason on failed message statuses (#535)",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/af31c065c9a54ed64a309edc1765b7c46c50582e"
+        },
+        {
+          "sha": "6eb7eef820170a6318614169f17587973f0012de",
+          "date": "2026-09-13T15:49:18Z",
+          "message": "i18n: translate the signup, forgot-password, join, notifications, agents, flow header and interactive builder screens (#375)\n\nEvery user-visible string in these screens was still hardcoded English.\nMove them into next-intl with new namespaces (SignupPage,\nForgotPasswordPage, JoinPage, Notifications, Agents, Interactive,\nDashboardShell) plus a Flows.header sub-namespace; 135 keys, mirrored\nin ko.json.\n\n- Join page: the module-level ROLE_LABEL / FAIL_COPY tables become a\n  reason -> key map resolved via t() inside the component; role labels\n  reuse Settings.roles so the invite page and Members list agree.\n- Flow header: the status chip reuses Flows.list.status* so it can't\n  drift from the list badge.\n- Interactive preview stays namespace-free (it also renders inside the\n  inbox bubble); it now takes an optional `labels` prop with the\n  English fallbacks as defaults and the builder passes translated ones.\n- AI usage: the chart series key is the translated \"Tokens\" label so\n  the tooltip is localized; the per-model line uses an ICU plural.\n- src/app/layout.tsx metadata description deliberately left in English.\n\nPart of #375\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "url": "https://github.com/WhatsMediHQ/wacrm/commit/6eb7eef820170a6318614169f17587973f0012de"
+        }
+      ]
+    }
+  ],
+  "deletion_policy": {
+    "state": "NO_DELETION_APPROVED_BY_EVIDENCE",
+    "requirements": [
+      "Full source and history inventory, immutable backup and restore test",
+      "Exact hash or reviewed functional parity including unique assets",
+      "Check aliases, domains, callback origins, webhooks, env names, dependencies, ownership and rollback",
+      "Stage and test replacement, record acceptance and explicit deletion target",
+      "Delete only verified redundant resource; record result"
+    ],
+    "notes": "No source code or secrets stored here. Existing product gates preserved. All 15 in-window Vercel projects were inspected in current audit; no Git link metadata was exposed. No production migrations or deletion performed."
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "scope": "Founder/assistant project candidates only; ownership not conclusively established by deployment name. No vendor or WACRM source read. Metadata only, no backup.",
+  "counts": {
+    "deployments": 13,
+    "complete": 13,
+    "entries": 69,
+    "uniqueBlobs": 27
+  },
+  "records": [
+    {
+      "id": "dpl_LbefGt45JeywXXvQg65ccsEuNgYo",
+      "project": "whatsmedi-pharmacy-brand",
+      "url": "whatsmedi-pharmacy-brand-1vu593n3d-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T09:40:07.864Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 7,
+        "returnedFiles": 7,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/public/brand/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/public/index.html",
+          "uid": "5aaa89118332e421075dd84d8dfaabe265444db2"
+        },
+        {
+          "path": "src/public/onboard.html",
+          "uid": "ed5d182b855612cbef7dccba3d5d898a053eb627"
+        },
+        {
+          "path": "src/public/review.css",
+          "uid": "c62e482116bb681733670a42916b62813e6f1486"
+        },
+        {
+          "path": "src/public/review.html",
+          "uid": "f7bff4b5007fa9bdb0dae1f0485e67d250fa43df"
+        },
+        {
+          "path": "src/public/style.css",
+          "uid": "385f9c026b9454f743a91aba6d2323d5450e6058"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "b9b4a8e4b3835892217216416637cefa449bf696"
+        }
+      ]
+    },
+    {
+      "id": "dpl_GWBqYhnNEbkciLHdZazwcja83jqB",
+      "project": "whatsmedi-pharmacy-brand",
+      "url": "whatsmedi-pharmacy-brand-my4j70zye-drsmhealth-2137.vercel.app",
+      "created": "2026-12-14T09:08:05.708Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 5,
+        "returnedFiles": 5,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/public/brand/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/public/index.html",
+          "uid": "5aaa89118332e421075dd84d8dfaabe265444db2"
+        },
+        {
+          "path": "src/public/onboard.html",
+          "uid": "ed5d182b855612cbef7dccba3d5d898a053eb627"
+        },
+        {
+          "path": "src/public/style.css",
+          "uid": "385f9c026b9454f743a91aba6d2323d5450e6058"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "b9b4a8e4b3835892217216416637cefa449bf696"
+        }
+      ]
+    },
+    {
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-dtch8bt27-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:54:43.098Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 9,
+        "returnedFiles": 9,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/.openai/hosting.json",
+          "uid": "1640172942a7222c135a05d095bc38c3f191ac16"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "d7e9634915b8d4f2075c3fe52e787697cee874d4"
+        },
+        {
+          "path": "src/package.json",
+          "uid": "9a680eb730b75d8d28755b09fb1e867192044eda"
+        },
+        {
+          "path": "src/scripts/prepare-sites-build.mjs",
+          "uid": "43de1eba60e049e9f8af93659f696a960664d381"
+        },
+        {
+          "path": "src/src/App.jsx",
+          "uid": "777da486c0d1e176e90a599e485132409700415a"
+        },
+        {
+          "path": "src/src/main.jsx",
+          "uid": "4569dfa0fc01a8123cbd802f556b5837bac4a6df"
+        },
+        {
+          "path": "src/src/styles.css",
+          "uid": "8ce68ea67eb360bc15644a8f48ae6ee988224a92"
+        },
+        {
+          "path": "src/vite.config.mjs",
+          "uid": "0a8b260dc11d66c12a9a27035ca038b2e060a33d"
+        },
+        {
+          "path": "src/worker/index.js",
+          "uid": "69314641e958a1b5f4a1bf8b5ce3c68dd404104e"
+        }
+      ]
+    },
+    {
+      "id": "dpl_6grxDXRYmPm4jRHjPQ3SFJDiFDmU",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-ak4ynfknw-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:51:41.831Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 9,
+        "returnedFiles": 9,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/.openai/hosting.json",
+          "uid": "1640172942a7222c135a05d095bc38c3f191ac16"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "d7e9634915b8d4f2075c3fe52e787697cee874d4"
+        },
+        {
+          "path": "src/package.json",
+          "uid": "9a680eb730b75d8d28755b09fb1e867192044eda"
+        },
+        {
+          "path": "src/scripts/prepare-sites-build.mjs",
+          "uid": "43de1eba60e049e9f8af93659f696a960664d381"
+        },
+        {
+          "path": "src/src/App.jsx",
+          "uid": "4db75818e51e07a99c1b9ac9109d4935e9689765"
+        },
+        {
+          "path": "src/src/main.jsx",
+          "uid": "4569dfa0fc01a8123cbd802f556b5837bac4a6df"
+        },
+        {
+          "path": "src/src/styles.css",
+          "uid": "8ce68ea67eb360bc15644a8f48ae6ee988224a92"
+        },
+        {
+          "path": "src/vite.config.mjs",
+          "uid": "0a8b260dc11d66c12a9a27035ca038b2e060a33d"
+        },
+        {
+          "path": "src/worker/index.js",
+          "uid": "69314641e958a1b5f4a1bf8b5ce3c68dd404104e"
+        }
+      ]
+    },
+    {
+      "id": "dpl_5n1zp58sroAbh2NLLcbYT4yq1nFJ",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-225zbs8bh-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:31:37.652Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 9,
+        "returnedFiles": 9,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/.openai/hosting.json",
+          "uid": "1640172942a7222c135a05d095bc38c3f191ac16"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "d7e9634915b8d4f2075c3fe52e787697cee874d4"
+        },
+        {
+          "path": "src/package.json",
+          "uid": "9a680eb730b75d8d28755b09fb1e867192044eda"
+        },
+        {
+          "path": "src/scripts/prepare-sites-build.mjs",
+          "uid": "43de1eba60e049e9f8af93659f696a960664d381"
+        },
+        {
+          "path": "src/src/App.jsx",
+          "uid": "19ba9d7fc60630109573af2194c167b1e5e583d1"
+        },
+        {
+          "path": "src/src/main.jsx",
+          "uid": "4569dfa0fc01a8123cbd802f556b5837bac4a6df"
+        },
+        {
+          "path": "src/src/styles.css",
+          "uid": "8ce68ea67eb360bc15644a8f48ae6ee988224a92"
+        },
+        {
+          "path": "src/vite.config.mjs",
+          "uid": "0a8b260dc11d66c12a9a27035ca038b2e060a33d"
+        },
+        {
+          "path": "src/worker/index.js",
+          "uid": "69314641e958a1b5f4a1bf8b5ce3c68dd404104e"
+        }
+      ]
+    },
+    {
+      "id": "dpl_2NBZCcUtnQHZt9KwLgEFYXQLFC4T",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-re6n3hm3h-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:21:36.283Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 9,
+        "returnedFiles": 9,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/.openai/hosting.json",
+          "uid": "1640172942a7222c135a05d095bc38c3f191ac16"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "d7e9634915b8d4f2075c3fe52e787697cee874d4"
+        },
+        {
+          "path": "src/package.json",
+          "uid": "9a680eb730b75d8d28755b09fb1e867192044eda"
+        },
+        {
+          "path": "src/scripts/prepare-sites-build.mjs",
+          "uid": "43de1eba60e049e9f8af93659f696a960664d381"
+        },
+        {
+          "path": "src/src/App.jsx",
+          "uid": "19ba9d7fc60630109573af2194c167b1e5e583d1"
+        },
+        {
+          "path": "src/src/main.jsx",
+          "uid": "4569dfa0fc01a8123cbd802f556b5837bac4a6df"
+        },
+        {
+          "path": "src/src/styles.css",
+          "uid": "0054039959e2e5e0dd527b28ea93c5c41b6ca6de"
+        },
+        {
+          "path": "src/vite.config.mjs",
+          "uid": "0a8b260dc11d66c12a9a27035ca038b2e060a33d"
+        },
+        {
+          "path": "src/worker/index.js",
+          "uid": "69314641e958a1b5f4a1bf8b5ce3c68dd404104e"
+        }
+      ]
+    },
+    {
+      "id": "dpl_Gu1sSf5nPLEPyKHSCLfg1Hi56LhC",
+      "project": "medcaregpt-dashboard",
+      "url": "medcaregpt-dashboard-jbsvvk9ze-drsmhealth-2137.vercel.app",
+      "created": "2026-11-19T08:20:23.448Z",
+      "state": "ERROR",
+      "target": "production",
+      "context": {
+        "totalFiles": 8,
+        "returnedFiles": 8,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "d7e9634915b8d4f2075c3fe52e787697cee874d4"
+        },
+        {
+          "path": "src/package.json",
+          "uid": "9a680eb730b75d8d28755b09fb1e867192044eda"
+        },
+        {
+          "path": "src/scripts/prepare-sites-build.mjs",
+          "uid": "43de1eba60e049e9f8af93659f696a960664d381"
+        },
+        {
+          "path": "src/src/App.jsx",
+          "uid": "19ba9d7fc60630109573af2194c167b1e5e583d1"
+        },
+        {
+          "path": "src/src/main.jsx",
+          "uid": "4569dfa0fc01a8123cbd802f556b5837bac4a6df"
+        },
+        {
+          "path": "src/src/styles.css",
+          "uid": "0054039959e2e5e0dd527b28ea93c5c41b6ca6de"
+        },
+        {
+          "path": "src/vite.config.mjs",
+          "uid": "0a8b260dc11d66c12a9a27035ca038b2e060a33d"
+        },
+        {
+          "path": "src/worker/index.js",
+          "uid": "69314641e958a1b5f4a1bf8b5ce3c68dd404104e"
+        }
+      ]
+    },
+    {
+      "id": "dpl_DLCxfh2YaJWo96SqaEnmU1awZHSf",
+      "project": "whatsmedi-healthmap-public",
+      "url": "whatsmedi-healthmap-public-k7mw1t5fi-drsmhealth-2137.vercel.app",
+      "created": "2026-11-08T07:41:42.471Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 4,
+        "returnedFiles": 4,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/canonical-healthmap-patch.cjs",
+          "uid": "c619663c699e4ad1cca1bfb394549d2b378bd28f"
+        },
+        {
+          "path": "src/canonical-ia-patch.cjs",
+          "uid": "9811609db3b4a33a6550de9e59dfadc49ef34e21"
+        },
+        {
+          "path": "src/canonical-site-patch.cjs",
+          "uid": "9810bbc96b6fb30ca1e97e12afb222d84c57610c"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "d0f6c5705109f699dcb5cf00a6c7ac4fccedd943"
+        }
+      ]
+    },
+    {
+      "id": "dpl_8i2GGyf1R5j94pxvR5vy8zBU4z33",
+      "project": "whatsmedi-healthmap-public",
+      "url": "whatsmedi-healthmap-public-5q5oy4le6-drsmhealth-2137.vercel.app",
+      "created": "2026-11-08T07:41:13.010Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 3,
+        "returnedFiles": 3,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/canonical-healthmap-patch.cjs",
+          "uid": "c619663c699e4ad1cca1bfb394549d2b378bd28f"
+        },
+        {
+          "path": "src/canonical-ia-patch.cjs",
+          "uid": "9811609db3b4a33a6550de9e59dfadc49ef34e21"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "d0f6c5705109f699dcb5cf00a6c7ac4fccedd943"
+        }
+      ]
+    },
+    {
+      "id": "dpl_4UdZCXtQPtg5MKBviu51Lfk5cgPc",
+      "project": "whatsmedi-healthmap-public",
+      "url": "whatsmedi-healthmap-public-dtmnjl3bi-drsmhealth-2137.vercel.app",
+      "created": "2026-11-07T22:01:17.334Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/canonical-healthmap-patch.cjs",
+          "uid": "c619663c699e4ad1cca1bfb394549d2b378bd28f"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "d0f6c5705109f699dcb5cf00a6c7ac4fccedd943"
+        }
+      ]
+    },
+    {
+      "id": "dpl_ARnPedzrW7QShV9sk8CSiJCp6smj",
+      "project": "whatsmedi-universal-explore-preview",
+      "url": "whatsmedi-universal-explore-preview-kz2blhp65-drsmhealth-2137.vercel.app",
+      "created": "2026-11-03T10:59:43.375Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "fd7334282cb26e3ae57d9303e1c10bf3e215f554"
+        }
+      ]
+    },
+    {
+      "id": "dpl_Gwx6T6VJiPQBfBxxXohEbU724RxK",
+      "project": "whatsmedi-conversation-demo-30oct",
+      "url": "whatsmedi-conversation-demo-30oct-5pfigp8mh-drsmhealth-2137.vercel.app",
+      "created": "2026-10-30T18:08:02.335Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "a946593e28e1b361cd02dcd53a8a05af830c668b"
+        }
+      ]
+    },
+    {
+      "id": "dpl_63RtRFeV8wMWPMLVtyGHzozg13P5",
+      "project": "whatsmedi-hero-refinement-preview",
+      "url": "whatsmedi-hero-refinement-preview-c21nbd3id-drsmhealth-2137.vercel.app",
+      "created": "2026-10-09T11:45:51.679Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "3ab7c0e379181b183e2bdf37bdcd62667f1576f1"
+        },
+        {
+          "path": "src/style.css",
+          "uid": "8088712caf0e5f2d8a3cd52c0d79b2201f7d45b1"
+        }
+      ]
+    }
+  ]
+}

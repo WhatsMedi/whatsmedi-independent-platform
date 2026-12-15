@@ -1,0 +1,509 @@
+{
+  "scope": "104 non-WACRM deployment records; no vendor repository touched. Provenance pending where not established. Identical file manifest does not prove runtime equivalence.",
+  "counts": {
+    "scanned": 104,
+    "complete": 97,
+    "partial": 5,
+    "unavailable": 2,
+    "fileEntries": 9909,
+    "distinctUIDs": 990,
+    "repeatUIDEntries": 8919,
+    "identicalManifestGroups": 0,
+    "extraIdenticalSnapshots": 0
+  },
+  "manifestFiles": [
+    "source-manifests-2026-12-15-specialized.json",
+    "source-manifests-2026-12-15-seeker.json",
+    "source-manifests-2026-12-15-pharmacy.json",
+    "source-manifests-2026-12-15-public-01.json",
+    "source-manifests-2026-12-15-public-02.json",
+    "source-manifests-2026-12-15-october-01.json",
+    "source-manifests-2026-12-15-october-02.json",
+    "source-manifests-2026-12-15-core-launch.json"
+  ],
+  "duplicateGroups": [],
+  "partial": [
+    {
+      "id": "dpl_CKpMAPqBchSW9xkkHRu2QtzR5MU9",
+      "project": "whatsmedi-home-public-review",
+      "context": {
+        "totalFiles": 1984,
+        "returnedFiles": 483,
+        "truncated": true,
+        "omittedFiles": 1501,
+        "selection": "shallowest-first",
+        "incompleteDirectories": [
+          {
+            "path": "src/apps/master-website/src",
+            "omittedFiles": 133
+          },
+          {
+            "path": "src/docs/gates/gate-2/evidence-20260926",
+            "omittedFiles": 119
+          },
+          {
+            "path": "src/docs/gates/gate-4/hosted-execution",
+            "omittedFiles": 63
+          },
+          {
+            "path": "src/docs/gates/gate-3/hosted-certification-20260927",
+            "omittedFiles": 60
+          },
+          {
+            "path": "src/docs/gates/gate-4/next-closure-20261003",
+            "omittedFiles": 60
+          },
+          {
+            "path": "src/src/lib/whatsapp",
+            "omittedFiles": 44
+          },
+          {
+            "path": "src/docs/gates/gate-1/evidence-20260926",
+            "omittedFiles": 36
+          },
+          {
+            "path": "src/docs/gates/gate-4/reconciliation-20261003",
+            "omittedFiles": 36
+          },
+          {
+            "path": "src/docs/gates/gate-7",
+            "omittedFiles": 36
+          },
+          {
+            "path": "src/docs/gates/gate-1/pharmacy/evidence/continuation-20261007",
+            "omittedFiles": 34
+          },
+          {
+            "path": "src/src/whatsmedi/agent-runtime",
+            "omittedFiles": 34
+          },
+          {
+            "path": "src/src/whatsmedi/medcaregpt",
+            "omittedFiles": 33
+          },
+          {
+            "path": "src/apps/master-website/src/brand",
+            "omittedFiles": 29
+          },
+          {
+            "path": "src/apps/master-website/src/admin",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/apps/master-website/src/partner",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/docs/gates/gate-5",
+            "omittedFiles": 23
+          },
+          {
+            "path": "src/docs/gates/gate-4",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/components/settings",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/components/ui",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/lib/ai",
+            "omittedFiles": 20
+          }
+        ],
+        "guidance": "Only 483 of 1984 files are listed. Do not conclude that a file is missing from the deployment because it is absent here; incompleteDirectories shows where files were left out."
+      }
+    },
+    {
+      "id": "dpl_9qKjh4WD5F4CK61Ckmge5G2ym2eu",
+      "project": "whatsmedi-independent-platform",
+      "context": {
+        "totalFiles": 2029,
+        "returnedFiles": 444,
+        "truncated": true,
+        "omittedFiles": 1585,
+        "selection": "shallowest-first",
+        "incompleteDirectories": [
+          {
+            "path": "src/supabase/migrations",
+            "omittedFiles": 122
+          },
+          {
+            "path": "src/src/whatsmedi/health-os",
+            "omittedFiles": 51
+          },
+          {
+            "path": "src/src/lib/whatsapp",
+            "omittedFiles": 48
+          },
+          {
+            "path": "src/src/whatsmedi/medcaregpt",
+            "omittedFiles": 46
+          },
+          {
+            "path": "src/src/whatsmedi/pharmacy",
+            "omittedFiles": 42
+          },
+          {
+            "path": "src/src/whatsmedi/agent-runtime",
+            "omittedFiles": 39
+          },
+          {
+            "path": "src/src/whatsmedi/carenetwork",
+            "omittedFiles": 30
+          },
+          {
+            "path": "src/src/whatsmedi/health-context",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/src/whatsmedi/website",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/src/components/settings",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/components/ui",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/lib/ai",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/whatsmedi/operations",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/lib",
+            "omittedFiles": 20
+          },
+          {
+            "path": "out/api/provider",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/whatsmedi/provider-experience",
+            "omittedFiles": 19
+          },
+          {
+            "path": "src/src/whatsmedi/build-control",
+            "omittedFiles": 18
+          },
+          {
+            "path": "src/src/lib/flows",
+            "omittedFiles": 17
+          },
+          {
+            "path": "out/api/v1/whatsmedi/pharmacy",
+            "omittedFiles": 16
+          },
+          {
+            "path": "src/src/whatsmedi/messaging",
+            "omittedFiles": 15
+          }
+        ],
+        "guidance": "Only 444 of 2029 files are listed. Do not conclude that a file is missing from the deployment because it is absent here; incompleteDirectories shows where files were left out."
+      }
+    },
+    {
+      "id": "dpl_7fZbQQ6t7ashjosUu4vhxrSqitL5",
+      "project": "whatsmedi-independent-platform",
+      "context": {
+        "totalFiles": 2029,
+        "returnedFiles": 445,
+        "truncated": true,
+        "omittedFiles": 1584,
+        "selection": "shallowest-first",
+        "incompleteDirectories": [
+          {
+            "path": "src/supabase/migrations",
+            "omittedFiles": 121
+          },
+          {
+            "path": "src/src/whatsmedi/health-os",
+            "omittedFiles": 51
+          },
+          {
+            "path": "src/src/lib/whatsapp",
+            "omittedFiles": 48
+          },
+          {
+            "path": "src/src/whatsmedi/medcaregpt",
+            "omittedFiles": 46
+          },
+          {
+            "path": "src/src/whatsmedi/pharmacy",
+            "omittedFiles": 42
+          },
+          {
+            "path": "src/src/whatsmedi/agent-runtime",
+            "omittedFiles": 39
+          },
+          {
+            "path": "src/src/whatsmedi/carenetwork",
+            "omittedFiles": 26
+          },
+          {
+            "path": "src/src/whatsmedi/health-context",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/src/whatsmedi/website",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/src/components/settings",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/components/ui",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/lib/ai",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/whatsmedi/operations",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/lib",
+            "omittedFiles": 20
+          },
+          {
+            "path": "out/api/provider",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/whatsmedi/provider-experience",
+            "omittedFiles": 19
+          },
+          {
+            "path": "src/src/whatsmedi/build-control",
+            "omittedFiles": 18
+          },
+          {
+            "path": "src/src/lib/flows",
+            "omittedFiles": 17
+          },
+          {
+            "path": "src/src/whatsmedi/messaging",
+            "omittedFiles": 15
+          },
+          {
+            "path": "out/api/v1/whatsmedi/pharmacy",
+            "omittedFiles": 14
+          }
+        ],
+        "guidance": "Only 445 of 2029 files are listed. Do not conclude that a file is missing from the deployment because it is absent here; incompleteDirectories shows where files were left out."
+      }
+    },
+    {
+      "id": "dpl_4ZK8Ppe9VMaTWZk4s8uUKwAmboqs",
+      "project": "whatsmedi-independent-platform",
+      "context": {
+        "totalFiles": 2011,
+        "returnedFiles": 443,
+        "truncated": true,
+        "omittedFiles": 1568,
+        "selection": "shallowest-first",
+        "incompleteDirectories": [
+          {
+            "path": "src/supabase/migrations",
+            "omittedFiles": 121
+          },
+          {
+            "path": "src/src/whatsmedi/health-os",
+            "omittedFiles": 51
+          },
+          {
+            "path": "src/src/lib/whatsapp",
+            "omittedFiles": 48
+          },
+          {
+            "path": "src/src/whatsmedi/medcaregpt",
+            "omittedFiles": 46
+          },
+          {
+            "path": "src/src/whatsmedi/pharmacy",
+            "omittedFiles": 42
+          },
+          {
+            "path": "src/src/whatsmedi/agent-runtime",
+            "omittedFiles": 39
+          },
+          {
+            "path": "src/src/whatsmedi/carenetwork",
+            "omittedFiles": 26
+          },
+          {
+            "path": "src/src/whatsmedi/health-context",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/src/whatsmedi/website",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/src/components/settings",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/components/ui",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/lib/ai",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/whatsmedi/operations",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/lib",
+            "omittedFiles": 20
+          },
+          {
+            "path": "out/api/provider",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/whatsmedi/provider-experience",
+            "omittedFiles": 19
+          },
+          {
+            "path": "src/src/whatsmedi/build-control",
+            "omittedFiles": 18
+          },
+          {
+            "path": "src/src/lib/flows",
+            "omittedFiles": 17
+          },
+          {
+            "path": "src/src/whatsmedi/messaging",
+            "omittedFiles": 15
+          },
+          {
+            "path": "out/api/v1/whatsmedi/pharmacy",
+            "omittedFiles": 14
+          }
+        ],
+        "guidance": "Only 443 of 2011 files are listed. Do not conclude that a file is missing from the deployment because it is absent here; incompleteDirectories shows where files were left out."
+      }
+    },
+    {
+      "id": "dpl_Fk1dyjNNpWDy6daGYoaKGCrG4ZWt",
+      "project": "whatsmedi-independent-platform",
+      "context": {
+        "totalFiles": 1800,
+        "returnedFiles": 442,
+        "truncated": true,
+        "omittedFiles": 1358,
+        "selection": "shallowest-first",
+        "incompleteDirectories": [
+          {
+            "path": "src/supabase/migrations",
+            "omittedFiles": 71
+          },
+          {
+            "path": "src/src/lib/whatsapp",
+            "omittedFiles": 48
+          },
+          {
+            "path": "src/src/whatsmedi/medcaregpt",
+            "omittedFiles": 39
+          },
+          {
+            "path": "src/src/whatsmedi/agent-runtime",
+            "omittedFiles": 37
+          },
+          {
+            "path": "src/src/components/settings",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/components/ui",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/lib/ai",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/src/whatsmedi/operations",
+            "omittedFiles": 23
+          },
+          {
+            "path": "src/src/whatsmedi/website",
+            "omittedFiles": 23
+          },
+          {
+            "path": "src/src/lib",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/whatsmedi/carenetwork",
+            "omittedFiles": 19
+          },
+          {
+            "path": "out/api/provider",
+            "omittedFiles": 18
+          },
+          {
+            "path": "src/src/lib/flows",
+            "omittedFiles": 17
+          },
+          {
+            "path": "src/src/whatsmedi/pharmacy",
+            "omittedFiles": 17
+          },
+          {
+            "path": "src/src/whatsmedi/provider-experience",
+            "omittedFiles": 14
+          },
+          {
+            "path": "out/api/v1/whatsmedi/pharmacy",
+            "omittedFiles": 14
+          },
+          {
+            "path": "src/src/components/inbox",
+            "omittedFiles": 13
+          },
+          {
+            "path": "src/src/whatsmedi/build-control",
+            "omittedFiles": 13
+          },
+          {
+            "path": "out/api/v1",
+            "omittedFiles": 13
+          },
+          {
+            "path": "src/src/lib/auth",
+            "omittedFiles": 12
+          }
+        ],
+        "guidance": "Only 442 of 1800 files are listed. Do not conclude that a file is missing from the deployment because it is absent here; incompleteDirectories shows where files were left out."
+      }
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "dpl_G41K6Z8Uf79d8Y3wHtyRzfNW6YFo",
+      "project": "whatsmedi-home-public-review",
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='{\"error\":{\"message\":\"Vercel API request failed (404: not_found). File tree not found\",\"recovery\":\"Check the API message, "
+    },
+    {
+      "id": "dpl_2PzhCvW18FEtF49XabJLzEpkxszY",
+      "project": "whatsmedi-home-public-review",
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='{\"error\":{\"message\":\"Vercel API request failed (404: not_found). File tree not found\",\"recovery\":\"Check the API message, "
+    }
+  ]
+}

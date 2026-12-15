@@ -1,0 +1,325 @@
+{
+  "scope": "Founder/assistant project candidates; provenance pending; metadata only.",
+  "counts": {
+    "deployments": 14,
+    "complete": 14,
+    "entries": 26,
+    "uniqueBlobs": 19
+  },
+  "records": [
+    {
+      "id": "dpl_C9UxWLPsP9dnpv6aNoyPxLgc4Yo4",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-o7gx04ws3-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T09:45:45.495Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 4,
+        "returnedFiles": 4,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/api/clock.js",
+          "uid": "8aca9824446657d11c0c6ccd89c5c5496791c501"
+        },
+        {
+          "path": "src/src/index.html",
+          "uid": "02a06cfdabc7e9c6799d43481dedf7fde7d376d0"
+        },
+        {
+          "path": "src/src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        },
+        {
+          "path": "out/api/clock",
+          "uid": "team_kq7EHWXIgYgKJYAGvDMd7hpc-cd1e81159bfa81124d5550b19d5d15aff0"
+        }
+      ]
+    },
+    {
+      "id": "dpl_EPdYwuVgwjBCus6rHAJRjZoa5p6f",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-c27axh7oi-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T08:06:13.348Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 4,
+        "returnedFiles": 4,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/api/clock.js",
+          "uid": "56c1f7ca932a7e1ea7aa82772c8965b0f50df430"
+        },
+        {
+          "path": "src/src/index.html",
+          "uid": "bcfe8b27ceaa744b0f0e4b2c31c24dfbdf9f5835"
+        },
+        {
+          "path": "src/src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        },
+        {
+          "path": "out/api/clock",
+          "uid": "team_kq7EHWXIgYgKJYAGvDMd7hpc-fa7cb6486e6f664d1872c905e41ce721e1"
+        }
+      ]
+    },
+    {
+      "id": "dpl_58VvC3mkiYrRihgsaqudrk3yfUsd",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-b9icepbis-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:52:20.778Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/src/index.html",
+          "uid": "8f671a941b152ad482b8948e3b7b789cc19dce7a"
+        },
+        {
+          "path": "src/src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        }
+      ]
+    },
+    {
+      "id": "dpl_EGddELKcgcJf3NgyT3xfW7YHixcc",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-fww4jynzy-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:45:29.764Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/src/index.html",
+          "uid": "b38f4fa8fa5da62228a1a4bc24ffaff906108ee9"
+        },
+        {
+          "path": "src/src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        }
+      ]
+    },
+    {
+      "id": "dpl_BwZ7ZE6C9S32WE7wKBy9aHTnhC1E",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-2lbgvrlk6-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:37:45.703Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/src/index.html",
+          "uid": "e6953d0d641e745bd06500643e8a511706a93db9"
+        },
+        {
+          "path": "src/src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        }
+      ]
+    },
+    {
+      "id": "dpl_daZmN68DWBX21oAPDGDHUhPdm6EP",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-ra2ncmqik-drsmhealth-2137.vercel.app",
+      "created": "2026-12-07T07:32:26.311Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/src/index.html",
+          "uid": "65043e6971dae9f0e24abb6f13331c4467d4ec53"
+        },
+        {
+          "path": "src/src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        }
+      ]
+    },
+    {
+      "id": "dpl_HoXo2pUeJsSieCqWMXZJwGsejekt",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-a48tb8lhc-drsmhealth-2137.vercel.app",
+      "created": "2026-12-06T07:30:23.090Z",
+      "state": "READY",
+      "target": "staging",
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "5a5d93cc60c09ada3f6f2e8bfde48213cd20374b"
+        },
+        {
+          "path": "src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        }
+      ]
+    },
+    {
+      "id": "dpl_dGJGb8XUX6EUBR1gbrbjg8Ys3CQY",
+      "project": "whatsmedi-seeker-test-dec06",
+      "url": "whatsmedi-seeker-test-dec06-anpq059ip-drsmhealth-2137.vercel.app",
+      "created": "2026-12-06T06:25:41.832Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 2,
+        "returnedFiles": 2,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "979500a49aa9185dc88cfc30ff57d20827433ea8"
+        },
+        {
+          "path": "src/robots.txt",
+          "uid": "63657cbb7d7086c56b0cd4e5c6999bb683664868"
+        }
+      ]
+    },
+    {
+      "id": "dpl_33PftMRTGRNjKB45dV3eZPYhY6NA",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-4ewfab0a3-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T17:35:25.014Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "05055c8e25367edb170946e6ca064202d6b64d2f"
+        }
+      ]
+    },
+    {
+      "id": "dpl_5D2DGG3kLhDxJW7LE6pGkmjjtH8k",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-f5jt5gtbr-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T17:11:58.868Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "895ac5c802335ec1b47a8d6b08c118aafae79ea5"
+        }
+      ]
+    },
+    {
+      "id": "dpl_FnhqYLcirYAYYTVihqYbFSSkwWZM",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-8h5l88u9a-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T16:51:07.175Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "2c69ce1bfcd1498c5745d7db727cfd981eb2bdcf"
+        }
+      ]
+    },
+    {
+      "id": "dpl_GdKWNxoUt842MBhhwFnqDkeN56cN",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-1xvbwkb8p-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T16:37:30.143Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "0c5c9f6d99d954e893bb1ee3ceab381450db8c10"
+        }
+      ]
+    },
+    {
+      "id": "dpl_5rrkEBusr8HWwEVVzyk29mHpCzLg",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-5ppaacsxi-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T15:54:04.549Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "038fcfa40b75eedb60625664fabc7680f8348abe"
+        }
+      ]
+    },
+    {
+      "id": "dpl_284xWp114P9VaCcdfGAhwcRZx8uy",
+      "project": "whatsmedi-seeker-ssrs01-html-preview",
+      "url": "whatsmedi-seeker-ssrs01-html-preview-ljol83ian-drsmhealth-2137.vercel.app",
+      "created": "2026-11-16T15:31:41.661Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 1,
+        "returnedFiles": 1,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/index.html",
+          "uid": "8a819bf634719c696180f08860dfdea249965080"
+        }
+      ]
+    }
+  ]
+}
