@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    70,
+    84
+  ],
+  "records": [
+    {
+      "path": "testing/integration/caregiver-authority-contract.test.mjs",
+      "blob": "c4425eb17e5502f5836d891e506d196a94f43fa4",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c4425eb17e5502f5836d891e506d196a94f43fa4.source",
+      "status": "RECOVERED",
+      "length": 4515
+    },
+    {
+      "path": "testing/integration/commercial-ledger.test.mjs",
+      "blob": "a24fdcc4a4393567ba6a1b6de7877a2b714a84e3",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a24fdcc4a4393567ba6a1b6de7877a2b714a84e3.source",
+      "status": "RECOVERED",
+      "length": 4249
+    },
+    {
+      "path": "testing/integration/communication-gateway-worker.mjs",
+      "blob": "fdf0ce5adc46ac759a6d9d9692331a26b66bb0c9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-fdf0ce5adc46ac759a6d9d9692331a26b66bb0c9.source",
+      "status": "RECOVERED",
+      "length": 238
+    },
+    {
+      "path": "testing/integration/communication-gateway.test.mjs",
+      "blob": "c58be78e4a7c311d48eb15a79f7307d87b032f34",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c58be78e4a7c311d48eb15a79f7307d87b032f34.source",
+      "status": "RECOVERED",
+      "length": 9196
+    },
+    {
+      "path": "testing/integration/cross-tenant-diagnostic.test.mjs",
+      "blob": "89174fccdc78830d6dd5681797c93867345f4137",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-89174fccdc78830d6dd5681797c93867345f4137.source",
+      "status": "RECOVERED",
+      "length": 15700
+    },
+    {
+      "path": "testing/integration/diagnostic-workspace.test.mjs",
+      "blob": "3a967d142a6fa49b5a81e752b279ade2f97bf008",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-3a967d142a6fa49b5a81e752b279ade2f97bf008.source",
+      "status": "RECOVERED",
+      "length": 10973
+    },
+    {
+      "path": "testing/integration/discovery-selection.test.mjs",
+      "blob": "9112fb138eca5265c51335b225785f48ce526e92",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9112fb138eca5265c51335b225785f48ce526e92.source",
+      "status": "RECOVERED",
+      "length": 5065
+    },
+    {
+      "path": "testing/integration/discovery-workspace.test.mjs",
+      "blob": "337356cb9781e2d9fe0291348b6aff3270b61136",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-337356cb9781e2d9fe0291348b6aff3270b61136.source",
+      "status": "RECOVERED",
+      "length": 5650
+    },
+    {
+      "path": "testing/integration/followup-binding-contract.test.mjs",
+      "blob": "63d4e3a35af9907ff9867c436030464c25ba75c7",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-63d4e3a35af9907ff9867c436030464c25ba75c7.source",
+      "status": "RECOVERED",
+      "length": 10498
+    },
+    {
+      "path": "testing/integration/followup-workspace.test.mjs",
+      "blob": "27b22efef76f5c100475e8180cdb21eeedac3de6",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-27b22efef76f5c100475e8180cdb21eeedac3de6.source",
+      "status": "RECOVERED",
+      "length": 11325
+    },
+    {
+      "path": "testing/integration/health-os-sqlite-repository.test.mjs",
+      "blob": "0a2112f4e39c7ff0dab7a52b7673f02f44743bf8",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-0a2112f4e39c7ff0dab7a52b7673f02f44743bf8.source",
+      "status": "RECOVERED",
+      "length": 18090
+    },
+    {
+      "path": "testing/integration/health-os-sqlite-worker.mjs",
+      "blob": "86dfd93230d412ad34a70cfde5ab313b4784b504",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-86dfd93230d412ad34a70cfde5ab313b4784b504.source",
+      "status": "RECOVERED",
+      "length": 2700
+    },
+    {
+      "path": "testing/integration/homecare-replacement-contract.test.mjs",
+      "blob": "172ff63410a8070d8c6d0cad1c907629f3d640f3",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-172ff63410a8070d8c6d0cad1c907629f3d640f3.source",
+      "status": "RECOVERED",
+      "length": 8404
+    },
+    {
+      "path": "testing/integration/imaging-security-contract.test.mjs",
+      "blob": "c9d98015f93db1542c3ec94ce02926064f213436",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c9d98015f93db1542c3ec94ce02926064f213436.source",
+      "status": "RECOVERED",
+      "length": 6286
+    }
+  ]
+}

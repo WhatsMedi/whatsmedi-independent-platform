@@ -1,0 +1,57 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+import {fileURLToPath} from 'node:url'
+import {DatabaseSync} from 'node:sqlite'
+
+test('Homecare no-show retains its audit while an eligible replacement completes a new visit episode',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-homecare-replacement-')),file=join(dir,'synthetic.sqlite'),port=46000+Math.floor(Math.random()*1000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url)),password='synthetic-homecare-replacement-password';let child
+ const start=async()=>{child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server failed')})])}
+ const stop=async()=>{if(child?.exitCode===null){child.kill();await once(child,'exit')}}
+ t.after(async()=>{await stop();rmSync(dir,{recursive:true,force:true})})
+ const post=async(path,body={},session={})=>fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,'content-type':'application/json',...(session.cookie?{cookie:session.cookie,'x-workspace-csrf':session.csrf}:{})},body:JSON.stringify(body)})
+ const data=async(r,label)=>{const body=await r.json();assert.equal(r.status,200,`${label}: ${JSON.stringify(body)}`);return body.data}
+ const register=async(kind,handle)=>data(await post(`register-${kind}`,{handle,password}),`register ${kind}`)
+ const login=async id=>{const r=await post('login',{username:id,password}),body=await r.json();assert.equal(r.status,200,`login ${id}: ${JSON.stringify(body)}`);const cookie=r.headers.get('set-cookie').split(';')[0],context=await (await fetch(base+'/api/context',{headers:{cookie}})).json();return {cookie,csrf:context.csrf,context}}
+ await start()
+ const reviewerAccount=await register('reviewer','homecare-reviewer'),ownerAccount=await register('owner','homecare-owner'),seekerAccount=await register('seeker','homecare-seeker')
+ const reviewer=await login(reviewerAccount.accountId),owner=await login(ownerAccount.accountId),seeker=await login(seekerAccount.accountId),tenant=owner.context.tenant,provider=`${tenant}-provider`
+ await data(await post('register',{kind:'organisation',category:'homecare',location:'Synthetic City'},owner),'register homecare provider')
+ await data(await post('branch/create',{branchId:'main',location:'Synthetic City'},owner),'create branch')
+ await data(await post('credentials/submit',{credentials:{care_provider_authorisation:{evidenceReference:'SYNTHETIC-HOMECARE-AUTHORITY',expiresAt:'2099-01-01T00:00:00.000Z'}}},owner),'submit credential')
+ await data(await post('review/credential',{tenant,provider,requirement:'care_provider_authorisation',decision:'verified',reason:'Independent synthetic reviewer approval.'},reviewer),'review credential')
+ await data(await post('catalogue/save',{description:'Synthetic Homecare visit; no clinical findings.',price:100,quotation:null,available:true,hours:'09:00-17:00',area:'123456'},owner),'save service')
+ await data(await post('catalogue/discovery-evidence',{areas:['123456'],modes:['booking']},owner),'record evidence')
+ await data(await post('catalogue/publish',{},owner),'publish service')
+ const slot=await data(await post('catalogue/slot',{startsAt:new Date(Date.now()+3600000).toISOString()},owner),'create slot')
+ const invite=async suffix=>data(await post('staff/invite',{branch:'main'},owner),`invite ${suffix}`)
+ const originalInvite=await invite('original'),replacementInvite=await invite('replacement')
+ const originalRegistration=await data(await post('register-staff',{handle:'homecare-original',password,invitationCode:originalInvite.code}),'accept original invitation')
+ const replacementRegistration=await data(await post('register-staff',{handle:'homecare-replacement',password,invitationCode:replacementInvite.code}),'accept replacement invitation')
+ const original=await login(originalRegistration.accountId),replacement=await login(replacementRegistration.accountId)
+ for(const accountId of [originalRegistration.accountId,replacementRegistration.accountId])await data(await post('professional/assign',{branch:'main',actor:accountId,specialty:'homecare_nursing',service:'homecare',credentialExpiresAt:'2099-01-01T00:00:00.000Z',active:true},owner),'assign professional')
+ await data(await post('seeker/consent',{grant:true},seeker),'grant consent')
+ const matches=await data(await post('seeker/discover',{location:'123456',category:'homecare',mode:'booking'},seeker),'discover homecare')
+ assert.equal(matches.some(x=>x.providerTenant===tenant&&x.providerId===provider&&x.serviceCode==='homecare'),true)
+ const request=await data(await post('seeker/select',{location:'123456',category:'homecare',mode:'booking',providerTenant:tenant,providerId:provider,serviceCode:'homecare',slotId:slot.id,shareConsent:true,operationKey:'homecare-booking-1'},seeker),'reserve booking')
+ let view=await data(await post('inbox/read',{requestId:request.requestId},owner),'read booking')
+ await data(await post('inbox/act',{requestId:request.requestId,operationKey:'homecare-accept-1',action:'accept',expectedVersion:view.view.request.version,value:null},owner),'accept booking')
+ view=await data(await post('inbox/read',{requestId:request.requestId},owner),'read accepted booking')
+ await data(await post('inbox/act',{requestId:request.requestId,operationKey:'homecare-appointment-1',action:'appointment',expectedVersion:view.view.request.version,value:slot.id},owner),'confirm booking')
+ const visit=(session,action,key)=>post('visit/action',{requestId:request.requestId,operationKey:key,action,branch:'main',specialty:'homecare_nursing'},session)
+ assert.equal((await visit(original,'no_show','homecare-no-show-1')).status,200)
+ const replacementPayload={requestId:request.requestId,operationKey:'homecare-replace-1',branch:'main',professional:replacementRegistration.accountId,specialty:'homecare_nursing'}
+ const replacementResult=await data(await post('homecare/replace',replacementPayload,owner),'assign replacement');assert.equal(replacementResult.state,'replacement_assigned')
+ const replay=await data(await post('homecare/replace',replacementPayload,owner),'replay replacement');assert.equal(replay.version,replacementResult.version)
+ const wrongBranch=await post('homecare/replace',{...replacementPayload,operationKey:'homecare-replace-wrong-branch',branch:'other'},owner);assert.notEqual(wrongBranch.status,200)
+ const beforeRestart=new DatabaseSync(file);const noShowAudit=beforeRestart.prepare("SELECT count(*) AS n FROM care_audit_events WHERE request_id=? AND event_type='visit_no_show'").get(request.requestId).n,replacementAudit=beforeRestart.prepare("SELECT count(*) AS n FROM care_audit_events WHERE request_id=? AND event_type='homecare_replacement_assigned'").get(request.requestId).n,episode=beforeRestart.prepare('SELECT original_professional,replacement_professional FROM homecare_replacement_episodes WHERE request_id=?').get(request.requestId);assert.equal(noShowAudit,1);assert.equal(replacementAudit,1);assert.equal(episode.original_professional,originalRegistration.accountId);assert.equal(episode.replacement_professional,replacementRegistration.accountId);beforeRestart.close()
+ assert.equal((await visit(replacement,'check_in','homecare-replacement-check-in-1')).status,200)
+ assert.equal((await visit(replacement,'attend','homecare-replacement-attend-1')).status,200)
+ assert.equal((await visit(replacement,'complete','homecare-replacement-complete-1')).status,200)
+ assert.equal((await post('seeker/outcome-decision',{requestId:request.requestId,decision:'confirm'},seeker)).status,200)
+ await stop();await start();const ownerAfterRestart=await login(ownerAccount.accountId),afterRestart=await data(await post('inbox/read',{requestId:request.requestId},ownerAfterRestart),'read after restart');assert.equal(afterRestart.view.request.status,'completed');assert.equal(afterRestart.view.homecareReplacement.replacement_professional,replacementRegistration.accountId);assert.equal(afterRestart.view.history.some(e=>e.event_type==='visit_no_show'),true)
+})

@@ -1,0 +1,28 @@
+import { DatabaseSync } from 'node:sqlite'
+import { SqliteCareRequestRepository } from '../../data/repositories/src/sqlite-care-request-repository.ts'
+import { syntheticAuthorization } from './synthetic-authorization.mjs'
+
+const [mode, path] = process.argv.slice(2), at='2026-10-25T00:00:00.000Z', tenantId='process-tenant', requesterId='process-seeker'
+const context=Object.freeze({tenantId,actorId:requesterId,actorRole:'seeker',requesterId,action:'create_care_request',decidedAt:at})
+const request=Object.freeze({id:'process-request',tenantId,requesterId,serviceCode:'synthetic-service',providerId:'process-provider',status:'requested',version:1,createdAt:at,updatedAt:at,completionCode:null,followUpState:'not_applicable'})
+const audit=Object.freeze({event:'care_request_created',eventId:'process-audit',requestId:request.id,tenantId,actorId:requesterId,at,requestVersion:1})
+const idempotency=Object.freeze({tenantId,requesterId,key:'process-key',fingerprint:'process-create',requestId:request.id})
+if(mode==='inspect'){const repo=new SqliteCareRequestRepository(path);process.stdout.write(JSON.stringify({snapshot:repo.snapshot(),integrity:repo.integrityCheck()}));repo.close();process.exit(0)}
+if(mode==='hold-before' || mode==='hold-after'){
+  setInterval(()=>{},1000)
+  const repo=new SqliteCareRequestRepository(path,syntheticAuthorization(tenantId,requesterId,'process-provider'))
+  await repo.withinAuthorizedUnitOfWork(context,async unit=>{await unit.authorize(context);const result=await unit.commitCreate({request,idempotency,audit});if(mode==='hold-before'){process.stdout.write('READY\n');await new Promise(()=>{})}return result})
+  process.stdout.write('COMMITTED\n'); await new Promise(()=>{})
+}
+if(mode==='before-commit'){
+  const initialized=new SqliteCareRequestRepository(path); initialized.close(); const db=new DatabaseSync(path)
+  db.exec('PRAGMA foreign_keys = ON; BEGIN IMMEDIATE')
+  db.prepare('INSERT INTO care_requests(id,tenant_id,requester_id,service_code,provider_id,status,version,created_at,updated_at,completion_code,follow_up_state) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(request.id,request.tenantId,request.requesterId,request.serviceCode,request.providerId,request.status,request.version,request.createdAt,request.updatedAt,request.completionCode,request.followUpState)
+  process.exit(41)
+}
+if(mode==='after-commit'){
+  const repo=new SqliteCareRequestRepository(path,syntheticAuthorization(tenantId,requesterId,'process-provider'))
+  await repo.withinAuthorizedUnitOfWork(context,async unit=>{await unit.authorize(context);return unit.commitCreate({request,idempotency,audit})})
+  repo.close(); process.exit(0)
+}
+throw new Error('unknown synthetic worker mode')

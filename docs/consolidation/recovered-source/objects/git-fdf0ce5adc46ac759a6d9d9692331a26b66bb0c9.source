@@ -1,0 +1,3 @@
+import {gatewayFixture} from '../synthetic-e2e/gateway-fixture.mjs'
+const f=gatewayFixture(process.argv[2],process.argv[3])
+try {console.log(JSON.stringify(await f.gateway.receive(f.event('restart-id','text','hi'))))} finally {f.close()}
