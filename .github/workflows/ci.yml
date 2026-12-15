@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main, consolidation/baseline-v1]
+    branches: [main, consolidation/baseline-v1, consolidation/canonical-integration-20261215]
   push:
-    branches: [main, codex/wpn-sprint02-foundation]
+    branches: [main, codex/wpn-sprint02-foundation, consolidation/canonical-integration-20261215]
 
 permissions:
   contents: read
