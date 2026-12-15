@@ -36,3 +36,9 @@ Target public domain whatsmedi.com: current external GoDaddy nameservers ns31.do
 ## Acceptance and retirement
 
 No destructive cleanup until founder-owned source recovery and provenance, exact release trace, capability parity, clinical/security/tenant gates, hosted E2E and rollback verification. GitHub connector cannot delete/archive whole repositories; Vercel deletion requires dashboard confirmation. Permission alone cannot supply missing connector capabilities. No claim of a completed monorepo or production endpoint.
+
+## Binding vendor separation — 15 December 2026
+
+The user's explicit exclusion of Parag/7pixs takes precedence over broad consolidation permissions. See [vendor exclusion policy](vendor-exclusion.json). No vendor source, infrastructure, credentials, DNS, repositories or deployment changes are permitted by this consolidation. Unknown provenance is HOLD, not permission to copy or delete. All work stays on the existing in-house canonical integration branch.
+
+In-house platform main recovery checkpoint: 42 of 118 identified paths inspected in three batches; 41 copied into inert content-addressed archives, one .npmrc held for sensitive configuration review. Original source remains unchanged. Byte verification of these latest batches and full source reconciliation are pending.

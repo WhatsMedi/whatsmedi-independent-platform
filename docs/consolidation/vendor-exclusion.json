@@ -1,0 +1,30 @@
+{
+  "policy": "Founder/assistant source only. Explicit deny overrides general consolidation permission.",
+  "excludedRepositories": [
+    "WhatsMedi/WhatsMediGPT-7pixs",
+    "WhatsMedi/WhatsMediGPT-API-7pixs",
+    "WhatsMedi/WhatsMediGPT-AI-API-7pixs",
+    "WhatsMedi/WhatsMediGPT-APP-7pixs"
+  ],
+  "excludedInfrastructure": [
+    "pharma.whatsmedi.com",
+    "Parag/7pixs managed Contabo servers, databases, credentials, deployment projects and backups"
+  ],
+  "deniedOperations": [
+    "read vendor source for consolidation",
+    "copy",
+    "import",
+    "merge",
+    "edit",
+    "deploy",
+    "delete",
+    "archive",
+    "transfer",
+    "change DNS",
+    "change credentials",
+    "change access"
+  ],
+  "unknownProvenance": "HOLD. No source import or retirement until independently established as founder/assistant work.",
+  "allowedScope": "Verified in-house founder/assistant source created from 2026-09-16, its own Git history, reviewed deployment snapshots and related governance evidence.",
+  "note": "Repository names are explicit exclusions, not an exhaustive list of vendor assets. Vendor-related assets discovered elsewhere remain excluded regardless of account ownership. Existing approved third-party integration boundaries are not changed."
+}
