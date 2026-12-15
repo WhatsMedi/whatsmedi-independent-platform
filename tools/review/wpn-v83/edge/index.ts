@@ -1,3 +1,8 @@
+// Type the separate Deno runtime boundary without introducing Deno globals into the Next.js compiler.
+export {};
+const edgeRuntime = (globalThis as typeof globalThis & {
+  Deno: { serve(handler: (request: Request) => Response | Promise<Response>): unknown; env: { get(name: string): string | undefined } };
+}).Deno;
 // V8.3 private synthetic workspace. Reuses the existing service-only WPN RPC.
 // No publication, no new privileges, no new tables, no medicine transactions.
 const origin="https://whatsmedi-pharmacy-ui-v2-review-roj0qzp3l-drsmhealth-2137.vercel.app";
@@ -6,13 +11,13 @@ const demo=(v:unknown,max:number):v is string=>typeof v==="string"&&v.length<=ma
 const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST,OPTIONS","Content-Type":"application/json","Cache-Control":"no-store","Vary":"Origin","X-Content-Type-Options":"nosniff"};
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
 const fail=(error:string,status:number)=>reply({ok:false,error},status);
-Deno.serve(async(req:Request)=>{
+edgeRuntime.serve(async(req:Request)=>{
  if(req.headers.get("origin")&&req.headers.get("origin")!==origin)return fail("origin_denied",403);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  if(req.method!=="POST")return fail("method_not_allowed",405);
  const auth=req.headers.get("authorization")||"";
  if(!auth.startsWith("Bearer ")||auth.length>8192)return fail("authentication_required",401);
- const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ const url=edgeRuntime.env.get("SUPABASE_URL"),anon=edgeRuntime.env.get("SUPABASE_ANON_KEY"),service=edgeRuntime.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(!url||!anon||!service)return fail("backend_unavailable",503);
  try{
   const userRes=await fetch(url+"/auth/v1/user",{headers:{apikey:anon,Authorization:auth}});

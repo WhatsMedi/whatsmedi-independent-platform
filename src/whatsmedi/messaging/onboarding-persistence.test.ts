@@ -34,7 +34,7 @@ beforeAll(async()=>{
 afterAll(async()=>{if(db)await db.close()})
 describe('durable WhatsApp onboarding and outbox',()=>{
   it('persists normal-text seeker intake, reloads each turn and atomically queues one reply per inbound',async()=>{
-    const texts=['Hi','Synthetic Name','English','SEEKER','AGREE','MY CARE','CONFIRM']
+    const texts=['Hi','English','SEEKER','Synthetic Name','AGREE','MY CARE','CONFIRM']
     for(const [index,text]of texts.entries()){
       const message=`inbound-${index}`;await inbound(message,text)
       const stored=await load(message,index===0)
