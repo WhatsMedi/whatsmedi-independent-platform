@@ -1,0 +1,124 @@
+import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto'
+
+// Local nonproduction authentication component. No browser endpoint is enabled here.
+// Provisioning must be performed by a trusted composition root, never by a request.
+export class LocalSessions {
+  #db
+  #clock
+  constructor(db, clock = () => Date.now()) {
+    this.#db = db
+    this.#clock = clock
+    db.exec(`CREATE TABLE IF NOT EXISTS local_accounts (
+      id TEXT PRIMARY KEY, salt TEXT NOT NULL, password_hash TEXT NOT NULL,
+      enabled INTEGER NOT NULL CHECK(enabled IN (0,1))) STRICT;
+      CREATE TABLE IF NOT EXISTS local_grants (
+      account_id TEXT NOT NULL REFERENCES local_accounts(id), tenant_id TEXT NOT NULL,
+      role TEXT NOT NULL CHECK(role IN ('seeker','owner','staff','reviewer','admin','partner')),
+      active INTEGER NOT NULL CHECK(active IN (0,1)), PRIMARY KEY(account_id,tenant_id,role)) STRICT;
+      CREATE TABLE IF NOT EXISTS local_sessions (
+      token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES local_accounts(id),
+      expires_at INTEGER NOT NULL, revoked INTEGER NOT NULL CHECK(revoked IN (0,1))) STRICT;
+      CREATE TABLE IF NOT EXISTS synthetic_tenants (
+      id TEXT PRIMARY KEY, handle TEXT NOT NULL UNIQUE, owner_id TEXT NOT NULL UNIQUE REFERENCES local_accounts(id), created_at INTEGER NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS synthetic_staff_handles (
+      handle TEXT PRIMARY KEY, account_id TEXT NOT NULL UNIQUE REFERENCES local_accounts(id), created_at INTEGER NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS synthetic_identity_audit (
+      seq INTEGER PRIMARY KEY, tenant_id TEXT NOT NULL, actor_id TEXT NOT NULL, event TEXT NOT NULL, occurred_at INTEGER NOT NULL) STRICT;
+      CREATE TRIGGER IF NOT EXISTS synthetic_identity_audit_no_update BEFORE UPDATE ON synthetic_identity_audit BEGIN SELECT RAISE(ABORT,'append only'); END;
+      CREATE TRIGGER IF NOT EXISTS synthetic_identity_audit_no_delete BEFORE DELETE ON synthetic_identity_audit BEGIN SELECT RAISE(ABORT,'append only'); END;`)
+    const grantsSchema = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='local_grants'").get().sql
+    if (!grantsSchema.includes("'partner'")) {
+      db.exec('BEGIN IMMEDIATE')
+      try {
+        db.exec(`ALTER TABLE local_grants RENAME TO local_grants_before_partner;
+          CREATE TABLE local_grants (account_id TEXT NOT NULL REFERENCES local_accounts(id), tenant_id TEXT NOT NULL,
+          role TEXT NOT NULL CHECK(role IN ('seeker','owner','staff','reviewer','admin','partner')),
+          active INTEGER NOT NULL CHECK(active IN (0,1)), PRIMARY KEY(account_id,tenant_id,role)) STRICT;
+          INSERT INTO local_grants SELECT * FROM local_grants_before_partner;
+          DROP TABLE local_grants_before_partner; COMMIT;`)
+      } catch (error) { db.exec('ROLLBACK'); throw error }
+    }
+  }
+  static #hash(token) { return createHash('sha256').update(token).digest('hex') }
+  // Each registration creates a fresh isolated tenant; role is selected only by
+  // these trusted entry points, never supplied as an arbitrary client grant.
+  registerSyntheticOwner(handle, password) { return this.#registerSynthetic(handle,password,'owner') }
+  registerSyntheticSeeker(handle, password) { return this.#registerSynthetic(handle,password,'seeker') }
+  registerSyntheticReviewer(handle, password) { return this.#registerSynthetic(handle,password,'reviewer') }
+  /** A staff account receives no tenant choice; a trusted invitation transaction supplies its scope. */
+  registerSyntheticStaff(handle,password,tenant,consumeInvitation) {
+    if(typeof handle!=='string'||!/^[a-z][a-z0-9-]{2,39}$/.test(handle)||typeof password!=='string'||password.length<16||password.length>1024||typeof tenant!=='string'||!/^[A-Za-z0-9._:-]{1,100}$/.test(tenant)||typeof consumeInvitation!=='function')throw Error('Invalid synthetic staff registration')
+    const actor=`synthetic-staff-${randomBytes(12).toString('hex')}`,salt=randomBytes(16).toString('hex'),hash=scryptSync(password,salt,64).toString('hex'),at=this.#clock()
+    this.#db.exec('BEGIN IMMEDIATE')
+    try {
+      if(this.#db.prepare('SELECT 1 FROM synthetic_tenants WHERE handle=? UNION ALL SELECT 1 FROM synthetic_staff_handles WHERE handle=?').get(handle,handle))throw Error('Duplicate synthetic handle')
+      this.#db.prepare('INSERT INTO local_accounts VALUES(?,?,?,1)').run(actor,salt,hash)
+      this.#db.prepare('INSERT INTO synthetic_staff_handles VALUES(?,?,?)').run(handle,actor,at)
+      this.#db.prepare('INSERT INTO local_grants VALUES(?,?,?,1)').run(actor,tenant,'staff')
+      consumeInvitation(actor,at)
+      this.#db.prepare('INSERT INTO synthetic_identity_audit(tenant_id,actor_id,event,occurred_at) VALUES(?,?,?,?)').run(tenant,actor,'staff_invitation_accepted',at)
+      this.#db.exec('COMMIT')
+      return Object.freeze({tenantId:tenant,accountId:actor})
+    } catch(e) { this.#db.exec('ROLLBACK'); throw e }
+  }
+  #registerSynthetic(handle, password, role) {
+    if(typeof handle!=='string'||!/^[a-z][a-z0-9-]{2,39}$/.test(handle)||typeof password!=='string'||password.length<16||password.length>1024)throw Error('Invalid synthetic registration')
+    const tenant=`synthetic-${randomBytes(12).toString('hex')}`,actor=`${tenant}-${role}`,salt=randomBytes(16).toString('hex'),hash=scryptSync(password,salt,64).toString('hex'),at=this.#clock()
+    this.#db.exec('BEGIN IMMEDIATE')
+    try {
+      this.#db.prepare('INSERT INTO local_accounts VALUES(?,?,?,1)').run(actor,salt,hash)
+      this.#db.prepare('INSERT INTO synthetic_tenants VALUES(?,?,?,?)').run(tenant,handle,actor,at)
+      this.#db.prepare('INSERT INTO local_grants VALUES(?,?,?,1)').run(actor,tenant,role)
+      this.#db.prepare('INSERT INTO synthetic_identity_audit(tenant_id,actor_id,event,occurred_at) VALUES(?,?,?,?)').run(tenant,actor,role==='owner'?'tenant_owner_registered':'tenant_seeker_registered',at)
+      this.#db.exec('COMMIT')
+      return Object.freeze({tenantId:tenant,accountId:actor})
+    } catch(e) { this.#db.exec('ROLLBACK'); throw e }
+  }
+  // Call only from trusted offline bootstrap/test provisioning, not user-controlled APIs.
+  provision(id, password, grants) {
+    if (typeof id !== 'string' || !/^[a-zA-Z0-9._:-]{1,100}$/.test(id) || typeof password !== 'string' || password.length < 16 || !Array.isArray(grants) || !grants.length) throw Error('Invalid account')
+    if (!grants.every(g => g && /^[a-zA-Z0-9._:-]{1,100}$/.test(g.tenant) && ['seeker','owner','staff','reviewer','admin','partner'].includes(g.role))) throw Error('Invalid grant')
+    const salt = randomBytes(16).toString('hex'), hash = scryptSync(password, salt, 64).toString('hex')
+    this.#db.exec('BEGIN IMMEDIATE')
+    try {
+      this.#db.prepare('INSERT INTO local_accounts VALUES(?,?,?,1)').run(id, salt, hash)
+      for (const g of grants) this.#db.prepare('INSERT INTO local_grants VALUES(?,?,?,1)').run(id, g.tenant, g.role)
+      this.#db.exec('COMMIT')
+    } catch (e) { this.#db.exec('ROLLBACK'); throw e }
+  }
+  login(id, password, ttlMs = 900000) {
+    if (typeof id !== 'string' || id.length > 100 || typeof password !== 'string' || password.length > 1024 || !Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 3600000) throw Error('DENIED')
+    const account = this.#db.prepare('SELECT salt,password_hash,enabled FROM local_accounts WHERE id=?').get(id)
+    // Perform the same password work for unknown accounts.
+    const computed = scryptSync(password, account?.salt ?? '00000000000000000000000000000000', 64)
+    const expected = account ? Buffer.from(account.password_hash, 'hex') : Buffer.alloc(64)
+    if (!timingSafeEqual(computed, expected) || !account || account.enabled !== 1) throw Error('DENIED')
+    const token = randomBytes(32).toString('hex')
+    this.#db.prepare('INSERT INTO local_sessions VALUES(?,?,?,0)').run(LocalSessions.#hash(token), id, this.#clock() + ttlMs)
+    return token
+  }
+  // Resolve the identity from the session itself; context supplied by the client
+  // is only a selector and must be checked against the returned grants.
+  principal(token) {
+    if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) throw Error('DENIED')
+    const account = this.#db.prepare(`SELECT a.id, s.expires_at FROM local_sessions s
+      JOIN local_accounts a ON a.id=s.account_id AND a.enabled=1
+      WHERE s.token_hash=? AND s.revoked=0 AND s.expires_at>?`).get(LocalSessions.#hash(token),this.#clock())
+    if (!account) throw Error('DENIED')
+    const grants = this.#db.prepare('SELECT tenant_id, role FROM local_grants WHERE account_id=? AND active=1 ORDER BY tenant_id,role').all(account.id)
+    return Object.freeze({actorId:account.id, expiresAt:account.expires_at, grants:Object.freeze(grants.map(g=>Object.freeze({tenantId:g.tenant_id,role:g.role})))})
+  }
+  authorize(token, tenant, role) {
+    if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token) || typeof tenant !== 'string' || typeof role !== 'string') throw Error('DENIED')
+    const principal = this.#db.prepare(`SELECT a.id FROM local_sessions s
+      JOIN local_accounts a ON a.id=s.account_id AND a.enabled=1
+      JOIN local_grants g ON g.account_id=a.id AND g.tenant_id=? AND g.role=? AND g.active=1
+      WHERE s.token_hash=? AND s.revoked=0 AND s.expires_at>?`).get(tenant, role, LocalSessions.#hash(token), this.#clock())
+    if (!principal) throw Error('DENIED')
+    return Object.freeze({ actorId: principal.id, tenantId: tenant, role })
+  }
+  revoke(token) {
+    if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) throw Error('DENIED')
+    this.#db.prepare('UPDATE local_sessions SET revoked=1 WHERE token_hash=?').run(LocalSessions.#hash(token))
+  }
+}

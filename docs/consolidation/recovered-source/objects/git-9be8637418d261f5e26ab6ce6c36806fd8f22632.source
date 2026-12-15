@@ -1,0 +1,27 @@
+import {provisionWorkspace, loginWorkspace} from './workspace-auth-fixture.mjs'
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+import {fileURLToPath} from 'node:url'
+
+test('booking reserves one synthetic slot and requires a separate authorised provider confirmation',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-booking-')),port=32000+Math.floor(Math.random()*10000),base=`http://127.0.0.1:${port}`
+ provisionWorkspace(dir)
+ const child=spawn(process.execPath,[fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url))],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']})
+ t.after(async()=>{if(child.exitCode===null){child.kill();await once(child,'exit')}rmSync(dir,{recursive:true,force:true})})
+ await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('Server failed')})]);let {cookie,csrf}=await loginWorkspace(base,'demo-a','owner')
+ async function call(path,data={},ok=true){const response=await fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,cookie,'content-type':'application/json','x-workspace-csrf':csrf},body:JSON.stringify(data)}),body=await response.json();if(ok)assert.equal(response.status,200,JSON.stringify(body));else assert.notEqual(response.status,200);return body.data}
+ const role=async(tenant,role)=>{({cookie,csrf}=await loginWorkspace(base,tenant,role))}
+ await role('demo-b','owner');await call('register',{kind:'organisation',category:'clinic',location:'Synthetic City'});await call('catalogue/save',{description:'Synthetic clinic',price:'10',hours:'Weekdays',area:'123456',available:true});await call('catalogue/discovery-evidence',{areas:['123456'],modes:['booking']});await role('demo-b','reviewer');await call('review',{decision:'verified'});await role('demo-b','owner');await call('catalogue/publish')
+ const startsAt=new Date(Date.now()+3600000).toISOString(),slot=await call('catalogue/slot',{startsAt});await call('catalogue/slot',{startsAt},false)
+ await role('demo-a','seeker');await call('seeker/consent',{grant:true});const q={location:'123456',category:'clinic',mode:'booking'},[provider]=await call('seeker/discover',q),selection={...q,providerTenant:'demo-b',providerId:provider.providerId,serviceCode:provider.serviceCode,slotId:slot.id,shareConsent:true,operationKey:'booking-1'}
+ assert.equal((await call('seeker/slots',selection)).length,1);const [a,b]=await Promise.allSettled([call('seeker/select',selection),call('seeker/select',{...selection,operationKey:'booking-2'})]);assert.equal([a,b].filter(x=>x.status==='fulfilled').length,1);const request=[a,b].find(x=>x.status==='fulfilled').value;assert.match((await call('seeker/status',{requestId:request.requestId})).text,/reserved, awaiting provider confirmation/)
+ await role('demo-b','owner');await call('inbox/act',{requestId:request.requestId,action:'accept',operationKey:'accept'});const bad=await call('inbox/act',{requestId:request.requestId,action:'appointment',value:'invented',operationKey:'bad'});assert.notEqual(bad.state,'applied');assert.equal((await call('inbox/act',{requestId:request.requestId,action:'appointment',value:slot.id,operationKey:'confirm'})).state,'applied')
+ const providerTrace=await call('trace/read',{kind:'provider',id:'demo-b-provider',tenant:'demo-a',actor:'forged'}),careTrace=await call('trace/read',{kind:'care_request',id:request.requestId,tenant:'demo-a',actor:'forged'});assert.equal(providerTrace.evidence,'synthetic_local');assert.notEqual(providerTrace.correlationId,careTrace.correlationId);assert.ok(providerTrace.events.some(e=>e.action==='registered'));assert.ok(providerTrace.events.some(e=>e.action==='verified'));assert.ok(providerTrace.events.some(e=>e.action==='service_published'));assert.deepEqual(careTrace.events.map(e=>e.action),['care_request_created','care_request_accepted','appointment_confirmed']);assert.ok(careTrace.events.every(e=>e.tenant_id==='demo-b'&&e.causation_id===null));assert.ok(careTrace.events.every(e=>e.provenance==='synthetic_local'));await role('demo-a','owner');await call('trace/read',{kind:'care_request',id:request.requestId},false);await role('demo-b','reviewer');await call('trace/read',{kind:'care_request',id:request.requestId},false)
+ await role('demo-a','seeker');assert.match((await call('seeker/status',{requestId:request.requestId})).text,/provider confirmed/)
+ await role('demo-b','owner');const other=await call('catalogue/slot',{startsAt:new Date(Date.now()+7200000).toISOString()});await role('demo-a','seeker');const pending=await call('seeker/select',{...selection,slotId:other.id,operationKey:'cancel-booking'});assert.equal((await call('seeker/select',{...selection,slotId:other.id,operationKey:'cancel-booking'})).requestId,pending.requestId);await call('seeker/cancel',{requestId:pending.requestId});assert.ok((await call('seeker/slots',selection)).some(x=>x.id===other.id));await call('seeker/consent',{grant:false});await call('seeker/status',{requestId:request.requestId},false);await role('demo-b','owner');await call('trace/read',{kind:'care_request',id:request.requestId},false)
+})

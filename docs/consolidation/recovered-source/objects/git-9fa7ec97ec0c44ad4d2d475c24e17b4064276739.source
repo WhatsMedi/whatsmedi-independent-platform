@@ -1,0 +1,18 @@
+/** Provider statements cannot enable an unimplemented category/mode workflow. */
+export const categoryModeAllowed=(category:string,mode:string)=>{
+  if(mode==='information'||mode==='enquiry')return true
+  // Booking is an administrative synthetic appointment workflow. It never represents
+  // admission, clinical findings, treatment efficacy, or emergency dispatch.
+  const categoryModes:Record<string,readonly string[]>={
+    pharmacy:['quote'],diagnostic:['quote','booking'],clinic:['quote','booking'],hospital:['booking'],
+    dental:['booking'],physiotherapy:['booking'],mental_health:['booking'],
+    // Homecare bookings are administrative synthetic visit/shift reservations; they do not prove treatment.
+    homecare:['booking'],
+    // Imaging bookings are administrative synthetic scan reservations. Report release requires a separate authorised action.
+    imaging:['booking'],
+    // The governed Other category supports only declared, reviewed templates in the workspace.
+    other:['quote','booking']
+  }
+  const key=category.toLowerCase()
+  return Object.hasOwn(categoryModes,key)&&categoryModes[key].includes(mode)
+}

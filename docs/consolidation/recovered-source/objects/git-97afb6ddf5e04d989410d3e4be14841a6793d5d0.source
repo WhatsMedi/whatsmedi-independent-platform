@@ -1,0 +1,29 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+// This validates register completeness, not implementation or evidence truth.
+export function validateTraceability(markdown) {
+  const rows = markdown.split(/\r?\n/).filter(line => /^\| WM-\d{3} \|/.test(line))
+  const errors = [], seen = new Set()
+  for (const row of rows) {
+    const cells = row.split('|').slice(1, -1).map(cell => cell.trim())
+    const id = cells[0]
+    if (seen.has(id)) errors.push(`duplicate ${id}`)
+    seen.add(id)
+    if (cells.length !== 6 || cells.some(cell => !cell)) errors.push(`incomplete ${id}`)
+    if (!['WORKING', 'PARTIAL', 'BROKEN', 'MISSING', 'UNVERIFIED'].includes(cells[2])) errors.push(`invalid status ${id}`)
+    if (!/^WM-(0(?:0[1-9]|[1-5][0-9]|6[0-5]))$/.test(id)) errors.push(`unexpected ${id}`)
+  }
+  for (let i = 1; i <= 65; i++) {
+    const id = `WM-${String(i).padStart(3, '0')}`
+    if (!seen.has(id)) errors.push(`missing ${id}`)
+  }
+  return errors
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const path = fileURLToPath(new URL('../../REQUIREMENTS_TRACEABILITY.md', import.meta.url))
+  const errors = validateTraceability(readFileSync(path, 'utf8'))
+  if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1 }
+  else console.log('PASS: 65 requirement IDs have complete traceability rows; evidence not independently validated by this check.')
+}
