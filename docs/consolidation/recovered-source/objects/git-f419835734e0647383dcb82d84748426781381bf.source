@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { draftOpenAiBrief, projectServiceAssurance } from '../../ai-intelligence/agent-runtime/service-assurance.ts'
+
+const tenantId = 'pilot'
+const date = time => `2026-11-28T${time}:00.000Z`
+const config = { tenantId, start: date('09:00'), end: date('12:00'), responseMinutes: 20, upgradeThreshold: 2 }
+const coverage = { kind: 'synthetic', windowStart: config.start, through: config.end, includesOpenBacklog: true }
+const created = (requestId, time) => event(requestId, 'care_request_created', time)
+function event(requestId, name, time) {
+  return { tenantId, requestId, event: name, at: date(time) }
+}
+const replay = (events, sourceCoverage = coverage) => projectServiceAssurance(config, { tenantId, coverage: sourceCoverage, events })
+
+test('detects an overdue booking and recovers it only after provider acceptance', () => {
+  const booking = created('booking-1', '09:10')
+  const initial = replay([booking, booking])
+  assert.equal(initial.evidenceStatus, 'SYNTHETIC')
+  assert.deepEqual(initial.delivery, { started: 1, confirmed: 0, fulfilled: 0, newlyStalled: 1, recovered: 0, open: 1 })
+  assert.equal(initial.gaps.length, 1)
+  assert.equal(initial.gaps[0].owner, 'Provider Operations')
+  assert.equal(initial.gaps[0].overdueAt, date('09:30'))
+
+  const accepted = event('booking-1', 'care_request_accepted', '09:50')
+  const other = created('booking-2', '10:00')
+  const recovered = replay([accepted, other, booking, accepted])
+  assert.equal(recovered.gaps[0].status, 'recovered')
+  assert.equal(recovered.gaps[1].status, 'open')
+  assert.equal(recovered.delivery.fulfilled, 0)
+  assert.equal(recovered.upgrade.affectedRequests, 2)
+  assert.equal(recovered.upgrade.state, 'proposed')
+
+  const fulfilled = replay([booking, event('booking-1', 'care_request_completed', '11:00'), accepted])
+  assert.equal(fulfilled.delivery.fulfilled, 1)
+})
+
+test('tracks previous backlog, timely acceptance, and cancellation without false recovery', () => {
+  const result = replay([
+    created('prior', '08:00'),
+    created('cancelled', '09:15'), event('cancelled', 'care_request_cancelled', '11:20'),
+    created('on-time', '10:00'), event('on-time', 'care_request_accepted', '10:20'),
+    created('recent', '11:55'), event('recent', 'care_request_accepted', '12:01'),
+  ])
+  assert.equal(result.delivery.open, 1)
+  assert.equal(result.delivery.newlyStalled, 1)
+  assert.equal(result.delivery.recovered, 0)
+  assert.equal(result.delivery.confirmed, 1)
+  assert.deepEqual(result.gaps.map(x => x.status), ['open', 'closed_without_recovery'])
+})
+
+test('fails closed for missing, stale, inconsistent, or cross-tenant evidence', () => {
+  const booking = created('booking', '09:10')
+  for (const source of [null, { ...coverage, through: date('11:59') }, { ...coverage, includesOpenBacklog: false }]) {
+    const result = replay([booking], source)
+    assert.equal(result.evidenceStatus, 'UNVERIFIED')
+    assert.equal(result.delivery, null)
+    assert.deepEqual(result.gaps, [])
+  }
+  assert.equal(replay([booking, created('booking', '09:11')]).evidenceStatus, 'UNVERIFIED')
+  assert.equal(replay([booking, event('booking', 'care_request_completed', '09:09')]).evidenceStatus, 'UNVERIFIED')
+  assert.throws(() => replay([{ ...booking, tenantId: 'different' }]), /one tenant/)
+})
+
+test('passes aggregate data to OpenAI and keeps the deterministic report on failure', async () => {
+  const brief = replay([created('private-booking-ref', '09:10')])
+  const model = { apiKey: 'test', model: 'test-model' }
+  let request
+  const narrative = await draftOpenAiBrief(brief, { ...model, fetch: async (url, init) => {
+    request = { url, body: JSON.parse(init.body) }
+    return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: 'One synthetic booking is overdue.' }] }] })
+  } })
+  assert.equal(request.url, 'https://api.openai.com/v1/responses')
+  assert.equal(request.body.store, false)
+  assert.ok(!request.body.input.includes('private-booking-ref'))
+  assert.equal(narrative, 'One synthetic booking is overdue.')
+  assert.equal(await draftOpenAiBrief(brief, { ...model, fetch: async () => new Response(null, { status: 429 }) }), null)
+  assert.equal(brief.delivery.open, 1)
+})
+
+test('replays the actual Health OS care-request audit events', async () => {
+  const { HealthOsCareRequests } = await import('../../healthcare/health-os/src/care-request.ts')
+  const events = []
+  const expiry = date('23:59')
+  let now = date('09:10')
+  let principal = { tenantId, actorId: 'seeker', role: 'seeker', authenticatedUntil: expiry }
+  let currentRequest
+  const active = { status: 'active', revokedAt: null, withdrawnAt: null, expiresAt: expiry }
+  const transaction = {
+    activeMembership: async (tenantId, actorId, role) => ({ ...active, tenantId, actorId, role }),
+    activeConsent: async (tenantId, requesterId, actorId, action) => ({ ...active, tenantId, requesterId, actorId, action }),
+    getOwned: async () => currentRequest,
+    findByIdempotency: async () => null,
+    create: async request => { currentRequest = request; return true },
+    compareAndSet: async (request, version) => {
+      if (currentRequest.version !== version) return false
+      currentRequest = request
+      return true
+    },
+    appendAudit: async ({ event, requestId, tenantId, at }) => {
+      events.push({ event, requestId, tenantId, at })
+      return true
+    },
+  }
+  const service = new HealthOsCareRequests(
+    { authenticate: async () => principal },
+    { withWriteTransaction: work => work(transaction) },
+    { now: () => now },
+  )
+  const id = 'audit-request'
+  assert.equal((await service.create(null, {
+    tenantId, id, requesterId: 'seeker', serviceCode: 'synthetic-lab-test',
+    providerId: 'provider', idempotencyKey: 'synthetic-key',
+  })).ok, true)
+  assert.equal(replay(events).gaps[0].status, 'open')
+
+  now = date('10:00')
+  principal = { ...principal, actorId: 'provider', role: 'provider' }
+  assert.equal((await service.accept(null, { tenantId, id, expectedVersion: 1 })).ok, true)
+  assert.equal(replay(events).gaps[0].status, 'recovered')
+  assert.equal(replay(events).delivery.fulfilled, 0)
+
+  now = date('11:00')
+  assert.equal((await service.complete(null, { tenantId, id, expectedVersion: 2, completionCode: 'synthetic-proof' })).ok, true)
+  assert.equal(replay(events).delivery.fulfilled, 1)
+})
