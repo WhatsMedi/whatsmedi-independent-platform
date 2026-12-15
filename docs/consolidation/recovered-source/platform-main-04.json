@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    42,
+    56
+  ],
+  "records": [
+    {
+      "path": "healthcare/health-context/src/access-policy.ts",
+      "blob": "0ea4a4a3a3d147d9dc916cf82688a3b18b207f47",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-0ea4a4a3a3d147d9dc916cf82688a3b18b207f47.source",
+      "status": "RECOVERED",
+      "length": 2314
+    },
+    {
+      "path": "healthcare/health-context/src/authorized-read.ts",
+      "blob": "f1d1284d125e95da9a3afeaa8716ae95aa0773a3",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-f1d1284d125e95da9a3afeaa8716ae95aa0773a3.source",
+      "status": "RECOVERED",
+      "length": 16459
+    },
+    {
+      "path": "healthcare/health-context/src/types.ts",
+      "blob": "bfc41ebb84bd470cea6f0a0189124035a0d1474f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-bfc41ebb84bd470cea6f0a0189124035a0d1474f.source",
+      "status": "RECOVERED",
+      "length": 1253
+    },
+    {
+      "path": "healthcare/health-os/PROVENANCE.md",
+      "blob": "c2f8ff64dd69472da782c49201c01f963c11b42b",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c2f8ff64dd69472da782c49201c01f963c11b42b.source",
+      "status": "RECOVERED",
+      "length": 771
+    },
+    {
+      "path": "healthcare/health-os/src/care-request.ts",
+      "blob": "092b3f9fad7bba0c97f1e3cf7a51554dd3348b36",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-092b3f9fad7bba0c97f1e3cf7a51554dd3348b36.source",
+      "status": "RECOVERED",
+      "length": 10876
+    },
+    {
+      "path": "healthcare/medcaregpt/src/health-os-bridge.ts",
+      "blob": "1657ac27e6ef219a210a0084212d2bc00edd99c1",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1657ac27e6ef219a210a0084212d2bc00edd99c1.source",
+      "status": "RECOVERED",
+      "length": 4654
+    },
+    {
+      "path": "healthcare/medcaregpt/src/medcaregpt.ts",
+      "blob": "836f67a97b9adf7bb5da5181b6ffcc4534382270",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-836f67a97b9adf7bb5da5181b6ffcc4534382270.source",
+      "status": "RECOVERED",
+      "length": 8316
+    },
+    {
+      "path": "healthcare/medcaregpt/src/provider/provider-assistant.ts",
+      "blob": "323b9db17b5bda2e7908211830830146e34aabac",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-323b9db17b5bda2e7908211830830146e34aabac.source",
+      "status": "RECOVERED",
+      "length": 6598
+    },
+    {
+      "path": "migration/README.md",
+      "blob": "1c479b9eca4a90fdf45dff7d51a40259cb36b046",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1c479b9eca4a90fdf45dff7d51a40259cb36b046.source",
+      "status": "RECOVERED",
+      "length": 1376
+    },
+    {
+      "path": "migration/provenance/BATCH_001_PROVENANCE.md",
+      "blob": "c48d14dcfcb43b013ecca1de92957165a1a9696d",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c48d14dcfcb43b013ecca1de92957165a1a9696d.source",
+      "status": "RECOVERED",
+      "length": 2753
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "3997e27c75b1d5bca92e03fd8b251ae4f3c7efbb",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-3997e27c75b1d5bca92e03fd8b251ae4f3c7efbb.source",
+      "status": "RECOVERED",
+      "length": 12067
+    },
+    {
+      "path": "package.json",
+      "blob": "ce9a4c0b96f55584645ef130fa4762e512a32a5f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ce9a4c0b96f55584645ef130fa4762e512a32a5f.source",
+      "status": "RECOVERED",
+      "length": 709
+    },
+    {
+      "path": "platform-core/audit/src/correlated-audit.ts",
+      "blob": "b0b74717e15bb0326acd506849e8573fbf02fd0f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-b0b74717e15bb0326acd506849e8573fbf02fd0f.source",
+      "status": "RECOVERED",
+      "length": 3118
+    },
+    {
+      "path": "platform-core/communication/src/contracts.ts",
+      "blob": "a4be884aacb01bab6efe29ff454d78c24429f712",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a4be884aacb01bab6efe29ff454d78c24429f712.source",
+      "status": "RECOVERED",
+      "length": 2392
+    }
+  ]
+}

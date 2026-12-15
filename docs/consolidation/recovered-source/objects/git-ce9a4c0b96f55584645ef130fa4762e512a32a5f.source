@@ -1,0 +1,24 @@
+{
+  "name": "whatsmedi-platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "node --test --test-isolation=none",
+    "demo": "node testing/synthetic-e2e/health-os-journey.mjs",
+    "demo:health-os": "node testing/synthetic-e2e/health-os-journey.mjs",
+    "demo:provider": "node testing/synthetic-e2e/provider-interactive-journey.mjs",
+    "workspace:provider": "npm run build && node apps/provider/local/server.mjs"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  }
+}

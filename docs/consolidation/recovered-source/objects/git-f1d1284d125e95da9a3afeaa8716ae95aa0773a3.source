@@ -1,0 +1,269 @@
+import { selectScope, type HealthDomain, type Purpose } from './access-policy.ts'
+import type { HealthContextItem } from './types'
+
+// NONPRODUCTION PROTOTYPE. Every port below is a trusted server-side capability,
+// supplied by the application composition root, never by the request body.
+export type ActorType = 'patient' | 'provider'
+export interface TrustedPrincipal {
+  readonly tenantId: string
+  readonly actorId: string
+  readonly actorType: ActorType
+  readonly authenticatedUntil: string
+}
+/** Validated, immutable canonical health-context item. */
+export type AuthorizedHealthContextItem = Readonly<HealthContextItem>
+
+/** The storage adapter must scope and return an ownership envelope for each row. */
+export interface OwnedHealthContextRow {
+  readonly tenantId: string
+  readonly subjectId: string
+  readonly item: Readonly<HealthContextItem>
+}
+export type ReadResult =
+  | Readonly<{ ok: true; items: readonly AuthorizedHealthContextItem[] }>
+  | Readonly<{ ok: false; code: 'UNAUTHENTICATED' | 'DENIED' | 'UNAVAILABLE' }>
+
+export interface Authenticator {
+  authenticate(serverTransport: unknown): Promise<unknown>
+}
+
+// The transaction adapter must make every committed revocation before the final
+// decision visible, and prevent revocations from committing between the final
+// rechecks and the data read. This requires a shared, authoritative ordering or
+// lock honored by ALL relevant writers, plus storage tenant/subject/domain
+// predicates. An earlier stale snapshot is not sufficient. Synthetic tests
+// cannot prove the required production storage contract.
+export interface AuthorizationTransaction {
+  getActorMembership(tenantId: string, actorId: string): Promise<unknown>
+  getSubjectMembership(tenantId: string, subjectId: string): Promise<unknown>
+  getConsent(tenantId: string, subjectId: string, actorId: string, purpose: Purpose): Promise<unknown>
+  getProviderGrant(tenantId: string, subjectId: string, actorId: string, purpose: Purpose): Promise<unknown>
+  readItems(tenantId: string, subjectId: string, domains: readonly HealthDomain[]): Promise<unknown>
+}
+export interface TransactionRepository {
+  withAuthorizationTransaction<T>(work: (tx: AuthorizationTransaction) => Promise<T>): Promise<T>
+}
+export interface TrustedClock { now(): number }
+export interface MandatoryAudit {
+  record(event: Readonly<{ event: 'health_context_authorized_read'; phase: 'attempt' }>): Promise<unknown>
+}
+
+const unauthenticated: ReadResult = Object.freeze({ ok: false, code: 'UNAUTHENTICATED' })
+const denied: ReadResult = Object.freeze({ ok: false, code: 'DENIED' })
+const unavailable: ReadResult = Object.freeze({ ok: false, code: 'UNAVAILABLE' })
+
+// All accepted inputs and repository records are plain own-data properties;
+// hostile accessors, inherited fields and arrays cannot act as evidence.
+function ownValue(value: unknown, key: string): unknown {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined
+  const descriptor = Object.getOwnPropertyDescriptor(value, key)
+  return descriptor && 'value' in descriptor ? descriptor.value : undefined
+}
+function isIdentifier(value: unknown): value is string {
+  return typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(value)
+}
+function isActiveUntil(value: unknown, now: number): boolean {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)) return false
+  const parsed = Date.parse(value)
+  return Number.isFinite(parsed) && new Date(parsed).toISOString() === value && parsed > now
+}
+function parseRequest(input: unknown): Readonly<{tenantId: string; subjectId: string; purpose: unknown}> | null {
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) return null
+  const prototype = Object.getPrototypeOf(input)
+  if (prototype !== Object.prototype && prototype !== null) return null
+  const keys = Reflect.ownKeys(input)
+  if (keys.length !== 3 || keys.some(key => typeof key !== 'string' || !['tenantId', 'subjectId', 'purpose'].includes(key))) return null
+  const tenantId = ownValue(input, 'tenantId')
+  const subjectId = ownValue(input, 'subjectId')
+  const purpose = ownValue(input, 'purpose')
+  if (!isIdentifier(tenantId) || !isIdentifier(subjectId)) return null
+  return Object.freeze({ tenantId, subjectId, purpose })
+}
+function parsePrincipal(input: unknown, now: number): TrustedPrincipal | null {
+  const tenantId = ownValue(input, 'tenantId')
+  const actorId = ownValue(input, 'actorId')
+  const actorType = ownValue(input, 'actorType')
+  const authenticatedUntil = ownValue(input, 'authenticatedUntil')
+  if (typeof input !== 'object' || input === null || Array.isArray(input) || !noRevocationMarker(input)) return null
+  const status = Object.getOwnPropertyDescriptor(input, 'status')
+  if (status && (!('value' in status) || status.value !== 'active')) return null
+  if (!isIdentifier(tenantId) || !isIdentifier(actorId) ||
+    (actorType !== 'patient' && actorType !== 'provider') || !isActiveUntil(authenticatedUntil, now)) return null
+  return Object.freeze({ tenantId, actorId, actorType, authenticatedUntil: authenticatedUntil as string })
+}
+function noRevocationMarker(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+  const prototype = Object.getPrototypeOf(value)
+  if (prototype !== Object.prototype && prototype !== null) return false
+  // An absent optional marker is distinct from a present getter or malformed
+  // value. Never execute an accessor to decide whether revocation exists.
+  return [['revokedAt', null], ['withdrawnAt', null], ['disabledAt', null], ['revoked', false], ['withdrawn', false], ['disabled', false]].every(([key, allowed]) => {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key as string)
+    return !descriptor || ('value' in descriptor && descriptor.value === allowed)
+  })
+}
+function optionalMembershipExpiryValid(value: unknown, now: number): boolean {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+  const descriptor = Object.getOwnPropertyDescriptor(value, 'expiresAt')
+  return !descriptor || ('value' in descriptor && isActiveUntil(descriptor.value, now))
+}
+function actorMembershipValid(value: unknown, principal: TrustedPrincipal, now: number): boolean {
+  return ownValue(value, 'tenantId') === principal.tenantId && ownValue(value, 'actorId') === principal.actorId &&
+    ownValue(value, 'actorType') === principal.actorType && ownValue(value, 'status') === 'active' &&
+    noRevocationMarker(value) && optionalMembershipExpiryValid(value, now)
+}
+function subjectMembershipValid(value: unknown, tenantId: string, subjectId: string, now: number): boolean {
+  return ownValue(value, 'tenantId') === tenantId && ownValue(value, 'subjectId') === subjectId &&
+    ownValue(value, 'status') === 'active' && noRevocationMarker(value) && optionalMembershipExpiryValid(value, now)
+}
+function consentValid(value: unknown, principal: TrustedPrincipal, subjectId: string, purpose: Purpose, now: number): boolean {
+  return ownValue(value, 'tenantId') === principal.tenantId && ownValue(value, 'subjectId') === subjectId &&
+    ownValue(value, 'actorId') === principal.actorId && ownValue(value, 'actorType') === principal.actorType &&
+    ownValue(value, 'purpose') === purpose && ownValue(value, 'status') === 'active' && noRevocationMarker(value) &&
+    isActiveUntil(ownValue(value, 'expiresAt'), now)
+}
+function grantValid(value: unknown, principal: TrustedPrincipal, subjectId: string, purpose: Purpose, now: number): boolean {
+  return ownValue(value, 'tenantId') === principal.tenantId && ownValue(value, 'subjectId') === subjectId &&
+    ownValue(value, 'actorId') === principal.actorId && ownValue(value, 'actorType') === 'provider' &&
+    ownValue(value, 'purpose') === purpose && ownValue(value, 'relationship') === 'treating_provider' &&
+    ownValue(value, 'status') === 'active' && noRevocationMarker(value) && isActiveUntil(ownValue(value, 'expiresAt'), now)
+}
+function isVerificationStatus(value: unknown): value is HealthContextItem['verificationStatus'] {
+  return value === 'unverified' || value === 'verified' || value === 'rejected' || value === 'superseded'
+}
+function isItemSource(value: unknown): value is HealthContextItem['source'] {
+  return value === 'self_reported' || value === 'provider_entered' || value === 'imported' ||
+    value === 'document_extracted' || value === 'system_recorded' || value === 'ai_suggested'
+}
+// Conservative nonproduction contract: normalized UTC with millisecond precision.
+// Other valid formats require an explicitly reviewed adapter/contract decision.
+function isTimestamp(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)) return false
+  const parsed = Date.parse(value)
+  return Number.isFinite(parsed) && new Date(parsed).toISOString() === value
+}
+function validatedItems(value: unknown, tenantId: string, subjectId: string, domains: readonly HealthDomain[]): readonly AuthorizedHealthContextItem[] | null {
+  if (!Array.isArray(value)) return null
+  const items: AuthorizedHealthContextItem[] = []
+  for (const row of value) {
+    if (ownValue(row, 'tenantId') !== tenantId || ownValue(row, 'subjectId') !== subjectId) return null
+    const item = ownValue(row, 'item')
+    const id = ownValue(item, 'id')
+    const domain = ownValue(item, 'domain')
+    const displayText = ownValue(item, 'displayText')
+    const verificationStatus = ownValue(item, 'verificationStatus')
+    const source = ownValue(item, 'source')
+    const sourceReference = ownValue(item, 'sourceReference')
+    const recordedAt = ownValue(item, 'recordedAt')
+    const effectiveAt = ownValue(item, 'effectiveAt')
+    if (
+      !isIdentifier(id) || typeof domain !== 'string' || !domains.includes(domain as HealthDomain) ||
+      typeof displayText !== 'string' || !isVerificationStatus(verificationStatus) || !isItemSource(source) ||
+      (sourceReference !== null && typeof sourceReference !== 'string') || !isTimestamp(recordedAt) ||
+      (effectiveAt !== null && !isTimestamp(effectiveAt))
+    ) return null
+    // Copy only canonical fields; retain provenance and verification metadata.
+    items.push(Object.freeze({ id, domain: domain as HealthDomain, displayText, verificationStatus,
+      source, sourceReference, recordedAt, effectiveAt }))
+  }
+  return Object.freeze(items)
+}
+
+/**
+ * Synthetic policy: both actors require active, purpose- and actor-specific
+ * consent. A patient must be the authenticated subject and needs no provider
+ * grant. A provider needs an active exact treating-provider grant. All grants,
+ * consent and authentication expire at a valid, non-null UTC timestamp.
+ * Memberships without an expiry are allowed if status is active and the trusted
+ * transaction confirms membership; a present expiry must be valid and unexpired.
+ */
+export class AuthorizedRead {
+  private readonly authenticator: Authenticator
+  private readonly repository: TransactionRepository
+  private readonly clock: TrustedClock
+  private readonly audit: MandatoryAudit
+
+  constructor(
+    authenticator: Authenticator,
+    repository: TransactionRepository,
+    clock: TrustedClock,
+    audit: MandatoryAudit,
+  ) {
+    this.authenticator = authenticator
+    this.repository = repository
+    this.clock = clock
+    this.audit = audit
+  }
+
+  async getContext(serverTransport: unknown, untrustedRequest: unknown): Promise<ReadResult> {
+    try {
+      const request = parseRequest(untrustedRequest)
+      if (!request) return denied
+      const scope = selectScope(request.purpose)
+      if (!scope.ok) return denied
+      const { tenantId, subjectId } = request
+      const rawPrincipal = await this.authenticator.authenticate(serverTransport)
+      // Take the trusted clock inside the transaction as well: expiry must hold
+      // at the transaction's authoritative decision point, not merely at entry.
+      const preliminaryNow = this.clock.now()
+      if (!Number.isSafeInteger(preliminaryNow) || !Number.isFinite(new Date(preliminaryNow).getTime())) return unavailable
+      const principal = parsePrincipal(rawPrincipal, preliminaryNow)
+      if (!principal) return unauthenticated
+      if (principal.tenantId !== tenantId) return denied
+      if (principal.actorType === 'patient' && principal.actorId !== subjectId) return denied
+
+      // Only a result actually produced by the transaction callback is accepted.
+      // The adapter must also satisfy the stated consistency contract.
+      let callbackResult: ReadResult | undefined
+      let callbackCalled = false
+      const sentinel = Symbol('transaction-completed')
+      const transactionResult = await this.repository.withAuthorizationTransaction(async tx => {
+        if (callbackCalled) throw new Error('transaction callback repeated')
+        callbackCalled = true
+        const now = this.clock.now()
+        if (!Number.isSafeInteger(now) || !Number.isFinite(new Date(now).getTime()) || now < preliminaryNow) { callbackResult = unavailable; return sentinel }
+        if (!isActiveUntil(principal.authenticatedUntil, now)) { callbackResult = unauthenticated; return sentinel }
+        const actorMembership = await tx.getActorMembership(tenantId, principal.actorId)
+        if (!actorMembershipValid(actorMembership, principal, now)) { callbackResult = denied; return sentinel }
+        const subjectMembership = await tx.getSubjectMembership(tenantId, subjectId)
+        if (!subjectMembershipValid(subjectMembership, tenantId, subjectId, now)) { callbackResult = denied; return sentinel }
+        const consent = await tx.getConsent(tenantId, subjectId, principal.actorId, scope.purpose)
+        if (!consentValid(consent, principal, subjectId, scope.purpose, now)) { callbackResult = denied; return sentinel }
+        if (principal.actorType === 'provider') {
+          const grant = await tx.getProviderGrant(tenantId, subjectId, principal.actorId, scope.purpose)
+          if (!grantValid(grant, principal, subjectId, scope.purpose, now)) { callbackResult = denied; return sentinel }
+        }
+        // The audit event deliberately carries no identifiers or healthcare data.
+        // Missing, false or malformed acknowledgements deny before any data read.
+        const audited = await this.audit.record(Object.freeze({ event: 'health_context_authorized_read', phase: 'attempt' }))
+        if (audited !== true) { callbackResult = unavailable; return sentinel }
+
+        // Re-read revocable facts after all preliminary checks and audit. The
+        // trusted transaction contract must serialize these checks with the read.
+        const finalActorMembership = await tx.getActorMembership(tenantId, principal.actorId)
+        const finalSubjectMembership = await tx.getSubjectMembership(tenantId, subjectId)
+        const finalConsent = await tx.getConsent(tenantId, subjectId, principal.actorId, scope.purpose)
+        const finalGrant = principal.actorType === 'provider'
+          ? await tx.getProviderGrant(tenantId, subjectId, principal.actorId, scope.purpose) : null
+        const finalNow = this.clock.now()
+        if (!Number.isSafeInteger(finalNow) || !Number.isFinite(new Date(finalNow).getTime()) || finalNow < now) { callbackResult = unavailable; return sentinel }
+        if (!isActiveUntil(principal.authenticatedUntil, finalNow)) { callbackResult = unauthenticated; return sentinel }
+        if (!actorMembershipValid(finalActorMembership, principal, finalNow) ||
+          !subjectMembershipValid(finalSubjectMembership, tenantId, subjectId, finalNow) ||
+          !consentValid(finalConsent, principal, subjectId, scope.purpose, finalNow) ||
+          (principal.actorType === 'provider' && !grantValid(finalGrant, principal, subjectId, scope.purpose, finalNow))) {
+          callbackResult = denied
+          return sentinel
+        }
+        const rows = await tx.readItems(tenantId, subjectId, scope.domains)
+        const items = validatedItems(rows, tenantId, subjectId, scope.domains)
+        callbackResult = items ? Object.freeze({ ok: true, items }) : unavailable
+        return sentinel
+      })
+      return callbackCalled && transactionResult === sentinel && callbackResult ? callbackResult : unavailable
+    } catch {
+      // Do not return raw dependency errors, request identifiers or data.
+      return unavailable
+    }
+  }
+}

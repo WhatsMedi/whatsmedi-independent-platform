@@ -1,0 +1,48 @@
+/**
+ * Nonproduction, purpose-only scope selection. This is not authorization.
+ * The purpose/domain mapping follows the reviewed WACRM Health Context policy;
+ * retain the applicable WACRM MIT licence and copyright notice for derivatives.
+ * The implementation below derives from the independently authored prototype.
+ */
+
+import type { HealthContextItem, HealthContextPurpose } from './types'
+
+export type Purpose = HealthContextPurpose
+export type HealthDomain = HealthContextItem['domain']
+
+export type ScopeResult =
+  | Readonly<{ ok: true; purpose: Purpose; domains: readonly HealthDomain[] }>
+  | Readonly<{ ok: false; code: 'INVALID_PURPOSE' }>
+
+function domains(...values: HealthDomain[]): readonly HealthDomain[] {
+  return Object.freeze(values)
+}
+
+// Map keys are checked exactly; inherited object properties are not purposes.
+// Neither the map nor its frozen values are exposed to callers.
+const byPurpose: ReadonlyMap<Purpose, readonly HealthDomain[]> = new Map([
+  ['clinical_conversation', domains('condition', 'medication', 'allergy', 'observation', 'encounter', 'document', 'event')],
+  ['health_assessment', domains('condition', 'medication', 'allergy', 'observation')],
+  ['medication_action', domains('condition', 'medication', 'allergy', 'observation')],
+  ['appointment_booking', domains('condition', 'encounter', 'procedure', 'document')],
+  ['diagnostic_action', domains('condition', 'observation', 'document', 'encounter')],
+  ['care_coordination', domains('condition', 'medication', 'allergy', 'observation', 'encounter', 'procedure', 'document', 'event')],
+  ['follow_up', domains('condition', 'medication', 'observation', 'encounter', 'procedure', 'event')],
+])
+
+const invalidPurpose = Object.freeze({ ok: false as const, code: 'INVALID_PURPOSE' as const })
+
+/** Reject untrusted values without coercion; immutable scope is not access permission. */
+export function selectScope(purpose: unknown): ScopeResult {
+  if (typeof purpose !== 'string') return invalidPurpose
+
+  const selected = byPurpose.get(purpose as Purpose)
+  if (selected === undefined) return invalidPurpose
+
+  return Object.freeze({
+    ok: true as const,
+    purpose: purpose as Purpose,
+    // A fresh array prevents later calls from sharing caller-visible objects.
+    domains: Object.freeze([...selected]),
+  })
+}

@@ -1,0 +1,49 @@
+import { HealthOsCareRequests, type CareEvent, type CareRepository, type CareRequest, type CareWriteTransaction, type TrustedCarePrincipal } from '../../health-os/src/care-request.ts'
+import type { AuthorizedTransactionContext, CareRequestUnitOfWork } from '../../../data/repositories/src/health-os-durable-contract.ts'
+import { SqliteCareRequestRepository } from '../../../data/repositories/src/sqlite-care-request-repository.ts'
+
+/** Bridges the existing domain engine to its separately authorised atomic unit of work. */
+export class HealthOsBridge {
+  constructor(private readonly repository: SqliteCareRequestRepository, private readonly clock: () => string) {}
+  private context(p: TrustedCarePrincipal, requesterId: string, action: AuthorizedTransactionContext['action']): AuthorizedTransactionContext {
+    return {tenantId:p.tenantId, actorId:p.actorId, actorRole:p.role, requesterId, action, decidedAt:this.clock()}
+  }
+  private engine(p: TrustedCarePrincipal, requesterId: string, action: AuthorizedTransactionContext['action'], fingerprint: string): HealthOsCareRequests {
+    const context=this.context(p,requesterId,action)
+    const repository: CareRepository = { withWriteTransaction: async <T>(work: (tx: CareWriteTransaction) => Promise<T>): Promise<T> => this.repository.withinAuthorizedUnitOfWork(context, async (u: CareRequestUnitOfWork) => {
+      await u.authorize(context)
+      let staged: CareRequest | undefined, key='', expected=0
+      const tx: CareWriteTransaction = {
+        activeMembership: async (tenantId,actorId,role) => ({tenantId,actorId,role,status:'active',withdrawnAt:null,revokedAt:null,expiresAt:p.authenticatedUntil}),
+        activeConsent: async (tenantId,requesterId,actorId,action) => ({tenantId,requesterId,actorId,action,status:'active',withdrawnAt:null,revokedAt:null,expiresAt:p.authenticatedUntil}),
+        getOwned: async (tenant,id) => tenant===context.tenantId ? u.getOwned(id) : null,
+        findByIdempotency: async (tenant,owner,k) => tenant===context.tenantId && owner===context.requesterId ? u.findIdempotency({key:k,fingerprint}) : null,
+        create: async (request,k) => {staged=request; key=k; return true},
+        compareAndSet: async (request,version) => {staged=request; expected=version; return true},
+        appendAudit: async (event: CareEvent) => {
+          if (!staged || event.actorId!==context.actorId) throw new Error('Invalid staged event')
+          const audit={...event,eventId:`${staged.id}:${staged.version}:${event.event}`,requestVersion:staged.version}
+          if (action==='create_care_request') await u.commitCreate({request:staged,idempotency:{tenantId:context.tenantId,requesterId,key,fingerprint,requestId:staged.id},audit})
+          else await u.commitTransition({next:staged,expectedVersion:expected,audit})
+          return true
+        },
+      }
+      return work(tx)
+    }) }
+    return new HealthOsCareRequests({authenticate:async transport => transport===p ? p : null},repository,{now:this.clock})
+  }
+  create(p: TrustedCarePrincipal, requesterId: string, id: string, key: string, serviceCode: string, providerId: string) {
+    const fingerprint=JSON.stringify([id,serviceCode,providerId])
+    return this.engine(p,requesterId,'create_care_request',fingerprint).create(p,{tenantId:p.tenantId,requesterId,id,idempotencyKey:key,serviceCode,providerId})
+  }
+  accept(p: TrustedCarePrincipal, requesterId: string, id: string, version: number) { return this.engine(p,requesterId,'accept_care_request','').accept(p,{tenantId:p.tenantId,id,expectedVersion:version}) }
+  complete(p: TrustedCarePrincipal, requesterId: string, id: string, version: number) { return this.engine(p,requesterId,'complete_care_request','').complete(p,{tenantId:p.tenantId,id,expectedVersion:version,completionCode:'synthetic-complete'}) }
+  cancel(p: TrustedCarePrincipal, requesterId: string, id: string, version: number) { return this.engine(p,requesterId,'cancel_care_request','').cancel(p,{tenantId:p.tenantId,id,expectedVersion:version}) }
+  async verify(p: TrustedCarePrincipal, requesterId: string, id: string) {
+    const context=this.context(p,requesterId,p.role==='seeker'?'create_care_request':'complete_care_request')
+    const request=await this.repository.withinAuthorizedUnitOfWork(context, async unit=>{await unit.authorize(context); return unit.getOwned(id)})
+    const audit=await this.repository.readOwnedAudit(context,id)
+    if (!request || audit.length!==request.version || !audit.every((a,i)=>a.requestVersion===i+1 && a.requestId===request.id && a.tenantId===request.tenantId)) throw new Error('Unverified outcome')
+    return {request,audit}
+  }
+}
