@@ -526,5 +526,161 @@
     ],
     "control": "Emergency dispatch and live transport tracking remain inactive. Acceptance is not dispatch; never display a vehicle as dispatched without a verified event.",
     "measure": "Accepted transport requests, unfulfilled arrangements and acknowledged facility handovers"
+  },
+  "OPTICAL_PRACTICE": {
+    "title": "Optical practice service coordination",
+    "availability": "Approved service scope, service hours and explicitly confirmed arrangements",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Review the enquiry and applicable service scope",
+        "owner": "Authorised optical practice team"
+      },
+      {
+        "state": "Reviewed",
+        "action": "Check suitability of the requested service and responsible professional",
+        "owner": "Authorised optical practice team"
+      },
+      {
+        "state": "Accepted",
+        "action": "Confirm the arrangement through the approved workflow",
+        "owner": "Authorised optical practice team"
+      },
+      {
+        "state": "Completed",
+        "action": "Record verified service completion or an exception",
+        "owner": "Authorised optical practice team"
+      },
+      {
+        "state": "Follow-up agreed",
+        "action": "Agree and record the next permitted action",
+        "owner": "Authorised optical practice team"
+      }
+    ],
+    "actions": [
+      "Confirm service scope and availability",
+      "Review enquiries",
+      "Coordinate the authorised professional",
+      "Record agreed follow-up"
+    ],
+    "control": "Do not diagnose vision conditions, issue prescriptions or promise dispensing; refer clinical questions to qualified professionals.",
+    "measure": "Acknowledged enquiries, verified arrangements and closed follow-ups"
+  },
+  "OPTOMETRIST": {
+    "title": "Optometrist service coordination",
+    "availability": "Approved service scope, service hours and explicitly confirmed arrangements",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Review the enquiry and applicable service scope",
+        "owner": "Qualified optometrist or authorised coordinator"
+      },
+      {
+        "state": "Reviewed",
+        "action": "Check suitability of the requested service and responsible professional",
+        "owner": "Qualified optometrist or authorised coordinator"
+      },
+      {
+        "state": "Accepted",
+        "action": "Confirm the arrangement through the approved workflow",
+        "owner": "Qualified optometrist or authorised coordinator"
+      },
+      {
+        "state": "Completed",
+        "action": "Record verified service completion or an exception",
+        "owner": "Qualified optometrist or authorised coordinator"
+      },
+      {
+        "state": "Follow-up agreed",
+        "action": "Agree and record the next permitted action",
+        "owner": "Qualified optometrist or authorised coordinator"
+      }
+    ],
+    "actions": [
+      "Confirm professional scope and appointment hours",
+      "Review requests",
+      "Confirm arrangements",
+      "Record professionally approved follow-up"
+    ],
+    "control": "Eye examinations, prescriptions and clinical recommendations require qualified professional assessment; urgent symptoms require appropriate urgent care.",
+    "measure": "Confirmed appointments, attended visits and agreed follow-ups"
+  },
+  "SPECIALTY_CARE": {
+    "title": "Specialty care service coordination",
+    "availability": "Approved service scope, service hours and explicitly confirmed arrangements",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Review the enquiry and applicable service scope",
+        "owner": "Authorised specialty care team"
+      },
+      {
+        "state": "Reviewed",
+        "action": "Check suitability of the requested service and responsible professional",
+        "owner": "Authorised specialty care team"
+      },
+      {
+        "state": "Accepted",
+        "action": "Confirm the arrangement through the approved workflow",
+        "owner": "Authorised specialty care team"
+      },
+      {
+        "state": "Completed",
+        "action": "Record verified service completion or an exception",
+        "owner": "Authorised specialty care team"
+      },
+      {
+        "state": "Follow-up agreed",
+        "action": "Agree and record the next permitted action",
+        "owner": "Authorised specialty care team"
+      }
+    ],
+    "actions": [
+      "Confirm specialty and permitted services",
+      "Review referral requirements",
+      "Coordinate the responsible clinician",
+      "Record professionally confirmed next steps"
+    ],
+    "control": "A specialty enquiry is not a booking, treatment decision or clinical eligibility determination.",
+    "measure": "Reviewed enquiries, confirmed arrangements and documented handovers"
+  },
+  "WELLNESS": {
+    "title": "Wellness service coordination",
+    "availability": "Approved service scope, service hours and explicitly confirmed arrangements",
+    "stages": [
+      {
+        "state": "Requested",
+        "action": "Review the enquiry and applicable service scope",
+        "owner": "Authorised wellness coordinator"
+      },
+      {
+        "state": "Reviewed",
+        "action": "Check suitability of the requested service and responsible professional",
+        "owner": "Authorised wellness coordinator"
+      },
+      {
+        "state": "Accepted",
+        "action": "Confirm the arrangement through the approved workflow",
+        "owner": "Authorised wellness coordinator"
+      },
+      {
+        "state": "Completed",
+        "action": "Record verified service completion or an exception",
+        "owner": "Authorised wellness coordinator"
+      },
+      {
+        "state": "Follow-up agreed",
+        "action": "Agree and record the next permitted action",
+        "owner": "Authorised wellness coordinator"
+      }
+    ],
+    "actions": [
+      "Confirm programme scope and service hours",
+      "Review participant enquiries",
+      "Confirm appropriate arrangements",
+      "Record agreed follow-up"
+    ],
+    "control": "Do not promise medical treatment, cure, clinical outcomes or guaranteed benefit. Clinical questions require an appropriately qualified professional.",
+    "measure": "Confirmed participation, completed sessions and consented follow-ups"
   }
 }

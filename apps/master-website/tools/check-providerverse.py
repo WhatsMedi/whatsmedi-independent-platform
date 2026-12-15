@@ -27,7 +27,9 @@ class Page(HTMLParser):
   assert self.stack and self.stack[-1]==tag,('invalid HTML nesting',tag,self.stack[-4:])
   self.stack.pop()
 files=[site/'providers.html' ,site/'provider-resources.html',*sorted((site/'providers').glob('*.html'))]
-assert len(files)==14
+assert {'HOMECARE', 'HOMECARE_AGENCY'} <= ids
+assert len(files)==len(ids-{'HOMECARE'})+2
+assert not (site/'providers/homecare-services.html').exists()
 parsed={}
 for p in files:
  html=p.read_text();doc=Page();doc.feed(html);assert not doc.stack,(p,doc.stack);parsed[p]=doc

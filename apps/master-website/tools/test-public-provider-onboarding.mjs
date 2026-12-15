@@ -16,8 +16,11 @@ for (const providerType of [
   'DOCTOR', 'CLINIC', 'HOSPITAL', 'PHARMACY', 'DIAGNOSTIC_LAB',
   'IMAGING_CENTRE', 'DENTIST', 'PHYSIOTHERAPIST', 'HOMECARE_AGENCY',
   'NURSING_PROVIDER', 'MENTAL_HEALTH_PROFESSIONAL', 'AMBULANCE_SERVICE',
+  'OPTICAL_PRACTICE', 'OPTOMETRIST', 'SPECIALTY_CARE', 'WELLNESS', 'HOMECARE',
 ]) {
   assert.match(runtime, new RegExp(`${providerType}:`));
+  assert.ok(onboarding.includes(`<option value="${providerType}"`), `Missing dropdown ${providerType}`);
+  assert.ok(onboarding.match(/allowed=new Set\(\[([^\]]+)\]\)/)?.[1].includes(`'${providerType}'`), `Missing allowlist ${providerType}`);
 }
 
 assert.match(runtime, /Create Your WhatsMedi Digital Space/);
@@ -26,5 +29,5 @@ assert.match(runtime, /Secure registration revalidates it/);
 assert.match(runtime, /candidate\.startsWith\('https:\/\/'\)/);
 assert.match(runtime, /allowed\.includes\(candidate\)/);
 
-console.log('public-provider-onboarding: 23 assertions passed');
+console.log('public-provider-onboarding: category and boundary assertions passed');
 
