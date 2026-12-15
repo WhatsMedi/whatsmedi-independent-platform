@@ -1,0 +1,107 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    0,
+    14
+  ],
+  "records": [
+    {
+      "path": ".gitignore",
+      "blob": "cc35687f43a661a5e8980bf92e1afba8165194d4",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-cc35687f43a661a5e8980bf92e1afba8165194d4.source",
+      "status": "RECOVERED",
+      "length": 604
+    },
+    {
+      "path": ".npmrc",
+      "blob": "d951b6e53fb3fbd177f46c2b861dae9936bb2682",
+      "status": "SENSITIVE_REVIEW"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "blob": "334a8fcc30fc11a03bf0da587f247832f7b82e99",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-334a8fcc30fc11a03bf0da587f247832f7b82e99.source",
+      "status": "RECOVERED",
+      "length": 1324
+    },
+    {
+      "path": "BLOCKERS.md",
+      "blob": "2e3fcd5b8fe5bb7e77dfe12d6738eed761b66006",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-2e3fcd5b8fe5bb7e77dfe12d6738eed761b66006.source",
+      "status": "RECOVERED",
+      "length": 3026
+    },
+    {
+      "path": "CONTINUATION_STATUS.md",
+      "blob": "a2ca41c8ae25cd3717329fa7d451d5cab5f1bd65",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a2ca41c8ae25cd3717329fa7d451d5cab5f1bd65.source",
+      "status": "RECOVERED",
+      "length": 60756
+    },
+    {
+      "path": "DEPLOYMENT_RUNBOOK.md",
+      "blob": "48afe7b5a3cbb9a982fe6f128240afafc7628a60",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-48afe7b5a3cbb9a982fe6f128240afafc7628a60.source",
+      "status": "RECOVERED",
+      "length": 597
+    },
+    {
+      "path": "ENGINEERING_BACKLOG.md",
+      "blob": "97ae8e951c4c6e56c3ae075fbf8c05daa06e56dc",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-97ae8e951c4c6e56c3ae075fbf8c05daa06e56dc.source",
+      "status": "RECOVERED",
+      "length": 2615
+    },
+    {
+      "path": "EXISTING_ASSETS_AUDIT.md",
+      "blob": "2a3a43521d0810114a149b3014d625d25887b16d",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-2a3a43521d0810114a149b3014d625d25887b16d.source",
+      "status": "RECOVERED",
+      "length": 1929
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "blob": "9c6d3e65e422d22d7bd72033f95c674684c54d5e",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9c6d3e65e422d22d7bd72033f95c674684c54d5e.source",
+      "status": "RECOVERED",
+      "length": 1307
+    },
+    {
+      "path": "OPERATIONS_AND_MAINTENANCE.md",
+      "blob": "deb55558584da14d487a82133bcd9ce85794bcf0",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-deb55558584da14d487a82133bcd9ce85794bcf0.source",
+      "status": "RECOVERED",
+      "length": 641
+    },
+    {
+      "path": "README.md",
+      "blob": "ec8fa21b8a4ce44757393c654615929e449eab7e",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ec8fa21b8a4ce44757393c654615929e449eab7e.source",
+      "status": "RECOVERED",
+      "length": 2126
+    },
+    {
+      "path": "REQUIREMENTS_TRACEABILITY.md",
+      "blob": "9c4dc939f07bb55405b775691e48fcd1f63ed8ab",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9c4dc939f07bb55405b775691e48fcd1f63ed8ab.source",
+      "status": "RECOVERED",
+      "length": 13673
+    },
+    {
+      "path": "SECURITY_AND_CLINICAL_SAFETY.md",
+      "blob": "748c642a7e48b1839244b9294cf1cf6e7797f19e",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-748c642a7e48b1839244b9294cf1cf6e7797f19e.source",
+      "status": "RECOVERED",
+      "length": 898
+    },
+    {
+      "path": "SEEKER_PROVIDER_COVERAGE.md",
+      "blob": "e944f1110aabe2714ee42bc24a9482d16abe04e9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-e944f1110aabe2714ee42bc24a9482d16abe04e9.source",
+      "status": "RECOVERED",
+      "length": 41506
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Deployment runbook
+
+There is no approved production deployment in this increment. The synthetic workspace can be started only in a controlled local environment using the commands and constraints in CONTINUATION_STATUS.md. Never point it at production data or messaging services. Production release requires an approved environment and identities, secret management, deployment and migration review, tested backup/restore and rollback, monitoring, clinical/security sign-off and explicit deployment authorization. No rollback procedure or release pipeline has been independently validated here.
+

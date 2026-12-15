@@ -1,0 +1,12 @@
+# Implementation plan
+
+1. Maintain a 65-item requirement register and machine-check its completeness. This does not establish compliance.
+2. Close the first synthetic end-to-end gap: inspect existing onboarding and seeker flows, design a read-only, tenant-authorised admin evidence projection that traces the same request to persisted audit and verified outcome, then test denial and false-completion paths. Demonstrate the full journey; do not infer this is complete from separate partial demonstrations.
+3. Replace synthetic identity, permissions and consent with approved independently reviewed implementations; implement retention and secure record handling before real patient data.
+4. Confirm WaPilot vendor, account API capability, commercial rights and source ownership; implement only a separately authorised verified adapter.
+5. Evaluate workflow, RAG, model and MCP contracts; add bounded integration tests before approved external connectivity.
+6. Build and validate financial controls, monitoring, mobile, backup/restore and operational workflows with explicit acceptance criteria.
+7. Independent clinical, privacy, legal, security and production readiness reviews before any approved pilot.
+
+Dependencies and dates/owners remain unassigned. No phase is complete solely because a mock passes.
+

@@ -1,0 +1,23 @@
+# WhatsMedi engineering backlog
+
+This is the single active engineering backlog for the independent, synthetic WhatsMedi platform. It is ordered by dependency and safety rather than by a launch percentage. `REQUIREMENTS_TRACEABILITY.md` remains the authoritative SRS mapping; `CONTINUATION_STATUS.md` and `SEEKER_PROVIDER_COVERAGE.md` are the evidence registers.
+
+## Active synthetic delivery
+
+1. **Homecare exceptions — next increment.** Add caregiver/dependent authority, repeat-shift scheduling, cancellation/rescheduling, capacity conflicts and consent-bound follow-up recipient acceptance. The existing adult-seeker no-show/replacement path is accepted, but does not satisfy these items.
+2. **Other provider templates.** Deliver separately evidenced, policy-bound synthetic workflows for Dietetics, Optometry, AYUSH, Medical Equipment and Blood Bank coordination. Blood Bank remains enquiry/coordination-only until an authorised fulfilment contract exists.
+3. **Ambulance safety.** Maintain and test information/enquiry-only restrictions; no dispatch, ETA, vehicle-availability, booking or emergency-response claims.
+4. **Correlated administrative trace.** Close the remaining tenant-authorised read-only trace gap across identity, routing, provider actions, fulfilment, outcome, follow-up and commercial events.
+
+## Release-gated readiness work
+
+5. **Production identity, data and operations.** Independently reviewed identity, RLS-backed data isolation, secrets, retention, monitoring, backups and recovery. This is not approved for implementation against production systems.
+6. **Real AI readiness.** Model/provider selection, controlled credentials, spend guardrails, evaluation, clinical-safety governance and human escalation acceptance. No live model calls without founder approval.
+7. **WhatsApp/WaPilot readiness.** Verify vendor contract, permissions, account ownership, webhook authentication, consent/template policy and commercial rights. No live connection or sender configuration without founder approval.
+8. **Commercial and regulatory readiness.** Payments, invoicing/taxes, refunds/disputes, provider verification, clinical/privacy/legal approvals and controlled pilot criteria.
+
+## Engineering workflow
+
+- Implement each backlog item in a focused increment: inspect, implement, integrate, test, review, checkpoint and update the two evidence registers.
+- Local synthetic databases, secrets, browser evidence and dependencies are deliberately excluded from Git.
+- No item above implies production readiness or authorises live patient data, external messaging, paid AI, payments or deployment.

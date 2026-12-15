@@ -1,0 +1,6 @@
+# Security and clinical safety
+
+Synthetic authorization and patient-free fixtures are development aids. Production requires trusted identity, consent with purpose and revocation, least privilege, tenant enforcement at storage and service boundaries, secure secrets, encryption, retention, audited administrative access and independent security assessment. SQLite application predicates do not provide production RLS. Model outputs are untrusted; consequential actions require deterministic authorization and human approval.
+
+Current emergency checks and mock handover are not a validated clinical triage system. No prescription processing or real medication fulfilment is authorised. Red flags, uncertainty, clinician escalation, evidence and human accountability require independent clinical validation. Prompt-injection and false-completion tests are necessary but do not prove clinical safety.
+

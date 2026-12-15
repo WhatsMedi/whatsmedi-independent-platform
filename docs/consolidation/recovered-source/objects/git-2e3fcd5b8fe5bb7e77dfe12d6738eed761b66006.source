@@ -1,0 +1,17 @@
+# Blockers and separately tracked risks
+
+- Phase 0C-2 is PARTIAL: the shared correlated schema, transactional provider/care events and scoped read-only traces are implemented and tested. AI classification/routing before request creation is not yet linked to a trusted lifecycle; follow-up/outbox, failed and pending attempts, complete state detail and cross-lifecycle reconstruction remain incomplete. Full administrative trace and production audit access controls are not established. See `TEST_EVIDENCE.md`; do not infer complete journey coverage from a successful care trace.
+
+- Phase 0C-1 local synthetic acceptance passed: authenticated fixtures, partner migration and provisioning, browser login/reviewer approval, restart and regression results are recorded in `TEST_EVIDENCE.md`. Production identity, deployment hardening, abuse resistance and independent security review remain open; this does not complete Phase 0C.
+
+- Phase 0C continuation: the local session boundary is integrated and tested in the synthetic workspace. No authenticated admin trace or complete correlated journey exists. This is unfinished engineering work, not a verified external technical blocker.
+
+- Provider registry audit has additive timestamped events, but does not yet correlate provider events to care requests or cover all workflow and denial events. The complete administrative journey remains unfinished; see `CONTINUATION_STATUS.md`.
+
+- First mandatory integrated journey: end-to-end admin dashboard trace and assistant-based provider registration have not been established in the inspected evidence.
+- **Authenticated administrative journey trace — BLOCKED pending implementation.** Local synthetic sessions now enforce provisioned identity and tenant grants, but an admin trace, safe scoped projection, complete audit correlation and browser journey have not been implemented or verified. The local boundary is not a production identity service.
+- **Trace completeness — BLOCKED.** Existing provider audit records contain tenant, provider, actor and event, but the inspected `provider_audit` schema does not record a timestamp or request ID; a complete correlated journey including AI routing, errors and retries has not been established. Missing evidence must be recorded at authoritative decision points, not fabricated from current state.
+- WaPilot: actual account capabilities, API contract, webhook authentication, source access, self-hosting and commercial/multi-tenant rights are unverified. No live connection or number configuration changes without separate approval.
+- Production: trusted identity, tenant isolation, secret/data protection, privacy lifecycle, clinical safety, monitoring, recovery, financial reconciliation, mobile delivery and independent acceptance remain open. External systems require separate authorization.
+- Phase 0B is independently tracked in ../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md; this project register does not resolve or alter its preservation exceptions.
+
