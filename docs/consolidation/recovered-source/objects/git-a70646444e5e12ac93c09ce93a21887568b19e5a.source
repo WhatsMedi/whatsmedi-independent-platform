@@ -1,0 +1,79 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+import {fileURLToPath} from 'node:url'
+import {DatabaseSync} from 'node:sqlite'
+import {LocalSessions} from '../../platform-core/identity/local-session.mjs'
+
+test('professional assignment route denies unauthorised creation and persists no side effect',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-professional-contract-')),db=new DatabaseSync(join(dir,'synthetic.sqlite')),auth=new LocalSessions(db),password='synthetic-professional-contract-password'
+ auth.provision('demo-a-owner',password,[{tenant:'demo-a',role:'owner'}]);auth.provision('demo-b-owner',password,[{tenant:'demo-b',role:'owner'}]);db.close()
+ const port=38000+Math.floor(Math.random()*4000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url));let child
+ const start=async()=>{child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server failed')})])}
+ const stop=async()=>{if(child?.exitCode===null){child.kill();await once(child,'exit')}};t.after(async()=>{await stop();rmSync(dir,{recursive:true,force:true})})
+ const post=(path,body,cookie='',csrf='')=>fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,'content-type':'application/json',cookie,'x-workspace-csrf':csrf},body:JSON.stringify(body)})
+ const login=async id=>{const r=await post('login',{username:id,password});assert.equal(r.status,200);const cookie=r.headers.get('set-cookie').split(';')[0],c=await (await fetch(base+'/api/context',{headers:{cookie}})).json();return {cookie,csrf:c.csrf}}
+ await start();assert.equal((await post('professional/assign',{})).status,403);const other=await login('demo-b-owner');assert.notEqual((await post('professional/assign',{branch:'main',actor:'x',specialty:'s',service:'x',credentialExpiresAt:'2099-01-01T00:00:00.000Z',active:true},other.cookie,other.csrf)).status,200);const verify=new DatabaseSync(join(dir,'synthetic.sqlite'));assert.equal(verify.prepare("SELECT count(*) AS n FROM professional_assignments").get().n,0);verify.close()
+})
+
+test('independent Clinic seeker, owner, reviewer and assigned professional complete an authorised visit',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-clinic-visit-')),file=join(dir,'synthetic.sqlite'),port=42000+Math.floor(Math.random()*3000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url)),password='synthetic-clinic-contract-password';let child
+ const start=async()=>{child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server failed')} )])}
+ const stop=async()=>{if(child?.exitCode===null){child.kill();await once(child,'exit')}}
+ t.after(async()=>{await stop();rmSync(dir,{recursive:true,force:true})})
+ const post=async(path,body={},session={})=>fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,'content-type':'application/json',...(session.cookie?{cookie:session.cookie,'x-workspace-csrf':session.csrf}:{})},body:JSON.stringify(body)})
+ const data=async(r,label)=>{const body=await r.json();assert.equal(r.status,200,`${label}: ${JSON.stringify(body)}`);return body.data}
+ const register=async(kind,handle)=>data(await post(`register-${kind}`,{handle,password}),`register ${kind}`)
+ const login=async(id,secret=password)=>{const r=await post('login',{username:id,password:secret}),body=await r.json();assert.equal(r.status,200,`login ${id}: ${JSON.stringify(body)}`);const cookie=r.headers.get('set-cookie').split(';')[0],context=await (await fetch(base+'/api/context',{headers:{cookie}})).json();return {cookie,csrf:context.csrf,context}}
+ await start()
+ const reviewerAccount=await register('reviewer','clinic-reviewer'),ownerAccount=await register('owner','clinic-owner'),seekerAccount=await register('seeker','clinic-seeker')
+ const reviewer=await login(reviewerAccount.accountId),owner=await login(ownerAccount.accountId),seeker=await login(seekerAccount.accountId)
+ const tenant=owner.context.tenant,provider=`${tenant}-provider`,seekerActor=seekerAccount.accountId
+ await data(await post('register',{kind:'organisation',category:'clinic',location:'Synthetic City'},owner),'register clinic provider')
+ await data(await post('branch/create',{branchId:'main',location:'Synthetic City'},owner),'create clinic branch')
+ await data(await post('credentials/submit',{credentials:{clinical_registration:{evidenceReference:'SYNTHETIC-CLINIC-REGISTRATION',expiresAt:'2099-01-01T00:00:00.000Z'}}},owner),'submit clinic credentials')
+ await data(await post('review/credential',{tenant,provider,requirement:'clinical_registration',decision:'verified',reason:'Independent synthetic reviewer approved the test credential.'},reviewer),'review clinic credential')
+ await data(await post('catalogue/save',{description:'Synthetic Clinic consultation; no diagnosis or treatment findings.',price:100,quotation:null,available:true,hours:'09:00-17:00',area:'123456'},owner),'save clinic service')
+ await data(await post('catalogue/discovery-evidence',{areas:['123456'],modes:['booking']},owner),'record booking evidence')
+ await data(await post('catalogue/publish',{},owner),'publish clinic service')
+ await data(await post('commercial/trial',{key:'clinic-assistant-trial'},owner),'activate synthetic assistant trial')
+ const slot=await data(await post('catalogue/slot',{startsAt:new Date(Date.now()+3600000).toISOString()},owner),'create booking slot')
+ const invitation=await data(await post('staff/invite',{branch:'main'},owner),'invite clinic professional')
+ const staffRegistration=await data(await post('register-staff',{handle:'clinic-professional',password,invitationCode:invitation.code}),'accept staff invitation'),staff=await login(staffRegistration.accountId)
+ await data(await post('professional/assign',{branch:'main',actor:staffRegistration.accountId,specialty:'general_consultation',service:'clinic',credentialExpiresAt:'2099-01-01T00:00:00.000Z',active:true},owner),'assign clinic professional')
+ await data(await post('seeker/consent',{grant:true},seeker),'grant seeker consent')
+ const diagnosticDiscovery=await data(await post('gateway/inbound',{eventId:'diagnostic-gateway-inbound-1',conversationId:'22222222-2222-4222-8222-222222222222',text:'I want a blood test.'},seeker),'route authenticated Diagnostics gateway message')
+ assert.deepEqual({kind:diagnosticDiscovery.kind,category:diagnosticDiscovery.category,mode:diagnosticDiscovery.mode,gateway:diagnosticDiscovery.gateway},{kind:'discovery',category:'diagnostic',mode:'booking',gateway:'sent'})
+ const noGatewayBooking=new DatabaseSync(file);assert.equal(noGatewayBooking.prepare('SELECT count(*) AS n FROM care_requests').get().n,0);noGatewayBooking.close()
+ const conversation=await data(await post('gateway/inbound',{eventId:'clinic-gateway-inbound-1',conversationId:'11111111-1111-4111-8111-111111111111',text:'I need a Clinic appointment with a doctor'},seeker),'route authenticated Clinic gateway message')
+ assert.equal(conversation.kind,'discovery');assert.equal(conversation.category,'clinic');assert.equal(conversation.mode,'booking');assert.equal(conversation.text,'Select an eligible Clinic service and an available slot. Your separate sharing consent is required before booking.');assert.equal(conversation.gateway,'sent');assert.match(conversation.conversation.connectionId,/^gateway:/);assert.match(conversation.conversation.conversationId,/^[a-f0-9-]{36}$/)
+ assert.equal((await data(await post('gateway/inbound',{eventId:'clinic-gateway-inbound-1',conversationId:conversation.conversation.conversationId,text:'I need a Clinic appointment with a doctor'},seeker),'replay authenticated Clinic gateway message')).gateway,'duplicate')
+ const matches=await data(await post('seeker/discover',{location:'123456',category:'clinic',mode:'booking'},seeker),'discover clinic')
+ assert.equal(matches.some(x=>x.providerTenant===tenant&&x.providerId===provider&&x.serviceCode==='clinic'),true)
+ const request=await data(await post('seeker/select',{location:'123456',category:'clinic',mode:'booking',providerTenant:tenant,providerId:provider,serviceCode:'clinic',slotId:slot.id,shareConsent:true,operationKey:'clinic-booking-1',conversation:conversation.conversation},seeker),'reserve clinic booking')
+ const lineageDb=new DatabaseSync(file),lineageRow=lineageDb.prepare('SELECT tenant_id,actor_id,actor_role,consent_ref,policy_id,proposal_id,correlation_id FROM care_transaction_lineage WHERE request_id=?').get(request.requestId),outboxRow=lineageDb.prepare('SELECT tenant_id,request_id,state FROM governed_provenance_outbox WHERE request_id=?').get(request.requestId);assert.equal(lineageRow.tenant_id,tenant);assert.equal(lineageRow.actor_id,seekerActor);assert.equal(lineageRow.actor_role,'seeker');assert.equal(lineageRow.consent_ref,`workspace:${seeker.context.tenant}`);assert.equal(lineageRow.policy_id,'service_booking');assert.equal(lineageRow.proposal_id,null);assert.equal(lineageRow.correlation_id,`care:${request.requestId}`);assert.deepEqual({...outboxRow},{tenant_id:tenant,request_id:request.requestId,state:'pending_projection'});lineageDb.close()
+ const replay=await data(await post('seeker/select',{location:'123456',category:'clinic',mode:'booking',providerTenant:tenant,providerId:provider,serviceCode:'clinic',slotId:slot.id,shareConsent:true,operationKey:'clinic-booking-replay',conversation:conversation.conversation},seeker),'replay conversation booking');assert.equal(replay.requestId,request.requestId)
+ const inbox=await data(await post('inbox/read',{requestId:request.requestId},owner),'read clinic inbox')
+ const proposal=await data(await post('assistant/propose',{requestId:request.requestId,operationKey:'clinic-accept-1',action:'accept',value:null},owner),'propose clinic acceptance')
+ await data(await post('assistant/approve',{requestId:request.requestId,proposalId:proposal.proposalId},owner),'approve clinic acceptance')
+ await data(await post('assistant/execute',{requestId:request.requestId,proposalId:proposal.proposalId},owner),'execute clinic acceptance')
+ const afterAccept=await data(await post('inbox/read',{requestId:request.requestId},owner),'read accepted clinic booking')
+ await data(await post('inbox/act',{requestId:request.requestId,operationKey:'clinic-appointment-1',action:'appointment',expectedVersion:afterAccept.view.request.version,value:slot.id},owner),'confirm clinic appointment')
+ const visit=async(action,key,session=staff,branch='main')=>post('visit/action',{requestId:request.requestId,operationKey:key,action,branch,specialty:'general_consultation'},session)
+ assert.equal((await visit('check_in','clinic-check-in-1')).status,200)
+ assert.equal((await visit('attend','clinic-attend-1')).status,200)
+ const complete=await visit('complete','clinic-complete-1');assert.equal(complete.status,200,await complete.text())
+const verify=new DatabaseSync(file);const persisted=verify.prepare('SELECT status,version,requester_id FROM care_requests WHERE id=?').get(request.requestId),events=verify.prepare('SELECT event_type FROM care_audit_events WHERE request_id=? ORDER BY request_version').all(request.requestId).map(x=>x.event_type),journey=verify.prepare('SELECT state,professional FROM visit_journeys WHERE request_id=?').get(request.requestId),link=verify.prepare('SELECT request_id FROM gateway_conversation_requests WHERE source_tenant=? AND requester=? AND connection_id=? AND conversation_id=?').get(seeker.context.tenant,seekerActor,conversation.conversation.connectionId,conversation.conversation.conversationId),trace=verify.prepare('SELECT stage FROM gateway_trace_events WHERE conversation=? ORDER BY seq').all(conversation.conversation.conversationId).map(x=>x.stage);assert.equal(persisted.status,'completed');assert.equal(persisted.requester_id,seekerActor);assert.equal(persisted.version,6);assert.deepEqual(events.slice(-3),['visit_checked_in','visit_attended','visit_provider_completed']);assert.equal(journey.state,'provider_completed');assert.equal(journey.professional,staffRegistration.accountId);assert.equal(link.request_id,request.requestId);assert.deepEqual(trace,['inbound_authenticated','agent_decision','outbound_result','inbound_authenticated','tool_result','tool_result','provider_assistant_proposal','provider_assistant_approved','provider_assistant_applied','visit_check_in','visit_attend','visit_complete']);verify.close()
+ const conversationStatus=await data(await post('seeker/conversation-status',{conversationId:conversation.conversation.conversationId},seeker),'read committed Clinic status through the seeker conversation');assert.equal(conversationStatus.requestId,request.requestId);assert.match(conversationStatus.text,/Booking request: completed/)
+ const outcome=await post('seeker/outcome-decision',{requestId:request.requestId,decision:'confirm'},seeker);assert.equal(outcome.status,200,await outcome.text())
+ const afterOutcome=new DatabaseSync(file);assert.equal(afterOutcome.prepare("SELECT count(*) AS n FROM care_audit_events WHERE request_id=? AND event_type='seeker_outcome_confirmed'").get(request.requestId).n,1);assert.equal(afterOutcome.prepare("SELECT count(*) AS n FROM gateway_trace_events WHERE conversation=? AND stage='seeker_outcome_confirm'").get(conversation.conversation.conversationId).n,1);const versionBeforeDenial=afterOutcome.prepare('SELECT version FROM care_requests WHERE id=?').get(request.requestId).version;afterOutcome.close()
+ assert.notEqual((await visit('check_in','wrong-branch-1',staff,'other')).status,200)
+ const outsider=await register('seeker','clinic-outsider'),outsiderSession=await login(outsider.accountId);await data(await post('seeker/consent',{grant:true},outsiderSession),'grant outsider consent');assert.notEqual((await post('seeker/outcome-decision',{requestId:request.requestId,decision:'confirm'},outsiderSession)).status,200);assert.notEqual((await post('seeker/select',{location:'123456',category:'clinic',mode:'booking',providerTenant:tenant,providerId:provider,serviceCode:'clinic',slotId:slot.id,shareConsent:true,operationKey:'forged-conversation-link',conversation:conversation.conversation},outsiderSession)).status,200);assert.notEqual((await post('seeker/conversation-status',{conversationId:conversation.conversation.conversationId},outsiderSession)).status,200)
+ assert.notEqual((await post('professional/assign',{branch:'main',actor:staffRegistration.accountId,specialty:'general_consultation',service:'clinic',credentialExpiresAt:'2099-01-01T00:00:00.000Z',active:true},reviewer)).status,200)
+ await data(await post('staff/access',{accountId:staffRegistration.accountId,active:false},owner),'revoke clinic professional');assert.notEqual((await visit('attend','revoked-professional-1')).status,200)
+ const finalDb=new DatabaseSync(file);assert.equal(finalDb.prepare('SELECT version FROM care_requests WHERE id=?').get(request.requestId).version,versionBeforeDenial);assert.equal(finalDb.prepare('SELECT count(*) AS n FROM visit_actions WHERE request_id=?').get(request.requestId).n,3);finalDb.close()
+})

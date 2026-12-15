@@ -1,0 +1,39 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {ControlledModelAdapter,configuredModelFromEnvironment,stubbedModelInvokerFromEnvironment,openAiCompatibleInvokerFromEnvironment} from '../../build/healthcare/medcaregpt/src/model-adapter.js'
+import {openAiRuntimeSecret} from '../../build/healthcare/medcaregpt/src/server-secret-provider.js'
+
+test('configured model remains fail-closed without explicit enablement and an invoker',async()=>{
+ const disabled=configuredModelFromEnvironment({WHATSMEDI_MODEL_ADAPTER:'configured',WHATSMEDI_MODEL_NAME:'approved-model'})
+ await assert.rejects(disabled.classify('clinic appointment'),/MODEL_CONFIGURATION_INVALID/)
+ const noInvoker=configuredModelFromEnvironment({WHATSMEDI_MODEL_ADAPTER:'configured',WHATSMEDI_REAL_MODEL_ENABLED:'1',WHATSMEDI_MODEL_NAME:'approved-model'})
+ await assert.rejects(noInvoker.classify('clinic appointment'),/MODEL_CONFIGURATION_INVALID/)
+})
+test('controlled model accepts only a structured intent and audits metadata without message content',async()=>{
+ const audit=[],adapter=new ControlledModelAdapter({enabled:true,model:'approved-model',maxCalls:2,maxOutputTokens:32,timeoutMs:50,maxRetries:0,maxCostUnits:2,invoke:async()=> 'physiotherapy_booking',audit:event=>audit.push(event)})
+ assert.equal(await adapter.classify('private synthetic message'),'physiotherapy_booking')
+ assert.deepEqual(audit.map(x=>x.event),['model_selected','model_result'])
+ assert.equal(JSON.stringify(audit).includes('private synthetic message'),false)
+})
+test('malformed output, timeout, retry ceiling and cost ceiling fail without an intent',async()=>{
+ const malformed=new ControlledModelAdapter({enabled:true,model:'approved-model',maxCalls:2,maxOutputTokens:32,timeoutMs:50,maxRetries:0,maxCostUnits:2,invoke:async()=>({tool:'create_care_request'})})
+ await assert.rejects(malformed.classify('diagnostic'),/MODEL_OUTPUT_INVALID/)
+ const timeout=new ControlledModelAdapter({enabled:true,model:'approved-model',maxCalls:2,maxOutputTokens:32,timeoutMs:5,maxRetries:0,maxCostUnits:2,invoke:async()=>new Promise(()=>{})})
+ await assert.rejects(timeout.classify('diagnostic'),/MODEL_TIMEOUT/)
+ const capped=new ControlledModelAdapter({enabled:true,model:'approved-model',maxCalls:1,maxOutputTokens:32,timeoutMs:50,maxRetries:0,maxCostUnits:1,invoke:async()=> 'clinic_booking'})
+ assert.equal(await capped.classify('clinic'),'clinic_booking')
+ await assert.rejects(capped.classify('clinic'),/MODEL_BUDGET_EXHAUSTED/)
+})
+test('synthetic configured invoker is explicit, closed-intent only, and has no external default',async()=>{
+ assert.equal(stubbedModelInvokerFromEnvironment({}),undefined)
+ assert.equal(stubbedModelInvokerFromEnvironment({WHATSMEDI_MODEL_STUB_ENABLED:'1',WHATSMEDI_MODEL_STUB_INTENT:'invent_booking'}),undefined)
+ const invoke=stubbedModelInvokerFromEnvironment({WHATSMEDI_MODEL_STUB_ENABLED:'1',WHATSMEDI_MODEL_STUB_INTENT:'diagnostic'})
+ assert.equal(await invoke({model:'approved-model',text:'private',maxOutputTokens:1}),'diagnostic')
+ assert.equal(await stubbedModelInvokerFromEnvironment({WHATSMEDI_MODEL_STUB_ENABLED:'1',WHATSMEDI_MODEL_STUB_INTENT:'auto'})({model:'approved-model',text:'physiotherapy session',maxOutputTokens:1}),'physiotherapy_booking')
+})
+test('OpenAI-compatible invoker is live-gated and validates structured output without exposing the key',async()=>{
+ const key='x'.repeat(24),env={WHATSMEDI_LIVE_INFERENCE_ENABLED:'1',WHATSMEDI_REAL_MODEL_ENABLED:'1',WHATSMEDI_OPENAI_SECRET_PROVIDER:'runtime_env',OPENAI_API_KEY:key,WHATSMEDI_MODEL_TIMEOUT_MS:'20'},calls=[]
+ const secret=openAiRuntimeSecret(env),invoke=openAiCompatibleInvokerFromEnvironment(env,secret,async(url,init)=>{calls.push({url,init});return {ok:true,json:async()=>({output_text:'{"intent":"clinic_booking"}'})}})
+ assert.equal(await invoke({model:'approved-model',text:'private message',maxOutputTokens:12}),'clinic_booking');assert.equal(calls.length,1);assert.equal(JSON.parse(calls[0].init.body).input[1].content,'private message');assert.equal(calls[0].init.headers.authorization,`Bearer ${key}`)
+ assert.equal(openAiRuntimeSecret({WHATSMEDI_LIVE_INFERENCE_ENABLED:'1',OPENAI_API_KEY:key}),undefined);assert.equal(openAiCompatibleInvokerFromEnvironment({WHATSMEDI_REAL_MODEL_ENABLED:'1'},undefined),undefined)
+})
