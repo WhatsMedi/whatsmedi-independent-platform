@@ -1,0 +1,35 @@
+import { RetryableNotAccepted, type AuthenticatedEvent, type Interaction, type MessagingProvider, type OutboundMessage, type TrustedConnection } from './contracts.ts'
+
+export type SenderAssociation=(senderId:string)=>Promise<TrustedConnection|null>
+export type SignedWaPilotWebhook=Readonly<{timestamp:string;signature:string;body:string;event:Readonly<{eventId:string;conversationId:string;interaction:Interaction;text?:string;correlationId?:string;delivery?:'accepted'|'delivered'|'failed';senderId:string}>}>
+
+/**
+ * Disabled-by-default boundary for the documented WACRM outbound-webhook
+ * signature format: HMAC-SHA256 over `${timestamp}.${body}`.  The signed
+ * sender is resolved through a trusted server-side association; a telephone
+ * number or webhook payload never supplies an actor, tenant, or role.
+ */
+export class SignedWaPilotAdapter implements MessagingProvider {
+ constructor(private readonly secret:string|undefined,private readonly resolveSender:SenderAssociation,private readonly now:()=>number=Date.now){}
+ capabilities():readonly Interaction[]{return ['text','confirmation','status','handover','resume','opt_out','delivery']}
+ private async verified(raw:SignedWaPilotWebhook):Promise<boolean> {
+  if(!this.secret||!raw||typeof raw.timestamp!=='string'||typeof raw.signature!=='string'||typeof raw.body!=='string')return false
+  const at=Date.parse(raw.timestamp);if(!Number.isFinite(at)||Math.abs(this.now()-at)>300_000)return false
+  const supplied=raw.signature.replace(/^sha256=/i,'');if(!/^[a-f0-9]{64}$/i.test(supplied))return false
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(this.secret),{name:'HMAC',hash:'SHA-256'},false,['sign'])
+  const signature=new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(`${raw.timestamp}.${raw.body}`)))
+  let difference=0;for(let i=0;i<signature.length;i++)difference|=signature[i]^(Number.parseInt(supplied.slice(i*2,i*2+2),16))
+  return difference===0
+ }
+ async authenticate(raw:unknown):Promise<AuthenticatedEvent|null>{
+  const signed=raw as SignedWaPilotWebhook
+  if(!await this.verified(signed))return null
+  const e=signed.event
+  if(!e||typeof e.senderId!=='string'||!e.senderId||!this.capabilities().includes(e.interaction)||typeof e.eventId!=='string'||typeof e.conversationId!=='string')return null
+  const connection=await this.resolveSender(e.senderId)
+  if(!connection)return null
+  return {connection,event:{eventId:e.eventId,conversationId:e.conversationId,interaction:e.interaction,text:e.text,correlationId:e.correlationId,delivery:e.delivery}}
+ }
+ /** Live outbound delivery is deliberately unavailable until a separately reviewed vendor client is supplied. */
+ async send(_message:OutboundMessage):Promise<never>{throw new RetryableNotAccepted('WaPilot transport is disabled')}
+}

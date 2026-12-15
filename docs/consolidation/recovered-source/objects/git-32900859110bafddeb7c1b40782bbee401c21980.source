@@ -1,0 +1,61 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+import {fileURLToPath} from 'node:url'
+import {DatabaseSync} from 'node:sqlite'
+
+test('Diagnostic missed collection preserves its history while an eligible replacement owns a new collection episode',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-diagnostic-replacement-')),file=join(dir,'synthetic.sqlite'),port=47000+Math.floor(Math.random()*1000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url)),password='synthetic-diagnostic-replacement-password';let child
+ const start=async()=>{child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server failed')})])}
+ const stop=async()=>{if(child?.exitCode===null){child.kill();await once(child,'exit')}}
+ t.after(async()=>{await stop();rmSync(dir,{recursive:true,force:true})})
+ const post=async(path,body={},session={})=>fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,'content-type':'application/json',...(session.cookie?{cookie:session.cookie,'x-workspace-csrf':session.csrf}:{})},body:JSON.stringify(body)})
+ const data=async(r,label)=>{const body=await r.json();assert.equal(r.status,200,`${label}: ${JSON.stringify(body)}`);return body.data}
+ const register=async(kind,handle)=>data(await post(`register-${kind}`,{handle,password}),`register ${kind}`)
+ const login=async id=>{const r=await post('login',{username:id,password}),body=await r.json();assert.equal(r.status,200,`login ${id}: ${JSON.stringify(body)}`);const cookie=r.headers.get('set-cookie').split(';')[0],context=await (await fetch(base+'/api/context',{headers:{cookie}})).json();return {cookie,csrf:context.csrf,context}}
+ await start()
+ const reviewerAccount=await register('reviewer','diagnostic-replacement-reviewer'),ownerAccount=await register('owner','diagnostic-replacement-owner'),seekerAccount=await register('seeker','diagnostic-replacement-seeker')
+ const reviewer=await login(reviewerAccount.accountId),owner=await login(ownerAccount.accountId),seeker=await login(seekerAccount.accountId),tenant=owner.context.tenant,provider=`${tenant}-provider`
+ await data(await post('register',{kind:'organisation',category:'diagnostic',location:'Synthetic City'},owner),'register diagnostic provider')
+ await data(await post('branch/create',{branchId:'main',location:'Synthetic City'},owner),'create branch')
+ await data(await post('credentials/submit',{credentials:{diagnostic_authorisation:{evidenceReference:'SYNTHETIC-DIAGNOSTIC-AUTHORITY',expiresAt:'2099-01-01T00:00:00.000Z'}}},owner),'submit credential')
+ await data(await post('review/credential',{tenant,provider,requirement:'diagnostic_authorisation',decision:'verified',reason:'Independent synthetic reviewer approval.'},reviewer),'review credential')
+ await data(await post('catalogue/save',{description:'Synthetic home collection; no clinical findings.',price:100,quotation:null,available:true,hours:'09:00-17:00',area:'123456'},owner),'save service')
+ await data(await post('catalogue/discovery-evidence',{areas:['123456'],modes:['booking']},owner),'record evidence')
+ await data(await post('catalogue/publish',{},owner),'publish service')
+ const slot=await data(await post('catalogue/slot',{startsAt:new Date(Date.now()+3600000).toISOString()},owner),'create slot')
+ const invite=async suffix=>data(await post('staff/invite',{branch:'main'},owner),`invite ${suffix}`)
+ const originalInvite=await invite('original'),replacementInvite=await invite('replacement')
+ const originalRegistration=await data(await post('register-staff',{handle:'diagnostic-original',password,invitationCode:originalInvite.code}),'accept original invitation')
+ const replacementRegistration=await data(await post('register-staff',{handle:'diagnostic-replacement',password,invitationCode:replacementInvite.code}),'accept replacement invitation')
+ const original=await login(originalRegistration.accountId),replacement=await login(replacementRegistration.accountId)
+ for(const accountId of [originalRegistration.accountId,replacementRegistration.accountId])await data(await post('diagnostic/collector-authority',{accountId,branch:'main',active:true},owner),'authorize collection staff')
+ await data(await post('seeker/consent',{grant:true},seeker),'grant consent')
+ const request=await data(await post('seeker/select',{location:'123456',category:'diagnostic',mode:'booking',providerTenant:tenant,providerId:provider,serviceCode:'diagnostic',slotId:slot.id,shareConsent:true,operationKey:'diagnostic-replacement-booking'},seeker),'reserve booking')
+ let view=await data(await post('inbox/read',{requestId:request.requestId},owner),'read booking')
+ await data(await post('inbox/act',{requestId:request.requestId,operationKey:'diagnostic-replacement-accept',action:'accept',expectedVersion:view.view.request.version,value:null},owner),'accept booking')
+ view=await data(await post('inbox/read',{requestId:request.requestId},owner),'read accepted booking')
+ await data(await post('inbox/act',{requestId:request.requestId,operationKey:'diagnostic-replacement-confirm',action:'appointment',expectedVersion:view.view.request.version,value:slot.id},owner),'confirm booking')
+ await data(await post('diagnostic/action',{requestId:request.requestId,action:'assign',collector:originalRegistration.accountId,operationKey:'diagnostic-replacement-assign'},owner),'assign original collector')
+ assert.equal((await data(await post('diagnostic/action',{requestId:request.requestId,action:'missed',operationKey:'diagnostic-replacement-missed'},original),'record original missed collection')).stage,'missed')
+ const before=new DatabaseSync(file);before.exec("CREATE TRIGGER replacement_audit_failure BEFORE INSERT ON care_audit_events WHEN NEW.event_type='diagnostic_replacement_assigned' BEGIN SELECT RAISE(ABORT,'synthetic audit failure'); END");const beforeVersion=before.prepare('SELECT version FROM care_requests WHERE id=?').get(request.requestId).version;before.close()
+ const replacementPayload={requestId:request.requestId,operationKey:'diagnostic-replace-1',branch:'main',collector:replacementRegistration.accountId}
+ assert.notEqual((await post('diagnostic/replace',replacementPayload,owner)).status,200)
+ const rollbackDb=new DatabaseSync(file);assert.equal(rollbackDb.prepare('SELECT version FROM care_requests WHERE id=?').get(request.requestId).version,beforeVersion);assert.equal(rollbackDb.prepare('SELECT count(*) AS n FROM diagnostic_collection_replacement_episodes WHERE request_id=?').get(request.requestId).n,0);rollbackDb.exec('DROP TRIGGER replacement_audit_failure');rollbackDb.close()
+ const replacementResult=await data(await post('diagnostic/replace',replacementPayload,owner),'assign replacement collector');assert.equal(replacementResult.stage,'replacement_assigned')
+ const replay=await data(await post('diagnostic/replace',replacementPayload,owner),'replay replacement');assert.equal(replay.version,replacementResult.version)
+ assert.notEqual((await post('diagnostic/replace',{...replacementPayload,operationKey:'diagnostic-replace-original',collector:originalRegistration.accountId},owner)).status,200)
+ await data(await post('staff/access',{accountId:replacementRegistration.accountId,active:false},owner),'suspend replacement')
+ assert.notEqual((await post('diagnostic/action',{requestId:request.requestId,action:'accept_collection',operationKey:'diagnostic-replacement-suspended'},replacement)).status,200)
+ await data(await post('staff/access',{accountId:replacementRegistration.accountId,active:true},owner),'reinstate replacement')
+ const replacementAfterReinstate=await login(replacementRegistration.accountId)
+ for(const action of ['accept_collection','arrive','verify_patient','collect','label','package','handoff'])await data(await post('diagnostic/action',{requestId:request.requestId,action,operationKey:`diagnostic-replacement-${action}`},replacementAfterReinstate),`replacement ${action}`)
+ const evidence=new DatabaseSync(file),missed=evidence.prepare("SELECT count(*) AS n FROM care_audit_events WHERE request_id=? AND event_type='diagnostic_missed'").get(request.requestId).n,replaced=evidence.prepare("SELECT count(*) AS n FROM care_audit_events WHERE request_id=? AND event_type='diagnostic_replacement_assigned'").get(request.requestId).n,episode=evidence.prepare('SELECT original_collector,replacement_collector FROM diagnostic_collection_replacement_episodes WHERE request_id=?').get(request.requestId),custody=evidence.prepare('SELECT count(*) AS n FROM diagnostic_custody_events WHERE request_id=?').get(request.requestId).n;evidence.close()
+ assert.equal(missed,1);assert.equal(replaced,1);assert.equal(episode.original_collector,originalRegistration.accountId);assert.equal(episode.replacement_collector,replacementRegistration.accountId);assert.equal(custody,4)
+ await stop();await start();const ownerAfterRestart=await login(ownerAccount.accountId),afterRestart=await data(await post('diagnostic/read',{requestId:request.requestId},ownerAfterRestart),'read after restart');assert.equal(afterRestart.diagnostic.stage,'in_transit');assert.equal(afterRestart.diagnostic.replacementEpisode.replacement_collector,replacementRegistration.accountId);assert.equal(afterRestart.diagnostic.custody.length,4)
+ const seekerAfterRestart=await login(seekerAccount.accountId);await data(await post('seeker/consent',{grant:false},seekerAfterRestart),'revoke consent after collection');assert.notEqual((await post('diagnostic/replace',replacementPayload,ownerAfterRestart)).status,200)
+})
