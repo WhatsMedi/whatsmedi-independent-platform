@@ -1,0 +1,7 @@
+# Operational recovery v1
+
+`RecoveryOperations` is a synthetic, local-only operational layer over the governed provenance verifier. It issues a checkpoint only after chain verification. A local checkpoint has `anchor: local`; an adapter may return `anchor: external` only when it explicitly reports independently protected anchoring. No external anchor is configured here.
+
+Backups use a versioned manifest of named segments, SHA-256 digests and schema versions. Restore returns bytes only after every expected segment and digest validates; callers must restore those bytes into a newly isolated environment. This code does not overwrite any database or delete records.
+
+Signals contain only kind, tenant, timestamp and count. Incidents advance `open → contained → recovered → reviewed`. These synthetic checks do not establish independent tamper resistance, a production backup program, or production incident operations.
