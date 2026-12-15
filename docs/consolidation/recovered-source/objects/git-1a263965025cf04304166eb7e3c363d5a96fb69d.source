@@ -1,0 +1,23 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { HealthOsBridge } from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+import { MedCareGpt, MockModel } from '../../build/healthcare/medcaregpt/src/medcaregpt.js'
+import { syntheticAuthorization } from '../integration/synthetic-authorization.mjs'
+const folder=mkdtempSync(join(tmpdir(),'whatsmedi-batch005-demo-'))
+const repo=new SqliteCareRequestRepository(join(folder,'synthetic.sqlite'),syntheticAuthorization('tenant-1','seeker-1','provider-1'))
+try {
+  const now=()=> '2026-10-25T12:00:00.000Z'
+  const seeker={tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'}
+  const provider={...seeker,actorId:'provider-1',role:'provider'}
+  const bridge=new HealthOsBridge(repo,now); let n=0
+  const agent=new MedCareGpt({authenticate:async token=>token==='seeker-token'?seeker:null},new MockModel(),{diagnostic:async()=>({providerId:'provider-1',serviceCode:'diagnostic'})},bridge,now,()=>`demo-${++n}`)
+  const proposal=await agent.enquire('seeker-token','demo-message','I need a diagnostic appointment'); if(proposal.kind!=='proposal') throw new Error('Proposal failed')
+  const created=await agent.confirm('seeker-token',proposal.proposalId); if(created.kind!=='created') throw new Error('Creation failed')
+  const accepted=await bridge.accept(provider,'seeker-1',created.requestId,1); if(!accepted.ok) throw new Error('Acceptance failed')
+  const completed=await bridge.complete(provider,'seeker-1',created.requestId,2); if(!completed.ok) throw new Error('Completion failed')
+  const evidence=await bridge.verify(seeker,'seeker-1',created.requestId), response=await agent.status('seeker-token',created.requestId)
+  if(response.kind!=='status'||evidence.request.status!=='completed'||evidence.audit.length!==3) throw new Error('Outcome not verified')
+  console.log(JSON.stringify({proposal,created,providerAcceptance:accepted.request.status,completion:completed.request.status,audit:evidence.audit.map(event=>event.event),response,counts:repo.snapshot(),integrity:repo.integrityCheck()},null,2))
+} finally {repo.close();rmSync(folder,{recursive:true,force:true})}

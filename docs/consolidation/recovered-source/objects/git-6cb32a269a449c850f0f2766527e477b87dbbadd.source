@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict'
+import { DatabaseSync } from 'node:sqlite'
+import { join } from 'node:path'
+import { LocalSessions } from '../../platform-core/identity/local-session.mjs'
+
+const password = 'synthetic-fixture-password-2026'
+const sessions = new Map()
+export function provisionWorkspace(dir) {
+  const db = new DatabaseSync(join(dir, 'synthetic.sqlite'))
+  try {
+    const auth = new LocalSessions(db)
+    for (const tenant of ['demo-a', 'demo-b']) for (const role of ['owner', 'reviewer', 'seeker', 'collector', 'lab', 'pharmacist']) {
+      auth.provision(`${tenant}-${role}`, password, [{tenant, role: ['collector','lab','pharmacist'].includes(role) ? 'staff' : role}])
+    }
+  } finally { db.close() }
+}
+export async function loginWorkspace(base, tenant, role) {
+  const key = `${base}/${tenant}/${role}`
+  const existing = sessions.get(key)
+  if (existing) {
+    const response = await fetch(`${base}/api/context`, {headers:{cookie:existing}})
+    if (response.status === 200) return {cookie:existing, csrf:(await response.json()).csrf}
+  }
+  const response = await fetch(`${base}/api/login`, {method:'POST', headers:{origin:base,'content-type':'application/json'}, body:JSON.stringify({username:`${tenant}-${role}`,password})})
+  assert.equal(response.status, 200, `login for ${tenant}-${role}`)
+  const cookie = response.headers.get('set-cookie').split(';')[0]
+  sessions.set(key, cookie)
+  const context = await fetch(`${base}/api/context`, {headers:{cookie}})
+  assert.equal(context.status, 200)
+  return {cookie, csrf:(await context.json()).csrf}
+}

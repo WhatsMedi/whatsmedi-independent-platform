@@ -1,0 +1,41 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { ProviderRegistry } from '../../build/provider-os/registry/src/registry.js'
+
+test('synthetic registry gates publication, scopes staff and survives restart',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-provider-008-'));const path=join(dir,'synthetic.sqlite')
+ const principals=new Map([['owner',{tenantId:'t',actorId:'owner',role:'owner'}],['reviewer',{tenantId:'t',actorId:'reviewer',role:'reviewer'}],['staff',{tenantId:'t',actorId:'staff',role:'staff'}],['other',{tenantId:'other',actorId:'owner',role:'owner'}]])
+ const auth={authenticate:t=>principals.get(t)??null};let registry=new ProviderRegistry(path,auth)
+ try {
+  registry.register('owner','provider','organisation','diagnostic','Synthetic area')
+  registry.addBranch('owner','provider','branch','Synthetic branch')
+  registry.setStaff('owner','provider','staff',true)
+  const service={id:'lab',category:'diagnostic',description:'Synthetic diagnostic test',price:10,quotation:null,available:true,hours:'Mon 09-17',area:'Synthetic area'}
+  registry.putService('staff','provider',service)
+  assert.throws(()=>registry.publish('owner','provider','lab'))
+  assert.throws(()=>registry.review('owner','provider','verified'))
+  assert.throws(()=>registry.catalogue('other','provider'))
+  registry.review('reviewer','provider','verified');registry.publish('owner','provider','lab')
+  assert.deepEqual(registry.diagnostic('t'),{providerId:'provider',serviceCode:'lab'})
+  registry.close();registry=new ProviderRegistry(path,auth)
+  assert.equal(registry.diagnostic('t').serviceCode,'lab')
+  registry.setStaff('owner','provider','staff',false);assert.throws(()=>registry.catalogue('staff','provider'))
+  registry.lifecycle('owner','provider','paused');assert.equal(registry.diagnostic('t'),null)
+  registry.lifecycle('owner','provider','active');registry.putService('owner','provider',{...service,available:false})
+  assert.throws(()=>registry.publish('owner','provider','lab'));assert.equal(registry.diagnostic('t'),null)
+ } finally {registry.close();rmSync(dir,{recursive:true,force:true})}
+})
+
+test('assigned independent reviewer gates all eleven synthetic category credential policies',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-provider-policy-'));const path=join(dir,'synthetic.sqlite')
+ const principals=new Map([['owner',{tenantId:'new-provider',actorId:'new-provider-owner',role:'owner'}],['reviewer',{tenantId:'independent-review',actorId:'independent-review-reviewer',role:'reviewer'}],['wrong',{tenantId:'other-review',actorId:'other-review-reviewer',role:'reviewer'}]])
+ const registry=new ProviderRegistry(path,{authenticate:t=>principals.get(t)??null})
+ try {
+  const categories=['pharmacy','diagnostic','clinic','hospital','dental','physiotherapy','homecare','imaging','mental_health','ambulance','other']
+  for(const category of categories){const provider=`p-${category}`,requirement={pharmacy:'pharmacy_authorisation',diagnostic:'diagnostic_authorisation',clinic:'clinical_registration',hospital:'facility_authorisation',dental:'dental_registration',physiotherapy:'professional_registration',homecare:'care_provider_authorisation',imaging:'imaging_authorisation',mental_health:'professional_registration',ambulance:'transport_authorisation',other:'service_provider_authorisation'}[category];registry.register('owner',provider,'organisation',category,'Synthetic locality');registry.assignReviewer('new-provider',provider,'independent-review','independent-review-reviewer');registry.submitCredentials('owner',provider,{[requirement]:{evidenceReference:`SYN-${category}`,expiresAt:'2099-01-01T00:00:00.000Z'}});assert.throws(()=>registry.reviewCredential('wrong','new-provider',provider,requirement,'verified','Unauthorised review'));registry.reviewCredential('reviewer','new-provider',provider,requirement,'verified','Synthetic evidence accepted');assert.equal(registry.status('owner',provider).verification,'verified');registry.putService('owner',provider,{id:category,category,description:`Synthetic ${category} service`,price:1,quotation:null,available:true,hours:'Mon 09-17',area:'123456'});registry.setDiscoveryEvidence('owner',provider,category,{areas:['123456'],modes:['enquiry'],observedAt:new Date().toISOString()});registry.publish('owner',provider,category);assert.equal(registry.discover('new-provider',{location:'123456',category,mode:'enquiry',now:new Date().toISOString()}).length,1)}
+  registry.reviewCredential('reviewer','new-provider','p-pharmacy','pharmacy_authorisation','revoked','Synthetic revocation');assert.equal(registry.status('owner','p-pharmacy').verification,'rejected');assert.equal(registry.discover('new-provider',{location:'123456',category:'pharmacy',mode:'enquiry',now:new Date().toISOString()}).length,0)
+ } finally {try{registry.close()}catch{}rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100})}
+})
