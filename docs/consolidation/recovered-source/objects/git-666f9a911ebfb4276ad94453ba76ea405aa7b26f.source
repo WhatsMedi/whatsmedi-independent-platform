@@ -1,0 +1,4 @@
+export type ProviderApprovalPolicy=Readonly<{id:'provider_assistant_human_approval';version:'1';action:'approve_provider_assistant_proposal';requiredRole:'provider'}>
+const current:ProviderApprovalPolicy=Object.freeze({id:'provider_assistant_human_approval',version:'1',action:'approve_provider_assistant_proposal',requiredRole:'provider'})
+/** Server-owned identifier only; repository authorization still decides allow/deny. */
+export function resolveProviderApprovalPolicy(id:string,version:string):ProviderApprovalPolicy|null{return id===current.id&&version===current.version?current:null}

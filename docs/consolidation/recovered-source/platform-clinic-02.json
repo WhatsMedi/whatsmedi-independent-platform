@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "e4f84d6beed973fd342f755520189533dfeaef9f",
+  "totalChangedPaths": 60,
+  "range": [
+    14,
+    28
+  ],
+  "records": [
+    {
+      "path": "healthcare/medcaregpt/src/health-os-bridge.ts",
+      "blob": "4b0a1242f9362d2ae4163bf11877c5dc0539be39",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4b0a1242f9362d2ae4163bf11877c5dc0539be39.source",
+      "status": "RECOVERED",
+      "length": 4828
+    },
+    {
+      "path": "healthcare/medcaregpt/src/medcaregpt.ts",
+      "blob": "2a6b411ee91a2944516221c426839f33b5364279",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-2a6b411ee91a2944516221c426839f33b5364279.source",
+      "status": "RECOVERED",
+      "length": 12662
+    },
+    {
+      "path": "healthcare/medcaregpt/src/model-adapter.ts",
+      "blob": "e40ad9580d6fa82072e1f02e6a2615194f6fc728",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-e40ad9580d6fa82072e1f02e6a2615194f6fc728.source",
+      "status": "RECOVERED",
+      "length": 6183
+    },
+    {
+      "path": "healthcare/medcaregpt/src/node-crypto.d.ts",
+      "blob": "953b444360cebda85e4800c5a49b850da37b81d0",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-953b444360cebda85e4800c5a49b850da37b81d0.source",
+      "status": "RECOVERED",
+      "length": 152
+    },
+    {
+      "path": "healthcare/medcaregpt/src/proposal-ledger.ts",
+      "blob": "18b1a1f833db05c86189218c9f4fbea2ba565912",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-18b1a1f833db05c86189218c9f4fbea2ba565912.source",
+      "status": "RECOVERED",
+      "length": 3632
+    },
+    {
+      "path": "healthcare/medcaregpt/src/provider/approval-policy.ts",
+      "blob": "666f9a911ebfb4276ad94453ba76ea405aa7b26f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-666f9a911ebfb4276ad94453ba76ea405aa7b26f.source",
+      "status": "RECOVERED",
+      "length": 593
+    },
+    {
+      "path": "healthcare/medcaregpt/src/server-secret-provider.ts",
+      "blob": "bc107ffd9f47d6e220cbe73d1aab025e563ce85d",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-bc107ffd9f47d6e220cbe73d1aab025e563ce85d.source",
+      "status": "RECOVERED",
+      "length": 670
+    },
+    {
+      "path": "platform-core/audit/src/governed-provenance.ts",
+      "blob": "8bc7dc57fa08505951dd9879c0c52377fa88821d",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-8bc7dc57fa08505951dd9879c0c52377fa88821d.source",
+      "status": "RECOVERED",
+      "length": 12882
+    },
+    {
+      "path": "platform-core/audit/src/operational-recovery.ts",
+      "blob": "b97ff776730d621adbb68c762dcf20edc99ab988",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-b97ff776730d621adbb68c762dcf20edc99ab988.source",
+      "status": "RECOVERED",
+      "length": 4530
+    },
+    {
+      "path": "platform-core/audit/src/provenance-projection-worker.ts",
+      "blob": "ee0d8e9de7200d25316db14a721bc1b05ac80055",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ee0d8e9de7200d25316db14a721bc1b05ac80055.source",
+      "status": "RECOVERED",
+      "length": 27081
+    },
+    {
+      "path": "platform-core/communication/src/meta-identity-store.ts",
+      "blob": "93b789f6ddc56dfa0e0acc4e243d8b0772211460",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-93b789f6ddc56dfa0e0acc4e243d8b0772211460.source",
+      "status": "RECOVERED",
+      "length": 3654
+    },
+    {
+      "path": "platform-core/communication/src/meta-outbound-client.ts",
+      "blob": "c74c658cc344ad74873ef2dcd1e61ae50bafc7df",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c74c658cc344ad74873ef2dcd1e61ae50bafc7df.source",
+      "status": "RECOVERED",
+      "length": 1093
+    },
+    {
+      "path": "platform-core/communication/src/meta-outbound-store.ts",
+      "blob": "4f634db160136025edff6f80e3ac2654200efcd2",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4f634db160136025edff6f80e3ac2654200efcd2.source",
+      "status": "RECOVERED",
+      "length": 4487
+    },
+    {
+      "path": "platform-core/communication/src/meta-webhook-adapter.ts",
+      "blob": "4c5249c82968af414a555643e1da94bc40c80d2d",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4c5249c82968af414a555643e1da94bc40c80d2d.source",
+      "status": "RECOVERED",
+      "length": 4979
+    }
+  ]
+}

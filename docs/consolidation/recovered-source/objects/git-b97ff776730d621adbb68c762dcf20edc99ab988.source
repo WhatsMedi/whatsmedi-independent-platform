@@ -1,0 +1,38 @@
+import { createHash } from 'node:crypto'
+import type { GovernedProvenanceLedger, ProvenanceEvent, ProvenanceAuthorizer } from './governed-provenance.ts'
+
+export type IntegrityCheckpoint=Readonly<{version:'v1';tenantId:string;sequence:number;headHash:string;createdAt:string;outcome:'verified';anchor:'local'|'external';externalReference:string|null}>
+export interface IntegrityAnchor { anchor(checkpoint:IntegrityCheckpoint):Promise<Readonly<{externalReference:string;independentlyProtected:boolean}>> }
+export interface BackupStore { put(id:string,bytes:Uint8Array):Promise<void>; get(id:string):Promise<Uint8Array|null> }
+export type BackupManifest=Readonly<{version:'v1';id:string;createdAt:string;schemaVersions:Readonly<Record<string,string>>;segments:readonly Readonly<{id:string;digest:string;bytes:number}>[];}>
+export type OperationalSignal=Readonly<{kind:'integrity_failure'|'backup_failure'|'restore_failure'|'crm_dead_letter'|'outbound_failure'|'authorisation_spike';tenantId:string;at:string;count:number}>
+export type IncidentState='open'|'contained'|'recovered'|'reviewed'
+const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex')
+const valid=(s:string)=>/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(s)
+
+/** Synthetic operational boundary: manifests are verified before any isolated restore consumer receives data. */
+export class RecoveryOperations {
+  private readonly signals:OperationalSignal[]=[]
+  private readonly incidents=new Map<string,IncidentState>()
+  constructor(private readonly ledger:GovernedProvenanceLedger,private readonly now:()=>string){}
+  async checkpoint(tenantId:string,id:string,actor:ProvenanceEvent,authorizer:ProvenanceAuthorizer,anchor?:IntegrityAnchor):Promise<IntegrityCheckpoint>{
+    if(!valid(tenantId)||!valid(id)||!await authorizer.authorize(actor,'anchor'))throw Error('DENIED')
+    const verified=this.ledger.verify(tenantId);if(!verified.ok||!verified.head){this.signal('integrity_failure',tenantId);throw Error('INTEGRITY_FAILURE')}
+    const local:IntegrityCheckpoint={version:'v1',tenantId,sequence:verified.count,headHash:verified.head,createdAt:this.now(),outcome:'verified',anchor:'local',externalReference:null}
+    if(!anchor)return local
+    const result=await anchor.anchor(local);if(!valid(result.externalReference)||result.independentlyProtected!==true)throw Error('ANCHOR_NOT_INDEPENDENT')
+    return {...local,anchor:'external',externalReference:result.externalReference}
+  }
+  async backup(id:string,segments:Readonly<Record<string,Uint8Array>>,schemas:Readonly<Record<string,string>>,store:BackupStore):Promise<BackupManifest>{
+    if(!valid(id)||!Object.keys(segments).length||Object.values(schemas).some(v=>!valid(v)))throw Error('INVALID_BACKUP')
+    try{const items=[];for(const key of Object.keys(segments).sort()){if(!valid(key))throw Error('INVALID_BACKUP');const bytes=segments[key];await store.put(`${id}:${key}`,bytes);items.push({id:key,digest:hash(bytes),bytes:bytes.byteLength})}return {version:'v1',id,createdAt:this.now(),schemaVersions:{...schemas},segments:items}}
+    catch{this.signal('backup_failure','system');throw Error('BACKUP_FAILURE')}
+  }
+  async restore(manifest:BackupManifest,store:BackupStore,expectedSchemas:Readonly<Record<string,string>>){
+    if(manifest.version!=='v1'||Object.keys(expectedSchemas).some(k=>manifest.schemaVersions[k]!==expectedSchemas[k])){this.signal('restore_failure','system');throw Error('SCHEMA_MISMATCH')}
+    const restored:Record<string,Uint8Array>={};try{for(const segment of manifest.segments){const bytes=await store.get(`${manifest.id}:${segment.id}`);if(!bytes||bytes.byteLength!==segment.bytes||hash(bytes)!==segment.digest)throw Error('CORRUPT');restored[segment.id]=bytes}return Object.freeze(restored)}catch{this.signal('restore_failure','system');throw Error('RESTORE_FAILURE')}
+  }
+  signal(kind:OperationalSignal['kind'],tenantId:string,count=1){this.signals.push(Object.freeze({kind,tenantId,at:this.now(),count}))}
+  diagnostics(){return this.signals.map(({kind,tenantId,at,count})=>({kind,tenantId,at,count}))}
+  incident(id:string,next:IncidentState){if(!valid(id)||!['open','contained','recovered','reviewed'].includes(next))throw Error('INVALID_INCIDENT');const prior=this.incidents.get(id);const allowed:Record<string,IncidentState[]>={undefined:['open'],open:['contained'],contained:['recovered'],recovered:['reviewed'],reviewed:[]};if(!allowed[String(prior)]?.includes(next))throw Error('INCIDENT_TRANSITION');this.incidents.set(id,next);return {id,state:next}}
+}

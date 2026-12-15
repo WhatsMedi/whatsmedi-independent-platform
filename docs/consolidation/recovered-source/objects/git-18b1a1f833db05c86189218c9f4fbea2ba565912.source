@@ -1,0 +1,53 @@
+import { DatabaseSync } from 'node:sqlite'
+
+export type DurableMedCareProposal = Readonly<{
+  id:string; tenantId:string; actorId:string; sourceEventId:string; requestId:string
+  providerId:string; serviceCode:string; fingerprint:string; state:'proposed'|'confirmed'; expiresAt:string|null
+}>
+
+/**
+ * Local canonical-CRM handoff for a MedCareGPT proposal. It persists only
+ * identifiers and a message fingerprint: the model text is not copied into
+ * the care database. Confirmation is still performed by Health OS.
+ */
+export class SqliteMedCareProposalLedger {
+  private readonly db:DatabaseSync
+  constructor(path:string){
+    this.db=new DatabaseSync(path)
+    this.db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
+      CREATE TABLE IF NOT EXISTS medcare_agent_proposals(
+        proposal_id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, actor_id TEXT NOT NULL,
+        source_event_id TEXT NOT NULL, request_id TEXT NOT NULL, provider_id TEXT NOT NULL,
+        service_code TEXT NOT NULL, fingerprint TEXT NOT NULL,
+        state TEXT NOT NULL CHECK(state IN ('proposed','confirmed')),
+        created_at TEXT NOT NULL, expires_at TEXT, confirmed_at TEXT,
+        UNIQUE(tenant_id,actor_id,source_event_id)
+      ) STRICT;
+      CREATE INDEX IF NOT EXISTS medcare_agent_proposal_owner ON medcare_agent_proposals(tenant_id,actor_id,proposal_id);`)
+    const columns=this.db.prepare('PRAGMA table_info(medcare_agent_proposals)').all().map((row:any)=>String(row.name))
+    if(!columns.includes('expires_at'))this.db.exec('ALTER TABLE medcare_agent_proposals ADD COLUMN expires_at TEXT')
+  }
+  close(){this.db.close()}
+  private row(v:any):DurableMedCareProposal|null{
+    if(!v)return null
+    return Object.freeze({id:String(v.proposal_id),tenantId:String(v.tenant_id),actorId:String(v.actor_id),sourceEventId:String(v.source_event_id),requestId:String(v.request_id),providerId:String(v.provider_id),serviceCode:String(v.service_code),fingerprint:String(v.fingerprint),state:String(v.state) as DurableMedCareProposal['state'],expiresAt:v.expires_at===null||v.expires_at===undefined?null:String(v.expires_at)})
+  }
+  bySource(tenantId:string,actorId:string,sourceEventId:string){
+    return this.row(this.db.prepare('SELECT * FROM medcare_agent_proposals WHERE tenant_id=? AND actor_id=? AND source_event_id=?').get(tenantId,actorId,sourceEventId))
+  }
+  read(tenantId:string,actorId:string,id:string){
+    return this.row(this.db.prepare('SELECT * FROM medcare_agent_proposals WHERE tenant_id=? AND actor_id=? AND proposal_id=?').get(tenantId,actorId,id))
+  }
+  put(p:DurableMedCareProposal,at:string):DurableMedCareProposal{
+    this.db.exec('BEGIN IMMEDIATE')
+    try {
+      const existing=this.bySource(p.tenantId,p.actorId,p.sourceEventId)
+      if(existing){this.db.exec('COMMIT');return existing}
+      this.db.prepare('INSERT INTO medcare_agent_proposals(proposal_id,tenant_id,actor_id,source_event_id,request_id,provider_id,service_code,fingerprint,state,created_at,expires_at,confirmed_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,NULL)').run(p.id,p.tenantId,p.actorId,p.sourceEventId,p.requestId,p.providerId,p.serviceCode,p.fingerprint,'proposed',at,p.expiresAt)
+      this.db.exec('COMMIT');return p
+    } catch(error){this.db.exec('ROLLBACK');throw error}
+  }
+  confirm(tenantId:string,actorId:string,id:string,at:string){
+    return this.db.prepare("UPDATE medcare_agent_proposals SET state='confirmed',confirmed_at=? WHERE tenant_id=? AND actor_id=? AND proposal_id=? AND state='proposed'").run(at,tenantId,actorId,id).changes===1 || this.read(tenantId,actorId,id)?.state==='confirmed'
+  }
+}

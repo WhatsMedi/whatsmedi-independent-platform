@@ -1,0 +1,11 @@
+/**
+ * Composition-root-only secret lookup. This module intentionally has no
+ * filesystem access: an approved launcher injects the credential into the
+ * server process environment. Browser code and domain contracts never see it.
+ */
+export type OpenAiRuntimeSecret=Readonly<{apiKey:string;source:'runtime_env'}>
+export function openAiRuntimeSecret(env:Record<string,string|undefined>):OpenAiRuntimeSecret|undefined{
+ if(env.WHATSMEDI_LIVE_INFERENCE_ENABLED!=='1'||env.WHATSMEDI_OPENAI_SECRET_PROVIDER!=='runtime_env')return undefined
+ const apiKey=env.OPENAI_API_KEY
+ return typeof apiKey==='string'&&apiKey.trim().length>=20?{apiKey,source:'runtime_env'}:undefined
+}

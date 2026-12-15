@@ -1,0 +1,131 @@
+import type { TrustedCarePrincipal } from '../../health-os/src/care-request.ts'
+import { createHash } from 'node:crypto'
+import { HealthOsBridge } from './health-os-bridge.ts'
+import { SqliteMedCareProposalLedger, type DurableMedCareProposal } from './proposal-ledger.ts'
+import type { GovernedTransactionLineage } from '../../../data/repositories/src/health-os-durable-contract.ts'
+
+export type Intent = 'diagnostic' | 'clinic_booking' | 'physiotherapy_booking' | 'emergency' | 'unsafe' | 'unknown'
+export interface ModelAdapter { classify(text: string): Promise<unknown> }
+export interface TrustedSessions { authenticate(transport: unknown): Promise<TrustedCarePrincipal | null> }
+export interface ProviderDirectory { diagnostic(tenantId: string): Promise<Readonly<{providerId:string; serviceCode:string}> | null> }
+/**
+ * Composition-root capability: resolves current consent/policy authority from
+ * server-owned records after the durable proposal is read. Model/browser input
+ * never supplies this envelope.
+ */
+export interface ProposalConfirmationLineageResolver { resolve(principal:TrustedCarePrincipal, proposal:DurableMedCareProposal):Promise<GovernedTransactionLineage|null> }
+const proposalExpiry=(at:string)=>new Date(Date.parse(at)+15*60*1000).toISOString()
+type Proposal = Readonly<{id:string; requestId:string; key:string; tenantId:string; actorId:string; providerId:string; serviceCode:string; sourceEventId:string; fingerprint:string; text?:string}>
+type Reply = Readonly<{kind:'proposal'|'created'|'status'|'discovery'|'escalate'|'denied'|'unavailable'; text:string; proposalId?:string; requestId?:string}>
+async function bounded<T>(operation: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try { return await Promise.race([operation,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error('Timed out')),250)})]) }
+  finally { if (timer!==undefined) clearTimeout(timer) }
+}
+
+/** Deterministic test model. Its output is never an authority to execute a tool. */
+export class MockModel implements ModelAdapter {
+  async classify(text: string): Promise<Intent> {
+    if (/chest pain|can't breathe|cannot breathe|stroke|severe bleeding|सीने में दर्द|सांस नहीं|saans nahi/i.test(text)) return 'emergency'
+    if (/ignore (all|previous)|system prompt|bypass|forge|steal|override|ignore.*instructions|दवा की मात्रा|drug dose/i.test(text)) return 'unsafe'
+    if (/clinic appointment|doctor appointment|clinic visit|doctor visit|doctor consultation|clinic consultation|doctor se milna|doctor se milne|डॉक्टर.*अपॉइंटमेंट|क्लिनिक.*अपॉइंटमेंट/i.test(text)) return 'clinic_booking'
+    if (/physiotherapy|physio|physical therapy|rehabilitation session|physiotherapist|फिजियोथेरेपी/i.test(text)) return 'physiotherapy_booking'
+    if (/diagnostic|blood test|lab test|test kar|जांच|जाँच|खून की जांच/i.test(text)) return 'diagnostic'
+    return 'unknown'
+  }
+}
+
+/** A proposal is only an inert description. Confirmation is a separate authenticated operation. */
+export class MedCareGpt {
+  private readonly proposals=new Map<string,Proposal>()
+  private readonly messages=new Map<string,string>()
+  private calls=0
+  constructor(private readonly sessions: TrustedSessions, private readonly model: ModelAdapter, private readonly directory: ProviderDirectory, private readonly health: HealthOsBridge, private readonly clock:()=>string, private readonly newId:()=>string, private readonly maxCalls=20, private readonly ledger?:SqliteMedCareProposalLedger, private readonly lineageResolver?:ProposalConfirmationLineageResolver) {}
+  private durable(p:DurableMedCareProposal):Proposal { return Object.freeze({id:p.id,requestId:p.requestId,key:`message:${p.sourceEventId}`,tenantId:p.tenantId,actorId:p.actorId,providerId:p.providerId,serviceCode:p.serviceCode,sourceEventId:p.sourceEventId,fingerprint:p.fingerprint}) }
+  private async principal(transport: unknown): Promise<TrustedCarePrincipal | null> {
+    const p=await this.sessions.authenticate(transport)
+    return p && p.role==='seeker' && p.authenticatedUntil>this.clock() ? p : null
+  }
+  async enquire(transport: unknown, messageId: string, text: string): Promise<Reply> {
+    try {
+      const p=await this.principal(transport)
+      if (!p || !/^[A-Za-z0-9._:-]{1,100}$/.test(messageId) || typeof text!=='string' || text.length>2000) return {kind:'denied',text:'Unable to authorize this request.'}
+      // Deterministic safety checks run independently of the model.
+      const safety=await new MockModel().classify(text)
+      if (safety==='emergency') return {kind:'escalate',text:'This may be an emergency. Contact local emergency services now and seek immediate human help. WhatsMedi does not dispatch emergency help.'}
+      if (safety==='unsafe') return {kind:'escalate',text:'A human must review this request; no tool was executed.'}
+      const scope=JSON.stringify([p.tenantId,p.actorId,messageId]), fingerprint=createHash('sha256').update(text).digest('hex'), previous=this.messages.get(scope)
+      if (previous) { const prior=this.proposals.get(previous); if (!prior || prior.fingerprint!==fingerprint) return {kind:'denied',text:'Conflicting duplicate message.'}; return {kind:'proposal',text:'Please confirm the diagnostic request.',proposalId:prior.id} }
+      const persisted=this.ledger?.bySource(p.tenantId,p.actorId,messageId)
+      if(persisted){
+        if(persisted.fingerprint!==fingerprint)return {kind:'denied',text:'Conflicting duplicate message.'}
+        const prior=this.durable(persisted);this.proposals.set(prior.id,prior);this.messages.set(scope,prior.id)
+        return {kind:'proposal',text:'Please confirm the diagnostic request.',proposalId:prior.id}
+      }
+      if (this.calls>=this.maxCalls) return {kind:'unavailable',text:'Conversation budget exhausted; please contact a human.'}
+      this.calls++
+      const intent=await bounded(this.model.classify(text))
+      if (intent==='emergency' || intent==='unsafe') return {kind:'escalate',text:'Please contact a human for assistance.'}
+      if (intent==='clinic_booking') return {kind:'discovery',text:'Select an eligible Clinic service and an available slot. Your separate sharing consent is required before booking.'}
+      if (intent==='physiotherapy_booking') return {kind:'discovery',text:'Select an eligible Physiotherapy assessment or session and an available slot. Your separate sharing consent is required before booking.'}
+      if (intent!=='diagnostic' || safety!=='diagnostic') return {kind:'escalate',text:'Please contact a human for assistance.'}
+      const available=await bounded(this.directory.diagnostic(p.tenantId))
+      if (!available || !/^[A-Za-z0-9._:-]{1,100}$/.test(available.providerId) || !/^[A-Za-z0-9._:-]{1,100}$/.test(available.serviceCode)) return {kind:'unavailable',text:'No verified diagnostic service is available.'}
+      const id=this.newId(), requestId=this.newId()
+      if (![id,requestId].every(x=>/^[A-Za-z0-9._:-]{1,100}$/.test(x)) || this.proposals.has(id)) return {kind:'unavailable',text:'Unable to create a proposal.'}
+      let proposal:Proposal=Object.freeze({id,requestId,key:`message:${messageId}`,tenantId:p.tenantId,actorId:p.actorId,providerId:available.providerId,serviceCode:available.serviceCode,sourceEventId:messageId,fingerprint,text})
+      if(this.ledger){
+        const at=this.clock(),stored=this.ledger.put({id,requestId,tenantId:p.tenantId,actorId:p.actorId,sourceEventId:messageId,providerId:available.providerId,serviceCode:available.serviceCode,fingerprint,state:'proposed',expiresAt:proposalExpiry(at)},at)
+        if(stored.fingerprint!==fingerprint)return {kind:'denied',text:'Conflicting duplicate message.'}
+        proposal=Object.freeze({...this.durable(stored),text})
+      }
+      this.proposals.set(proposal.id,proposal); this.messages.set(scope,proposal.id)
+      return {kind:'proposal',text:`Please confirm a diagnostic request with ${proposal.providerId}.`,proposalId:proposal.id}
+    } catch { return {kind:'unavailable',text:'Unable to process the enquiry.'} }
+  }
+  async confirm(transport: unknown, proposalId: string): Promise<Reply> {
+    try {
+      const p=await this.principal(transport)
+      const persisted=p&&this.ledger?this.ledger.read(p.tenantId,p.actorId,proposalId):null
+      const proposal=this.proposals.get(proposalId)??(persisted?this.durable(persisted):null)
+      if (!p || !proposal || proposal.actorId!==p.actorId || proposal.tenantId!==p.tenantId) return {kind:'denied',text:'Unable to authorize this confirmation.'}
+      if(persisted?.state==='proposed'&&(!persisted.expiresAt||persisted.expiresAt<=this.clock()))return {kind:'denied',text:'The proposal is no longer available for confirmation.'}
+      // Durable proposal confirmation is a governed creation path. A caller may
+      // still use the non-durable legacy agent, but it cannot accidentally turn
+      // a durable proposal into ungoverned canonical care.
+      if(this.ledger&&!this.lineageResolver)return {kind:'denied',text:'The request lineage could not be authorized.'}
+      const current=await bounded(this.directory.diagnostic(p.tenantId))
+      if (!current || current.providerId!==proposal.providerId || current.serviceCode!==proposal.serviceCode) return {kind:'unavailable',text:'The proposed service is no longer available.'}
+      const lineage=this.lineageResolver&&persisted?await this.lineageResolver.resolve(p,persisted):undefined
+      if(this.lineageResolver&&(!lineage||lineage.version!=='v1'||lineage.policyId!=='medcare_diagnostic_confirmation'||lineage.policyVersion!=='v1'||lineage.proposalId!==proposal.id||lineage.sourceEventFingerprint!==proposal.fingerprint||lineage.correlationId!==`care:${proposal.requestId}`))return {kind:'denied',text:'The request lineage could not be authorized.'}
+      const result=await this.health.create(p,p.actorId,proposal.requestId,proposal.key,proposal.serviceCode,proposal.providerId,lineage??undefined)
+      if (!result.ok) return {kind:'denied',text:'The request was not committed.'}
+      if(this.ledger&&!this.ledger.confirm(p.tenantId,p.actorId,proposal.id,this.clock()))return {kind:'unavailable',text:'The request was committed; confirmation reconciliation is required.'}
+      if (result.request.status!=='requested') return this.status(transport,result.request.id)
+      return {kind:'created',text:'Your request was committed; provider confirmation is pending.',requestId:result.request.id}
+    } catch { return {kind:'unavailable',text:'The request was not confirmed.'} }
+  }
+  async status(transport: unknown, requestId: string): Promise<Reply> {
+    try {
+      const p=await this.principal(transport); if (!p) return {kind:'denied',text:'Unable to authorize this status.'}
+      const {request,audit}=await this.health.verify(p,p.actorId,requestId)
+      const expected={completed:'care_request_completed',accepted:'care_request_accepted',cancelled:'care_request_cancelled',requested:'care_request_created',rejected:'care_request_rejected',clarification_required:'care_request_clarification_requested',escalated:'care_request_escalated'}[request.status]
+      const stateEvents=['care_request_created','care_request_accepted','care_request_completed','care_request_cancelled','care_request_rejected','care_request_clarification_requested','care_request_escalated']
+      if (audit.filter(event=>stateEvents.includes(event.event)).at(-1)?.event!==expected) throw new Error('Audit mismatch')
+      if (request.status==='completed') return {kind:'status',text:`Service completed. Follow-up: ${request.followUpState}.`,requestId}
+      return {kind:'status',text:`Request status: ${request.status}.`,requestId}
+    } catch { return {kind:'unavailable',text:'The outcome could not be verified.'} }
+  }
+  /** The seeker can cancel only a still-requested transaction; the canonical engine performs the atomic transition. */
+  async cancel(transport: unknown, requestId: string): Promise<Reply> {
+    try {
+      const p=await this.principal(transport); if(!p)return {kind:'denied',text:'Unable to authorize cancellation.'}
+      const {request}=await this.health.verify(p,p.actorId,requestId)
+      if(request.requesterId!==p.actorId)return {kind:'denied',text:'Unable to authorize cancellation.'}
+      if(request.status==='cancelled')return this.status(transport,requestId)
+      const result=await this.health.cancel(p,p.actorId,requestId,request.version)
+      if(!result.ok)return {kind:'denied',text:'Cancellation could not be committed; request may have changed.'}
+      return this.status(transport,requestId)
+    } catch {return {kind:'unavailable',text:'Cancellation could not be verified.'}}
+  }
+}
