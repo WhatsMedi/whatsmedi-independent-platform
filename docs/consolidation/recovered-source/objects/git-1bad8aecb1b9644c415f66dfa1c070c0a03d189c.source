@@ -1,0 +1,16 @@
+// Offline provisioning for the synthetic workspace. Read input from stdin so
+// passwords do not appear in the command line or application source.
+import { readFileSync, lstatSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { LocalSessions } from '../../../platform-core/identity/local-session.mjs'
+
+const dir = process.env.WHATSMEDI_SYNTHETIC_DIR
+if (!dir || !lstatSync(resolve(dir)).isDirectory() || lstatSync(resolve(dir)).isSymbolicLink()) throw Error('Explicit synthetic directory required')
+const input = JSON.parse(readFileSync(0, 'utf8'))
+if (!['demo-a','demo-b'].includes(input.tenant) || !['owner','reviewer','seeker','staff','partner','admin','collector','lab','pharmacist'].includes(input.role)) throw Error('Unsupported synthetic identity')
+const db = new DatabaseSync(join(resolve(dir),'synthetic.sqlite'))
+try {
+ new LocalSessions(db).provision(`${input.tenant}-${input.role}`, input.password, [{tenant:input.tenant,role:['collector','lab','pharmacist'].includes(input.role)?'staff':input.role}])
+ console.log('Synthetic account provisioned.')
+} finally { db.close() }

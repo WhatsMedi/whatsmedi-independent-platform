@@ -1,0 +1,84 @@
+// Request-scoped authorisation for the existing mock gateway; no messaging engine here.
+export class FollowupBinding {
+  constructor(db,now,resolvePrincipal,recipients=[]){
+    this.db=db;this.now=now;this.resolvePrincipal=resolvePrincipal
+    db.exec(`CREATE TABLE IF NOT EXISTS workspace_followup_grants(request_id TEXT PRIMARY KEY,source_tenant TEXT NOT NULL,requester TEXT NOT NULL,provider_tenant TEXT NOT NULL,provider TEXT NOT NULL,recipient TEXT NOT NULL,expires_at TEXT NOT NULL,revoked INTEGER NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS workspace_followup_grant_events(seq INTEGER PRIMARY KEY,request_id TEXT NOT NULL,actor TEXT NOT NULL,event TEXT NOT NULL,at TEXT NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS workspace_mock_recipients(source_tenant TEXT NOT NULL,actor TEXT NOT NULL,channel TEXT NOT NULL,recipient TEXT NOT NULL,version INTEGER NOT NULL CHECK(version>0),active INTEGER NOT NULL,PRIMARY KEY(source_tenant,actor,channel)) STRICT;`)
+    const columns=db.prepare('PRAGMA table_info(workspace_followup_grants)').all().map(x=>x.name)
+    for(const [name,type] of [['purpose','TEXT'],['channel','TEXT'],['consent_version','INTEGER NOT NULL DEFAULT 0'],['recipient_version','INTEGER NOT NULL DEFAULT 0']])if(!columns.includes(name))db.exec(`ALTER TABLE workspace_followup_grants ADD COLUMN ${name} ${type}`)
+    if(!db.prepare('PRAGMA table_info(workspace_followups)').all().some(x=>x.name==='binding_json'))db.exec('ALTER TABLE workspace_followups ADD COLUMN binding_json TEXT')
+    for(const r of recipients)db.prepare('INSERT OR IGNORE INTO workspace_mock_recipients VALUES(?,?,?,?,1,1)').run(r.tenantId,r.actorId,'mock',r.recipient)
+  }
+  resolve(source,requester){
+    const p=this.resolvePrincipal(source,requester)
+    if(!p||p.tenantId!==source||p.actorId!==requester||p.role!=='seeker'||typeof p.authenticatedUntil!=='string'||!Number.isFinite(Date.parse(p.authenticatedUntil))||p.authenticatedUntil<=this.now()||p.revokedAt||p.disabled===true)return null
+    // A server-created synthetic seeker gets only its own mock address. Never
+    // reactivate an existing (possibly revoked) recipient mapping.
+    if(/^synthetic-[a-f0-9]{24}$/.test(source)&&requester===`${source}-seeker`&&this.db.prepare('SELECT 1 FROM synthetic_tenants WHERE id=? AND owner_id=?').get(source,requester))this.db.prepare("INSERT OR IGNORE INTO workspace_mock_recipients VALUES(?,?,'mock',?,1,1)").run(source,requester,requester)
+    const rows=this.db.prepare("SELECT recipient,version FROM workspace_mock_recipients WHERE source_tenant=? AND actor=? AND channel='mock' AND active=1").all(source,requester)
+    if(rows.length!==1||typeof rows[0].recipient!=='string'||!/^[A-Za-z0-9._:-]{1,80}$/.test(rows[0].recipient))return null
+    return {actorId:p.actorId,recipient:rows[0].recipient,recipientVersion:rows[0].version}
+  }
+  link(tenant,id){return this.db.prepare('SELECT d.source_tenant,d.target_tenant,d.provider,d.mode,r.requester_id,r.status,r.service_code FROM discovery_requests d JOIN care_requests r ON r.id=d.request_id AND r.tenant_id=d.target_tenant AND r.provider_id=d.provider WHERE d.request_id=? AND d.target_tenant=?').get(id,tenant)}
+  scope(l,id,completed=false){
+    if(l?.service_code==='diagnostic'&&l.mode==='booking')return {purpose:'completed_diagnostic_followup',sharingPurpose:'service_booking'}
+    if(l?.service_code==='pharmacy'&&l.mode==='quote'){const order=this.db.prepare('SELECT state FROM pharmacy_orders WHERE request_id=?').get(id);if(order&&(completed?order.state==='receipt_confirmed':!['cancelled','rejected','failed'].includes(order.state)))return {purpose:'completed_pharmacy_followup',sharingPurpose:'service_order'}}
+    return null
+  }
+  validate(tenant,id,requester){
+    const care=this.db.prepare('SELECT status,provider_id,requester_id FROM care_requests WHERE id=? AND tenant_id=? AND requester_id=?').get(id,tenant,requester)
+    if(!care||care.status!=='completed')return null
+    const l=this.link(tenant,id),source=l?.source_tenant??tenant,identity=this.resolve(source,requester)
+    if(!identity||l&&l.requester_id!==requester)return null
+    const consent=this.db.prepare('SELECT expires_at FROM workspace_consent_grants WHERE tenant=? AND revoked=0 AND expires_at>?').get(source,this.now())
+    if(!consent)return null
+    const base={requestId:id,source,actorId:requester,providerTenant:tenant,provider:care.provider_id,purpose:'completed_diagnostic_followup',channel:'mock',...identity}
+    // Preserve same-workspace fixtures under their existing consent contract.
+    if(!l||source===tenant&&l.service_code!=='pharmacy')return {...base,purpose:'legacy_completed_service_followup',consentVersion:0,expiresAt:consent.expires_at,conversation:`${tenant}-conversation`}
+    const scope=this.scope(l,id,true);if(!scope)return null
+    const g=this.db.prepare(`SELECT f.consent_version,f.expires_at FROM workspace_followup_grants f JOIN discovery_grants s ON s.source_tenant=f.source_tenant AND s.requester=f.requester AND s.target_tenant=f.provider_tenant AND s.provider=f.provider AND s.purpose=? WHERE f.request_id=? AND f.source_tenant=? AND f.requester=? AND f.provider_tenant=? AND f.provider=? AND f.recipient=? AND f.recipient_version=? AND f.purpose=? AND f.channel='mock' AND f.consent_version>0 AND f.revoked=0 AND f.expires_at>? AND s.revoked=0 AND s.expires_at>?`).get(scope.sharingPurpose,id,source,requester,tenant,care.provider_id,identity.recipient,identity.recipientVersion,scope.purpose,this.now(),this.now())
+    return g?{...base,purpose:scope.purpose,consentVersion:g.consent_version,expiresAt:g.expires_at<consent.expires_at?g.expires_at:consent.expires_at,conversation:`request:${id}:${identity.recipient}`}:null
+  }
+  encode(b){return JSON.stringify(b)}
+  /** Last synchronous check immediately before the mock provider executes a send. */
+  dispatchBinding(message){
+    const f=this.db.prepare('SELECT * FROM workspace_followups WHERE id=? AND tenant=?').get(message.id.replace(/^followup:/,''),message.tenantId),b=f&&this.validate(f.tenant,f.request_id,f.requester),out=this.db.prepare('SELECT * FROM gateway_outbox WHERE id=?').get(message.id)
+    if(!f||f.state!=='pending'||f.expires_at<=this.now()||!this.matches(f,b)||!out||out.state!=='sending'||out.tenant!==message.tenantId||out.connection!==message.connectionId||out.conversation!==message.conversationId||out.correlation!==message.correlationId||out.body!==message.text||message.connectionId!==`${f.tenant}-connection`||message.conversationId!==b.conversation||b.channel!=='mock')return null
+    return b
+  }
+  matches(f,b){
+    if(!b||f.request_id!==b.requestId||f.tenant!==b.providerTenant||f.provider!==b.provider||f.requester!==b.actorId)return false
+    if(!f.binding_json)return b.consentVersion===0
+    if(b.consentVersion===0){try{const original=JSON.parse(f.binding_json);return Object.keys(b).filter(k=>k!=='expiresAt').every(k=>original[k]===b[k])}catch{return false}}
+    return f.binding_json===this.encode(b)
+  }
+  // Existing reconciliation can renew consent, but cannot redirect an intent.
+  reconcileUnsent(f,b,actor,reason){
+    if(!f.binding_json||!b)throw Error('Missing original follow-up binding')
+    const original=JSON.parse(f.binding_json),out=this.db.prepare('SELECT * FROM gateway_outbox WHERE id=?').get(`followup:${f.id}`),current=this.db.prepare('SELECT binding_json,state FROM workspace_followups WHERE id=? AND tenant=?').get(f.id,f.tenant)
+    if(!current||current.binding_json!==f.binding_json||current.state!==f.state)throw Error('Follow-up changed during reconciliation')
+    for(const key of ['requestId','source','actorId','providerTenant','provider','purpose','channel','recipient','recipientVersion','conversation'])if(original[key]!==b[key])throw Error('Reconciliation cannot change recipient or scope')
+    const safeUnsent=f.state==='scheduled'&&out?.state==='pending'&&out.attempts===0||f.state==='pending'&&out?.state==='retryable'
+    if(!safeUnsent||f.scheduled_at>=b.expiresAt||out.tenant!==b.providerTenant||out.connection!==`${b.providerTenant}-connection`||out.conversation!==b.conversation)throw Error('Only a proven unaccepted intent can be reconciled')
+    if(this.db.prepare('UPDATE workspace_followups SET binding_json=?,expires_at=?,state=? WHERE id=? AND state=?').run(this.encode(b),b.expiresAt,'scheduled',f.id,f.state).changes!==1)throw Error('Follow-up state conflict')
+    this.db.prepare('INSERT INTO workspace_followup_events(followup_id,tenant,actor,event,at) VALUES(?,?,?,?,?)').run(f.id,f.tenant,actor,`reconciled unsent consent v${b.consentVersion}: ${reason}`,this.now())
+  }
+  consent(source,requester,id,grant){
+    if(typeof grant!=='boolean')throw Error('Invalid follow-up consent')
+    const identity=this.resolve(source,requester);if(!identity)throw Error('Authenticated seeker recipient unavailable')
+    this.db.exec('BEGIN IMMEDIATE');try{
+      const selected=this.db.prepare('SELECT target_tenant FROM discovery_requests WHERE request_id=? AND source_tenant=?').get(id,source),link=selected&&this.link(String(selected.target_tenant),id),scope=link&&this.scope(link,id)
+      if(!scope||link.requester_id!==requester)throw Error('Eligible completed-service purpose unavailable')
+      const l=this.db.prepare(`SELECT d.target_tenant,d.provider,c.expires_at,g.expires_at AS sharing_expiry FROM discovery_requests d JOIN care_requests r ON r.id=d.request_id AND r.tenant_id=d.target_tenant AND r.provider_id=d.provider JOIN workspace_consent_grants c ON c.tenant=d.source_tenant JOIN discovery_grants g ON g.source_tenant=d.source_tenant AND g.requester=r.requester_id AND g.target_tenant=d.target_tenant AND g.provider=d.provider AND g.purpose=? WHERE d.request_id=? AND d.source_tenant=? AND r.requester_id=? AND r.service_code IN ('diagnostic','pharmacy') AND c.revoked=0 AND c.expires_at>? AND g.revoked=0 AND g.expires_at>?`).get(scope.sharingPurpose,id,source,requester,this.now(),this.now())
+      if(!l)throw Error('Service sharing consent unavailable')
+      const expires=l.expires_at<l.sharing_expiry?l.expires_at:l.sharing_expiry
+      const old=this.db.prepare('SELECT * FROM workspace_followup_grants WHERE request_id=?').get(id)
+      if(grant&&old&&old.revoked===0&&old.expires_at>this.now()&&old.source_tenant===source&&old.requester===requester&&old.provider_tenant===l.target_tenant&&old.provider===l.provider&&old.recipient===identity.recipient&&old.recipient_version===identity.recipientVersion&&old.channel==='mock'&&old.purpose===scope.purpose&&old.consent_version>0){this.db.exec('COMMIT');return {active:true,expiresAt:old.expires_at,consentVersion:old.consent_version,channel:old.channel}}
+      const version=Number(old?.consent_version??0)+1
+      this.db.prepare(`INSERT INTO workspace_followup_grants(request_id,source_tenant,requester,provider_tenant,provider,recipient,expires_at,revoked,purpose,channel,consent_version,recipient_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(request_id) DO UPDATE SET source_tenant=excluded.source_tenant,requester=excluded.requester,provider_tenant=excluded.provider_tenant,provider=excluded.provider,recipient=excluded.recipient,expires_at=excluded.expires_at,revoked=excluded.revoked,purpose=excluded.purpose,channel=excluded.channel,consent_version=excluded.consent_version,recipient_version=excluded.recipient_version`).run(id,source,requester,l.target_tenant,l.provider,identity.recipient,expires,grant?0:1,scope.purpose,'mock',version,identity.recipientVersion)
+      this.db.prepare('INSERT INTO workspace_followup_grant_events(request_id,actor,event,at) VALUES(?,?,?,?)').run(id,requester,`${grant?'followup_consent_granted':'followup_consent_revoked'}:v${version}:mock:${scope.purpose}`,this.now())
+      this.db.exec('COMMIT');return {active:grant,expiresAt:expires,consentVersion:version,channel:'mock'}
+    }catch(e){this.db.exec('ROLLBACK');throw e}
+  }
+}
