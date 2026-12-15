@@ -1,0 +1,7 @@
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { ProviderActionInbox } from '../../build/provider-os/inbox/src/action-inbox.js'
+const [path,action,key]=process.argv.slice(2)
+const repo=new SqliteCareRequestRepository(path,{validate:async c=>c.tenantId==='t'&&c.actorId==='staff'&&c.action==='provider_inbox_action'&&c.requesterId==='seeker'})
+const inbox=new ProviderActionInbox(repo,{authenticate:()=>({tenantId:'t',actorId:'staff',authenticatedUntil:'2026-10-26T00:00:00.000Z'})},()=> '2026-10-25T12:00:00.000Z')
+process.send?.('ready')
+process.on('message',async()=>{try{const result=await inbox.act('staff','provider',{requestId:'r1',requesterId:'seeker',key,action,expectedVersion:1,value:action==='reject'?'Unavailable':null});process.send?.(result)}catch(e){process.send?.({state:'error',error:e.code??'UNAVAILABLE'})}finally{repo.close();process.disconnect()}})

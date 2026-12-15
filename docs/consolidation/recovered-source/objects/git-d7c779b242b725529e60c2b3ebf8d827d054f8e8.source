@@ -1,0 +1,20 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+const script=fileURLToPath(new URL('../synthetic-e2e/provider-interactive-journey.mjs',import.meta.url))
+test('interactive provider journey requires four explicit approvals and verifies follow-up',()=>{
+ const result=spawnSync(process.execPath,[script],{encoding:'utf8',input:'APPROVE\nAPPROVE\nAPPROVE\nAPPROVE\n'})
+ assert.equal(result.status,0,result.stderr)
+ assert.equal((result.stdout.match(/Type APPROVE to authorize/g)||[]).length,4)
+ assert.match(result.stdout,/"completed": "completed"/)
+ assert.match(result.stdout,/"followUp": "synthetic_follow_up_pending"/)
+ assert.match(result.stdout,/"directProviderAction": "denied"/)
+})
+test('refusal or missing provider approval stops the journey without reporting completion',()=>{
+ for(const input of ['NO\n','APPROVE\n']){
+  const result=spawnSync(process.execPath,[script],{encoding:'utf8',input})
+  assert.notEqual(result.status,0);assert.match(result.stderr,/Provider approval not granted/)
+  assert.doesNotMatch(result.stdout,/"completed": "completed"/)
+ }
+})

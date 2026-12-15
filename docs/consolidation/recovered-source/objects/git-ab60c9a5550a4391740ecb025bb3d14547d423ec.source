@@ -1,0 +1,8 @@
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { ProviderActionInbox } from '../../build/provider-os/inbox/src/action-inbox.js'
+import { ProviderAssistant } from '../../build/healthcare/medcaregpt/src/provider/provider-assistant.js'
+const path=process.argv[2],clock=()=> '2026-10-25T12:00:00.000Z'
+const sessions={authenticate:t=>t==='staff'?{tenantId:'t',actorId:'staff',authenticatedUntil:'2026-10-26T00:00:00.000Z',humanOperator:true}:null}
+const repo=new SqliteCareRequestRepository(path,{validate:async c=>c.tenantId==='t'&&c.actorId==='staff'&&c.requesterId==='seeker'&&c.action.startsWith('provider_inbox_')})
+const inbox=new ProviderActionInbox(repo,sessions,clock),assistant=new ProviderAssistant(repo,inbox,sessions,()=>[],clock)
+try{const p=await assistant.read('staff','provider','seeker','restart');const result=await assistant.execute('staff','provider','seeker','restart');process.send?.({prior:p.proposal.state,result:result.state})}catch(e){process.send?.({error:e.code??e.message})}finally{repo.close();process.disconnect?.()}

@@ -1,0 +1,77 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { DatabaseSync } from 'node:sqlite'
+import { LocalSessions } from '../../platform-core/identity/local-session.mjs'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+test('server-side accounts bind sessions to grants and reject spoofing, expiry and revocation', () => {
+  const db = new DatabaseSync(':memory:'); let time = 1000
+  const auth = new LocalSessions(db, () => time)
+  auth.provision('owner-1', 'test-owner-password-unique', [{tenant:'tenant-a',role:'owner'}])
+  auth.provision('reviewer-1', 'test-reviewer-password-unique', [{tenant:'tenant-a',role:'reviewer'}])
+  assert.throws(() => auth.login('owner-1', 'incorrect-password'))
+  assert.throws(() => auth.login('missing', 'incorrect-password'))
+  const token = auth.login('owner-1', 'test-owner-password-unique', 100)
+  assert.deepEqual(auth.principal(token), {actorId:'owner-1',expiresAt:1100,grants:[{tenantId:'tenant-a',role:'owner'}]})
+  assert.deepEqual(auth.authorize(token, 'tenant-a', 'owner'), {actorId:'owner-1',tenantId:'tenant-a',role:'owner'})
+  for (const [tenant, role] of [['tenant-b','owner'], ['tenant-a','reviewer'], ['tenant-a','admin']]) assert.throws(() => auth.authorize(token, tenant, role))
+  assert.throws(() => auth.authorize('forged', 'tenant-a', 'owner'))
+  db.prepare("UPDATE local_grants SET active=0 WHERE account_id='owner-1'").run()
+  assert.throws(() => auth.authorize(token, 'tenant-a', 'owner'))
+  db.prepare("UPDATE local_grants SET active=1 WHERE account_id='owner-1'").run()
+  time = 1100; assert.throws(() => auth.authorize(token, 'tenant-a', 'owner'))
+  const next = auth.login('owner-1', 'test-owner-password-unique'); auth.revoke(next)
+  assert.throws(() => auth.authorize(next, 'tenant-a', 'owner'))
+  db.close()
+})
+
+test('durable sessions and current grants survive reopen, and revocation remains effective', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'wm-auth-session-'))
+  t.after(() => rmSync(dir, {recursive:true, force:true}))
+  const path = join(dir, 'synthetic.sqlite')
+  let db = new DatabaseSync(path), auth = new LocalSessions(db, () => 1000)
+  auth.provision('synthetic-admin', 'synthetic-secret-value', [{tenant:'a',role:'admin'}])
+  const active = auth.login('synthetic-admin', 'synthetic-secret-value', 5000)
+  const revoked = auth.login('synthetic-admin', 'synthetic-secret-value', 5000)
+  auth.revoke(revoked); db.close()
+  db = new DatabaseSync(path); auth = new LocalSessions(db, () => 2000)
+  assert.equal(auth.authorize(active,'a','admin').actorId,'synthetic-admin')
+  assert.throws(() => auth.principal(revoked))
+  db.prepare("UPDATE local_grants SET active=0 WHERE account_id='synthetic-admin'").run()
+  assert.throws(() => auth.authorize(active,'a','admin'))
+  assert.deepEqual(auth.principal(active).grants,[])
+  db.close()
+})
+
+test('synthetic registration creates one isolated owner and atomically rolls back failures', () => {
+  const db=new DatabaseSync(':memory:'),auth=new LocalSessions(db,()=>1000)
+  const first=auth.registerSyntheticOwner('sample-provider','synthetic-password-for-owner')
+  assert.match(first.tenantId,/^synthetic-[a-f0-9]{24}$/)
+  const token=auth.login(first.accountId,'synthetic-password-for-owner')
+  assert.equal(auth.authorize(token,first.tenantId,'owner').actorId,first.accountId)
+  assert.throws(()=>auth.authorize(token,first.tenantId,'reviewer'))
+  assert.throws(()=>auth.authorize(token,'demo-a','owner'))
+  assert.throws(()=>auth.registerSyntheticOwner('sample-provider','synthetic-password-for-owner'))
+  assert.equal(db.prepare('SELECT count(*) AS n FROM local_accounts').get().n,1)
+  db.exec("CREATE TRIGGER reject_synthetic_audit BEFORE INSERT ON synthetic_identity_audit BEGIN SELECT RAISE(ABORT,'audit failure'); END")
+  assert.throws(()=>auth.registerSyntheticOwner('other-provider','synthetic-password-for-owner'))
+  assert.equal(db.prepare('SELECT count(*) AS n FROM synthetic_tenants').get().n,1)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM local_accounts').get().n,1)
+  db.close()
+})
+
+test('synthetic seeker registration is isolated, audited, revocable and cannot acquire provider privileges', () => {
+  const db=new DatabaseSync(':memory:'),auth=new LocalSessions(db,()=>1000)
+  const seeker=auth.registerSyntheticSeeker('fresh-seeker','synthetic-password-for-seeker')
+  const token=auth.login(seeker.accountId,'synthetic-password-for-seeker')
+  assert.equal(auth.authorize(token,seeker.tenantId,'seeker').actorId,seeker.accountId)
+  for(const role of ['owner','reviewer','admin','staff','partner'])assert.throws(()=>auth.authorize(token,seeker.tenantId,role))
+  assert.throws(()=>auth.authorize(token,'demo-a','seeker'))
+  assert.throws(()=>auth.registerSyntheticOwner('fresh-seeker','synthetic-password-for-owner'))
+  assert.equal(db.prepare('SELECT event FROM synthetic_identity_audit WHERE actor_id=?').get(seeker.accountId).event,'tenant_seeker_registered')
+  db.prepare('UPDATE local_grants SET active=0 WHERE account_id=?').run(seeker.accountId)
+  assert.throws(()=>auth.authorize(token,seeker.tenantId,'seeker'))
+  db.close()
+})
