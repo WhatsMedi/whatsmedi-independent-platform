@@ -47,6 +47,9 @@ jobs:
       - name: Verify recovered source integrity
         run: node tools/verify-recovered-source.mjs
 
+      - name: WHIE structural evidence gate
+        run: node --test tools/whie/evidence-gate.test.mjs
+
       - name: Install dependencies
         id: install
         run: npm ci
