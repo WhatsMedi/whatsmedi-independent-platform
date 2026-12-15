@@ -1,0 +1,58 @@
+import type { CareRequest } from '../../../healthcare/health-os/src/care-request.ts'
+import {
+  type AppendOnlyAuditEvent, type AuthorizedTransactionContext, type CareRequestRepository,
+  type CareRequestUnitOfWork, type IdempotencyRecord, RepositoryFailure,
+} from './health-os-durable-contract.ts'
+
+/** Synthetic contract fixture only. It models atomic snapshots; it is not durable storage. */
+export class SyntheticDurableCareRepository implements CareRequestRepository {
+  private requests = new Map<string, CareRequest>()
+  private idempotency = new Map<string, IdempotencyRecord>()
+  private audit: AppendOnlyAuditEvent[] = []
+  readonly faults = { denyAuthorization: false, auditFailure: false, timeout: false, crashBeforeCommit: false }
+
+  async withinAuthorizedUnitOfWork<T>(context: AuthorizedTransactionContext, work: (unit: CareRequestUnitOfWork) => Promise<T>): Promise<T> {
+    if (this.faults.timeout) throw new RepositoryFailure('TIMEOUT')
+    const stagedRequests = new Map(this.requests), stagedIdempotency = new Map(this.idempotency), stagedAudit = [...this.audit]
+    const repository = this
+    let authorised = false, committed = false, mutationAttempted = false
+    const key = (tenantId: string, requesterId: string, idempotencyKey: string) => `${tenantId}\u0000${requesterId}\u0000${idempotencyKey}`
+    const assertAuthorised = () => { if (!authorised) throw new RepositoryFailure('AUTHORIZATION_REQUIRED') }
+    const assertAudit = (event: AppendOnlyAuditEvent, request: CareRequest) => {
+      if (this.faults.auditFailure) throw new RepositoryFailure('AUDIT_FAILED')
+      if (event.tenantId !== request.tenantId || event.requestId !== request.id || event.requestVersion !== request.version || stagedAudit.some(item => item.eventId === event.eventId)) throw new RepositoryFailure('CONFLICT')
+      stagedAudit.push(Object.freeze({ ...event }))
+    }
+    const unit: CareRequestUnitOfWork = {
+      async authorize(candidate) {
+        if (repository.faults.denyAuthorization || candidate.tenantId !== context.tenantId || candidate.actorId !== context.actorId || candidate.actorRole !== context.actorRole || candidate.requesterId !== context.requesterId || candidate.action !== context.action || candidate.decidedAt !== context.decidedAt) throw new RepositoryFailure('DENIED')
+        authorised = true
+      },
+      async getOwned(requestId) { assertAuthorised(); const request = stagedRequests.get(requestId); return request?.tenantId === context.tenantId && request.requesterId === context.requesterId ? request : null },
+      async findIdempotency(record) { assertAuthorised(); const found = stagedIdempotency.get(key(context.tenantId, context.requesterId, record.key)); if (!found) return null; if (found.fingerprint !== record.fingerprint) throw new RepositoryFailure('IDEMPOTENCY_CONFLICT'); return stagedRequests.get(found.requestId) ?? null },
+      async commitCreate(input) {
+        assertAuthorised(); mutationAttempted = true; const request = input.request, record = input.idempotency
+        if (request.tenantId !== context.tenantId || request.requesterId !== context.requesterId || record.tenantId !== context.tenantId || record.requesterId !== context.requesterId || record.requestId !== request.id) throw new RepositoryFailure('DENIED')
+        const recordKey = key(record.tenantId, record.requesterId, record.key), existing = stagedIdempotency.get(recordKey)
+        if (existing) { if (existing.fingerprint !== record.fingerprint) throw new RepositoryFailure('IDEMPOTENCY_CONFLICT'); return stagedRequests.get(existing.requestId) ?? (() => { throw new RepositoryFailure('UNAVAILABLE') })() }
+        if (stagedRequests.has(request.id)) throw new RepositoryFailure('CONFLICT')
+        assertAudit(input.audit, request); stagedRequests.set(request.id, Object.freeze({ ...request })); stagedIdempotency.set(recordKey, Object.freeze({ ...record })); committed = true; return request
+      },
+      async commitTransition(input) {
+        assertAuthorised(); mutationAttempted = true; const old = stagedRequests.get(input.next.id)
+        if (!old || old.tenantId !== context.tenantId || old.requesterId !== context.requesterId) throw new RepositoryFailure('NOT_FOUND')
+        if (old.version !== input.expectedVersion || input.next.version !== old.version + 1) throw new RepositoryFailure('CONFLICT')
+        assertAudit(input.audit, input.next); stagedRequests.set(input.next.id, Object.freeze({ ...input.next })); committed = true; return input.next
+      },
+    }
+    const result = await work(unit)
+    if (mutationAttempted && !committed) throw new RepositoryFailure('INCOMPLETE_TRANSACTION')
+    if (this.faults.crashBeforeCommit) throw new RepositoryFailure('UNAVAILABLE')
+    this.requests = stagedRequests; this.idempotency = stagedIdempotency; this.audit = stagedAudit
+    return result
+  }
+
+  /** Simulates process restart by copying only the committed snapshot. */
+  restart(): SyntheticDurableCareRepository { const next = new SyntheticDurableCareRepository(); next.requests = new Map(this.requests); next.idempotency = new Map(this.idempotency); next.audit = [...this.audit]; return next }
+  snapshot(): Readonly<{ requests: number; idempotency: number; audit: number }> { return Object.freeze({ requests: this.requests.size, idempotency: this.idempotency.size, audit: this.audit.length }) }
+}

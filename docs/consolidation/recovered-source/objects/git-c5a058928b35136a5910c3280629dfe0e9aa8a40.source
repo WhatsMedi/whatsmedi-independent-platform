@@ -1,0 +1,651 @@
+import { DatabaseSync } from 'node:sqlite'
+import { categoryModeAllowed } from '../../../provider-os/registry/src/mode-policy.ts'
+import type { CareRequest } from '../../../healthcare/health-os/src/care-request.ts'
+import { type AppendOnlyAuditEvent, type AuthorizedTransactionContext, type CareRequestRepository, type CareRequestUnitOfWork, type IdempotencyRecord, RepositoryFailure } from './health-os-durable-contract.ts'
+import { appendCorrelatedAudit, initializeCorrelatedAudit } from '../../../platform-core/audit/src/correlated-audit.ts'
+
+/** Trusted composition-root capability; never obtained from request input. */
+export interface SyntheticAuthorization { validate(context: AuthorizedTransactionContext): Promise<boolean> }
+
+/**
+ * Local-only SQLite adapter for Batch 004B verification. It is not a production
+ * access-control, retention, backup, or row-level-security implementation.
+ */
+export class SqliteCareRequestRepository implements CareRequestRepository {
+  private readonly db: DatabaseSync
+  readonly faults = { denyAuthorization: false, auditFailure: false, crashBeforeCommit: false, commitFailure: false, timeout: false, inboxInterruptedAfterClaim: false }
+  private readonly authorization: SyntheticAuthorization
+  constructor(path: string, authorization: SyntheticAuthorization = { validate: async () => false }) {
+    this.authorization = authorization
+    this.db = new DatabaseSync(path)
+    this.db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL;')
+    this.db.exec(`CREATE TABLE IF NOT EXISTS care_requests (
+      id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, requester_id TEXT NOT NULL, service_code TEXT NOT NULL, provider_id TEXT NOT NULL,
+      status TEXT NOT NULL, version INTEGER NOT NULL CHECK (version > 0), created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+      completion_code TEXT, follow_up_state TEXT NOT NULL
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS care_request_owner ON care_requests(tenant_id, requester_id, id);
+    CREATE TABLE IF NOT EXISTS care_idempotency (
+      tenant_id TEXT NOT NULL, requester_id TEXT NOT NULL, idempotency_key TEXT NOT NULL, fingerprint TEXT NOT NULL, request_id TEXT NOT NULL,
+      PRIMARY KEY (tenant_id, requester_id, idempotency_key), FOREIGN KEY (request_id) REFERENCES care_requests(id)
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS care_audit_events (
+      event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, request_id TEXT NOT NULL, tenant_id TEXT NOT NULL, actor_id TEXT NOT NULL,
+      occurred_at TEXT NOT NULL, request_version INTEGER NOT NULL, FOREIGN KEY (request_id) REFERENCES care_requests(id)
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS care_audit_owner ON care_audit_events(tenant_id, request_id, request_version);`)
+    initializeCorrelatedAudit(this.db)
+    this.db.exec(`CREATE TABLE IF NOT EXISTS inbox_actions (
+      tenant_id TEXT NOT NULL, provider_id TEXT NOT NULL, action_key TEXT NOT NULL, fingerprint TEXT NOT NULL,
+      actor_id TEXT NOT NULL, request_id TEXT NOT NULL, state TEXT NOT NULL, result_version INTEGER, error_code TEXT, detail TEXT,
+      PRIMARY KEY(tenant_id,provider_id,action_key), FOREIGN KEY(request_id) REFERENCES care_requests(id)
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS inbox_details (
+      request_id TEXT PRIMARY KEY, appointment TEXT, evidence TEXT, FOREIGN KEY(request_id) REFERENCES care_requests(id)
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS assistant_proposals (
+      tenant_id TEXT NOT NULL, provider_id TEXT NOT NULL, proposal_id TEXT NOT NULL, actor_id TEXT NOT NULL,
+      requester_id TEXT NOT NULL, request_id TEXT NOT NULL, command TEXT NOT NULL, expires_at TEXT NOT NULL,
+      state TEXT NOT NULL, approved_at TEXT, revoked_at TEXT, result_version INTEGER,
+      PRIMARY KEY(tenant_id,provider_id,proposal_id), FOREIGN KEY(request_id) REFERENCES care_requests(id)
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS assistant_events (
+      seq INTEGER PRIMARY KEY, tenant_id TEXT NOT NULL, provider_id TEXT NOT NULL, proposal_id TEXT NOT NULL,
+      actor_id TEXT NOT NULL, event TEXT NOT NULL, occurred_at TEXT NOT NULL, reason TEXT
+    ) STRICT;`)
+    this.db.exec(`CREATE TABLE IF NOT EXISTS discovery_grants (source_tenant TEXT NOT NULL,requester TEXT NOT NULL,target_tenant TEXT NOT NULL,provider TEXT NOT NULL,purpose TEXT NOT NULL,expires_at TEXT NOT NULL,revoked INTEGER NOT NULL,PRIMARY KEY(source_tenant,requester,target_tenant,provider,purpose)) STRICT;
+    CREATE TABLE IF NOT EXISTS discovery_requests (request_id TEXT PRIMARY KEY,source_tenant TEXT NOT NULL,target_tenant TEXT NOT NULL,provider TEXT NOT NULL,mode TEXT NOT NULL,location TEXT NOT NULL,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS discovery_operation_keys(source_tenant TEXT NOT NULL,requester TEXT NOT NULL,key TEXT NOT NULL,fingerprint TEXT NOT NULL,request_id TEXT NOT NULL,PRIMARY KEY(source_tenant,requester,key),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS service_quotes(request_id TEXT PRIMARY KEY,amount INTEGER NOT NULL,description TEXT NOT NULL,state TEXT NOT NULL,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS service_quote_actions(request_id TEXT NOT NULL,actor TEXT NOT NULL,action_key TEXT NOT NULL,fingerprint TEXT NOT NULL,state TEXT NOT NULL,PRIMARY KEY(request_id,actor,action_key),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS service_slots(id TEXT PRIMARY KEY,tenant TEXT NOT NULL,provider TEXT NOT NULL,service TEXT NOT NULL,starts_at TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('available','reserved','confirmed')),request_id TEXT UNIQUE,FOREIGN KEY(request_id) REFERENCES care_requests(id),UNIQUE(tenant,provider,starts_at)) STRICT;`)
+    this.db.exec(`CREATE TABLE IF NOT EXISTS visit_journeys(request_id TEXT PRIMARY KEY,branch TEXT NOT NULL,professional TEXT NOT NULL,specialty TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('confirmed','checked_in','attended','no_show','cancelled','provider_completed')),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+      CREATE TABLE IF NOT EXISTS visit_actions(request_id TEXT NOT NULL,actor TEXT NOT NULL,action_key TEXT NOT NULL,fingerprint TEXT NOT NULL,state TEXT NOT NULL,PRIMARY KEY(request_id,actor,action_key),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+      CREATE TABLE IF NOT EXISTS homecare_replacement_episodes(
+        request_id TEXT PRIMARY KEY, original_branch TEXT NOT NULL, original_professional TEXT NOT NULL, original_specialty TEXT NOT NULL,
+        replacement_branch TEXT NOT NULL, replacement_professional TEXT NOT NULL, replacement_specialty TEXT NOT NULL,
+        operation_key TEXT NOT NULL UNIQUE, fingerprint TEXT NOT NULL, assigned_by TEXT NOT NULL, assigned_at TEXT NOT NULL,
+        FOREIGN KEY(request_id) REFERENCES care_requests(id)
+      ) STRICT;`)
+    if(!this.db.prepare('PRAGMA table_info(service_quotes)').all().some(c=>c.name==='expires_at'))this.db.exec('ALTER TABLE service_quotes ADD COLUMN expires_at TEXT')
+    if(!this.db.prepare('PRAGMA table_info(service_quotes)').all().some(c=>c.name==='revision'))this.db.exec('ALTER TABLE service_quotes ADD COLUMN revision INTEGER NOT NULL DEFAULT 1')
+    this.db.exec('CREATE TABLE IF NOT EXISTS service_quote_versions(request_id TEXT NOT NULL,revision INTEGER NOT NULL,amount INTEGER NOT NULL,description TEXT NOT NULL,expires_at TEXT NOT NULL,actor TEXT NOT NULL,at TEXT NOT NULL,PRIMARY KEY(request_id,revision),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;')
+    this.db.exec(`CREATE TABLE IF NOT EXISTS diagnostic_staff_roles(tenant TEXT NOT NULL,provider TEXT NOT NULL,actor TEXT NOT NULL,role TEXT NOT NULL,active INTEGER NOT NULL,PRIMARY KEY(tenant,provider,actor,role)) STRICT;
+    CREATE TABLE IF NOT EXISTS diagnostic_journey(request_id TEXT PRIMARY KEY,stage TEXT NOT NULL,collector TEXT,report_ref TEXT,report_expires TEXT,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS diagnostic_actions(request_id TEXT NOT NULL,actor TEXT NOT NULL,action_key TEXT NOT NULL,fingerprint TEXT NOT NULL,stage TEXT NOT NULL,PRIMARY KEY(request_id,actor,action_key),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS diagnostic_report_grants(request_id TEXT PRIMARY KEY,source_tenant TEXT NOT NULL,requester TEXT NOT NULL,expires_at TEXT NOT NULL,revoked INTEGER NOT NULL,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS diagnostic_cancellation_requests(request_id TEXT PRIMARY KEY,requester TEXT NOT NULL,requested_at TEXT NOT NULL,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;`)
+    this.db.exec(`CREATE TABLE IF NOT EXISTS imaging_journey(request_id TEXT PRIMARY KEY,stage TEXT NOT NULL CHECK(stage IN ('awaiting_preparation','preparation_acknowledged','arrived','scan_completed','report_released','cancelled')),report_ref TEXT,report_expires TEXT,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS imaging_actions(request_id TEXT NOT NULL,actor TEXT NOT NULL,action_key TEXT NOT NULL,fingerprint TEXT NOT NULL,stage TEXT NOT NULL,PRIMARY KEY(request_id,actor,action_key),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS imaging_report_grants(request_id TEXT PRIMARY KEY,source_tenant TEXT NOT NULL,requester TEXT NOT NULL,expires_at TEXT NOT NULL,revoked INTEGER NOT NULL,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;`)
+    this.db.exec(`CREATE TABLE IF NOT EXISTS pharmacy_authorities(tenant TEXT NOT NULL,provider TEXT NOT NULL,actor TEXT NOT NULL,reviewer TEXT NOT NULL,expires_at TEXT NOT NULL,active INTEGER NOT NULL,PRIMARY KEY(tenant,provider,actor)) STRICT;
+    CREATE TABLE IF NOT EXISTS pharmacy_service_policy(tenant TEXT NOT NULL,provider TEXT NOT NULL,service TEXT NOT NULL,template TEXT NOT NULL,observed_at TEXT NOT NULL,PRIMARY KEY(tenant,provider,service)) STRICT;
+    CREATE TABLE IF NOT EXISTS pharmacy_orders(request_id TEXT PRIMARY KEY,quote_revision INTEGER NOT NULL,amount INTEGER NOT NULL,terms TEXT NOT NULL,method TEXT NOT NULL,state TEXT NOT NULL,care_version INTEGER NOT NULL,resolution_requested INTEGER NOT NULL DEFAULT 0,FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;
+    CREATE TABLE IF NOT EXISTS pharmacy_actions(request_id TEXT NOT NULL,actor TEXT NOT NULL,action_key TEXT NOT NULL,fingerprint TEXT NOT NULL,action TEXT NOT NULL,evidence TEXT,state TEXT NOT NULL,care_version INTEGER NOT NULL,at TEXT NOT NULL,PRIMARY KEY(request_id,actor,action_key),FOREIGN KEY(request_id) REFERENCES care_requests(id)) STRICT;`)
+  }
+  close(): void { this.db.close() }
+  pragmas(): Readonly<{ journalMode: string; synchronous: number; foreignKeys: number }> {
+    const journal = this.db.prepare('PRAGMA journal_mode').get()?.journal_mode
+    const synchronous = this.db.prepare('PRAGMA synchronous').get()?.synchronous
+    const foreignKeys = this.db.prepare('PRAGMA foreign_keys').get()?.foreign_keys
+    return Object.freeze({ journalMode: String(journal), synchronous: Number(synchronous), foreignKeys: Number(foreignKeys) })
+  }
+  integrityCheck(): string { return String(this.db.prepare('PRAGMA integrity_check').get()?.integrity_check) }
+  /** The eligibility decision, canonical request, selection context and audit share one SQLite write transaction. */
+  async createDiscoveredRequest(context:AuthorizedTransactionContext,input:Readonly<{id:string;key:string;sourceTenant:string;provider:string;service:string;category:string;location:string;mode:string;slotId?:string}>) {
+    const valid=(s:unknown)=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(s)
+    if(context.action!=='create_care_request'||context.actorRole!=='seeker'||context.actorId!==context.requesterId||![input.id,input.key,input.sourceTenant,input.provider,input.service,input.category].every(valid)||!['enquiry','quote','booking'].includes(input.mode)||!categoryModeAllowed(input.category,input.mode)||(input.mode==='booking'?!valid(input.slotId):input.slotId!==undefined)||typeof input.location!=='string'||!(/^[0-9]{6}$/.test(input.location.trim())||/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(input.location.trim())))throw new RepositoryFailure('DENIED')
+    const location=input.location.trim().toLowerCase(),fingerprint=JSON.stringify(input.mode==='booking'?[input.sourceTenant,context.tenantId,input.provider,input.service,input.category,location,input.mode,input.slotId]:[input.sourceTenant,context.tenantId,input.provider,input.service,input.category,location,input.mode])
+    return this.withinAuthorizedUnitOfWork(context,async unit=>{
+      await unit.authorize(context)
+      const prior=this.db.prepare('SELECT fingerprint,request_id FROM discovery_operation_keys WHERE source_tenant=? AND requester=? AND key=?').get(input.sourceTenant,context.requesterId,input.key)
+      if(prior&&prior.fingerprint!==fingerprint)throw new RepositoryFailure('IDEMPOTENCY_CONFLICT')
+      const existing=await unit.findIdempotency({key:input.key,fingerprint});if(existing)return existing
+      if(prior)throw new RepositoryFailure('CONFLICT')
+      const grant=this.db.prepare("SELECT 1 AS ok FROM discovery_grants WHERE source_tenant=? AND requester=? AND target_tenant=? AND provider=? AND purpose=? AND revoked=0 AND expires_at>?").get(input.sourceTenant,context.requesterId,context.tenantId,input.provider,`service_${input.mode}`,context.decidedAt)
+      const row=this.db.prepare("SELECT e.areas,e.modes,e.observed_at FROM providers p JOIN services s ON s.tenant=p.tenant AND s.provider=p.id JOIN service_discovery_evidence e ON e.tenant=s.tenant AND e.provider=s.provider AND e.service=s.id WHERE p.tenant=? AND p.id=? AND p.category=? AND p.verification='verified' AND p.lifecycle='active' AND s.id=? AND s.category=? AND s.available=1 AND s.published=1").get(context.tenantId,input.provider,input.category,input.service,input.category)
+      let eligible=false
+      try {const age=Date.parse(context.decidedAt)-Date.parse(String(row?.observed_at));eligible=!!row&&age>=0&&age<=86400000&&(JSON.parse(String(row.areas)) as string[]).includes(location)&&(JSON.parse(String(row.modes)) as string[]).includes(input.mode)} catch {eligible=false}
+      if(!grant||!eligible)throw new RepositoryFailure('DENIED')
+      const request:CareRequest={id:input.id,tenantId:context.tenantId,requesterId:context.requesterId as CareRequest['requesterId'],serviceCode:input.service,providerId:input.provider,status:'requested',version:1,createdAt:context.decidedAt,updatedAt:context.decidedAt,completionCode:null,followUpState:'not_applicable'}
+      await unit.commitCreate({request,idempotency:{tenantId:context.tenantId,requesterId:context.requesterId,key:input.key,fingerprint,requestId:request.id},audit:{eventId:`${request.id}:1:care_request_created`,event:'care_request_created',requestId:request.id,tenantId:context.tenantId,actorId:context.actorId,at:context.decidedAt,requestVersion:1}})
+      if(input.mode==='booking'&&this.db.prepare("UPDATE service_slots SET state='reserved',request_id=? WHERE id=? AND tenant=? AND provider=? AND service=? AND state='available' AND starts_at>?").run(request.id,input.slotId!,context.tenantId,input.provider,input.service,context.decidedAt).changes!==1)throw new RepositoryFailure('CONFLICT')
+      this.db.prepare('INSERT INTO discovery_requests VALUES(?,?,?,?,?,?)').run(request.id,input.sourceTenant,context.tenantId,input.provider,input.mode,location)
+      this.db.prepare('INSERT INTO discovery_operation_keys VALUES(?,?,?,?,?)').run(input.sourceTenant,context.requesterId,input.key,fingerprint,request.id)
+      return request
+    })
+  }
+  /** Synthetic, owner-scoped audit verification; never exposes an append capability. */
+  async readOwnedAudit(context: AuthorizedTransactionContext, id: string): Promise<readonly AppendOnlyAuditEvent[]> {
+    return this.withinAuthorizedUnitOfWork(context, async unit => {
+      await unit.authorize(context)
+      if (!await unit.getOwned(id)) return []
+      return this.db.prepare(`SELECT a.* FROM care_audit_events a JOIN care_requests r ON r.id=a.request_id AND r.tenant_id=a.tenant_id WHERE r.id=? AND r.tenant_id=? AND r.requester_id=? ORDER BY a.request_version`).all(id, context.tenantId, context.requesterId).map(row => Object.freeze({eventId:String(row.event_id), event:row.event_type as AppendOnlyAuditEvent['event'], requestId:String(row.request_id), tenantId:String(row.tenant_id), actorId:String(row.actor_id), at:String(row.occurred_at), requestVersion:Number(row.request_version)}))
+    })
+  }
+  snapshot(): Readonly<{ requests: number; idempotency: number; audit: number }> {
+    const count = (table: string) => Number(this.db.prepare(`SELECT count(*) AS value FROM ${table}`).get()?.value)
+    return Object.freeze({ requests: count('care_requests'), idempotency: count('care_idempotency'), audit: count('care_audit_events') })
+  }
+  private row(value: Record<string, unknown> | undefined): CareRequest | null {
+    if (!value) return null
+    return Object.freeze({ id: String(value.id), tenantId: String(value.tenant_id), requesterId: String(value.requester_id) as CareRequest['requesterId'], serviceCode: String(value.service_code), providerId: String(value.provider_id), status: value.status as CareRequest['status'], version: Number(value.version), createdAt: String(value.created_at), updatedAt: String(value.updated_at), completionCode: value.completion_code === null ? null : String(value.completion_code), followUpState: value.follow_up_state as CareRequest['followUpState'] })
+  }
+  /** Provider membership is checked inside the same database transaction as care changes. */
+  private providerPermission(context: AuthorizedTransactionContext, providerId: string): void {
+    if (context.actorRole !== 'provider') throw new RepositoryFailure('DENIED')
+    const provider=this.db.prepare('SELECT owner,verification,lifecycle FROM providers WHERE tenant=? AND id=?').get(context.tenantId,providerId)
+    if (!provider || provider.verification!=='verified' || provider.lifecycle!=='active') throw new RepositoryFailure('DENIED')
+    if (provider.owner!==context.actorId && !this.db.prepare('SELECT 1 AS ok FROM staff WHERE tenant=? AND provider=? AND actor=? AND active=1').get(context.tenantId,providerId,context.actorId)) throw new RepositoryFailure('DENIED')
+    if(context.requesterId!=='*'){
+      const links=this.db.prepare('SELECT DISTINCT d.source_tenant,d.mode FROM discovery_requests d JOIN care_requests r ON r.id=d.request_id WHERE d.target_tenant=? AND d.provider=? AND r.requester_id=?').all(context.tenantId,providerId,context.requesterId)
+      if(links.length&&!links.some(link=>this.db.prepare("SELECT 1 FROM discovery_grants WHERE source_tenant=? AND requester=? AND target_tenant=? AND provider=? AND purpose=? AND revoked=0 AND expires_at>?").get(link.source_tenant,context.requesterId,context.tenantId,providerId,`service_${link.mode}`,context.decidedAt)))throw new RepositoryFailure('DENIED')
+    }
+  }
+  private requestGrant(c:AuthorizedTransactionContext,provider:string,id:string):void {
+    const link=this.db.prepare('SELECT source_tenant,mode FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=?').get(id,c.tenantId,provider)
+    if(link&&!this.db.prepare('SELECT 1 FROM discovery_grants WHERE source_tenant=? AND requester=? AND target_tenant=? AND provider=? AND purpose=? AND revoked=0 AND expires_at>?').get(link.source_tenant,c.requesterId,c.tenantId,provider,`service_${link.mode}`,c.decidedAt))throw new RepositoryFailure('DENIED')
+    if(link&&this.db.prepare('SELECT 1 FROM pharmacy_orders WHERE request_id=?').get(id)&&!this.db.prepare("SELECT 1 FROM discovery_grants WHERE source_tenant=? AND requester=? AND target_tenant=? AND provider=? AND purpose='service_order' AND revoked=0 AND expires_at>?").get(link.source_tenant,c.requesterId,c.tenantId,provider,c.decidedAt))throw new RepositoryFailure('DENIED')
+  }
+  private pharmacist(tenant:string,provider:string,actor:string,at:string){return !!this.db.prepare("SELECT 1 FROM pharmacy_authorities a JOIN staff s ON s.tenant=a.tenant AND s.provider=a.provider AND s.actor=a.actor WHERE a.tenant=? AND a.provider=? AND a.actor=? AND a.active=1 AND s.active=1 AND a.reviewer<>a.actor AND a.expires_at>?").get(tenant,provider,actor,at)}
+  /** Order details extend the canonical request; they are not another request registry. */
+  async pharmacyAction(c:AuthorizedTransactionContext,provider:string,id:string,key:string,action:'place'|'confirm'|'ready'|'dispatch'|'deliver'|'handover'|'receipt'|'cancel'|'reject'|'fail',expectedVersion:number,evidence:string|null,quoteRevision:number|null=null,method:string|null=null,clock:()=>string=()=>c.decidedAt){
+    const seeker=['place','receipt','cancel'].includes(action),valid=(s:unknown)=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(s)
+    if(![provider,id,key].every(valid)||!['place','confirm','ready','dispatch','deliver','handover','receipt','cancel','reject','fail'].includes(action)||!Number.isSafeInteger(expectedVersion)||expectedVersion<1||(seeker?(c.actorRole!=='seeker'||c.actorId!==c.requesterId||!['create_care_request','cancel_care_request'].includes(c.action)):(c.actorRole!=='provider'||c.action!=='provider_inbox_action')))throw new RepositoryFailure('DENIED')
+    if(action==='place'?(!Number.isSafeInteger(quoteRevision)||quoteRevision!<1||!['pickup','delivery'].includes(String(method))||evidence!==null):(quoteRevision!==null||method!==null||(action==='cancel'?evidence!==null:typeof evidence!=='string'||evidence.trim().length<5||evidence.length>300)))throw new RepositoryFailure('DENIED')
+    const fingerprint=JSON.stringify([action,expectedVersion,evidence,quoteRevision,method])
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);if(!seeker)this.providerPermission(c,provider)
+      const r=await unit.getOwned(id);if(!r||r.providerId!==provider||r.serviceCode!=='pharmacy')throw new RepositoryFailure('NOT_FOUND');this.requestGrant(c,provider,id)
+      const link=this.db.prepare("SELECT source_tenant,location FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=? AND mode='quote'").get(id,c.tenantId,provider)
+      if(!link||!this.db.prepare("SELECT 1 FROM discovery_grants WHERE source_tenant=? AND requester=? AND target_tenant=? AND provider=? AND purpose='service_order' AND revoked=0 AND expires_at>?").get(link.source_tenant,c.requesterId,c.tenantId,provider,c.decidedAt))throw new RepositoryFailure('DENIED')
+      if(!seeker&&!this.pharmacist(c.tenantId,provider,c.actorId,c.decidedAt))throw new RepositoryFailure('DENIED')
+      const prior=this.db.prepare('SELECT * FROM pharmacy_actions WHERE request_id=? AND actor=? AND action_key=?').get(id,c.actorId,key)
+      if(prior){if(prior.fingerprint!==fingerprint)throw new RepositoryFailure('IDEMPOTENCY_CONFLICT');return {state:String(prior.state),version:Number(prior.care_version)}}
+      const order=this.db.prepare('SELECT * FROM pharmacy_orders WHERE request_id=?').get(id)
+      if(action==='cancel'&&order?.state==='cancelled')return {state:'cancelled',version:r.version}
+      if(action==='place'&&order){if(order.quote_revision!==quoteRevision||order.method!==method)throw new RepositoryFailure('CONFLICT');return {state:String(order.state),version:r.version}}
+      if(r.version!==expectedVersion||order&&Number(order.care_version)!==r.version)throw new RepositoryFailure('CONFLICT')
+      if(!['cancel','reject','fail'].includes(action)){
+        const eligible=this.db.prepare("SELECT e.areas,e.modes,e.observed_at,p.observed_at AS policy_at FROM providers v JOIN services s ON s.tenant=v.tenant AND s.provider=v.id JOIN service_discovery_evidence e ON e.tenant=s.tenant AND e.provider=s.provider AND e.service=s.id JOIN pharmacy_service_policy p ON p.tenant=s.tenant AND p.provider=s.provider AND p.service=s.id WHERE v.tenant=? AND v.id=? AND v.category='pharmacy' AND v.verification='verified' AND v.lifecycle='active' AND s.id=? AND s.category='pharmacy' AND s.published=1 AND s.available=1 AND p.template='synthetic_non_medicine'").get(c.tenantId,provider,r.serviceCode)
+        let ok=false;try{const age=Date.parse(c.decidedAt)-Date.parse(String(eligible?.observed_at)),policyAge=Date.parse(c.decidedAt)-Date.parse(String(eligible?.policy_at));ok=!!eligible&&age>=0&&age<=86400000&&policyAge>=0&&policyAge<=86400000&&(JSON.parse(String(eligible.areas)) as string[]).includes(String(link.location))&&(JSON.parse(String(eligible.modes)) as string[]).includes('quote')}catch{ok=false}if(!ok)throw new RepositoryFailure('DENIED')
+      }
+      let state:string,status=r.status,event:AppendOnlyAuditEvent['event'],resolution=false,creationExpiry:string|null=null,quoteIssuer:string|null=null
+      if(action==='place'){
+        const q=this.db.prepare('SELECT * FROM service_quotes WHERE request_id=?').get(id),issuer=this.db.prepare('SELECT actor FROM service_quote_versions WHERE request_id=? AND revision=?').get(id,quoteRevision!)
+        if(r.status!=='requested'||!q||q.state!=='accepted'||q.revision!==quoteRevision||!q.expires_at||String(q.expires_at)<=c.decidedAt||!issuer||!this.pharmacist(c.tenantId,provider,String(issuer.actor),c.decidedAt))throw new RepositoryFailure('DENIED')
+        state='placed';event='pharmacy_order_placed'
+        creationExpiry=String(q.expires_at);quoteIssuer=String(issuer.actor)
+        this.db.prepare('INSERT INTO pharmacy_orders(request_id,quote_revision,amount,terms,method,state,care_version) VALUES(?,?,?,?,?,?,?)').run(id,q.revision,q.amount,q.description,method,state,r.version+1)
+      }else{
+        if(!order)throw new RepositoryFailure('NOT_FOUND')
+        const current=String(order.state)
+        if(action==='cancel'&&['dispatched','delivered','handed_over','receipt_confirmed'].includes(current)){
+          if(order.resolution_requested)return {state:'resolution_required',version:r.version}
+          state=current;resolution=true;event='cancellation_resolution_requested'
+        }else if(action==='cancel'&&['placed','confirmed','ready'].includes(current)){state='cancelled';status='cancelled';event='pharmacy_order_cancelled'}
+        else if(action==='reject'&&current==='placed'){state='rejected';status='rejected';event='pharmacy_order_rejected'}
+        else if(action==='fail'&&['confirmed','ready','dispatched'].includes(current)){state='failed';status='escalated';event='pharmacy_order_failed'}
+        else if(action==='confirm'&&current==='placed'&&r.status==='requested'){state='confirmed';status='accepted';event='pharmacy_order_confirmed'}
+        else if(action==='ready'&&current==='confirmed'&&r.status==='accepted'){state='ready';event='pharmacy_order_ready'}
+        else if(action==='dispatch'&&current==='ready'&&order.method==='delivery'){state='dispatched';event='pharmacy_order_dispatched'}
+        else if(action==='deliver'&&current==='dispatched'&&order.method==='delivery'){state='delivered';event='pharmacy_order_delivered'}
+        else if(action==='handover'&&current==='ready'&&order.method==='pickup'){state='handed_over';event='pharmacy_order_handed_over'}
+        else if(action==='receipt'&&['delivered','handed_over'].includes(current)&&r.status==='accepted'){state='receipt_confirmed';status='completed';event='pharmacy_receipt_confirmed'}
+        else throw new RepositoryFailure('CONFLICT')
+        this.db.prepare('UPDATE pharmacy_orders SET state=?,care_version=?,resolution_requested=? WHERE request_id=?').run(state,r.version+1,resolution?1:order.resolution_requested,id)
+      }
+      const next={...r,status,version:r.version+1,updatedAt:c.decidedAt,completionCode:status==='completed'?'synthetic-pharmacy-receipt':null,followUpState:status==='completed'?'synthetic_follow_up_pending' as const:r.followUpState}
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${id}:${next.version}:${event}`,event,requestId:id,tenantId:c.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      this.db.prepare('INSERT INTO pharmacy_actions VALUES(?,?,?,?,?,?,?,?,?)').run(id,c.actorId,key,fingerprint,action,evidence,resolution?'resolution_required':state,next.version,c.decidedAt)
+      if(creationExpiry&&(creationExpiry<=clock()||!this.pharmacist(c.tenantId,provider,quoteIssuer!,clock())))throw new RepositoryFailure('DENIED')
+      if(!seeker&&!this.pharmacist(c.tenantId,provider,c.actorId,clock()))throw new RepositoryFailure('DENIED')
+      return {state:resolution?'resolution_required':state,version:next.version}
+    })
+  }
+  async readPharmacyOrder(c:AuthorizedTransactionContext,provider:string,id:string){
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{await unit.authorize(c);if(c.actorRole==='provider')this.providerPermission(c,provider);const request=await unit.getOwned(id);if(!request||request.providerId!==provider)throw new RepositoryFailure('NOT_FOUND');this.requestGrant(c,provider,id);const order=this.db.prepare('SELECT * FROM pharmacy_orders WHERE request_id=?').get(id);if(order&&order.care_version!==request.version)throw new RepositoryFailure('CONFLICT');const history=this.db.prepare('SELECT action,evidence,state,actor,care_version,at FROM pharmacy_actions WHERE request_id=? ORDER BY care_version').all(id);if(order){const expected={placed:'requested',confirmed:'accepted',ready:'accepted',dispatched:'accepted',delivered:'accepted',handed_over:'accepted',receipt_confirmed:'completed',cancelled:'cancelled',rejected:'rejected',failed:'escalated'}[String(order.state)];if(!expected||request.status!==expected||history.at(-1)?.care_version!==request.version)throw new RepositoryFailure('CONFLICT')}return {request,order:order??null,history}})
+  }
+  /** A confirmed diagnostic booking can be cancelled only before a sample was collected. */
+  async cancelDiagnosticBooking(c:AuthorizedTransactionContext,id:string,sourceTenant:string){
+    if(c.action!=='cancel_care_request'||c.actorRole!=='seeker'||c.actorId!==c.requesterId)throw new RepositoryFailure('DENIED')
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c)
+      const r=await unit.getOwned(id)
+      const link=this.db.prepare("SELECT 1 FROM discovery_requests WHERE request_id=? AND source_tenant=? AND target_tenant=? AND provider=? AND mode='booking'").get(id,sourceTenant,c.tenantId,r?.providerId)
+      if(!r||!link||r.requesterId!==c.actorId||r.serviceCode!=='diagnostic')throw new RepositoryFailure('DENIED')
+      this.requestGrant(c,r.providerId,id)
+      if(r.status==='cancelled')return {state:'cancelled'}
+      const stage=String(this.db.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(id)?.stage??'awaiting_assignment')
+      const performed=['collected','received','report_unavailable','report_released'].includes(stage)
+      if(performed){
+        if(this.db.prepare('SELECT 1 FROM diagnostic_cancellation_requests WHERE request_id=? AND requester=?').get(id,c.actorId))return {state:'resolution_required'}
+        const next={...r,version:r.version+1,updatedAt:c.decidedAt},event='cancellation_resolution_requested' as const
+        await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${id}:${next.version}:${event}`,event,requestId:id,tenantId:c.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+        this.db.prepare('INSERT INTO diagnostic_cancellation_requests VALUES(?,?,?)').run(id,c.actorId,c.decidedAt)
+        return {state:'resolution_required'}
+      }
+      if(!['requested','accepted'].includes(r.status))throw new RepositoryFailure('CONFLICT')
+      const next={...r,status:'cancelled' as const,version:r.version+1,updatedAt:c.decidedAt},event='care_request_cancelled' as const
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${id}:${next.version}:${event}`,event,requestId:id,tenantId:c.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      return {state:'cancelled'}
+    })
+  }
+  async listAssigned(context: AuthorizedTransactionContext, providerId: string) {
+    if(context.action!=='provider_inbox_read'||context.requesterId!=='*') throw new RepositoryFailure('DENIED')
+    return this.withinAuthorizedUnitOfWork(context,async unit=>{
+      await unit.authorize(context); this.providerPermission(context,providerId)
+      const assigned=this.db.prepare('SELECT id,requester_id FROM care_requests WHERE tenant_id=? AND provider_id=? ORDER BY id').all(context.tenantId,providerId)
+      const results:CareRequest[]=[]
+      for(const candidate of assigned){
+        const requesterId=String(candidate.requester_id)
+        if(await this.authorization.validate({...context,requesterId})!==true)continue
+        try {this.providerPermission({...context,requesterId},providerId);this.requestGrant({...context,requesterId},providerId,String(candidate.id))} catch {continue}
+        const row=this.db.prepare('SELECT * FROM care_requests WHERE tenant_id=? AND provider_id=? AND id=? AND requester_id=?').get(context.tenantId,providerId,candidate.id,requesterId)
+        const request=this.row(row);if(request)results.push(request)
+      }
+      return results
+    })
+  }
+  async readProviderRequest(context: AuthorizedTransactionContext, providerId: string, requestId: string) {
+    if(context.action!=='provider_inbox_read') throw new RepositoryFailure('DENIED')
+    return this.withinAuthorizedUnitOfWork(context,async unit=>{
+      await unit.authorize(context);this.providerPermission(context,providerId)
+      const request=await unit.getOwned(requestId)
+      if(!request||request.providerId!==providerId)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(context,providerId,requestId)
+      const detail=this.db.prepare('SELECT appointment,evidence FROM inbox_details WHERE request_id=?').get(requestId)
+      const history=this.db.prepare('SELECT a.event_type,a.actor_id,a.occurred_at,a.request_version,i.detail FROM care_audit_events a LEFT JOIN inbox_actions i ON i.tenant_id=a.tenant_id AND i.request_id=a.request_id AND i.result_version=a.request_version AND i.state=\'applied\' WHERE a.tenant_id=? AND a.request_id=? ORDER BY a.request_version').all(context.tenantId,requestId)
+      const storedQuote=this.db.prepare('SELECT amount,description,state,expires_at,revision FROM service_quotes WHERE request_id=?').get(requestId)
+      const quote=storedQuote?{...storedQuote,state:request.status==='cancelled'?'cancelled':storedQuote.state==='issued'&&(!storedQuote.expires_at||String(storedQuote.expires_at)<=context.decidedAt)?'expired':storedQuote.state}:null
+      const slot=this.db.prepare('SELECT id,starts_at,state FROM service_slots WHERE request_id=? AND tenant=? AND provider=?').get(requestId,context.tenantId,providerId)
+      const diagnostic=this.db.prepare('SELECT stage,collector,report_ref,report_expires FROM diagnostic_journey WHERE request_id=?').get(requestId)
+      const visit=this.db.prepare('SELECT branch,professional,specialty,state FROM visit_journeys WHERE request_id=?').get(requestId)
+      const homecareReplacement=this.db.prepare('SELECT original_branch,original_professional,original_specialty,replacement_branch,replacement_professional,replacement_specialty,assigned_at FROM homecare_replacement_episodes WHERE request_id=?').get(requestId)
+      const canSeeReport=this.db.prepare("SELECT 1 FROM diagnostic_report_grants g JOIN providers p ON p.tenant=? AND p.id=? WHERE g.request_id=? AND g.requester=? AND g.revoked=0 AND g.expires_at>? AND (p.owner=? OR EXISTS(SELECT 1 FROM diagnostic_staff_roles d JOIN staff s ON s.tenant=d.tenant AND s.provider=d.provider AND s.actor=d.actor WHERE d.tenant=p.tenant AND d.provider=p.id AND d.actor=? AND d.role='lab' AND d.active=1 AND s.active=1))").get(context.tenantId,providerId,requestId,context.requesterId,context.decidedAt,context.actorId,context.actorId)
+      const quoteHistory=this.db.prepare('SELECT revision,amount,description,expires_at,actor,at FROM service_quote_versions WHERE request_id=? ORDER BY revision').all(requestId)
+      return {request,appointment:detail?.appointment??null,evidence:detail?.evidence??null,history,quote:quote??null,quoteHistory,slot:slot??null,visit:visit??null,homecareReplacement:homecareReplacement??null,diagnostic:diagnostic?{...diagnostic,report_ref:canSeeReport&&String(diagnostic.report_expires)>context.decidedAt?diagnostic.report_ref:null}:null}
+    })
+  }
+  /** A seeker decision is a versioned canonical care event, separate from provider completion. */
+  async verifyDiagnosticOutcome(c:AuthorizedTransactionContext,provider:string,id:string,decision:'confirm'|'dispute'){
+    if(c.actorRole!=='seeker'||c.actorId!==c.requesterId||c.action!=='create_care_request'||!['confirm','dispute'].includes(decision))throw new RepositoryFailure('DENIED')
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c)
+      const r=await unit.getOwned(id)
+      if(!r||r.providerId!==provider)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(c,provider,id)
+      if(!this.db.prepare("SELECT 1 FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=? AND mode='booking'").get(id,c.tenantId,provider))throw new RepositoryFailure('DENIED')
+      const prior=this.db.prepare("SELECT event_type FROM care_audit_events WHERE tenant_id=? AND request_id=? AND event_type IN ('seeker_outcome_confirmed','seeker_outcome_disputed')").get(c.tenantId,id)
+      const event=decision==='confirm'?'seeker_outcome_confirmed':'seeker_outcome_disputed'
+      if(prior){if(prior.event_type!==event)throw new RepositoryFailure('CONFLICT');return {decision,version:r.version}}
+      if(r.status!=='completed'||(r.serviceCode==='diagnostic'&&!this.db.prepare("SELECT 1 FROM diagnostic_journey WHERE request_id=? AND stage='report_released'").get(id)))throw new RepositoryFailure('CONFLICT')
+      const next={...r,version:r.version+1,updatedAt:c.decidedAt}
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${id}:${next.version}:${event}`,event,requestId:id,tenantId:r.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      return {decision,version:next.version}
+    })
+  }
+  async diagnosticAction(c:AuthorizedTransactionContext,provider:string,id:string,key:string,action:'assign'|'collect'|'missed'|'failed'|'receive'|'unavailable'|'release',value:string|null){
+    if(c.action!=='provider_inbox_action'||!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(key)||!['assign','collect','missed','failed','receive','unavailable','release'].includes(action))throw new RepositoryFailure('DENIED')
+    const fingerprint=JSON.stringify([action,value])
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider);const r=await unit.getOwned(id);if(!r||r.providerId!==provider)throw new RepositoryFailure('NOT_FOUND');this.requestGrant(c,provider,id)
+      const link=this.db.prepare("SELECT 1 FROM discovery_requests WHERE request_id=? AND mode='booking' AND target_tenant=? AND provider=?").get(id,c.tenantId,provider)
+      const providerRow=this.db.prepare("SELECT category,owner FROM providers WHERE tenant=? AND id=?").get(c.tenantId,provider)
+      if(!link||providerRow?.category!=='diagnostic')throw new RepositoryFailure('DENIED')
+      const prior=this.db.prepare('SELECT fingerprint,stage FROM diagnostic_actions WHERE request_id=? AND actor=? AND action_key=?').get(id,c.actorId,key);if(prior){if(prior.fingerprint!==fingerprint)throw new RepositoryFailure('IDEMPOTENCY_CONFLICT');return {stage:String(prior.stage)}}
+      const role=action==='assign'?'owner':['collect','missed','failed'].includes(action)?'collector':'lab'
+      if(role==='owner'?providerRow.owner!==c.actorId:!this.db.prepare('SELECT 1 FROM diagnostic_staff_roles d JOIN staff s ON s.tenant=d.tenant AND s.provider=d.provider AND s.actor=d.actor WHERE d.tenant=? AND d.provider=? AND d.actor=? AND d.role=? AND d.active=1 AND s.active=1').get(c.tenantId,provider,c.actorId,role))throw new RepositoryFailure('DENIED')
+      if(r.status!=='accepted'||!this.db.prepare("SELECT 1 FROM service_slots WHERE request_id=? AND state='confirmed'").get(id))throw new RepositoryFailure('CONFLICT')
+      const current=this.db.prepare('SELECT * FROM diagnostic_journey WHERE request_id=?').get(id),stage=String(current?.stage??'awaiting_assignment')
+      const nextStage={assign:'assigned',collect:'collected',missed:'missed',failed:'failed',receive:'received',unavailable:'report_unavailable',release:'report_released'}[action]
+      const allowed={assign:['awaiting_assignment'],collect:['assigned'],missed:['assigned'],failed:['assigned'],receive:['collected'],unavailable:['received'],release:['received','report_unavailable']}[action]
+      if(!allowed.includes(stage))throw new RepositoryFailure('CONFLICT')
+      if(role==='collector'&&current?.collector!==c.actorId)throw new RepositoryFailure('DENIED')
+      if(action==='assign'&&(typeof value!=='string'||!this.db.prepare("SELECT 1 FROM diagnostic_staff_roles d JOIN staff s ON s.tenant=d.tenant AND s.provider=d.provider AND s.actor=d.actor WHERE d.tenant=? AND d.provider=? AND d.actor=? AND d.role='collector' AND d.active=1 AND s.active=1").get(c.tenantId,provider,value)))throw new RepositoryFailure('DENIED')
+      if(action!=='assign'&&value!==null)throw new RepositoryFailure('DENIED')
+      const grant=action==='release'?this.db.prepare('SELECT expires_at FROM diagnostic_report_grants WHERE request_id=? AND requester=? AND revoked=0 AND expires_at>?').get(id,c.requesterId,c.decidedAt):null
+      if(action==='release'&&!grant)throw new RepositoryFailure('DENIED')
+      const event={assign:'diagnostic_assigned',collect:'diagnostic_collected',missed:'diagnostic_missed',failed:'diagnostic_failed',receive:'diagnostic_received',unavailable:'diagnostic_report_unavailable',release:'diagnostic_report_released'}[action] as AppendOnlyAuditEvent['event'],next={...r,version:r.version+1,updatedAt:c.decidedAt}
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${r.id}:${next.version}:${event}`,event,requestId:r.id,tenantId:r.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      this.db.prepare('INSERT INTO diagnostic_journey(request_id,stage,collector,report_ref,report_expires) VALUES(?,?,?,?,?) ON CONFLICT(request_id) DO UPDATE SET stage=excluded.stage,collector=COALESCE(excluded.collector,diagnostic_journey.collector),report_ref=COALESCE(excluded.report_ref,diagnostic_journey.report_ref),report_expires=COALESCE(excluded.report_expires,diagnostic_journey.report_expires)').run(id,nextStage,action==='assign'?value:null,action==='release'?`synthetic-report:${id}`:null,action==='release'?grant!.expires_at:null)
+      this.db.prepare('INSERT INTO diagnostic_actions VALUES(?,?,?,?,?)').run(id,c.actorId,key,fingerprint,nextStage);return {stage:nextStage}
+    })
+  }
+  /** Administrative synthetic visit milestones; no clinical finding or treatment result is stored. */
+  /** Imaging is an administrative scan/report-reference workflow: it never stores findings or diagnoses. */
+  async imagingAction(c:AuthorizedTransactionContext,provider:string,id:string,key:string,action:'prepare'|'arrive'|'scan'|'release',branch:string,professional:string,specialty:string){
+    if(c.action!=='provider_inbox_action'||![id,key,branch,professional,specialty].every(x=>/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(x))||!['prepare','arrive','scan','release'].includes(action))throw new RepositoryFailure('DENIED')
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider);const r=await unit.getOwned(id);if(!r||r.providerId!==provider)throw new RepositoryFailure('NOT_FOUND');this.requestGrant(c,provider,id)
+      const link=this.db.prepare("SELECT source_tenant,mode FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=?").get(id,c.tenantId,provider),category=this.db.prepare("SELECT category FROM providers WHERE tenant=? AND id=? AND verification='verified' AND lifecycle='active'").get(c.tenantId,provider)
+      if(link?.mode!=='booking'||category?.category!=='imaging'||r.status!=='accepted'||!this.db.prepare("SELECT 1 FROM service_slots WHERE request_id=? AND state='confirmed'").get(id))throw new RepositoryFailure('CONFLICT')
+      if(c.actorId!==professional||!this.db.prepare('SELECT 1 FROM professional_assignments a JOIN staff s ON s.tenant=a.tenant AND s.provider=a.provider AND s.actor=a.actor WHERE a.tenant=? AND a.provider=? AND a.branch=? AND a.actor=? AND a.specialty=? AND a.service=? AND a.active=1 AND a.credential_expires_at>? AND s.active=1').get(c.tenantId,provider,branch,professional,specialty,r.serviceCode,c.decidedAt))throw new RepositoryFailure('DENIED')
+      const fingerprint=JSON.stringify([action,branch,professional,specialty]),prior=this.db.prepare('SELECT fingerprint,stage FROM imaging_actions WHERE request_id=? AND actor=? AND action_key=?').get(id,c.actorId,key);if(prior){if(prior.fingerprint!==fingerprint)throw new RepositoryFailure('IDEMPOTENCY_CONFLICT');return {stage:String(prior.stage),version:r.version}}
+      const current=String(this.db.prepare('SELECT stage FROM imaging_journey WHERE request_id=?').get(id)?.stage??'awaiting_preparation'),nextStage={prepare:'preparation_acknowledged',arrive:'arrived',scan:'scan_completed',release:'report_released'}[action],allowed={prepare:['awaiting_preparation'],arrive:['preparation_acknowledged'],scan:['arrived'],release:['scan_completed']}[action]
+      if(!allowed.includes(current))throw new RepositoryFailure('CONFLICT')
+      const grant=action==='release'?this.db.prepare('SELECT expires_at FROM imaging_report_grants WHERE request_id=? AND source_tenant=? AND requester=? AND revoked=0 AND expires_at>?').get(id,link.source_tenant,c.requesterId,c.decidedAt):null;if(action==='release'&&!grant)throw new RepositoryFailure('DENIED')
+      const event={prepare:'imaging_preparation_acknowledged',arrive:'imaging_arrived',scan:'imaging_scan_completed',release:'imaging_report_released'}[action] as AppendOnlyAuditEvent['event'],next={...r,version:r.version+1,updatedAt:c.decidedAt,status:(action==='release'?'completed':r.status) as typeof r.status,completionCode:action==='release'?'synthetic-imaging-report-reference':r.completionCode,followUpState:action==='release'?'synthetic_follow_up_pending' as const:r.followUpState}
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${id}:${next.version}:${event}`,event,requestId:id,tenantId:r.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      this.db.prepare('INSERT INTO imaging_journey(request_id,stage,report_ref,report_expires) VALUES(?,?,?,?) ON CONFLICT(request_id) DO UPDATE SET stage=excluded.stage,report_ref=COALESCE(excluded.report_ref,imaging_journey.report_ref),report_expires=COALESCE(excluded.report_expires,imaging_journey.report_expires)').run(id,nextStage,action==='release'?`synthetic-imaging-reference:${id}`:null,action==='release'?grant!.expires_at:null);this.db.prepare('INSERT INTO imaging_actions VALUES(?,?,?,?,?)').run(id,c.actorId,key,fingerprint,nextStage);return {stage:nextStage,version:next.version}
+    })
+  }
+  async visitAction(c:AuthorizedTransactionContext,provider:string,id:string,key:string,action:'check_in'|'attend'|'no_show'|'cancel'|'complete',branch:string,professional:string,specialty:string){
+    if(c.action!=='provider_inbox_action'||![id,key,branch,professional,specialty].every(x=>/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(x))||!['check_in','attend','no_show','cancel','complete'].includes(action))throw new RepositoryFailure('DENIED')
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider);const r=await unit.getOwned(id);if(!r||r.providerId!==provider)throw new RepositoryFailure('NOT_FOUND');this.requestGrant(c,provider,id)
+      const link=this.db.prepare("SELECT mode FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=?").get(id,c.tenantId,provider),category=this.db.prepare('SELECT category FROM providers WHERE tenant=? AND id=? AND verification=? AND lifecycle=?').get(c.tenantId,provider,'verified','active')
+      if(link?.mode!=='booking'||!['clinic','hospital','dental','physiotherapy','mental_health','homecare','other'].includes(String(category?.category))||r.status!=='accepted'||!this.db.prepare("SELECT 1 FROM service_slots WHERE request_id=? AND state='confirmed'").get(id))throw new RepositoryFailure('CONFLICT')
+      if(!this.db.prepare('SELECT 1 FROM professional_assignments a JOIN staff s ON s.tenant=a.tenant AND s.provider=a.provider AND s.actor=a.actor WHERE a.tenant=? AND a.provider=? AND a.branch=? AND a.actor=? AND a.specialty=? AND a.service=? AND a.active=1 AND a.credential_expires_at>? AND s.active=1').get(c.tenantId,provider,branch,professional,specialty,r.serviceCode,c.decidedAt))throw new RepositoryFailure('DENIED')
+      if(c.actorId!==professional)throw new RepositoryFailure('DENIED')
+      const fingerprint=JSON.stringify([action,branch,professional,specialty]),prior=this.db.prepare('SELECT fingerprint,state FROM visit_actions WHERE request_id=? AND actor=? AND action_key=?').get(id,c.actorId,key);if(prior){if(prior.fingerprint!==fingerprint)throw new RepositoryFailure('IDEMPOTENCY_CONFLICT');return {state:String(prior.state),version:r.version}}
+      const current=String(this.db.prepare('SELECT state FROM visit_journeys WHERE request_id=?').get(id)?.state??'confirmed'),nextState={check_in:'checked_in',attend:'attended',no_show:'no_show',cancel:'cancelled',complete:'provider_completed'}[action],allowed={check_in:['confirmed'],attend:['checked_in'],no_show:['confirmed'],cancel:['confirmed','checked_in'],complete:['attended']}[action]
+      if(!allowed.includes(current))throw new RepositoryFailure('CONFLICT')
+      const event={check_in:'visit_checked_in',attend:'visit_attended',no_show:'visit_no_show',cancel:'visit_cancelled',complete:'visit_provider_completed'}[action] as AppendOnlyAuditEvent['event'],next={...r,status:(action==='complete'?'completed':r.status) as typeof r.status,version:r.version+1,updatedAt:c.decidedAt,completionCode:action==='complete'?'synthetic-visit-complete':r.completionCode,followUpState:action==='complete'?'synthetic_follow_up_pending' as const:r.followUpState}
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${r.id}:${next.version}:${event}`,event,requestId:r.id,tenantId:r.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      this.db.prepare('INSERT INTO visit_journeys(request_id,branch,professional,specialty,state) VALUES(?,?,?,?,?) ON CONFLICT(request_id) DO UPDATE SET state=excluded.state').run(id,branch,professional,specialty,nextState);this.db.prepare('INSERT INTO visit_actions VALUES(?,?,?,?,?)').run(id,c.actorId,key,fingerprint,nextState);return {state:nextState,version:next.version}
+    })
+  }
+  /**
+   * A Homecare no-show remains an immutable visit action.  A replacement is a
+   * new authorised episode on the same accepted booking, never a reversal of
+   * the missed visit or a completion of unperformed care.
+   */
+  async replaceHomecareNoShow(c:AuthorizedTransactionContext,provider:string,id:string,key:string,branch:string,professional:string,specialty:string){
+    if(c.action!=='provider_inbox_action'||![id,key,branch,professional,specialty].every(x=>/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(x)))throw new RepositoryFailure('DENIED')
+    const fingerprint=JSON.stringify([branch,professional,specialty])
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider)
+      const providerRow=this.db.prepare("SELECT owner,category FROM providers WHERE tenant=? AND id=? AND verification='verified' AND lifecycle='active'").get(c.tenantId,provider)
+      if(!providerRow||providerRow.owner!==c.actorId||providerRow.category!=='homecare')throw new RepositoryFailure('DENIED')
+      const r=await unit.getOwned(id);if(!r||r.providerId!==provider||r.status!=='accepted')throw new RepositoryFailure('CONFLICT');this.requestGrant(c,provider,id)
+      if(!this.db.prepare("SELECT 1 FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=? AND mode='booking'").get(id,c.tenantId,provider)||!this.db.prepare("SELECT 1 FROM service_slots WHERE request_id=? AND state='confirmed'").get(id))throw new RepositoryFailure('CONFLICT')
+      const prior=this.db.prepare('SELECT fingerprint,replacement_professional,replacement_branch,replacement_specialty FROM homecare_replacement_episodes WHERE request_id=?').get(id)
+      if(prior){if(prior.fingerprint!==fingerprint)throw new RepositoryFailure('CONFLICT');return {state:'replacement_assigned' as const,version:r.version,professional:String(prior.replacement_professional),branch:String(prior.replacement_branch),specialty:String(prior.replacement_specialty)}}
+      const journey=this.db.prepare('SELECT branch,professional,specialty,state FROM visit_journeys WHERE request_id=?').get(id)
+      if(!journey||journey.state!=='no_show')throw new RepositoryFailure('CONFLICT')
+      if(String(journey.professional)===professional)throw new RepositoryFailure('DENIED')
+      if(!this.db.prepare('SELECT 1 FROM professional_assignments a JOIN staff s ON s.tenant=a.tenant AND s.provider=a.provider AND s.actor=a.actor WHERE a.tenant=? AND a.provider=? AND a.branch=? AND a.actor=? AND a.specialty=? AND a.service=? AND a.active=1 AND a.credential_expires_at>? AND s.active=1').get(c.tenantId,provider,branch,professional,specialty,r.serviceCode,c.decidedAt))throw new RepositoryFailure('DENIED')
+      const overlap=this.db.prepare("SELECT 1 FROM homecare_replacement_episodes h JOIN care_requests q ON q.id=h.request_id JOIN service_slots old_slot ON old_slot.request_id=h.request_id JOIN service_slots new_slot ON new_slot.request_id=? WHERE h.replacement_professional=? AND h.replacement_branch=? AND q.status='accepted' AND old_slot.starts_at=new_slot.starts_at").get(id,professional,branch)
+      if(overlap)throw new RepositoryFailure('CONFLICT')
+      const next={...r,version:r.version+1,updatedAt:c.decidedAt}
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${id}:${next.version}:homecare_replacement_assigned`,event:'homecare_replacement_assigned',requestId:id,tenantId:r.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      this.db.prepare('INSERT INTO homecare_replacement_episodes VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(id,String(journey.branch),String(journey.professional),String(journey.specialty),branch,professional,specialty,key,fingerprint,c.actorId,c.decidedAt)
+      this.db.prepare("UPDATE visit_journeys SET branch=?,professional=?,specialty=?,state='confirmed' WHERE request_id=? AND state='no_show'").run(branch,professional,specialty,id)
+      return {state:'replacement_assigned' as const,version:next.version,professional,branch,specialty}
+    })
+  }
+  /** Quote changes are authenticated, versioned care events; a quote is never a booking or order. */
+  async quoteAction(c:AuthorizedTransactionContext,provider:string,requestId:string,key:string,action:'issue'|'revise'|'accept'|'decline',amount:number|null,description:string|null,expiresAt:string|null=null,clock:()=>string=()=>c.decidedAt,expectedRevision:number|null=null){
+    const writing=action==='issue'||action==='revise'
+    if(expectedRevision!==null&&(!Number.isSafeInteger(expectedRevision)||expectedRevision<1))throw new RepositoryFailure('DENIED')
+    if(!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(key)||!['issue','revise','accept','decline'].includes(action)||(writing?(!Number.isSafeInteger(amount)||amount!<0||amount!>10000000||typeof description!=='string'||!description.trim()||description.length>300||typeof expiresAt!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(expiresAt)||!Number.isFinite(Date.parse(expiresAt))||new Date(expiresAt).toISOString()!==expiresAt||expiresAt<=c.decidedAt):(amount!==null||description!==null||expiresAt!==null)))throw new RepositoryFailure('DENIED')
+    if(writing?(c.actorRole!=='provider'||c.action!=='provider_inbox_action'):(c.actorRole!=='seeker'||c.action!=='create_care_request'||c.actorId!==c.requesterId))throw new RepositoryFailure('DENIED')
+    const fields=writing?[action,amount,description,provider,expiresAt]:[action,amount,description,provider]
+    if(expectedRevision!==null)fields.push(expectedRevision)
+    const fingerprint=JSON.stringify(fields)
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);if(writing)this.providerPermission(c,provider)
+      const r=await unit.getOwned(requestId);if(!r||r.providerId!==provider)throw new RepositoryFailure('NOT_FOUND')
+      const link=this.db.prepare("SELECT source_tenant FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=? AND mode='quote'").get(requestId,c.tenantId,provider)
+      if(!link||!this.db.prepare("SELECT 1 FROM discovery_grants WHERE source_tenant=? AND requester=? AND target_tenant=? AND provider=? AND purpose='service_quote' AND revoked=0 AND expires_at>?").get(link.source_tenant,c.requesterId,c.tenantId,provider,c.decidedAt))throw new RepositoryFailure('DENIED')
+      if(!this.db.prepare("SELECT 1 FROM providers WHERE tenant=? AND id=? AND verification='verified' AND lifecycle='active'").get(c.tenantId,provider))throw new RepositoryFailure('DENIED')
+      const eligibility=this.db.prepare('SELECT d.location,e.areas,e.modes,e.observed_at FROM discovery_requests d JOIN services s ON s.tenant=d.target_tenant AND s.provider=d.provider AND s.id=? JOIN service_discovery_evidence e ON e.tenant=s.tenant AND e.provider=s.provider AND e.service=s.id WHERE d.request_id=? AND s.published=1 AND s.available=1').get(r.serviceCode,requestId)
+      let eligible=false;try{const age=Date.parse(clock())-Date.parse(String(eligibility?.observed_at));eligible=!!eligibility&&age>=0&&age<=86400000&&(JSON.parse(String(eligibility.areas)) as string[]).includes(String(eligibility.location))&&(JSON.parse(String(eligibility.modes)) as string[]).includes('quote')}catch{eligible=false}if(!eligible)throw new RepositoryFailure('DENIED')
+      const prior=this.db.prepare('SELECT fingerprint,state FROM service_quote_actions WHERE request_id=? AND actor=? AND action_key=?').get(requestId,c.actorId,key)
+      if(prior){if(prior.fingerprint!==fingerprint)throw new RepositoryFailure('IDEMPOTENCY_CONFLICT');return {state:String(prior.state)}}
+      if(r.status!=='requested')throw new RepositoryFailure('CONFLICT')
+      const quote=this.db.prepare('SELECT state,expires_at,revision FROM service_quotes WHERE request_id=?').get(requestId)
+      if(action==='issue'?!!quote||expiresAt!<=clock():quote?.state!=='issued'||!quote.expires_at||String(quote.expires_at)<=clock()||expectedRevision!==null&&Number(quote.revision)!==expectedRevision||action==='revise'&&expectedRevision===null||Number(quote.revision)>1&&expectedRevision===null)throw new RepositoryFailure('CONFLICT')
+      if(writing&&expiresAt!<=clock())throw new RepositoryFailure('CONFLICT')
+      const state=writing?'issued':action==='accept'?'accepted':'declined',event=writing?'quote_issued':action==='accept'?'quote_accepted':'quote_declined'
+      const next={...r,version:r.version+1,updatedAt:c.decidedAt}
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${r.id}:${next.version}:${event}`,event,requestId:r.id,tenantId:r.tenantId,actorId:c.actorId,at:c.decidedAt,requestVersion:next.version}})
+      if(action==='issue')this.db.prepare('INSERT INTO service_quotes(request_id,amount,description,state,expires_at) VALUES(?,?,?,?,?)').run(requestId,amount,description,state,expiresAt)
+      else if(action==='revise')this.db.prepare('UPDATE service_quotes SET amount=?,description=?,expires_at=?,revision=revision+1 WHERE request_id=?').run(amount,description,expiresAt,requestId)
+      else this.db.prepare('UPDATE service_quotes SET state=? WHERE request_id=?').run(state,requestId)
+      if(writing)this.db.prepare('INSERT INTO service_quote_versions VALUES(?,?,?,?,?,?,?)').run(requestId,action==='issue'?1:Number(quote!.revision)+1,amount,description,expiresAt,c.actorId,c.decidedAt)
+      this.db.prepare('INSERT INTO service_quote_actions VALUES(?,?,?,?,?)').run(requestId,c.actorId,key,fingerprint,state)
+      if((writing?expiresAt:String(quote?.expires_at))!<=clock())throw new RepositoryFailure('CONFLICT')
+      return {state}
+    })
+  }
+  async providerAction(context: AuthorizedTransactionContext, providerId: string, cmd: Readonly<{requestId:string;key:string;action:'accept'|'reject'|'clarify'|'appointment'|'evidence'|'complete'|'escalate';expectedVersion:number;value:string|null;approvalId?:string}>,clock:()=>string=()=>context.decidedAt) {
+    if(context.action!=='provider_inbox_action')throw new RepositoryFailure('DENIED')
+    const fingerprint=JSON.stringify(cmd.approvalId?[cmd.requestId,cmd.action,cmd.expectedVersion,cmd.value,context.actorId,cmd.approvalId]:[cmd.requestId,cmd.action,cmd.expectedVersion,cmd.value,context.actorId])
+    const verifyApproval=()=>{
+      if(!cmd.approvalId)return
+      const p=this.db.prepare('SELECT * FROM assistant_proposals WHERE tenant_id=? AND provider_id=? AND proposal_id=?').get(context.tenantId,providerId,cmd.approvalId)
+      const now=clock()
+      if(!p||p.actor_id!==context.actorId||p.requester_id!==context.requesterId||p.request_id!==cmd.requestId||p.state!=='executing'||p.revoked_at!==null||String(p.expires_at)<=now||p.command!==JSON.stringify([cmd.action,cmd.expectedVersion,cmd.value]))throw new RepositoryFailure('DENIED')
+    }
+    const claim=await this.withinAuthorizedUnitOfWork(context,async unit=>{
+      await unit.authorize(context); this.providerPermission(context,providerId)
+      verifyApproval()
+      const r=await unit.getOwned(cmd.requestId)
+      if(!r||r.providerId!==providerId)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(context,providerId,cmd.requestId)
+      const selectedMode=this.db.prepare('SELECT mode FROM discovery_requests WHERE request_id=? AND target_tenant=? AND provider=?').get(r.id,context.tenantId,providerId)
+      if(this.db.prepare('SELECT 1 FROM pharmacy_orders WHERE request_id=?').get(r.id))throw new RepositoryFailure('DENIED')
+      if(['enquiry','quote'].includes(String(selectedMode?.mode))&&!['reject','clarify','escalate',...(selectedMode?.mode==='enquiry'?['accept']:[])].includes(cmd.action))throw new RepositoryFailure('DENIED')
+      const prior=this.db.prepare('SELECT fingerprint,state,result_version,error_code FROM inbox_actions WHERE tenant_id=? AND provider_id=? AND action_key=?').get(context.tenantId,providerId,cmd.key)
+      if(prior){if(prior.fingerprint!==fingerprint)throw new RepositoryFailure('IDEMPOTENCY_CONFLICT');return {state:String(prior.state),version:prior.result_version===null?null:Number(prior.result_version),error:prior.error_code??null}}
+      if(this.db.prepare("SELECT 1 AS pending FROM inbox_actions WHERE tenant_id=? AND provider_id=? AND request_id=? AND state='pending'").get(context.tenantId,providerId,r.id))throw new RepositoryFailure('CONFLICT')
+      this.db.prepare('INSERT INTO inbox_actions VALUES(?,?,?,?,?,?,?,?,?,?)').run(context.tenantId,providerId,cmd.key,fingerprint,context.actorId,r.id,'pending',null,null,cmd.value)
+      return null
+    })
+    if(claim)return claim
+    // Test-only interruption: the durable claim remains pending and is never replayed automatically.
+    if(this.faults.inboxInterruptedAfterClaim)return {state:'pending',version:null,error:null}
+    try { return await this.withinAuthorizedUnitOfWork(context,async unit=>{
+      await unit.authorize(context); this.providerPermission(context,providerId)
+      verifyApproval()
+      const r=await unit.getOwned(cmd.requestId)
+      if(!r||r.providerId!==providerId)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(context,providerId,cmd.requestId)
+      if(r.version!==cmd.expectedVersion)throw new RepositoryFailure('CONFLICT')
+      let nextStatus=r.status
+      if(cmd.action==='accept' && ['requested','clarification_required'].includes(r.status))nextStatus='accepted'
+      else if(cmd.action==='reject' && ['requested','clarification_required'].includes(r.status))nextStatus='rejected'
+      else if(cmd.action==='clarify' && r.status==='requested')nextStatus='clarification_required'
+      else if(cmd.action==='escalate' && ['requested','clarification_required','accepted'].includes(r.status))nextStatus='escalated'
+      else if(!['appointment','evidence','complete'].includes(cmd.action)||r.status!=='accepted')throw new RepositoryFailure('CONFLICT')
+      const detail=this.db.prepare('SELECT appointment,evidence FROM inbox_details WHERE request_id=?').get(r.id)
+      const mode=this.db.prepare('SELECT mode FROM discovery_requests WHERE request_id=?').get(r.id)?.mode
+      if(mode==='booking'&&r.serviceCode==='diagnostic'&&['evidence','complete'].includes(cmd.action)&&!this.db.prepare("SELECT 1 FROM diagnostic_journey WHERE request_id=? AND stage='report_released'").get(r.id))throw new RepositoryFailure('DENIED')
+      if(mode==='booking'&&cmd.action==='appointment'&&!this.db.prepare("SELECT 1 FROM service_slots WHERE request_id=? AND tenant=? AND provider=? AND id=? AND state='reserved' AND starts_at>?").get(r.id,context.tenantId,providerId,cmd.value,context.decidedAt))throw new RepositoryFailure('CONFLICT')
+      if(mode==='booking'&&cmd.action==='appointment'){
+        const eligibility=this.db.prepare("SELECT e.areas,e.modes,e.observed_at,d.location FROM discovery_requests d JOIN providers p ON p.tenant=d.target_tenant AND p.id=d.provider JOIN services s ON s.tenant=p.tenant AND s.provider=p.id AND s.id=? JOIN service_discovery_evidence e ON e.tenant=s.tenant AND e.provider=s.provider AND e.service=s.id WHERE d.request_id=? AND p.verification='verified' AND p.lifecycle='active' AND s.available=1 AND s.published=1").get(r.serviceCode,r.id)
+        let valid=false;try{const age=Date.parse(context.decidedAt)-Date.parse(String(eligibility?.observed_at));valid=!!eligibility&&age>=0&&age<=86400000&&(JSON.parse(String(eligibility.areas)) as string[]).includes(String(eligibility.location))&&(JSON.parse(String(eligibility.modes)) as string[]).includes('booking')}catch{valid=false}if(!valid)throw new RepositoryFailure('DENIED')
+      }
+      if(cmd.action==='appointment' && detail?.appointment)throw new RepositoryFailure('CONFLICT')
+      if(cmd.action==='evidence' && (!detail?.appointment||detail?.evidence))throw new RepositoryFailure('CONFLICT')
+      if(cmd.action==='complete' && (!detail?.appointment||!detail?.evidence))throw new RepositoryFailure('CONFLICT')
+      if(cmd.action==='complete')nextStatus='completed'
+      const eventMap={accept:'care_request_accepted',reject:'care_request_rejected',clarify:'care_request_clarification_requested',appointment:'appointment_confirmed',evidence:'fulfilment_evidence_recorded',complete:'care_request_completed',escalate:'care_request_escalated'} as const
+      const next={...r,status:nextStatus,version:r.version+1,updatedAt:context.decidedAt,completionCode:cmd.action==='complete'?'synthetic-complete':r.completionCode,followUpState:cmd.action==='complete'?'synthetic_follow_up_pending' as const:r.followUpState}
+      const event=eventMap[cmd.action]
+      await unit.commitTransition({next,expectedVersion:r.version,audit:{eventId:`${r.id}:${next.version}:${event}`,event,requestId:r.id,tenantId:r.tenantId,actorId:context.actorId,at:context.decidedAt,requestVersion:next.version}})
+      if(mode==='booking'&&cmd.action==='appointment'&&this.db.prepare("UPDATE service_slots SET state='confirmed' WHERE request_id=? AND state='reserved'").run(r.id).changes!==1)throw new RepositoryFailure('CONFLICT')
+      if(cmd.action==='appointment'||cmd.action==='evidence'){
+        this.db.prepare('INSERT OR IGNORE INTO inbox_details(request_id) VALUES(?)').run(r.id)
+        if(cmd.action==='appointment')this.db.prepare('UPDATE inbox_details SET appointment=? WHERE request_id=?').run(cmd.value,r.id)
+        else this.db.prepare('UPDATE inbox_details SET evidence=? WHERE request_id=?').run(cmd.value,r.id)
+      }
+      const changed=this.db.prepare("UPDATE inbox_actions SET state='applied',result_version=? WHERE tenant_id=? AND provider_id=? AND action_key=? AND fingerprint=? AND state='pending'").run(next.version,context.tenantId,providerId,cmd.key,fingerprint).changes
+      if(changed!==1)throw new RepositoryFailure('CONFLICT')
+      if(cmd.approvalId){
+        const changedProposal=this.db.prepare("UPDATE assistant_proposals SET state='applied',result_version=? WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND actor_id=? AND state='executing' AND revoked_at IS NULL AND expires_at>?").run(next.version,context.tenantId,providerId,cmd.approvalId,context.actorId,clock()).changes
+        if(changedProposal!==1)throw new RepositoryFailure('DENIED')
+        this.db.prepare("INSERT INTO assistant_events(tenant_id,provider_id,proposal_id,actor_id,event,occurred_at) VALUES(?,?,?,?,?,?)").run(context.tenantId,providerId,cmd.approvalId,context.actorId,'applied',context.decidedAt)
+      }
+      this.providerPermission(context,providerId)
+      return {state:'applied',version:next.version,error:null}
+    }) } catch(error) {
+      // A known rollback can be recorded as failed. If this update is itself unavailable,
+      // retain pending for manual reconciliation rather than repeat a possibly committed action.
+      const code=error instanceof RepositoryFailure?error.code:'UNAVAILABLE'
+      try { return await this.withinAuthorizedUnitOfWork(context,async unit=>{
+        await unit.authorize(context);this.providerPermission(context,providerId)
+        const request=await unit.getOwned(cmd.requestId)
+        if(!request||request.providerId!==providerId)throw new RepositoryFailure('DENIED')
+        this.db.prepare("UPDATE inbox_actions SET state='failed',error_code=? WHERE tenant_id=? AND provider_id=? AND action_key=? AND fingerprint=? AND state='pending'").run(code,context.tenantId,providerId,cmd.key,fingerprint)
+        const current=this.db.prepare('SELECT state,result_version,error_code FROM inbox_actions WHERE tenant_id=? AND provider_id=? AND action_key=? AND fingerprint=?').get(context.tenantId,providerId,cmd.key,fingerprint)
+        if(!current)throw new RepositoryFailure('UNAVAILABLE')
+        if(cmd.approvalId && current.state==='failed'){
+          const changed=this.db.prepare("UPDATE assistant_proposals SET state='failed' WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND actor_id=? AND state='executing'").run(context.tenantId,providerId,cmd.approvalId,context.actorId).changes
+          if(changed===1)this.assistantEvent(context,providerId,cmd.approvalId,'failed',String(current.error_code??'UNAVAILABLE'))
+        }
+        return {state:String(current.state),version:current.result_version===null?null:Number(current.result_version),error:current.error_code??null}
+      }) } catch { return {state:'pending',version:null,error:null} }
+    }
+  }
+  private assistantEvent(c:AuthorizedTransactionContext,provider:string,id:string,event:string,reason:string|null=null){
+    this.db.prepare('INSERT INTO assistant_events(tenant_id,provider_id,proposal_id,actor_id,event,occurred_at,reason) VALUES(?,?,?,?,?,?,?)').run(c.tenantId,provider,id,c.actorId,event,c.decidedAt,reason)
+  }
+  async assistantProposal(c:AuthorizedTransactionContext,provider:string,id:string,requestId:string,command:string,expiresAt:string){
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider)
+      const request=await unit.getOwned(requestId);if(!request||request.providerId!==provider)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(c,provider,requestId)
+      this.db.prepare('INSERT INTO assistant_proposals VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').run(c.tenantId,provider,id,c.actorId,c.requesterId,requestId,command,expiresAt,'proposed',null,null,null)
+      this.assistantEvent(c,provider,id,'proposed')
+      return {state:'proposed',requestVersion:request.version}
+    })
+  }
+  async assistantRead(c:AuthorizedTransactionContext,provider:string,id:string){
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider)
+      const p=this.db.prepare('SELECT * FROM assistant_proposals WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND actor_id=? AND requester_id=?').get(c.tenantId,provider,id,c.actorId,c.requesterId)
+      if(!p)throw new RepositoryFailure('NOT_FOUND')
+      const request=await unit.getOwned(String(p.request_id));if(!request||request.providerId!==provider)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(c,provider,String(p.request_id))
+      const history=this.db.prepare('SELECT event,actor_id,occurred_at,reason FROM assistant_events WHERE tenant_id=? AND provider_id=? AND proposal_id=? ORDER BY seq').all(c.tenantId,provider,id)
+      return {proposal:p,history}
+    })
+  }
+  async assistantList(c:AuthorizedTransactionContext,provider:string,requestId:string){
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider)
+      const request=await unit.getOwned(requestId);if(!request||request.providerId!==provider)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(c,provider,requestId)
+      return this.db.prepare('SELECT proposal_id,command,expires_at,state,result_version FROM assistant_proposals WHERE tenant_id=? AND provider_id=? AND requester_id=? AND request_id=? AND actor_id=? ORDER BY rowid DESC').all(c.tenantId,provider,c.requesterId,requestId,c.actorId)
+    })
+  }
+  async assistantDecision(c:AuthorizedTransactionContext,provider:string,id:string,decision:'approve'|'revoke'|'execute'){
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider)
+      const p=this.db.prepare('SELECT * FROM assistant_proposals WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND actor_id=? AND requester_id=?').get(c.tenantId,provider,id,c.actorId,c.requesterId)
+      if(!p)throw new RepositoryFailure('NOT_FOUND')
+      const request=await unit.getOwned(String(p.request_id));if(!request||request.providerId!==provider)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(c,provider,String(p.request_id))
+      if(decision==='revoke'){
+        if(!['proposed','approved','executing'].includes(String(p.state)))throw new RepositoryFailure('CONFLICT')
+        this.db.prepare("UPDATE assistant_proposals SET state='revoked',revoked_at=? WHERE tenant_id=? AND provider_id=? AND proposal_id=?").run(c.decidedAt,c.tenantId,provider,id)
+        this.assistantEvent(c,provider,id,'revoked');return {state:'revoked',proposal:p}
+      }
+      if(String(p.expires_at)<=c.decidedAt){
+        if(['proposed','approved'].includes(String(p.state))){this.db.prepare("UPDATE assistant_proposals SET state='expired' WHERE tenant_id=? AND provider_id=? AND proposal_id=?").run(c.tenantId,provider,id);this.assistantEvent(c,provider,id,'expired')}
+        return {state:'expired',proposal:p}
+      }
+      if(decision==='approve'){
+        if(p.state!=='proposed')throw new RepositoryFailure('CONFLICT')
+        this.db.prepare("UPDATE assistant_proposals SET state='approved',approved_at=? WHERE tenant_id=? AND provider_id=? AND proposal_id=?").run(c.decidedAt,c.tenantId,provider,id)
+        this.assistantEvent(c,provider,id,'approved');return {state:'approved',proposal:p}
+      }
+      if(p.state==='applied'||p.state==='failed'||p.state==='executing')return {state:String(p.state),proposal:p}
+      if(p.state!=='approved'||p.approved_at===null||p.revoked_at!==null)throw new RepositoryFailure('DENIED')
+      this.db.prepare("UPDATE assistant_proposals SET state='executing' WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND state='approved'").run(c.tenantId,provider,id)
+      this.assistantEvent(c,provider,id,'executing');return {state:'execute',proposal:p}
+    })
+  }
+  async assistantReconcile(c:AuthorizedTransactionContext,provider:string,id:string,reason:string){
+    return this.withinAuthorizedUnitOfWork(c,async unit=>{
+      await unit.authorize(c);this.providerPermission(c,provider)
+      const p=this.db.prepare('SELECT * FROM assistant_proposals WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND actor_id=? AND requester_id=?').get(c.tenantId,provider,id,c.actorId,c.requesterId)
+      if(!p||!['executing','revoked'].includes(String(p.state)))throw new RepositoryFailure('CONFLICT')
+      const request=await unit.getOwned(String(p.request_id));if(!request||request.providerId!==provider)throw new RepositoryFailure('NOT_FOUND')
+      this.requestGrant(c,provider,String(p.request_id))
+      const key=`proposal:${id}`,a=this.db.prepare('SELECT * FROM inbox_actions WHERE tenant_id=? AND provider_id=? AND action_key=? AND request_id=? AND actor_id=?').get(c.tenantId,provider,key,p.request_id,c.actorId)
+      const [action,expectedVersion,value]=JSON.parse(String(p.command)) as [string,number,string|null]
+      const fingerprint=JSON.stringify([p.request_id,action,expectedVersion,value,c.actorId,id])
+      if(a&&a.fingerprint!==fingerprint)throw new RepositoryFailure('CONFLICT')
+      if(a?.state==='applied'){
+        const events:Record<string,string>={accept:'care_request_accepted',reject:'care_request_rejected',clarify:'care_request_clarification_requested',appointment:'appointment_confirmed',evidence:'fulfilment_evidence_recorded',complete:'care_request_completed',escalate:'care_request_escalated'}
+        const event=events[action]
+        const audit=this.db.prepare('SELECT 1 AS ok FROM care_audit_events WHERE tenant_id=? AND request_id=? AND request_version=? AND actor_id=? AND event_type=? AND event_id=?').get(c.tenantId,p.request_id,a.result_version,c.actorId,event,`${p.request_id}:${a.result_version}:${event}`)
+        if(!event||!audit||Number(a.result_version)!==expectedVersion+1||request.version<Number(a.result_version))throw new RepositoryFailure('CONFLICT')
+        this.db.prepare("UPDATE assistant_proposals SET state='applied',result_version=? WHERE tenant_id=? AND provider_id=? AND proposal_id=?").run(a.result_version,c.tenantId,provider,id)
+        this.assistantEvent(c,provider,id,'reconciled_applied',reason);return {state:'applied',version:Number(a.result_version)}
+      }
+      if(a && !['pending','failed'].includes(String(a.state)))throw new RepositoryFailure('CONFLICT')
+      if(a?.state==='pending')this.db.prepare("UPDATE inbox_actions SET state='failed',error_code='MANUALLY_RECONCILED' WHERE tenant_id=? AND provider_id=? AND action_key=? AND state='pending'").run(c.tenantId,provider,key)
+      const state=p.state==='revoked'?'revoked':'failed'
+      this.db.prepare('UPDATE assistant_proposals SET state=? WHERE tenant_id=? AND provider_id=? AND proposal_id=?').run(state,c.tenantId,provider,id)
+      this.assistantEvent(c,provider,id,'reconciled_not_applied',reason);return {state,version:null}
+    })
+  }
+  async withinAuthorizedUnitOfWork<T>(context: AuthorizedTransactionContext, work: (unit: CareRequestUnitOfWork) => Promise<T>): Promise<T> {
+    if (this.faults.timeout) throw new RepositoryFailure('TIMEOUT')
+    let opened = false, authorised = false, mutationAttempted = false, committed = false, poisoned = false
+    const repository = this
+    const assertAuthorised = () => { if (!authorised) throw new RepositoryFailure('AUTHORIZATION_REQUIRED') }
+    const owned = (id: string) => repository.row(repository.db.prepare('SELECT * FROM care_requests WHERE id = ? AND tenant_id = ? AND requester_id = ?').get(id, context.tenantId, context.requesterId))
+    const audit = (event: AppendOnlyAuditEvent, request: CareRequest, previousState:string|null) => {
+      if (repository.faults.auditFailure) throw new RepositoryFailure('AUDIT_FAILED')
+      if (event.tenantId !== request.tenantId || event.requestId !== request.id || event.requestVersion !== request.version || event.actorId !== context.actorId) throw new RepositoryFailure('CONFLICT')
+      try { repository.db.prepare('INSERT INTO care_audit_events(event_id,event_type,request_id,tenant_id,actor_id,occurred_at,request_version) VALUES(?,?,?,?,?,?,?)').run(event.eventId,event.event,event.requestId,event.tenantId,event.actorId,event.at,event.requestVersion); appendCorrelatedAudit(repository.db,{lifecycleType:'care_request',correlationId:`care:${request.id}`,entityType:'care_request',entityId:request.id,tenantId:context.tenantId,actorId:context.actorId,actorRole:context.actorRole,action:event.event,previousState,newState:request.status,relatedEntities:{provider:request.providerId,service:request.serviceCode},sourceSystem:'health_os',evidenceReference:event.eventId}) } catch { throw new RepositoryFailure('CONFLICT') }
+    }
+    try {
+      this.db.exec('BEGIN IMMEDIATE'); opened = true
+      const unit: CareRequestUnitOfWork = {
+        async authorize(candidate) {
+          if (repository.faults.denyAuthorization || candidate.tenantId !== context.tenantId || candidate.actorId !== context.actorId || candidate.actorRole !== context.actorRole || candidate.requesterId !== context.requesterId || candidate.action !== context.action || candidate.decidedAt !== context.decidedAt || await repository.authorization.validate(context) !== true) throw new RepositoryFailure('DENIED')
+          authorised = true
+        },
+        async getOwned(id) { assertAuthorised(); return owned(id) },
+        async findIdempotency(record) {
+          assertAuthorised(); const item = repository.db.prepare('SELECT fingerprint, request_id FROM care_idempotency WHERE tenant_id = ? AND requester_id = ? AND idempotency_key = ?').get(context.tenantId, context.requesterId, record.key)
+          if (!item) return null
+          if (item.fingerprint !== record.fingerprint) throw new RepositoryFailure('IDEMPOTENCY_CONFLICT')
+          return owned(String(item.request_id))
+        },
+        async commitCreate(input) {
+          assertAuthorised(); mutationAttempted = true; const { request, idempotency } = input
+          if (request.tenantId !== context.tenantId || request.requesterId !== context.requesterId || idempotency.tenantId !== context.tenantId || idempotency.requesterId !== context.requesterId || idempotency.requestId !== request.id) throw new RepositoryFailure('DENIED')
+          const existing = repository.db.prepare('SELECT fingerprint, request_id FROM care_idempotency WHERE tenant_id = ? AND requester_id = ? AND idempotency_key = ?').get(idempotency.tenantId,idempotency.requesterId,idempotency.key)
+          if (existing) { if (existing.fingerprint !== idempotency.fingerprint) throw new RepositoryFailure('IDEMPOTENCY_CONFLICT'); const prior=owned(String(existing.request_id)); if (!prior) throw new RepositoryFailure('UNAVAILABLE'); if (prior.id!==request.id || prior.serviceCode!==request.serviceCode || prior.providerId!==request.providerId) throw new RepositoryFailure('IDEMPOTENCY_CONFLICT'); committed=true; return prior }
+          try { repository.db.prepare('INSERT INTO care_requests(id,tenant_id,requester_id,service_code,provider_id,status,version,created_at,updated_at,completion_code,follow_up_state) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(request.id,request.tenantId,request.requesterId,request.serviceCode,request.providerId,request.status,request.version,request.createdAt,request.updatedAt,request.completionCode,request.followUpState); repository.db.prepare('INSERT INTO care_idempotency(tenant_id,requester_id,idempotency_key,fingerprint,request_id) VALUES(?,?,?,?,?)').run(idempotency.tenantId,idempotency.requesterId,idempotency.key,idempotency.fingerprint,idempotency.requestId); audit(input.audit,request,null) } catch (error) { if (error instanceof RepositoryFailure) throw error; throw new RepositoryFailure('CONFLICT') }
+          committed = true; return request
+        },
+        async commitTransition(input) {
+          assertAuthorised(); mutationAttempted = true; const current = owned(input.next.id)
+          if (!current) throw new RepositoryFailure('NOT_FOUND')
+          // Registered Provider OS workspaces must use the inbox boundary. Older
+          // isolated Health OS fixtures without a registry retain their existing contract.
+          if ((context.action==='accept_care_request'||context.action==='complete_care_request') && repository.db.prepare("SELECT 1 AS found FROM sqlite_master WHERE type='table' AND name='providers'").get() && repository.db.prepare('SELECT 1 AS found FROM providers WHERE tenant=? AND id=?').get(current.tenantId,current.providerId)) throw new RepositoryFailure('DENIED')
+          if(input.audit.event==='care_request_cancelled'&&repository.db.prepare('SELECT 1 FROM pharmacy_orders WHERE request_id=?').get(current.id))throw new RepositoryFailure('DENIED')
+          if (current.version !== input.expectedVersion || input.next.version !== current.version + 1) throw new RepositoryFailure('CONFLICT')
+          const changed = repository.db.prepare('UPDATE care_requests SET status=?,version=?,updated_at=?,completion_code=?,follow_up_state=? WHERE id=? AND tenant_id=? AND requester_id=? AND version=?').run(input.next.status,input.next.version,input.next.updatedAt,input.next.completionCode,input.next.followUpState,input.next.id,context.tenantId,context.requesterId,input.expectedVersion).changes
+          if (changed !== 1) throw new RepositoryFailure('CONFLICT')
+          audit(input.audit,input.next,current.status)
+          if(['cancelled','rejected','escalated'].includes(input.next.status))repository.db.prepare("UPDATE service_slots SET state='available',request_id=NULL WHERE request_id=? AND state IN ('reserved','confirmed')").run(input.next.id)
+          committed = true; return input.next
+        },
+      }
+      const guarded = new Proxy(unit, { get(target, key) { const method = Reflect.get(target,key); if (typeof method !== 'function') return method; return async (...args: unknown[]) => { try { if (key !== 'authorize' && authorised && await repository.authorization.validate(context) !== true) throw new RepositoryFailure('DENIED'); return await method.apply(target,args) } catch (error) { poisoned=true; throw error } } } })
+      const result = await work(guarded)
+      if (poisoned) throw new RepositoryFailure('INCOMPLETE_TRANSACTION')
+      if (mutationAttempted && !committed) throw new RepositoryFailure('INCOMPLETE_TRANSACTION')
+      if (this.faults.crashBeforeCommit) throw new RepositoryFailure('UNAVAILABLE')
+      if (authorised && await this.authorization.validate(context) !== true) throw new RepositoryFailure('DENIED')
+      if (this.faults.commitFailure) throw new RepositoryFailure('UNAVAILABLE')
+      this.db.exec('COMMIT'); opened = false; committed = true
+      return result
+    } catch (error) {
+      if (opened) { try { this.db.exec('ROLLBACK') } catch { /* transaction already unwound */ } }
+      if (error instanceof RepositoryFailure) throw error
+      throw new RepositoryFailure('UNAVAILABLE')
+    }
+  }
+}

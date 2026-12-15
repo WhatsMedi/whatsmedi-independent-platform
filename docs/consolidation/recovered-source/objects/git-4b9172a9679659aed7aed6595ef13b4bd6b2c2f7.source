@@ -1,0 +1,51 @@
+# Batch 006 communication gateway verification
+
+**Verdict: PASS for the scoped synthetic gateway and demonstrated restart behavior.** Live provider integration and production use remain blocked.
+
+## Files created
+
+- `platform-core/communication/src/contracts.ts` — vendor-neutral typed events, trusted connection, provider, policy, role router, acknowledgements, delivery and metering ports.
+- `platform-core/communication/src/gateway.ts` — authenticated routing, policy enforcement, deduplication, pause/handover, Health OS conversation and outbound handling.
+- `platform-core/communication/src/sqlite-store.ts` — local synthetic inbox, outbox and conversation correlation/pause state.
+- `platform-core/communication/src/mock-wapilot.ts` — synthetic capability-token authenticator and mock acknowledgements; no actual vendor protocol.
+- `testing/synthetic-e2e/gateway-fixture.mjs` and `testing/synthetic-e2e/communication-journey.mjs` — isolated composition root and demonstration.
+- `testing/integration/communication-gateway.test.mjs` and `testing/integration/communication-gateway-worker.mjs` — security, failure and separate-process restart checks.
+- `documentation/BATCH_006_VERIFICATION.md` — this report.
+
+Existing Health OS, MedCareGPT, SQLite and test modules were reused without modification. The gateway calls the existing MedCareGPT interface; provider acceptance/completion use the existing separately authorized Health OS bridge. No original WACRM source was copied.
+
+## Preserved source review
+
+The current bytes of `C:/Users/pc/WhatsMedi/wacrm/src/lib/whatsapp/webhook-signature.ts`, `src/app/api/whatsapp/webhook/route.ts`, `src/lib/whatsapp/send-message.ts`, and `src/lib/integrations/whatsmedi.ts` matched the protected WACRM snapshot under `../whatsmedi-preservation-20261025/source-snapshot-20261025-verified/files/WhatsMedi/wacrm`. WACRM's MIT notice is retained in `documentation/third-party-notices/WACRM-LICENSE.txt`. The webhook route imports Next.js, Supabase, Meta and WACRM routing/encryption services; the send path also imports Supabase and application-specific identity/encryption. The signature and integration helpers use cryptographic primitives, but their formats and vendor applicability were not verified for WaPilot. Sensitivity and full transitive dependencies have not been cleared for reuse, so these files were not copied or imported. Gateway runtime uses only local platform code and Node built-ins.
+
+## Design and boundaries
+
+The mock issues unforgeable in-process test capability objects, mapped by a trusted fixture to a synthetic tenant, connection, actor and role. This is a test harness, not a webhook signature. Only after the adapter authenticates an event does the gateway inspect metadata, enforce the synthetic consent and messaging-window policy and route it. A separate trusted role router handles Provider, MediMitra and Developer fixtures. Only Seeker events enter MedCareGPT; confirmation is a distinct interaction. AI has no direct repository or outbound adapter capability. The Health OS verifies identity/consent again and commits the request with audit. A status reply is generated from the existing verified Health OS state, not model speculation.
+
+SQLite stores synthetic inbox fingerprints and outcomes, outbox acknowledgements, conversation correlation, opt-outs and pause state. A committed duplicate is not re-executed, including after a separate Node process opens the database. A processing record left by interruption returns `uncertain` and is not replayed. The outbox marks `sending` before invoking the provider; unknown acknowledgement failures become dead letters rather than blind retries. Only an explicitly reported synthetic pre-acceptance failure is retryable, with bounded attempts and policy rechecks. Delivery callbacks are authenticated, scoped to connection and conversation, and deduplicated; a delivered status cannot regress. Emergency or unsafe model outcomes create an explicit synthetic handover result and pause automation; only a trusted synthetic human-operator capability resumes it. Opt-out remains effective after reopening the database. Metering records only event type and unit count in the fixture, without message contents; these units are not real vendor pricing.
+
+## Results
+
+Commands run from the platform root, all exit 0:
+
+| Command | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm run build` | PASS |
+| `npm test` | PASS: 226 tests, 0 failures, 0 skipped |
+| `npm run demo` | PASS: existing Health OS demo |
+| `node --test --test-isolation=none testing/integration/communication-gateway.test.mjs` | PASS: 8 tests |
+| `node testing/synthetic-e2e/communication-journey.mjs` | PASS |
+
+The full suite and focused gateway test used local child-process permission for existing crash/restart tests and the new restart worker. Gateway tests cover forged tokens, tenant mismatch, unsupported interactions, missing consent, window closure, deduplication, retry and callback replay, injection, emergency handover, authorized resume, opt-out, role routing, interrupted processing, ambiguous delivery, and independent process restart. The demo sent synthetic `Hi`, a diagnostic enquiry, a separately confirmed request, and a status request; a separately authorized synthetic provider accepted and completed it. Its final reply was `Service completed. Follow-up: synthetic_follow_up_pending.` The durable care database had one request, one idempotency record and three audit events; the gateway had four inbox and four outbox records. Temporary test databases were created under uniquely named test-owned directories and removed by their fixtures.
+
+## Limitations and requirements before live WaPilot
+
+- Actual WaPilot webhook authentication, event schemas, endpoints, identity mapping, capabilities, delivery semantics, idempotency guarantees, failure behavior and rate limits are unverified. The mock makes no assertion about any of them. Obtain authoritative vendor specifications and separate approval before connectivity.
+- Synthetic connection identity and operator authority must be replaced with real verified identity binding, scoped authorization and revocation. Consent, opt-out, windows, templates, jurisdictional policy and tenant isolation require production-grade policy enforcement.
+- The Batch 005 classifier is keyword-based and not a clinical safety system. Handover is a persisted pause and synthetic outcome; there is no staffed queue, routing, paging or human identity system.
+- Message contents and fingerprints are stored in plaintext in the synthetic test database; encryption, minimization, retention, audit protection, access controls and logging review are required for real information. SQLite predicates do not provide production RLS.
+- MedCareGPT proposals remain in process memory. A restart between proposal and confirmation cannot resume that proposal; confirmation fails closed. Interrupted inbound actions and ambiguous sends are held for reconciliation, but a reconciliation operator/workflow is not implemented. The gateway and Health OS do not share one atomic transaction. No exactly-once delivery or crash-safe end-to-end recovery is claimed.
+- SQLite and process-restart checks do not prove physical power-loss guarantees. Production cost tracking, retries, monitoring and vendor operational controls remain unimplemented.
+
+Phase 0B preservation exceptions remain separately tracked in `../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md`; they were not re-audited or changed.

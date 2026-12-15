@@ -1,0 +1,68 @@
+# Batch 003 — independent synthetic Health OS verification
+
+**Verdict: PASS for the approved synthetic, nonproduction scope.** This is not a production readiness, clinical safety, privacy, regulatory, deployment, or migration approval.
+
+## Scope and implementation
+
+The service is implemented in `healthcare/health-os/src/care-request.ts`. It owns the Batch 003 canonical synthetic care-request contract and does not duplicate the Batch 001 identity contract: `requesterId` is the existing canonical `PersonId` type.
+
+The engine requires a trusted-authentication port and a transaction repository port. Each create, accept, complete, and cancel operation independently checks:
+
+- authenticated tenant-bound principal and role;
+- exact active membership and action-specific consent;
+- exact tenant and record envelope from the repository;
+- requester identity for creation/cancellation and assigned-provider identity for acceptance/completion;
+- immutable permitted lifecycle transition and optimistic version;
+- required, acknowledged audit event within the repository transaction.
+
+The only allowed lifecycle is `requested → accepted → completed`, or `requested → cancelled`. A completed synthetic request returns a synthetic completion code and `synthetic_follow_up_pending`; it contains no patient information or clinical instruction.
+
+## Provenance and independence
+
+`healthcare/health-os/src/care-request.ts` is new Batch 003 code, recorded in `healthcare/health-os/PROVENANCE.md`. It imports only the Batch 001 `PersonId` type. The existing Batch 001 provenance record establishes the preservation, source revision, hashes, dependency review, and retained WACRM MIT notice for that contract. Batch 002 authorization principles are applied through independent ports; Batch 003 has no WACRM, WaPilot, Meta, OpenAI, database, or network import/runtime dependency.
+
+The isolated test repository is in-memory and transactional only for the test process. The demonstration uses Node built-ins and local source only.
+
+## Files introduced or changed in Batch 003
+
+- `healthcare/health-os/src/care-request.ts`
+- `healthcare/health-os/PROVENANCE.md`
+- `testing/unit/health-os/care-request.test.mjs`
+- `testing/synthetic-e2e/health-os-journey.mjs`
+- `package.json` (local demonstration command)
+- `package-lock.json` (lockfile generated after explicit package-install approval)
+- `documentation/BATCH_003_VERIFICATION.md`
+
+## Verification evidence
+
+Commands run from the platform root:
+
+```powershell
+npm run typecheck
+npm run build
+npm test
+npm run demo:health-os
+```
+
+All commands passed. The full Node suite reported **189 passed, 0 failed**. The pinned local compiler is `typescript@6.0.3`. The build emits the Health OS module to `build/healthcare/health-os/src/`.
+
+The synthetic end-to-end result was:
+
+```text
+Seeker → Authorized Request → Health OS → Provider Confirmation → Completed Outcome → Audit Record
+requested → accepted → completed
+outcome: synthetic-outcome-verified
+follow-up: synthetic_follow_up_pending
+audit: care_request_created, care_request_accepted, care_request_completed
+```
+
+Batch 003 regression coverage includes unauthenticated access, missing and revoked consent, identity spoofing, cross-tenant attempts, unassigned-provider action, repository wrong-owner envelopes, idempotent retries, request-ID collision, duplicate provider delivery, invalid transition, audit failure with transaction rollback, simulated compare-and-set conflict, cancellation, and the valid completion journey.
+
+## Remaining blockers and limits
+
+- The in-memory transaction fixture cannot prove database transaction isolation, durable audit storage, revocation ordering, or production repository enforcement. A real repository must implement the transaction contract atomically.
+- Authentication, consent, provider registry, record ownership, audit retention, ID issuance, clinical safety controls, privacy controls, legal/regulatory review, threat modeling, monitoring, recovery, and deployment are not production-ready.
+- Phase 0B remains separately **BLOCKED**. See `../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md`; Batch 003 neither consumes nor resolves those preservation exceptions.
+- No production systems, WACRM source/runtime, website, database, Meta, WaPilot, or OpenAI service was connected or changed.
+
+No Batch 004 work has been started.

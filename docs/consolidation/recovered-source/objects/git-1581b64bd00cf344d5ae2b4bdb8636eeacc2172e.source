@@ -1,0 +1,33 @@
+# Batch 008B — synthetic Provider Assistant verification
+
+**Verdict: PASS for the scoped nonproduction assistant and demonstration; production readiness is not established.** No live providers, patients, messaging services, models or production systems were used.
+
+## Implementation and reuse
+
+- `healthcare/medcaregpt/src/provider/provider-assistant.ts`: deterministic mock administrative model, provider request explanation, provider-owned catalogue lookup, inert proposals, authenticated human approval, revocation, execution and explicit reconciliation.
+- `data/repositories/src/sqlite-care-request-repository.ts`: durable proposal and assistant-event tables, transaction-scoped proposal operations, approval checks during inbox claim and commit, and reconciliation under the same SQLite write lock. Existing Health OS `care_requests` remains the authoritative request state.
+- `provider-os/inbox/src/action-inbox.ts`: approval-aware inbox dispatch; all existing human inbox actions remain available.
+- `testing/integration/provider-assistant.test.mjs`, `provider-assistant-worker.mjs`: synthetic approval, denial, restart and recovery tests.
+- `testing/synthetic-e2e/provider-assistant-journey.mjs`: seeker-to-provider demonstration with a mock assistant suggestion and human approvals.
+
+The implementation uses the existing Provider Registry and catalogue, inbox, Health OS transaction and audit repository, and MedCareGPT bridge. The model is a small deterministic test double: it recognizes only two administrative suggestions, never generates evidence or completion, and cannot execute tools. Appointment and evidence details in the demo are explicitly supplied synthetic values. Model outputs are treated as untrusted and still require an authenticated human approval. No WACRM or preservation archive code was copied or modified.
+
+## State and security
+
+Proposals, expiry, approval, revocation, execution state and assistant event history persist in the shared disposable SQLite database. A trusted synthetic human session, current provider/staff membership, tenant scope and injected authorization are required for proposal writes, approvals and execution. The same actor who approved must execute. Approval state, command, actor, expiry and revocation are checked in the inbox claim and again in the transaction that changes the canonical care request. Duplicate executions do not repeat actions. Approval expiry or revocation prevents execution.
+
+An interrupted executing action remains pending; it is not automatically repeated. The authenticated human can reconcile the exact proposal and inbox claim with a recorded reason under the SQLite write lock. A pending claim is marked not applied, never completed. If an applied claim is present, reconciliation verifies its fingerprint, actor, version and matching canonical audit event before reporting it applied. There is no general production operator interface or external-provider reconciliation guarantee.
+
+The registered Provider OS workspace uses the shared database guard introduced in 008A to deny direct Health OS acceptance and completion. The demonstration explicitly tries and verifies this denial. Legacy standalone repositories without a registry retain their previous direct behavior and must not be used to bypass the integrated boundary.
+
+## Verification
+
+- `npm run typecheck`: PASS.
+- `npm run build`: PASS.
+- `npm test`: PASS, 240 tests, 0 failures or skips; local child-process permission used for restart and concurrency tests.
+- `node testing/synthetic-e2e/provider-assistant-journey.mjs`: PASS. Provider registration and synthetic verification, published diagnostic service, seeker request, denied direct provider transition, assigned inbox, four explicitly approved actions, and verified completion with five canonical audit events.
+- Tests cover pre-approval denial, durable proposal and approval recovery in an independent process, duplicate execution, wrong tenant/actor, synthetic human capability, revoked staff and authorization, approval revocation and expiry, malicious model output, pending interruption and manual reconciliation, and refusal to complete without appointment and evidence.
+
+## Limitations
+
+Synthetic identity, human-session evidence and consent are test fixtures, not production authentication or transaction-serialized authorization. SQLite predicates do not provide production RLS; proposal content, fingerprints and event reasons are plaintext. There is no real clinical safety system, provider credential approval by AI, remote model, external messaging, reconciliation UI, background worker, retention policy or production monitoring. A pending operation requires an authorized human to reconcile; it is never silently retried. Process restart tests do not prove physical power-loss behavior. Provider OS and care tables must share the same disposable SQLite database for these guarantees.

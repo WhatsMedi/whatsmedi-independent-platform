@@ -1,0 +1,44 @@
+# Batch 004 verification — durable Health OS repository and audit contracts
+
+**Verdict: PASS for vendor-neutral contract design and synthetic fault semantics; BLOCKED for actual persistence durability.** No production storage was implemented or connected.
+
+## Files
+
+- `data/repositories/src/health-os-durable-contract.ts` — authoritative repository, unit-of-work, idempotency, audit, error, authorization and recovery contracts.
+- `data/repositories/src/synthetic-durable-care-repository.ts` — nonproduction in-memory fault-injection fixture.
+- `testing/contract/health-os-durable-repository.test.mjs` — six contract tests.
+- `documentation/BATCH_004_DURABLE_REPOSITORY_CONTRACTS.md` — semantics and production proof requirements.
+- `documentation/BATCH_004_VERIFICATION.md` — this evidence.
+
+Batch 004 reuses the existing Batch 003 `CareRequest` and `CareEvent` definitions rather than defining healthcare entities again. It is newly authored source; no WACRM source, migration, database, audit, vendor, credential, or archive content was copied or changed. Existing Batch 001 provenance and the Batch 002 authorization transaction boundary informed the contracts only.
+
+## Contract guarantees required of a real implementation
+
+The contracts require a single authorized unit of work, authorization before protected reads, storage-enforced tenant/requester scope, exact idempotency fingerprint matching, optimistic version checks, and append-only audit events with unique IDs. Care mutation and audit append are combined in `commitCreate` or `commitTransition`; neither offers a mutation-only success route. Mutation success may occur only after the underlying implementation durably commits all staged request, idempotency, and audit changes. A failure, timeout, revocation, audit error, conflict, or simulated pre-commit crash must expose no staged mutation.
+
+Revocation must be ordered with the final authorization decision and protected mutation by a real implementation. The action/AI layer receives only `CareRequestRepository`; the internal `AuditEventRepository` is not an action-facing capability.
+
+## Verification
+
+The project `.npmrc` was found at the platform root and applied: `audit=false`, `ignore-scripts=true`, and `save-exact=true` were confirmed from npm configuration. The pinned local dependency remains `typescript@6.0.3` and lockfile is retained.
+
+Commands run:
+
+```powershell
+npm run typecheck
+npm run build
+npm test
+npm run demo:health-os
+```
+
+Results: typecheck **PASS**; build **PASS**; full regression suite **195 passed, 0 failed**; Batch 003 synthetic journey **PASS**.
+
+The new contract fixture verifies: authorization before protected record access, wrong-tenant record hiding, atomic request/idempotency/audit commit, safe idempotent retry and changed-fingerprint conflict, optimistic concurrency conflict with no duplicate audit, audit failure rollback, timeout rollback, revoked authorization rollback, simulated pre-commit crash rollback, and deterministic restart from the committed in-memory snapshot.
+
+## Remaining gaps
+
+The fixture proves interface semantics only. It does **not** prove on-disk durability, database transaction isolation, forced-process-crash safety, durable append-only storage, authorization/revocation serialization, backup/restore, retention, monitoring, or storage-level access controls. These remain blocked pending a separately approved disposable-storage implementation and verification plan. Phase 0B recovery risks remain separately blocked and unchanged.
+
+## Stop point
+
+No persistent storage, Supabase, WACRM, Meta, WaPilot, production API, clinical record, or MedCareGPT integration was started. The next smallest step is an approved disposable, local database adapter that implements these contracts and is tested for actual transaction/forced-restart behavior.

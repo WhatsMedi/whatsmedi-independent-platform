@@ -1,0 +1,32 @@
+# Batch 004C — SQLite reliability verification
+
+**Verdict: BLOCKED for the complete requested acceptance criteria.** The targeted fixes and synthetic tests below pass; an actual SQLite `COMMIT` failure and simultaneous competing version updates have not been verified. This is nonproduction code.
+
+## Changed files
+
+- `data/repositories/src/sqlite-care-request-repository.ts`: requires a composition-root synthetic authorization capability (default deny), checks it at authorization, before protected operations and before commit; exact idempotency replay returns the stored record and mismatched request fields conflict; transaction operations poison the unit on errors even if caught; adds pre-commit failure injection.
+- `testing/integration/synthetic-authorization.mjs`: invented identity, membership, consent, action, expiry and revocation evidence for tests.
+- `testing/integration/health-os-sqlite-repository.test.mjs`: adds replay, changed payload, caught audit error, revoked evidence, duplicate audit, pre-commit fault, cross-tenant write denial, independent competing connection and externally killed worker tests.
+- `testing/integration/health-os-sqlite-worker.mjs`: adds barriers before and after commit and a separate-process inspection mode.
+- `documentation/BATCH_004C_VERIFICATION.md`: this report.
+
+## Verification
+
+`npm run typecheck`, `npm run build`, `npm test`, and `npm run demo` each exited 0. The complete regression suite passed **206/206**. Separately, the SQLite integration suite passed **11/11**, and the existing Batch 004 synthetic contract suite passed **6/6**. The full suite was rerun after the last test change and again passed 206/206. The demo still uses the Batch 003 in-memory repository.
+
+The tests use unique batch-owned disposable SQLite files. The harness cleans its own test directories. WAL, synchronous FULL, foreign keys and integrity checks were verified by the existing disk test. Data values are synthetic.
+
+## Defects and evidence
+
+- Caller-controlled authorization flag alone: the repository now requires a trusted injected capability; the synthetic fixture verifies identity, membership, consent, tenant, role/action, expiry and revocation. It is checked at authorization, on protected operations and immediately before commit. Tests revoke before authorization and before commit. This does not establish authoritative revocation ordering across processes or production authentication.
+- Idempotent create replay: the test calls `commitCreate` twice, observes the original result and one request/audit, and rejects a changed provider with the same key.
+- Caught errors: all unit operations are guarded; a caught audit error poisons the transaction and the test verifies rollback of the state update and audit count.
+- Audit duplicate: the test attempts a transition using an existing audit ID and verifies the transition rolls back.
+- Tenant boundary: parameterized lookup and update predicates include tenant and requester; the fixture denies a cross-tenant write and a wrong-tenant read before data is returned. SQLite predicates are not database RLS.
+- Crash recovery: the parent externally terminates its own worker after a staged adapter write and separately after a confirmed commit. A fresh third process reopens each database, verifies 0/0/0 or 1/1/1 request/idempotency/audit counts respectively, and reports `integrity_check=ok`.
+- Concurrency: one independent connection holds a write transaction and another receives a failure rather than committing. A separate sequential stale-version test rejects the stale transition. The suite does not yet race two competing versioned updates and verify one winner.
+- Commit failure: an injected failure immediately before `COMMIT` rejects the operation and rolls back. It does not inject a failure from the actual SQLite `COMMIT` call or test uncertain commit reconciliation.
+
+## Remaining limitations
+
+The injected authorization capability is a synthetic fixture, not a production identity/consent authority. No database-enforced append-only audit protection, production access controls, storage RLS, retention, backup, recovery, or production deployment has been validated. External process termination does not prove physical power-loss durability. The separate Phase 0B preservation exceptions remain tracked in `../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md`.

@@ -1,0 +1,43 @@
+# Batch 004B verification — 2026-10-25
+
+**Verdict: BLOCKED.** The existing tests pass and demonstrate local SQLite persistence in the tested cases, but they do not establish all requested authorization, rollback, concurrency and forced-termination guarantees. The adapter is synthetic and must not be used for protected or production data.
+
+## Files inspected
+
+The interrupted Batch 004B work consists of `data/repositories/src/sqlite-care-request-repository.ts`, `data/repositories/src/node-sqlite.d.ts`, `testing/integration/health-os-sqlite-repository.test.mjs`, `testing/integration/health-os-sqlite-worker.mjs`, and `package.json`. This verification adds only this report. `package.json` retains the pinned TypeScript version and adds a local demo alias. No dependency was installed in this verification.
+
+Batch 001 contract hashes match `migration/provenance/BATCH_001_PROVENANCE.md`. Batch 002 security modules, Batch 003 care-request source and Batch 004 contracts remain present; all existing regression tests pass. The platform is untracked in the parent Git worktree, so Git cannot establish a baseline diff for all earlier source; presence and tests are not a byte-for-byte proof that every earlier file is unchanged.
+
+## Commands and exit codes
+
+Commands were run separately from the platform root with local process permission for the test runner. Each exited **0**:
+
+| Command | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm run build` | PASS |
+| `npm test` | PASS: 200 tests, 0 failures |
+| `npm run demo` | PASS: requested → accepted → completed; synthetic outcome and three audit events |
+| `node --test --test-isolation=none testing/integration/health-os-sqlite-repository.test.mjs` | PASS: 5 tests, 0 failures |
+
+The test harness creates a unique directory under `testing/.batch004b-tmp` and removes its own directory after the tests. No test database remained under that directory after verification.
+
+## Verified observations
+
+- SQLite reported WAL mode, `synchronous=FULL` (2), and foreign keys enabled. Care request, idempotency and audit counts survived close/reopen, and `integrity_check` returned `ok`.
+- The audit failure injection caused the create transaction to reject and left all three table counts at zero. A successful create persisted all three.
+- A wrong-tenant read returned no record; a read before the fixture's authorization call was rejected. An injected authorization-denial flag rejected access.
+- A changed idempotency fingerprint and a stale expected version were rejected. The tests did not run simultaneous writers or independently exercise duplicate audit-event insertion.
+- A separate Node process called `process.exit(41)` with an open, uncommitted raw SQLite transaction; reopening found zero records and integrity `ok`. A second process completed an adapter commit, closed the connection and exited normally; reopening found one request, one idempotency record and one audit event. These are process-exit tests, not externally forced termination before and after commit.
+- The pre-commit fault flag caused a rejected operation and a rollback. This is injected failure, not a power-loss or forced-kill test.
+
+## Blocking discrepancies
+
+1. `authorize()` compares the caller-provided context to itself and checks a synthetic flag; it does not independently authenticate or query authoritative membership, consent, expiry or revocation. Revocation ordering at the transaction boundary is unproved.
+2. `commitCreate` sets `mutationAttempted` before an idempotent replay, then returns the existing request without setting `committed`; the unit subsequently raises `INCOMPLETE_TRANSACTION`. The passing test uses `findIdempotency`, not a replay of `commitCreate`.
+3. A caller can catch an error inside the callback. The adapter does not mark the unit irreversibly failed after a partial mutation or audit error; later successful work could permit a commit. Atomic rollback on every failure is therefore not established.
+4. The existing worker exits itself before commit and closes normally after commit. It does not test an external forced kill after an explicit commit acknowledgement, and the raw pre-commit insert does not exercise the adapter's complete request/idempotency/audit transaction.
+5. Cross-tenant writes, actual simultaneous updates, duplicate audit IDs, failed `COMMIT`, and acknowledgement timing are not independently verified by the existing tests.
+6. SQLite predicates are application-level and provide no production database row-level security. The audit table has no database-enforced append-only protection. WAL/FULL cannot prove behavior under power loss or hardware/filesystem failure. The Batch 003 demo uses its in-memory adapter, not this SQLite adapter.
+
+Phase 0B source-preservation exceptions remain separately tracked in `../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md`.
