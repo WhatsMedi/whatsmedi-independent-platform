@@ -1,0 +1,27 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {createHmac} from 'node:crypto'
+import {SignedWaPilotAdapter} from '../../build/platform-core/communication/src/wapilot-signed-adapter.js'
+
+const secret='synthetic-webhook-secret',timestamp='2026-10-27T00:00:00.000Z',body='{"synthetic":true}'
+const event={eventId:'vendor-1',conversationId:'conversation-1',interaction:'text',text:'clinic appointment',senderId:'external-seeker-1'}
+const signed=(overrides={})=>{const payload={timestamp,body,event,...overrides};return {...payload,signature:createHmac('sha256',secret).update(`${payload.timestamp}.${payload.body}`).digest('hex')}}
+test('signed WaPilot adapter verifies HMAC and resolves sender only server-side',async()=>{
+ let resolved=0
+ const adapter=new SignedWaPilotAdapter(secret,async sender=>{resolved++;return sender==='external-seeker-1'?{connectionId:'whatsapp:connection-1',tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',humanOperator:false,transport:'server-bound'}:null},()=>Date.parse(timestamp))
+ const authenticated=await adapter.authenticate(signed())
+ assert.equal(authenticated?.connection.actorId,'seeker-1');assert.equal(authenticated?.connection.tenantId,'tenant-1');assert.equal(resolved,1)
+})
+test('forged, stale, and unknown-sender webhooks cannot become authenticated events',async()=>{
+ let resolved=0
+ const adapter=new SignedWaPilotAdapter(secret,async()=>{resolved++;return null},()=>Date.parse(timestamp))
+ assert.equal(await adapter.authenticate({...signed(),signature:'00'.repeat(32)}),null)
+ assert.equal(await adapter.authenticate(signed({timestamp:'2000-01-01T00:00:00.000Z'})),null)
+ assert.equal(resolved,0)
+ assert.equal(await adapter.authenticate(signed()),null);assert.equal(resolved,1)
+})
+test('disabled adapter and outbound transport fail closed',async()=>{
+ const adapter=new SignedWaPilotAdapter(undefined,async()=>{throw Error('must not resolve')},()=>Date.parse(timestamp))
+ assert.equal(await adapter.authenticate(signed()),null)
+ await assert.rejects(adapter.send({id:'outbound-1',tenantId:'tenant-1',connectionId:'connection-1',conversationId:'conversation-1',correlationId:'event-1',text:'synthetic'}),/disabled/)
+})

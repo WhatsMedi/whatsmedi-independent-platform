@@ -1,0 +1,39 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "e4f84d6beed973fd342f755520189533dfeaef9f",
+  "totalChangedPaths": 60,
+  "range": [
+    56,
+    60
+  ],
+  "records": [
+    {
+      "path": "testing/integration/provider-approval-projection.test.mjs",
+      "blob": "35b46505df309369e03646f4fcf5abcb94283ccf",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-35b46505df309369e03646f4fcf5abcb94283ccf.source",
+      "status": "RECOVERED",
+      "length": 14386
+    },
+    {
+      "path": "testing/integration/provider-assistant.test.mjs",
+      "blob": "a677bc469969bcd3d76661dbb8fc6806f6c36246",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a677bc469969bcd3d76661dbb8fc6806f6c36246.source",
+      "status": "RECOVERED",
+      "length": 11913
+    },
+    {
+      "path": "testing/integration/wapilot-transport-adapter.test.mjs",
+      "blob": "99a19b17fe4ac496eaaba2b75a8c3d871d3dc4c1",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-99a19b17fe4ac496eaaba2b75a8c3d871d3dc4c1.source",
+      "status": "RECOVERED",
+      "length": 2204
+    },
+    {
+      "path": "testing/integration/whatsmedi-complete-healthcare-lifecycle.test.mjs",
+      "blob": "48cfb5679bd423c4209a5181792e02b1cf537720",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-48cfb5679bd423c4209a5181792e02b1cf537720.source",
+      "status": "RECOVERED",
+      "length": 30250
+    }
+  ]
+}

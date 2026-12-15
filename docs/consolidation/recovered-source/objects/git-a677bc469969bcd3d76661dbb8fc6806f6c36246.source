@@ -1,0 +1,118 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync,rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { ProviderRegistry } from '../../build/provider-os/registry/src/registry.js'
+import { ProviderActionInbox } from '../../build/provider-os/inbox/src/action-inbox.js'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { HealthOsBridge } from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+import { ProviderAssistant } from '../../build/healthcare/medcaregpt/src/provider/provider-assistant.js'
+async function fixture(){
+ const dir=mkdtempSync(join(tmpdir(),'wm-assistant-008b-')),path=join(dir,'synthetic.sqlite'),state={now:'2026-10-25T12:00:00.000Z',active:true},clock=()=>state.now
+ const tokens=new Map([['owner',{tenantId:'t',actorId:'owner',role:'owner'}],['reviewer',{tenantId:'t',actorId:'reviewer',role:'reviewer'}],['staff',{tenantId:'t',actorId:'staff',role:'staff'}],['bot',{tenantId:'t',actorId:'staff',role:'staff'}],['other',{tenantId:'other',actorId:'owner',role:'owner'}]])
+ const registry=new ProviderRegistry(path,{authenticate:t=>tokens.get(t)??null})
+ registry.register('owner','provider','organisation','diagnostic','Synthetic');registry.review('reviewer','provider','verified');registry.setStaff('owner','provider','staff',true)
+ registry.putService('owner','provider',{id:'diagnostic',category:'diagnostic',description:'Synthetic test',price:10,quotation:null,available:true,hours:'Mon 9-17',area:'Synthetic'});registry.publish('owner','provider','diagnostic')
+ const auth={validate:async c=>state.active&&c.tenantId==='t'&&(c.action==='create_care_request'?c.actorId==='seeker'&&c.requesterId==='seeker':c.action.startsWith('provider_inbox_')&&['owner','staff'].includes(c.actorId)&&['seeker','*'].includes(c.requesterId))}
+ const sessions={authenticate:t=>{const p=tokens.get(t);return p?{tenantId:p.tenantId,actorId:p.actorId,authenticatedUntil:'2026-10-26T00:00:00.000Z',humanOperator:t!=='bot'}:null}}
+ let repo, inbox, assistant
+ function open(){repo=new SqliteCareRequestRepository(path,auth);inbox=new ProviderActionInbox(repo,sessions,clock);assistant=new ProviderAssistant(repo,inbox,sessions,(token,provider)=>registry.catalogue(token,provider),clock)}
+ open();const health=new HealthOsBridge(repo,clock),seeker={tenantId:'t',actorId:'seeker',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'}
+ assert.equal((await health.create(seeker,'seeker','r1','create-r1','diagnostic','provider')).ok,true)
+ const propose=(id,action,value=null,expires='2026-10-25T12:30:00.000Z',token='staff')=>assistant.propose(token,'provider','seeker','r1',id,{action,value},expires)
+ const approve=(id,token='staff')=>assistant.approve(token,'provider','seeker',id)
+ const execute=(id,token='staff')=>assistant.execute(token,'provider','seeker',id)
+ return {path,state,registry,sessions,clock,propose,approve,execute,get assistant(){return assistant},get inbox(){return inbox},get repo(){return repo},reopen(){repo.close();open()},close(){repo.close();registry.close();rmSync(dir,{recursive:true,force:true})}}
+}
+test('proposal remains inert until human approval and survives restart with idempotent execution',async()=>{const f=await fixture();try{
+ const description=await f.assistant.explain('staff','provider','seeker','r1');assert.equal(description.catalogue[0].id,'diagnostic')
+ assert.equal((await f.assistant.suggest('staff','provider','seeker','r1','p1','accept','2026-10-25T12:30:00.000Z')).state,'proposed')
+ await assert.rejects(()=>f.execute('p1'));assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ f.reopen();assert.equal((await f.assistant.read('staff','provider','seeker','p1')).proposal.state,'proposed')
+ await f.approve('p1');f.reopen();assert.equal((await f.execute('p1')).state,'applied');assert.equal((await f.execute('p1')).state,'applied')
+ const read=await f.assistant.read('staff','provider','seeker','p1');assert.deepEqual(read.history.map(x=>x.event),['proposed','approved','executing','applied'])
+ assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.version,2)
+ }finally{f.close()}})
+test('wrong tenant, other actor, revocation, expiry, staff removal and malformed proposals deny',async()=>{const f=await fixture();try{
+ await f.propose('p1','accept');await assert.rejects(()=>f.approve('p1','bot'));await assert.rejects(()=>f.approve('p1','other'));await assert.rejects(()=>f.approve('p1','owner'))
+ await f.approve('p1');await f.assistant.revoke('staff','provider','seeker','p1');await assert.rejects(()=>f.execute('p1'))
+ await f.propose('p2','accept',null,'2026-10-25T12:05:00.000Z');f.state.now='2026-10-25T12:06:00.000Z';assert.equal((await f.approve('p2')).state,'expired')
+ await assert.rejects(()=>f.propose('bad','diagnose'))
+ await f.propose('p3','accept');await f.approve('p3');f.registry.setStaff('owner','provider','staff',false);await assert.rejects(()=>f.execute('p3'))
+ f.registry.setStaff('owner','provider','staff',true);f.state.active=false;await assert.rejects(()=>f.execute('p3'))
+ }finally{f.close()}})
+test('ambiguous operation remains pending until a human reconciles; no false completion',async()=>{const f=await fixture();try{
+ await f.propose('amb','accept');await f.approve('amb');f.repo.faults.inboxInterruptedAfterClaim=true;assert.equal((await f.execute('amb')).state,'pending');f.reopen()
+ assert.equal((await f.execute('amb')).state,'executing');assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ await assert.rejects(()=>f.assistant.reconcile('other','provider','seeker','amb','No commit'))
+ const reconciled=await f.assistant.reconcile('staff','provider','seeker','amb','Verified synthetic transaction was not applied');assert.equal(reconciled.state,'failed')
+ assert.equal((await f.assistant.read('staff','provider','seeker','amb')).proposal.state,'failed')
+ await f.propose('early','complete');await f.approve('early');assert.equal((await f.execute('early')).state,'failed')
+ assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ }finally{f.close()}})
+
+
+test('revoked approval after interruption cannot resume and reconciliation clears only its pending claim',async()=>{const f=await fixture();try{
+ await f.propose('rev','accept');await f.approve('rev');f.repo.faults.inboxInterruptedAfterClaim=true
+ assert.equal((await f.execute('rev')).state,'pending');await f.assistant.revoke('staff','provider','seeker','rev');f.reopen()
+ await assert.rejects(()=>f.execute('rev'));assert.equal((await f.assistant.reconcile('staff','provider','seeker','rev','Approval revoked; no transaction applied')).state,'revoked')
+ assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ await f.propose('new','accept');await f.approve('new');assert.equal((await f.execute('new')).state,'applied')
+ }finally{f.close()}})
+
+
+test('approved proposal survives an independent process restart',async()=>{const f=await fixture();try{
+ await f.propose('restart','accept');await f.approve('restart')
+ const {fork}=await import('node:child_process'),{once}=await import('node:events'),{fileURLToPath}=await import('node:url')
+ const worker=fileURLToPath(new URL('./provider-assistant-worker.mjs',import.meta.url)),child=fork(worker,[f.path],{stdio:['ignore','ignore','ignore','ipc']})
+ const reply=once(child,'message'),exited=once(child,'exit'),[result]=await reply;await exited
+ assert.deepEqual(result,{prior:'approved',result:'applied'});assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'accepted')
+ }finally{f.close()}})
+
+test('approved proposal expires before execution',async()=>{const f=await fixture();try{
+ await f.propose('expired','accept',null,'2026-10-25T12:05:00.000Z');await f.approve('expired');f.state.now='2026-10-25T12:06:00.000Z'
+ assert.equal((await f.execute('expired')).state,'expired');assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ }finally{f.close()}})
+
+
+test('untrusted model cannot produce evidence, completion or direct action',async()=>{const f=await fixture();try{
+ const model={suggest:async()=>({action:'evidence',value:'fabricated proof'})}
+ const assistant=new ProviderAssistant(f.repo,f.inbox,f.sessions,(token,provider)=>f.registry.catalogue(token,provider),f.clock,model)
+ await assert.rejects(()=>assistant.suggest('staff','provider','seeker','r1','fake','complete it','2026-10-25T12:30:00.000Z'))
+ const view=await f.inbox.read('staff','provider','seeker','r1');assert.equal(view.request.status,'requested');assert.equal(view.evidence,null)
+ }finally{f.close()}})
+
+test('human approval atomically stages metadata-only lineage and pending projection evidence; outbox failure rolls back',async()=>{
+ const committed=await fixture();try{
+  await committed.propose('approval-stage','accept')
+  assert.equal((await committed.approve('approval-stage')).state,'approved')
+  committed.reopen()
+  const db=new DatabaseSync(committed.path)
+  try {
+   const proposal=db.prepare('SELECT state FROM assistant_proposals WHERE tenant_id=? AND provider_id=? AND proposal_id=?').get('t','provider','approval-stage')
+   const audit=db.prepare("SELECT count(*) AS n FROM assistant_events WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND event='approved'").get('t','provider','approval-stage')
+   const lineage=db.prepare('SELECT tenant_id,provider_id,proposal_id,decision_id,approving_actor_id,authorised_role,policy_ref,correlation_id,event_version FROM provider_approval_lineage WHERE tenant_id=? AND proposal_id=?').get('t','approval-stage')
+   const outbox=db.prepare('SELECT tenant_id,provider_id,proposal_id,decision_id,state FROM provider_approval_provenance_outbox WHERE tenant_id=? AND proposal_id=?').get('t','approval-stage')
+   assert.equal(proposal.state,'approved');assert.equal(audit.n,1)
+   assert.deepEqual({...lineage},{tenant_id:'t',provider_id:'provider',proposal_id:'approval-stage',decision_id:'approval:approval-stage',approving_actor_id:'staff',authorised_role:'provider',policy_ref:'provider_assistant_human_approval:1',correlation_id:'provider-approval:t:provider:approval-stage',event_version:1})
+   assert.deepEqual({...outbox},{tenant_id:'t',provider_id:'provider',proposal_id:'approval-stage',decision_id:'approval:approval-stage',state:'pending_projection'})
+  } finally { db.close() }
+  assert.equal((await committed.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ }finally{committed.close()}
+
+ const rolledBack=await fixture();try{
+  await rolledBack.propose('approval-rollback','accept');rolledBack.repo.faults.outboxFailure=true
+  await assert.rejects(()=>rolledBack.approve('approval-rollback'),error=>error?.code==='UNAVAILABLE')
+  rolledBack.reopen()
+  const db=new DatabaseSync(rolledBack.path)
+  try {
+   assert.equal(db.prepare('SELECT state FROM assistant_proposals WHERE tenant_id=? AND provider_id=? AND proposal_id=?').get('t','provider','approval-rollback').state,'proposed')
+   assert.equal(db.prepare("SELECT count(*) AS n FROM assistant_events WHERE tenant_id=? AND provider_id=? AND proposal_id=? AND event='approved'").get('t','provider','approval-rollback').n,0)
+   assert.equal(db.prepare('SELECT count(*) AS n FROM provider_approval_lineage WHERE tenant_id=? AND proposal_id=?').get('t','approval-rollback').n,0)
+   assert.equal(db.prepare('SELECT count(*) AS n FROM provider_approval_provenance_outbox WHERE tenant_id=? AND proposal_id=?').get('t','approval-rollback').n,0)
+  } finally { db.close() }
+  assert.equal((await rolledBack.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ }finally{rolledBack.close()}
+})
