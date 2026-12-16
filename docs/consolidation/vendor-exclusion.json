@@ -1,11 +1,10 @@
 {
-  "policy": "Founder/assistant source only. Explicit exclusions override general consolidation permission. WACRM remains a separate repository and is not a consolidation source.",
+  "policy": "Consolidate four authorized in-house repositories into one. Parag/7pixs exclusions override all consolidation permissions; WACRM source is included following the owner's latest instruction.",
   "excludedRepositories": [
     "WhatsMedi/WhatsMediGPT-7pixs",
     "WhatsMedi/WhatsMediGPT-API-7pixs",
     "WhatsMedi/WhatsMediGPT-AI-API-7pixs",
-    "WhatsMedi/WhatsMediGPT-APP-7pixs",
-    "WhatsMediHQ/wacrm"
+    "WhatsMedi/WhatsMediGPT-APP-7pixs"
   ],
   "excludedInfrastructure": [
     "pharma.whatsmedi.com",
@@ -26,11 +25,12 @@
     "change access"
   ],
   "unknownProvenance": "HOLD. No source import or retirement until independently established as founder/assistant work.",
-  "allowedScope": "Verified in-house founder/assistant source created from 2026-09-16 in the three allowed repositories, its own Git history, reviewed non-excluded deployment snapshots and related governance evidence.",
-  "note": "Repository names are explicit exclusions, not an exhaustive list of vendor assets. Vendor-related assets discovered elsewhere remain excluded regardless of account ownership. Existing approved third-party integration boundaries are not changed. WACRM remains independent; no copy, merge, archive, deletion, credential or deployment changes to its repository. Existing template-derived code already in the canonical repo is not removed blindly; preserve attribution and audit dependencies.",
+  "allowedScope": "Verified in-house source and authorized WACRM source (including applicable upstream licensed code and attribution), Git history, reviewed deployment snapshots and governance evidence. Vendor-owned or ambiguous material remains excluded or held.",
+  "note": "The four Parag/7pixs repositories and vendor assets are permanently excluded. WACRM repository source is included; no live CRM database, patient records, credentials, webhooks, deployment or DNS changes are authorized by source consolidation. Keep MIT attribution. No blind overwrite or destructive cleanup.",
   "allowedRepositories": [
     "WhatsMedi/whatsmedi-independent-platform",
     "WhatsMedi/whatsmedi-platform",
-    "WhatsMedi/whatsmedi"
+    "WhatsMedi/whatsmedi",
+    "WhatsMediHQ/wacrm"
   ]
 }
