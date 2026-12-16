@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/artifacts/e2ebbc-009-public/mobile-workspace.png",
+      "blob": "667e5edcab28c2aeddfe33ddb2abcd2eee776068",
+      "size": 256954,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-667e5edcab28c2aeddfe33ddb2abcd2eee776068.source",
+      "category": "HISTORICAL_SCREENSHOT_EVIDENCE"
+    },
+    {
+      "path": "apps/master-website/artifacts/e2ebbc-009-public/desktop-workspace.png",
+      "blob": "a6ac699b585ba8fd967ce84153697b89eb7b4814",
+      "size": 270947,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a6ac699b585ba8fd967ce84153697b89eb7b4814.source",
+      "category": "HISTORICAL_SCREENSHOT_EVIDENCE"
+    },
+    {
+      "path": "apps/master-website/artifacts/e2ebbc-009-public/desktop-health.png",
+      "blob": "94a90699ffc2b2ec461ed4332c286f58b28dcb00",
+      "size": 450395,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-94a90699ffc2b2ec461ed4332c286f58b28dcb00.source",
+      "category": "HISTORICAL_SCREENSHOT_EVIDENCE"
+    },
+    {
+      "path": "apps/master-website/artifacts/whatsmedi-product-first-001-browser/desktop-clinical-copilot.png",
+      "blob": "b2596f3e356cc76d1e34a14098341c0d99d2b6da",
+      "size": 455052,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-b2596f3e356cc76d1e34a14098341c0d99d2b6da.source",
+      "category": "HISTORICAL_SCREENSHOT_EVIDENCE"
+    }
+  ]
+}
