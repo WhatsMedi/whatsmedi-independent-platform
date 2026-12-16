@@ -1,0 +1,1063 @@
+{
+  "date": "2026-12-16",
+  "comparedCanonicalCommit": "ca9bdcd0607fc987e8692c83ddf9fce9ea5ee15d",
+  "scope": "Latest main snapshot content preservation only; no history, functionality or ownership certification",
+  "records": [
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "README.md",
+      "blob": "0d61775bff4cdc4860d677fdfc4e2fd5c399dcc8",
+      "disposition": "RECOVERED_THIS_PASS",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-0d61775bff4cdc4860d677fdfc4e2fd5c399dcc8.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/architecture/canonical-architecture-2026-12-15.md",
+      "blob": "0115184172516888e4b58238c02ccf55370fd1c3",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/architecture/canonical-architecture-2026-12-15.md"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/cleanup-evidence-2026-12-15.md",
+      "blob": "d3ee6cd646607cb37a97e6a4811a726302bfbb87",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/cleanup-evidence-2026-12-15.md"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/inventory-2026-12-15.json",
+      "blob": "fd5e7d79b86720e51509c078b5727c15bfce64e7",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/inventory-2026-12-15.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifest-reconciliation-2026-12-15.json",
+      "blob": "55b436aeaaa6f7eab3900639586b94d8eff1ac4d",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifest-reconciliation-2026-12-15.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-core-launch.json",
+      "blob": "63bf6a0c87b35ac0e8fdc3c2337b6f8e819eb596",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-core-launch.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-october-01.json",
+      "blob": "83f5135518399fca396d16690b338d5d073d4024",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-october-01.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-october-02.json",
+      "blob": "dd773a2006dd11aaa50e783afed41c7fe083a33e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-october-02.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-pharmacy.json",
+      "blob": "8240c045c79f48791f93f48bc1541b2a30e9daad",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-pharmacy.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-public-01.json",
+      "blob": "e68f633510e8a0760eeeaa6cd11a586383f14f2b",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-public-01.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-public-02.json",
+      "blob": "533f1704cd58796be7c27e03e9c1b5a2e12f8a8e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-public-02.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-seeker.json",
+      "blob": "348539a2db3b8a2141a32ad5f75d85fbd2901393",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-seeker.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/source-manifests-2026-12-15-specialized.json",
+      "blob": "cc07e280605a72ed38279fad12263fe0f2fb4be5",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/source-manifests-2026-12-15-specialized.json"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi",
+      "ref": "c6d383cc1edbbbe9ce753c9fe6760aaca84d571d",
+      "path": "docs/registry/system-acceptance-2026-12-15.md",
+      "blob": "be8738e67366b388339e1719a7cc0d2a90c7f8ff",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/master-control/docs/registry/system-acceptance-2026-12-15.md"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": ".gitignore",
+      "blob": "cc35687f43a661a5e8980bf92e1afba8165194d4",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-cc35687f43a661a5e8980bf92e1afba8165194d4.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": ".npmrc",
+      "blob": "d951b6e53fb3fbd177f46c2b861dae9936bb2682",
+      "disposition": "RECOVERED_THIS_PASS",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-d951b6e53fb3fbd177f46c2b861dae9936bb2682.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "ARCHITECTURE.md",
+      "blob": "334a8fcc30fc11a03bf0da587f247832f7b82e99",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-334a8fcc30fc11a03bf0da587f247832f7b82e99.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "BLOCKERS.md",
+      "blob": "2e3fcd5b8fe5bb7e77dfe12d6738eed761b66006",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-2e3fcd5b8fe5bb7e77dfe12d6738eed761b66006.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "CONTINUATION_STATUS.md",
+      "blob": "a2ca41c8ae25cd3717329fa7d451d5cab5f1bd65",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-a2ca41c8ae25cd3717329fa7d451d5cab5f1bd65.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "DEPLOYMENT_RUNBOOK.md",
+      "blob": "48afe7b5a3cbb9a982fe6f128240afafc7628a60",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-48afe7b5a3cbb9a982fe6f128240afafc7628a60.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "ENGINEERING_BACKLOG.md",
+      "blob": "97ae8e951c4c6e56c3ae075fbf8c05daa06e56dc",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-97ae8e951c4c6e56c3ae075fbf8c05daa06e56dc.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "EXISTING_ASSETS_AUDIT.md",
+      "blob": "2a3a43521d0810114a149b3014d625d25887b16d",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-2a3a43521d0810114a149b3014d625d25887b16d.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "IMPLEMENTATION_PLAN.md",
+      "blob": "9c6d3e65e422d22d7bd72033f95c674684c54d5e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-9c6d3e65e422d22d7bd72033f95c674684c54d5e.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "OPERATIONS_AND_MAINTENANCE.md",
+      "blob": "deb55558584da14d487a82133bcd9ce85794bcf0",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-deb55558584da14d487a82133bcd9ce85794bcf0.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "README.md",
+      "blob": "ec8fa21b8a4ce44757393c654615929e449eab7e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-ec8fa21b8a4ce44757393c654615929e449eab7e.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "REQUIREMENTS_TRACEABILITY.md",
+      "blob": "9c4dc939f07bb55405b775691e48fcd1f63ed8ab",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-9c4dc939f07bb55405b775691e48fcd1f63ed8ab.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "SECURITY_AND_CLINICAL_SAFETY.md",
+      "blob": "748c642a7e48b1839244b9294cf1cf6e7797f19e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-748c642a7e48b1839244b9294cf1cf6e7797f19e.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "SEEKER_PROVIDER_COVERAGE.md",
+      "blob": "e944f1110aabe2714ee42bc24a9482d16abe04e9",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-e944f1110aabe2714ee42bc24a9482d16abe04e9.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "TEST_EVIDENCE.md",
+      "blob": "829216a945824314c9c1f82b9ad4011b9af90131",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-829216a945824314c9c1f82b9ad4011b9af90131.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/.gitignore",
+      "blob": "a00da9dbd392d1ebc0cd68ab31c7a25301566168",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-a00da9dbd392d1ebc0cd68ab31c7a25301566168.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/app.js",
+      "blob": "a7b285cd81baede7685072c08cf8158ff94e3ba0",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-a7b285cd81baede7685072c08cf8158ff94e3ba0.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/commercial.mjs",
+      "blob": "ef66d107e2e43dd76887a5b514e5938329074d98",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-ef66d107e2e43dd76887a5b514e5938329074d98.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/followup-binding.mjs",
+      "blob": "9f7a6c58335ed33fbdd595146f4b4829f48a55db",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-9f7a6c58335ed33fbdd595146f4b4829f48a55db.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/index.html",
+      "blob": "4f823982fcba57c63b2af200104c02a7eff12dc7",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-4f823982fcba57c63b2af200104c02a7eff12dc7.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/partner-ui.js",
+      "blob": "2c2f87d44722e10be75885e2a86f6c7154d9b607",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-2c2f87d44722e10be75885e2a86f6c7154d9b607.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/partner.mjs",
+      "blob": "d9eeee73a83cd444e812711f3c5475c9de3b7932",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-d9eeee73a83cd444e812711f3c5475c9de3b7932.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/provision-synthetic.mjs",
+      "blob": "1bad8aecb1b9644c415f66dfa1c070c0a03d189c",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-1bad8aecb1b9644c415f66dfa1c070c0a03d189c.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/server.mjs",
+      "blob": "689479fe8b4f3e2fd09a7e975ba18aedc1ff957f",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-689479fe8b4f3e2fd09a7e975ba18aedc1ff957f.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "apps/provider/local/style.css",
+      "blob": "6984cc81d49b1a8613ba5fe475cf73d45a9a1894",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-6984cc81d49b1a8613ba5fe475cf73d45a9a1894.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "communications/README.md",
+      "blob": "676f2803cd70072ea3238613884c6c73388b642c",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-676f2803cd70072ea3238613884c6c73388b642c.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "data/repositories/src/health-os-durable-contract.ts",
+      "blob": "33dc6e00bfeb7690d6ea3f6bf569bab673a06ca2",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-33dc6e00bfeb7690d6ea3f6bf569bab673a06ca2.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "data/repositories/src/node-sqlite.d.ts",
+      "blob": "ac6d17555e93b95b7f752ee83df12e59937f1bf9",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-ac6d17555e93b95b7f752ee83df12e59937f1bf9.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "data/repositories/src/sqlite-care-request-repository.ts",
+      "blob": "c5a058928b35136a5910c3280629dfe0e9aa8a40",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c5a058928b35136a5910c3280629dfe0e9aa8a40.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "data/repositories/src/synthetic-durable-care-repository.ts",
+      "blob": "95e3b499cef0f920afc69588f383233a54695a7f",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-95e3b499cef0f920afc69588f383233a54695a7f.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_003_VERIFICATION.md",
+      "blob": "59c97dc05c0af4f16ff5bc20723fefbb0b32cb06",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-59c97dc05c0af4f16ff5bc20723fefbb0b32cb06.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_004B_VERIFICATION.md",
+      "blob": "b31a03a046462b86e260d1bdac0068d919ec1cfe",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-b31a03a046462b86e260d1bdac0068d919ec1cfe.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_004C_FINAL_ACCEPTANCE.md",
+      "blob": "b0a8cc473c7137dc1c6102ad5ca68d50af98e4f0",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-b0a8cc473c7137dc1c6102ad5ca68d50af98e4f0.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_004C_VERIFICATION.md",
+      "blob": "4809a86d10d4f34777f0737a7d12ab3c3b07bd9c",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-4809a86d10d4f34777f0737a7d12ab3c3b07bd9c.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_004_DURABLE_REPOSITORY_CONTRACTS.md",
+      "blob": "368928f745b4b433f6063280762c4f7cb756a999",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-368928f745b4b433f6063280762c4f7cb756a999.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_004_VERIFICATION.md",
+      "blob": "638eba71c6669f5895ba368fd8740946ae695524",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-638eba71c6669f5895ba368fd8740946ae695524.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_005_VERIFICATION.md",
+      "blob": "d254e0a5187816083788334f51550b2dd1fef3c7",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-d254e0a5187816083788334f51550b2dd1fef3c7.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_006_VERIFICATION.md",
+      "blob": "4b9172a9679659aed7aed6595ef13b4bd6b2c2f7",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-4b9172a9679659aed7aed6595ef13b4bd6b2c2f7.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_008A_VERIFICATION.md",
+      "blob": "943e0d1b9e17feabc0abd3881a726ed8e8d908b1",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-943e0d1b9e17feabc0abd3881a726ed8e8d908b1.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/BATCH_008B_VERIFICATION.md",
+      "blob": "1581b64bd00cf344d5ae2b4bdb8636eeacc2172e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-1581b64bd00cf344d5ae2b4bdb8636eeacc2172e.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/README.md",
+      "blob": "ec98eebdb6a851f7c3cffe6115972431d780dcc8",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-ec98eebdb6a851f7c3cffe6115972431d780dcc8.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "documentation/third-party-notices/WACRM-LICENSE.txt",
+      "blob": "58da02aaced40f2d0c15bef448b07227e2199705",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-58da02aaced40f2d0c15bef448b07227e2199705.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/health-context/src/access-policy.ts",
+      "blob": "0ea4a4a3a3d147d9dc916cf82688a3b18b207f47",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-0ea4a4a3a3d147d9dc916cf82688a3b18b207f47.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/health-context/src/authorized-read.ts",
+      "blob": "f1d1284d125e95da9a3afeaa8716ae95aa0773a3",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-f1d1284d125e95da9a3afeaa8716ae95aa0773a3.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/health-context/src/types.ts",
+      "blob": "bfc41ebb84bd470cea6f0a0189124035a0d1474f",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-bfc41ebb84bd470cea6f0a0189124035a0d1474f.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/health-os/PROVENANCE.md",
+      "blob": "c2f8ff64dd69472da782c49201c01f963c11b42b",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c2f8ff64dd69472da782c49201c01f963c11b42b.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/health-os/src/care-request.ts",
+      "blob": "092b3f9fad7bba0c97f1e3cf7a51554dd3348b36",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-092b3f9fad7bba0c97f1e3cf7a51554dd3348b36.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/medcaregpt/src/health-os-bridge.ts",
+      "blob": "1657ac27e6ef219a210a0084212d2bc00edd99c1",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-1657ac27e6ef219a210a0084212d2bc00edd99c1.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/medcaregpt/src/medcaregpt.ts",
+      "blob": "836f67a97b9adf7bb5da5181b6ffcc4534382270",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-836f67a97b9adf7bb5da5181b6ffcc4534382270.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "healthcare/medcaregpt/src/provider/provider-assistant.ts",
+      "blob": "323b9db17b5bda2e7908211830830146e34aabac",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-323b9db17b5bda2e7908211830830146e34aabac.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "migration/README.md",
+      "blob": "1c479b9eca4a90fdf45dff7d51a40259cb36b046",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-1c479b9eca4a90fdf45dff7d51a40259cb36b046.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "migration/provenance/BATCH_001_PROVENANCE.md",
+      "blob": "c48d14dcfcb43b013ecca1de92957165a1a9696d",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c48d14dcfcb43b013ecca1de92957165a1a9696d.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "package-lock.json",
+      "blob": "3997e27c75b1d5bca92e03fd8b251ae4f3c7efbb",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-3997e27c75b1d5bca92e03fd8b251ae4f3c7efbb.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "package.json",
+      "blob": "ce9a4c0b96f55584645ef130fa4762e512a32a5f",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-ce9a4c0b96f55584645ef130fa4762e512a32a5f.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/audit/src/correlated-audit.ts",
+      "blob": "b0b74717e15bb0326acd506849e8573fbf02fd0f",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-b0b74717e15bb0326acd506849e8573fbf02fd0f.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/communication/src/contracts.ts",
+      "blob": "a4be884aacb01bab6efe29ff454d78c24429f712",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-a4be884aacb01bab6efe29ff454d78c24429f712.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/communication/src/gateway.ts",
+      "blob": "088ead067cdb206253624e305d7a0fabcabf3948",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-088ead067cdb206253624e305d7a0fabcabf3948.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/communication/src/mock-wapilot.ts",
+      "blob": "c1f1f9fb2904a445f097393ceb6193575897938c",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c1f1f9fb2904a445f097393ceb6193575897938c.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/communication/src/sqlite-store.ts",
+      "blob": "32c59428620042c4e363f4b5f6b330a7f4f23fc9",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-32c59428620042c4e363f4b5f6b330a7f4f23fc9.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/contracts/PROVENANCE.md",
+      "blob": "730f6f104654dbea5981ae255f62de3051113e69",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-730f6f104654dbea5981ae255f62de3051113e69.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/contracts/src/types.ts",
+      "blob": "c66f203d30ffbbb17ed5f19e8dc45a8d65409fa8",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c66f203d30ffbbb17ed5f19e8dc45a8d65409fa8.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/identity/local-session.mjs",
+      "blob": "985ff477849bfd6971e829c5d394b8c3a7484b29",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-985ff477849bfd6971e829c5d394b8c3a7484b29.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "platform-core/identity/src/types.ts",
+      "blob": "d5f194cc50dcbe3ecf2b904060198b3e28773cd4",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-d5f194cc50dcbe3ecf2b904060198b3e28773cd4.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "provider-os/inbox/src/action-inbox.ts",
+      "blob": "f2fc11e654abb919918e97d5c4b5f77362b0ed33",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-f2fc11e654abb919918e97d5c4b5f77362b0ed33.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "provider-os/registry/src/mode-policy.ts",
+      "blob": "9fa7ec97ec0c44ad4d2d475c24e17b4064276739",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-9fa7ec97ec0c44ad4d2d475c24e17b4064276739.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "provider-os/registry/src/registry.ts",
+      "blob": "7134b6de20e1d0ba528ed60013e276ce94ca710c",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-7134b6de20e1d0ba528ed60013e276ce94ca710c.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/build-control/requirements-traceability.mjs",
+      "blob": "97afb6ddf5e04d989410d3e4be14841a6793d5d0",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-97afb6ddf5e04d989410d3e4be14841a6793d5d0.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/build-control/requirements-traceability.test.mjs",
+      "blob": "f2dcdcb72479c787f2124069260c1a2c0c6ab130",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-f2dcdcb72479c787f2124069260c1a2c0c6ab130.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/contract/health-os-durable-repository.test.mjs",
+      "blob": "a1f2c75c6338fe2a3d74843b26a93b74466ae1a6",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-a1f2c75c6338fe2a3d74843b26a93b74466ae1a6.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/booking-workspace.test.mjs",
+      "blob": "9be8637418d261f5e26ab6ce6c36806fd8f22632",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-9be8637418d261f5e26ab6ce6c36806fd8f22632.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/caregiver-authority-contract.test.mjs",
+      "blob": "c4425eb17e5502f5836d891e506d196a94f43fa4",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c4425eb17e5502f5836d891e506d196a94f43fa4.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/commercial-ledger.test.mjs",
+      "blob": "a24fdcc4a4393567ba6a1b6de7877a2b714a84e3",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-a24fdcc4a4393567ba6a1b6de7877a2b714a84e3.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/communication-gateway-worker.mjs",
+      "blob": "fdf0ce5adc46ac759a6d9d9692331a26b66bb0c9",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-fdf0ce5adc46ac759a6d9d9692331a26b66bb0c9.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/communication-gateway.test.mjs",
+      "blob": "c58be78e4a7c311d48eb15a79f7307d87b032f34",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c58be78e4a7c311d48eb15a79f7307d87b032f34.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/cross-tenant-diagnostic.test.mjs",
+      "blob": "89174fccdc78830d6dd5681797c93867345f4137",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-89174fccdc78830d6dd5681797c93867345f4137.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/diagnostic-workspace.test.mjs",
+      "blob": "3a967d142a6fa49b5a81e752b279ade2f97bf008",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-3a967d142a6fa49b5a81e752b279ade2f97bf008.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/discovery-selection.test.mjs",
+      "blob": "9112fb138eca5265c51335b225785f48ce526e92",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-9112fb138eca5265c51335b225785f48ce526e92.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/discovery-workspace.test.mjs",
+      "blob": "337356cb9781e2d9fe0291348b6aff3270b61136",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-337356cb9781e2d9fe0291348b6aff3270b61136.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/followup-binding-contract.test.mjs",
+      "blob": "63d4e3a35af9907ff9867c436030464c25ba75c7",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-63d4e3a35af9907ff9867c436030464c25ba75c7.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/followup-workspace.test.mjs",
+      "blob": "27b22efef76f5c100475e8180cdb21eeedac3de6",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-27b22efef76f5c100475e8180cdb21eeedac3de6.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/health-os-sqlite-repository.test.mjs",
+      "blob": "0a2112f4e39c7ff0dab7a52b7673f02f44743bf8",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-0a2112f4e39c7ff0dab7a52b7673f02f44743bf8.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/health-os-sqlite-worker.mjs",
+      "blob": "86dfd93230d412ad34a70cfde5ab313b4784b504",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-86dfd93230d412ad34a70cfde5ab313b4784b504.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/homecare-replacement-contract.test.mjs",
+      "blob": "172ff63410a8070d8c6d0cad1c907629f3d640f3",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-172ff63410a8070d8c6d0cad1c907629f3d640f3.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/imaging-security-contract.test.mjs",
+      "blob": "c9d98015f93db1542c3ec94ce02926064f213436",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c9d98015f93db1542c3ec94ce02926064f213436.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/local-session.test.mjs",
+      "blob": "831ca3c396fffffe9329740a54f05a35c259e428",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-831ca3c396fffffe9329740a54f05a35c259e428.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/medcaregpt.test.mjs",
+      "blob": "288f8ee50f0478d63dd76040966f36dc48eebb68",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-288f8ee50f0478d63dd76040966f36dc48eebb68.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/partner-auth-migration.test.mjs",
+      "blob": "c3b2ff70140a311dca931b6fa332ae1c5ee3e874",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c3b2ff70140a311dca931b6fa332ae1c5ee3e874.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/pharmacy-order-workspace.test.mjs",
+      "blob": "b603fc0ac0092a5ea3e3efdd3a9ad61f15e7c77e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-b603fc0ac0092a5ea3e3efdd3a9ad61f15e7c77e.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/phase0c1-browser-acceptance.mjs",
+      "blob": "69d033a4b40600cd41bac40f9615282297f2509d",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-69d033a4b40600cd41bac40f9615282297f2509d.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/professional-assignment-contract.test.mjs",
+      "blob": "3f7d8bc3a94a29f4e2fb3ff4244923ac72eaeee8",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-3f7d8bc3a94a29f4e2fb3ff4244923ac72eaeee8.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-action-inbox.test.mjs",
+      "blob": "076b162b8b3853a2fa66c170122cd6ae8984ec35",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-076b162b8b3853a2fa66c170122cd6ae8984ec35.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-action-worker.mjs",
+      "blob": "4f2920f14518cc252dadb7a754391add2174666b",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-4f2920f14518cc252dadb7a754391add2174666b.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-activation-browser.mjs",
+      "blob": "55199d429fd7c3b43a8e0b3510db29ced0a8c138",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-55199d429fd7c3b43a8e0b3510db29ced0a8c138.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-assistant-worker.mjs",
+      "blob": "ab60c9a5550a4391740ecb025bb3d14547d423ec",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-ab60c9a5550a4391740ecb025bb3d14547d423ec.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-assistant.test.mjs",
+      "blob": "dcf0911e6032b97b1ba939eb32e38da966d3124e",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-dcf0911e6032b97b1ba939eb32e38da966d3124e.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-audit-v2.test.mjs",
+      "blob": "d0f66a06f959ed9f941fbd27035dd9a961cec255",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-d0f66a06f959ed9f941fbd27035dd9a961cec255.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-discovery.test.mjs",
+      "blob": "c9cf8f96877d51ca5eb9a320c8fc0937f325dcfe",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-c9cf8f96877d51ca5eb9a320c8fc0937f325dcfe.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-interactive-journey.test.mjs",
+      "blob": "d7c779b242b725529e60c2b3ebf8d827d054f8e8",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-d7c779b242b725529e60c2b3ebf8d827d054f8e8.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-registry.test.mjs",
+      "blob": "60151b5c55caf699e897340a520f6d56b065b8d3",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-60151b5c55caf699e897340a520f6d56b065b8d3.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/provider-staff-management.test.mjs",
+      "blob": "15109c3fe92e4f6786b60ddb74d83651f8433ec9",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-15109c3fe92e4f6786b60ddb74d83651f8433ec9.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/quote-revision.test.mjs",
+      "blob": "b68e2bed571f78d81fd17577b98a845178b2871d",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-b68e2bed571f78d81fd17577b98a845178b2871d.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/quote-workspace.test.mjs",
+      "blob": "65da85c9559ae82608b6ad42cd04806a08b43a02",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-65da85c9559ae82608b6ad42cd04806a08b43a02.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/synthetic-authorization.mjs",
+      "blob": "b805a6e05c0f9999400c3b352bf1a7e3f6f5bd81",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-b805a6e05c0f9999400c3b352bf1a7e3f6f5bd81.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/synthetic-partner.test.mjs",
+      "blob": "24580a9c365b0b793c946dd091b4eeee9c4b44c1",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-24580a9c365b0b793c946dd091b4eeee9c4b44c1.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/workspace-auth-fixture.mjs",
+      "blob": "6cb32a269a449c850f0f2766527e477b87dbbadd",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-6cb32a269a449c850f0f2766527e477b87dbbadd.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/integration/workspace-auth.test.mjs",
+      "blob": "942f2c3a847edb08e79a3d40822cd150faaaa0e9",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-942f2c3a847edb08e79a3d40822cd150faaaa0e9.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/synthetic-e2e/communication-journey.mjs",
+      "blob": "fc6164fa507ced46149a9aee8606f8a1c114e9c9",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-fc6164fa507ced46149a9aee8606f8a1c114e9c9.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/synthetic-e2e/gateway-fixture.mjs",
+      "blob": "4f9f05050c1d9b44b61805b44dcbeab9f852509f",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-4f9f05050c1d9b44b61805b44dcbeab9f852509f.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/synthetic-e2e/health-os-journey.mjs",
+      "blob": "2612c0926a98965d9a6f9dff424826fbe3979fd2",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-2612c0926a98965d9a6f9dff424826fbe3979fd2.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/synthetic-e2e/medcaregpt-journey.mjs",
+      "blob": "1a263965025cf04304166eb7e3c363d5a96fb69d",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-1a263965025cf04304166eb7e3c363d5a96fb69d.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/synthetic-e2e/provider-assistant-journey.mjs",
+      "blob": "f217a2b35f2aac79f49467c4e36dffeed4dd097c",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-f217a2b35f2aac79f49467c4e36dffeed4dd097c.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/synthetic-e2e/provider-interactive-journey.mjs",
+      "blob": "7ba638c45c1fc66469e5c1cc3b53cef06b305470",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-7ba638c45c1fc66469e5c1cc3b53cef06b305470.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/synthetic-e2e/provider-registry-journey.mjs",
+      "blob": "cb0e3f092de711641d4c95ad618a311744e80c01",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-cb0e3f092de711641d4c95ad618a311744e80c01.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/unit/contracts.test.mjs",
+      "blob": "634b701b22a64218e3b28d3dd35569d6d05ae697",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-634b701b22a64218e3b28d3dd35569d6d05ae697.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/unit/health-context/authorized-read.test.mjs",
+      "blob": "4c4a6b4e11b76201359d245c308e4186c67143b7",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-4c4a6b4e11b76201359d245c308e4186c67143b7.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/unit/health-context/scope.test.mjs",
+      "blob": "cac361a9287b0431fed8bd152299655b0c44da59",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-cac361a9287b0431fed8bd152299655b0c44da59.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "testing/unit/health-os/care-request.test.mjs",
+      "blob": "1027ed91d21374927ded850b84cc9b0f0799f8cf",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-1027ed91d21374927ded850b84cc9b0f0799f8cf.source"
+    },
+    {
+      "repository": "WhatsMedi/whatsmedi-platform",
+      "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+      "path": "tsconfig.json",
+      "blob": "3ff5e9fd5a149f7fd58bab6d70fa5e3dcca80b96",
+      "disposition": "PRESERVED_CONTENT",
+      "canonicalPath": "docs/consolidation/recovered-source/objects/git-3ff5e9fd5a149f7fd58bab6d70fa5e3dcca80b96.source"
+    }
+  ]
+}
