@@ -46,3 +46,62 @@ In-house platform main recovery: 118 identified paths inspected; 117 copied into
 ## First recovered capability ports
 
 The archived diagnostics Service Assurance projection was adapted to src/whatsmedi/operations/service-assurance.ts with offline Vitest coverage. It computes overdue responses, backlog, verified fulfilment versus acceptance, and proposed improvement signals, fails closed on incomplete/conflicting evidence and rejects cross-tenant input. Old direct OpenAI narration and obsolete Health OS imports are deliberately not enabled. A current authorised event adapter, reporting UI and hosted evidence integration remain to be implemented. The WHIE structural evidence gate and original 12 synthetic fixtures were ported to tools/whie, with an explicit offline CI step. Its output never authorises deployment. These are isolated tested candidate modules, not claims of live service. Existing default-branch code search returned no exact matches; the target paths were checked absent at the pinned integration head. Further semantic comparison across all existing capabilities remains necessary. Vendor exclusion unchanged.
+
+
+## GitHub repository and branch retirement register — 16 December 2026
+
+Verified using the WhatsMedi GitHub account; baseline canonical commit [d1a52d2](https://github.com/WhatsMedi/whatsmedi-independent-platform/commit/d1a52d2fc5ac3d1515138b4c931536087fd16a1c).
+
+**CI evidence:** [run 49586684210](https://github.com/WhatsMedi/whatsmedi-independent-platform/actions/runs/49586684210) completed successfully at that exact baseline. Recovered source integrity, WHIE structural gate, install, lint, typecheck, WPN controlled onboarding, tests, WPN regression, master website boundary and build all succeeded. This supersedes the pending CI statement above for that baseline only; subsequent commits require fresh CI. Hosted acceptance is still outstanding.
+
+### Repository inventory (8 visible)
+
+| Repository | Disposition |
+| --- | --- |
+| WhatsMedi/whatsmedi-independent-platform | Sole active founder engineering workspace |
+| WhatsMedi/whatsmedi-platform | Historical source; keep until held paths and capability parity are resolved |
+| WhatsMedi/whatsmedi | Historical governance; keep until legacy branch review and preservation |
+| WhatsMedi/WhatsMediGPT-7pixs | EXCLUDED — untouched |
+| WhatsMedi/WhatsMediGPT-API-7pixs | EXCLUDED — untouched |
+| WhatsMedi/WhatsMediGPT-AI-API-7pixs | EXCLUDED — untouched |
+| WhatsMedi/WhatsMediGPT-APP-7pixs | EXCLUDED — untouched |
+| WhatsMediHQ/wacrm | HOLD — ownership and dependency verification; no modification |
+
+### Branch reconciliation (19 visible)
+
+Canonical working branch: `consolidation/canonical-integration-20261215`. The default branch `codex/independent-preview` is 216 commits behind the verified baseline, with zero unique commits. Do not change default or production branch until release gates and deployment mapping have been verified.
+
+| Branch | Unique commits ahead of canonical | Behind canonical | Disposition |
+| --- | ---: | ---: | --- |
+| backup/pre-consolidation-20261108-aa631bf | 0 | 241 | Preserve rollback reference |
+| codex/canonical-beta-merge | 0 | 229 | Retirement candidate |
+| codex/consolidate-recovered-work-20261108 | 0 | 232 | Retirement candidate |
+| codex/final-seeker-experience-20261116 | 0 | 205 | Retirement candidate; PR review |
+| codex/independent-preview | 0 | 216 | Current default; release transition required |
+| codex/integrate-canonical-preview | 0 | 245 | Retirement candidate |
+| codex/launch-forms-language-20261111 | 0 | 215 | Retirement candidate; PR review |
+| codex/reconcile-local-remote-final | 0 | 242 | Retirement candidate |
+| codex/seeker-growth-dashboard | 0 | 213 | Retirement candidate; PR review |
+| codex/whatsmedi-web-live-p0-1b | 0 | 244 | Retirement candidate; deployment mapping |
+| codex/wpn-sprint02-foundation | 0 | 65 | Retirement candidate; PR review |
+| codex/wpn-v83-website-integration | 0 | 205 | Retirement candidate; PR review |
+| feat/quickstart-benchmark-20261115 | 0 | 213 | Retirement candidate; PR review |
+| dependabot/npm_and_yarn/dev-dependencies-7a8468fe8a | 1 | 216 | Reconcile dependency changes |
+| dependabot/npm_and_yarn/lucide-react-1.63.0 | 1 | 328 | Reconcile dependency changes |
+| dependabot/npm_and_yarn/next-intl-4.14.9 | 1 | 328 | Reconcile dependency changes |
+| dependabot/npm_and_yarn/redis-6.3.0 | 1 | 328 | Reconcile dependency changes |
+| dependabot/npm_and_yarn/supabase-0f67fd58a4 | 1 | 216 | Reconcile dependency changes |
+
+Ancestry establishes commit retention, not current file or behavior parity. Prior feature branches must be checked for reverted or superseded changes, open PR references and deployment dependencies before removal. Preserve rollback reference. No branch deletion performed.
+
+### Pull request disposition
+
+Existing feature drafts #8 (108 request templates/languages), #10 (Quick Start), #11 (seeker homepage), #12 (seeker growth dashboard), #13 (WPN Sprint 02), #15 (WPN V8.3): reconcile exact changed paths and functional acceptance against canonical; do not merge independently or close without evidence. Existing Dependabot PRs #1, #3, #4, #5, #6: review current lockfile and compatibility; never blindly merge outdated dependency changes. No new parallel feature branches. Use one canonical release review for the eventual default-branch promotion, with no automatic merge.
+
+### Retirement gates
+
+1. Complete historical recovery and sensitive/provenance holds; record hashes and explicit dispositions.
+2. Reconcile feature PRs and surviving runtime capabilities; preserve legal/vendor isolation and original history.
+3. Verify CI at release candidate, hosted E2E, clinical safety, tenant isolation, secrets, domain and rollback.
+4. Change default branch only after confirming deployment implications and review; retire old feature branches and archive historical in-house repositories only after references and retention are verified.
+5. GitHub connector currently exposes no repository archive/delete, branch delete or default-branch settings action. These changes require authorized GitHub settings access; no destructive cleanup or live deployment was performed by this inventory.
