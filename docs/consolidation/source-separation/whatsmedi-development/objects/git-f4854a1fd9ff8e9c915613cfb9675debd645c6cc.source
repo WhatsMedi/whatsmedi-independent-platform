@@ -1,0 +1,62 @@
+import {
+  isProviderType,
+  type ProviderType,
+} from './provider-type-registry';
+
+export interface PublicProviderEntry {
+  providerType: ProviderType;
+  source: 'public';
+}
+
+export const PUBLIC_PROVIDER_ENTRY_STORAGE_KEY =
+  'whatsmedi.public-provider-entry.v1';
+
+/**
+ * Public entry values are convenience-only UI hints. They never create an
+ * account, provider, tenant, credential, approval, or authorization.
+ */
+export function publicProviderEntryFromValues(input: {
+  providerType?: string | null;
+  source?: string | null;
+}): PublicProviderEntry | null {
+  if (input.source !== 'public' || !isProviderType(input.providerType ?? '')) {
+    return null;
+  }
+  return { providerType: input.providerType as ProviderType, source: 'public' };
+}
+
+/** Only the provider workspace is an allowed post-auth public entry target. */
+export function publicProviderEntryNextPath(value: string | null): '/provider' {
+  return value === '/provider' ? '/provider' : '/provider';
+}
+
+export function publicProviderRegistrationHref(
+  origin: string,
+  providerType: ProviderType
+): string {
+  const url = new URL('/signup', origin);
+  url.searchParams.set('next', '/provider');
+  url.searchParams.set('providerType', providerType);
+  url.searchParams.set('source', 'public');
+  return url.toString();
+}
+
+export function savePublicProviderEntry(entry: PublicProviderEntry) {
+  if (typeof window === 'undefined') return;
+  window.sessionStorage.setItem(
+    PUBLIC_PROVIDER_ENTRY_STORAGE_KEY,
+    JSON.stringify(entry)
+  );
+}
+
+export function readPublicProviderEntry(): PublicProviderEntry | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const value = JSON.parse(
+      window.sessionStorage.getItem(PUBLIC_PROVIDER_ENTRY_STORAGE_KEY) ?? 'null'
+    ) as { providerType?: string; source?: string } | null;
+    return publicProviderEntryFromValues(value ?? {});
+  } catch {
+    return null;
+  }
+}

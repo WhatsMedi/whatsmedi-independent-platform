@@ -1,0 +1,53 @@
+import { requireAuthorizedProvider } from '@/whatsmedi/provider-experience/page-auth';
+import {
+  resolveProviderExperience,
+  valueLedger,
+} from '@/whatsmedi/provider-experience/service';
+import { composeDashboard } from '@/whatsmedi/provider-experience/composer';
+import { ProviderDashboard } from './dashboard-view';
+import { ProviderOnboarding } from './onboarding';
+import { OperationalError } from '@/whatsmedi/operations/service';
+export default async function ProviderPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string }>;
+}) {
+  const { db, authorization } = await requireAuthorizedProvider();
+  const query = await searchParams;
+  let resolved:
+    | {
+        context: Awaited<ReturnType<typeof resolveProviderExperience>>;
+        dashboard: ReturnType<typeof composeDashboard>;
+      }
+    | undefined;
+  let onboarding = false;
+  try {
+    const context = await resolveProviderExperience(db, authorization);
+    const ledger = context.permissions.includes('value:read')
+      ? await valueLedger(db, authorization, query.period ?? '7d')
+      : null;
+    resolved = { context, dashboard: composeDashboard(context, ledger) };
+  } catch (error) {
+    if (
+      error instanceof OperationalError &&
+      error.message === 'workspace_not_provisioned' &&
+      authorization.role === 'owner'
+    )
+      onboarding = true;
+  }
+  const content = resolved ? (
+    <ProviderDashboard {...resolved} />
+  ) : onboarding ? (
+    <ProviderOnboarding />
+  ) : (
+    <p role="alert" className="rounded-xl border bg-white p-6">
+      This workspace is unavailable for your current membership. Contact your
+      account owner.
+    </p>
+  );
+  return (
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="mx-auto max-w-6xl space-y-6 px-5 py-8">{content}</div>
+    </main>
+  );
+}
