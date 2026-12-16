@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
@@ -59,3 +60,31 @@ const recovery=separationRead('whatsmedi-development/unique-recovery-queue.json'
 assert.equal(recovery.branchesCompared,38);assert.equal(new Set(recovery.records.map(r=>r.blob)).size,recovery.records.length);
 for(const r of recovery.records.filter(r=>r.disposition==='RECOVERED'))verifySeparated(r);
 console.log('PROVENANCE SEPARATION PASS: original baseline, main delta and recovered historical objects verified');
+
+
+// Verify the physical upstream folder and latest legacy-main snapshot mapping.
+// This is source preservation, not functional parity or hosted acceptance.
+const preservedTree = execFileSync('git', ['rev-parse', 'HEAD:original-wacrm'], { encoding: 'utf8' }).trim();
+assert.equal(preservedTree, 'bc4150ba35265f016750a676d0ee26a3e8b633d2', 'Original WACRM tree changed');
+const legacyMain = JSON.parse(readFileSync(resolve('docs/execution/consolidation-20261216/legacy-main-content-parity.json'), 'utf8'));
+const expectedLegacy = new Map([
+  ['WhatsMedi/whatsmedi', { ref: 'c6d383cc1edbbbe9ce753c9fe6760aaca84d571d', count: 14 }],
+  ['WhatsMedi/whatsmedi-platform', { ref: 'a745db7d029b6c3f4ba15fbc8734b48214934a12', count: 118 }],
+]);
+assert.equal(legacyMain.records.length, 132);
+const legacySeen = new Set();
+for (const row of legacyMain.records) {
+  const expected = expectedLegacy.get(row.repository);
+  assert(expected && row.ref === expected.ref, 'Unexpected legacy repository or ref');
+  const key = row.repository + '|' + row.path;
+  assert(!legacySeen.has(key), 'Duplicate legacy path: ' + key);
+  legacySeen.add(key);
+  assert(/^[0-9a-f]{40}$/.test(row.blob), 'Invalid legacy blob');
+  assert(typeof row.canonicalPath === 'string' && !row.canonicalPath.startsWith('/') && !row.canonicalPath.split('/').includes('..'));
+  const actual = execFileSync('git', ['rev-parse', 'HEAD:' + row.canonicalPath], { encoding: 'utf8' }).trim();
+  assert.equal(actual, row.blob, 'Legacy content mismatch: ' + key);
+}
+for (const [repository, expected] of expectedLegacy) {
+  assert.equal(legacyMain.records.filter(r => r.repository === repository).length, expected.count);
+}
+console.log('CANONICAL ARCHIVE PASS: original WACRM tree and 132 legacy-main blobs verified');
