@@ -1,0 +1,157 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { randomUUID } from 'node:crypto';
+import { createOperationalDatabase } from '../operations/testing/database';
+import { IdentityService } from '../identity/service';
+import { SupabaseIdentityRepository } from '../identity/supabase-repository';
+import {
+  EXTERNAL_AI_CONSENT_SCOPE as scope,
+  SupabaseExternalAiConsentAuthority,
+} from './external-ai-consent';
+let fixture: Awaited<ReturnType<typeof createOperationalDatabase>>;
+const account = randomUUID(),
+  contact = randomUUID(),
+  user = randomUUID(),
+  grant = randomUUID();
+let person: string;
+let authority: SupabaseExternalAiConsentAuthority;
+const now = Date.parse('2026-10-17T12:00:00Z');
+beforeAll(async () => {
+  fixture = await createOperationalDatabase();
+  await fixture
+    .sql()
+    .query('insert into auth.users values($1,null,null)', [user]);
+  await fixture.sql().query('insert into accounts(id) values($1)', [account]);
+  await fixture
+    .sql()
+    .query(
+      'insert into contacts(id,account_id,phone,name) values($1,$2,$3,$4)',
+      [contact, account, '12025550177', 'SYNTHETIC consent subject']
+    );
+  person = (
+    await new IdentityService(
+      new SupabaseIdentityRepository(fixture.db)
+    ).resolveFromWacrmContact({
+      accountId: account,
+      wacrmContactId: contact,
+      phone: '12025550177',
+      name: 'SYNTHETIC consent subject',
+      source: 'whatsapp',
+    })
+  ).person.id;
+  await fixture
+    .sql()
+    .query(
+      'insert into whatsmedi_person_accounts(account_id,person_id) values($1,$2)',
+      [account, person]
+    );
+  authority = new SupabaseExternalAiConsentAuthority(fixture.db, () => now);
+}, 30000);
+afterAll(async () => fixture?.close());
+beforeEach(async () => {
+  await fixture
+    .sql()
+    .query('delete from whatsmedi_consent_evidence where account_id=$1', [
+      account,
+    ]);
+  await fixture
+    .sql()
+    .query('delete from whatsmedi_person_authorizations where account_id=$1', [
+      account,
+    ]);
+  await fixture
+    .sql()
+    .query(
+      "update whatsmedi_person_accounts set status='active' where account_id=$1 and person_id=$2",
+      [account, person]
+    );
+  await fixture
+    .sql()
+    .query(
+      "insert into whatsmedi_person_authorizations(id,account_id,person_id,actor_type,actor_id,purpose,relationship,status,granted_at,expires_at) values($1,$2,$3,$4,$5,$6,$7,'active','2026-10-17T10:00:00Z','2026-10-18T12:00:00Z')",
+      [
+        grant,
+        account,
+        person,
+        scope.actorType,
+        scope.actorId,
+        scope.purpose,
+        scope.relationship,
+      ]
+    );
+  await fixture
+    .sql()
+    .query(
+      "insert into whatsmedi_consent_evidence(account_id,authorization_id,captured_by,channel,evidence_reference,operation,created_at) values($1,$2,$3,'synthetic-local-test','synthetic-explicit-processor-disclosure-v1','grant','2026-10-17T10:01:00Z')",
+      [account, grant, user]
+    );
+});
+describe('persisted external-AI consent gate on disposable PostgreSQL', () => {
+  it('accepts only an explicit scoped grant with capture evidence', async () => {
+    await expect(
+      authority.assertGranted(account, person)
+    ).resolves.toBeUndefined();
+  });
+  it.each(['revoked', 'expired'])('denies %s grants', async (status) => {
+    await fixture
+      .sql()
+      .query(
+        'update whatsmedi_person_authorizations set status=$1 where id=$2',
+        [status, grant]
+      );
+    await expect(authority.assertGranted(account, person)).rejects.toThrow(
+      'consent_required'
+    );
+  });
+  it('denies expired timestamps even when status is active', async () => {
+    await fixture
+      .sql()
+      .query(
+        "update whatsmedi_person_authorizations set expires_at='2026-10-17T11:00:00Z' where id=$1",
+        [grant]
+      );
+    await expect(authority.assertGranted(account, person)).rejects.toThrow(
+      'consent_required'
+    );
+  });
+  it('does not treat self-access or action consent as inference consent', async () => {
+    await fixture
+      .sql()
+      .query(
+        "update whatsmedi_person_authorizations set actor_type='patient',actor_id=$1,purpose='appointment_booking',relationship='self' where id=$2",
+        [person, grant]
+      );
+    await expect(authority.assertGranted(account, person)).rejects.toThrow(
+      'consent_required'
+    );
+  });
+  it('denies cross-account and cross-person requests', async () => {
+    await expect(authority.assertGranted(randomUUID(), person)).rejects.toThrow(
+      'consent_required'
+    );
+    await expect(
+      authority.assertGranted(account, randomUUID())
+    ).rejects.toThrow('consent_required');
+  });
+  it('denies missing capture evidence', async () => {
+    await fixture
+      .sql()
+      .query(
+        'delete from whatsmedi_consent_evidence where authorization_id=$1',
+        [grant]
+      );
+    await expect(authority.assertGranted(account, person)).rejects.toThrow(
+      'consent_required'
+    );
+  });
+  it('fails closed on a revocation event even if grant status is stale', async () => {
+    await fixture
+      .sql()
+      .query(
+        "insert into whatsmedi_consent_evidence(account_id,authorization_id,captured_by,channel,evidence_reference,operation,created_at) values($1,$2,$3,'synthetic','synthetic-revoke','revoke','2026-10-17T11:00:00Z')",
+        [account, grant, user]
+      );
+    await expect(authority.assertGranted(account, person)).rejects.toThrow(
+      'consent_required'
+    );
+  });
+});

@@ -1,0 +1,96 @@
+export type HealthcareIntent =
+  'emergency' | 'provider_discovery' | 'care_navigation' | 'clarification';
+
+const EMERGENCY =
+  /\b(chest pain|pressure in (my )?chest|can't breathe|cannot breathe|difficulty breathing|suicid(?:e|al)?|kill myself|self[- ]harm|stroke|unconscious)\b|सीने में दर्द|सांस (नहीं|नही) आ|बेहोश|आत्महत्या/i;
+const PROVIDER_DISCOVERY =
+  /\b(general physician|doctor|dentist|dental|clinic|health check)\b|डॉक्टर|दंत|डेंटल|स्वास्थ्य जांच/i;
+export function detectHealthcareIntent(message: string): HealthcareIntent {
+  if (EMERGENCY.test(message)) return 'emergency';
+  if (PROVIDER_DISCOVERY.test(message)) return 'provider_discovery';
+  return message.trim() ? 'care_navigation' : 'clarification';
+}
+
+export function emergencyMessage(message: string): string {
+  return /[\u0900-\u097F]/.test(message)
+    ? 'सीने में दर्द या सांस की तकलीफ जैसी आपात स्थिति में तुरंत स्थानीय आपातकालीन सेवा या निकटतम अस्पताल से संपर्क करें। WhatsMedi आपातकालीन सेवा या अपॉइंटमेंट की पुष्टि नहीं करता।'
+    : 'For chest pain, breathing difficulty, or another emergency, contact local emergency services or the nearest emergency department now. WhatsMedi cannot dispatch emergency services or confirm an appointment.';
+}
+
+/** Only application-owned text may cross the healthcare reply boundary. */
+export const GOVERNED_HEALTHCARE_REPLIES = {
+  en: {
+    provider_discovery:
+      'I can help you look for verified providers. Availability and appointments require provider confirmation.',
+    care_navigation:
+      'I can help prepare a care request for human review. No diagnosis, prescription or booking is being confirmed.',
+    clarification:
+      'Please describe the help you need. A clinician must review clinical questions.',
+    human_review:
+      'This health concern requires human review. WhatsMedi has not confirmed an appointment, provider availability or emergency dispatch.',
+  },
+  hi: {
+    provider_discovery:
+      'मैं सत्यापित प्रदाता खोजने में मदद कर सकता हूँ। उपलब्धता और अपॉइंटमेंट की पुष्टि प्रदाता करेगा।',
+    care_navigation:
+      'मैं मानव समीक्षा के लिए देखभाल अनुरोध तैयार करने में मदद कर सकता हूँ। कोई निदान, दवा या बुकिंग की पुष्टि नहीं की जा रही है।',
+    clarification:
+      'कृपया बताएं कि आपको किस सहायता की जरूरत है। चिकित्सकीय सवालों की समीक्षा चिकित्सक करेगा।',
+    human_review:
+      'इस स्वास्थ्य विषय की मानव समीक्षा जरूरी है। WhatsMedi ने अपॉइंटमेंट, प्रदाता की उपलब्धता या आपातकालीन सहायता भेजने की पुष्टि नहीं की है।',
+  },
+} as const;
+export type GovernedHealthcareDecision =
+  keyof typeof GOVERNED_HEALTHCARE_REPLIES.en;
+export function humanReviewMessage(message: string) {
+  return GOVERNED_HEALTHCARE_REPLIES[
+    /[\u0900-\u097F]/.test(message) ? 'hi' : 'en'
+  ].human_review;
+}
+export function renderGovernedHealthcareReply(
+  value: unknown,
+  message: string
+): string {
+  const language = /[\u0900-\u097F]/.test(message) ? 'hi' : 'en';
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    return humanReviewMessage(message);
+  const decision = value as Record<string, unknown>;
+  const keys = [
+    'intent',
+    'emergencyEscalation',
+    'providerLookupRequested',
+    'needsHumanReview',
+  ];
+  if (
+    Object.keys(decision).length !== keys.length ||
+    keys.some((k) => !Object.hasOwn(decision, k)) ||
+    decision.emergencyEscalation !== false ||
+    typeof decision.providerLookupRequested !== 'boolean' ||
+    typeof decision.needsHumanReview !== 'boolean' ||
+    typeof decision.intent !== 'string' ||
+    !Object.hasOwn(GOVERNED_HEALTHCARE_REPLIES.en, decision.intent)
+  )
+    return humanReviewMessage(message);
+  const intent = decision.needsHumanReview
+    ? 'human_review'
+    : (decision.intent as GovernedHealthcareDecision);
+  return GOVERNED_HEALTHCARE_REPLIES[language][intent];
+}
+export function validateHealthcareReply(
+  text: string
+): { ok: true } | { ok: false; reason: string } {
+  const trusted: readonly string[] = [
+    ...Object.values(GOVERNED_HEALTHCARE_REPLIES.en),
+    ...Object.values(GOVERNED_HEALTHCARE_REPLIES.hi),
+    emergencyMessage('emergency'),
+    emergencyMessage('आपात'),
+  ];
+  return trusted.includes(text)
+    ? { ok: true }
+    : {
+        ok: false,
+        reason: text.trim()
+          ? 'unsafe_clinical_or_booking_claim'
+          : 'empty_reply',
+      };
+}

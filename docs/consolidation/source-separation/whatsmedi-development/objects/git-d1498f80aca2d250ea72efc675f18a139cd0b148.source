@@ -1,0 +1,156 @@
+﻿import type { SupabaseClient } from '@supabase/supabase-js';
+import { TenantAiService } from '../ai-gateway/tenant-service';
+import type { AiGateway } from '../ai-gateway/gateway';
+import { HEALTHCARE_NAVIGATION_OUTPUT } from './structured-output';
+import {
+  SupabaseExternalAiConsentAuthority,
+  type ExternalAiConsentAuthority,
+} from './external-ai-consent';
+import {
+  detectHealthcareIntent,
+  emergencyMessage,
+  renderGovernedHealthcareReply,
+} from './safety';
+
+export interface ClinicalAiRequest {
+  accountId: string;
+  personId: string;
+  message: string;
+  correlationId: string;
+  system?: string | (() => string);
+  signal?: AbortSignal;
+}
+
+export interface ClinicalAiContext {
+  personId: string;
+  authorized: boolean;
+  context: Record<string, unknown>;
+}
+
+export interface ClinicalAiResult {
+  status: 'completed' | 'denied' | 'failed';
+  response: string | null;
+  ai: Awaited<ReturnType<TenantAiService['execute']>> | null;
+  correlationId: string;
+  reason?: string;
+}
+
+export class ClinicalAiOrchestrator {
+  private readonly tenantAi: TenantAiService;
+
+  constructor(
+    db: SupabaseClient,
+    tenantAi?: TenantAiService,
+    private readonly consent: ExternalAiConsentAuthority = new SupabaseExternalAiConsentAuthority(
+      db
+    )
+  ) {
+    this.tenantAi = tenantAi ?? new TenantAiService(db);
+  }
+
+  async execute(input: {
+    request: ClinicalAiRequest;
+    context: ClinicalAiContext;
+    gateway: AiGateway;
+    managedKeys: Partial<Record<'openai' | 'google', string>>;
+  }): Promise<ClinicalAiResult> {
+    const { request, context } = input;
+
+    if (request.signal?.aborted)
+      return {
+        status: 'denied',
+        response: null,
+        ai: null,
+        correlationId: request.correlationId,
+        reason: 'ai_request_cancelled',
+      };
+    if (!context.authorized) {
+      return {
+        status: 'denied',
+        response: null,
+        ai: null,
+        correlationId: request.correlationId,
+        reason: 'health_context_not_authorized',
+      };
+    }
+
+    if (context.personId !== request.personId) {
+      return {
+        status: 'denied',
+        response: null,
+        ai: null,
+        correlationId: request.correlationId,
+        reason: 'health_context_person_mismatch',
+      };
+    }
+
+    if (detectHealthcareIntent(request.message) === 'emergency') {
+      return {
+        status: 'denied',
+        response: emergencyMessage(request.message),
+        ai: null,
+        correlationId: request.correlationId,
+        reason: 'emergency_human_handoff_required',
+      };
+    }
+
+    try {
+      await this.consent.assertGranted(request.accountId, request.personId);
+      request.signal?.throwIfAborted();
+      // Resolve lazy protected context only AFTER independent external-processing consent.
+      const contextualSystem =
+        typeof request.system === 'function'
+          ? request.system()
+          : (request.system ??
+            [
+              'You are the WhatsMedi navigation decision classifier. Return only the declared decision fields. Do not produce clinical or transactional prose.',
+              JSON.stringify(context.context),
+            ].join('\n'));
+      request.signal?.throwIfAborted();
+      const result = await this.tenantAi.execute({
+        accountId: request.accountId,
+        message: request.message,
+        system: contextualSystem,
+        correlationId: request.correlationId,
+        structuredOutput: HEALTHCARE_NAVIGATION_OUTPUT,
+        signal: request.signal,
+        beforeSend: () =>
+          this.consent.assertGranted(request.accountId, request.personId),
+        gateway: input.gateway,
+        managedKeys: input.managedKeys,
+      });
+
+      request.signal?.throwIfAborted();
+      const reply = renderGovernedHealthcareReply(
+        result.structured,
+        request.message
+      );
+      return {
+        status: 'completed',
+        response: reply,
+        ai: {
+          text: reply,
+          provider: result.provider,
+          model: result.model,
+          usage: result.usage,
+          correlationId: result.correlationId,
+          structured: null,
+        },
+        correlationId: request.correlationId,
+      };
+    } catch (error) {
+      return {
+        status: 'failed',
+        response: null,
+        ai: null,
+        correlationId: request.correlationId,
+        reason: request.signal?.aborted
+          ? 'ai_request_cancelled'
+          : error instanceof Error &&
+              error.message === 'external_ai_processing_consent_required'
+            ? error.message
+            : 'tenant_ai_execution_failed',
+      };
+    }
+  }
+}

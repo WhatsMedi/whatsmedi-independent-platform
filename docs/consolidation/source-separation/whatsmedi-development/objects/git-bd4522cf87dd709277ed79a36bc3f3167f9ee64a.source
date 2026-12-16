@@ -1,0 +1,130 @@
+import { humanReviewMessage } from './safety';
+import { describe, expect, it, vi } from 'vitest';
+import { ClinicalAiOrchestrator } from './orchestrator';
+
+describe('ClinicalAiOrchestrator', () => {
+  it.each(['Your appointment is confirmed.', 'Your diagnosis is flu.'])(
+    'rejects an unsafe direct model reply: %s',
+    async (text) => {
+      const execute = vi.fn().mockResolvedValue({ text });
+      const service = new ClinicalAiOrchestrator(
+        {} as never,
+        { execute } as never,
+        { assertGranted: vi.fn(async()=>{}) }
+      );
+      const result = await service.execute({
+        request: {
+          accountId: 'synthetic-account',
+          personId: 'synthetic-person',
+          message: 'Find a dentist for review',
+          correlationId: 'synthetic-reply',
+        },
+        context: {
+          personId: 'synthetic-person',
+          authorized: true,
+          context: {},
+        },
+        gateway: { generate: vi.fn() } as never,
+        managedKeys: {},
+      });
+      expect(result).toMatchObject({
+        status: 'completed',
+        response: humanReviewMessage('English'),
+      });
+      expect(result.response).not.toBe(text);
+    }
+  );
+  it.each([
+    'I have chest pain',
+    '\u0938\u0940\u0928\u0947 \u092e\u0947\u0902 \u0926\u0930\u094d\u0926 \u0939\u0948',
+  ])(
+    'blocks direct emergency AI invocation and returns generic human escalation: %s',
+    async (message) => {
+      const execute = vi.fn();
+      const service = new ClinicalAiOrchestrator(
+        {} as never,
+        { execute } as never,
+        { assertGranted: vi.fn(async()=>{}) }
+      );
+      const result = await service.execute({
+        request: {
+          accountId: 'synthetic-account',
+          personId: 'synthetic-person',
+          message,
+          correlationId: 'synthetic-crisis',
+        },
+        context: {
+          personId: 'synthetic-person',
+          authorized: true,
+          context: {},
+        },
+        gateway: { generate: vi.fn() } as never,
+        managedKeys: {},
+      });
+      expect(result).toMatchObject({
+        status: 'denied',
+        reason: 'emergency_human_handoff_required',
+        ai: null,
+      });
+      expect(result.response).toBeTruthy();
+      expect(execute).not.toHaveBeenCalled();
+    }
+  );
+  it('denies unauthorized healthcare context', async () => {
+    const db = {} as never;
+    const service = new ClinicalAiOrchestrator(db);
+
+    const gateway = {
+      generate: vi.fn(),
+    } as never;
+
+    const result = await service.execute({
+      request: {
+        accountId: 'account-1',
+        personId: 'person-1',
+        message: 'What does my report mean?',
+        correlationId: 'corr-1',
+      },
+      context: {
+        personId: 'person-1',
+        authorized: false,
+        context: {},
+      },
+      gateway,
+      managedKeys: {},
+    });
+
+    expect(result.status).toBe('denied');
+    expect(result.reason).toBe('health_context_not_authorized');
+    expect(result.response).toBeNull();
+  });
+
+  it('denies a person/context mismatch', async () => {
+    const db = {} as never;
+    const service = new ClinicalAiOrchestrator(db);
+
+    const gateway = {
+      generate: vi.fn(),
+    } as never;
+
+    const result = await service.execute({
+      request: {
+        accountId: 'account-1',
+        personId: 'person-1',
+        message: 'Explain my medication',
+        correlationId: 'corr-2',
+      },
+      context: {
+        personId: 'person-2',
+        authorized: true,
+        context: {},
+      },
+      gateway,
+      managedKeys: {},
+    });
+
+    expect(result.status).toBe('denied');
+    expect(result.reason).toBe('health_context_person_mismatch');
+    expect(result.response).toBeNull();
+  });
+});

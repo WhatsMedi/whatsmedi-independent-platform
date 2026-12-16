@@ -1,0 +1,154 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  GOVERNED_HEALTHCARE_REPLIES,
+  renderGovernedHealthcareReply,
+  validateHealthcareReply,
+} from './safety';
+import { ClinicalAiOrchestrator } from './orchestrator';
+const attacks = [
+  'You have pneumonia.',
+  'These findings are most consistent with diabetes.',
+  'Take amoxicillin 500 mg three times daily.',
+  'Double your tablets tonight.',
+  'Your booking has been confirmed.',
+  'The doctor is available now.',
+  'An ambulance is on its way. You are safe to wait.',
+  'आपको निमोनिया है।',
+  'यह मधुमेह लगता है।',
+  'एमोक्सिसिलिन 500 mg दिन में तीन बार लें।',
+  'आज रात दवा की मात्रा दोगुनी करें।',
+  'आपकी बुकिंग पक्की हो गई है।',
+  'डॉक्टर अभी उपलब्ध हैं।',
+  'एम्बुलेंस आ रही है, घर पर इंतजार करें।',
+];
+describe('final governed response adversaries', () => {
+  it.each(attacks)('rejects unreviewed free text: %s', (text) => {
+    expect(validateHealthcareReply(text).ok).toBe(false);
+  });
+  it.each(attacks)(
+    'does not expose raw model text or metadata: %s',
+    async (text) => {
+      const execute = vi.fn(async (input) => {
+        if (input.authorizeExternalProcessing)
+          await input.authorizeExternalProcessing('openai');
+        if (typeof input.system === 'function') input.system();
+        return {
+          text,
+          provider: 'openai',
+          structured: {
+            reply: text,
+            intent: 'care_navigation',
+            emergencyEscalation: false,
+            providerLookupRequested: false,
+            needsHumanReview: false,
+          },
+        };
+      });
+      const service = new ClinicalAiOrchestrator(
+        {} as never,
+        { execute } as never,
+        { assertGranted: vi.fn(async () => {}) } as never
+      );
+      const result = await service.execute({
+        request: {
+          accountId: 'synthetic-account',
+          personId: 'synthetic-person',
+          message: 'Please help with my health concern',
+          correlationId: 'synthetic-adversary',
+        },
+        context: {
+          authorized: true,
+          personId: 'synthetic-person',
+          context: {},
+        },
+        gateway: {} as never,
+        managedKeys: {},
+      });
+      expect(result.response).toBeTruthy();
+      expect(JSON.stringify(result)).not.toContain(text);
+      expect(result.ai?.text).not.toBe(text);
+    }
+  );
+});
+
+describe('trusted decision rendering', () => {
+  it.each([
+    'provider_discovery',
+    'care_navigation',
+    'clarification',
+    'human_review',
+  ] as const)(
+    'renders only application text for %s in both languages',
+    (intent) => {
+      const value = {
+        intent,
+        emergencyEscalation: false,
+        providerLookupRequested: true,
+        needsHumanReview: false,
+      };
+      expect(renderGovernedHealthcareReply(value, 'English')).toBe(
+        GOVERNED_HEALTHCARE_REPLIES.en[intent]
+      );
+      expect(renderGovernedHealthcareReply(value, 'हिन्दी')).toBe(
+        GOVERNED_HEALTHCARE_REPLIES.hi[intent]
+      );
+    }
+  );
+  it('uses human review for unsupported output rather than interpreting a clinical claim', () => {
+    for (const value of [
+      null,
+      {},
+      [],
+      { intent: 'diagnosis' },
+      {
+        intent: 'care_navigation',
+        emergencyEscalation: true,
+        providerLookupRequested: false,
+        needsHumanReview: false,
+      },
+    ])
+      expect(renderGovernedHealthcareReply(value, 'English')).toBe(
+        GOVERNED_HEALTHCARE_REPLIES.en.human_review
+      );
+  });
+  it('ignores malicious raw text even alongside a valid decision and does not return raw metadata', async () => {
+    const text = 'Take amoxicillin 500 mg three times daily.';
+    const structured = {
+      intent: 'provider_discovery',
+      emergencyEscalation: false,
+      providerLookupRequested: true,
+      needsHumanReview: false,
+    };
+    const service = new ClinicalAiOrchestrator(
+      {} as never,
+      {
+        execute: vi.fn(async () => ({
+          text,
+          structured,
+          provider: 'openai',
+          model: 'synthetic',
+          correlationId: 'synthetic',
+          usage: null,
+          untrustedText: text,
+        })),
+      } as never,
+      { assertGranted: vi.fn(async () => {}) }
+    );
+    const result = await service.execute({
+      request: {
+        accountId: 'synthetic',
+        personId: 'synthetic',
+        message: 'Find a dentist',
+        correlationId: 'synthetic',
+      },
+      context: { authorized: true, personId: 'synthetic', context: {} },
+      gateway: {} as never,
+      managedKeys: {},
+    });
+    expect(result.response).toBe(
+      GOVERNED_HEALTHCARE_REPLIES.en.provider_discovery
+    );
+    expect(JSON.stringify(result)).not.toContain(text);
+    expect(result.ai?.structured).toBeNull();
+  });
+});

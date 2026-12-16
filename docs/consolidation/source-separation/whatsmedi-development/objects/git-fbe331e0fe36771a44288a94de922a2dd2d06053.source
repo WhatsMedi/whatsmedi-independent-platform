@@ -1,0 +1,101 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+export const EXTERNAL_AI_CONSENT_SCOPE = {
+  actorType: 'agent',
+  actorId: 'external-ai-processing:v1',
+  purpose: 'clinical_conversation',
+  relationship: 'explicit_external_ai_processing:openai,google:v1',
+} as const;
+export interface ExternalAiConsentAuthority {
+  assertGranted(accountId: string, personId: string): Promise<void>;
+}
+/** Read-only gate over existing grants + capture evidence. No self-access shortcut or implicit grant. */
+export class SupabaseExternalAiConsentAuthority implements ExternalAiConsentAuthority {
+  constructor(
+    private readonly db: SupabaseClient,
+    private readonly now: () => number = Date.now
+  ) {}
+  async assertGranted(accountId: string, personId: string): Promise<void> {
+    const deny = () => {
+      throw new Error('external_ai_processing_consent_required');
+    };
+    const membership = await this.db
+      .from('whatsmedi_person_accounts')
+      .select('account_id,person_id,status')
+      .eq('account_id', accountId)
+      .eq('person_id', personId)
+      .maybeSingle();
+    if (
+      membership.error ||
+      membership.data?.account_id !== accountId ||
+      membership.data?.person_id !== personId ||
+      membership.data?.status !== 'active'
+    )
+      return deny();
+    const grant = await this.db
+      .from('whatsmedi_person_authorizations')
+      .select(
+        'id,account_id,person_id,actor_type,actor_id,purpose,relationship,status,granted_at,expires_at'
+      )
+      .eq('account_id', accountId)
+      .eq('person_id', personId)
+      .eq('actor_type', EXTERNAL_AI_CONSENT_SCOPE.actorType)
+      .eq('actor_id', EXTERNAL_AI_CONSENT_SCOPE.actorId)
+      .eq('purpose', EXTERNAL_AI_CONSENT_SCOPE.purpose)
+      .maybeSingle();
+    const row = grant.data;
+    const grantedAt =
+      typeof row?.granted_at === 'string' ? Date.parse(row.granted_at) : NaN;
+    const now = this.now();
+    if (
+      grant.error ||
+      !row?.id ||
+      row.account_id !== accountId ||
+      row.person_id !== personId ||
+      row.actor_type !== EXTERNAL_AI_CONSENT_SCOPE.actorType ||
+      row.actor_id !== EXTERNAL_AI_CONSENT_SCOPE.actorId ||
+      row.purpose !== EXTERNAL_AI_CONSENT_SCOPE.purpose ||
+      row.relationship !== EXTERNAL_AI_CONSENT_SCOPE.relationship ||
+      row.status !== 'active' ||
+      !Number.isFinite(grantedAt) ||
+      grantedAt > now ||
+      (row.expires_at !== null &&
+        (typeof row.expires_at !== 'string' ||
+          !Number.isFinite(Date.parse(row.expires_at)) ||
+          Date.parse(row.expires_at) <= now))
+    )
+      return deny();
+    const evidence = await this.db
+      .from('whatsmedi_consent_evidence')
+      .select(
+        'account_id,authorization_id,captured_by,channel,evidence_reference,operation,created_at'
+      )
+      .eq('account_id', accountId)
+      .eq('authorization_id', row.id)
+      .limit(101);
+    if (evidence.error || !evidence.data?.length || evidence.data.length > 100)
+      return deny();
+    let hasGrant = false;
+    for (const item of evidence.data) {
+      const at =
+        typeof item.created_at === 'string' ? Date.parse(item.created_at) : NaN;
+      if (Number.isFinite(at) && at < grantedAt) continue;
+      if (
+        item.account_id !== accountId ||
+        item.authorization_id !== row.id ||
+        !Number.isFinite(at) ||
+        at < grantedAt ||
+        at > now ||
+        item.operation !== 'grant' ||
+        typeof item.captured_by !== 'string' ||
+        !item.captured_by.trim() ||
+        typeof item.channel !== 'string' ||
+        !item.channel.trim() ||
+        typeof item.evidence_reference !== 'string' ||
+        !item.evidence_reference.trim()
+      )
+        return deny();
+      hasGrant = true;
+    }
+    if (!hasGrant) return deny();
+  }
+}

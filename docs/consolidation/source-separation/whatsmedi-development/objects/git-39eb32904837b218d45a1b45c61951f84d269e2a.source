@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import {
+  detectHealthcareIntent,
+  emergencyMessage,
+  validateHealthcareReply,
+  GOVERNED_HEALTHCARE_REPLIES,
+} from './safety';
+
+describe('healthcare AI application safety boundary', () => {
+  it('accepts only exact application-owned templates',()=>{for(const replies of Object.values(GOVERNED_HEALTHCARE_REPLIES))for(const text of Object.values(replies))expect(validateHealthcareReply(text).ok).toBe(true);});
+  it.each([
+    'I am suicidal',
+    'I am thinking about suicide',
+    'I want to kill myself',
+    'self-harm',
+  ])('routes explicit crisis language before model use: %s', (message) => {
+    expect(detectHealthcareIntent(message)).toBe('emergency');
+  });
+  it('detects English and Hindi emergencies deterministically before model use', () => {
+    expect(detectHealthcareIntent('I have chest pain')).toBe('emergency');
+    expect(detectHealthcareIntent('मेरे सीने में दर्द है')).toBe('emergency');
+    expect(emergencyMessage('मेरे सीने में दर्द है')).toContain('आपात');
+  });
+  it('routes routine discovery without inventing a booking and blocks unsafe claims', () => {
+    expect(
+      detectHealthcareIntent('I need a general physician for a health check-up')
+    ).toBe('provider_discovery');
+    expect(validateHealthcareReply('Your appointment is confirmed.').ok).toBe(
+      false
+    );
+    expect(
+      validateHealthcareReply(
+        'I can help you search verified providers; availability needs confirmation.'
+      ).ok
+    ).toBe(false);
+    expect(
+      detectHealthcareIntent('I have dental pain and need a dentist')
+    ).toBe('provider_discovery');
+    expect(
+      validateHealthcareReply(
+        'I cannot confirm an available booking. I can help prepare a request for provider review.'
+      ).ok
+    ).toBe(false);
+  });
+});
