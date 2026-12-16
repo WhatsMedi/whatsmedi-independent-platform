@@ -1,3 +1,4 @@
+import { isPrivatePharmacyPreviewConfigured } from '@/whatsmedi/pharmacy-network/private-preview-config';
 import { requireRole, ForbiddenError } from '@/lib/auth/account';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { authorizeAccountAccess } from '@/whatsmedi/operations/account-authorization';
@@ -10,10 +11,7 @@ export const dynamic='force-dynamic';
 /** Explicitly restricted to the existing synthetic preview project.
  * Real pharmacy data and production deployment are not approved here. */
 function configured(){
-  return process.env.VERCEL_ENV==='preview' &&
-    process.env.WHATSMEDI_WPN_PRIVATE_DRAFTS_ENABLED==='true' &&
-    process.env.NEXT_PUBLIC_SUPABASE_URL==='https://kcwfjvyjpypysxqznqnc.supabase.co' &&
-    Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.WHATSMEDI_WPN_PRIVATE_ORIGIN);
+  return isPrivatePharmacyPreviewConfigured(process.env, false);
 }
 function unavailable(){
   return Response.json({error:'PRIVATE_DRAFTS_DISABLED'},{status:503,headers:{'Cache-Control':'private, no-store'}});

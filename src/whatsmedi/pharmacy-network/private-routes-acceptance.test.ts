@@ -59,6 +59,20 @@ describe('mounted WPN private route acceptance — mocked transport only',()=>{
     expect((await credentials.GET(get())).status).toBe(503);
     expect(mock.admin).not.toHaveBeenCalled();
   });
+  it.each(['http://wpn.example.invalid', 'not-a-url', 'https://wpn.example.invalid/private', 'https://user:pass@wpn.example.invalid', 'https://wpn.example.invalid?token=fixture'])('rejects an invalid preview origin before any private read: %s',async invalidOrigin=>{
+    vi.stubEnv('WHATSMEDI_WPN_PRIVATE_ORIGIN',invalidOrigin);
+    for(const route of [disclosure,credentials,workspace]){
+      expect((await route.GET(get())).status).toBe(503);
+    }
+    expect(mock.role).not.toHaveBeenCalled();
+    expect(mock.admin).not.toHaveBeenCalled();
+  });
+  it('keeps disclosure-only preview distinct from credential fixture permission',async()=>{
+    vi.stubEnv('WHATSMEDI_WPN_CREDENTIAL_FIXTURES_ENABLED','false');
+    expect((await disclosure.GET(get())).status).toBe(200);
+    expect((await credentials.GET(get())).status).toBe(503);
+    expect((await workspace.GET(get())).status).toBe(503);
+  });
   it('rejects caller authorization headers and cross-origin writes before database reads',async()=>{
     const headers={authorization:'Bearer fictional'};
     for(const route of [disclosure,credentials]){

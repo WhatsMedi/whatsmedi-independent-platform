@@ -1,3 +1,4 @@
+import { isPrivatePharmacyPreviewConfigured } from '@/whatsmedi/pharmacy-network/private-preview-config';
 import { requireRole, ForbiddenError, UnauthorizedError } from '@/lib/auth/account';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { checkRateLimit } from '@/lib/rate-limit';
@@ -12,11 +13,7 @@ export const runtime='nodejs';
 export const dynamic='force-dynamic';
 const reply=(status:number,body:unknown)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 function configured(){
-  return process.env.VERCEL_ENV==='preview' &&
-    process.env.WHATSMEDI_WPN_PRIVATE_DRAFTS_ENABLED==='true' &&
-    process.env.WHATSMEDI_WPN_CREDENTIAL_FIXTURES_ENABLED==='true' &&
-    process.env.NEXT_PUBLIC_SUPABASE_URL==='https://kcwfjvyjpypysxqznqnc.supabase.co' &&
-    Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.WHATSMEDI_WPN_PRIVATE_ORIGIN);
+  return isPrivatePharmacyPreviewConfigured(process.env, true);
 }
 async function context(){
   const ctx=await requireRole('admin');
