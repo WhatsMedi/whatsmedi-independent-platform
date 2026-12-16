@@ -1,0 +1,44 @@
+import { createHash } from 'node:crypto';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { AgentAuditEvent, AgentAuditSink } from './audit';
+
+export const outcomeCorrelation = (value: string) =>
+  createHash('sha256').update(value).digest('hex');
+type Stage =
+  | 'runtime'
+  | 'outbound.claim'
+  | 'outbound.accepted'
+  | 'outbound.uncertain'
+  | 'cancelled'
+  | 'blocked';
+/** Existing audit contract. Only fixed status codes/counts; never message, person, phone or error text. */
+export class DurableHealthOutcome implements AgentAuditSink {
+  constructor(
+    private readonly db: SupabaseClient,
+    private readonly accountId: string,
+    private readonly correlationId: string
+  ) {}
+  async event(
+    stage: Stage,
+    metadata: Record<string, string | number | boolean> = {}
+  ): Promise<boolean> {
+    const { data, error } = await this.db.rpc(
+      'record_whatsmedi_health_outcome',
+      {
+        p_account_id: this.accountId,
+        p_correlation_id: outcomeCorrelation(this.correlationId),
+        p_stage: stage,
+        p_metadata: metadata,
+      }
+    );
+    if (error || typeof data !== 'boolean')
+      throw new Error('health_outcome_unavailable');
+    return data;
+  }
+  async record(event: AgentAuditEvent): Promise<void> {
+    await this.event('runtime', {
+      status: event.status,
+      actionCount: event.actions.length,
+    });
+  }
+}
