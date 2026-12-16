@@ -1,0 +1,127 @@
+# WhatsMedi™ — Universal Provider Revenue & Pricing Policy V2.0
+
+**Document:** WM-COM-UNIVERSAL-005  
+**Effective status:** PRODUCT PROPOSAL ONLY, not active policy or legally approved commercial tariffs.  
+**Date:** 2026-10-28 • **PR:** #19 • **Supersedes:** category-specific interpretations of pricing plans, not category-specific legal requirements.
+
+## Universal doctrine
+
+One commercial pricing engine for *every* provider ecosystem, every service type and every tenant, but **one rate card does not make one legal entitlement**. WhatsMedi is a universal seeker/provider communication and service orchestration interface, rather than owner of all care or earnings. Providers fund specifically contracted business software, AI, WhatsApp and permitted transactions. Independent providers remain discoverable even if they refuse subscription or fee terms.
+
+**Provider pays** only when it has voluntarily accepted a binding and lawful provider or network agreement. Full SaaS enrolment is optional; limited transaction enrolment + processor-mandated verification is still mandatory for managed checkout. AI intermediation or a visible listing alone does not give WhatsMedi a right to charge. Seekers retain provider choice and fair ranking.
+
+## I. One universal rate card (proposed commercial target)
+
+| Code | Billing model | Fee | Subscription | Trigger |
+|---|---|---|---|---|
+| U0 | Uncontracted provider | 0% | ₹0 | No provider billing |
+| U1 | Core eligible transaction | **5%** | ₹0 | Legally eligible, contract + confirmed fulfilled service |
+| U2 | Assisted eligible transaction | **7%** | ₹0 | U1 + separately specified extra staffed/coordination work |
+| U3 | Managed eligible fulfilment | **9%** | ₹0 | U2 + actual additional nonclinical operations/delivery work |
+| U4 | Growth SaaS eligible transaction | **3%** | ₹1,499/month | Independent provider SaaS + separate lawful transaction agreement |
+| U5 | Pro SaaS eligible transaction | **2%** | ₹3,999/month | Provider SaaS and documented transaction work |
+| U6 | Enterprise / licensed network | Negotiated | Custom | Valid signed enterprise/network terms; not automatic 5% |
+| U7 | Restricted clinical/regulated/public service | 0% patient-linked commission by default | Independent SaaS, actual AI/communications/operations charges | Legal, professional and statutory constraints take priority |
+
+**Proposed progressive U1 volume pricing:** first ₹5 lakh eligible monthly net fulfilled value at 5%; next ₹20 lakh at 4%; above ₹25 lakh at 3%, calculated on marginal bands. Not retrospectively discounted, no uncontracted GMV counted. U2/U3/U4/U5 rates do not additionally receive U1 discounts unless independently negotiated. Enterprise overrides must be signed and reviewed.
+
+Core/Assisted/Managed are alternatives, never stacked. Upsells require independently specified work and true costs, not automatic percentage addition. All percentages are business hypotheses, not verified market rates.
+
+## II. Provider-agnostic contracts, category-specific legal gating
+
+The engine has seven independent inputs:
+1. **Provider identity/role and merchant status:** provider_id, branch_id, contract_id, signed tier, expiry, authorised payout identity, source network.
+2. **Service type:** category, specialty, service code, clinical risk, jurisdiction, professional licensing, restrictions.
+3. **Commercial plan:** U0–U7, rate table version, volume schedule and excluded amounts.
+4. **Legally approved fee mechanism:** category+service+jurisdiction-specific written clearance, signoff ID, expiry and audit, deployed by controlled policy registry, not supplied by an LLM or user.
+5. **Actual transaction capability:** direct provider/approved partner/manual documented confirmation and authenticated evidence.
+6. **Service fulfilment state:** booked is not performed, performed is not paid, and paid is not consented care; earning event and refund logic contract-specific.
+7. **Provider-paid expenses:** only explicitly accepted, actual or capped payment processing, AI model, message templates, human exception handling and required tax.
+
+### Mandatory fail-closed category defaults
+
+- Doctors/medical consultations, hospitals and clinical procedures, diagnostic referrals, imaging, medical nursing, professional mental-health services, dialysis, surgical care, blood bank/transplant, ambulance emergencies, regulated prescription/pharmacy, insurance/TPA and public-scheme services: **do not charge patient-linked commission** by default.
+- Independent subscriptions and genuinely distinct software, administrative workflows, AI and messaging are separately chargeable where contractually and legally sound. A per-patient technology charge can still be unlawful in substance if it procures medical referrals; do not merely rename commissions.
+- Nonclinical fitness/yoga, eligible nonmedical home support, approved logistics and some nonregulated equipment rental may be reviewed for 5/7/9% transaction tiers; each still requires formal policy clearance, contracts, provider identity and permitted payment routes.
+- Every future new provider class inherits **DENY percentage fee** until the legal policy registry explicitly allows its particular service. This keeps the commercial *engine* universal while new legal categories remain controlled.
+- Any emergency or safety escalation operates regardless of provider account balance or platform earnings.
+
+## III. The universal payment flow
+
+1. Seeker contacts WhatsMedi via public +91 7060 112 112 or WhatsMedi app/web.
+2. AI routes to category agent; identifies safety, consent, service and provider chosen by seeker.
+3. Provider is enrolled, network-enabled, transaction-only agreed, or independent/uncontracted.
+4. Provider participant accepts scope/tier, signs valid contract and completes applicable payment processor identity/merchant checks.
+5. Trusted policy engine checks legal method: eligible U1–U5, U7 technology-only, network custom, or no provider fee.
+6. Provider submits actual quote and verified slot/availability; seeker authorises; restricted checkout goes to secure PWA/approved PA.
+7. Booking, real service fulfilment, refund/dispute and payment events feed ServiceRequest + Value Ledger, not inferred from AI conversation.
+8. Eligible provider transaction fee accrues only on agreed earned event, with correct refund/tax adjustments; provider-paid actual expenses are booked by contract and notified transparently.
+9. Seeker and provider each continue using their own WhatsApp conversation with WhatsMedi; patient and clinician can communicate directly where necessary and legal.
+10. Health OS and HealthMap update only from permitted, source-verified events with consent, source, corrections and governance.
+
+**Do not** handle funds as an unlicensed payment aggregator. RBI's 2025 PA directions require merchant contracts, marketplace seller onboarding and due diligence. Use authorised payment partners with approved linked-merchant/split capabilities.
+
+## IV. Universal provider experience, one contract system
+
+The same Agreement + Fee Policy + Usage Wallet + Value Ledger objects serve doctors, clinics, hospitals, laboratories, imaging, pharmacies, ambulances, homecare, dentistry, ophthalmology, mental health, rehabilitation, dialysis, fitness/wellness, AYUSH, equipment, insurers, enterprises, government, logistics, blood banks, specialist services, and future registered provider classes. A provider-specific plugin declares only its service/clinical/permitted commercial capabilities.
+
+Provider sees:
+- identification and service scope, tier description and acceptance record;
+- headline rate and **all-in effective cost** including taxes and processors, AI/messages, duties and refund conditions;
+- actual benefit provided, bookings and proven completions, not merely unqualified leads;
+- prepaid wallet caps, paused nonessential service rules, VAT/GST treatment and status;
+- payout and invoicing, source evidence, dispute and cancellation path.
+
+Seeker sees real provider identity and relevant licensing, actual price, independent provider status, and who is charging/performing the service. No hidden fee-driven clinical ranking, involuntary consent, forced contact concealment or false provider confirmation.
+
+## V. Example fee calculations, all prices hypothetical
+
+On a ₹2,000 service in an eligible *nonclinical* category with a valid signed arrangement:
+- U1 Core 5% = ₹100 fee.
+- U2 Assisted 7% = ₹140 fee.
+- U3 Managed 9% = ₹180 fee.
+- U4 Growth 3% = ₹60 fee + ₹1,499/month SaaS.
+- U5 Pro 2% = ₹40 fee + ₹3,999/month SaaS.
+- U0 uncontracted or U7 restricted patient-linked referral = ₹0 commission.
+
+Illustrative payment cost ₹30, AI/messaging ₹12, both explicitly allocated to provider: on U1, provider total before tax is ₹100+₹30+₹12=₹142 (7.1%) and theoretical settlement ₹1,858; ₹30 paid to PA, ₹12 offset by corresponding AI cost, so platform 5% fee ₹100 is **not profit**.
+
+Progressive U1 at ₹30 lakh monthly eligible fulfilled GMV: ₹25,000 + ₹80,000 + ₹15,000 = ₹1,20,000 (4% blended).
+
+Never apply the ₹2,000 calculation as a justified referral fee on an actual blood test, medical consultation, diagnosis, prescription, ambulance emergency or hospital procedure. Legal review is required for any specialised fee mechanism.
+
+## VI. Required technical contracts
+
+- ProviderCategoryRegistry (open-ended codes, reviewed capability contract, default-closed fee eligibility).
+- Merchant/ProviderAgreement (identity, branch, tier, consideration, electronic consent, signatory, date and expiry).
+- CategoryLegalFeePolicy (jurisdiction, category and service, specific allowed mechanism, approval source, review/expiry).
+- UnifiedServiceRequest and Episode (all services, independent provider child orders, authorisation, clinical safety).
+- RevenueQuote (money in paise, zero/approved fee, basis, volume, taxes, wallet and processor attribution, validity).
+- RevenueAccrual (verified earned event, refunds, disputes, correction history, ledger evidence).
+- PaymentAdapter (authorised processor/merchant confirmation and permitted settlement).
+- AIUsageWallet (provider prepaid account, cap/expiry/receipt, access on pause).
+- WhatsMediValueLedger (platform fee vs GMV vs refunds vs processor/AI/WhatsApp/human costs and contribution).
+
+Pure pricing engine should **not initiate a real charge**. The revenue API must require signed legal-policy registry decisions and provider agreement before invoking processor tooling. Block spoofing, idempotency/replays, expired policies, cross-tenant approvals and altered contract rates.
+
+## VII. Nonnegotiable acceptance tests
+
+1. New provider category or missing legal approval returns 0% regardless of tier.
+2. Named provider with no commercial contract returns 0% provider fee despite seeker using central WhatsApp.
+3. Physician consultations/diagnostic specimen referrals/hospital clinical booking cannot receive U1–U5 referral commission even with partner consent.
+4. U1 5% on eligible ₹2,000 returns ₹100; U2 ₹140; U3 ₹180; U4 ₹60; U5 ₹40.
+5. U1 progressive ₹30 lakh returns ₹1.2 lakh marginally.
+6. Missing KYC, unsigned agreement, expired approval, unverified fulfilment, disputed/refunded order disallows earning/payout.
+7. Provider-paid processing and AI are contractually agreed, itemised; do not overclaim as platform margin.
+8. One seeker with 4 independent provider child orders has 4 separately governed fee/merchant decisions; no leaking data or double billing.
+9. AI/WhatsApp window restrictions and secure prohibited goods checkout enforced.
+10. Provider/SaaS plan change or category migration cannot bypass clinical legal blocks.
+
+## Source-of-truth
+
+- NMC, Indian Medical Council Code of Medical Ethics 2002 §6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+- NMC, 2026-10-06 Ethical Advertising/Public Communication Guidelines listing: https://nmc.org.in/whats-new
+- RBI PA Master Directions 2025, §10(a) and §13(f): https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+- Meta WhatsApp Business Policy 2026-09-23: https://whatsappbusiness.com/policy/
+
+**Implementation status:** Proposed documentation with separately reviewed, fail-closed prototype engine. No production settlement, provider contract signatures, pricing activation or legal certification.

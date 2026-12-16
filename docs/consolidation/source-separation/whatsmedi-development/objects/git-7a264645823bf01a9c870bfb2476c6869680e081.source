@@ -1,0 +1,107 @@
+# WhatsMedi™ Dual-Sided AI Relay & Transaction Continuity — Architecture V1
+**Spec:** WM-RELAY-001 | **Date:** 2026-10-27 | **Status:** Draft proposed design only; not implemented, approved, or production enabled | **Related:** WM-HCGPT-001 / WM-COM-002 / WM-COM-003 and PR #19.
+
+## 1. Product rule
+
+Both seekers and providers use the **single publicly promoted WhatsMedi WhatsApp identity +91 7060 112 112** for service-related conversations; each participant remains in their **own 1:1 WhatsApp conversation with WhatsMedi**. MedCareGPT/WhatsMedi Agent Router links both private sessions to the same governed ServiceRequest, with scoped, minimal relay payloads and traceable events. The seeker-side assistant and provider-side assistant are different roles/workflows under one orchestration engine.
+
+Commercial objective: maximise end-to-end on-platform **convenience, continuity, attributable contracted value and lawful earned platform fees** without forcing all providers into SaaS or misrepresenting actual integrations. "Non-enrolled" can mean no SaaS subscription; an independent provider must separately accept actual booking/payment/fee terms before it becomes transaction-enabled.
+
+**No guarantee of no bypass.** People can know the business location/brand or contact each other outside platform, and must be able to do so where necessary for clinical safety, legal rights or dispute resolution. Never mask provider's legal/clinical identity, qualifications or information that must be disclosed by law; only mask direct personal phone/WhatsApp contact numbers where legally appropriate and consented. No coercive patient lock-in, forced care restriction, deceptive obscurity, or blanket restriction on post-booking medical contact.
+
+## 2. Roles and topology
+
+**Seeker WhatsApp → WhatsMedi public WhatsApp**  
+**Provider WhatsApp → same WhatsMedi public WhatsApp**  
+
+Each inbound message carries actual sender WhatsApp ID, canonical inbound event ID, transport source (WaPilot now, Meta adapter potentially later), business public account ID and trace. The backend looks up actor identity, active authorised role, consent, request state, and role-scoped user-to-transaction binding. Provider staff accounts may each have different scopes and must select a reference ID if they manage multiple concurrent services.
+
+The two chats must never directly expose one another's WhatsApp IDs or entire conversation transcripts by default. WhatsMedi is **not** a WhatsApp group and not an unfiltered blind-forward proxy: it transforms and filters relevant business details, seeks approval where required and maintains role-separated audit.
+
+Provider identity and clinic/laboratory name/credentials should be disclosed in the seeker experience. A provider must receive minimal patient details necessary for the service (name, collection address, test requisition, medical safety needs, or reachable contact path when essential), with legitimate permissions. An alternate consented direct-communication route is available if relay technology is insufficient.
+
+## 3. Journey states and evidence gates
+
+`REQUESTED` → `INTENT_VERIFIED` → `SAFETY_AND_CONSENT` → `PROVIDER_SELECTED` → `PROVIDER_INVITED` → `PROVIDER_OPTED_IN` → `QUOTE_CONFIRMED` → `TERMS_AGREED` → `BOOKING_AUTHORISED` → `PROVIDER_CONFIRMED` → `PAYMENT_AUTHORISED` → `SERVICE_IN_PROGRESS` → `FULFILLMENT_EVIDENCE` → `SEEKER_ACKNOWLEDGEMENT_OR_DISPUTE` → `PAYMENT_RECONCILED` → `COMPLETE`.
+
+Other states: `UNAVAILABLE`, `ESCALATED`, `REFUSED`, `NO_REPLY`, `EXTERNAL_HANDOFF`, `CANCELLED`, `REFUND_PENDING`, `DISPUTED`, `PARTIAL_DELIVERY`, `FAILED`.
+
+A user's or model's text alone is not proof of booking, payment, clinician service completion or report delivery. Evidence requirements: provider reply authenticated to invited account, approved quote/version, valid provider terms, processor event where relevant, signed/verified service status and document provenance.
+
+Patients and providers cannot be assumed to share a 24-hour WhatsApp session window. Each recipient's permission, window and approved template rules are checked separately before sending. Outbound unsolicited business outreach to an unknown provider on WhatsApp is **not permitted** without the provider's opt-in and a policy-compliant initiation mechanism. First contact may be via a verified website, opt-in invitation, licensed network, non-WhatsApp channel or the provider initiating a message, subject to law and outreach rules.
+
+## 4. Relay operations
+
+Each service has `request_id`, `seeker_actor_id`, `provider_actor_id`, `provider_entity_id`, `provider_commercial_status`, `transport_roles`, `consent_policy_version`, `provider_legal_identity_verified`, `contact_privacy_preference`, `policy_decision`, `quote_id`, `order_id`, `provider_booking_reference`, `settlement_account_reference`, `fee_agreement_id`, `booking_status`, `service_status`, `fulfilment_evidence`, `message_provenance`.
+
+Inbound seeker: validate signature/idempotency/role; resolve request or start new; ask only necessary clarification; clinical red-flag gate; package/provider discovery; seeker authorises request; transform into permissioned provider inquiry.
+
+Inbound provider: identify verified business/staff role, match request using short-lived token/code or scoped menu; parse confirmation/slot/quote only when evidenced; require human approval where necessary; never infer consent/terms from casual text; send seeker a clear summary without disclosing provider private WhatsApp number.
+
+Transactional replies: conversation-safe templated updates for booking pending, quote, patient acceptance, provider acceptance, sample dispatch, collected, report ready, verified service complete, invoice/receipt, refund/dispute. Use secure web/PWA for sensitive docs, licensed pharmacy transactions and payments where WhatsApp terms/legal or technical needs require.
+
+Escalation: two-way consented voice/teleconsultation/clinician interaction when essential, alternative direct contact as needed, crisis/emergency bypass; human operator must have audit view and minimal-access privileges.
+
+## 5. Prevent revenue leakage lawfully
+
+Use **platform value** not unqualified contact concealment:
+- Verified provider-signed acceptance of discrete booking and lawfully permitted fee policy, including attribution rule, service code, fee basis, complaint/refund and payable trigger.
+- One `WhatsMedi Transaction ID` across quote, provider service order, payer payment, reminder, fulfilment and follow-up, with provider portal/WhatsApp confirm action.
+- Provider convenience: AI receptionist, less repetitive messaging, confirmations, reschedules, billing/reconciliation and reminder status; honest economics.
+- Processor-approved linked merchant flow to allocate lawful platform/processor/provider amounts. Do not hold medical funds in unlicensed platform escrow or postpone provider settlement at will.
+- If provider collects offline, send a provider-signed completion/payment acknowledgement and reconcile separate **only pre-agreed lawful** platform charges; cannot force recovery absent agreement.
+- Optional **narrowly scoped** transaction-introduction and non-circumvention terms may be reviewed by Indian counsel for commercial participants only, but they cannot stop patient-provider contact or override professional duties, consumer rights and fair competition.
+- No provider contract ⇒ provider fee must equal ₹0, including if seeker makes an independent booking. Do not fabricate a platform order or platform-closed service.
+
+## 6. Service-based access exceptions (mandatory)
+
+- Show actual provider legal identity, licence/registration where relevant, facility/service details, and all information required by consumer law.
+- For telemedicine, clinician and patient must identify one another appropriately; clinically needed direct communication always possible, with a suitable mode of communication under clinician judgment.
+- Emergencies (including ambulance), vulnerable users, critical findings or crisis require immediate qualified human/emergency escalation; no relay bottleneck or fee gating.
+- Phlebotomist/homecare staff can see collection address and necessary operational info with consent; if a phone contact is operationally required, obtain explicit permission or arrange masked calling; the one-number front-door concept does not prohibit backend operational IDs.
+- A seeker may cancel, request provider details, complain, withdraw marketing consent or choose another provider; never block for revenue protection.
+- Provider's medical decisions, records, prescription and professional communications are not altered or invented by an AI relay.
+
+## 7. Technical system boundaries
+
+`WaPilotAuthenticatedInbound` → `WACRMEventLedger` → `ActorIdentityAndConsent` → `RequestCorrelation` → `MedCareGPTRouter` → `ClinicalSafetyPolicy` → `ProviderAgent/SeekerAgent` → `RoleScopedMessageRelay` → `ActionAuthorization` → `ProviderIntegrationOrHumanAccept` → `CompliantCheckout` → `VerifiedStatusEvents` → `WhatsMediValueLedger + CRM + HealthOS/HealthMap`.
+
+Do not activate a production public-number transport from documentation alone. Confirm WaPilot incoming/outgoing APIs, proof of account ownership, Meta policy approval and authorized webhooks independently. A single phone number does NOT mean single tenant: per-provider data isolation and per-service role-scoped access remain mandatory. Guard against confused-deputy attacks, provider impersonation, replay, cross-service message bleed, wrong-recipient sends, double booking, duplicate charge and stale conversation state.
+
+## 8. Pilot: blood test ₹2,000 (synthetic fixture first)
+
+Seeker says "I want a blood test at independent XYZ Lab". AI finds actual provider legal identity and possible service. Provider opts in through permitted channel, agrees to request and separate lawful commercial terms if applicable. Seeker sees ₹2,000 price and actual provider identity, approves. Lab confirms sample slot with signed source. Patient may pay through an authorised checkout (or independently, shown accurately). Collection event, specimen receipt, lab report release and follow-up must be verified separately. Any earning by WhatsMedi is only legally allowed and contractual; **medical diagnostic referral fee percentage must remain 0 until competent counsel approves exact structure** under applicable ethics law.
+
+## 9. Mandatory test cases
+
+1. Both actors message one WhatsMedi public number; responses remain in two distinct recipient chats.
+2. Two concurrent orders for same seeker and same provider do not cross-route.
+3. Multiple provider staff roles only access their permitted branch and service.
+4. Provider rejects/no response/declines WhatsApp opt-in ⇒ no illicit outbound messages and no false confirmed booking.
+5. Seeker asks for lab's name/licence, urgent contact, grievance officer or cancellation ⇒ truthfully disclosed or routed.
+6. AI tries to send patient's report to unrelated provider ⇒ deny with auditable reason.
+7. Expired recipient WhatsApp 24-hour window ⇒ approved template only, no silent policy violation.
+8. Uncontracted provider collected direct UPI ⇒ zero WhatsMedi provider receivable; mark external unless verified.
+9. Prepaid provider wallet exhausted ⇒ chargeable nonessential automation pauses; records and emergency/human escalation remain.
+10. Refund/partial service/no-show/duplicate callback ⇒ idempotent ledger and contract-based fee reversal.
+11. Clinician needs direct patient communication ⇒ support clinician-authorised consented direct channel without obstructing care.
+12. Commission on physician/diagnostic referral attempted without legal approval ⇒ deny (rate 0) regardless of quoted platform take rate.
+13. User cannot be forced to disclose unnecessary health information for simple provider discovery.
+14. Verify all success statuses against real source evidence, not simulated fixtures.
+
+## 10. Rollout gate
+
+P0: PR #5/#18/#19 source inventory; establish actual WACRM/WaPilot state and Meta approval.  
+P1: consent, role-specific session correlation, relay contract and deterministic rule engine; mock-only E2E.  
+P2: provider-opt-in invitation and transaction-only contract workflow with human acceptance; one real willing lab/clinic and legally reviewed pricing.  
+P3: signed provider confirmation, approved payment processor, verified service delivery, reconciliation, complaint path.  
+P4: expand to 12 provider categories individually after clinical, payment, commerce, privacy and Meta policy sign-off; support exceptions and status truthfulness.  
+P5: continuous versioned audits, policy updates, monitoring, refund tracking, kill switch and rollback.
+
+**Meta Business Messaging Policy updated 2026-09-23:** https://whatsappbusiness.com/policy/  
+**Meta WhatsApp terms for AI providers:** https://www.facebook.com/legal/terms/  
+**NMC ethics §6.4:** https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002  
+**Consumer protection:** https://consumeraffairs.gov.in/pages/consumer-protection-unit  
+**Razorpay Route linked accounts:** https://razorpay.com/route/
+
+**Final principle:** "One public WhatsMedi identity. Two private AI-assisted chats. One verified, contractually attributable transaction. Direct care contact and consumer rights always preserved."

@@ -1,0 +1,175 @@
+# WhatsMedi™ HealthcareGPT — National All-Seeker, All-Provider, All-Transaction Master Plan
+
+**Spec ID:** WM-HCGPT-ALL-001 • **Version:** 1.0 • **As of:** 27 October 2026 • **Status:** Proposed architecture, not production-ready • **Parent PR:** #19.
+
+This plan extends WM-HCGPT-001 (universal service engine) and WM-COM-002 (transaction-only commercial layer). It is an execution blueprint, not evidence of live provider integrations, permissions, lawful percentage commissions, transaction execution, clinical triage or WhatsApp approval.
+
+## Executive doctrine
+
+**One public WhatsApp identity (+91 7060 112 112), many seeker/provider service journeys, one governed AI orchestrator, one universal transaction ledger, many specialised providers, and many legally distinct commercial arrangements.**
+
+Aim to be the universal *interface* for Indian healthcare, not the sole owner of the underlying healthcare service/payment. Seeker freedom to choose a nonpartner provider is immutable; recommendation rank cannot be purchased or secretly influenced by platform fee. Provider payment is voluntary and enforceable only under valid direct or authorised network contracts. For physician referrals and diagnostics, no percentage-based referral/fee splitting by default. Use category-by-category counsel-approved commercial policies; moving a restricted fee into a technical invoice does not immunise it.
+
+National discoverability is distinct from national fulfilment. No system may assert a booking, price, provider availability, SLA, payment settlement or clinical result without authoritative evidence.
+
+## A. Seeker dimensions — all use the same identity/consent/safety engine
+
+1. Anonymous guest vs identified/ABHA-linked user vs logged-in returning user; ABHA not a blanket requirement.
+2. Adult self, verified proxy/carer, family administrator, minor (appropriate parent/guardian authorisation), elderly/dependent, disabled/accommodation needs, migrant and multilingual user.
+3. First visit; symptomatic concern; preventive check; chronic disease; second opinion; specific physician/provider choice; new-provider discovery; price shopping; urgent/emergency need; repeat service; family/ongoing journey; travel/outstation; rural/limited access; international context with jurisdiction checks.
+4. Self-pay; employer sponsored; insurer/TPA; public scheme/AB-PMJAY or CGHS etc when eligible and integrated; partial benefit/coplay; cash/COD where provider permits; subscription benefit; no-cost publicly funded care; instalment/credit only where legally and processor authorised.
+5. WhatsApp text/voice/image/document when permitted, secure web/PWA/app, support handoff and on-ground; accessibility.
+6. New, partially informed, advanced clinical request, already-prescribed service, procedure requiring clinical authorization; safety flags cannot be bypassed by payment.
+
+## B. Provider taxonomy — extensible registry, no hard-coded universal fee
+
+**Minimum twelve ecosystems**:
+1 doctors/specialists; 2 clinics/polyclinics; 3 hospitals; 4 laboratories/pathology; 5 radiology/imaging; 6 pharmacies; 7 ambulance/emergency operators; 8 home nursing/homecare; 9 dental/ophthalmology; 10 mental health; 11 rehabilitation/physiotherapy/wellness; 12 insurers/TPAs/corporate health.
+
+Registry supports arbitrary, versioned provider *subtypes*: dialysis, infusion, day surgery, maternity, fertility, paediatric care, geriatric care, preventive checkups, vaccination, blood banks, DME and medical equipment, teleconsultation, rehabilitation, medical transportation, palliative/hospice, nutrition, Ayush, community health, diagnostics specimen pickup and government/public facilities. Each subtype must pass licensing, clinical and channel policy checks; avoid implying all are currently bookable.
+
+Provider scale: sole practitioner, microbusiness, branch, hospital chain, franchise, marketplace/network, government institution, charity, corporate, national insurer. Both seeker and provider can initiate work. Keep branch-specific serviceability, license, capability, pricing, language, staff coverage, and availability.
+
+## C. Provider relationship and technical capability are separate axes
+
+**Commercial states**:
+C0 Unaffiliated; C1 contacted/no response; C2 invited/terms pending; C3 transaction-only signed and relevant due diligence; C4 SaaS subscriber without transaction agreement; C5 full SaaS + lawful transaction contract; C6 covered indirectly by documented network agreement; C7 suspended/declined/expired; C8 public/non-commercial.
+
+**Operational integration levels**:
+I0 verified listing/external handoff; I1 assisted manual contact with provider evidence; I2 human/provider portal to accept/reject and post signed quote; I3 contracted aggregator/API read and confirm; I4 direct read/hold/commit/cancel/report API; I5 verified outcome/reconciliation loop. A C4 provider can still be I0 for bookings; a C3 provider can be I2, without SaaS.
+
+**Truth rule**: eligible platform transaction = approved commercial state + sufficiently integrated/confirmed fulfilment route + approved service/category/legal policy + explicit seeker/provider authorisation + verified financial and service evidence. Otherwise WhatsMedi may guide but may not charge a provider percentage or claim transaction control.
+
+## D. Canonical journey matrix
+
+Every seeker interaction is classified by five mutually independent inputs:
+
+- intent: information | care assessment | provider discovery | quote | booking | product/order | service fulfilment | reporting | reimbursement | recurring/follow-up | complaint | emergency;
+- provider: known-choice | open-choice | unavailable | non-existent/unverified | already booked externally;
+- provider state: C0...C8;
+- payment route: no charge | provider direct | approved PA platform checkout | partner marketplace | cash/UPI to provider | insurer/employer/public payer | split/copay/refund;
+- urgency/compliance: routine | time critical | emergency | high-clinical-risk | restricted goods or sensitive information.
+
+Represent all combinations through a **decision table/policy engine**, never attempt to program one static flow for millions of combinations.
+
+### 24 baseline canonical scenarios
+
+| # | Case | Service/booking truth | Who can pay WhatsMedi |
+|---|---|---|---|
+| 01 | Information request, no booking | Answer + appropriate caveats | subscriber/employer or free |
+| 02 | Routine discovery, enrolled provider | verified listing / confirmed booking if connected | provider SaaS; lawful agreed service fee |
+| 03 | Specific enrolled provider, slot available | reserve after explicit approval | provider per contract |
+| 04 | Specific enrolled provider, slot unavailable | alternatives or waitlist | no completed-transaction fee |
+| 05 | Non-subscriber provider accepts transaction terms | verify merchant, confirm booking | provider only if permitted and contracted |
+| 06 | Non-subscriber declines all terms | external handoff | no provider revenue; optional separate user assistance |
+| 07 | Non-subscriber silent/unreachable | unconfirmed enquiry, clear update | no provider revenue |
+| 08 | Provider accessible via network aggregator | actual network confirmation | network share under signed agreement |
+| 09 | UHI visible but service/slot not enabled | discovery only | no implied fee or booking |
+| 10 | Provider not verified or suspicious | withhold recommendation/action pending checks | zero |
+| 11 | Provider only accepts direct cash/UPI | record external settlement if proven; no fee extraction | only separate permitted invoice/contract, not forced split |
+| 12 | Provider accepts transaction but payment fails | no false confirmation | no fee until agreement's valid earning event |
+| 13 | Provider accepts but later rejects/cancels | cancellation + refund/reversal | reverse fees under policy |
+| 14 | Seeker cancels before/after cutoff | show cancellation terms and evidence | only transparent legitimate nonrefundable fees if allowed |
+| 15 | Patient changes provider mid-flow | preserve consent, new quote, restore holds | new provider's contracted rules only |
+| 16 | Multi-provider episode (consult→lab→pharmacy→homecare) | linked child service requests | fee calculated independently per authorised merchant/service |
+| 17 | One provider offers bundled tests and home collection | itemised quote + source and report proof | only approved platform/service fee |
+| 18 | Repeat booking/subscription | recurring consent/expiry/reconfirmation | subscription or contracted processing |
+| 19 | Insurance/corporate pays partly or fully | verify eligibility/coverage | contracted B2B administration, avoid double payment |
+| 20 | Public-scheme/government provider | scheme-authorised route only | no hidden surcharge; platform revenue only under an authorised contract |
+| 21 | Emergency ambulance/triage | emergency guidance/transfer and urgent human channel | never delay essential help for fee or confirmation |
+| 22 | Restricted prescription goods | support + secure lawful pharmacist flow, no prohibited WhatsApp commerce | separate licensed commerce/software agreement if permitted |
+| 23 | Abnormal clinical result/mental-health crisis | qualified escalation, avoid automated diagnosis | no incentive-driven clinical decision |
+| 24 | Outside coverage, overseas request, language or accessibility mismatch | transparent unsupported route | optional separate sponsor/member plan, never fabricated availability |
+
+### Additional abnormal events supported universally
+
+Incorrect price; stale quote; provider branch closure; unverified licence; uninsured/benefit ineligible; provider changes conditions; duplicate booking; partial fulfilment; no-show by seeker or staff; cancelled ride; delayed report; critical result; wrong report/patient; sensitive-data revocation; withdrawal of consent; booking dispute; billing double debit; settlement pending/failed; partial refund; chargeback; GST mismatch; platform outage; WhatsApp 24-hour window expired; restricted policy; vendor API outage; agent hallucination; abusive/fraudulent user; impersonation; cross-tenant leak; cyberattack. Each requires an explicit status, compensation/refund policy, escalation target, audit trace, and safe fallback.
+
+## E. Business and pricing policy across provider/service categories
+
+- **Clinical medical care and diagnostic referrals:** default 0% take rate until India-qualified healthcare counsel confirms exact counterparty, service nature, contract and applicability of professional ethics. Consider independently priced value-proven software, appointment workflow, subscriptions, utilisation-based API charges and/or separately contracted employer support. Avoid remuneration that functions as patient procurement.
+- **Nonclinical wellness and eligible home-support services:** trial % of actual eligible net delivered value, only with valid contract, proper consent, correct tax and processor model. Illustrative 1–5% scenarios are not default tariffs or guarantees.
+- **Licensed pharmacy:** follow Drugs & Cosmetics compliance, pharmacist supervision, product exclusions and Meta commerce limitations; regulatory review of any percentage fee and secure external checkout.
+- **Ambulance:** dispatch/operations software billing with red-flag safeguards; emergency referral payment restrictions reviewed; no paid ranking of urgent service.
+- **Payer/insurance:** contracted administration, per-member/per-month and service workflow/API; avoid claiming to provide regulated insurance/TPA services absent approvals.
+- **Corporate/public:** employer, administrator, sponsor or programme contract; no silent patient extra charge.
+- **Consumer membership or concierge:** explicit value, transparent opt-in, independent user selection, clear cancellations/refunds and access to free basic discovery.
+
+Fee configuration object: `category`, `jurisdiction`, `service_code`, `payer_type`, `provider_contract_id`, `legal_approval_id`, `basis` (fixed/%/subscription/per-unit), `rate`, `maximum`, `tax_treatment`, `fee_trigger`, `refund_rules`, `expiry`, `human_review`. Default DENY, **0% on unapproved clinical categories**. Never calculate or collect provider fees on bookings completed outside authorised rails without a separately enforceable agreement. Avoid assuming exclusive right to user's provider business.
+
+Accounting separation: `GMV` (provider service billed), `platform gross revenue`, `third_party pass-through`, `processor expense`, `messaging cost`, `AI inference cost`, `manual servicing cost`, `refund/chargeback loss`, `net platform contribution`, `provider settlement`. If a ₹2,000 service hypothetically allows 3%, fee ₹60 is *revenue*, not profit, and not available for uncontracted or unapproved categories.
+
+## F. Payment and settlement cases
+
+1. Provider directly charges patient: WhatsMedi cannot siphon funds; only separately contract/invoice for legitimate permitted services.
+2. Processor-approved merchant checkout and linked accounts: approved PA, merchant due diligence, contracted splits, GST/invoices, settlement/reconciliation and refunds.
+3. Network partner checkout: network is merchant-of-record per actual contracts; WhatsMedi earns only agreed network fees.
+4. Payment-on-visit/COD: provider collects; booking state can be confirmed, financial status remains externally unverified unless receipt/event. Invoice only contracted fees where appropriate.
+5. Insurance/employer/public sponsor: check coverage, payer obligation, copay, preauthorisation, payer confirmation, no assumed settlement.
+6. Mixed cart, multiple providers: create separate legal orders/merchant invoices and line-level amounts. Never silently create one omnibus unlicensed escrow.
+7. Cancellation, no-show, partial delivery, chargebacks: fee reversal/recalculation tied to original transaction; dispute timeline and evidence; no double counting.
+
+RBI 2025 PA rules require marketplace sellers to be onboarded for marketplace payment processing; use an authorised PA rather than storing collected medical service funds in an unsanctioned platform escrow.
+
+## G. Universal product components and contracts
+
+`IdentityConsent`, `SeekerFamilyGraph`, `ServiceTaxonomy`, `IntentSafetyRouter`, `ProviderRegistry`, `ProviderCapability`, `CommercialStatus`, `LegalPolicy`, `QuoteEngine`, `Serviceability`, `Slots`, `ServiceRequest`, `ActionAuthorizer`, `OrderBook`, `PaymentRail`, `ProviderSettlement`, `FeeLedger`, `Contracts`, `DigitalDocuments`, `CareEscalations`, `Notifications`, `CRMJourneys`, `HealthOS`, `HealthMapProjector`, `ValueLedger`, `AuditObservability`, `FraudDisputes`, `ProviderOneWorkspace`.
+
+Every mutating action needs event ID, actor, role, provider/tenant scope, explicit permitted consent, policy check, structured request, idempotency, expiration, source evidence and reconciliation result. AI proposes actions; deterministic authorised executors commit them. No synthetic Meta/PA mock receipt can be represented as production proof. Build vendor adapters behind owned contracts so WaPilot, Meta API, UHI, payment processor and provider system remain replaceable.
+
+ServiceRequest status:
+`RECEIVED` → `UNDERSTOOD` → `ELIGIBILITY_CHECK` → `PROVIDER_SELECTED` → `QUOTE_VERIFIED` → `AUTHORISED` → `RESERVED` → `PROVIDER_CONFIRMED` → `IN_PROGRESS` → `DELIVERED` → `EVIDENCE_VERIFIED` → `RECONCILED` → `CLOSED`.
+Alternative outcomes: `UNSUPPORTED`, `ESCALATED`, `UNAVAILABLE`, `PARTNER_PENDING`, `UNCONFIRMED`, `CANCELLED`, `FAILED`, `REFUNDED`, `DISPUTED`. The order of service delivery and settlement depends on category; don't treat payment as fulfilment.
+
+HealthMap (including HealthGraph/HealthPulse) derived from ordinary authorised conversations and **verified** CRM/Health OS/provider events only, with consent, provenance, freshness, dedupe, correction, revocation, and privacy-safe aggregation. No mandatory manual HealthMap forms.
+
+## H. Provider-neutral matching and seeker consent
+
+Rank primarily on clinical appropriateness, verified competence, availability, distance/serviceability, cost transparency, accessibility, user choice, timeliness and quality evidence. Do not rank by take rate or hidden sponsorship. Present whether provider is verified/partner, who handles booking and who collects money. Respect an explicit user request for an unaffiliated provider when feasible. Obtain separate consents for health data, proxy authority, booking, documents, marketing, payer and payment. Avoid sharing clinical records with an employer.
+
+For urgent concerns, give emergency pathways first and escalate; neither monetisation nor conversion metrics can override clinical safety.
+
+## I. WhatsApp/healthcare legal and policy checkpoints
+
+- Public number remains +91 7060 112 112; WaPilot connectivity and Meta permissions are not presumed to be live. Meta approved templates beyond the 24-hour window and opt-in/human handoff are required. Meta policy updated 2026-09-23 regulates medical products and restricted commerce. Use a secure external app/PWA when in-chat regulated commerce or sensitive document handling is prohibited.
+- WhatsApp-specific AI-provider/general assistant restrictions require current counsel/Meta review of final functionality; keep independent full HealthcareGPT on WhatsMedi's own web/app as fallback.
+- NMC/IMC ethics 2002 regulation 6.4 addresses physician referral fees and diagnostic-specimen referral commissions; treat fee-splitting as red until counsel provides a compliant category-specific structure.
+- DPDP 2023/Rules 2025 implementation timetable requires versioned privacy/consent controls; compliance and patient data sharing must be legally reviewed.
+- UHI launched June 29, 2026; upcoming lab/pharmacy discovery is a roadmap, not proof of production bookability in every location.
+- Verify local licensing/medical council, pharmacy/drug, insurance, clinical establishment, emergency, GST and consumer protection rules for each vertical/state.
+
+## J. Pilots, gating and KPIs
+
+**Stage 0: inventory/contract** — review PRs #5/#18/#19, WaPilot/WACRM/Health OS evidence; freeze no-real-money testing defaults, legal fee matrix, service taxonomy and merchant status model.
+
+**Stage 1: nonproduction test harness** — 24 scenario fixtures, 12 provider families, all branches (C0–C8/I0–I5), tenancy, clinical safety, permissions and cancellation/chargeback/denial scenarios; fully replayable mocked APIs.
+
+**Stage 2: one bounded real clinical pilot** — diagnostics or clinic with appropriate clinical/legal fee structure; live authenticated WhatsApp messages where approved, user authorisation, actual provider confirmation, service outcome and cost ledger. Sell genuine provider SaaS/technology until referral-fee arrangement reviewed.
+
+**Stage 3: transaction-only provider test** — 10 eligible merchants in legally approved category, verified identity and processor setup, single order/quote/accept/execute/reconcile lifecycle; test refusal and no-response routes.
+
+**Stage 4: multiple-provider episode** — doctor-to-lab-to-homecare (or category-appropriate alternatives), separate merchants and consents, linked child orders, insurer/corporate case, refund/rebook and human escalation.
+
+**Stage 5: regional then national expansion** — integrate authorised networks/UHI only after contracts, per-service live certification, geographic coverage audit and readiness. No blanket national fulfilment claim.
+
+**Stage 6: evergreen improvement** — versioned rule registry, monthly safety and financial audits, provider status refresh, price staleness checks, complaint feedback, regression on model/policy changes, canary rollouts, rollback and kill switches. No unreviewed automatic self-upgrades.
+
+KPIs by category and integration grade: request->verified quote, quote->confirmed, accepted->fulfilled, disputed/refunded, average earned platform revenue per successful eligible transaction, take-rate legality approval coverage, messaging/AI/payment/support unit cost, net contribution margin, provider acceptance, provider renewal, consumer repeat use, informed-consent and clinical safety incidents, zero hidden referral steering.
+
+## K. Most important revenue feasibility equations
+
+Provider-earned platform revenue = sum of **contractually eligible, lawfully completed** transaction amounts × approved rates, after applicable refunds; not sum of all requests or national healthcare spending × an imagined universal rate.
+
+`provider_participation` × `booking_conversion` × `fulfilment` × `legally_eligible_fee_share` determines realistic fee-paying penetration.
+
+Illustrative stress case (not forecast): 10,000 monthly enquiries; 30% have an authorised provider/network participation path; 60% convert; 80% complete; average eligible transaction ₹2,000; 20% of completed value is in categories legally cleared for a 3% fee ⇒ 1,440 completed transactions, 288 commission-eligible transactions, ₹17,280 in gross platform revenue before costs. Do not claim ₹86,400 across all clinical services.
+
+**Go/no-go principle**: If real merchant participation, legal fee eligibility and collected unit economics are weak, monetise genuine SaaS, employer contracts, memberships or separately provided concierge support; do not force a provider percentage or fabricate transaction execution.
+
+## Primary public references
+
+- RBI Payment Aggregator Directions 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+- Indian Medical Council Ethics Regulations 2002, §6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+- WhatsApp Business Messaging Policy updated September 23, 2026: https://whatsappbusiness.com/policy/
+- PIB UHI launch June 29, 2026: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2278987
+- MeitY Digital Personal Data Protection Rules 2025: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa

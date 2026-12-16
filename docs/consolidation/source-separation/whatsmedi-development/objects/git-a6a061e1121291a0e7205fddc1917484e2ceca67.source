@@ -1,0 +1,141 @@
+# WhatsMedi™ HealthcareGPT — Universal WhatsApp Healthcare Service Engine (WM-HCGPT-001)
+
+**Status:** Proposed, non-production product specification. **Date:** 2026-10-27. **Owner:** WhatsMedi. **Scope:** All authorised healthcare seeker and provider journeys, progressively activated through verified integrations. This document authorises no live clinical action, message, payment, provider booking or data ingestion.
+
+## 1. Product mission and boundaries
+
+WhatsMedi™ aims to be the conversational interface of healthcare: a ChatGPT-class *interaction paradigm* specialised for healthcare, extended from answering questions into **verified, governed healthcare actions**. It is an independent product, not affiliated with ChatGPT/OpenAI, and must not claim equivalent capability without measurement. Public identity remains **+91 7060 112 112**, the single promoted WhatsApp entry point. Internal numbers can be used only for non-promoted testing. Keep WhatsMedi/MedCareGPT brand-first.
+
+The platform supports both **Seekers** (patients, carers, families) and **Providers** (individual practitioners, organisations, staff, networks) through one MedCareGPT orchestration layer. Providers have tenant-specific AI assistants; seekers have a continuity-oriented assistant. Do not conflate the shared entry point with a shared clinical record, provider tenant or conversation authority.
+
+**Core journey:** ASK → UNDERSTAND → CHECK → DISCOVER → COMPARE → CONNECT → AUTHORISE → BOOK/ORDER → ACT → VERIFY → FOLLOW-UP → RETURN. Steps are dynamic: skip irrelevant ones, add safety/human checkpoints and never fabricate a completion.
+
+**Always-on ambition:** The *schema and registry* must allow new specialties, countries, services, provider adapters and policies to be added without rewriting the core. This does **not** guarantee unlimited real-world availability or 24/7 clinical coverage.
+
+## 2. Universal service request contract (mandatory)
+
+Represent every request as a durable, tenant-aware ServiceRequest with:
+- request_id, conversation_id, channel, canonical incoming event_id, schema_version;
+- seeker_id or pseudonymous subject, family/proxy relation and verification, provider/tenant_id when bound;
+- intent, provider_category, specialty, service_code, purpose, urgency, clinical_safety_class, locale;
+- consent_grants with scope, legal basis, withdrawal, expiry and provenance; minimal permitted context fields;
+- geographic serviceability scope (coarse before necessary precision);
+- provider discovery candidates and source-of-truth, accreditation/license checks when applicable, quote versions, itemised price, inclusions/exclusions, freshness/expiry;
+- appointment/dispatch/order slots with reservation TTL, selected provider, provider confirmation reference, payment reference when appropriate;
+- idempotency_key and canonical correlation_id for *every* provider-changing action;
+- state, state history, event evidence, external tool execution attempts, retries, failure reason, actor, audit log;
+- report/document references via access-controlled Health OS, results-review flags, authorised follow-up tasks;
+- retention/deletion policy, corrections, provenance and structured outcome events.
+
+State machine: CREATED → INTENT_CONFIRMED → NEEDS_CHECK → DISCOVERY → QUOTED → AWAITING_AUTHORISATION → RESERVING → CONFIRMED → IN_PROGRESS → FULFILLED → VERIFIED → CLOSED. Alternate branches: URGENT_ESCALATION, NEEDS_HUMAN_REVIEW, WAITLISTED, UNAVAILABLE, PAYMENT_PENDING, CANCELLED, FAILED, REFUNDED, REOPENED. Every transition requires an explicitly allowed caller role, evidence and auditable event. No LLM free-text alone can set CONFIRMED, FULFILLED or VERIFIED.
+
+## 3. Shared agent hierarchy
+
+1. **WhatsMedi AI™ Front Door:** multilingual English/Hindi/Hinglish; text/voice/image/document intake when supported; non-coercive conversation, intent confidence, clarifying only what is necessary.
+2. **MedCareGPT™ Orchestrator:** model-agnostic interpretation, function/tool selection, response groundedness, confidence/uncertainty and safe escalation.
+3. **Identity, Consent & Safety Agent:** age/proxy verification, emergency red flags, consent scope, applicable WhatsApp/clinical/local rules; fail closed.
+4. **Provider Discovery & Verification Agent:** registered providers, capability, geographic reach, public/proprietary source status, verified licences as applicable.
+5. **Quote & Comparison Agent:** apples-to-apples service content, live or time-stamped quotes, transparent totals including collection/delivery, expiry, no invented prices.
+6. **Booking/Action Agent:** approval-gated tool execution, idempotent reservations, payments, cancellations, dispatch and status polling/webhooks; no imaginary integrations.
+7. **Continuity Agent:** status messages under messaging consent and applicable window/template policy, confirmed results, care-team handoff, follow-up.
+8. **Health OS / HealthMap Projection:** source-verified, consent-governed, deduplicated structured facts and aggregate events; revocation/retraction/corrections/freshness. No manual HealthMap data-entry task imposed on seekers or providers.
+9. **Provider Operations Agent:** per-tenant appointment and service management, catalogues, staff actions, finance/recharge, performance/value ledger through scoped tools.
+10. **Human operators:** licensed clinical judgment, escalations, exceptions, quality control, dispute and safety review.
+
+Specialised agents are **registry configurations** with tool permissions and playbooks, not independent untrusted silos.
+
+## 4. Provider catalogue: minimum twelve families
+
+| Provider ecosystem | Example configured journeys | Special safety or fulfilment gate |
+|---|---|---|
+| Doctors / specialists | discover, qualified appointment, consultation preparation, follow-up | qualifications, clinician decision and permitted telehealth workflow |
+| Clinics / polyclinics | patient intake, schedule, queue, records | clinic/staff tenant scope |
+| Hospitals | OPD, admission enquiry, care coordination, discharge | hospital confirmation; avoid unsupported bed availability |
+| Diagnostic laboratories | test requirement, quote, home collection, report | phlebotomy serviceability, accredited-scope checks, sample/report evidence |
+| Radiology / imaging | modality prep, appropriateness referral, quote, slot, result | radiologist/clinician oversight; safety contraindication screen |
+| Pharmacies | support, secure prescription intake, pharmacist verification, refill | prescription commerce off WhatsApp, lawful pharmacist fulfilment, denylist |
+| Ambulance / emergency | triage warning, contact emergency service, dispatch coordination | urgent escalation, provider-sourced vehicle/ETA; never invent dispatch |
+| Home nursing / homecare | service selection, suitability, staffing, visit, feedback | staff credential/skill/safety checks |
+| Dental / ophthalmic specialty | procedures, examination slots, follow-up | clinician advice and informed procedure consent |
+| Mental health | service navigation, clinician booking, follow-up | crisis detection and human escalation; privacy-first |
+| Rehabilitation / wellness | physiotherapy, therapy scheduling, measured progress | clinical scope vs non-clinical wellness distinguished |
+| Payers / corporate health | benefits enquiry, network navigation, eligibility, preauthorisation support | member consent, payer truth source, HR clinical-data separation |
+
+Additional domains (blood bank, dialysis, physiotherapy, emergency departments, maternal care, durable medical equipment, prevention, organ transplant coordination, community health, pathology, etc.) extend this registry after domain and policy review. Never equate provider onboarding with real-world service availability.
+
+## 5. Provider onboarding and WhatsMedi One™
+
+Each provider has: organisation and branch verification; specialty-specific catalogue and eligibility; locations and service radius; staff and privileges; owned WhatsApp or central-channel routing rules; provider-owned customer relationship boundaries; price/slot adapters; API/webhook capability certification; consent/document exchange settings; a provider-specific AI assistant; WhatsMedi One workspace cards; prepaid plan and usage wallets; WhatsMedi Value Ledger metrics; cancellation, refund and dispute rules; and pause/deactivation state.
+
+Three adapter grades:
+- **L0 directory/manual:** clearly labelled discovery and human-only request; no booking assertions.
+- **L1 managed provider portal:** provider accepts/rejects and enters quotes/slots; source of truth is provider confirmation.
+- **L2 verified API integration:** live read, reserve, commit, cancel, callback, reconciliation, idempotency, audit, sandbox/live credential separation.
+A provider's capabilities may vary by branch/service; never downgrade silently from L2 to invented L1 confirmation.
+
+A full onboarding test verifies tenant isolation, service descriptions, phone ownership where required, permitted WhatsApp identity use, test request routing, provider acceptance and simulated cancellation.
+
+## 6. Messaging and regulatory gates
+
+- WaPilot is the intended transport for the promoted number subject to authenticated, authorised inbound/outbound integration proof; WACRM owns conversation/tenant routing and CRM; do not substitute a test Meta number as public identity.
+- As of Meta's 2026-09-23 WhatsApp Business Messaging Policy, free-form API responses operate inside the 24-hour service window; out-of-window messages need approved templates. Opt-in, human escalation and message-use restrictions apply. Policies may change; version the rules engine and tests.
+- **Prescription drugs and other prohibited/restricted commerce:** no Rx catalogue, quotations, checkouts, payment links presented as WhatsApp commerce. Where legally permitted, use authenticated external secure commerce and licensed pharmacist verification. Regulated products and healthcare-related messaging need legal review per country/product.
+- WhatsApp is a conversational front door, **not necessarily the permitted storage or transmission path for every sensitive clinical document or transaction**. Switch to a secure authenticated web workflow where required.
+- India DPDP/health privacy obligations: purpose limitation, minimisation, informed consent where appropriate, access control, rights workflows, retention and breach response; verify operative provisions and legal interpretations before go-live.
+- No autonomous diagnosis, prescribing, test over-ordering, triage disposition or treatment; red flags transfer to qualified human or emergency services; no false promises of ambulance availability.
+- Require grounded provenance, provider credential verification, role-based access, tenant isolation, clinical review triggers, encryption, signed webhooks, signed action policy and immutable audit.
+- Never claim HIPAA/GDPR/ABDM compliance merely because a technical interface exists.
+
+## 7. Runtime integration architecture
+
+User message → authenticated WaPilot/Meta inbound adapter → signature/replay/idempotency → WACRM conversation and identity → MedCareGPT safety/consent/router → service-domain agent with policy-checked tool registry → ProviderRegistry/Quote/Slots/Orders/Payments/ClinicalReview adapters → provider acceptance / external evidence → authorised user notification → Health OS + CRM + consent-aware HealthMap projection + audit.
+
+Tool calls enforce `tenant_id`, `actor_id`, `scope`, `request_id`, `idempotency_key`, `approval_token` when required, and `expires_at`. An agent proposes actions; a deterministic action executor authorises and commits them. Transactions may require external secure flows; payment is prepaid/provider-wallet based where applicable, with precise cost accounting and safe essential access on wallet exhaustion.
+
+Source-of-truth hierarchy: verified provider confirmation > signed integration event > structured provider-entered record > clearly labelled public listing > model suggestion. Only source-of-truth events can mark a transaction as completed. Handle stale prices, unreachable providers, duplicate callbacks, interruptions, refunds, disputes and retry exhaustion.
+
+## 8. Blood-test journey as gold-standard vertical acceptance
+
+Use the actual requested journey (routine comprehensive tests in Greater Noida West, home collection) as a *pilot acceptance fixture*, never as proof of live serviceability. Required:
+1. Ask what checkup is for, identify clinical safety concerns; do not infer diagnoses from profile data without consent.
+2. Generate clinically relevant tests with rationale and distinguish required vs optional; defer prescription to clinician.
+3. Compare provider packages on identical included tests, especially HbA1c, creatinine/eGFR, urine albumin/creatinine ratio, CBC, lipids, liver and B12 as relevant.
+4. Validate address/PIN and home-collection serviceability from live provider tool; do not invent a slot.
+5. Retrieve fresh itemised total (package + missing tests + home fee + taxes/discounts) from provider source; show timestamp/expiry.
+6. Ask explicit approval before reserving or paying; record consent.
+7. Reserve provider slot, receive transaction ID and provider confirmation; safely report pending if not confirmed.
+8. Track phlebotomist assignment, sample collected, processing, signed report issued; close only with actual verified evidence.
+9. Deliver secure report link; explain results with uncertainty, critical-value clinical escalation and human review.
+10. Write minimal consented records to Health OS, verified events to HealthMap and follow-up to CRM; support withdrawal/correction/replay.
+
+**Acceptance truth table:** online listing ≠ current availability; suggested time ≠ reserved; submitted order ≠ confirmed; driver en route ≠ sample collected; report link ≠ verified interpretation. Every failure mode must be visible to the seeker, provider and audit reviewer as appropriate.
+
+## 9. Release gates & measurement
+
+- **Gate A — contract:** schema, tenant permissions, versioned registry and policy tests.
+- **Gate B — simulated E2E:** at least one fixture for each of twelve provider families; negative tests for missing consent, fake quotes, spoofed callbacks, red flags, revoked access, double bookings, duplicate events, cross-tenant exposure, wallet exhaustion.
+- **Gate C — single live proof:** one provider category and one licensed willing provider with verified messaging integration, live read/confirm/cancel, consent, audit, patient-side UX and reconciliation.
+- **Gate D — controlled rollout:** expand provider categories only after category-specific credentials, compliance, real staff and tools pass.
+- **Gate E — continuous governance:** monitor failures, audit, drift, model changes, local laws, provider availability, template policy, data correction and incident response. Version each service template; allow rollback/kill switch.
+
+KPIs: intent completion, correct provider matching, true quote rate, provider-confirmed conversion, action failure/retry, clinical escalation sensitivity, user-reported unresolved cases, cost per completed transaction, provider savings, repeat use and privacy/security incidents. Report separately by category and integration grade; never inflate demo numbers into production claims.
+
+## 10. Work packages and implementation order
+
+P0. Inventory existing WACRM, PR #5 consolidated sources, PR #18 HealthMap, WaPilot transport, Health OS/MedCareGPT contracts. Resolve integration ownership before writing duplicate modules.
+P1. Land universal service-request schema, state machine, event/evidence model, connector registry, authorisation middleware and test harness.
+P2. Create universal seeker front-door router and human escalation, with one cross-vertical taxonomy and provider-specific agent configurations.
+P3. Integrate diagnostics first as an executable service adapter including quote/serviceability/booking/confirmation/report-status pathways, using a nonproduction mock before an authorised pilot.
+P4. Reuse P1–P3 core to activate doctor/clinic, then homecare and other families as integrations pass; pharmacy/insurance/emergency follow stricter independent gates.
+P5. Implement self-service provider onboarding in WhatsMedi One, provider AI configuration, wallet/metering, Value Ledger, verified HealthMap and continuous QA.
+P6. Extend service registry to future healthcare services through contracts, versioning, migrations, safety reviews and publishable capability states.
+
+**Non-negotiable operating rule:** broad conversational coverage can exist early; **transactional claims are permitted only where real integrations and external confirmations are proven.** Preserve solopreneur-friendly modular deployment and positive unit economics. Do not activate production Meta, payments, clinical data ingestion or regulated commerce from this specification alone.
+
+## 11. References and current limitations
+
+- Official WhatsApp Business Messaging Policy, updated 2026-09-23: https://whatsappbusiness.com/policy/
+- MeitY DPDP Rules 2025 and enforcement timeline: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa
+- WhatsMedi consolidation PR #5 (draft, not production approved).
+- WhatsMedi HealthMap PR #18 (draft, no live WhatsApp ingestion).
+- This proposal requires code review, test evidence, clinical and legal governance, actual provider contracts, end-user consent and Meta-related approvals before release.
