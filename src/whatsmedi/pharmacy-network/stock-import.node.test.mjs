@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCSV,importStock,importCatalogueStock} from './stock-import.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCSV,importStock,importCatalogueStock,importBatchCatalogueStock} from './stock-import.mjs';
 test('quoted CSV and BOM',()=>assert.deepEqual(parseCSV('\ufeffItem,Qty\r\n"Example, A",2'),[['Item','Qty'],['Example, A','2']]));
 test('retail draft and zero stock',()=>{const r=importStock('Item,Qty\nA,0','RETAIL');assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');assert.equal(r.rows[0].availability,'out of stock');});
 test('hospital validates PTR/PTC',()=>{const r=importStock('Brand,Generic,Manufacturer,Qty,PTR,PTC\nA,B,C,1,20,30','HOSPITAL_ATTACHED');assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');assert.equal(r.rows[0].ptc,30);});
@@ -43,4 +43,40 @@ test('catalogue supports reviewed custom mapping and requires hospital purchase 
   assert.equal(hospital.rows[0].ptr,20);
   assert.equal(hospital.rows[0].ptc,25);
   assert.equal(hospital.publicationAuthorized,false);
+});
+
+const batchHeader=catalogueHeader+',Batch Number,Expiry Date,GTIN';
+const batchRow='A,G,M,10 mg,Tablet,10 tablets,2,30';
+test('batch review keeps distinct batches and string GTINs without publication',()=>{
+  const r=importBatchCatalogueStock(batchHeader+'\n'+batchRow+',B1,2027-01-01,012345678905\n'+batchRow+',B2,2027-02-01,00012345678905','RETAIL','2026-12-16');
+  assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');
+  assert.equal(r.rows.length,2);
+  assert.equal(r.rows[0].gtin,'012345678905');
+  assert.equal(r.rows[1].batchNumber,'B2');
+  assert.equal(r.publicationAuthorized,false);
+});
+test('batch review rejects impossible dates and expired available stock',()=>{
+  assert.throws(()=>importBatchCatalogueStock(batchHeader+'\n'+batchRow+',B1,2027-01-01,','RETAIL','2026-02-30'),/Invalid observation date/);
+  for(const expiry of ['2026-12-16','2026-12-15','2027-02-30','12/2027']){
+    const r=importBatchCatalogueStock(batchHeader+'\n'+batchRow+',B1,'+expiry+',','RETAIL','2026-12-16');
+    assert.equal(r.status,'REJECTED');
+    assert.deepEqual(r.rows,[]);
+  }
+  const zero=importBatchCatalogueStock(batchHeader+'\nA,G,M,10 mg,Tablet,10 tablets,0,30,B1,2026-12-15,','RETAIL','2026-12-16');
+  assert.equal(zero.rows[0].availability,'out of stock');
+});
+test('batch review rejects duplicate batch even with different expiry or quantity',()=>{
+  const r=importBatchCatalogueStock(batchHeader+'\n'+batchRow+',B1,2027-01-01,\nA,G,M,10 mg,Tablet,10 tablets,0,30,b1,2027-02-01,','RETAIL','2026-12-16');
+  assert.equal(r.status,'REJECTED');
+  assert.match(r.errors[0].message,/Duplicate batch identity/);
+});
+test('batch review rejects invalid and conflicting GTINs without coercing identifiers',()=>{
+  for(const gtin of ['012345678906','12345','00000000','1.23457E+11']){
+    const r=importBatchCatalogueStock(batchHeader+'\n'+batchRow+',B1,2027-01-01,'+gtin,'RETAIL','2026-12-16');
+    assert.equal(r.status,'REJECTED');
+    assert.match(r.errors[0].message,/Invalid GTIN/);
+  }
+  const r=importBatchCatalogueStock(batchHeader+'\n'+batchRow+',B1,2027-01-01,012345678905\nA,G,M,20 mg,Tablet,10 tablets,2,30,B2,2027-01-01,012345678905','RETAIL','2026-12-16');
+  assert.equal(r.status,'REJECTED');
+  assert.match(r.errors[0].message,/GTIN maps to conflicting products/);
 });
