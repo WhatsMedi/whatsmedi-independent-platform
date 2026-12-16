@@ -1,4 +1,4 @@
-import { PHARMACY_MVP_CAPABILITIES, type PharmacyMvpCapability } from './unified-mvp-catalogue';
+import { pharmacyMvpCapability, type PharmacyMvpCapability } from './unified-mvp-catalogue';
 import type { WorkspaceLoginResult } from './unified-workspace-login';
 
 /** Offline intent proposal only. No transport, execution, authentication,
@@ -56,7 +56,8 @@ export function classifyPharmacyCommand(raw: unknown): PharmacyMvpCapability | n
 export function proposePharmacyCommand(raw: unknown, login: WorkspaceLoginResult): PharmacyCommandProposal {
   const id = classifyPharmacyCommand(raw);
   if (!id) return proposal('unrecognized');
-  const cap = PHARMACY_MVP_CAPABILITIES[id];
+  const cap = pharmacyMvpCapability(id);
+  if (!cap) return proposal('unrecognized');
   if (cap.phase === 'DEFERRED' || cap.whatsapp === 'blocked') return proposal('blocked', id);
   if (login.state !== 'selected') return proposal('authentication_required');
   const role = login.workspace.role;
