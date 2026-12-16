@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WhatsMedi™ — Healthcare on WhatsApp.</title>
+<meta name="description" content="WhatsMedi — The Interface of Healthcare. Connect healthcare needs, independent providers, daily operations and continuity of care through a WhatsApp-first ecosystem.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#25D366">
+
+<link rel="canonical" href="https://whatsmedi-home-public-review.vercel.app/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WhatsMedi">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="WhatsMedi™ — Healthcare on WhatsApp.">
+<meta property="og:description" content="A WhatsApp-first healthcare ecosystem for seekers, providers, independent growth partners and developers.">
+<meta property="og:url" content="https://whatsmedi-home-public-review.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WhatsMedi™ — Healthcare on WhatsApp.">
+<meta name="twitter:description" content="A WhatsApp-first healthcare ecosystem for seekers, providers, independent growth partners and developers.">
+<script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
+window.va('beforeSend',function(event){
+  try{
+    var u=new URL(event.url);
+    ['lat','lng','q','query','phone','mobile','rx','prescription'].forEach(function(k){u.searchParams.delete(k);});
+    event.url=u.toString();
+  }catch(e){}
+  return event;
+});
+window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","name":"WhatsMedi","url":"https://whatsmedi-home-public-review.vercel.app/","description":"A WhatsApp-first healthcare ecosystem connecting people, independent healthcare providers, growth partners and developers through governed services and continuity of care.","contactPoint":{"@type":"ContactPoint","telephone":"+91-7060112112","contactType":"customer support","areaServed":"IN","availableLanguage":["en","hi"]}},
+ {"@type":"WebSite","name":"WhatsMedi","url":"https://whatsmedi-home-public-review.vercel.app/","description":"Healthcare on WhatsApp."}
+]}
+</script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/home-final.css">
+<link rel="stylesheet" href="/home-hardening.css">
+<link rel="stylesheet" href="/wm-master-home.css?v=6">
+<link rel="stylesheet" href="/wm-unified.css?v=2"><link rel="stylesheet" href="/ecosystem.css"><link rel="stylesheet" href="/providerverse.css">
+<link rel="stylesheet" href="/site-shell.css?v=phase2a">
+<link rel="stylesheet" href="/canonical-shell.css?v=phase2a">
+<link rel="stylesheet" href="/brand.css?v=phase2a">
+<link rel="stylesheet" href="/visual-system.css?v=phase2a">
+<link rel="stylesheet" href="/identity.css?v=phase2a">
+<link rel="stylesheet" href="/navigation.css?v=phase2a">
+<link rel="stylesheet" href="/i18n.css?v=phase2a">
+<link rel="stylesheet" href="/ecosystem-shell.css"></head>
+<body class="home-final" data-wm-master="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline wm-master-topline"><div><span>Healthcare on WhatsApp.</span><a href="https://wa.me/917060112112" aria-label="WhatsApp Support: +91 70 60 112 112">WhatsApp Support <b aria-hidden="true">·</b> +91 70 60 112 112</a></div></div>
+<header class="pv-nav"><a href="/" aria-label="WhatsMedi home"><img src="/brand/whatsmedi-header-light-800x200.png" width="210" height="53" alt="WhatsMedi — Healthcare on WhatsApp."></a><nav aria-label="Primary navigation"><a href="/for-you">For You</a><a href="/providers">All Providers</a><a href="/medimitra">MediMitra</a><a href="/developers">Developers</a><a href="/solutions">Solutions</a></nav></header>
+<p id="wm-master-lang-note" class="wm-master-lang-note" role="status" hidden>हिन्दी अभी navigation और homepage के मुख्य भागों में उपलब्ध है। बाकी सामग्री अंग्रेज़ी में है।</p>
+
+<main id="main"><section class="wm-universal-intro" aria-labelledby="universal-heading"><div class="shell wm-universal-grid"><div><p class="eyebrow">WHATSMEDI™ — THE INTERFACE OF HEALTHCARE.</p><h1 id="universal-heading">Healthcare<br>on WhatsApp.</h1><p class="lead">A simpler way to connect a healthcare need with the people, services and next steps that matter.</p><p class="lead">For seekers and families. For healthcare providers. For the partners and developers building a more connected care ecosystem.</p><div class="hero-actions"><a class="btn green" href="/for-you">Explore healthcare support</a><a class="btn light" href="/providers">Explore All Providers</a></div><p class="wm-operating-line">ASK → UNDERSTAND → CHECK → ACT → VERIFY → RETURN</p><p class="wm-availability">Services activate after the relevant provider and readiness checks. WhatsApp automation is being configured; use our contact page for enquiries.</p><a href="/contact">Contact WhatsMedi →</a></div><div><img class="wm-infinity-hero" src="/brand/whatsmedi-infinity-symbol-transparent-original.png" width="540" height="340" alt="WhatsMedi’s original blue-green infinity symbol"><div class="wm-ecosystem-orbit"><a href="/for-you">For You<small>People, families and caregivers</small></a><a href="/providers">ProviderVerse<small>Your services. Your professional control.</small></a><a href="/medimitra">MediMitra<small>WAHealthPreneur growth partners</small></a><a href="/developers">Developers<small>Useful, governed connections</small></a></div></div></div></section><section class="section" id="how"><div class="shell"><div class="section-head"><p class="eyebrow">ONE CONTINUING JOURNEY</p><h2>From a healthcare need<br>to a verified outcome.</h2><p class="sub">Understand the requirement, connect the right service, confirm responsibility and keep the next action visible.</p></div><ol class="wm-home-loop"><li><strong>ASK</strong><p>Express the need in your own words.</p></li><li><strong>UNDERSTAND</strong><p>Clarify relevant context and consent.</p></li><li><strong>CHECK</strong><p>Check professional scope, suitability and capacity.</p></li><li><strong>ACT</strong><p>Confirm and deliver the approved service.</p></li><li><strong>VERIFY</strong><p>Check evidence and unresolved needs.</p></li><li><strong>RETURN</strong><p>Continue with an agreed next step.</p></li></ol><a class="btn light" href="/how-it-works">Explore the complete journey</a></div></section><section class="section cream"><div class="shell"><div class="section-head"><p class="eyebrow">FOUR AUDIENCES. ONE CONNECTED ECOSYSTEM.</p><h2>Choose the journey<br>that starts with you.</h2></div><div class="wm-home-audiences"><article><span class="eyebrow">For You</span><h3>Clarity for seekers and families.</h3><p>Understand needs, explore suitable providers and continue with accountable support.</p><a href="/for-you">Explore seeker support →</a></article><article><span class="eyebrow">ProviderVerse</span><h3>Your expertise. Your professional control.</h3><p>Connect your digital presence, patient communication, daily work and continuity of care.</p><a href="/providers">Explore All Providers →</a></article><article><span class="eyebrow">MediMitra</span><h3>Build useful healthcare connections.</h3><p>A dedicated division for independent provider-growth partners and WAHealthPreneur opportunities.</p><a href="/medimitra">Explore MediMitra →</a></article><article><span class="eyebrow">Developers</span><h3>Build around a real outcome.</h3><p>Discuss governed integrations that connect services, people, information and next actions.</p><a href="/developers">Explore Developers →</a></article></div></div></section><section class="section"><div class="shell"><div class="section-head"><p class="eyebrow">ALL HEALTHCARE PROVIDERS</p><h2>Different services.<br>One accountable foundation.</h2><p class="sub">Each category has its own setup, professional requirements, operating workflow and completion evidence.</p></div><div class="wm-home-categories"><a href="/providers/doctors">Doctors <span aria-hidden="true">↗</span></a><a href="/providers/clinics">Clinics <span aria-hidden="true">↗</span></a><a href="/providers/hospitals">Hospitals <span aria-hidden="true">↗</span></a><a href="/providers/pharmacies">Pharmacies <span aria-hidden="true">↗</span></a><a href="/providers/diagnostic-labs">Diagnostic laboratories <span aria-hidden="true">↗</span></a><a href="/providers/imaging-centres">Imaging centres <span aria-hidden="true">↗</span></a><a href="/providers/dentists">Dentists <span aria-hidden="true">↗</span></a><a href="/providers/physiotherapists">Physiotherapists <span aria-hidden="true">↗</span></a><a href="/providers/homecare">Homecare <span aria-hidden="true">↗</span></a><a href="/providers/nursing">Nursing <span aria-hidden="true">↗</span></a><a href="/providers/mental-health">Mental-health professionals <span aria-hidden="true">↗</span></a><a href="/providers/ambulance">Ambulance services <span aria-hidden="true">↗</span></a></div><div class="hero-actions"><a class="btn green" href="/providers">Explore ProviderVerse</a><a class="btn light" href="/provider-resources">Provider resources</a></div></div></section><section class="section cream"><div class="shell"><div class="section-head"><p class="eyebrow">WHATSMEDI SOLUTIONS</p><h2>Connect the work.<br>Keep sight of the person.</h2><p class="sub">Provider OS, WACRM and CareDesk support operations. CareNetwork and CareCircle support appropriate connections. MedCareGPT, Health OS, Health Orbit and Next bring understanding and continuity into the model.</p></div><div class="wm-home-audiences"><article><h3>Provider infrastructure</h3><p>Identity, organisation, service setup, roles and accountable operations.</p><a href="/solution-detail?solution=provider-os">Explore Provider OS →</a></article><article><h3>Intelligence with professional control</h3><p>Understand context and prepare appropriate next actions with the required human approvals.</p><a href="/solution-detail?solution=medcaregpt">Explore MedCareGPT →</a></article><article><h3>Connected healthcare supply</h3><p>Suitable independent providers, consented relationships and transparent handovers.</p><a href="/solution-detail?solution=carenetwork">Explore CareNetwork →</a></article><article><h3>Continuity over time</h3><p>Relevant context, outcomes, unresolved needs and a responsible next step.</p><a href="/solution-detail?solution=health-orbit">Explore Health Orbit →</a></article></div><a class="btn light" href="/solutions">Explore all solutions</a></div></section><section class="section"><div class="shell"><div class="section-head"><p class="eyebrow">TRUST IS PART OF THE WORKFLOW</p><h2>Professional decisions.<br>Clear permissions. Real evidence.</h2></div><div class="wm-home-audiences"><article><h3>Verified scope</h3><p>Registration, credential review, listing and service activation are separate decisions.</p></article><article><h3>Purpose-specific access</h3><p>Use minimum relevant information and the appropriate identity, authority and consent.</p></article><article><h3>Accountable delivery</h3><p>Every request needs a responsible provider, visible status, next action and evidence of closure.</p></article><article><h3>Human approval</h3><p>Authorised professionals retain clinical decisions and the approvals their work requires.</p></article></div><a href="/safety">Read our safety approach →</a></div></section><section class="final-cta"><div class="shell"><p class="eyebrow">WHATSMEDI™ — THE INTERFACE OF HEALTHCARE.</p><h2>Start with a need.<br>Build the right next step.</h2><div class="final-choice"><a class="btn green" href="/for-you">I need healthcare support</a><a class="btn light" href="/providers">I am a healthcare provider</a></div><p><a href="/medimitra">Explore MediMitra</a> · <a href="/developers">Explore Developers</a> · <a href="/contact">Contact WhatsMedi</a></p></div></section></main>
+
+<footer style="background:#03090b;color:#91a39d;padding:28px 0"><div class="shell" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><div><strong style="color:#fff">WhatsMedi™</strong><div>Healthcare on WhatsApp.</div></div><div style="display:flex;gap:16px;flex-wrap:wrap"><a href="/about">About</a><a href="/safety">Safety</a><a href="/compliance">Compliance</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div></div></footer>
+
+
+<script defer src="/home-hardening.js"></script>
+<script defer src="/wm-master-home.js"></script>
+<script defer src="/site-shell.js"></script>
+<script defer src="/navigation-config.js"></script>
+<script defer src="/canonical-shell.js"></script>
+<script defer src="/brand.js"></script>
+<script defer src="/identity.js?v=header-theme-2"></script>
+<script defer src="/visual-system.js"></script>
+<script defer src="/i18n-dictionary.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/accessibility.js"></script>
+<script defer src="/ecosystem-shell.js"></script></body></html>
+
