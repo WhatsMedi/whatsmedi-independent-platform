@@ -1,0 +1,46 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "ref": "404bd6da5dfe38f30cd936a645d0890745650116",
+  "records": [
+    {
+      "path": ".env.local.example",
+      "blob": "9529cedf1af069bdf52999dfa6f55febb9f20814",
+      "status": "SENSITIVE_REVIEW"
+    },
+    {
+      "path": "mcp-server/.env.example",
+      "blob": "9c96a35f5876122c1706d968a4407e8d77ef8ddf",
+      "status": "SENSITIVE_REVIEW"
+    },
+    {
+      "path": "messages/en.json",
+      "blob": "deb4bde0b3a576ffdb1e3fa7de1aa762d163840a",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-deb4bde0b3a576ffdb1e3fa7de1aa762d163840a.source"
+    },
+    {
+      "path": "messages/es.json",
+      "blob": "211eccada18bb955bfda2188413f16d51744edf9",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-211eccada18bb955bfda2188413f16d51744edf9.source"
+    },
+    {
+      "path": "messages/pt.json",
+      "blob": "4e207264e4702a86ba75616f4be67018919cd0c6",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4e207264e4702a86ba75616f4be67018919cd0c6.source"
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "21fc2874ce7cc12b17d299de01fd2a1e5419638e",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-21fc2874ce7cc12b17d299de01fd2a1e5419638e.source"
+    },
+    {
+      "path": "vitest.config.ts",
+      "blob": "563a78e95e4af6fd9fe716186036afc9d163a835",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-563a78e95e4af6fd9fe716186036afc9d163a835.source"
+    }
+  ]
+}
