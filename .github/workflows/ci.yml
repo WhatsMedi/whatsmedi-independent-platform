@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main, consolidation/baseline-v1]
+    branches: [main, consolidation/baseline-v1, codex/independent-preview]
   push:
     branches: [main]
 
@@ -15,6 +15,8 @@ concurrency:
 jobs:
   check:
     name: Lint, typecheck, test, build
+    # Run preview-base CI only for the canonical pharmacy MVP branch.
+    if: github.event_name != 'pull_request' || github.base_ref != 'codex/independent-preview' || (github.head_ref == 'codex/pharmacy-unified-mvp-v8' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     # Dummy env vars so `next build` doesn't fail when it reads the
     # public Supabase config at build time. These never leave CI and
