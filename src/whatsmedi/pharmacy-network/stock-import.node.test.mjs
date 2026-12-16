@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCSV,importStock} from './stock-import.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCSV,importStock,importCatalogueStock} from './stock-import.mjs';
 test('quoted CSV and BOM',()=>assert.deepEqual(parseCSV('\ufeffItem,Qty\r\n"Example, A",2'),[['Item','Qty'],['Example, A','2']]));
 test('retail draft and zero stock',()=>{const r=importStock('Item,Qty\nA,0','RETAIL');assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');assert.equal(r.rows[0].availability,'out of stock');});
 test('hospital validates PTR/PTC',()=>{const r=importStock('Brand,Generic,Manufacturer,Qty,PTR,PTC\nA,B,C,1,20,30','HOSPITAL_ATTACHED');assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');assert.equal(r.rows[0].ptc,30);});
@@ -13,3 +13,34 @@ test('partially invalid batch returns no importable rows',()=>{const r=importSto
 test('all results deny publication',()=>assert.equal(importStock('Item,Qty\nA,1','RETAIL').publicationAuthorized,false));
 test('oversized batch rejected',()=>assert.throws(()=>importStock('Item,Qty\n'+'A,1\n'.repeat(10001),'RETAIL')));
 test('unsafe numeric magnitude rejected',()=>assert.equal(importStock('Item,Qty\nA,9007199254740992','RETAIL').status,'REJECTED'));
+
+const catalogueHeader='Brand,Generic,Manufacturer,Strength,Dosage Form,Pack Size,Qty,MRP';
+test('catalogue review retains explicit source identity and prices without publication',()=>{
+  const r=importCatalogueStock(catalogueHeader+'\nDEMO A,DEMO G,DEMO M,10 mg,Tablet,10 tablets,2,30','RETAIL');
+  assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');
+  assert.deepEqual(r.rows,[{brand:'DEMO A',generic:'DEMO G',manufacturer:'DEMO M',strength:'10 mg',dosageForm:'Tablet',packSize:'10 tablets',quantity:2,mrp:30,availability:'in stock'}]);
+  assert.equal(r.publicationAuthorized,false);
+});
+test('catalogue requires all six identity fields and rejects unknown columns',()=>{
+  assert.throws(()=>importCatalogueStock('Brand,Generic,Manufacturer,Qty\nA,G,M,2','RETAIL'),/Missing column: strength/);
+  assert.throws(()=>importCatalogueStock(catalogueHeader+',Patient Name\nA,G,M,10 mg,Tablet,10 tablets,2,30,PRIVATE','RETAIL'),/Unmapped catalogue column/);
+  assert.equal(importCatalogueStock(catalogueHeader+'\nA,G,M,,Tablet,10 tablets,2,30','RETAIL').status,'REJECTED');
+});
+test('catalogue separates distinct strengths, forms and packs and rejects duplicate normalized identity',()=>{
+  const first='A,G,M,10 mg,Tablet,10 tablets,2,30';
+  const r=importCatalogueStock(catalogueHeader+'\n'+first+'\nA,G,M,20 mg,Tablet,10 tablets,0,40\nA,G,M,10 mg,Capsule,10 capsules,1,35\nA,G,M,10 mg,Tablet,20 tablets,1,50','RETAIL');
+  assert.equal(r.rows.length,4);
+  const duplicate=importCatalogueStock(catalogueHeader+'\n'+first+'\nＡ,G,M,10 mg,tablet,10  tablets,0,30','RETAIL');
+  assert.equal(duplicate.status,'REJECTED');
+  assert.deepEqual(duplicate.rows,[]);
+  assert.match(duplicate.errors[0].message,/Duplicate catalogue identity/);
+});
+test('catalogue supports reviewed custom mapping and requires hospital purchase and selling prices',()=>{
+  const header=catalogueHeader.replace('Pack Size','Supplier Pack');
+  assert.equal(importCatalogueStock(header+'\nA,G,M,10 mg,Tablet,10 tablets,2,30','RETAIL',{packSize:'Supplier Pack'}).status,'DRAFT_REVIEW_REQUIRED');
+  assert.throws(()=>importCatalogueStock(catalogueHeader+'\nA,G,M,10 mg,Tablet,10 tablets,2,30','HOSPITAL_ATTACHED'),/Missing column: ptr/);
+  const hospital=importCatalogueStock(catalogueHeader+',PTR,PTC\nA,G,M,10 mg,Tablet,10 tablets,2,30,20,25','HOSPITAL_ATTACHED');
+  assert.equal(hospital.rows[0].ptr,20);
+  assert.equal(hospital.rows[0].ptc,25);
+  assert.equal(hospital.publicationAuthorized,false);
+});
