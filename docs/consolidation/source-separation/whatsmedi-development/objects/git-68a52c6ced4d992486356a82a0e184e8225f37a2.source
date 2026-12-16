@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { HEALTHMAP_CAPABILITIES, DEFAULT_HEALTHMAP_GATES, canExposeHealthMapCapability } from "./capabilities";
+import { advanceGapAction, type GapAction, type GapActor } from "./gap-actions";
+
+const item: GapAction = {
+  id: "gap-01", tenantId: "tenant-1", geoCode: "IN_UP",
+  category: "diagnostics", sourceEventIds: ["source-1"], ownerId: "staff-1",
+  status: "under_review", version: 1, evidenceReference: null,
+  updatedAt: "2026-10-27T00:00:00Z",
+};
+const reviewer: GapActor = { tenantId: "tenant-1", actorId: "reviewer-1", role: "reviewer", authenticated: true };
+const coordinator: GapActor = { ...reviewer, actorId: "coordinator-1", role: "coordinator" };
+const ts = "2026-10-27T12:00:00Z";
+
+describe("HealthMap capability release gates", () => {
+  it("defines twenty unique disabled-by-default modules", () => {
+    expect(HEALTHMAP_CAPABILITIES).toHaveLength(20);
+    expect(new Set(HEALTHMAP_CAPABILITIES).size).toBe(20);
+    expect(DEFAULT_HEALTHMAP_GATES.every(x => x.state === "disabled")).toBe(true);
+    expect(DEFAULT_HEALTHMAP_GATES.every(x => !canExposeHealthMapCapability(x, "public"))).toBe(true);
+  });
+  it("requires every review gate even for a public-marked module", () => {
+    const gate = { ...DEFAULT_HEALTHMAP_GATES[0], state: "public" as const };
+    expect(canExposeHealthMapCapability(gate, "public")).toBe(false);
+    expect(canExposeHealthMapCapability({ ...gate, sourceContractVerified: true, authorisationReviewed: true,
+      privacyReviewed: true, safetyReviewed: true, regressionPassed: true }, "public")).toBe(true);
+  });
+});
+
+describe("HealthMap gap-to-action", () => {
+  it("rejects impersonation, cross-tenant actions and stale versions", () => {
+    expect(advanceGapAction(item, "approved", { ...reviewer, authenticated: false }, 1, ts).ok).toBe(false);
+    expect(advanceGapAction(item, "approved", { ...reviewer, tenantId: "other" }, 1, ts).ok).toBe(false);
+    expect(advanceGapAction(item, "approved", reviewer, 0, ts).ok).toBe(false);
+  });
+  it("requires reviewer approval and valid transitions", () => {
+    expect(advanceGapAction(item, "approved", coordinator, 1, ts).ok).toBe(false);
+    expect(advanceGapAction(item, "resolved", reviewer, 1, ts).ok).toBe(false);
+    const approved = advanceGapAction(item, "approved", reviewer, 1, ts);
+    expect(approved.ok).toBe(true);
+    if (!approved.ok) return;
+    expect(approved.item.version).toBe(2);
+    expect(advanceGapAction(approved.item, "assigned", coordinator, 2, ts).ok).toBe(true);
+  });
+  it("requires assigned owner and verified completion reference", () => {
+    const noOwner: GapAction = { ...item, status: "approved", ownerId: null };
+    expect(advanceGapAction(noOwner, "assigned", coordinator, 1, ts).ok).toBe(false);
+    const inProgress: GapAction = { ...item, status: "in_progress" };
+    expect(advanceGapAction(inProgress, "resolved", coordinator, 1, ts).ok).toBe(false);
+    const completed = advanceGapAction(inProgress, "resolved", coordinator, 1, ts, "verified-service-123");
+    expect(completed.ok).toBe(true);
+    if (completed.ok) expect(completed.item.evidenceReference).toBe("verified-service-123");
+  });
+  it("never allows a terminal action to be reopened", () => {
+    expect(advanceGapAction({ ...item, status: "resolved" }, "in_progress", reviewer, 1, ts).ok).toBe(false);
+  });
+});
