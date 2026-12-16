@@ -1,0 +1,96 @@
+# WHATSMEDI-OPENAI-CLASS-PARITY-001
+
+Date: 30 October 2026. This is a capability, safety and product-quality comparison. It neither copies OpenAI design/content nor claims WhatsMedi has access to ChatGPT Health, ChatGPT for Clinicians, ChatGPT for Healthcare, Epic, a BAA, or any OpenAI partnership.
+
+## Evidence-backed product boundary
+
+OpenAI's public Health material describes consent-controlled health context, a Health home, privacy controls and professional-care boundaries. Its current clinician and healthcare descriptions separately require verified clinicians or organization controls, and say final decisions stay with clinicians. Generic API credentials do not confer those ChatGPT workspace/product capabilities. See [Health in ChatGPT](https://openai.com/index/health-in-chatgpt/), [ChatGPT for Clinicians](https://help.openai.com/en/articles/20001202-chatgpt-for-clinicians), and [ChatGPT for Healthcare](https://help.openai.com/en/articles/20001046-chatgpt-for-healthcare). The [official MCP guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) also warns that remote MCP servers can receive contextual data and should be approved carefully.
+
+## Functional parity matrix
+
+| Reference capability class | WhatsMedi target | Existing reusable source | Status | Release gate |
+| --- | --- | --- | --- | --- |
+| Conversational workspace and history | Role-aware conversation session, visible state and recoverable history | local provider workspace, `CommunicationStore`, gateway traces | PARTIAL | production identity/session/retention design |
+| Health-context consent | Purpose-bound consent before health context/tool access | `healthcare/health-context`, capability gateway | PARTIAL, synthetic | legal basis, subject identity, retention, access review |
+| Personal health record connections | User-approved read-only context | no approved connector | MISSING | data-source contracts, privacy/legal, security review |
+| Clinician verification/workspace | Individually verified clinician tools, with independent accountability | provider registry, staff/professional assignment contracts | PARTIAL, synthetic | credential verification, jurisdiction rules, clinical governance |
+| Organization administration | Tenant administration, RBAC, audit and provider packs | local workspace auth, Health OS, provider packs, audit | PARTIAL, synthetic | production IAM, SSO/SCIM/RLS/KMS/operations |
+| Trusted clinical evidence with citations | Citation-bearing, read-only evidence tool | `healthcare-mcp-contract.ts` metadata contract | PARTIAL contract only | approved sources, evaluation, clinician review, retrieval authorization |
+| Structured model response | Strict closed intent schema, no client-selected model | `structured-intent-contract.ts`, `model-adapter.ts` | PASS, synthetic | explicit live-model and data-handling approval |
+| Tool use/MCP | Governed, allowlisted read-only tools with reauthorization | capability gateway, provider packs, healthcare MCP contract | PARTIAL / synthetic | tool-specific approval, source trust, records policy |
+| Files/vision/audio | Consent-bound metadata/intake and scoped processing | no authorised file, image or audio implementation | MISSING | separate consent, retention, safety and data-processing approvals |
+| Safety escalation | Emergency and unsafe inputs stop automation and require handoff | gateway + DUAL-007 contracts | PASS, synthetic | emergency SOPs, staffed escalation, local clinical review |
+| Outcome distinction | Display answer, proposal, authorized action, provider acknowledgement, verified completion separately | Health OS/care audit/provenance/lifecycle tests | PASS, synthetic | real service evidence and governance approval |
+| Usage/cost controls | Reserved/settled unpriced synthetic usage, ceilings and reconciliation | model usage/admission ledgers | PASS, synthetic | actual pricing, billing owner, caps and monitoring |
+| Developer/API experience | Versioned policies, structured contracts, test fixtures and adapter registry | capability registry, MCP contract, Integration Hub | PARTIAL | developer auth, versioning/SLA, tenant provisioning |
+
+## Canonical architecture and navigation
+
+```text
+Public WACRM website — original brand and product education only
+  Health | Clinical Copilot | WhatsMedi One | Healthcare AI Platform
+                         ↓ approved role entry only
+One governed platform
+  identity + consent → MedCareGPT structured intent → capability policy
+  → durable admission/usage → read-only allowlisted tool → provenance/audit
+  → Health OS + one CRM authority → verified outcome/read model
+                         ↓
+Replaceable, separately-approved Meta/WaPilot/voice/API adapters
+```
+
+The canonical product shell has four role-aware experiences, not four AI backends:
+
+| Role | Surface | Minimum acceptance criteria |
+| --- | --- | --- |
+| Seeker/family | WhatsMedi Health | authenticated session; consent status; plain-language synthetic response; no medical-record upload or action without separate approval; clear emergency escalation |
+| Clinician | Clinical Copilot | verified role; no autonomous diagnosis/treatment; evidence source/version display; draft-only workflows; clinician remains accountable |
+| Provider organization | WhatsMedi One | tenant-scoped provider pack; staff permission checks; provider workflow/audit; no cross-tenant discovery or execution |
+| Developer | Healthcare AI Platform | server-to-server credentials; versioned schemas; sandbox only; cost/audit events; no production health data by default |
+
+Existing public navigation in `apps/master-website/src/ecosystem-shell.js` already preserves the four product pages and the four Early Access categories. It must remain an information/entry layer until independent registration approvals are met.
+
+## Smallest working conversational increment already proven
+
+The current controlled increment is deliberately synthetic rather than a new chatbot:
+
+1. An authenticated synthetic seeker submits a conversation message.
+2. `ControlledModelAdapter` uses a local stub and accepts only the closed `whatsmedi.intent.v1` schema.
+3. The governing gateway resolves identity, consent, purpose, provider eligibility, channel policy, expiry, feature approval and cost admission server-side.
+4. A read-only provider-pack decision/proposal is returned. It has no direct clinical, booking, payment, message, or record-write authority.
+5. Care/proposal, usage and immutable provenance records are durable and restart-tested.
+6. Provider acknowledgement and service completion remain separate synthetic state transitions; they are never presented as a model answer or a clinical outcome.
+
+The strict adapter rejects malformed JSON/schema drift, refusals, and function/MCP/tool-call output. Its live OpenAI-compatible request code requires explicit runtime flags and a server secret; this mission did not send a request.
+
+## Release and quality evidence
+
+| Evidence | Result |
+| --- | --- |
+| `node --test --test-isolation=none testing/integration/model-adapter.test.mjs` | PASS, 6/6 |
+| `node testing/synthetic-e2e/medcaregpt-journey.mjs` | PASS: proposal → committed request → provider acceptance → synthetic completion → audit/integrity |
+| selected communication safety tests | PASS, 3/3: authentication/tenant/consent denial and emergency/injection handoff |
+| CRM and DUAL-007 safety/recovery suite | PASS, 22/22: replay, cost, provenance, restart, revocation and emergency checks |
+| `npm run typecheck` / `npm run build` in `whatsmedi-platform` | PASS, exit 0 |
+| Existing browser harness evidence | PASS, synthetic: ten genuine local screenshots and logs in `whatsmedi-platform/artifacts/e2ebbc-openai-health-001-browser/` |
+
+Browser images evidence the existing local seeker/provider lifecycle; they do not depict a live model, PHI, or production healthcare service. The browser-visible governed admission/ledger panel remains PARTIAL, not implemented.
+
+## No-go controls
+
+- No live OpenAI, Meta, WaPilot, voice, booking, payment, prescribing, clinical care or patient-data processing is enabled.
+- No ChatGPT Health/Clinicians/Healthcare/Epic capability is represented as available through the API or embedded in WhatsMedi.
+- Remote MCP, retrieval, file handling, vision and audio remain disabled pending their own consent, source, privacy, and security gates.
+- Public Early Access forms remain disabled until founder/legal approval of fields, consent language, retention, canonical CRM tenant, duplicate policy, abuse controls and rollback ownership.
+- The public pharmacy-first production alias remains untouched. Founder approval is required before preview or production promotion.
+
+## Incremental plan
+
+1. Establish production-independent identity, consent, retention, and CRM authority for the existing four Early Access categories.
+2. Add a preview-only, read-only conversation status panel that exposes no PHI and only existing synthetic correlation/state/provenance metadata.
+3. Establish a curated clinical-evidence source contract with clinician review and citations before retrieval is enabled.
+4. Complete provider/staff credential verification and role-aware sandbox acceptance against an approved tenant model.
+5. Only after legal, clinical, security, billing and founder gates: approve one bounded non-PHI Responses connectivity test, then evaluate a separately approved live-model pilot.
+
+## Verdict
+
+**PASS** for the synthetic governed conversation core, strict Responses-shaped validation, durable/replay-safe evidence and existing local browser lifecycle. **PARTIAL** for a unified role-aware product shell and provider/developer workspaces. **NO-GO** for public collection, live AI, records, clinical use, external messaging, financial actions, or production launch.
