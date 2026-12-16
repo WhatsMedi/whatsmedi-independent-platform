@@ -1,0 +1,49 @@
+/**
+ * WhatsMedi Pharmacy — request-only intake contract.
+ *
+ * This module does not accept orders, quote medicines, upload prescriptions,
+ * or authorise dispensing. Keep sensitive fields out of logs and analytics.
+ */
+export type PharmacyIntake = Readonly<{
+  fullName: string
+  mobile: string
+  locality: string
+  medicineRequest: string
+  consent: true
+}>
+
+export type IntakeResult =
+  | { ok: true; value: PharmacyIntake }
+  | { ok: false; errors: string[] }
+
+const MAX = { name: 100, locality: 160, request: 2000 } as const
+const normalise = (v: unknown): string => typeof v === 'string' ? v.trim() : ''
+
+export function validatePharmacyIntake(input: unknown): IntakeResult {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return { ok: false, errors: ['invalid_body'] }
+  }
+
+  const fields = input as Record<string, unknown>
+  const fullName = normalise(fields.fullName)
+  const mobile = normalise(fields.mobile)
+  const locality = normalise(fields.locality)
+  const medicineRequest = normalise(fields.medicineRequest)
+  const errors: string[] = []
+
+  if (fullName.length < 2 || fullName.length > MAX.name) errors.push('invalid_full_name')
+  // Indian mobile, with optional +91 prefix. Rejects other untrusted formats.
+  if (!/^(?:\+91)?[6-9]\d{9}$/.test(mobile)) errors.push('invalid_mobile')
+  if (locality.length < 2 || locality.length > MAX.locality) errors.push('invalid_locality')
+  if (medicineRequest.length < 2 || medicineRequest.length > MAX.request) errors.push('invalid_medicine_request')
+  if (fields.consent !== true) errors.push('consent_required')
+
+  if (errors.length) return { ok: false, errors }
+  return { ok: true, value: { fullName, mobile, locality, medicineRequest, consent: true } }
+}
+
+/** Responses must not echo submitted prescriptions or medicine-request text. */
+export function intakeAcknowledgement(requestId: string) {
+  if (!/^[-_a-zA-Z0-9]{8,96}$/.test(requestId)) throw new Error('invalid_request_id')
+  return { requestId, status: 'request_received' as const, message: 'Request received. A pharmacy professional will review it. This is not an order confirmation.' }
+}
