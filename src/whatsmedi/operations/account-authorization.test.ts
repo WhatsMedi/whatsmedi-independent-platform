@@ -138,6 +138,17 @@ describe('Gate 2 account authorization — membership decides the account', () =
     expect(row.owner_user_id).toBe(agentId);
   });
 
+  it('keeps issued account and role authority immutable at runtime', async () => {
+    const authority = await authorizeAccountAccess(fixture.db, {
+      userId: agentId, requestedAccountId: accountId, minimumRole: 'agent',
+    });
+    expect(Object.isFrozen(authority)).toBe(true);
+    expect(Reflect.set(authority, 'accountId', otherAccount)).toBe(false);
+    expect(Reflect.set(authority, 'role', 'owner')).toBe(false);
+    expect(Reflect.set(authority, 'userId', ownerId)).toBe(false);
+    expect(authority).toEqual({ accountId, userId: agentId, role: 'agent' });
+  });
+
   it('denies an unauthenticated actor', async () => {
     expect((await actions(request({}, null))).status).toBe(401);
     await expect(

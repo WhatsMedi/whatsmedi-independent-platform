@@ -1,0 +1,62 @@
+# V8.8 pharmacy reconciliation candidate
+
+Canonical recovery pin: e92fc7f747552c44e93e6175deb88b8fbaaa484b
+PR #22 source pin: cca863bcdad72c36ca0540811b5a3283c3151b1d
+Common ancestor: b3f754cf2beff4ed0371b5386d8d71ed287f3673
+
+Candidate only; no deployment, migration, or release approval. Original recovery ref and PR #22 are preserved. 45 PR paths: one identical, 31 clean at blob level, 13 divergent. Selected 19 clean non-overlapping paths; 25 withheld (12 clean but requiring functional reconciliation, 13 divergent). Blob equivalence does not establish semantic compatibility.
+
+## Selected source blobs
+- docs/pharmacy-unified-v8/membership-acceptance.md — 9779ecb128992610ba4312a438adefdb62fffd0d
+- docs/pharmacy-unified-v8/membership-schema.review.sql — abd62c5d6cb829d42e0acd78ebfc93bc9acf55a0
+- src/whatsmedi/operations/account-authorization.test.ts — 63bed7addbb972cd744127289a4472828b66419e
+- src/whatsmedi/operations/account-authorization.ts — a59e01da5af3fc3e877b044cd46d83265e3390cd
+- src/whatsmedi/operations/provider-signup.test.ts — d989065148bcc3d5c82a93559687b15abaf0cb86
+- src/whatsmedi/pharmacy/control-tower-model.test.ts — 0f47aa93e16f09aa30d79bea61aff5afe55594f8
+- src/whatsmedi/pharmacy/control-tower-model.ts — f776a2596658b8e67ceff62c9b03226d46f47b67
+- src/whatsmedi/pharmacy/unified-dashboard-model.test.ts — cbb3df9e347e16ef886a72c604d5e479592bff81
+- src/whatsmedi/pharmacy/unified-dashboard-model.ts — ba2dac812e6b112b41acca269bb839aa3f239888
+- src/whatsmedi/pharmacy/unified-dashboard-preview.tsx — 331b99256c90cfc1c85d2177de14e217fb5a7d17
+- src/whatsmedi/pharmacy/unified-mvp-catalogue.test.ts — 0d842ad8e807c5ac94829ddeb7cd25f19fbe5eba
+- src/whatsmedi/pharmacy/unified-mvp-catalogue.ts — c8737fa7c3440323819de0567fd75e918ebda4d3
+- src/whatsmedi/pharmacy/unified-whatsapp-command-proposal.test.ts — 9da099e0d6f737ff2d361db0d05941bd38c8c53c
+- src/whatsmedi/pharmacy/unified-whatsapp-command-proposal.ts — e0a70222a8829753f12b027a5365255bc02edd81
+- src/whatsmedi/pharmacy/unified-workspace-login.test.ts — 2c4e45c4c58c9347db6d1761eb005bbcc510acb9
+- src/whatsmedi/pharmacy/unified-workspace-login.ts — 9f5d7cbcee3cc062e678216a242b350dd3a45d89
+- src/whatsmedi/pharmacy/unified-workspace-selection.test.ts — f72befcbbdafda56e2a3800781f352993b1fdc66
+- src/whatsmedi/pharmacy/unified-workspace-selection.ts — f736450a49c708951b84203d0ea711d5ea6e07ba
+- src/whatsmedi/provider-experience/provider-type-registry.ts — 88abb602651c2fc8fb4aa01bfa6f7056075a3d9e
+
+## Withheld paths
+- .github/workflows/ci.yml — three-way conflict review required
+- apps/master-website/tools/build-providerverse.mjs — three-way conflict review required
+- apps/master-website/tools/check-providerverse.py — three-way conflict review required
+- docs/pharmacy-unified-v8/digital-growth-persistence.review.sql — functional reconciliation required
+- src/app/api/pharmacy/digital-growth/route-persistence.test.ts — functional reconciliation required
+- src/app/api/pharmacy/digital-growth/route.ts — three-way conflict review required
+- src/app/icon.test.ts — three-way conflict review required
+- src/app/seekers/continuity-readback.tsx — three-way conflict review required
+- src/app/whatsmedi-ai/personal-records.tsx — three-way conflict review required
+- src/components/pharmacy/digital-growth-partner.tsx — three-way conflict review required
+- src/whatsmedi/health-os/domain-outbox-worker.ts — three-way conflict review required
+- src/whatsmedi/health-os/medication-reminders.test.ts — three-way conflict review required
+- src/whatsmedi/messaging/onboarding-persistence.test.ts — three-way conflict review required
+- src/whatsmedi/operations/provider-activation-authority.test.ts — functional reconciliation required
+- src/whatsmedi/operations/provider-activation.ts — three-way conflict review required
+- src/whatsmedi/pharmacy-bridge/authority.ts — three-way conflict review required
+- src/whatsmedi/pharmacy/counter-qr-payload.test.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/counter-qr-payload.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/digital-growth-persistence-review.test.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/digital-growth-persistence.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/digital-growth-service.test.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/digital-growth-service.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/stock-connect-import.test.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/stock-connect-import.ts — functional reconciliation required
+- src/whatsmedi/pharmacy/unified-mvp-integration.test.ts — functional reconciliation required
+
+## Reuse decisions
+- Retain canonical pharmacy-network disclosure/stock persistence, existing identity and publication gates. Do not install a second disclosure or stock store.
+- Compare existing counter-poster, website-preview and stock-import implementations before porting alternatives.
+- Retain canonical versions of divergent shared files until line-level review.
+- Membership schema remains review-only; dashboard and command catalogue are not authorization.
+- Execute fresh isolated tests against this combined tree; prior PR #22 results do not certify it.

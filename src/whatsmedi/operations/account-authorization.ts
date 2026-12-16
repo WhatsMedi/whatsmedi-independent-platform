@@ -73,11 +73,11 @@ export async function authorizeAccountAccess(
     if (requested !== data.account_id)
       throw new ForbiddenError('Cross-account access denied');
   }
-  const authorization: AccountAuthorization = {
+  const authorization: AccountAuthorization = Object.freeze({
     accountId: data.account_id,
     userId,
     role: data.account_role,
-  };
+  });
   granted.add(authorization);
   return authorization;
 }
