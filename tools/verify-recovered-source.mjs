@@ -4,14 +4,14 @@ import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
 const root = resolve('docs/consolidation/recovered-source');
 const objectRoot = resolve(root, 'objects');
-const files = readdirSync(root).filter(x => /^(platform-main-\d{2}|platform-clinic-\d{2}|platform-assurance-whie|specialized-batch-01)\.json$/.test(x)).sort();
-for (const name of [...Array.from({length:9},(_,i)=>'platform-main-'+String(i+1).padStart(2,'0')+'.json'),...Array.from({length:5},(_,i)=>'platform-clinic-'+String(i+1).padStart(2,'0')+'.json'),'platform-assurance-whie.json','specialized-batch-01.json']) assert(files.includes(name), 'Missing manifest: '+name);
-const counts = { main:0, clinic:0, assurance:0, vercel:0, held:0 };
+const files = readdirSync(root).filter(x => /^(platform-main-\d{2}|platform-clinic-\d{2}|platform-assurance-whie|specialized-batch-01|legacy-control-01)\.json$/.test(x)).sort();
+for (const name of [...Array.from({length:9},(_,i)=>'platform-main-'+String(i+1).padStart(2,'0')+'.json'),...Array.from({length:5},(_,i)=>'platform-clinic-'+String(i+1).padStart(2,'0')+'.json'),'platform-assurance-whie.json','specialized-batch-01.json','legacy-control-01.json']) assert(files.includes(name), 'Missing manifest: '+name);
+const counts = { main:0, clinic:0, assurance:0, vercel:0, legacy:0, held:0 };
 const checked = new Set();
 const seen = new Set();
 for (const file of files) {
   const m = JSON.parse(readFileSync(resolve(root,file),'utf8'));
-  const kind = file.startsWith('platform-main-') ? 'main' : file.startsWith('platform-clinic-') ? 'clinic' : file.startsWith('platform-assurance-') ? 'assurance' : 'vercel';
+  const kind = file.startsWith('platform-main-') ? 'main' : file.startsWith('platform-clinic-') ? 'clinic' : file.startsWith('platform-assurance-') ? 'assurance' : file.startsWith('legacy-control-') ? 'legacy' : 'vercel';
   const rows = kind === 'vercel' ? m.recovered : m.records;
   assert(Array.isArray(rows), 'Missing records: '+file);
   for (const row of rows) {
@@ -30,5 +30,5 @@ for (const file of files) {
     counts[kind]++; checked.add(p);
   }
 }
-assert(counts.main>=117 && counts.clinic>=57 && counts.assurance>=6 && counts.vercel>=6, 'Recovery coverage regressed');
+assert(counts.main>=117 && counts.clinic>=57 && counts.assurance>=6 && counts.vercel>=6 && counts.legacy>=4, 'Recovery coverage regressed');
 console.log(JSON.stringify({result:'PASS', manifests:files.length, recordCounts:counts, verifiedUniqueArchivePaths:checked.size}));
