@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How WhatsMedi Works — From Need to Outcome to Relationship</title>
+<meta name="description" content="See how WhatsMedi turns a health question or medicine need into the right next action, local pharmacy fulfilment, verified outcome and continued relationship.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#25D366">
+<link rel="canonical" href="https://whatsmedi-launch.vercel.app/how-it-works">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WhatsMedi"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="How WhatsMedi Works"><meta property="og:description" content="ASK → UNDERSTAND → CHECK → ACT → VERIFY → RETURN."><meta property="og:url" content="https://whatsmedi-launch.vercel.app/how-it-works">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="How WhatsMedi Works"><meta name="twitter:description" content="From a question or medicine need to the right action — and back again.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/home-final.css"><link rel="stylesheet" href="/home-hardening.css"><link rel="stylesheet" href="/how-it-works-final.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How WhatsMedi Works","description":"How WhatsMedi moves from a health question or medicine need to the right action, pharmacy fulfilment, verified outcome and return.","step":[{"@type":"HowToStep","name":"Ask"},{"@type":"HowToStep","name":"Understand"},{"@type":"HowToStep","name":"Check"},{"@type":"HowToStep","name":"Act"},{"@type":"HowToStep","name":"Verify"},{"@type":"HowToStep","name":"Return"}]}</script>
+</head>
+<body class="home-final">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div><span>Healthcare on WhatsApp.</span><a href="https://wa.me/917060112112">WhatsApp Support · +91 70 60 112 112</a></div></div>
+<header class="nav">
+<a class="brand" href="/"><span class="mark">∞</span><span class="brand-copy"><b>WhatsMedi™</b><small>Healthcare on WhatsApp.</small></span></a>
+<nav aria-label="Primary navigation"><a href="/for-you">For You</a><a href="/pharmacy">Pharmacy</a><a href="/pharmacy-marketplace">Marketplace</a><a href="/find-pharmacy">Find a Pharmacy</a><a href="/pharmacy-partners">For Pharmacies</a><a href="/how-it-works" aria-current="page">How It Works</a><a href="/safety">Safety</a></nav>
+<div class="nav-actions"><a class="btn light" href="/support">Support</a><a class="btn green" href="/partner/onboarding">Join Network</a></div>
+<button id="mobileToggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation">☰</button>
+</header>
+<div id="mobileDrawer" class="mobile-drawer"><a href="/for-you">For You</a><a href="/pharmacy">Pharmacy</a><a href="/pharmacy-marketplace">Marketplace</a><a href="/find-pharmacy">Find a Pharmacy</a><a href="/pharmacy-partners">For Pharmacies</a><a href="/how-it-works">How It Works</a><a href="/safety">Safety</a><a href="/support">Support</a></div>
+
+<main id="main">
+<section class="hiw-hero">
+<div class="shell hiw-grid">
+<div><div class="eyebrow">How WhatsMedi Works</div><h1>From a Need to the Right Action — and Back Again.</h1><h2>One healthcare interface. Two connected journeys.</h2><p class="hiw-lead">You tell WhatsMedi what you need. WhatsMedi helps understand it, connects the right action or local pharmacy, supports the transaction, verifies the outcome and helps you return when the next need appears.</p><div class="hiw-actions"><a class="btn green" href="/for-you">Start with WhatsMedi</a><a class="btn dark" href="/pharmacy">I Need Medicines</a><a class="btn light" href="/pharmacy-partners">I Own a Pharmacy</a></div></div>
+<div class="hiw-visual"><div class="eyebrow" style="color:#84f4ad">The WhatsMedi loop</div><h3>Need → Understanding → Action → Outcome → Relationship</h3><p>WhatsMedi is designed to connect conversation with useful action, not end at a chat or a one-time order.</p><div class="hiw-mini"><div>Health Engagement</div><div>Pharmacy Transaction</div><div>Relationship + Return</div></div></div>
+</div>
+</section>
+
+<section class="hiw-section dark" data-track="master-law">
+<div class="shell master-law"><div class="eyebrow" style="color:#84f4ad">The master operating law</div><div class="big">ASK → UNDERSTAND → CHECK → ACT → VERIFY → RETURN</div><p>These six steps govern both WhatsMedi's health-engagement experience and WhatsMedi Pharmacy™. The action changes with the user's need, but the operating logic stays consistent.</p>
+<div class="law-grid"><div class="law-card"><b>ASK</b><small>Health question, prescription, medicine list, refill or pharmacy search.</small></div><div class="law-card"><b>UNDERSTAND</b><small>Structure the need, context, location and missing information.</small></div><div class="law-card"><b>CHECK</b><small>Health check, serviceability, verification or pharmacist review.</small></div><div class="law-card"><b>ACT</b><small>Take the appropriate health step or complete a pharmacy transaction.</small></div><div class="law-card"><b>VERIFY</b><small>Did the action reach the intended outcome?</small></div><div class="law-card"><b>RETURN</b><small>Coach, My Pharmacy™, refill, reorder or repeat.</small></div></div>
+</div>
+</section>
+
+<section class="hiw-section" data-track="two-journeys">
+<div class="shell"><div class="hiw-head center"><div class="eyebrow">One Interface. Two Connected Journeys.</div><h2>For the person who needs healthcare. For the pharmacy that serves them.</h2></div>
+<div class="journey-split"><div class="journey-card"><div class="eyebrow">For You</div><h3>Need → WhatsMedi → Outcome → Return</h3><p>Start with a health question, health check or medicine need. WhatsMedi routes the experience toward value, action and continuity.</p><div class="journey-list"><div class="journey-step">Ask WhatsMedi / Health Check / Coach</div><div class="journey-step">Find Pharmacy / Upload Rx / Medicine List / Refill</div><div class="journey-step">Choose / Smart Match / My Pharmacy™</div><div class="journey-step">Verify outcome and return</div></div></div>
+<div class="journey-card"><div class="eyebrow">For Pharmacies</div><h3>Join → Serve → Retain → Grow</h3><p>WhatsMedi gives independent pharmacies the digital layer for discovery, customer acquisition, requests, fulfilment, CRM, refills and growth.</p><div class="journey-list"><div class="journey-step">Register / Verify / Create Store</div><div class="journey-step">Get Digital / Get Listed / Get Discovered</div><div class="journey-step">Receive Request / Check / Quote / Fulfil</div><div class="journey-step">Retain / Repeat / Grow</div></div></div></div>
+</div>
+</section>
+
+<section class="hiw-section alt" data-track="pov">
+<div class="shell"><div class="hiw-head"><div class="eyebrow">PoV 1.0 — health engagement</div><h2>Not every healthcare need starts with a transaction.</h2><p class="hiw-sub">WhatsMedi can begin with a useful conversation and give the person a reason to return.</p></div>
+<div class="pov-grid"><div class="pov-card"><h3>Ask WhatsMedi</h3><p>Ask a health question and understand possible next steps.</p></div><div class="pov-card"><h3>Health Check</h3><p>Start a guided conversational check.</p></div><div class="pov-card"><h3>Daily Health Coach</h3><p>Build simple healthier routines over time.</p></div><div class="pov-card"><h3>Longevity Coach</h3><p>Support healthier ageing and wellbeing.</p></div><div class="pov-card"><h3>BeatNCD™</h3><p>Support prevention and healthier routines around major NCD risks.</p></div></div>
+<div class="hiw-actions"><a class="btn green" href="https://wa.me/917060112112">Continue on WhatsApp</a></div>
+</div>
+</section>
+
+<section class="hiw-section cream" data-track="pharmacy-flow">
+<div class="shell"><div class="hiw-head center"><div class="eyebrow">WhatsMedi Pharmacy™</div><h2>How medicine fulfilment works.</h2><p class="hiw-sub">The customer starts with the real medicine need. The pharmacy stays visible and the pharmacist controls applicable dispensing decisions.</p></div>
+<div class="ph-flow"><div class="ph-step"><b>1 · Tell Us</b><small>Upload prescription, send a medicine list or start a refill.</small></div><div class="ph-step"><b>2 · Choose Pharmacy</b><small>My Pharmacy™, Browse Nearby or Smart Match™.</small></div><div class="ph-step"><b>3 · Pharmacist Check</b><small>Prescription, stock, quantity, pricing, serviceability and permitted fulfilment.</small></div><div class="ph-step"><b>4 · Pharmacy Quote™</b><small>Availability, price, delivery fee, ETA and total.</small></div><div class="ph-step"><b>5 · Approve</b><small>Customer decides whether to proceed.</small></div><div class="ph-step"><b>6 · Pay</b><small>Secure web/PWA payment or COD where supported.</small></div><div class="ph-step"><b>7 · Fulfil</b><small>Picking, pharmacist check, packing and invoice.</small></div><div class="ph-step"><b>8 · Deliver</b><small>Pickup, pharmacy rider or connected last-mile partner.</small></div><div class="ph-step"><b>9 · Verify</b><small>Everything received correctly? Support if needed.</small></div><div class="ph-step"><b>10 · Return</b><small>My Pharmacy™, refill, reorder and repeat.</small></div></div>
+</div>
+</section>
+
+<section class="hiw-section" data-track="choice">
+<div class="shell"><div class="hiw-head center"><div class="eyebrow">Three ways to choose the pharmacy</div><h2>The customer stays in control.</h2></div>
+<div class="choice-grid"><div class="choice-card"><div class="eyebrow">My Pharmacy™</div><h3>I already have a pharmacy</h3><p>Return directly to a saved or previously used local pharmacy and send the next request.</p><a class="btn green" href="/my-pharmacy">Open My Pharmacy™</a></div><div class="choice-card"><div class="eyebrow">Browse</div><h3>I want to choose</h3><p>See serviceable verified Pharmacy Partners and choose who should receive the request.</p><a class="btn dark" href="/find-pharmacy">Find a Pharmacy</a></div><div class="choice-card"><div class="eyebrow">Smart Match™</div><h3>Help me choose</h3><p>WhatsMedi can help narrow suitable serviceable Pharmacy Partners using explainable factors.</p><a class="btn green" href="/pharmacy-marketplace#smart-match">Use Smart Match™</a></div></div>
+</div>
+</section>
+
+<section class="hiw-section alt" data-track="partner-flow">
+<div class="shell"><div class="hiw-head center"><div class="eyebrow">For the Pharmacy Partner</div><h2>How the pharmacy side works.</h2><p class="hiw-sub">WhatsMedi helps an independent pharmacy become digitally discoverable, receive requests, fulfil responsibly and grow repeat relationships.</p></div>
+<div class="partner-flow"><div class="partner-step"><b>JOIN</b><small>Register and submit required details.</small></div><div class="partner-step"><b>VERIFY</b><small>Identity/licence and required activation review.</small></div><div class="partner-step"><b>GET DIGITAL</b><small>Profile, storefront, QR, CRM foundation.</small></div><div class="partner-step"><b>GET DISCOVERED</b><small>Local Presence™ + Marketplace™.</small></div><div class="partner-step"><b>RECEIVE REQUEST</b><small>Customer need reaches the pharmacy.</small></div><div class="partner-step"><b>CHECK</b><small>Pharmacist reviews request and fulfilment.</small></div><div class="partner-step"><b>QUOTE</b><small>Send real availability, price and ETA.</small></div><div class="partner-step"><b>FULFIL</b><small>Pick, verify, pack, invoice.</small></div><div class="partner-step"><b>DELIVER</b><small>Own rider / pickup / connected partner.</small></div><div class="partner-step"><b>GET PAID</b><small>Payment, COD and ledger where supported.</small></div><div class="partner-step"><b>RETAIN</b><small>CRM™ + My Pharmacy™.</small></div><div class="partner-step"><b>REPEAT & GROW</b><small>Refill Engine™, AI, reputation and intelligence.</small></div></div>
+</div>
+</section>
+
+<section class="hiw-section dark" data-track="meet">
+<div class="shell meet-box"><div class="hiw-head center"><div class="eyebrow" style="color:#84f4ad">Where the two sides meet</div><h2>WhatsMedi connects the relationship.</h2></div>
+<div class="meet-grid"><div class="meet-side"><div class="eyebrow" style="color:#84f4ad">Customer</div><h3>I need medicines.</h3><p>Chooses or matches with a local pharmacy, sends the request, approves the quote and returns to the pharmacy next time.</p></div><div class="meet-center">↔</div><div class="meet-side"><div class="eyebrow" style="color:#84f4ad">Pharmacy Partner</div><h3>I want customers.</h3><p>Gets discovered, receives the request, performs pharmacist-controlled checks, fulfils and keeps the relationship visible.</p></div></div>
+<div class="meet-flow"><div>Location</div><div>Pharmacy Choice</div><div>Request</div><div>Quote + Fulfilment</div><div>My Pharmacy™ + Repeat</div></div>
+</div>
+</section>
+
+<section class="hiw-section" data-track="channels">
+<div class="shell"><div class="hiw-head center"><div class="eyebrow">Where WhatsApp fits</div><h2>Conversation where WhatsApp is best. Secure workflows where healthcare commerce requires them.</h2></div>
+<div class="channel-grid"><div class="channel-card wa"><div class="eyebrow" style="color:#84f4ad">WhatsApp</div><h3>Conversation + relationship interface</h3><div class="channel-list"><div>Health engagement</div><div>Questions</div><div>Support</div><div>Alerts</div><div>Relationship</div><div>Pharmacy-owner command interface</div></div></div><div class="channel-card web"><div class="eyebrow">Secure WhatsMedi Web / PWA</div><h3>Sensitive and regulated transaction workflow</h3><div class="channel-list"><div>Prescription upload</div><div>Sensitive details where required</div><div>Pharmacy Quote™</div><div>Approval</div><div>Payment</div><div>Order transaction</div></div></div></div>
+</div>
+</section>
+
+<section class="hiw-section dark" data-track="ai">
+<div class="shell ai-wrap"><div class="ai-copy"><div class="eyebrow" style="color:#84f4ad">Where AI fits</div><h2>AI helps the workflow. It does not replace accountable healthcare roles.</h2><p>WhatsMedi AI can help understand a question, structure a medicine request, detect missing information, assist matching, surface next actions, support pharmacy operations and support follow-up.</p><div class="ai-law">AI assists. Pharmacist verifies. Policy governs. Human approval where appropriate. Audit records the action.</div></div><div class="ai-grid"><div class="ai-item">Understand a question</div><div class="ai-item">Structure a medicine request</div><div class="ai-item">Detect missing information</div><div class="ai-item">Assist Smart Match™</div><div class="ai-item">Surface next actions</div><div class="ai-item">Support pharmacy operations</div><div class="ai-item">Support follow-up</div><div class="ai-item">Never autonomous prescribing</div></div></div>
+</section>
+
+<section class="hiw-section" data-track="ownership">
+<div class="shell"><div class="hiw-head center"><div class="eyebrow">Who controls what?</div><h2>Clear ownership creates trust.</h2></div>
+<div class="ownership-grid"><div class="own-card"><div class="eyebrow">Customer</div><h3>Controls choice and consent.</h3><ul><li>Chooses pharmacy</li><li>Approves quote</li><li>Controls consent</li><li>Can return to My Pharmacy™</li></ul></div><div class="own-card"><div class="eyebrow">Pharmacy</div><h3>Owns the pharmacy business.</h3><ul><li>Brand and identity</li><li>External local presence</li><li>Customer relationship</li><li>Pharmacist responsibility</li><li>Fulfilment</li></ul></div><div class="own-card"><div class="eyebrow">WhatsMedi</div><h3>Powers the digital system.</h3><ul><li>Interface and discovery</li><li>Matching and workflow</li><li>CRM and commerce orchestration</li><li>Delivery orchestration</li><li>AI and analytics</li></ul></div></div>
+</div>
+</section>
+
+<section class="hiw-section alt" data-track="after-delivery">
+<div class="shell"><div class="hiw-head center"><div class="eyebrow">After delivery</div><h2>WhatsMedi is designed for relationship, not just order completion.</h2><p class="hiw-sub">The end of one action should become the beginning of a useful return loop.</p></div>
+<div class="return-loop"><div class="return-node"><b>Verify</b><small>Was the outcome correct?</small></div><div class="return-node"><b>Save My Pharmacy™</b><small>Keep the local relationship.</small></div><div class="return-node"><b>Refill</b><small>Return when recurring need is due.</small></div><div class="return-node"><b>Reorder</b><small>Repeat an earlier request.</small></div><div class="return-node"><b>Support</b><small>Resolve exceptions or questions.</small></div><div class="return-node"><b>Return</b><small>Come back to WhatsMedi again.</small></div></div>
+</div>
+</section>
+
+<section class="hiw-section cream" data-track="trust">
+<div class="shell"><div class="hiw-head"><div class="eyebrow">Trust & operational truth</div><h2>WhatsMedi should only claim what the live system can actually do.</h2></div>
+<div class="trust-grid"><div class="trust-card"><h3>Verified Pharmacy Partners</h3><p>Verification claims should appear only after the required activation checks are completed.</p></div><div class="trust-card"><h3>Pharmacist Control</h3><p>Applicable prescription and dispensing decisions remain with the pharmacist.</p></div><div class="trust-card"><h3>Secure Commerce</h3><p>Sensitive regulated transaction steps use secure WhatsMedi workflows where required.</p></div><div class="trust-card"><h3>Live Data Truth</h3><p>Stock, ETA, open status, serviceability and operational claims should only appear when backed by current data.</p></div></div>
+</div>
+</section>
+
+<section class="hiw-final">
+<div class="shell"><div class="eyebrow" style="color:#84f4ad">WhatsMedi™</div><h2>Ask. Understand. Act. Verify. Return.</h2><p class="hiw-sub">From a health question or medicine need to a real outcome — and an ongoing relationship.</p><div class="choices"><a class="btn green" href="/for-you">Start with WhatsMedi</a><a class="btn light" href="/pharmacy">Request Medicines</a><a class="btn outline" style="color:#fff;border-color:#59736c" href="/partner/onboarding">Join as a Pharmacy</a></div></div>
+</section>
+</main>
+
+<footer style="background:#03090b;color:#91a39d;padding:28px 0"><div class="shell" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><div><strong style="color:#fff">WhatsMedi™</strong><div>Healthcare on WhatsApp.</div></div><div style="display:flex;gap:16px;flex-wrap:wrap"><a href="/about">About</a><a href="/safety">Safety</a><a href="/compliance">Compliance</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div></div></footer>
+<script>(function(){var t=document.getElementById('mobileToggle'),d=document.getElementById('mobileDrawer');if(t&&d){t.addEventListener('click',function(){var o=d.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');t.textContent=o?'×':'☰';});d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}})();</script>
+<script defer src="/how-it-works-final.js"></script>
+</body></html>
