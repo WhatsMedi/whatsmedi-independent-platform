@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/artifacts/e2ebbc-009-private/private-synthetic-workspace-desktop.png",
+      "blob": "34d4e152dc18e0ab24669d6311c6a18645b6410d",
+      "size": 31883,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-34d4e152dc18e0ab24669d6311c6a18645b6410d.source",
+      "category": "PRIVATE_SYNTHETIC_SCREENSHOT_EVIDENCE",
+      "review": "Visually inspected; synthetic diagnostic fixture only, no visible PHI or live services; private canonical destination."
+    },
+    {
+      "path": "apps/master-website/artifacts/e2ebbc-009-private/private-synthetic-workspace-mobile.png",
+      "blob": "ff126b0baa1ab1cce933aacb931d70cc4c6c5a7b",
+      "size": 29773,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ff126b0baa1ab1cce933aacb931d70cc4c6c5a7b.source",
+      "category": "PRIVATE_SYNTHETIC_SCREENSHOT_EVIDENCE",
+      "review": "Visually inspected; synthetic diagnostic fixture only, no visible PHI or live services; private canonical destination."
+    }
+  ]
+}
