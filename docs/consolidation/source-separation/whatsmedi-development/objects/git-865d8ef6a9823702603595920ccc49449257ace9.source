@@ -1,0 +1,53 @@
+# WhatsMedi final product composition
+
+## Authority map
+
+| Shared function | Canonical implementation candidate | Contract/evidence | Decision |
+| --- | --- | --- | --- |
+| Public brand and product information | WACRM `apps/master-website/src` | baseline `0a02138`; P0-014 isolated worktree | canonical public presentation candidate |
+| Public Early Access intake | none approved | `contracts/early-access-intake-v1.json` is disabled | do not create or connect a form yet |
+| Provider provision | WACRM `src/whatsmedi/operations/provider-signup.ts` and `/api/provider/provision` | authenticated operator + idempotency requirement | retain for provider provision only; not four-audience intake |
+| Synthetic CRM handoff/outbox | `whatsmedi-platform/platform-core/crm/src/versioned-handoff.ts` | tenant/idempotency/audit outbox | retain as synthetic evidence; not production authority |
+| Health OS | `whatsmedi-platform/healthcare/health-os` | DUAL evidence and durable contracts | retain separately; do not duplicate |
+| AI policy/admission/provenance | `whatsmedi-platform/ai-intelligence/capability-registry`, `platform-core/audit` | DUAL-003 through DUAL-008 | retain disabled/synthetic |
+| Provider packs | `whatsmedi-platform/healthcare/specialty-packs/shared` plus WACRM provider type registry | provider category contracts | adapt with an explicit versioned mapping later |
+| Meta/WaPilot transport | `whatsmedi-platform/platform-core/communication` | signed/mock adapters and Integration Hub evidence | retain replaceable, disabled adapters |
+| Product pages | WACRM static public website | original P0-014 pages | retain as information-only presentation |
+
+## Final product architecture
+
+```text
+WhatsMedi public website (WACRM repository)
+  ├─ WhatsMedi Health                 → approved future seeker intake
+  ├─ WhatsMedi Clinical Copilot       → verified clinician policy boundary
+  ├─ WhatsMedi One                    → provider/organisation configuration
+  └─ Healthcare AI Platform           → approved developer integration boundary
+
+One governed platform repository (separate, synthetic today)
+  identity + consent → capability policy → admission/cost → allowlisted tool
+  Health OS + CRM handoff metadata → audit/provenance → outcome analytics
+
+Replaceable transport adapters
+  approved Meta / WaPilot / voice only after separate eligibility and release gates
+```
+
+This is a source-ownership and contract architecture, not a monorepo merger. Website, WACRM and governed-platform repositories stay separate until tenant, deployment, migration and data ownership decisions are verified.
+
+## First vertical slice: deliberately disabled compatibility contract
+
+`apps/master-website/contracts/early-access-intake-v1.json` establishes a versioned handoff vocabulary for the four audience categories. It intentionally has no public endpoint, client code, storage, or transmission. The companion test proves that all four categories remain `unapproved`, health/financial data fields are prohibited, and both possible CRM boundaries are explicitly `not_connected`.
+
+The test-only `SyntheticEarlyAccessIntakeAdapter` exercises this vocabulary against the already-existing synthetic `SqliteCrmHandoffOutbox` compiled from `whatsmedi-platform`. It is default-disabled, permits `.test` synthetic contacts only, persists no applicant content in the CRM payload, and is not routed by the public site. Its purpose is to verify consent, idempotency, audit-backed durable outbox delivery and restart behavior without asserting that the synthetic outbox is production CRM authority.
+
+This is the furthest safe implementation without founder/legal approval of fields, notices, retention, canonical tenant, duplicate behavior and server-side identity.
+
+## Cross-repository reuse decisions
+
+- **KEEP:** brand assets and static routes in WACRM; Health OS, governed gateway, provider packs, audit, cost and synthetic CRM contracts in `whatsmedi-platform`.
+- **ADAPT LATER:** provider category mapping between WACRM and universal provider packs, once versioned and tenant-owned.
+- **RETAIN SEPARATELY:** QClinic snapshots, preservation artefacts, and synthetic evidence; none is silently merged.
+- **NO-GO:** actual CRM handoff, patient/clinical workflows, payments, bookings, live models, Meta/WaPilot/voice, or provider messaging.
+
+## Preview and deployment safety
+
+A future preview needs a dedicated Vercel preview deployment, a new non-production CRM tenant, server-only configuration, audited database backup/rollback ownership, monitoring, and a tested rollback deployment. The pharmacy-first production alias must not be overwritten or promoted without founder approval.

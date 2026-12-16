@@ -1,0 +1,92 @@
+# WHATSMEDI-END-PRODUCT-001 — smallest integrated increment
+
+Date: 30 October 2026. This evidence records a non-production, synthetic-only product increment. It neither deploys a service nor represents the current public site as a healthcare product.
+
+## What changed
+
+The canonical P0-014 public product shell remains the WACRM website in `apps/master-website/src`. It now includes an original, responsive **private demonstration workspace shell** at `/workspace`:
+
+- `apps/master-website/src/workspace.html`
+- `apps/master-website/src/workspace-shell.css`
+- `apps/master-website/src/ecosystem-shell.js` (one Products-menu entry)
+- `apps/master-website/tools/test-workspace-shell.mjs`
+
+It is deliberately `noindex,nofollow`, has no form, network call, local/browser persistence, API key, model call, record access, action execution, or data collection. The visible composer and role controls are disabled. Its purpose is to give the existing original website one truthful, role-aware product entry point while the reusable governed platform remains a separately controlled, local synthetic implementation.
+
+## Authority and reuse map
+
+| Capability | One authoritative implementation/candidate | Existing source | Status in this increment |
+| --- | --- | --- | --- |
+| Public branding, product education and navigation | WACRM P0-014 website | `apps/master-website/src` | PASS — canonical presentation shell only |
+| Identity and purpose-bound consent | governed platform, pending production identity owner | `whatsmedi-platform/healthcare/health-context`, capability gateway | PARTIAL — synthetic contracts only |
+| Health OS | governed platform | `whatsmedi-platform/healthcare/health-os` | PARTIAL — not wired to public site |
+| AI boundary | MedCareGPT strict Responses-shaped adapter | `healthcare/medcaregpt/src/model-adapter.ts`, `structured-intent-contract.ts` | PASS — synthetic only; disabled live mode |
+| Capability policy and action admission | governed capability gateway + durable ledger | `ai-intelligence/capability-registry/src/governed-capability-gateway.ts`, `durable-capability-admission-ledger.ts` | PASS — synthetic/read-only boundary only |
+| Provider packs | universal provider pack contract | `healthcare/specialty-packs/shared/src/universal-provider-ai-pack.ts` | PARTIAL — source contract not public workspace functionality |
+| CRM authority | unappointed WACRM/Supabase non-production tenant | WACRM migrations; `platform-core/crm/src/versioned-handoff.ts` | BLOCKED — synthetic outbox is not a CRM appointment |
+| Usage/cost and provenance | governed platform durable ledgers | capability registry + `platform-core/audit/src/governed-provenance.ts` | PASS — synthetic only |
+| Messaging/transport | replaceable integration adapters | governed platform communication contracts | NOT ENABLED — no Meta/WaPilot activation |
+
+This keeps one owner per concern. Nothing in the website substitutes for the Health OS, CRM, AI gateway, patient database, provider registry, or message transport.
+
+## Product and role composition
+
+The `/workspace` page is an original WhatsMedi interface, not an OpenAI-derived layout. It presents the shared primitives required by the four product experiences:
+
+| Experience | Entry / shell state | Reusable governed dependency | Availability |
+| --- | --- | --- | --- |
+| WhatsMedi Health | seeker/family selected; no public history | consent + structured intent + provider discovery | private synthetic demo only |
+| WhatsMedi Clinical Copilot | disabled pending verified role | clinician/provider eligibility and evidence policy | Coming Soon |
+| WhatsMedi One | disabled pending provider workspace | tenant provider pack + staff permissions | Coming Soon |
+| Healthcare AI Platform | disabled pending sandbox approval | versioned schema, MCP/tool policy, usage ledger | Coming Soon |
+
+The sidebar accurately shows that no tools, files, records, evidence sources, or privacy controls are connected in the public shell. Any future visible citation must include source, version, date, and verification state. Any future healthcare action remains a proposal until independently authorized and provider-acknowledged; a synthetic completion is never a clinical outcome.
+
+## First product slices and truthful boundary
+
+1. **Persistent consent-governed synthetic conversation:** already proven locally in `whatsmedi-platform`, not mounted on the website. The controlled model adapter only accepts the closed `whatsmedi.intent.v1` schema and fails closed for malformed/refusal/tool-call output. Session/history persistence has not been authorized for public users.
+2. **Synthetic provider action:** already proven locally through the governed gateway, durable admission/cost reservation, provider workflow, provenance, and synthetic outcome contracts. The website only describes its state; it does not invoke it.
+3. **Preview Early Access intake:** the reusable test-only adapter and four-audience contract remain default-disabled. `P0_019_CRM_APPOINTMENT_AND_PREVIEW_GATES.md` establishes that no non-production CRM tenant, owner, preview server route, or legal approval exists. It cannot collect an applicant.
+
+## OpenAI readiness boundary
+
+The existing adapter is designed for the public Responses API shape, strict structured outputs, and server-side tool validation. It does **not** assert access to ChatGPT Health, ChatGPT for Clinicians, ChatGPT for Healthcare, Epic, or any enterprise workspace feature. The relevant public API guidance is [Responses](https://developers.openai.com/api/reference/responses/overview), [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses), and [MCP/tools](https://developers.openai.com/api/docs/guides/tools-connectors-mcp). No live API request was sent.
+
+Before a live-model pilot, a separately approved non-PHI connectivity request, server-held credential, approved data handling, model/cost cap, timeout, observability, evaluation, and clinical governance review are required. Before any remote MCP, records, or evidence retrieval, source trust, per-tool consent, retention, and human approval gates are required.
+
+## Validation executed
+
+All commands below ran in the isolated `whatsmedi-wacrm-p0-014` worktree on 30 October 2026, exit code 0:
+
+```text
+node apps/master-website/tools/test-workspace-shell.mjs
+node apps/master-website/tools/test-p0-prelaunch.mjs
+node apps/master-website/tools/test-four-healthcare-products.mjs
+node apps/master-website/tools/test-synthetic-preview-intake-handler.mjs
+git diff --check
+```
+
+Results:
+
+- workspace shell: PASS — role affordances, disabled composer, no form/fetch/browser storage/key/vendor markers, responsive breakpoint.
+- P0 public hierarchy and product pages: PASS — original brand and disabled Early Access boundary retained.
+- synthetic intake handler: PASS — four audiences, CSRF/origin, consent, sensitive-field denial, replay/concurrency, tenant denial, and restart checks.
+- `git diff --check`: PASS, with a pre-existing working-copy LF-to-CRLF warning for `index.html`; no whitespace error.
+
+The following governed-platform commands were also re-run in `whatsmedi-platform` on 30 October 2026, all exit code 0: `node --test --test-isolation=none testing/integration/model-adapter.test.mjs` (6/6), `node testing/synthetic-e2e/medcaregpt-journey.mjs`, the selected communication denial suite (3/3), `node --test --test-isolation=none testing/integration/crm-handoff.test.mjs testing/integration/e2ebbc-dual-007.test.mjs` (22/22), `npm run typecheck`, and `npm run build`. Genuine local browser lifecycle images/logs are retained at `whatsmedi-platform/artifacts/e2ebbc-openai-health-001-browser/`; they demonstrate the synthetic platform journey, not this unconnected public shell.
+
+The WACRM `npm run typecheck` command was attempted three times in this runner. Each attempt printed `tsc --noEmit` but did not complete before the command runner's approximately 30-second limit; its result is **BLOCKED**, not PASS. No WACRM browser/Playwright harness was found under `apps/master-website`, so no new workspace screenshot is claimed. Existing platform screenshots remain the only browser evidence cited here.
+
+## Release assessment
+
+| Release state | Verdict | Reason |
+| --- | --- | --- |
+| Private synthetic demo | PARTIAL | governed platform tests pass; the new website shell is static and safely disabled |
+| Public Early Access | NO-GO | founder/legal approval, appointed preview CRM tenant/owner, mounted server route, persistence, privacy/retention, abuse/monitoring and browser acceptance remain absent |
+| Informational AI beta | NO-GO | no approved identity/session/consent/data-handling/live-model release gate |
+| Clinical/provider pilot | NO-GO | credential verification, clinical governance, evidence-source review, provider tenancy and operational escalation gates remain incomplete |
+| Production healthcare | NO-GO | no production approvals or end-to-end operational evidence |
+
+## Next smallest executable mission
+
+Founder appoints a non-production WACRM/Supabase project, account/tenant, CRM data owner, privacy owner, backup/restore owner, and preview release owner; approves the P0-018 fields, notice versions, retention, duplicate policy, and CRM mapping. Only then: review one migration and mount the existing default-disabled server-side preview intake to that isolated environment with `.test` fixtures, durable CRM records, RLS, distributed rate limiting, monitoring, and a real browser test. No production promotion follows from that preview work.

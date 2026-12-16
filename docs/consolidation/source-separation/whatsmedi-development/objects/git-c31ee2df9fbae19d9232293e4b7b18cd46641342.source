@@ -1,0 +1,95 @@
+# WHATSMEDI-END-PRODUCT-002 — governed workspace preview adapter
+
+Date: 30 October 2026. This is a local, synthetic, server-side composition contract. It is not mounted as a website route, deployed, or available to the public.
+
+## Authority map and reused contracts
+
+| Concern | Authoritative reusable contract | How the adapter uses it |
+| --- | --- | --- |
+| Public product shell | WACRM `apps/master-website/src/workspace.html` | remains a static, disabled presentation shell |
+| Synthetic session authority | `SyntheticGovernedWorkspacePreviewAdapter` composition root | issues opaque local-only session tokens; no browser tenant/actor/provider selection |
+| Structured intent / MedCareGPT | `whatsmedi-platform/healthcare/medcaregpt` | injected journey accepts one fixed harmless diagnostic fixture text only |
+| Capability, authorization and cost admission | `ai-intelligence/capability-registry` `DurableGovernedComposition` + `DurableCapabilityAdmissionLedger` | injected `admitReadOnly` must complete before a proposal is requested |
+| Health OS/provider lifecycle | `healthcare/health-os` + `MedCareGpt` | injected synthetic proposal → confirmation → provider acceptance → completion → status |
+| Audit and provenance | `platform-core/audit` governed provenance ledger | durable composition creates the governed provenance evidence before the synthetic journey proceeds |
+| CRM | WACRM/Supabase authority remains unappointed; platform handoff is synthetic evidence only | intentionally not called |
+| Messaging / vendor transport | Meta/WaPilot adapter boundary | intentionally not called |
+
+There is no second AI gateway, CRM, Health OS, provider registry, cost ledger, audit ledger, or patient database. The WACRM adapter owns only a narrow server-side protocol and delegates every governed operation to injected platform contracts.
+
+## Implementation
+
+New server-only module: `apps/master-website/server/synthetic-governed-workspace-preview.mjs`.
+
+- Defaults to disabled; both `enabled === true` and `syntheticOnly === true` are mandatory.
+- Is not an HTTP route, is not imported by the public page, and has no browser secret, fetch, storage, live model, or external adapter path.
+- Issues an opaque synthetic seeker session. Tenant, actor, provider and role are derived from the injected server-owned journey, not client input.
+- Only accepts the exact `synthetic_diagnostic_request` command and a server-validated idempotency key. The actual message is fixed source code text, not browser-entered content.
+- Rejects unexpected input keys, so a caller cannot submit a tenant/actor/provider/consent/feature/cost field.
+- Delegates first to existing durable read-only admission/cost/provenance. Only `completed_read_only` admission lets it call the existing MedCareGPT/Health OS journey.
+- Exposes metadata-only history stages and correlation ID. It never exposes an input transcript, secret, audit hash, internal database path, clinician record, or cost amount.
+- The confirmation path delegates existing provider acceptance and completion calls using the trusted synthetic fixture; it labels the only result `synthetic_completed` and `verified_synthetic`.
+
+## Validation
+
+The following commands were executed, exit code 0:
+
+```text
+node apps/master-website/tools/test-synthetic-governed-workspace-preview.mjs
+node apps/master-website/tools/test-workspace-shell.mjs
+node apps/master-website/tools/test-design-system.mjs
+node apps/master-website/tools/test-p0-prelaunch.mjs
+node apps/master-website/tools/test-four-healthcare-products.mjs
+node apps/master-website/tools/test-synthetic-preview-intake-handler.mjs
+git diff --check
+
+# in whatsmedi-platform
+npm run typecheck
+npm run build
+```
+
+The cross-repository preview test uses the compiled existing platform contracts and proves:
+
+| Scenario | Result |
+| --- | --- |
+| default-disabled adapter | PASS — returns `SYNTHETIC_PREVIEW_DISABLED` |
+| authenticated synthetic seeker session | PASS |
+| valid fixed synthetic intent | PASS — durable admission reaches `completed_read_only` |
+| cost settlement | PASS — existing usage record reaches `settled` once |
+| provider lifecycle | PASS — existing Health OS reaches synthetic completion with verified status |
+| history / correlation metadata | PASS — stage-only history, no prompt content |
+| duplicate confirmation | PASS — replay result, no second provider lifecycle |
+| altered replay | PASS — `WORKSPACE_REPLAY_CONFLICT` |
+| forged session | PASS — `WORKSPACE_UNAUTHORIZED` |
+| injected tenant key | PASS — malformed command denied before admission |
+| revoked consent | PASS — governance denies before a new admission/outcome |
+| unavailable/disabled boundary | PASS — disabled adapter fails closed |
+
+## Browser and deployment evidence
+
+**BLOCKED.** The adapter is deliberately unmounted because the canonical public website is static and no approved authenticated preview server, non-production identity/consent authority, CRM tenant, monitoring owner, or browser harness exists. Therefore there is no genuine website-to-backend browser flow, screenshot, or log to claim. The adapter test is API-level contract evidence only.
+
+Mounting it requires all of the following, none of which is approved by this mission:
+
+1. isolated preview server runtime with a server-only platform composition root;
+2. fixed private preview origin plus cookie/session/CSRF and distributed rate-limit controls;
+3. environment-only `WHATSMEDI_PRIVATE_SYNTHETIC_PREVIEW=1` equivalent; never a public flag;
+4. reviewed synthetic database lifecycle and deletion on preview teardown;
+5. named identity, privacy, incident, audit and release owners; and
+6. browser harness acceptance showing disabled public behavior and authenticated private synthetic behavior separately.
+
+## Exact files changed
+
+- `apps/master-website/server/synthetic-governed-workspace-preview.mjs`
+- `apps/master-website/tools/test-synthetic-governed-workspace-preview.mjs`
+- `WHATSMEDI_END_PRODUCT_002_EVIDENCE.md`
+
+All pre-existing dirty worktree files, historical repositories, P0 pages, website branding and production deployments were preserved.
+
+## Verdict
+
+**PASS** for a default-disabled, tested, metadata-only composition adapter that reuses the existing governed platform, durable admission/cost/provenance, and Health OS contracts. **PARTIAL** for application integration because it remains deliberately unmounted. **BLOCKED** for genuine website/browser evidence. **NO-GO** for public access, real PHI, external actions, bookings, payments, prescriptions, clinical care, OpenAI/Meta/WaPilot calls, CRM write, preview promotion or production deployment.
+
+## Next smallest safe mission
+
+Founder appoints a private non-production preview owner and server runtime, then authorizes a reviewed mount of this adapter behind a server-only synthetic-preview flag. Add private cookie/session/CSRF/origin/rate-limit middleware and run one desktop/mobile browser flow with synthetic fixtures. Keep the P0 public pages and Early Access route independent and disabled.

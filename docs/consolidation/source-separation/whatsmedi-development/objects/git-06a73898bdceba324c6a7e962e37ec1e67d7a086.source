@@ -1,0 +1,86 @@
+# WHATSMEDI-DELIVERY-001 evidence
+
+Date: 2026-10-30
+
+## Delivered working increments
+
+| Delivery | Status | Evidence |
+| --- | --- | --- |
+| Conversation-first public shell | PASS | Existing public homepage provides the central heading, original branding, task links, accessible navigation, and an explicitly disabled pre-launch composer. |
+| Private synthetic conversation | PASS | The loopback-only browser harness signs in a synthetic user and drives the governed fixture through admission, cost settlement, provider workflow, and verified synthetic provenance. |
+| Four-audience registration foundation | PASS for synthetic contracts; NO-GO for CRM/public collection | Four server-side schemas and durable metadata-only synthetic outbox tests pass. There is no canonical CRM tenant or approved HTTP route. |
+| Vercel preview | BLOCKED | A preview deployment requires separate founder authorization. No deployment was created. |
+
+## Browser evidence
+
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-public-shell/desktop-home.png
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-public-shell/mobile-home.png
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-private-preview/private-synthetic-workspace-desktop.png
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-private-preview/private-synthetic-workspace-mobile.png
+
+The public composer deliberately has no active submission handler. The private
+synthetic workflow is available only when the local server is explicitly
+enabled with WHATSMEDI_PRIVATE_SYNTHETIC_PREVIEW=1.
+
+## Registration evidence
+
+The four audiences are:
+
+1. individuals and families;
+2. healthcare providers;
+3. organisations and institutions; and
+4. ecosystem and technology partners.
+
+The adapter accepts only synthetic inputs and .test test fixtures. It records
+metadata-only handoff commands in a temporary durable outbox, never a real CRM
+record or an applicant's medical information. It rejects missing consent,
+wrong tenant, altered duplicate/replay, sensitive or unknown fields, invalid
+CSRF/origin, rate-limit violations, and a disabled adapter. Reopen tests prove
+the synthetic outbox survives restart.
+
+## Commands completed
+
+| Command | Result |
+| --- | --- |
+| node apps/master-website/tools/test-early-access-contract.mjs | PASS |
+| node apps/master-website/tools/test-synthetic-early-access-vertical-slice.mjs | PASS |
+| node apps/master-website/tools/test-synthetic-preview-intake-handler.mjs | PASS |
+| node apps/master-website/tools/test-synthetic-governed-workspace-preview.mjs | PASS |
+| node apps/master-website/tools/test-p0-prelaunch.mjs | PASS |
+| node apps/master-website/tools/test-website-browser.mjs | PASS in the prior local Chrome run |
+| private workspace browser harness | PASS in the prior local Chrome run |
+| npm run typecheck | PASS, exit 0, in the prior authorized runner |
+| npm run build | PARTIAL: Next compilation completed; final runner completion marker was unavailable after TypeScript. |
+
+## Approval and release blockers
+
+The following cannot be resolved by implementation:
+
+- Founder approval of the four minimum-data schemas and duplicate policy.
+- Legal/privacy approval of controller, notice, lawful basis, rights contact,
+  retention/deletion, processors, and optional marketing consent.
+- Appointment of one non-production WACRM/Supabase tenant, account/tenant
+  owner, RLS/security owner, data owner, backup/restore owner, monitoring/
+  incident owner, and preview release owner.
+- A reviewed migration, distributed rate limiter, audit/retention procedure,
+  monitored isolated preview environment, and rollback exercise.
+- Founder authorization to create a protected Vercel preview.
+
+## Files changed in this mission
+
+- WHATSMEDI_DELIVERY_001_EVIDENCE.md
+
+No website source, CRM source, server route, production alias, DNS, credentials,
+or deployment configuration was changed in this mission.
+
+## Verdict and next smallest executable task
+
+Conversation-first UI and private governed synthetic workflow: **PASS**.
+Four-audience synthetic registration foundation: **PASS**.
+Real CRM persistence, preview registration browser submission, and public Early
+Access: **NO-GO**. Production healthcare: **NO-GO**.
+
+Next: obtain the named founder/legal/CRM appointments and written approvals,
+then mount the already-tested adapter once in an isolated, protected preview
+route against the appointed non-production CRM tenant. Only after that should
+four browser registration submissions be implemented and tested.

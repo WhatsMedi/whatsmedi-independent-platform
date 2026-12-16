@@ -1,0 +1,79 @@
+# WHATSMEDI-P0-019 — CRM appointment and preview gates
+
+Date: 30 October 2026. This is an evidence-backed appointment document, not an appointment of a real tenant, owner, or database.
+
+## Selection result
+
+**Selected non-production CRM tenant: none. Status: BLOCKED.**
+
+The appropriate implementation family is the existing WACRM/Supabase CRM, because it already contains account-scoped contacts, memberships, authenticated server operations, migrations, RLS patterns and audit-capable WhatsMedi modules. It has not been selected as a live Early Access authority because the accessible sources do not establish a hosted non-production project, tenant/account, project owner, data owner, configured credentials, or backup/incident owner.
+
+The only local Supabase configuration names `wm-universal-local-20261011` and explicitly says it exists for throwaway migration CI and is not a mirror of hosted settings. It is not a tenant appointment. The source guard separately refuses a known production project reference for E2E fixtures; that confirms an isolation intent, not a verified preview database.
+
+## Evidence inspected
+
+| Evidence | Finding |
+| --- | --- |
+| `.env.local.example` | lists required variable names only; no local configured credential or hosted project reference is present |
+| `supabase/config.toml` | local/CI migration configuration, not hosted configuration |
+| `supabase/migrations/001_initial_schema.sql` | account/contact CRM schema and RLS foundation |
+| migrations `043`–`048` and later WhatsMedi migrations | identity, Health OS and authorized CRM contract evolution exists in source |
+| `src/lib/runtime-config.ts` | production requires Supabase URL, anon key, service-role key, encryption key and Redis URL; values were not inspected or present |
+| `src/whatsmedi/operations/testing/production-target-guard.ts` | blocks known production target from fixture execution |
+| Vercel project audit | no project variables, custom environments or connector connections are configured for the static website project |
+
+## Proposed appointment record — requires named approvers
+
+| Responsibility | Required named owner | Approval/evidence required |
+| --- | --- | --- |
+| Supabase organization/project administrator | Founder-appointed platform owner | non-production project reference, access review and break-glass procedure |
+| WACRM account/tenant owner | Founder-appointed CRM owner | tenant UUID/account creation, approved lead ownership and least-privilege membership model |
+| Data controller/privacy owner | Legal/founder appointment | approved privacy notice, lawful basis, retention/deletion/suppression, rights contact and processor register |
+| Database migration owner | Engineering owner | reviewed migration, staging migration log and rollback/forward-fix plan |
+| Backup/restore owner | Operations owner | tested backup/restore RPO/RTO, encryption/key ownership and restoration drill evidence |
+| Security/RLS owner | Security owner | RLS policy review, anonymous/authenticated/service-role test matrix and advisor output |
+| Rate-limit/monitoring owner | Operations owner | distributed rate-limit backend, alerts, error monitoring, access-log retention and incident runbook |
+| Preview release owner | Founder-appointed release owner | preview deployment acceptance and rollback authority |
+
+## Required non-production data model decision
+
+Do not repurpose public `contacts` directly until the owner approves semantics and duplicate behavior. The recommended design is an account-scoped `early_access_registrations` record in the canonical WACRM/Supabase project, with one server-only command/transaction that records:
+
+- account/tenant ID selected server-side;
+- audience category, normalized email digest and approved minimum fields;
+- privacy notice and consent versions, required acknowledgement and optional marketing consent;
+- idempotency key/fingerprint, correlation/audit ID and server timestamp;
+- lead state and retention-review date;
+- no medical/clinical/payment/prescription fields.
+
+RLS must deny `anon` direct table access. A server route should invoke a least-privilege transaction/role and fail closed if audit, persistence or rate limiting is unavailable. Service-role credentials remain server-only; client JWT metadata must not determine authorization. This design is a proposal until legal/founder approve it and a migration is reviewed.
+
+## Preview route gate
+
+The P0-018 handler is reusable but unmounted. Mounting `/api/early-access/preview` is allowed only when every precondition is evidenced:
+
+1. `WHATSMEDI_EARLY_ACCESS_PREVIEW_SYNTHETIC=1` or equivalent server-side preview gate is configured only on the isolated preview deployment.
+2. A founder-appointed non-production WACRM/Supabase tenant and account ID are injected server-side.
+3. An approved migration creates the registration/audit/idempotency records with RLS and a duplicate constraint.
+4. A durable distributed rate limiter is configured; failure fails closed.
+5. Preview-only origin, CSRF/cookie/session strategy and trusted client-IP strategy are reviewed.
+6. Backup/restore, monitoring, audit access, secret rotation and rollback owners are named.
+7. Founder/legal privacy/retention approval is recorded in the P0-018 pack.
+
+Until then, only the injected SQLite synthetic outbox test is permitted. It is not a canonical CRM and cannot receive real applicant data.
+
+## Validation status
+
+| Requirement | Result |
+| --- | --- |
+| Four synthetic intake schemas/handler | PASS — P0-018 test-only evidence |
+| Existing WACRM CRM source and RLS patterns | PASS — source evidence only |
+| Selected non-production tenant/database | BLOCKED |
+| Data owner/access model appointment | BLOCKED |
+| Durable CRM persistence of four synthetic leads | BLOCKED — synthetic SQLite outbox is not CRM evidence |
+| Preview HTTP route / desktop-mobile browser test | BLOCKED — no approved server runtime/tenant or mounted route |
+| Vercel production safety | PASS — no production deployment or alias change |
+
+## Verdict
+
+**PARTIAL:** canonical CRM implementation family identified and appointment requirements are ready for approval. **NO-GO:** tenant selection, preview registration route, CRM persistence, browser evidence, or public collection. The next executable action is for the founder to appoint the non-production Supabase project/account and named owners, then authorize a reviewed migration and isolated preview configuration.

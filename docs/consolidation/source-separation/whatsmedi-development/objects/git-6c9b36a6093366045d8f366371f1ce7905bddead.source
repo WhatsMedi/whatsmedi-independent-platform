@@ -1,0 +1,96 @@
+# WHATSMEDI-DESIGN-SYSTEM-001 — original product-experience increment
+
+Date: 30 October 2026. Scope: the isolated `codex/p0-014-business-model` WACRM worktree. This is a pre-launch design-system and information-architecture improvement; no production deployment, live AI, messaging, clinical service, booking, payment, or patient-data flow is enabled.
+
+## Benchmark boundary
+
+Current [official OpenAI privacy guidance](https://openai.com/consumer-privacy/) was reviewed only for product-quality principles: make privacy choices understandable, make connected-context boundaries visible, and give users meaningful control over retention/history. This work does **not** copy OpenAI layouts, assets, text, components, branding, or claim any OpenAI affiliation. WhatsMedi’s own brand assets, colours and product language remain intact.
+
+## Existing-to-target UX gap matrix
+
+| Area | Existing evidence | Gap | Change in this increment | Result |
+| --- | --- | --- | --- | --- |
+| Brand | original header logo, blue-green palette, product pages | inconsistent component tokens across page families | central semantic colour, spacing, radius and surface tokens | PASS |
+| Keyboard/accessibility | skip links and selected accessibility script | focus visibility and reduced-motion policy were not standardized | high-contrast `:focus-visible`, reduced-motion and mobile rules | PASS, static |
+| Product clarity | four pre-launch product pages | a visitor could mistake a detailed product page for an active service | uniform pre-launch availability disclosure on every product page | PASS |
+| Information architecture | audience- and solution-first menus | product, trust and ecosystem destinations were fragmented | unified WhatsMedi AI / Products / Healthcare Ecosystem / Trust & Privacy / Early Access navigation | PASS |
+| Conversation workspace | disabled `/workspace` shell | no common visual vocabulary for context, tools or privacy | shared tokens applied; disabled composer and truthful state retained | PASS, static |
+| Role experiences | product pages + governed platform contracts | public UI must not imply role verification or tool access | unavailable roles stay disabled or Coming Soon | PASS |
+| Desktop/mobile evidence | historical static-preview logs; no current local server | no current browser harness or screenshot for this delta | not fabricated | BLOCKED |
+| Working registrations and accounts | default-disabled synthetic adapter | no appointed preview CRM/identity/policy owner | unchanged; no forms activated | NO-GO |
+
+## Design system specification
+
+`apps/master-website/src/design-system.css` is the shared public layer. It defines original WhatsMedi semantic tokens:
+
+- **Colour:** ink, soft ink, brand, brand-deep, brand wash, surface, line and warning states.
+- **Spacing:** five reusable spacing increments, content width and reading width.
+- **Surfaces:** a consistent border, radius and restrained shadow for cards and status panels.
+- **Interaction:** visible keyboard focus, native controls, 44px-friendly spacing, no deceptive enabled controls, and `prefers-reduced-motion` handling.
+- **Responsive behavior:** 760px and 900px single-column transitions already used by the product/workspace layouts.
+- **Status language:** `wm-availability-panel`, `wm-status-list` and `wm-status-tag` distinguish present information from unavailable capability.
+
+The product pages load this layer through `products.css`; homepage and workspace load it directly. The tokens are additive to preserve the approved branding and prevent a broad stylesheet rewrite.
+
+## Updated information architecture
+
+The shared public menu now has these top-level mental models, while preserving all destination URLs:
+
+1. **WhatsMedi AI** — private workspace, how it works, safety.
+2. **Products** — WhatsMedi Health, Clinical Copilot, WhatsMedi One, Healthcare AI Platform.
+3. **Healthcare Ecosystem** — seeker/family, provider, MediMitra, developer and solution routes.
+4. **Trust & Privacy** — safety, privacy, compliance and help.
+5. **Early Access** — the four approved audience presentation categories.
+
+The existing product pages retain their original route paths and no redirect was introduced. The homepage continues to expose seeker/provider calls-to-action and Early Access information.
+
+## Implemented interfaces
+
+### Reusable components
+
+| Component | Purpose | State/constraint |
+| --- | --- | --- |
+| `wm-availability-panel` | tells visitors what a product page is and is not | injected only into static product information pages; no action control |
+| `wm-status-list` / `wm-status-tag` | future use for transparent feature state | available as styling primitive; no invented runtime state |
+| shared focus and motion rules | keyboard visibility and motion safety | CSS-only, applies without account data |
+| `/workspace` | original role-aware conversation shell | composer, role tabs, tools and records are disabled; no persistence or network request |
+| `ecosystem-shell.js` navigation | shared IA and active-route state | no fetch, storage or credential handling |
+
+### Content safeguards
+
+Every product page now displays a common disclosure: it describes a proposed experience and cannot create an account, conversation, file connection, record connection, booking, payment, or clinical action. This is intentionally information-only. The page links visitors to existing safety, privacy and disabled-workspace explanations rather than pretending a setting is available.
+
+## Files changed in this mission
+
+- `apps/master-website/src/design-system.css` — new additive token and accessible component layer.
+- `apps/master-website/src/products.css` — imports the shared layer for all four product pages.
+- `apps/master-website/src/index.html` — imports the shared layer.
+- `apps/master-website/src/workspace.html` — imports the shared layer.
+- `apps/master-website/src/ecosystem-shell.js` — updated IA and injected truthful product availability disclosure.
+- `apps/master-website/tools/test-design-system.mjs` — static regression test.
+- `apps/master-website/tools/test-p0-prelaunch.mjs` — updates the existing navigation expectation to the approved IA.
+
+Other dirty files in the worktree predate this mission and were preserved.
+
+## Validation
+
+The following ran with exit code 0:
+
+```text
+node apps/master-website/tools/test-design-system.mjs
+node apps/master-website/tools/test-workspace-shell.mjs
+node apps/master-website/tools/test-p0-prelaunch.mjs
+node apps/master-website/tools/test-four-healthcare-products.mjs
+node apps/master-website/tools/test-synthetic-preview-intake-handler.mjs
+git diff --check
+```
+
+The static checks confirm original tokens, focus and motion policy, breakpoint definitions, no browser storage/network/key/vendor markers in the shared shell, unified IA, disabled registration boundary, and existing synthetic intake safeguards. `git diff --check` reported no whitespace error; Git emitted the pre-existing working-copy LF/CRLF warning for `index.html`.
+
+`npm run typecheck` for WACRM was not reclassified: earlier attempts did not finish before this runner’s ~30-second cap. It is **BLOCKED**, not PASS. There is no Playwright/browser harness below `apps/master-website`, and the previously used local static server is not running. New desktop/mobile screenshots, visual regression, and browser accessibility evidence are therefore **BLOCKED**. No screenshot is claimed for this change.
+
+## Verdict and next step
+
+**PASS** for the original token layer, IA, accessible static states, availability disclosure and regression checks. **PARTIAL** for a consistent public product shell because browser visual validation is not currently runnable. **NO-GO** for public accounts/intake, live conversations, records, clinical use, provider activation, OpenAI/Meta/WaPilot integration, or production release.
+
+The smallest next step is to restore or provide the approved local static/browser harness, then capture desktop and mobile screenshots of `/`, all four product pages and `/workspace`; run keyboard/focus and responsive checks; and fix only evidence-backed presentation defects. It must not activate any service boundary.

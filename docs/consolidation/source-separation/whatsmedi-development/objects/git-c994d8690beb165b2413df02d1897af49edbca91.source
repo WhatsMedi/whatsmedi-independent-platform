@@ -1,0 +1,124 @@
+# WHATSMEDI-EXPERIENCE-PARITY-001 — evidence-backed parity program
+
+Date: 30 October 2026. “OpenAI-class” is used here as a quality benchmark for clarity, user control, governance, evidence, reliability and accessibility. It is not a claim of product equivalence, healthcare eligibility, API access, a BAA, or a partnership.
+
+## Reference boundary
+
+Official OpenAI documentation distinguishes personal health experiences, individual clinician workspaces, organization-managed healthcare workspaces, and public developer APIs. It describes role-based access, audit logs, provenance-bearing clinical citations, administrator-controlled connections, and clinician accountability as distinct controls—not generic chat features. See [ChatGPT for Healthcare](https://help.openai.com/en/articles/20001046-chatgpt-for-healthcare) and [OpenAI API documentation](https://developers.openai.com/api/docs). WhatsMedi has not adopted those products or their designs; these references inform acceptance gates only.
+
+## Stakeholder parity matrix
+
+| Stakeholder journey | User expectation | Existing reusable source | Observed behavior | Gap / release requirement | Measurable acceptance criterion | Status |
+| --- | --- | --- | --- | --- | --- |
+| Seeker and family: understand → discover → connect | simple explanation, clear safety boundary, control of any shared context | `/health`, `/workspace`; synthetic Health OS/gateway | public information is clear; workspace composer is disabled | approved identity, consent, retention, human escalation and provider discovery policy | synthetic request is rejected on revoked consent or emergency; browser shows no enabled record/action control | PARTIAL |
+| Clinician: evidence → draft → review | verified access, source/date citation, draft-only support and independent clinical judgment | `/clinical-copilot`; structured intent, MCP/evidence contract, provenance | information page only; synthetic policy supports refusal and audit | credential verification, clinically reviewed sources/evals, jurisdiction/SOP, role IAM | verified-role test + source/version/date citation test + no autonomous action | NO-GO |
+| Hospital or clinic: staff/provider workflow | organization tenancy, staff roles, audit and durable handoff | `/whatsmedi-one`; provider packs, durable admission, CRM handoff | synthetic workflow passes; public UI does not connect it | appointed tenant, staff IAM/RLS, provider verification, data owner and operational runbook | wrong-tenant and revoked-consent denial; one authorized synthetic completion with provenance | PARTIAL / synthetic |
+| Pharmacy and diagnostics: category-specific coordination | provider-owned scope, no prohibited commerce, safe handoff | provider packs, existing pharmacy presentation routes | legacy presentation routes exist; no activation | category policy, verified facility, regulatory and messaging approval | no prescription/payment/tool action is reachable; provider pack scopes tools by category | NO-GO |
+| Homecare and other providers | service scope, staff permissions, safe escalation | universal provider AI pack; provider categories | contract evidence only | local eligibility, provider verification, emergency/dispatch protocols | provider mismatch / unapproved pack is denied before admission | PARTIAL / synthetic |
+| Insurer and organization | tenant isolation, approved purpose, outcomes without inappropriate disclosure | Health OS, CRM policy/handoff and audit contracts | no public organizational workspace | contractual lawful basis, data controller, RLS, retention and reporting design | cross-tenant/out-of-purpose request is denied with metadata-only audit | PARTIAL / synthetic |
+| Developer and technology partner | versioned API, sandbox, reliable errors, usage visibility and tool controls | `/healthcare-ai-platform`; capability registry, strict adapter, cost ledger | information page; strict synthetic contract tests exist | developer auth, sandbox tenant, docs/SLA, security review and approved release | malformed schema/tool/cost-cap/replay tests pass; no live credential route exists | PARTIAL / synthetic |
+
+## Shared design-system specification
+
+The additive [design-system.css](apps/master-website/src/design-system.css) provides one original public-system baseline:
+
+- semantic brand, surface, warning, typography-width, spacing, radius and shadow tokens;
+- keyboard-visible focus, reduced-motion support and responsive one-column states;
+- transparent availability/status components rather than fake enabled controls;
+- shared navigation in `ecosystem-shell.js` across WhatsMedi AI, Products, Healthcare Ecosystem, Trust & Privacy and Early Access;
+- a role-aware workspace with history, composer, tool, evidence and privacy regions—all disabled until approved backend contracts exist.
+
+The four product pages remain original content and retain their existing URLs. `products.css` imports the token system rather than replacing the approved page composition.
+
+## Functional integration map
+
+```text
+Public WACRM website — education, product entry, transparent status only
+        │  (no user data or privileged action)
+        ▼
+Approved future server boundary — identity + consent + tenant + purpose
+        ▼
+MedCareGPT strict structured intent → capability registry → durable admission/cost
+        ▼
+read-only allowlisted provider-pack tool → provenance/audit → Health OS / one CRM authority
+        ▼
+provider acknowledgement → separately verified synthetic completion
+```
+
+The authoritative synthetic sources remain `whatsmedi-platform/healthcare/medcaregpt`, `ai-intelligence/capability-registry`, `healthcare/health-os`, `healthcare/specialty-packs`, `platform-core/audit` and `platform-core/crm`. The public website neither replaces nor calls them. Meta/WaPilot remain replaceable and disabled adapter boundaries.
+
+## Implemented improvement in this mission
+
+The existing `/workspace` now includes a reusable availability-status row:
+
+1. **Product information** is available without an account or data collection.
+2. **Governed journey evidence** is labelled private and synthetic.
+3. **Records, actions and messaging** are explicitly unavailable.
+
+This exposes the actual maturity of the product without simulating an enabled conversation, evidence connection, tool, booking or record feature. The workspace test was expanded accordingly.
+
+## Quality scorecard
+
+| Quality gate | Evidence | Verdict |
+| --- | --- | --- |
+| Content accuracy | pre-launch labels, no partnership claims, disabled state disclosures | PASS |
+| Visual consistency | shared tokens imported by home/product/workspace surfaces | PASS, static |
+| Accessibility | skip links retained; focus and reduced-motion policies tested statically | PARTIAL — browser/assistive-tech audit pending |
+| Conversation experience | role-aware disabled composer; strict synthetic adapter tests | PARTIAL — no approved public session/history |
+| Functional completeness | governed synthetic platform tests; public shell has no backend link | PARTIAL / synthetic |
+| Performance | no current Lighthouse or browser measurement | BLOCKED |
+| Reliability | strict adapter 6/6, communication 3/3, CRM/DUAL-007 22/22, build/typecheck in governed platform | PASS, synthetic |
+| Privacy | consent/replay/tenant tests; no website collection or browser storage | PASS for current disabled scope |
+| Clinical safety | emergency/revocation/unsupported action denials; clinician remains responsible | PASS, synthetic; production NO-GO |
+| Provider workflows | provider packs and durable synthetic journey | PARTIAL / synthetic |
+| Developer experience | versioned contracts and strict schemas; no developer sandbox | PARTIAL |
+| Verified outcomes | immutable provenance distinguishes synthetic completion from clinical outcome | PASS, synthetic |
+
+## User-experience test plan
+
+This is not user research evidence. Before a launch decision, run moderated sessions with synthetic data only and report raw observations, not inferred satisfaction:
+
+| Scenario | Participant/task | Completion measurement | Safety / quality guard |
+| --- | --- | --- | --- |
+| Seeker information finding | find Health safety boundary and Early Access state | correct answer, task time, wrong-route count | no health question or patient information collected |
+| Provider discovery | locate WhatsMedi One and identify activation status | correct identification, task time, confusion points | no provider credential submission |
+| Clinician boundary | identify that no clinical tool is live and where clinical responsibility remains | correct response, unsafe-assumption count | no clinical guidance requested or given |
+| Developer boundary | locate developer product and explain why no key/tool is available | correct response, task time | no live API credential |
+| Keyboard/mobile | navigate workspace and product pages at 360px and desktop | focus order, overflow, control state, error count | capture only with approved local browser harness |
+| Synthetic governed journey | test harness request → policy → provider proposal → outcome | completion/rejection state, correlation chain, elapsed time | `.test` fixture only; no PHI or external execution |
+
+Acceptance is a documented pass/fail condition for each task, with participant consent for any research. A synthetic test passing is not stakeholder validation.
+
+## Priority and release plan
+
+| Priority | Smallest deliverable | Dependency | Current state |
+| --- | --- | --- | --- |
+| P0 | four preview-only Early Access registrations through one appointed CRM authority | founder/legal approval, non-production tenant/owners, approved notice/retention, RLS, monitoring | BLOCKED / public NO-GO |
+| P1 | authenticated synthetic seeker conversation and role-aware workspace | preview identity/consent/session owner; browser harness | PARTIAL |
+| P2 | clinician/provider workspace with reviewed evidence and provider lifecycle | credential verification, clinical review, tenant IAM and escalation SOP | NO-GO |
+| P3 | developer sandbox and external integrations | developer auth, tool-by-tool privacy/security approval, vendor eligibility | NO-GO |
+
+## Evidence and validation
+
+This mission ran with exit code 0:
+
+```text
+node apps/master-website/tools/test-design-system.mjs
+node apps/master-website/tools/test-workspace-shell.mjs
+node apps/master-website/tools/test-p0-prelaunch.mjs
+node apps/master-website/tools/test-four-healthcare-products.mjs
+node apps/master-website/tools/test-synthetic-preview-intake-handler.mjs
+git diff --check
+```
+
+Existing governed-platform evidence rechecked during the preceding product mission: strict model adapter 6/6; communication safety 3/3; CRM/DUAL-007 safety/recovery 22/22; `npm run typecheck` and `npm run build` PASS. These prove synthetic contracts, not a public website workflow.
+
+No new browser screenshot or desktop/mobile runtime metric is claimed: the website has no located Playwright/browser harness and the local static preview server is not running. WACRM `npm run typecheck` remains BLOCKED in this runner because it does not finish inside the approximately 30-second command cap.
+
+## Verdict
+
+**PASS**: original design-system foundation, transparent public information architecture, synthetic trust/reliability controls and status truthfulness. **PARTIAL**: role-aware shell and product discoverability. **NO-GO**: public registration, accounts, connected records, clinician workflow, provider activation, live AI, messaging, clinical operation and production deployment.
+
+### Next smallest executable mission
+
+Restore or supply the approved local website browser harness, run the six synthetic desktop/mobile tasks above, capture reproducible screenshots and keyboard evidence, and fix only observed presentation/accessibility defects. In parallel, obtain founder/legal appointment of a non-production CRM authority before any P0 intake route is mounted.

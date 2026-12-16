@@ -1,0 +1,71 @@
+# WHATSMEDI-P0-017 — Early Access gating audit
+
+Date: 30 October 2026. Scope: read-only verification of the P0-014 worktree, existing intake contracts, WACRM/provider-provision boundary, and Vercel project. No public endpoint, preview deployment, domain, DNS, environment variable, external service, or production alias was changed.
+
+## Approval checkpoint
+
+The request requires explicit founder/legal approval before public data collection. No approval artifact supplied to this workspace establishes all of the following:
+
+1. exact minimum fields for every audience;
+2. privacy notice and consent text/version and lawful basis;
+3. retention/deletion schedule and data-subject process;
+4. duplicate/matching rules and user-facing remediation;
+5. one canonical CRM tenant, record ownership, access model and backup/rollback owner;
+6. rate/abuse controls and incident owner.
+
+Consequently, `apps/master-website/contracts/early-access-intake-v1.json` remains `disabled_pending_founder_and_legal_approval`. It would be unsafe to create the requested authenticated preview endpoint before this checkpoint because doing so would create an unapproved intake system.
+
+## Four audience readiness
+
+| Audience | P0 presentation route | Approved field/consent/retention contract | Canonical CRM mapping | Preview registration test |
+| --- | --- | --- | --- | --- |
+| Individuals and Families | `/early-access#individuals` | BLOCKED | BLOCKED | NOT RUN — no public collection permitted |
+| Healthcare Providers | `/early-access#providers` | BLOCKED | BLOCKED | NOT RUN — `/api/provider/provision` is authenticated provider provision, not Early Access registration |
+| Organisations and Institutions | `/early-access#organisations` | BLOCKED | BLOCKED | NOT RUN — no public collection permitted |
+| Ecosystem and Technology Partners | `/early-access#partners` | BLOCKED | BLOCKED | NOT RUN — no public collection permitted |
+
+The existing synthetic adapter is intentionally not a public CRM: it accepts only `.test` fixtures, defaults disabled, has no routed endpoint, and writes only to an injected local synthetic outbox. It provides validation/replay/restart evidence, not authorization to collect personal data.
+
+## CRM authority reconciliation
+
+| Candidate | Verified capability | Decision |
+| --- | --- | --- |
+| WACRM `src/whatsmedi/operations/provider-signup.ts` and `/api/provider/provision` | authenticated, idempotent provider-provision command | Retain for controlled provider provision only; do not repurpose as four-audience public intake |
+| `whatsmedi-platform/platform-core/crm/src/versioned-handoff.ts` | durable, tenant-scoped SQLite synthetic projection and audit evidence | Retain as synthetic evidence only; not a production CRM authority |
+| Four-audience public CRM tenant | no verified authority, access model, retention/backup or mapping supplied | BLOCKED |
+
+## Vercel/deployment verification
+
+The applied Vercel deployment guidance was used for read-only inspection. Project `whatsmedi-home-public-review` (`prj_D7mdDXOyNyr5azjWNmD0koVKN1O6`) belongs to `team_kq7EHWXIgYgKJYAGvDMd7hpc`.
+
+- Latest Git preview: `dpl_2PzhCvW18FEtF49XabJLzEpkxszY`, **READY**, commit `0a021385b9e99f7e817a4e86c5cf22876b34532b`, `WhatsMediHQ/wacrm`.
+- Its build log verifies repository root entrypoint `.` and a static `vercel build` completion in `.vercel/build-output`.
+- Project variables listed without decryption: **none**. Custom environments: **none**. Project connector connections: **none**.
+- Project domain: `whatsmedi-home-public-review.vercel.app`, verified. SSO protection is enabled for all except custom domains.
+- Current production deployment: `dpl_F31kHGM5k4v4obTkqBY3yAuHoKem`, a distinct deployment with no Git metadata. It is a rollback candidate and must remain untouched.
+
+This configuration has no verified server runtime, database/CRM connection, secret configuration, monitoring/drain record, or backup/rollback procedure for applicant intake. A static preview cannot provide the required durable server-side registration boundary.
+
+## Existing evidence that remains valid
+
+| Command | Result |
+| --- | --- |
+| `node apps/master-website/tools/test-early-access-contract.mjs` | PASS — disabled contract retained |
+| `node apps/master-website/tools/test-synthetic-early-access-vertical-slice.mjs` | PASS — synthetic validation, replay, lifecycle and SQLite restart evidence |
+| `node apps/master-website/tools/test-p0-prelaunch.mjs` | PASS — P0 hierarchy and disabled registration boundary |
+| `node apps/master-website/tools/test-four-healthcare-products.mjs` | PASS — original pre-launch product pages and disabled CTAs |
+
+Browser registration testing is not run because there is no approved form or server endpoint to test. Existing browser screenshots demonstrate presentation only, not registration persistence.
+
+## Required implementation sequence after approval
+
+1. Add the signed founder/legal approval artifact containing the four field schemas, consent/privacy text/version, retention rules and CRM authority/tenant mapping.
+2. Provision a non-production CRM tenant and server runtime owned by WhatsMedi; bind secrets only server-side.
+3. Implement one preview-only Individuals and Families endpoint using the existing versioned contract, authenticated/anti-abuse controls, idempotency, consent/audit and durable CRM adapter.
+4. Test valid, invalid, duplicate, consent refusal, rate-limit, cross-tenant, restart, and audit behavior with synthetic applicants.
+5. Extend the same configuration-driven endpoint to the other three audiences; do not fork code or databases.
+6. Deploy a dedicated preview, run browser/mobile security tests, verify monitoring and rollback, then obtain founder release approval. Never promote the pharmacy-first production deployment by implication.
+
+## Verdict
+
+**PASS:** source/deployment separation, disabled intake safeguards, synthetic intake validation evidence, and Vercel configuration discovery. **BLOCKED:** four real preview registration journeys, CRM authority, privacy/consent/retention contract, preview server runtime, monitoring and rollback. **Public Early Access: NO-GO.**
