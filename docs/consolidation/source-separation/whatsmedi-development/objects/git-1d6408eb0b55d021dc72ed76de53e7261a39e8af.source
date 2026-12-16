@@ -1,0 +1,26 @@
+export const DEFAULT_OPENAI_MODEL = 'gpt-6.1-sol';
+
+function boundedInteger(
+  value: string | undefined,
+  fallback: number,
+  maximum: number
+) {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed >= 0
+    ? Math.min(parsed, maximum)
+    : fallback;
+}
+
+/** Local operator switch. Off by default so ordinary tests and deployments do not call OpenAI. */
+export function readOpenAiRuntimeConfig(env: NodeJS.ProcessEnv = process.env) {
+  return {
+    enabled: env.WHATSMEDI_OPENAI_REAL_API_ENABLED === 'true',
+    model: env.WHATSMEDI_OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL,
+    timeoutMs: boundedInteger(env.WHATSMEDI_OPENAI_TIMEOUT_MS, 12_000, 30_000),
+    maxRetries: boundedInteger(env.WHATSMEDI_OPENAI_MAX_RETRIES, 1, 2),
+  };
+}
+
+export function readOpenAiApiKey(env: NodeJS.ProcessEnv = process.env): string {
+  return env.OPENAI_API_KEY?.trim() ?? '';
+}
