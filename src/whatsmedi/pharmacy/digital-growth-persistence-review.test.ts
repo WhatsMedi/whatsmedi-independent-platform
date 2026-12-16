@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { createOperationalDatabase } from '../operations/testing/database';
 import { authorizeAccountAccess } from '../operations/account-authorization';
 import { beginProviderActivation } from '../operations/provider-activation';
+import { createDigitalGrowthPersistence } from './digital-growth-persistence';
+import { DigitalGrowthService } from './digital-growth-service';
 
 describe('review-only pharmacy growth persistence on disposable PostgreSQL', () => {
   it('enforces ownership, explicit verification, replay protection, audit and browser-role denial', async () => {
@@ -64,6 +66,24 @@ describe('review-only pharmacy growth persistence on disposable PostgreSQL', () 
       expect((await run(userId,'read',null)).rows).toEqual([{result:{settings}}]);
       expect((await run(userId,'save-1',settings)).rows).toEqual([{result:{settings,replayed:true}}]);
       await expect(run(userId,'save-1',{...settings,profileSummary:'Different'})).rejects.toThrow(/Idempotency conflict/);
+      // Exercise the same service/store boundary the HTTP route will use.
+      // The fixture RPC transport executes on the same connection under SET ROLE.
+      const profile = {
+        accountId, providerId: provider.providerId, providerType: 'PHARMACY',
+        privatePresencePath: '/provider/' + provider.providerId,
+        verificationStatus: 'verified', lifecycleState: 'pending_review',
+        publicListingEnabled: false, regulatedServicesEnabled: false,
+      };
+      const persistence = createDigitalGrowthPersistence(fixture.db, actor);
+      const service = new DigitalGrowthService({
+        ...persistence,
+        pause: async () => { throw new Error('Pause belongs to canonical lifecycle'); },
+      }, 'https://partner.whatsmedi.com');
+      await expect(asRole('service_role', () => service.configure(actor, profile, settings, 'save-1')))
+        .resolves.toMatchObject({ settings, storefrontPreview: { state: 'private_preview', publicListingEnabled: false } });
+      await expect(asRole('service_role', () => service.status(actor, profile)))
+        .resolves.toMatchObject({ settings, publicListingEnabled: false, regulatedServicesEnabled: false });
+      await expect(persistence.read({ ...profile, accountId: otherAccount })).rejects.toMatchObject({ code: '42501' });
       const audit = await sql.query("select count(*)::int as n from public.whatsmedi_ai_audit where account_id=$1 and action='pharmacy.digital_growth.settings_saved'",[accountId]);
       expect(audit.rows).toEqual([{n:1}]);
       const grants=await sql.query("select has_function_privilege('anon','public.whatsmedi_pharmacy_growth_settings_op(uuid,uuid,uuid,text,jsonb)','execute') as anon, has_function_privilege('authenticated','public.whatsmedi_pharmacy_growth_settings_op(uuid,uuid,uuid,text,jsonb)','execute') as authenticated");
