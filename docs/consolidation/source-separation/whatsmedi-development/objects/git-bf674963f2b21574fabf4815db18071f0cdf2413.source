@@ -1,0 +1,33 @@
+import type { AiStructuredOutput } from '../ai-gateway/types';
+
+/**
+ * A navigation decision contract with no generated prose. It cannot encode a diagnosis,
+ * prescription, booking confirmation, or provider availability assertion.
+ */
+export const HEALTHCARE_NAVIGATION_OUTPUT: AiStructuredOutput = {
+  name: 'healthcare_navigation_response',
+  schema: {
+    type: 'object',
+    additionalProperties: false,
+    required: [
+      'intent',
+      'emergencyEscalation',
+      'providerLookupRequested',
+      'needsHumanReview',
+    ],
+    properties: {
+      intent: {
+        type: 'string',
+        enum: [
+          'provider_discovery',
+          'care_navigation',
+          'clarification',
+          'human_review',
+        ],
+      },
+      emergencyEscalation: { type: 'boolean', enum: [false] },
+      providerLookupRequested: { type: 'boolean' },
+      needsHumanReview: { type: 'boolean' },
+    },
+  },
+};
