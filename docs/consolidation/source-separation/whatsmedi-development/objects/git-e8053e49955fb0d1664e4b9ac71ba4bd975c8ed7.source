@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { runProviderOutboxBatch, createRpcClient, OutboxError } from '../../src/whatsmedi/provider-whatsapp/worker.mjs';
+
+const item = { outboxId:'synthetic-outbox',accountId:'synthetic-account',providerId:'synthetic-provider',
+  recipientUserId:'synthetic-user',leaseToken:'synthetic-lease' };
+function harness(options={}) {
+  const calls=[]; let sends=0;
+  const deps={
+    async preflight(){if(options.preflightFails)throw Error('missing config');},
+    async prepare(i){
+      if(options.prepareFails)throw new OutboxError(options.prepareFails);
+      return {...i,authorized:true,policyChecked:true,...options.binding,
+        async send(){sends++; if(options.sendFails)throw Error('timeout with secret payload');
+          return {transportReference: options.missingReference ? '' : 'synthetic:wamid'};}};
+    },
+    async rpc(name,args){calls.push({name,args});
+      if(name.endsWith('claim_v2'))return {data:[item],error:null};
+      if(name.endsWith('dispatch_v2'))return options.dispatchFails ? {error:{}} : {data:{shouldSend:!options.replay}};
+      if(options.resultFails)return {error:{}};
+      return {data:{transportState:args.p_result==='ACCEPTED'?'ACCEPTED':args.p_result}};
+    },
+    async reconcile(data){calls.push({name:'reconcile',args:data});},
+  };
+  return {deps,calls,get sends(){return sends;}};
+}
+test('preflight fails before claiming work',async()=>{
+  const h=harness({preflightFails:true});
+  await assert.rejects(runProviderOutboxBatch(h.deps,{workerId:'one'}));
+  assert.equal(h.calls.length,0);
+});
+test('accepted transport is recorded only after dispatch and genuine reference',async()=>{
+  const h=harness();const r=await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,1);assert.equal(r[0].state,'ACCEPTED');
+  assert.deepEqual(h.calls.map(x=>x.name.split('_').slice(-2).join('_')),['claim_v2','dispatch_v2','result_v2']);
+  assert.equal(h.calls[2].args.p_transport_reference,'synthetic:wamid');
+});
+test('account mismatch never reaches dispatch',async()=>{
+  const h=harness({binding:{accountId:'foreign'}});await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,0);assert.equal(h.calls.at(-1).args.p_result,'PERMANENT_FAILURE');
+});
+test('recipient mismatch never reaches dispatch',async()=>{
+  const h=harness({binding:{recipientUserId:'foreign'}});await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,0);assert.equal(h.calls.at(-1).args.p_error_code,'DELIVERY_AUTHORIZATION_DENIED');
+});
+test('preparation outage is retryable before dispatch',async()=>{
+  const h=harness({prepareFails:'DB_UNAVAILABLE'});await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,0);assert.equal(h.calls.at(-1).args.p_result,'RETRYABLE');
+});
+test('failed dispatch acknowledgement never starts external send',async()=>{
+  const h=harness({dispatchFails:true});const r=await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,0);assert.equal(r[0].state,'DISPATCH_RECONCILIATION_REQUIRED');
+});
+test('dispatch replay never sends twice',async()=>{
+  const h=harness({replay:true});const r=await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,0);assert.equal(r[0].state,'SKIPPED_REPLAY');
+});
+test('ambiguous send is quarantined instead of retried',async()=>{
+  const h=harness({sendFails:true});const r=await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,1);assert.equal(r[0].state,'UNKNOWN');
+  assert.equal(h.calls.at(-1).args.p_result,'UNKNOWN');
+  assert.ok(!JSON.stringify(r).includes('secret payload'));
+});
+test('missing provider reference cannot produce acceptance',async()=>{
+  const h=harness({missingReference:true});const r=await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(r[0].state,'UNKNOWN');
+});
+test('accepted send followed by result storage failure needs reconciliation',async()=>{
+  const h=harness({resultFails:true});const r=await runProviderOutboxBatch(h.deps,{workerId:'one'});
+  assert.equal(h.sends,1);assert.equal(r[0].state,'ACCEPTANCE_RECONCILIATION_REQUIRED');
+  assert.equal(h.calls.at(-1).name,'reconcile');
+});
+test('invalid worker limits fail before dependencies',async()=>{
+  const h=harness();await assert.rejects(runProviderOutboxBatch(h.deps,{workerId:'one',limit:100}));
+  assert.equal(h.calls.length,0);
+});
+test('RPC client rejects redirects and never returns upstream secret error bodies',async()=>{
+  let req;const rpc=createRpcClient({url:'https://kcwfjvyjpypysxqznqnc.supabase.co',serviceKey:'synthetic-not-a-key',
+    fetchImpl:async(url,opts)=>{req={url,opts};return new Response('secret error body',{status:500});}});
+  const result=await rpc('whatsmedi_release_gate_snapshot',{p_environment:'preview'});
+  assert.equal(req.opts.redirect,'error');assert.equal(result.error.status,500);
+  assert.ok(!JSON.stringify(result).includes('secret error body'));
+});
+test('RPC client rejects credential forwarding to another host',()=>{
+  assert.throws(()=>createRpcClient({url:'https://attacker.example',serviceKey:'synthetic'}));
+});
