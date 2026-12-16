@@ -1,0 +1,18 @@
+# WhatsApp integration — read-only connection status
+
+**Audit date:** 12 December 2026. **No WhatsApp message, broadcast, contact import, webhook edit or number migration performed.**
+
+- Operational connector: core health API responded HTTP **200**; basic service availability only.
+- Authenticated organisation endpoint for outbound webhook inventory: **401 invalid_api_key**.
+- Authenticated organisation endpoint for Flow inventory: **401 invalid_api_key**.
+- Therefore actual active WhatsApp webhooks, flows, provider numbers and routing **could not be verified** in this review.
+- Preserve the existing WhatsMedi public WhatsApp entry `+91 7060 112 112` but do not treat it as a newly checked connected number.
+- WACRM provider-integrations exist as source candidates; deployment/API-credential parity unverified.
+- **Next action:** a verified operator repairs organisation API authorization using secure credential settings; then perform read-only event/webhook mapping. Never commit the credential to Git and never rotate live webhook endpoints without controlled rollback.
+- Do not claim pharmacy onboarding, prescription checkout, broadcasts or provider E2E are operational on this evidence alone.
+
+## Single communication system boundary
+
+`Seeker/provider entry → authorized WhatsApp transport → CRM consent and conversation → signed event → WhatsMedi OS authorized action → provider-owned service → durable receipt → permitted WhatsApp status`
+
+Secure PWA handles sensitive regulated workflow stages when allowed. Git stores code/config templates, not message content.
