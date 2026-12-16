@@ -79,6 +79,19 @@ describe('CSV to saved private website draft (synthetic database)',()=>{
     expect(preview.html).not.toContain('https://');
     expect(()=>previewFromStockSnapshot({...identity,accountId:otherAccount},disclosure,snapshot)).toThrow('TENANT_MISMATCH');
   });
+  it('rejects ambiguous duplicate projected names, including differing stock and manufacturer',()=>{
+    for(const csv of ['Brand,Quantity\nFictional A,5\nfictional   a,0','Brand,Manufacturer,Quantity\nFictional A,Maker One,5\nFictional A,Maker Two,1','Brand,Quantity\nＦictional A,5\nFictional A,0']) {
+      expect(()=>prepareStockSnapshot({csv,category:'retail',observedAt},now)).toThrow('STOCK_IMPORT_REJECTED');
+    }
+  });
+  it('maps parser exceptions to the existing invalid stock contract and retains distinct labels',()=>{
+    for(const csv of ['Brand,Quantity\n"bad','Brand,Item,Quantity\nA,B,1','Brand\nA']) {
+      expect(()=>prepareStockSnapshot({csv,category:'retail',observedAt},now)).toThrow('STOCK_IMPORT_REJECTED');
+    }
+    const snapshot=prepareStockSnapshot({csv:'Brand,Quantity\nFictional A 10 mg,1\nFictional A 20 mg,0',category:'retail',observedAt},now);
+    expect(snapshot.rows).toEqual([{medicine:'Fictional A 10 mg',availability:'in_stock'},{medicine:'Fictional A 20 mg',availability:'out_of_stock'}]);
+    expect(snapshot.publicationAuthorized).toBe(false);
+  });
   it('rejects invoice fields, future observations and hospital data until separate price review is integrated',()=>{
     expect(()=>prepareStockSnapshot({csv:'Brand,Quantity,Patient name\nFictional A,5,Private',category:'retail',observedAt},now)).toThrow('STOCK_ONLY_COLUMNS_REQUIRED');
     expect(()=>prepareStockSnapshot({csv:'Brand,Quantity\nFictional A,5',category:'retail',observedAt:'2027-01-01T10:00:00.000Z'},now)).toThrow('INVALID_STOCK_OBSERVATION');
