@@ -60,6 +60,24 @@ function cleanSettings(input: unknown): DigitalGrowthSettings {
   return { enabledServices: [...enabled] as DigitalGrowthServiceName[], businessHours: text('businessHours'), profileSummary: text('profileSummary') };
 }
 
+export type PrivateStorefrontPreview =
+  | { state: 'unavailable'; reason: 'verification_required' | 'lifecycle_unavailable' | 'release_gate_conflict' | 'settings_not_saved' | 'local_presence_disabled' }
+  | { state: 'private_preview'; businessHours: string | null; profileSummary: string | null; publicListingEnabled: false };
+
+/** Read-only preview of saved settings. No public route, URL or credential claim. */
+export function privateStorefrontPreview(profile: PharmacyGrowthProfile, settings: DigitalGrowthSettings | null): PrivateStorefrontPreview {
+  if (profile.publicListingEnabled !== false || profile.regulatedServicesEnabled !== false)
+    return { state: 'unavailable', reason: 'release_gate_conflict' };
+  if (profile.verificationStatus !== 'verified')
+    return { state: 'unavailable', reason: 'verification_required' };
+  if (profile.lifecycleState !== 'pending_review')
+    return { state: 'unavailable', reason: 'lifecycle_unavailable' };
+  if (!settings) return { state: 'unavailable', reason: 'settings_not_saved' };
+  if (!settings.enabledServices.includes('local_presence'))
+    return { state: 'unavailable', reason: 'local_presence_disabled' };
+  return { state: 'private_preview', businessHours: settings.businessHours, profileSummary: settings.profileSummary, publicListingEnabled: false };
+}
+
 /**
  * A bounded adapter over universal activation state. It owns no identity,
  * credential, care, order, payment, messaging, or public-listing state.
@@ -74,6 +92,8 @@ export class DigitalGrowthService {
     return new URL('/pharmacy/partner', origin).href;
   }
   private project(profile: PharmacyGrowthProfile, settings: DigitalGrowthSettings | null) {
+    if (profile.publicListingEnabled !== false || profile.regulatedServicesEnabled !== false)
+      reject('Digital-growth adapter cannot represent conflicting release gates');
     return {
       providerId: profile.providerId,
       privatePresencePath: profile.privatePresencePath,
@@ -82,6 +102,7 @@ export class DigitalGrowthService {
       publicListingEnabled: false,
       regulatedServicesEnabled: false,
       settings: settings ?? { enabledServices: [], businessHours: null, profileSummary: null },
+      storefrontPreview: privateStorefrontPreview(profile, settings),
       metrics: { status: 'not_measured_without_authoritative_events' as const },
     };
   }
