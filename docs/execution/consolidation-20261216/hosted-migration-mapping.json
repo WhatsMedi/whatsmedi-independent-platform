@@ -1,0 +1,1769 @@
+{
+  "date": "2026-12-16",
+  "sourceCommit": "e4bce9caf47bc59cf405073b730ba1daa37e551f",
+  "project": "kcwfjvyjpypysxqznqnc",
+  "counts": {
+    "NAME_CANDIDATE": 68,
+    "UNMATCHED": 60,
+    "VERSION_MATCH": 16,
+    "AMBIGUOUS_NAME": 1
+  },
+  "localCount": 145,
+  "hostedCount": 125,
+  "scope": "Metadata candidates only; neither version nor name matching proves SQL or current schema equivalence. Do not replay.",
+  "rows": [
+    {
+      "path": "supabase/migrations/001_initial_schema.sql",
+      "sha": "835782a5c9e85a8d56d37756a3605e8cf46f6c9e",
+      "version": "001",
+      "name": "initial_schema",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031205955",
+          "name": "initial_schema"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/002_pipelines_enhancements.sql",
+      "sha": "0d3146aac5048602ade5ea28278672e567eb25d3",
+      "version": "002",
+      "name": "pipelines_enhancements",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210013",
+          "name": "pipelines_enhancements"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/003_broadcast_recipient_wamid.sql",
+      "sha": "9bd09180413bd6410a079365363dce85326f3796",
+      "version": "003",
+      "name": "broadcast_recipient_wamid",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210018",
+          "name": "broadcast_recipient_wamid"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/004_contact_delete_set_null.sql",
+      "sha": "f326d12445a84b62aa75b2d87078c5b2be55019d",
+      "version": "004",
+      "name": "contact_delete_set_null",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210022",
+          "name": "contact_delete_set_null"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/005_broadcast_counts_incremental.sql",
+      "sha": "9ea90a5df5df91d7a87b5dc682cdf30439a2e7da",
+      "version": "005",
+      "name": "broadcast_counts_incremental",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210025",
+          "name": "broadcast_counts_incremental"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/006_automations.sql",
+      "sha": "a15940fe657be46d69f74993f90a745b4d7bca9e",
+      "version": "006",
+      "name": "automations",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210030",
+          "name": "automations"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/007_automations_increment_counter.sql",
+      "sha": "9126cb0d9a4d7e86bb5a156a9fa9bcf7dbd6a3b2",
+      "version": "007",
+      "name": "automations_increment_counter",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210033",
+          "name": "automations_increment_counter"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/008_profile_avatars_storage.sql",
+      "sha": "9fe02fcd42f54089efcfce37fd028d9a8a64ab4f",
+      "version": "008",
+      "name": "profile_avatars_storage",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210050",
+          "name": "profile_avatars_storage"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/009_message_actions.sql",
+      "sha": "323c59b4bfd776c2f8a08f76920b0c939ddbb2df",
+      "version": "009",
+      "name": "message_actions",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210055",
+          "name": "message_actions"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/010_flows.sql",
+      "sha": "bd9a82a318e3fda0e29ea1f69747cc21cccfeba7",
+      "version": "010",
+      "name": "flows",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210100",
+          "name": "flows"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/011_profile_beta_features.sql",
+      "sha": "b81df9185db41f5e7da0c76221ae4a3504e0de0d",
+      "version": "011",
+      "name": "profile_beta_features",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210103",
+          "name": "profile_beta_features"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/012_flows_increment_counter.sql",
+      "sha": "25eb4cfd5a5072f34183f738d30e0b9f7792d4f3",
+      "version": "012",
+      "name": "flows_increment_counter",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210106",
+          "name": "flows_increment_counter"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/013_whatsapp_config_phone_number_id_unique.sql",
+      "sha": "abfddd0e44a3a991bb998d80fca8552ec390b982",
+      "version": "013",
+      "name": "whatsapp_config_phone_number_id_unique",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210109",
+          "name": "whatsapp_config_phone_number_id_unique"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/014_message_templates_meta_integration.sql",
+      "sha": "d183cad94d7b6e89ddface2b456604fc9fc130d5",
+      "version": "014",
+      "name": "message_templates_meta_integration",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210112",
+          "name": "message_templates_meta_integration"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/015_whatsapp_config_registration.sql",
+      "sha": "12cc610c8d3be9c1617db39aa4fe8cea5e191cc1",
+      "version": "015",
+      "name": "whatsapp_config_registration",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210115",
+          "name": "whatsapp_config_registration"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/016_flow_media.sql",
+      "sha": "3aefe39ff838ce7222ce4a56b0cf7eaa8e9484d6",
+      "version": "016",
+      "name": "flow_media",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210121",
+          "name": "flow_media"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/017_account_sharing.sql",
+      "sha": "fae7cf37e56c44a9bbf224cf0add7ee4db65b9a7",
+      "version": "017",
+      "name": "account_sharing",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210127",
+          "name": "account_sharing"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/018_account_member_rpcs.sql",
+      "sha": "98403021d15d3fc1be554ed63885f85731e21884",
+      "version": "018",
+      "name": "account_member_rpcs",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210132",
+          "name": "account_member_rpcs"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/019_invitation_rpcs.sql",
+      "sha": "9e093b6c1969595a6844c16e3bd1b72c76100be9",
+      "version": "019",
+      "name": "invitation_rpcs",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210144",
+          "name": "invitation_rpcs"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/020_account_sharing_followups.sql",
+      "sha": "e74348cf938bd211d7d06fb95f7ed5317758205d",
+      "version": "020",
+      "name": "account_sharing_followups",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210149",
+          "name": "account_sharing_followups"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/021_account_default_currency.sql",
+      "sha": "025695bd079d5079250d7703f06ecd2a1cedfd86",
+      "version": "021",
+      "name": "account_default_currency",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210151",
+          "name": "account_default_currency"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/022_contact_phone_dedup.sql",
+      "sha": "524fe92234b5acab16f159e0318474d0e4e5dbae",
+      "version": "022",
+      "name": "contact_phone_dedup",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210208",
+          "name": "contact_phone_dedup"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/023_chat_media.sql",
+      "sha": "95cfd81ae4d862364163bd09427201ce0b260c72",
+      "version": "023",
+      "name": "chat_media",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210232",
+          "name": "chat_media"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/024_member_presence.sql",
+      "sha": "78fa61f2a6ee917b5af73471240cb196cb3c624e",
+      "version": "024",
+      "name": "member_presence",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210237",
+          "name": "member_presence"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/025_filter_contacts_by_tags.sql",
+      "sha": "0ec0208b2bcb6a7fe865e892561a73c160dcae30",
+      "version": "025",
+      "name": "filter_contacts_by_tags",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210240",
+          "name": "filter_contacts_by_tags"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/026_api_keys.sql",
+      "sha": "81395f3876160ed95e5c67cebd4da54ea67fec89",
+      "version": "026",
+      "name": "api_keys",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210245",
+          "name": "api_keys"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/027_notifications.sql",
+      "sha": "475f33d064fd984668b891e34efc516dca64bdb2",
+      "version": "027",
+      "name": "notifications",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210250",
+          "name": "notifications"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/028_webhook_endpoints.sql",
+      "sha": "dccb6e04b2f7f226c8ec707d58c1da8997887e53",
+      "version": "028",
+      "name": "webhook_endpoints",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210256",
+          "name": "webhook_endpoints"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/029_ai_reply.sql",
+      "sha": "9fef702d19a17523599544e6c30eea63ba6a384b",
+      "version": "029",
+      "name": "ai_reply",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210300",
+          "name": "ai_reply"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/030_ai_knowledge.sql",
+      "sha": "4b88a244e98ef296112f15ab169b9789af40ceb3",
+      "version": "030",
+      "name": "ai_knowledge",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210305",
+          "name": "ai_knowledge"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/031_ai_reply_slot_grant.sql",
+      "sha": "42fea6ea745f02373b76e3157e9d4bed47328ccc",
+      "version": "031",
+      "name": "ai_reply_slot_grant",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210309",
+          "name": "ai_reply_slot_grant"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/032_fix_ai_knowledge_membership.sql",
+      "sha": "f23c185c4e9e338d97d3cbda45e78a610f06dd6b",
+      "version": "032",
+      "name": "fix_ai_knowledge_membership",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210311",
+          "name": "fix_ai_knowledge_membership"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/033_ai_reply_polish.sql",
+      "sha": "1ba7a429fb94202ab7f1e7fb894069977616ef2d",
+      "version": "033",
+      "name": "ai_reply_polish",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210316",
+          "name": "ai_reply_polish"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/034_fix_profiles_update_rls.sql",
+      "sha": "50bd634c1eedc9433be350ec1f51d65bb38b529e",
+      "version": "034",
+      "name": "fix_profiles_update_rls",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210321",
+          "name": "fix_profiles_update_rls"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/035_interactive_messages.sql",
+      "sha": "7dcfbd7d1a56adb9ec9744893678f07696cbb9f9",
+      "version": "035",
+      "name": "interactive_messages",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210326",
+          "name": "interactive_messages"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/036_conversation_contact_dedup.sql",
+      "sha": "a59451e2df241eccb3c1bb736181aab1cb241e5d",
+      "version": "036",
+      "name": "conversation_contact_dedup",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210330",
+          "name": "conversation_contact_dedup"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/037_webhook_broadcast_reliability.sql",
+      "sha": "89a6192303506a38c294733263c96668d33a6e6c",
+      "version": "037",
+      "name": "webhook_broadcast_reliability",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210333",
+          "name": "webhook_broadcast_reliability"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/038_broadcast_resume.sql",
+      "sha": "57832d864ca349b7c614eb9128c4ba2e248e3012",
+      "version": "038",
+      "name": "broadcast_resume",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210337",
+          "name": "broadcast_resume"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/039_inbound_media_mirror.sql",
+      "sha": "5238f0ce3d33c96b8f7350bc008d5b50c9c89621",
+      "version": "039",
+      "name": "inbound_media_mirror",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210341",
+          "name": "inbound_media_mirror"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/040_contact_business_scoped_user_id.sql",
+      "sha": "72040cf0587284f9b5ee656f1b2a6f492e4cdc74",
+      "version": "040",
+      "name": "contact_business_scoped_user_id",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210344",
+          "name": "contact_business_scoped_user_id"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/041_fix_broadcast_contact_id_ambiguity.sql",
+      "sha": "e77250ae5c43033d3a134cb452cb854c897a30bb",
+      "version": "041",
+      "name": "fix_broadcast_contact_id_ambiguity",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210350",
+          "name": "fix_broadcast_contact_id_ambiguity"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/042_message_failure_reason.sql",
+      "sha": "3e50da53642d311c07a7bb040772b32b3949fc3a",
+      "version": "042",
+      "name": "message_failure_reason",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210353",
+          "name": "message_failure_reason"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/043_whatsmedi_identity.sql",
+      "sha": "e705d047047fd685000a86e2f9491e6137486435",
+      "version": "043",
+      "name": "whatsmedi_identity",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210405",
+          "name": "whatsmedi_identity"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/044_whatsmedi_identity_resolution.sql",
+      "sha": "2ae33ad1e1983432c4d24d1596a8a315a75dffcf",
+      "version": "044",
+      "name": "whatsmedi_identity_resolution",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210408",
+          "name": "whatsmedi_identity_resolution"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/045_whatsmedi_healthos_core.sql",
+      "sha": "7c3cca9db184ab042877a018671f09a0b3de288b",
+      "version": "045",
+      "name": "whatsmedi_healthos_core",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210413",
+          "name": "whatsmedi_healthos_core"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/046_whatsmedi_person_account_membership.sql",
+      "sha": "a72c4e15fb7b4c8f981f22f98cb90ca9dc0b8fa8",
+      "version": "046",
+      "name": "whatsmedi_person_account_membership",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210418",
+          "name": "whatsmedi_person_account_membership"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/047_whatsmedi_person_authorization.sql",
+      "sha": "84dc4aa77d46f6e86eac5acc8ce91eab850f891b",
+      "version": "047",
+      "name": "whatsmedi_person_authorization",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210422",
+          "name": "whatsmedi_person_authorization"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/048_whatsmedi_crm_actions.sql",
+      "sha": "e8b69601da168c1a6c497248a1250d7ad063a5e2",
+      "version": "048",
+      "name": "whatsmedi_crm_actions",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210712",
+          "name": "whatsmedi_crm_actions"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260921170237_whatsmedi_ai_tenant_data.sql",
+      "sha": "94e23809f1308f40c2e9edc86bfba9d045c96e1b",
+      "version": "20260921170237",
+      "name": "whatsmedi_ai_tenant_data",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260924231049_whatsmedi_gate2_transactions.sql",
+      "sha": "c2112169d294bf4451c5fad7dcfcc14e746c9cb1",
+      "version": "20260924231049",
+      "name": "whatsmedi_gate2_transactions",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260926090000_whatsmedi_action_execution.sql",
+      "sha": "92073184e9359d10a8c2fa2516a417deb02ad6fb",
+      "version": "20260926090000",
+      "name": "whatsmedi_action_execution",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260926120000_whatsmedi_operational_spines.sql",
+      "sha": "b99d9bd650a4800437aabca56bac67c34bfd121c",
+      "version": "20260926120000",
+      "name": "whatsmedi_operational_spines",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261101012817",
+          "name": "whatsmedi_operational_spines"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260926121000_whatsmedi_one_value_foundation.sql",
+      "sha": "7c6ca0d5603a81df7f5b7a1336105c3d75858444",
+      "version": "20260926121000",
+      "name": "whatsmedi_one_value_foundation",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260926122000_whatsmedi_crm_authorized_transactions.sql",
+      "sha": "4af66d4f1bbddd5cf6524f628b5dfb1ae6704b80",
+      "version": "20260926122000",
+      "name": "whatsmedi_crm_authorized_transactions",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260926123000_whatsmedi_signed_provider_handoff.sql",
+      "sha": "802c5045587e49e380e1fd06480a25286bc990bb",
+      "version": "20260926123000",
+      "name": "whatsmedi_signed_provider_handoff",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260926140000_whatsmedi_journey_attribution.sql",
+      "sha": "3ab6fdfc3b55248e9265099810c5c384368490d9",
+      "version": "20260926140000",
+      "name": "whatsmedi_journey_attribution",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql",
+      "sha": "1310198b079eee3d57d2feca73652009168d4e41",
+      "version": "20260927090000",
+      "name": "whatsmedi_health_os_transactions",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql",
+      "sha": "67455469751a062ddc4093792c9eb07930931b56",
+      "version": "20260927110000",
+      "name": "whatsmedi_gate4_operational_execution",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql",
+      "sha": "24e8916cf03c76d39435d9ce54a2304670b270f7",
+      "version": "20261003120000",
+      "name": "whatsmedi_gate5_supply",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261101124412",
+          "name": "whatsmedi_gate5_supply"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261006120000_whatsmedi_b2b_table_privileges.sql",
+      "sha": "8475b466aed9156d31f1e0122ef83d209343886b",
+      "version": "20261006120000",
+      "name": "whatsmedi_b2b_table_privileges",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261011044515_whatsmedi_bridge_authority_outbox.sql",
+      "sha": "885469d5309d9a10ab44d502a599053883752014",
+      "version": "20261011044515",
+      "name": "whatsmedi_bridge_authority_outbox",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261015130000_whatsmedi_universal_provider_activation.sql",
+      "sha": "2989ed36ace6ff3dbe5f492812d0d1df7080f3a4",
+      "version": "20261015130000",
+      "name": "whatsmedi_universal_provider_activation",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261015133000_whatsmedi_provider_credential_review.sql",
+      "sha": "14e6527788b2039d72510b03d271502e7789f17a",
+      "version": "20261015133000",
+      "name": "whatsmedi_provider_credential_review",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261015151500_whatsmedi_carecircle_m1.sql",
+      "sha": "d71936b33de839d94e6ae705cab0d44bc2eec6a7",
+      "version": "20261015151500",
+      "name": "whatsmedi_carecircle_m1",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261015160000_whatsmedi_provider_security_lifecycle_corrections.sql",
+      "sha": "384cb55d486653e60f713dd45f64fb96cbf05caf",
+      "version": "20261015160000",
+      "name": "whatsmedi_provider_security_lifecycle_corrections",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261016120000_whatsmedi_governed_whatsapp_command_principals.sql",
+      "sha": "45fde53291bd2e898cbaa6b60989ac248a3d747c",
+      "version": "20261016120000",
+      "name": "whatsmedi_governed_whatsapp_command_principals",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261016140219_pharmacy_transaction_actions.sql",
+      "sha": "1f90a18a72be39f16e3417dc6a0ac867e9facefb",
+      "version": "20261016140219",
+      "name": "pharmacy_transaction_actions",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261031180000_early_access_registrations.sql",
+      "sha": "4084e826d2d61773c4d8fa2868ff23098e36d8e8",
+      "version": "20261031180000",
+      "name": "early_access_registrations",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031210159",
+          "name": "early_access_registrations"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261101120000_whatsmedi_owned_identity.sql",
+      "sha": "4fe55362338f35fa8f793592f82e4017dd563fca",
+      "version": "20261101120000",
+      "name": "whatsmedi_owned_identity",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261101133000_whatsmedi_workspace_persistence.sql",
+      "sha": "ef6ac63e7fe96f4f0fdca838d853b4a24ccbca5e",
+      "version": "20261101133000",
+      "name": "whatsmedi_workspace_persistence",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261031223100",
+          "name": "whatsmedi_workspace_persistence"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261101150000_whatsmedi_gate5_account_safe.sql",
+      "sha": "9a0a8974ef87240cd6bddf5c0e8b27528ac8e069",
+      "version": "20261101150000",
+      "name": "whatsmedi_gate5_account_safe",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261101124527",
+          "name": "whatsmedi_gate5_account_safe"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261102120000_whatsmedi_ai_clinic_builder.sql",
+      "sha": "2be1d426f73757e6ddce38621350660d98d378f2",
+      "version": "20261102120000",
+      "name": "whatsmedi_ai_clinic_builder",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261103112247_health_os_reconciliation.sql",
+      "sha": "ecdd24727acb91420eb474eeaed6d7ecf209b099",
+      "version": "20261103112247",
+      "name": "health_os_reconciliation",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261103121307",
+          "name": "20261103112247_health_os_reconciliation"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261103153000_governed_ai_action_proposals.sql",
+      "sha": "df5f0c3888bbfb960f90582d2b11b8773dea628b",
+      "version": "20261103153000",
+      "name": "governed_ai_action_proposals",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261103170000_whatsmedi_action_patient_actor.sql",
+      "sha": "4bcbb09ee2364c8886bded9c2671f583f03994d8",
+      "version": "20261103170000",
+      "name": "whatsmedi_action_patient_actor",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261103180000_whatsmedi_gate5_recovery.sql",
+      "sha": "cde114853eb5a5eaf1548de1edf7ce78cfda3d11",
+      "version": "20261103180000",
+      "name": "whatsmedi_gate5_recovery",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261104102101",
+          "name": "20261103180000_whatsmedi_gate5_recovery"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261104113000_whatsmedi_provider_experience_context_recovery.sql",
+      "sha": "c89609a88b2c8def1d578ed08935797d93912e11",
+      "version": "20261104113000",
+      "name": "whatsmedi_provider_experience_context_recovery",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261104113343",
+          "name": "20261104113000_whatsmedi_provider_experience_context_recovery"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261104153000_whatsmedi_provider_request_actions.sql",
+      "sha": "a6ba58da0bc857c34fbdbb58b9fd3e3caa58c7c2",
+      "version": "20261104153000",
+      "name": "whatsmedi_provider_request_actions",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261104180312",
+          "name": "whatsmedi_provider_request_actions"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261104190000_whatsmedi_gate5_category_service_binding.sql",
+      "sha": "de02fdfb53e605b24a21751f276213275195c47b",
+      "version": "20261104190000",
+      "name": "whatsmedi_gate5_category_service_binding",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105002500_health_os_deterministic_engagement_sources.sql",
+      "sha": "a07d041ba4827ae046dbfd4ef4c702e7354df4e7",
+      "version": "20261105002500",
+      "name": "health_os_deterministic_engagement_sources",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105003000_health_vault_document_provenance.sql",
+      "sha": "7481f0a4a533c9328bee522d300668114441dc1d",
+      "version": "20261105003000",
+      "name": "health_vault_document_provenance",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261105071307",
+          "name": "20261105003000_health_vault_document_provenance"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261105010000_caregiver_authority.sql",
+      "sha": "1ed414a7f6410e58118cb688f44e092b81eb23fd",
+      "version": "20261105010000",
+      "name": "caregiver_authority",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105020000_whatsmedi_medication_reminders.sql",
+      "sha": "1cfca1fd9e69aa7f5ea5dd5171843226556879e6",
+      "version": "20261105020000",
+      "name": "whatsmedi_medication_reminders",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105030000_health_os_engagement_candidates.sql",
+      "sha": "5c1b000e81fc6cc6df120c1b902d70094467e353",
+      "version": "20261105030000",
+      "name": "health_os_engagement_candidates",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105040000_wapilot_transport_readiness.sql",
+      "sha": "066cc732944ca3f44c393c4e4378ef852c790bb8",
+      "version": "20261105040000",
+      "name": "wapilot_transport_readiness",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105050000_whatsmedi_provider_category_prerequisites.sql",
+      "sha": "b8df23a57f8731f07dbc15cc1fc7eb9cf4348874",
+      "version": "20261105050000",
+      "name": "whatsmedi_provider_category_prerequisites",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261105062334",
+          "name": "20261105050000_whatsmedi_provider_category_prerequisites"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261105051000_provider_response_engagement_admissions.sql",
+      "sha": "11ad74cebd155d753a0f70c79b6fb401701f311d",
+      "version": "20261105051000",
+      "name": "provider_response_engagement_admissions",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105060000_seeker_person_session_binding.sql",
+      "sha": "30bad2c6cbc0f978def40aa598d50dfc8810c301",
+      "version": "20261105060000",
+      "name": "seeker_person_session_binding",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105070000_seeker_person_provisioning_and_selection.sql",
+      "sha": "1b548228ca5463cd5d959d983a3ab3803cb1bd5e",
+      "version": "20261105070000",
+      "name": "seeker_person_provisioning_and_selection",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261107102417",
+          "name": "seeker_person_provisioning_and_selection"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261105071000_health_vault_processing_authority.sql",
+      "sha": "5a85a5b2a0fa4412165acc3147a7a0e98d05c3ac",
+      "version": "20261105071000",
+      "name": "health_vault_processing_authority",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105120000_healthmap_canonical_persistence.sql",
+      "sha": "34da7e9b57893d7f1660b1885e32ea4bb4df2e16",
+      "version": "20261105120000",
+      "name": "healthmap_canonical_persistence",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105123000_whatsmedi_domain_outbox.sql",
+      "sha": "837432664f9344ba60d868a6528aebc17c555bcb",
+      "version": "20261105123000",
+      "name": "whatsmedi_domain_outbox",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105124000_healthmap_rematch_worker.sql",
+      "sha": "9e6b29cdd7073d8c69d0d8a73334fae4f0299882",
+      "version": "20261105124000",
+      "name": "healthmap_rematch_worker",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105125000_healthmap_gate5_linkage.sql",
+      "sha": "66386aa03bd1b99e8e04841db39d3d0878c2c516",
+      "version": "20261105125000",
+      "name": "healthmap_gate5_linkage",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105160000_account_invitation_creation.sql",
+      "sha": "a3741983b645067f012f35b967394fc6a224413d",
+      "version": "20261105160000",
+      "name": "account_invitation_creation",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105170000_atomic_provider_verification.sql",
+      "sha": "20e038b228090c7c28b60218dc4b593f4a6e0aa0",
+      "version": "20261105170000",
+      "name": "atomic_provider_verification",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105180000_hyperlocal_radius_mutation.sql",
+      "sha": "234c17edf4238a8029820cca11510b541f2aa5d1",
+      "version": "20261105180000",
+      "name": "hyperlocal_radius_mutation",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105190000_domain_outbox_claim_rpc.sql",
+      "sha": "6f97e780f66cfc16e5130acb70ca5326e3077794",
+      "version": "20261105190000",
+      "name": "domain_outbox_claim_rpc",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105200000_domain_outbox_rematch_rpc.sql",
+      "sha": "759883ded79c3a132ce43744d98d49b1709eb06c",
+      "version": "20261105200000",
+      "name": "domain_outbox_rematch_rpc",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105210000_seeker_person_claim_existing.sql",
+      "sha": "302c130bf93910d335e2b81ec441b15915199c6c",
+      "version": "20261105210000",
+      "name": "seeker_person_claim_existing",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105211000_seeker_person_claim_existing_fix.sql",
+      "sha": "af2d029ddf45d53c2c3e36328a1f752a8c547974",
+      "version": "20261105211000",
+      "name": "seeker_person_claim_existing_fix",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105212000_seeker_person_claim_existing_provenance_fix.sql",
+      "sha": "7e6a6041562073198c86802559e130377c5a2931",
+      "version": "20261105212000",
+      "name": "seeker_person_claim_existing_provenance_fix",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105213000_seeker_person_claim_existing_audit_fix.sql",
+      "sha": "3ad23982c74f191b2a7c800484bdf1cdfd38aeab",
+      "version": "20261105213000",
+      "name": "seeker_person_claim_existing_audit_fix",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105220000_gate5_binding_consent_resolution.sql",
+      "sha": "7efbddb7dd4cd56e6b506864926c4f906578ebab",
+      "version": "20261105220000",
+      "name": "gate5_binding_consent_resolution",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105221000_gate5_subject_actor_resolution.sql",
+      "sha": "0647936bdbbff1254c792358efcacd6b9897db6f",
+      "version": "20261105221000",
+      "name": "gate5_subject_actor_resolution",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105222000_gate5_action_binding_consent.sql",
+      "sha": "d73106cd203bd4957a8cce35448e76fe5935ada0",
+      "version": "20261105222000",
+      "name": "gate5_action_binding_consent",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105223000_gate5_context_binding_consent.sql",
+      "sha": "496a7a86f498fc078cd72966a9649643a9d6d837",
+      "version": "20261105223000",
+      "name": "gate5_context_binding_consent",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105224000_provider_decision_binding_consent.sql",
+      "sha": "fe6e9760fc37b1acf0342fef53480e4ecd1e00d9",
+      "version": "20261105224000",
+      "name": "provider_decision_binding_consent",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105230000_care_completion.sql",
+      "sha": "8dd73f8eb4df2c6f144142a47288fe02a9340fb8",
+      "version": "20261105230000",
+      "name": "care_completion",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105240000_care_report_ingest.sql",
+      "sha": "fc20844e1530c3212ad986738a0a1c59de967dc4",
+      "version": "20261105240000",
+      "name": "care_report_ingest",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105241000_health_observation_lineage.sql",
+      "sha": "2358ae1c6a8c60ec035fa19af7ec856846229c0d",
+      "version": "20261105241000",
+      "name": "health_observation_lineage",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105242000_healthgraph_report_explanation.sql",
+      "sha": "e40c8ffa1051d897dc4c61ec01e4674518d27c98",
+      "version": "20261105242000",
+      "name": "healthgraph_report_explanation",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105243000_seeker_conversation_runtime.sql",
+      "sha": "df8c29f534ae68e8183358e556a9e73e40e12172",
+      "version": "20261105243000",
+      "name": "seeker_conversation_runtime",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105243100_seeker_binding_server_read.sql",
+      "sha": "aa7603e9b659fb08d8023748d43ac9fc0c377a71",
+      "version": "20261105243100",
+      "name": "seeker_binding_server_read",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261105243200_seeker_context_server_read.sql",
+      "sha": "8842c2d84959bd4560063d252fb03204942e6238",
+      "version": "20261105243200",
+      "name": "seeker_context_server_read",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261106065929_harden_pharmacy_preview_server_boundary.sql",
+      "sha": "7b1695b57e5e96d41d10873c63a0d15c37156d16",
+      "version": "20261106065929",
+      "name": "harden_pharmacy_preview_server_boundary",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261106065929",
+          "name": "harden_pharmacy_preview_server_boundary"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261106072351_reconcile_wm_bridge_bindings_runtime_contract.sql",
+      "sha": "21b903aa3b0fa77a0abac3be3176a26356a5f149",
+      "version": "20261106072351",
+      "name": "reconcile_wm_bridge_bindings_runtime_contract",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261106072438",
+          "name": "reconcile_wm_bridge_bindings_runtime_contract"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261106100000_pharmacy_customer_read_model.sql",
+      "sha": "83a67737cd94a4cb8c2ee437e1eafe5f033ef24e",
+      "version": "20261106100000",
+      "name": "pharmacy_customer_read_model",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261106110000_pharmacy_relationships.sql",
+      "sha": "a6a1a5a0fc8669f46d8f269d4a6092160867a654",
+      "version": "20261106110000",
+      "name": "pharmacy_relationships",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261106113000_pharmacy_orders_read.sql",
+      "sha": "e6db9577db8dc61e55c6dbb6933e6b66bbbe6763",
+      "version": "20261106113000",
+      "name": "pharmacy_orders_read",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261107060301",
+          "name": "20261106113000_pharmacy_orders_read"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261106114000_pharmacy_orders_read_repeat_provenance.sql",
+      "sha": "738ed7a895b541114fb446600f058c9d1dcdcb66",
+      "version": "20261106114000",
+      "name": "pharmacy_orders_read_repeat_provenance",
+      "status": "AMBIGUOUS_NAME",
+      "candidates": [
+        {
+          "version": "20261107031804",
+          "name": "pharmacy_orders_read_repeat_provenance"
+        },
+        {
+          "version": "20261107060306",
+          "name": "20261106114000_pharmacy_orders_read_repeat_provenance"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261106120000_pharmacy_provider_invitations.sql",
+      "sha": "a0dbf3af2b1525b0e53736030435054906b98cee",
+      "version": "20261106120000",
+      "name": "pharmacy_provider_invitations",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261106122710",
+          "name": "pharmacy_provider_invitations"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261106121000_pharmacy_marketplace_options_read.sql",
+      "sha": "ee979a09807d2e9ff71cc33f77d50fd10e169c73",
+      "version": "20261106121000",
+      "name": "pharmacy_marketplace_options_read",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261106122720",
+          "name": "pharmacy_marketplace_options_read"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107102000_restore_wm_bridge_customer_person.sql",
+      "sha": "42eaf5d00590069c12556f2de9fb38a5e6950a02",
+      "version": "20261107102000",
+      "name": "restore_wm_bridge_customer_person",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261107064404",
+          "name": "20261107102000_restore_wm_bridge_customer_person"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107104306_release_gates_e2e_control_plane.sql",
+      "sha": "e01d2671091bf5208c11bf22aa8f537580a8875d",
+      "version": "20261107104306",
+      "name": "release_gates_e2e_control_plane",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107104306",
+          "name": "release_gates_e2e_control_plane"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107104618_provider_whatsapp_onboarding_service_delivery_spine.sql",
+      "sha": "127742f6e6598f73fb1d45d2272eb04a7a58bd5b",
+      "version": "20261107104618",
+      "name": "provider_whatsapp_onboarding_service_delivery_spine",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107104618",
+          "name": "provider_whatsapp_onboarding_service_delivery_spine"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107104641_provider_whatsapp_lifecycle_event_projection.sql",
+      "sha": "d1bc80cc71af0c57d0b164e40a35a08b58fbbf3f",
+      "version": "20261107104641",
+      "name": "provider_whatsapp_lifecycle_event_projection",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107104641",
+          "name": "provider_whatsapp_lifecycle_event_projection"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107104701_provider_whatsapp_transport_contract.sql",
+      "sha": "0fd3134dd99776f8c55da7af8b09d13032773990",
+      "version": "20261107104701",
+      "name": "provider_whatsapp_transport_contract",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107104701",
+          "name": "provider_whatsapp_transport_contract"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107105106_qclinic_provider_queue_reception_integration_v2.sql",
+      "sha": "ab0cbe4d7c8c996b255947ab4c1c5765bc2ecd35",
+      "version": "20261107105106",
+      "name": "qclinic_provider_queue_reception_integration_v2",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107105106",
+          "name": "qclinic_provider_queue_reception_integration_v2"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107105202_qclinic_practice_mode_whatsapp_integration_v2.sql",
+      "sha": "8f2d1e6c71476a48117ababf54fa52a2a96f153e",
+      "version": "20261107105202",
+      "name": "qclinic_practice_mode_whatsapp_integration_v2",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107105202",
+          "name": "qclinic_practice_mode_whatsapp_integration_v2"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107105230_provider_whatsapp_request_trigger_ambiguity_fix.sql",
+      "sha": "be80215e3345755cf975c672f261eaf016de3310",
+      "version": "20261107105230",
+      "name": "provider_whatsapp_request_trigger_ambiguity_fix",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107105230",
+          "name": "provider_whatsapp_request_trigger_ambiguity_fix"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107105601_medcaregpt_september_to_final_consolidation.sql",
+      "sha": "2f4de0cf85501e3cea05b8e4cc7a77061bc62e93",
+      "version": "20261107105601",
+      "name": "medcaregpt_september_to_final_consolidation",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107105601",
+          "name": "medcaregpt_september_to_final_consolidation"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107105956_healthos_september_to_final_e2e_consolidation.sql",
+      "sha": "b3c4a12adf5939370a86dd2bb70cf7c894ccd1bb",
+      "version": "20261107105956",
+      "name": "healthos_september_to_final_e2e_consolidation",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107105956",
+          "name": "healthos_september_to_final_e2e_consolidation"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107110017_healthos_access_guard_reconciliation.sql",
+      "sha": "75ef229be925123567c37494faed62ca4e21489d",
+      "version": "20261107110017",
+      "name": "healthos_access_guard_reconciliation",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107110017",
+          "name": "healthos_access_guard_reconciliation"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107110047_healthmap_supply_freshness_fix.sql",
+      "sha": "ba470344faefbbf98b3c86c083a7c3c01f73d569",
+      "version": "20261107110047",
+      "name": "healthmap_supply_freshness_fix",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107110047",
+          "name": "healthmap_supply_freshness_fix"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107113657_release_gate_integrity_and_regression_invalidation.sql",
+      "sha": "7fafb006196fedf1aedc90c36a647dd7b64bd974",
+      "version": "20261107113657",
+      "name": "release_gate_integrity_and_regression_invalidation",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107113657",
+          "name": "release_gate_integrity_and_regression_invalidation"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107113857_provider_whatsapp_outbox_lease_fencing_and_receipts.sql",
+      "sha": "8c09fba638eb1bef5f1536121cccd7a5563eb5ae",
+      "version": "20261107113857",
+      "name": "provider_whatsapp_outbox_lease_fencing_and_receipts",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107113857",
+          "name": "provider_whatsapp_outbox_lease_fencing_and_receipts"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107150000_provider_eligibility_provenance.sql",
+      "sha": "2a6709d114f863baac1f94bdbf7e82c6987b6e0a",
+      "version": "20261107150000",
+      "name": "provider_eligibility_provenance",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261107160000_provider_assignment_eligibility_wiring.sql",
+      "sha": "ec1f731666c489fdb9c1a3bbec51382b5cc940f4",
+      "version": "20261107160000",
+      "name": "provider_assignment_eligibility_wiring",
+      "status": "UNMATCHED",
+      "candidates": []
+    },
+    {
+      "path": "supabase/migrations/20261107170000_marketplace_eligibility_inputs.sql",
+      "sha": "83ad1aeafff0277ba977037c282136fbf94afd91",
+      "version": "20261107170000",
+      "name": "marketplace_eligibility_inputs",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261107101352",
+          "name": "marketplace_eligibility_inputs"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107171000_drop_marketplace_legacy_overload.sql",
+      "sha": "9b5515288d72333554b0649808917206dd03420a",
+      "version": "20261107171000",
+      "name": "drop_marketplace_legacy_overload",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261107101443",
+          "name": "drop_marketplace_legacy_overload"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107174721_whatsapp_conversational_onboarding.sql",
+      "sha": "a3eca55c21f5cc786b2a66ebf43751912a82cbd2",
+      "version": "20261107174721",
+      "name": "whatsapp_conversational_onboarding",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107174721",
+          "name": "whatsapp_conversational_onboarding"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107180000_provider_rematch_transaction.sql",
+      "sha": "764c4c1aa0b666573d96539a6b367ef8f7196a24",
+      "version": "20261107180000",
+      "name": "provider_rematch_transaction",
+      "status": "NAME_CANDIDATE",
+      "candidates": [
+        {
+          "version": "20261107103159",
+          "name": "provider_rematch_transaction"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261107181340_passwordless_profile_bootstrap.sql",
+      "sha": "025cee3ae2b8c1501f5f174c54bd87b4db15e771",
+      "version": "20261107181340",
+      "name": "passwordless_profile_bootstrap",
+      "status": "VERSION_MATCH",
+      "candidates": [
+        {
+          "version": "20261107181340",
+          "name": "passwordless_profile_bootstrap"
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261127165000_seeker_growth_daily.sql",
+      "sha": "3ce707f37c3a3be69029b3637a8433a1c29614d1",
+      "version": "20261127165000",
+      "name": "seeker_growth_daily",
+      "status": "UNMATCHED",
+      "candidates": []
+    }
+  ],
+  "hostedWithoutCandidate": [
+    {
+      "version": "20261031222440",
+      "name": "whatsmedi_owned_identity_mapping"
+    },
+    {
+      "version": "20261031223119",
+      "name": "whatsmedi_workspace_sessions"
+    },
+    {
+      "version": "20261101012804",
+      "name": "whatsmedi_gate2_transactions_rls"
+    },
+    {
+      "version": "20261101013148",
+      "name": "whatsmedi_action_execution_owned_identity"
+    },
+    {
+      "version": "20261102123223",
+      "name": "recover_ai_tenant_audit_prerequisite"
+    },
+    {
+      "version": "20261106061327",
+      "name": "merge_main_unique_capabilities_into_preview"
+    },
+    {
+      "version": "20261106070438",
+      "name": "activate_pharmacy_bridge_core"
+    },
+    {
+      "version": "20261106070614",
+      "name": "harden_pharmacy_bridge_direct_access"
+    },
+    {
+      "version": "20261106071703",
+      "name": "add_pharmacy_native_principal_resolver"
+    },
+    {
+      "version": "20261106072301",
+      "name": "complete_pharmacy_post_order_spine"
+    },
+    {
+      "version": "20261106072336",
+      "name": "fix_pharmacy_fulfilment_initial_stage"
+    },
+    {
+      "version": "20261106072751",
+      "name": "project_pharmacy_completion_into_crm_value_outcome"
+    },
+    {
+      "version": "20261106073557",
+      "name": "harden_pharmacy_prescription_grants"
+    },
+    {
+      "version": "20261106074256",
+      "name": "harden_pharmacy_document_attachment_ownership"
+    },
+    {
+      "version": "20261106083009",
+      "name": "add_pharmacy_customer_request_readback"
+    },
+    {
+      "version": "20261106100416",
+      "name": "restrict_pharmacy_prescription_attachment_states"
+    },
+    {
+      "version": "20261106102010",
+      "name": "harden_pharmacy_provider_inbox_scope"
+    },
+    {
+      "version": "20261106104639",
+      "name": "add_pharmacy_publication_gate"
+    },
+    {
+      "version": "20261106110237",
+      "name": "harden_pharmacy_provider_write_scope"
+    },
+    {
+      "version": "20261106110406",
+      "name": "harden_pharmacy_provider_write_execute_grants"
+    },
+    {
+      "version": "20261106110650",
+      "name": "fix_pharmacy_binding_read_scope"
+    },
+    {
+      "version": "20261106110733",
+      "name": "fix_pharmacy_binding_read_helper"
+    },
+    {
+      "version": "20261106122629",
+      "name": "repair_wm_bridge_bindings_composite_key"
+    },
+    {
+      "version": "20261106122701",
+      "name": "repair_wm_bridge_requests_composite_key"
+    },
+    {
+      "version": "20261107061341",
+      "name": "repair_pharmacy_orders_read_bridge_contract"
+    },
+    {
+      "version": "20261107102612",
+      "name": "marketplace_supply_consent_subject_actor"
+    },
+    {
+      "version": "20261107102643",
+      "name": "marketplace_eligibility_runtime_fixes"
+    },
+    {
+      "version": "20261107103249",
+      "name": "provider_assignment_rematch_runtime"
+    },
+    {
+      "version": "20261107103309",
+      "name": "marketplace_self_care_coordination_consent"
+    },
+    {
+      "version": "20261107103325",
+      "name": "marketplace_self_binding_consent_fix"
+    },
+    {
+      "version": "20261107103502",
+      "name": "seeker_self_provision_legacy_regrant_fix"
+    },
+    {
+      "version": "20261107103540",
+      "name": "seeker_self_provision_legacy_provenance_fix"
+    },
+    {
+      "version": "20261107103612",
+      "name": "gate5_match_provenance_compatibility"
+    },
+    {
+      "version": "20261107103726",
+      "name": "drop_legacy_provider_rematch_overload"
+    },
+    {
+      "version": "20261107103813",
+      "name": "provider_rematch_idempotency_replay_fix"
+    },
+    {
+      "version": "20261213052649",
+      "name": "wpn_private_disclosure_preview_v1"
+    },
+    {
+      "version": "20261213101602",
+      "name": "wpn_private_disclosure_exact_owner_guard"
+    },
+    {
+      "version": "20261213110407",
+      "name": "wpn_preview_critical_access_hardening"
+    },
+    {
+      "version": "20261213110649",
+      "name": "wpn_preview_private_storage_permission_guard"
+    }
+  ],
+  "recoveredDecemberHistory": [
+    "docs/database-history/preview-synthetic/20261213052649_wpn_private_disclosure_preview_v1.sql",
+    "docs/database-history/preview-synthetic/20261213101602_wpn_private_disclosure_exact_owner_guard.sql",
+    "docs/database-history/preview-synthetic/20261213110407_wpn_preview_critical_access_hardening.sql",
+    "docs/database-history/preview-synthetic/20261213110649_wpn_preview_private_storage_permission_guard.sql"
+  ]
+}
