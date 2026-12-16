@@ -1,0 +1,48 @@
+import { readFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { createOperationalDatabase } from '../operations/testing/database';
+import { authorizeAccountAccess } from '../operations/account-authorization';
+import { beginProviderActivation } from '../operations/provider-activation';
+
+describe('review-only pharmacy growth persistence on disposable PostgreSQL', () => {
+  it('enforces ownership, explicit verification, replay protection, audit and browser-role denial', async () => {
+    const fixture = await createOperationalDatabase();
+    const sql = fixture.sql();
+    const accountId = randomUUID(), userId = randomUUID(), other = randomUUID();
+    try {
+      await sql.exec(await readFile(join(process.cwd(), 'docs/pharmacy-unified-v8/digital-growth-persistence.review.sql'), 'utf8'));
+      await sql.query("insert into auth.users values($1,'919999000001',now()),($2,'919999000002',now())", [userId, other]);
+      await sql.query('insert into accounts(id,owner_user_id) values($1,$2)', [accountId, userId]);
+      await sql.query("insert into profiles values($1,$2,'owner')", [userId, accountId]);
+      const actor = await authorizeAccountAccess(fixture.db,{userId,minimumRole:'agent'});
+      const provider = await beginProviderActivation(fixture.db,actor,'synthetic-growth-activation',{
+        displayName:'Synthetic owner',organisationName:'Synthetic pharmacy',clinicName:'Synthetic pharmacy',
+        providerType:'PHARMACY',channel:'web',
+        credentialReferences:{drug_licence:'fixture:licence',pharmacist_registration:'fixture:registration'},
+      });
+      const settings = {enabledServices:['local_presence'],businessHours:'09:00-18:00',profileSummary:'Synthetic description'};
+      const run = (who: string, key: string, value: unknown) => sql.query(
+        'select public.whatsmedi_pharmacy_growth_settings_op($1,$2,$3,$4,$5::jsonb) as result',
+        [accountId,who,provider.providerId,key,value===null?null:JSON.stringify(value)],
+      );
+      await expect(run(userId,'save-1',settings)).rejects.toThrow(/Eligible owned pharmacy/);
+      // Synthetic fixture only: verification is established directly for this storage test.
+      await sql.query("update public.whatsmedi_provider_activation_profiles set verification_status='verified' where provider_id=$1",[provider.providerId]);
+      await expect(run(other,'save-1',settings)).rejects.toThrow();
+      await expect(run(userId,'invalid-1',{...settings,publicListingEnabled:true})).rejects.toThrow(/Invalid settings command/);
+      await expect(run(userId,'invalid-2',{...settings,enabledServices:['checkout']})).rejects.toThrow(/Invalid settings values/);
+      expect((await run(userId,'save-1',settings)).rows).toEqual([{result:{settings,replayed:false}}]);
+      expect((await run(userId,'read',null)).rows).toEqual([{result:{settings}}]);
+      expect((await run(userId,'save-1',settings)).rows).toEqual([{result:{settings,replayed:true}}]);
+      await expect(run(userId,'save-1',{...settings,profileSummary:'Different'})).rejects.toThrow(/Idempotency conflict/);
+      const audit = await sql.query("select count(*)::int as n from public.whatsmedi_ai_audit where account_id=$1 and action='pharmacy.digital_growth.settings_saved'",[accountId]);
+      expect(audit.rows).toEqual([{n:1}]);
+      const grants=await sql.query("select has_function_privilege('anon','public.whatsmedi_pharmacy_growth_settings_op(uuid,uuid,uuid,text,jsonb)','execute') as anon, has_function_privilege('authenticated','public.whatsmedi_pharmacy_growth_settings_op(uuid,uuid,uuid,text,jsonb)','execute') as authenticated");
+      expect(grants.rows).toEqual([{anon:false,authenticated:false}]);
+      await sql.query("update public.whatsmedi_provider_activation_profiles set lifecycle_state='paused' where provider_id=$1",[provider.providerId]);
+      await expect(run(userId,'save-2',settings)).rejects.toThrow(/Eligible owned pharmacy/);
+    } finally { await fixture.close(); }
+  },30000);
+});
