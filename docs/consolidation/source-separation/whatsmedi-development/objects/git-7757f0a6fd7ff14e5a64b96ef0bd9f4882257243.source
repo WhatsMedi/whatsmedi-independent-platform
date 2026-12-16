@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { basename, extname, join, normalize } from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const playwrightPath = process.env.WHATSMEDI_PLAYWRIGHT_PATH;
+const chromePath = process.env.WHATSMEDI_CHROME_PATH;
+assert.ok(playwrightPath && chromePath, 'WHATSMEDI_PLAYWRIGHT_PATH and WHATSMEDI_CHROME_PATH are required');
+const require = createRequire(import.meta.url);
+const { chromium } = require(playwrightPath);
+const root = fileURLToPath(new URL('../src/', import.meta.url));
+const evidence = process.env.WHATSMEDI_BROWSER_EVIDENCE ?? fileURLToPath(new URL('../artifacts/whatsmedi-end-product-003-browser/', import.meta.url));
+mkdirSync(evidence, { recursive: true });
+
+const mime = { '.css': 'text/css', '.js': 'text/javascript', '.html': 'text/html', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.ttf': 'font/ttf' };
+const server = createServer((request, response) => {
+  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  let relative = path === '/' ? 'index.html' : path.replace(/^\//, '');
+  if (!extname(relative)) relative = `${relative}.html`;
+  const file = normalize(join(root, relative));
+  if (!file.startsWith(root) || !existsSync(file)) { response.writeHead(404); response.end('Not found'); return; }
+  response.writeHead(200, { 'content-type': mime[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+  response.end(readFileSync(file));
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const address = server.address();
+const base = `http://127.0.0.1:${address.port}`;
+let browser;
+try {
+  browser = await chromium.launch({ headless: true, executablePath: chromePath });
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  await desktop.route('**/*', (route) => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+  const page = await desktop.newPage();
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.locator('h1').filter({ hasText: 'How can I help with your health today?' }).waitFor();
+  assert.ok(await page.locator('a.skip-link').count(), 'homepage skip link missing');
+  assert.equal(await page.locator('#wm-home-composer').isDisabled(), true, 'public composer must remain disabled');
+  assert.equal(await page.locator('.wm-task-choices a').count(), 4, 'conversation task choices missing');
+  assert.equal(await page.locator('.wm-public-composer').isVisible(), true, 'conversation composer missing');
+  assert.equal(await page.locator('.wm-universal-intro').isHidden(), true, 'marketing hero must not be the visible primary entry');
+  await page.screenshot({ path: join(evidence, 'desktop-home.png'), fullPage: true });
+  await page.getByText('Products', { exact: true }).first().click();
+  await page.getByRole('link', { name: 'WhatsMedi Health' }).waitFor();
+  await page.keyboard.press('Escape');
+  for (const product of ['health', 'clinical-copilot', 'whatsmedi-one', 'healthcare-ai-platform']) {
+    await page.goto(`${base}/${product}`, { waitUntil: 'networkidle' });
+    await page.locator('.wm-availability-panel').waitFor();
+    assert.match(await page.locator('.wm-availability-panel').innerText(), /No account, conversation, file connection, health record, booking, payment or clinical action/);
+    await page.screenshot({ path: join(evidence, `desktop-${product}.png`), fullPage: true });
+  }
+  await page.goto(`${base}/workspace`, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('#wm-disabled-composer').isDisabled(), true);
+  assert.equal(await page.locator('.wm-status-list article').count(), 3);
+  assert.equal(await page.locator('button:enabled').count(), 1, 'only the selected role display control may be enabled');
+  await page.screenshot({ path: join(evidence, 'desktop-workspace.png'), fullPage: true });
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+  await mobile.route('**/*', (route) => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+  const mobilePage = await mobile.newPage();
+  await mobilePage.goto(base, { waitUntil: 'networkidle' });
+  await mobilePage.locator('h1').filter({ hasText: 'How can I help with your health today?' }).waitFor();
+  assert.equal(await mobilePage.locator('#wm-home-composer').isDisabled(), true);
+  assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'mobile homepage horizontal overflow');
+  await mobilePage.screenshot({ path: join(evidence, 'mobile-home.png'), fullPage: true });
+  await mobilePage.goto(`${base}/workspace`, { waitUntil: 'networkidle' });
+  assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'mobile horizontal overflow');
+  await mobilePage.locator('.wm-status-list').waitFor();
+  await mobilePage.screenshot({ path: join(evidence, 'mobile-workspace.png'), fullPage: true });
+  await mobile.close();
+  await desktop.close();
+  console.log(`website-browser: PASS ${base} screenshots=${basename(evidence)}`);
+} finally {
+  if (browser) await browser.close();
+  await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+}

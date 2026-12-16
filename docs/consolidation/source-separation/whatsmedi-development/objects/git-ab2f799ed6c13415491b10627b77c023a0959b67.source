@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { SqliteCrmHandoffOutbox, CrmHandoffWorker } from '../../../../whatsmedi-platform/build/platform-core/crm/src/versioned-handoff.js';
+import { SyntheticEarlyAccessIntakeAdapter } from '../server/synthetic-early-access-intake-adapter.mjs';
+
+const folder = mkdtempSync(join(tmpdir(), 'whatsmedi-ea-'));
+const file = join(folder, 'crm.sqlite');
+const now = () => '2026-10-30T12:00:00.000Z';
+const authorizer = { authorize: async (command) => command.tenantId === 'tenant-synthetic' && command.actorId === 'actor-synthetic' };
+const input = Object.freeze({ audienceCategory: 'individuals_and_families', email: 'seeker@example.test', privacyAcknowledged: true, name: 'SYNTHETIC Seeker', consent: Object.freeze({ granted: true, version: 'ea-consent-v1' }), privacyNoticeVersion: 'ea-privacy-v1', idempotencyKey: 'ea-key-001', synthetic: true });
+
+try {
+  let outbox = new SqliteCrmHandoffOutbox(file, now);
+  const adapter = new SyntheticEarlyAccessIntakeAdapter({ enabled: true, syntheticOnly: true, tenantId: 'tenant-synthetic', actorId: 'actor-synthetic', now, outbox, authorizer });
+  const [accepted, concurrentReplay] = await Promise.all([adapter.register(input), adapter.register(input)]);
+  assert.equal(accepted.state, 'pending');
+  assert.equal(concurrentReplay.receiptId, accepted.receiptId);
+  const replay = await adapter.register(input);
+  assert.equal(replay.receiptId, accepted.receiptId);
+  assert.equal(outbox.diagnostics('tenant-synthetic').pending, 1);
+  const worker = new CrmHandoffWorker(outbox, { dispatch: async (command) => ({ handoffId: command.id, tenantId: command.tenantId, state: 'accepted', ackId: `ack:${command.id}`, occurredAt: now(), adapter: 'synthetic' }) });
+  await worker.run();
+  assert.equal(outbox.read(accepted.receiptId).state, 'accepted');
+  assert.equal(outbox.acknowledge({ handoffId: accepted.receiptId, tenantId: 'tenant-synthetic', state: 'delivered', ackId: `delivery:${accepted.receiptId}`, occurredAt: now(), adapter: 'synthetic' }), true);
+  assert.equal(outbox.read(accepted.receiptId).state, 'delivered');
+  outbox.close();
+  outbox = new SqliteCrmHandoffOutbox(file, now);
+  assert.equal(outbox.read(accepted.receiptId).state, 'delivered');
+  const deniedConsent = new SyntheticEarlyAccessIntakeAdapter({ enabled: true, syntheticOnly: true, tenantId: 'tenant-synthetic', actorId: 'actor-synthetic', now, outbox, authorizer });
+  await assert.rejects(() => deniedConsent.register({ ...input, idempotencyKey: 'ea-key-002', consent: { granted: false, version: 'ea-consent-v1' } }), /CONSENT_DENIED/);
+  await assert.rejects(() => deniedConsent.register({ ...input, idempotencyKey: 'ea-key-003', symptoms: 'not allowed' }), /SENSITIVE_FIELD_DENIED/);
+  await assert.rejects(() => deniedConsent.register({ ...input, name: 'SYNTHETIC Altered', idempotencyKey: 'ea-key-001' }));
+  await assert.rejects(() => deniedConsent.register({ ...input, privacyNoticeVersion: 'ea-privacy-v2', idempotencyKey: 'ea-key-001' }));
+  const wrongTenant = new SyntheticEarlyAccessIntakeAdapter({ enabled: true, syntheticOnly: true, tenantId: 'tenant-other', actorId: 'actor-synthetic', now, outbox, authorizer });
+  await assert.rejects(() => wrongTenant.register({ ...input, idempotencyKey: 'ea-key-004' }), /DENIED/);
+  const disabled = new SyntheticEarlyAccessIntakeAdapter({ enabled: false, syntheticOnly: true, tenantId: 'tenant-synthetic', actorId: 'actor-synthetic', now, outbox, authorizer });
+  await assert.rejects(() => disabled.register({ ...input, idempotencyKey: 'ea-key-005' }), /INTAKE_DISABLED/);
+  outbox.close();
+  console.log('synthetic-early-access-vertical-slice: valid, consent, replay, delivery, restart, sensitive-field, wrong-tenant and disabled-route checks passed.');
+} finally {
+  try { rmSync(folder, { recursive: true, force: true }); } catch {}
+}

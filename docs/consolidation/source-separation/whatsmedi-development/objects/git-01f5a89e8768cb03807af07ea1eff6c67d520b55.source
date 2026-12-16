@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { DatabaseSync } from 'node:sqlite';
+import { SyntheticGovernedWorkspacePreviewAdapter } from '../server/synthetic-governed-workspace-preview.mjs';
+import { LocalSessions } from '../../../../whatsmedi-platform/platform-core/identity/local-session.mjs';
+import { GovernedCapabilityGateway } from '../../../../whatsmedi-platform/build/ai-intelligence/capability-registry/src/governed-capability-gateway.js';
+import { DurableCapabilityAdmissionLedger } from '../../../../whatsmedi-platform/build/ai-intelligence/capability-registry/src/durable-capability-admission-ledger.js';
+import { DurableGovernedComposition } from '../../../../whatsmedi-platform/build/ai-intelligence/capability-registry/src/durable-governed-composition.js';
+import { GovernedProvenanceLedger } from '../../../../whatsmedi-platform/build/platform-core/audit/src/governed-provenance.js';
+import { SqliteCareRequestRepository } from '../../../../whatsmedi-platform/build/data/repositories/src/sqlite-care-request-repository.js';
+import { HealthOsBridge } from '../../../../whatsmedi-platform/build/healthcare/medcaregpt/src/health-os-bridge.js';
+import { MedCareGpt, MockModel } from '../../../../whatsmedi-platform/build/healthcare/medcaregpt/src/medcaregpt.js';
+import { syntheticAuthorization } from '../../../../whatsmedi-platform/testing/integration/synthetic-authorization.mjs';
+
+assert.equal(process.env.WHATSMEDI_PRIVATE_SYNTHETIC_PREVIEW, '1', 'private preview flag required');
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.WHATSMEDI_PLAYWRIGHT_PATH);
+const evidence = process.env.WHATSMEDI_BROWSER_EVIDENCE;
+assert.ok(process.env.WHATSMEDI_CHROME_PATH && evidence, 'browser configuration required');
+const dir = mkdtempSync(join(tmpdir(), 'wm-private-preview-'));
+// A stable synthetic clock makes the replay and provider-version fixture reproducible.
+const now = () => '2026-10-25T12:00:00.000Z';
+const identityDb = new DatabaseSync(join(dir, 'identity.sqlite'));
+const sessions = new LocalSessions(identityDb);
+sessions.provision('preview-seeker', 'synthetic-preview-password-2026', [{ tenant: 'preview', role: 'seeker' }]);
+let consentActive = true;
+let count = 0;
+const context = () => ({ tenantId: 'tenant-1', actorId: 'seeker-1', role: 'seeker', subjectId: 'seeker-1', providerKind: 'clinic', purpose: 'service_discovery', consentVersion: 1, consentActive, patientPermission: true, providerEligible: true, channelPolicyApproved: true, featureApprovals: new Set(['evaluations']), approvalExpiresAt: '2100-01-01T00:00:00.000Z' });
+const resolver = { resolve: async () => context() };
+const gateway = new GovernedCapabilityGateway(resolver, undefined, now, { admit: async () => true });
+const admissions = new DurableCapabilityAdmissionLedger(join(dir, 'governed.sqlite'), now);
+const provenance = new GovernedProvenanceLedger(join(dir, 'governed.sqlite'), now);
+const composition = new DurableGovernedComposition(resolver, gateway, admissions, provenance, now, { authorize: async () => true });
+const repository = new SqliteCareRequestRepository(join(dir, 'care.sqlite'), syntheticAuthorization('tenant-1', 'seeker-1', 'provider-1'));
+const healthOs = new HealthOsBridge(repository, now);
+const seeker = { tenantId: 'tenant-1', actorId: 'seeker-1', role: 'seeker', authenticatedUntil: '2100-01-01T00:00:00.000Z' };
+const provider = { ...seeker, actorId: 'provider-1', role: 'provider' };
+const agent = new MedCareGpt({ authenticate: async (token) => token === 'trusted-preview-fixture' ? seeker : null }, new MockModel(), { diagnostic: async () => ({ providerId: 'provider-1', serviceCode: 'diagnostic' }) }, healthOs, now, () => 'preview-' + ++count);
+const adapter = new SyntheticGovernedWorkspacePreviewAdapter({
+  enabled: true, syntheticOnly: true, now,
+  governed: { admitReadOnly: async ({ idempotencyKey, correlationId }) => {
+    const result = await composition.run('trusted-preview-fixture', { requestId: 'request-' + idempotencyKey, correlationId, idempotencyKey, capability: 'evaluations', action: 'information', modelOutput: { schemaVersion: 'whatsmedi.intent.v1', intent: 'diagnostic' } }, { id: 'admission-' + idempotencyKey, tenantId: 'tenant-1', actorId: 'seeker-1', capability: 'evaluations', purpose: 'service_discovery', idempotencyKey, authorizationRef: 'preview-auth', correlationId, fingerprint: 'fingerprint-' + idempotencyKey, maxTenantUnits: 10 });
+    return { state: result.state, admissionId: result.admissionId, correlationId };
+  }},
+  journey: { tenantId: 'tenant-1', actorId: 'seeker-1', sessionExpiresAt: '2100-01-01T00:00:00.000Z', enquire: (text, id) => agent.enquire('trusted-preview-fixture', id, text), confirm: (id) => agent.confirm('trusted-preview-fixture', id), accept: (id, version) => healthOs.accept(provider, 'seeker-1', id, version), complete: (id, version) => healthOs.complete(provider, 'seeker-1', id, version), status: (id) => agent.status('trusted-preview-fixture', id) },
+});
+const privateSessions = new Map();
+const rateCounters = new Map();
+const parseCookies = (request) => Object.fromEntries(String(request.headers.cookie || '').split(';').filter(Boolean).map((item) => item.trim().split('=')));
+const send = (response, status, payload, headers = {}) => { response.writeHead(status, { 'content-type': 'application/json', ...headers }); response.end(JSON.stringify(payload)); };
+const readJson = async (request) => { let body = ''; for await (const chunk of request) body += chunk; if (body.length > 1000) throw new Error('too large'); return JSON.parse(body); };
+const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>WhatsMedi private synthetic preview</title><style>body{font:16px system-ui,sans-serif;background:#f7fbf8;color:#103f38;max-width:820px;margin:4rem auto;padding:1rem}.card{background:white;border:1px solid #d5e5de;border-radius:1rem;padding:1.25rem;margin:1rem 0}textarea,input,button{font:inherit;padding:.8rem;border-radius:.65rem;border:1px solid #bad5ca}textarea{width:100%;box-sizing:border-box;min-height:7rem}button{background:#067362;color:white}button:disabled{background:#8aa49c}</style></head><body><main><p>WHATS MEDI · PRIVATE SYNTHETIC PREVIEW · NO PHI · NO LIVE SERVICES</p><h1>How can I help with your health today?</h1><section id="login" class="card"><label>Synthetic user <input id="user" value="preview-seeker"></label><label>Synthetic password <input id="pass" type="password" value="synthetic-preview-password-2026"></label><button id="sign">Private sign in</button><p id="error" role="alert"></p></section><section id="app" class="card" hidden><p id="state" aria-live="polite">Authenticated synthetic seeker. Fixed diagnostic fixture only.</p><label for="composer">Message</label><textarea id="composer" disabled>Preparing private synthetic session…</textarea><button id="send" disabled>Run synthetic diagnostic request</button><button id="confirm" disabled>Confirm synthetic provider workflow</button><p id="history" aria-live="polite">No history.</p></section></main><script>let csrf="";const q=(s)=>document.querySelector(s);async function call(p,b){const r=await fetch(p,{method:"POST",headers:{"content-type":"application/json","x-preview-csrf":csrf},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.code);return d}function failure(e){q("#error").textContent=e.message||"Preview unavailable"}q("#sign").onclick=async()=>{try{const d=await call("/preview/login",{username:q("#user").value,password:q("#pass").value});csrf=d.csrf;q("#login").hidden=true;q("#app").hidden=false;q("#composer").disabled=false;q("#send").disabled=false;q("#composer").value="Synthetic diagnostic fixture ready."}catch(e){failure(e)}};q("#send").onclick=async()=>{try{q("#state").textContent="Validating governed request…";const d=await call("/preview/conversation",{command:"synthetic_diagnostic_request",idempotencyKey:crypto.randomUUID()});q("#state").textContent=d.response.text;q("#history").textContent=d.conversation.history.map((x)=>x.stage).join(" → ");q("#confirm").disabled=false}catch(e){q("#state").textContent="Synthetic request was not completed.";failure(e)}};q("#confirm").onclick=async()=>{try{const d=await call("/preview/confirm",{idempotencyKey:crypto.randomUUID()});q("#state").textContent=d.outcome.text;q("#history").textContent=d.conversation.history.map((x)=>x.stage).join(" → ")+" · "+d.outcome.provenance}catch(e){q("#state").textContent="Synthetic workflow was not completed.";failure(e)}};</script></body></html>';
+// The bridge replaces the static fixture controls only in this private harness.
+// It sends the displayed, fixed fixture value and supports Enter to submit.
+const privateComposerBridge = '<script>(()=>{let token="";const q=(s)=>document.querySelector(s);const call=async(p,b)=>{const r=await fetch(p,{method:"POST",headers:{"content-type":"application/json","x-preview-csrf":token},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.code);return d};const fail=(e)=>{q("#error").textContent=e.message||"Preview unavailable"};q("#sign").onclick=async()=>{try{const d=await call("/preview/login",{username:q("#user").value,password:q("#pass").value});token=d.csrf;q("#login").hidden=true;q("#app").hidden=false;q("#composer").disabled=false;q("#send").disabled=false;q("#composer").value="Synthetic diagnostic fixture ready."}catch(e){fail(e)}};const send=async()=>{try{q("#state").textContent="Validating governed request…";const d=await call("/preview/conversation",{command:"synthetic_diagnostic_request",message:q("#composer").value,idempotencyKey:crypto.randomUUID()});q("#state").textContent=d.response.text;q("#history").textContent=d.conversation.history.map((x)=>x.stage).join(" → ");q("#confirm").disabled=false}catch(e){q("#state").textContent="Synthetic request was not completed.";fail(e)}};q("#send").onclick=send;q("#composer").onkeydown=(e)=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};})()</script>';
+const privateConfirmationBridge = '<script>(()=>{const nativeFetch=window.fetch;window.fetch=async(input,init)=>{const value=init&&init.headers&&init.headers["x-preview-csrf"];if(value)window.__wmPreviewCsrf=value;return nativeFetch(input,init)};document.querySelector("#confirm").onclick=async()=>{try{const response=await fetch("/preview/confirm",{method:"POST",headers:{"content-type":"application/json","x-preview-csrf":window.__wmPreviewCsrf||""},body:JSON.stringify({idempotencyKey:crypto.randomUUID()})});const data=await response.json();if(!response.ok)throw Error(data.code);document.querySelector("#state").textContent=data.outcome.text;document.querySelector("#history").textContent=data.conversation.history.map((x)=>x.stage).join(" → ")+" · "+data.outcome.provenance}catch(error){document.querySelector("#state").textContent="Synthetic workflow was not completed.";document.querySelector("#error").textContent=error.message||"Preview unavailable"}}})()</script>';
+const server = createServer(async (request, response) => {
+  const origin = 'http://' + request.headers.host;
+  const path = new URL(request.url, origin).pathname;
+  if (request.method === 'GET' && path === '/preview') { response.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' }); return response.end(html + privateComposerBridge + privateConfirmationBridge); }
+  if (request.method !== 'POST' || !['/preview/login', '/preview/conversation', '/preview/confirm'].includes(path)) return send(response, 404, { code: 'NOT_FOUND' });
+  if (request.headers.origin && request.headers.origin !== origin) return send(response, 403, { code: 'ORIGIN_DENIED' });
+  let body; try { body = await readJson(request); } catch { return send(response, 400, { code: 'REQUEST_DENIED' }); }
+  if (path === '/preview/login') {
+    try { const identityToken = sessions.login(body.username, body.password); const opaqueId = randomBytes(18).toString('hex'); const csrf = randomBytes(24).toString('hex'); const preview = adapter.beginSyntheticSeekerSession(); if (preview.status !== 201) throw new Error('disabled'); privateSessions.set(opaqueId, { identityToken, csrf, previewToken: preview.sessionToken }); return send(response, 200, { csrf }, { 'set-cookie': 'wm_preview=' + opaqueId + '; HttpOnly; SameSite=Strict; Path=/' }); } catch { return send(response, 401, { code: 'LOGIN_DENIED' }); }
+  }
+  const session = privateSessions.get(parseCookies(request).wm_preview);
+  if (!session || session.csrf !== request.headers['x-preview-csrf']) return send(response, 403, { code: 'CSRF_DENIED' });
+  const uses = (rateCounters.get(session.identityToken) || 0) + 1; rateCounters.set(session.identityToken, uses);
+  if (uses > 8) return send(response, 429, { code: 'RATE_LIMITED' });
+  try { const output = path === '/preview/conversation' ? await adapter.startConversation({ sessionToken: session.previewToken, ...body }) : await adapter.confirmSyntheticProviderWorkflow({ sessionToken: session.previewToken, ...body }); return send(response, output.status, output); } catch { return send(response, 503, { code: 'BACKEND_UNAVAILABLE' }); }
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const base = 'http://127.0.0.1:' + server.address().port;
+mkdirSync(evidence, { recursive: true });
+let browser;
+try {
+  const badOrigin = await fetch(base + '/preview/login', { method: 'POST', headers: { origin: 'http://example.invalid', 'content-type': 'application/json' }, body: '{}' });
+  assert.equal(badOrigin.status, 403);
+  const missingSession = await fetch(base + '/preview/conversation', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  assert.equal(missingSession.status, 403);
+  browser = await chromium.launch({ headless: true, executablePath: process.env.WHATSMEDI_CHROME_PATH });
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  page.setDefaultTimeout(15000);
+  await page.goto(base + '/preview', { waitUntil: 'domcontentloaded' });
+  await page.locator('#sign').click();
+  await page.locator('#app').waitFor();
+  await page.locator('#composer').press('Enter');
+  await page.getByText('Please confirm a diagnostic request').waitFor();
+  await page.locator('#confirm').click();
+  await page.getByText('Service completed.').waitFor();
+  await page.screenshot({ path: join(evidence, 'private-synthetic-workspace-desktop.png'), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: join(evidence, 'private-synthetic-workspace-mobile.png'), fullPage: true });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
+  console.log('private-preview-browser: PASS');
+} finally {
+  if (browser) await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+  repository.close(); provenance.close(); admissions.close(); identityDb.close();
+  rmSync(dir, { recursive: true, force: true });
+}
