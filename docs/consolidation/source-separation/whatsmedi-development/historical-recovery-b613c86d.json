@@ -1,0 +1,84 @@
+{
+  "records": [
+    {
+      "path": "src/app/api/account/invitations/route.ts",
+      "blob": "1cd184650bb1f3ef4d10767c790c6b93459e7968",
+      "size": 8952,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-1cd184650bb1f3ef4d10767c790c6b93459e7968.source"
+    },
+    {
+      "path": "src/app/api/auth/password-reset/route.test.ts",
+      "blob": "3e9b752c74e54e34eaa194e4ac62ebca297e82b0",
+      "size": 2667,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-3e9b752c74e54e34eaa194e4ac62ebca297e82b0.source"
+    },
+    {
+      "path": "src/app/api/auth/password-reset/route.ts",
+      "blob": "814cf9777bf78ac96d15dd2b38c5d44db6ddf512",
+      "size": 2565,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-814cf9777bf78ac96d15dd2b38c5d44db6ddf512.source"
+    },
+    {
+      "path": "src/lib/auth/api-context.ts",
+      "blob": "69de3910403170af67bc93376c5690b8c07346e4",
+      "size": 4443,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-69de3910403170af67bc93376c5690b8c07346e4.source"
+    },
+    {
+      "path": "src/lib/auth/password-recovery.test.ts",
+      "blob": "110c9b12215aca332741069f9a8ed46397b32b64",
+      "size": 2247,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-110c9b12215aca332741069f9a8ed46397b32b64.source"
+    },
+    {
+      "path": "src/lib/auth/password-recovery.ts",
+      "blob": "96a14c8475988cb511ad2c487382a54a3e6c0c82",
+      "size": 1416,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-96a14c8475988cb511ad2c487382a54a3e6c0c82.source"
+    },
+    {
+      "path": "src/lib/rate-limit.ts",
+      "blob": "c8da8abfcf554d6fef29594bb7e2ef924d91873b",
+      "size": 9294,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-c8da8abfcf554d6fef29594bb7e2ef924d91873b.source"
+    },
+    {
+      "path": "src/lib/flows/templates.ts",
+      "blob": "e0174aee83e78ef11f5b074a92f27484aff12277",
+      "size": 8942,
+      "ref": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-e0174aee83e78ef11f5b074a92f27484aff12277.source"
+    }
+  ]
+}
