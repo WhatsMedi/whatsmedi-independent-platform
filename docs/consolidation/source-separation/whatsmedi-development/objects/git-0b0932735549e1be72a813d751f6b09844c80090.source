@@ -1,0 +1,44 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { loadAiConfig } from '@/lib/ai/config';
+import { generateReply } from '@/lib/ai/generate';
+import type {
+  AgentModel,
+  AgentModelRequest,
+  AgentModelResponse,
+} from './model';
+
+export class WacrmAgentModel implements AgentModel {
+  constructor(
+    private readonly db: SupabaseClient,
+    private readonly accountId: string
+  ) {}
+
+  async generate(request: AgentModelRequest): Promise<AgentModelResponse> {
+    request.signal?.throwIfAborted();
+    if (typeof request.systemPrompt !== 'string') throw new Error('Protected healthcare prompts require the consent-aware clinical model');
+    const config = await loadAiConfig(this.db, this.accountId);
+
+    if (!config) {
+      throw new Error(
+        `AI configuration is unavailable for account ${this.accountId}`
+      );
+    }
+
+    request.signal?.throwIfAborted();
+    const result = await generateReply({
+      config,
+      systemPrompt: request.systemPrompt,
+      messages: [
+        {
+          role: 'user',
+          content: request.userMessage,
+        },
+      ],
+    });
+
+    request.signal?.throwIfAborted();
+    return {
+      text: result.text,
+    };
+  }
+}

@@ -1,0 +1,69 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { sendMessageToConversation } from '@/lib/whatsapp/send-message';
+import { DurableHealthOutcome } from './durable-outcome';
+import {
+  detectHealthcareIntent,
+  emergencyMessage,
+  humanReviewMessage,
+  validateHealthcareReply,
+} from '../health-ai/safety';
+import type { AgentResult } from './types';
+
+/** Transport accepts application-owned healthcare messages only, including deterministic emergencies.
+ * A durable claim is never automatically released: ambiguous Meta results require reconciliation.
+ * This provides at-most-one scheduling, not exactly-once delivery or cancellation rollback. */
+export async function deliverGovernedHealthResult(input: {
+  db: SupabaseClient;
+  accountId: string;
+  correlationId: string;
+  conversationId: string;
+  inbound: string;
+  result: Pick<AgentResult, 'status' | 'message'>;
+  signal?: AbortSignal;
+}) {
+  const audit = new DurableHealthOutcome(
+    input.db,
+    input.accountId,
+    input.correlationId
+  );
+  const cancelled = async () => {
+    await audit.event('cancelled');
+    return 'cancelled' as const;
+  };
+  if (input.signal?.aborted) return cancelled();
+  let message: string;
+  if (detectHealthcareIntent(input.inbound) === 'emergency') {
+    // Recompute from trusted input; never trust a model's handoff message/status.
+    message = emergencyMessage(input.inbound);
+  } else if (
+    input.result.status === 'completed' &&
+    input.result.message &&
+    validateHealthcareReply(input.result.message).ok
+  ) {
+    message = input.result.message;
+  } else {
+    message = humanReviewMessage(input.inbound);
+  }
+  if (!(await audit.event('outbound.claim'))) return 'duplicate' as const;
+  if (input.signal?.aborted) return cancelled();
+  try {
+    const result = await sendMessageToConversation(input.db, input.accountId, {
+      conversationId: input.conversationId,
+      messageType: 'text',
+      contentText: message,
+      signal: input.signal,
+      singleAttempt: true,
+    });
+    if (typeof result.whatsappMessageId !== 'string' || !result.whatsappMessageId.trim())
+      throw new Error('outbound_acceptance_unconfirmed');
+    // Acceptance is not delivery; don't throwIfAborted after an irrevocable send.
+    await audit.event('outbound.accepted', {
+      hasTransportReference: Boolean(result.whatsappMessageId),
+    });
+    return 'accepted' as const;
+  } catch {
+    // No raw provider error, PHI or token is written. Keep claim after timeout/crash.
+    await audit.event('outbound.uncertain');
+    return 'reconciliation_required' as const;
+  }
+}

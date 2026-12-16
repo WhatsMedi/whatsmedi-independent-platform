@@ -1,0 +1,172 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { PGlite } from '@electric-sql/pglite';
+import { readFile } from 'node:fs/promises';
+import { SupabaseAiBudgetAuthority } from './request-budget';
+import { outcomeCorrelation } from '../agent-runtime/durable-outcome';
+
+describe('P0 PostgreSQL atomic request limits and durable privacy outcomes', () => {
+  async function fixture() {
+    const sql = new PGlite();
+    await sql.exec(`create role anon; create role authenticated; create role service_role bypassrls;
+      create table whatsmedi_ai_config(account_id uuid primary key,enabled boolean,provider text,model text,monthly_token_limit bigint,monthly_cost_limit numeric);
+      create table whatsmedi_ai_usage(account_id uuid,correlation_id text,total_tokens bigint,estimated_cost numeric,created_at timestamptz default now());
+      create table whatsmedi_ai_audit(id uuid default gen_random_uuid(),account_id uuid,correlation_id text,action text,metadata jsonb);
+      insert into whatsmedi_ai_config values('00000000-0000-4000-8000-000000000001',true,'openai','synthetic',100000,1),('00000000-0000-4000-8000-000000000002',true,'openai','synthetic',100000,1);`);
+    await sql.exec(
+      await readFile('docs/review/p0-controls-migration.sql', 'utf8')
+    );
+    await sql.exec(
+      'update whatsmedi_ai_config set budget_pricing_model=model,input_microusd_per_token=1,output_microusd_per_token=1'
+    );
+    const a = '00000000-0000-4000-8000-000000000001',
+      b = '00000000-0000-4000-8000-000000000002';
+    const reserve = async (id: string, account = a) =>
+      (
+        await sql.query<{ r: { id: string; maxOutputTokens: number } }>(
+          'select reserve_whatsmedi_ai_request($1,$2,$3,$4) r',
+          [account, outcomeCorrelation(id), 'synthetic', 100]
+        )
+      ).rows[0].r;
+    return { sql, a, b, reserve };
+  }
+  let initialized: Awaited<ReturnType<typeof fixture>>;
+  beforeEach(async (context) => {
+    // WASM/PostgreSQL startup is fixture setup, not the timed admission/reconciliation assertion.
+    if (!context.task.name.startsWith('blocks before database')) initialized = await fixture();
+  });
+  it('admits one concurrent worker per tenant, separates tenants, and charges ambiguous failures', async () => {
+    const f = initialized;
+    try {
+      const results = await Promise.allSettled([
+        f.reserve('one'),
+        f.reserve('two'),
+      ]);
+      expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+      const winner = results.find(
+        (r) => r.status === 'fulfilled'
+      ) as PromiseFulfilledResult<{ id: string; maxOutputTokens: number }>;
+      expect(winner.value.maxOutputTokens).toBe(512);
+      await f.reserve('other', f.b);
+      expect(
+        (
+          await f.sql.query('select finish_whatsmedi_ai_request($1,$2,$3) ok', [
+            f.b,
+            winner.value.id,
+            'completed',
+          ])
+        ).rows[0]
+      ).toEqual({ ok: false });
+      await f.sql.query('select finish_whatsmedi_ai_request($1,$2,$3)', [
+        f.a,
+        winner.value.id,
+        'uncertain',
+      ]);
+      await f.sql.exec(
+        'update whatsmedi_ai_config set monthly_token_limit=5000'
+      );
+      await expect(f.reserve('three')).rejects.toThrow(
+        'ai_monthly_budget_exceeded'
+      );
+      expect(
+        (
+          await f.sql.query(
+            'select reserved_tokens from whatsmedi_ai_reservations where account_id=$1',
+            [f.a]
+          )
+        ).rows
+      ).toEqual([{ reserved_tokens: 4708 }]);
+    } finally {
+      await f.sql.close();
+    }
+  });
+  it('fails closed for missing pricing, per-request cost, replay and unknown historic cost; not-sent releases budget', async () => {
+    const f = initialized;
+    try {
+      await f.sql.exec(
+        'update whatsmedi_ai_config set input_microusd_per_token=null'
+      );
+      await expect(f.reserve('a')).rejects.toThrow('ai_budget_denied');
+      await f.sql.exec(
+        'update whatsmedi_ai_config set input_microusd_per_token=1,request_max_cost_microusd=1'
+      );
+      await expect(f.reserve('a')).rejects.toThrow(
+        'ai_request_budget_exceeded'
+      );
+      await f.sql.exec(
+        'update whatsmedi_ai_config set request_max_cost_microusd=10000'
+      );
+      const r = await f.reserve('a');
+      await f.sql.query('select finish_whatsmedi_ai_request($1,$2,$3)', [
+        f.a,
+        r.id,
+        'not_sent',
+      ]);
+      await expect(f.reserve('a')).rejects.toThrow(
+        'ai_request_already_reserved'
+      );
+      await f.reserve('b');
+      await f.sql.exec(
+        "update whatsmedi_ai_reservations set status='not_sent'"
+      );
+      await f.sql.query(
+        'insert into whatsmedi_ai_usage values($1,$2,1,null,now())',
+        [f.a, 'legacy']
+      );
+      await expect(f.reserve('c')).rejects.toThrow('ai_legacy_cost_unknown');
+    } finally {
+      await f.sql.close();
+    }
+  });
+  it('persists unique scoped outcomes across callers and rejects free-form metadata and unprivileged access', async () => {
+    const f = initialized;
+    try {
+      const event = (account: string, metadata: object) =>
+        f.sql.query('select record_whatsmedi_health_outcome($1,$2,$3,$4) ok', [
+          account,
+          outcomeCorrelation('same'),
+          'outbound.claim',
+          metadata,
+        ]);
+      expect((await event(f.a, {})).rows[0]).toEqual({ ok: true });
+      expect((await event(f.a, {})).rows[0]).toEqual({ ok: false });
+      expect((await event(f.b, {})).rows[0]).toEqual({ ok: true });
+      await expect(
+        event(f.a, { message: 'private-health-text' })
+      ).rejects.toThrow('invalid_outcome');
+      await f.sql.exec('set role authenticated');
+      await expect(event(f.a, {})).rejects.toThrow(/permission denied/);
+      await f.sql.exec('reset role');
+      await f.sql.exec('set role service_role');
+      await f.reserve('server-authorized');
+      await event(f.a, {});
+      await f.sql.exec('reset role');
+      expect(
+        (await f.sql.query('select count(*)::int n from whatsmedi_ai_audit'))
+          .rows[0]
+      ).toEqual({ n: 2 });
+    } finally {
+      await f.sql.close();
+    }
+  });
+  it('blocks before database call for oversized input and rejects unavailable/malformed reservation responses', async () => {
+    const rpc = vi.fn(async () => ({ data: null, error: null }));
+    const authority = new SupabaseAiBudgetAuthority({ rpc } as never);
+    await expect(
+      authority.reserve({
+        accountId: 'a',
+        correlationId: 'c',
+        model: 'm',
+        inputBytes: 64001,
+      })
+    ).rejects.toThrow('ai_request_limit');
+    expect(rpc).not.toHaveBeenCalled();
+    await expect(
+      authority.reserve({
+        accountId: 'a',
+        correlationId: 'c',
+        model: 'm',
+        inputBytes: 10,
+      })
+    ).rejects.toThrow('ai_budget_unavailable');
+  });
+});

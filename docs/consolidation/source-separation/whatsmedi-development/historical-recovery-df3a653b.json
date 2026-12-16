@@ -1,0 +1,144 @@
+{
+  "records": [
+    {
+      "path": "src/whatsmedi/agent-runtime/governed-outbound.ts",
+      "blob": "fee02bb115478ab92af90940e7a62c3b7a064faa",
+      "size": 2595,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-fee02bb115478ab92af90940e7a62c3b7a064faa.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-agent.test.ts",
+      "blob": "0b337f5c7d4e96e98460fe08e8acbbf95a46f067",
+      "size": 4618,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-0b337f5c7d4e96e98460fe08e8acbbf95a46f067.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-executor.test.ts",
+      "blob": "8e6c4b3f0493396585d4a8f0e5cd18cfaac44d11",
+      "size": 5091,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-8e6c4b3f0493396585d4a8f0e5cd18cfaac44d11.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-executor.ts",
+      "blob": "e4a21095f477584515c8e7f0ae85701397879773",
+      "size": 3158,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-e4a21095f477584515c8e7f0ae85701397879773.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/model.ts",
+      "blob": "1f081d045e09e876bd544e3b985e117e0bbfe1e9",
+      "size": 281,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-1f081d045e09e876bd544e3b985e117e0bbfe1e9.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/runtime.test.ts",
+      "blob": "a21f9a8373045ac562812dad6d013b473c63401d",
+      "size": 7302,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a21f9a8373045ac562812dad6d013b473c63401d.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/runtime.ts",
+      "blob": "331e890bfba699f4e9d4da12fe970097c3a71856",
+      "size": 5776,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-331e890bfba699f4e9d4da12fe970097c3a71856.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/types.ts",
+      "blob": "6b9d60bc9e3f45f1e03df74194b4c4577b067785",
+      "size": 2086,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-6b9d60bc9e3f45f1e03df74194b4c4577b067785.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/wacrm-agent-model.ts",
+      "blob": "0b0932735549e1be72a813d751f6b09844c80090",
+      "size": 1200,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-0b0932735549e1be72a813d751f6b09844c80090.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+      "blob": "bc748882b303931dbad84d65c26a4abf3879d3d0",
+      "size": 4365,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-bc748882b303931dbad84d65c26a4abf3879d3d0.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-health-information.ts",
+      "blob": "6bb2711179ef1ced182f2be6fcdc3bdfef9e06bb",
+      "size": 2428,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-6bb2711179ef1ced182f2be6fcdc3bdfef9e06bb.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-request.ts",
+      "blob": "ec635155a0a87584376169e73eb5308e6678c9a0",
+      "size": 289,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ec635155a0a87584376169e73eb5308e6678c9a0.source"
+    },
+    {
+      "path": "src/whatsmedi/ai-gateway/abortable.ts",
+      "blob": "0cf87161bfe2d02eaad6e576a8dc213093cb7cf5",
+      "size": 610,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-0cf87161bfe2d02eaad6e576a8dc213093cb7cf5.source"
+    },
+    {
+      "path": "src/whatsmedi/ai-gateway/request-budget.test.ts",
+      "blob": "ebdbf3f9d6b7b3c16762293082347bf52e72d5bc",
+      "size": 6906,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ebdbf3f9d6b7b3c16762293082347bf52e72d5bc.source"
+    }
+  ]
+}
