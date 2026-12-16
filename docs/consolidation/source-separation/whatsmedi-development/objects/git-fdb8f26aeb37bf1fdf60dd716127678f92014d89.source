@@ -1,0 +1,11 @@
+import { connection } from 'next/server';
+import { notFound } from 'next/navigation';
+import { DigitalGrowthPartner } from '@/components/pharmacy/digital-growth-partner';
+
+export default async function PharmacyPartnerPage({ params }: { params: Promise<{ segments?: string[] }> }) {
+  await connection();
+  const { segments = [] } = await params;
+  // B2.1 intentionally supports only the authenticated partner workspace.
+  if (segments.length > 1 || (segments[0] && segments[0] !== 'partner')) notFound();
+  return <DigitalGrowthPartner />;
+}

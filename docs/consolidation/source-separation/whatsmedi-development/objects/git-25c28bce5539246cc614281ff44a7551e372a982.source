@@ -1,0 +1,105 @@
+-- ============================================================
+-- WhatsMedi Pharmacy public intake + private prescription storage
+--
+-- Sensitive request details stay in transaction storage and are not
+-- copied into CRM timeline notes. WACRM receives only operational
+-- references, item counts, location and workflow state.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS public.whatsmedi_pharmacy_intake_requests (
+  account_id UUID NOT NULL REFERENCES public.accounts(id) ON DELETE CASCADE,
+  request_id TEXT NOT NULL,
+  client_request_id TEXT,
+  customer_name TEXT,
+  mobile_e164 TEXT NOT NULL,
+  location_text TEXT NOT NULL,
+  request_type TEXT NOT NULL
+    CHECK (request_type IN ('medicine_list', 'prescription', 'mixed')),
+  medicine_list_text TEXT,
+  prescription_document_ids UUID[] NOT NULL DEFAULT '{}'::uuid[],
+  source TEXT,
+  consent_version TEXT NOT NULL DEFAULT 'pharmacy-request-v1',
+  consent_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  status TEXT NOT NULL DEFAULT 'RECEIVED'
+    CHECK (status IN ('RECEIVED', 'CRM_CREATED', 'FAILED', 'CANCELLED')),
+  crm_event_id TEXT,
+  crm_contact_id UUID REFERENCES public.contacts(id) ON DELETE SET NULL,
+  crm_deal_id UUID REFERENCES public.deals(id) ON DELETE SET NULL,
+  last_error TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (account_id, request_id)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_whatsmedi_intake_client_request
+  ON public.whatsmedi_pharmacy_intake_requests(account_id, client_request_id)
+  WHERE client_request_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_whatsmedi_intake_account_created
+  ON public.whatsmedi_pharmacy_intake_requests(account_id, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_whatsmedi_intake_mobile
+  ON public.whatsmedi_pharmacy_intake_requests(account_id, mobile_e164, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.whatsmedi_pharmacy_documents (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  account_id UUID NOT NULL REFERENCES public.accounts(id) ON DELETE CASCADE,
+  upload_session_id TEXT NOT NULL,
+  request_id TEXT,
+  storage_path TEXT NOT NULL UNIQUE,
+  original_filename TEXT NOT NULL,
+  mime_type TEXT NOT NULL,
+  byte_size INTEGER NOT NULL CHECK (byte_size > 0),
+  sha256 TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_whatsmedi_document_session_hash
+  ON public.whatsmedi_pharmacy_documents(account_id, upload_session_id, sha256);
+
+CREATE INDEX IF NOT EXISTS idx_whatsmedi_documents_request
+  ON public.whatsmedi_pharmacy_documents(account_id, request_id)
+  WHERE request_id IS NOT NULL;
+
+ALTER TABLE public.whatsmedi_pharmacy_intake_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.whatsmedi_pharmacy_documents ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS whatsmedi_pharmacy_intake_select
+  ON public.whatsmedi_pharmacy_intake_requests;
+CREATE POLICY whatsmedi_pharmacy_intake_select
+  ON public.whatsmedi_pharmacy_intake_requests
+  FOR SELECT
+  USING (public.is_account_member(account_id));
+
+DROP POLICY IF EXISTS whatsmedi_pharmacy_documents_select
+  ON public.whatsmedi_pharmacy_documents;
+CREATE POLICY whatsmedi_pharmacy_documents_select
+  ON public.whatsmedi_pharmacy_documents
+  FOR SELECT
+  USING (public.is_account_member(account_id));
+
+INSERT INTO storage.buckets (
+  id,
+  name,
+  public,
+  file_size_limit,
+  allowed_mime_types
+)
+VALUES (
+  'whatsmedi-prescriptions',
+  'whatsmedi-prescriptions',
+  FALSE,
+  6291456,
+  ARRAY['image/jpeg','image/png','application/pdf']
+)
+ON CONFLICT (id) DO UPDATE
+SET
+  public = EXCLUDED.public,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
+
+COMMENT ON TABLE public.whatsmedi_pharmacy_intake_requests IS
+  'Private transaction intake for WhatsMedi Pharmacy. Contains sensitive request details and consent evidence; do not mirror medicine names into CRM notes.';
+
+COMMENT ON TABLE public.whatsmedi_pharmacy_documents IS
+  'Metadata for private prescription documents stored in the whatsmedi-prescriptions bucket.';

@@ -1,0 +1,452 @@
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { createServer, type Server } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { chromium, type Browser } from '@playwright/test';
+import { createOperationalDatabase } from '../../operations/testing/database';
+import {
+  authorizeAccountAccess,
+  type AccountAuthorization,
+} from '../../operations/account-authorization';
+import {
+  HealthContextConsentAuthority,
+  SeekerProviderJourney,
+  type CareNetworkRequestPort,
+  type JourneyProjectionPort,
+  type ProviderTargetResolver,
+} from '../../carenetwork/seeker-provider-journey';
+import {
+  ServiceRequestContractEngine,
+  type ServiceRequest,
+} from '../../carenetwork/service-request-contract';
+import type { HealthContextAuthorizationRepository } from '../../health-context/authorization';
+import { InMemoryProviderDirectory } from '../healthcare-adapters';
+import { MockAiAdapter } from '../../ai-gateway/providers/mock';
+import {
+  detectHealthcareIntent,
+  emergencyMessage,
+} from '../../health-ai/safety';
+import { buildHandoffSummary } from '@/lib/ai/handoff';
+import { LocalSeekerJourneyBridge } from './local-seeker-journey-bridge';
+
+type BridgeInput = { message: string; confirmed?: boolean; consent?: boolean };
+type BridgeResult = {
+  status: string;
+  message: string;
+  requestId?: string;
+  providerIds?: string[];
+};
+
+class Consent implements HealthContextAuthorizationRepository {
+  active = false;
+  constructor(
+    private readonly accountId: string,
+    private readonly personId: string
+  ) {}
+  async getAuthorization() {
+    return this.active
+      ? {
+          accountId: this.accountId,
+          personId: this.personId as never,
+          actorType: 'patient' as const,
+          actorId: this.personId,
+          purpose: 'care_coordination' as const,
+          relationship: 'self',
+          status: 'active' as const,
+          expiresAt: null,
+        }
+      : null;
+  }
+}
+
+async function closeServer(server: Server | undefined): Promise<void> {
+  if (!server) return;
+  await new Promise<void>((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+    // `close()` waits for browser keep-alive sockets. Drain them explicitly
+    // after the browser has closed so teardown cannot retain an HTTP handle.
+    server.closeIdleConnections();
+    server.closeAllConnections();
+  });
+}
+
+describe('local browser seeker handoff bridge', () => {
+  let fixture: Awaited<ReturnType<typeof createOperationalDatabase>>;
+  let seeker: AccountAuthorization;
+  let provider: AccountAuthorization;
+  let browser: Browser;
+  let publicServer: Server;
+  let wacrmServer: Server;
+  const routed: ServiceRequest[] = [];
+  const acknowledgements: ServiceRequest[] = [];
+  const outbound: string[] = [];
+  const account = randomUUID(),
+    user = randomUUID(),
+    providerAccount = randomUUID(),
+    providerUser = randomUUID(),
+    personId = randomUUID();
+
+  beforeAll(async () => {
+    vi.stubEnv('WHATSMEDI_LOCAL_SEEKER_E2E', '1');
+    vi.stubEnv('WHATSMEDI_OPENAI_REAL_API_ENABLED', 'false');
+    fixture = await createOperationalDatabase();
+    await fixture
+      .sql()
+      .query(
+        "insert into auth.users values($1,'12025550101',now()),($2,'12025550102',now())",
+        [user, providerUser]
+      );
+    await fixture
+      .sql()
+      .query('insert into accounts(id,owner_user_id) values($1,$2),($3,$4)', [
+        account,
+        user,
+        providerAccount,
+        providerUser,
+      ]);
+    await fixture
+      .sql()
+      .query("insert into profiles values($1,$2,'owner'),($3,$4,'owner')", [
+        user,
+        account,
+        providerUser,
+        providerAccount,
+      ]);
+    seeker = await authorizeAccountAccess(fixture.db, {
+      userId: user,
+      requestedAccountId: account,
+    });
+    provider = await authorizeAccountAccess(fixture.db, {
+      userId: providerUser,
+      requestedAccountId: providerAccount,
+    });
+    browser = await chromium.launch({ headless: true });
+  }, 15_000);
+  afterAll(async () => {
+    await browser?.close();
+    await closeServer(publicServer);
+    await closeServer(wacrmServer);
+    await fixture?.close();
+    vi.unstubAllEnvs();
+  });
+
+  function bridge() {
+    const consent = new Consent(account, personId);
+    const directory = new InMemoryProviderDirectory([
+      {
+        providerId: 'verified-doctor',
+        name: 'SYNTHETIC verified doctor',
+        providerType: 'DOCTOR',
+        specialties: ['general physician'],
+        city: 'Delhi',
+        verified: true,
+        active: true,
+      },
+      {
+        providerId: 'unverified-doctor',
+        name: 'SYNTHETIC unverified doctor',
+        providerType: 'DOCTOR',
+        specialties: ['general physician'],
+        city: 'Delhi',
+        verified: false,
+        active: true,
+      },
+    ]);
+    const target: ProviderTargetResolver = {
+      async resolve() {
+        return {
+          accountId: provider.accountId,
+          providerId: 'verified-doctor',
+          eligibility: {
+            providerCategory: 'DOCTOR',
+            verificationStatus: 'verified',
+            credentialsComplete: true,
+            organisationVerified: true,
+            paused: false,
+          },
+        };
+      },
+    };
+    const network: CareNetworkRequestPort = {
+      async route({ request }) {
+        routed.push(request);
+      },
+      async respond({ request }) {
+        acknowledgements.push(request);
+      },
+    };
+    const projection: JourneyProjectionPort = { async project() {} };
+    const journey = new SeekerProviderJourney(
+      new ServiceRequestContractEngine(() => new Date('2026-10-17T00:00:00Z')),
+      new HealthContextConsentAuthority(consent),
+      target,
+      network,
+      projection,
+      () => new Date('2026-10-17T00:00:00Z')
+    );
+    const ai = new MockAiAdapter();
+    const requestId = randomUUID();
+    const journeyId = randomUUID();
+    return new LocalSeekerJourneyBridge<BridgeInput, BridgeResult>(
+      async (actor, input) => {
+        const intent = detectHealthcareIntent(input.message);
+        if (intent === 'emergency')
+          return {
+            status: 'emergency',
+            message: emergencyMessage(input.message),
+          };
+        const model = await ai.generate(
+          {
+            accountId: actor.accountId,
+            provider: 'mock',
+            mode: 'managed',
+            model: 'local-mock',
+            message: input.message,
+            correlationId: randomUUID(),
+          },
+          'local-only'
+        );
+        if (input.consent) consent.active = true;
+        const providers = await directory.search({
+          specialty: 'general physician',
+          city: 'Delhi',
+        });
+        if (!consent.active)
+          return {
+            status: 'consent_required',
+            message: model.text,
+            providerIds: providers.map((item) => item.providerId),
+          };
+        if (!input.confirmed)
+          return {
+            status: 'confirmation_required',
+            message: model.text,
+            providerIds: providers.map((item) => item.providerId),
+          };
+        const created = await journey.submit(actor, {
+          id: requestId,
+          idempotencyKey: 'local-browser-replay-key',
+          seekerIdentityRef: 'synthetic-browser-seeker',
+          seekerAccountId: 'ignored',
+          providerCategory: 'DOCTOR',
+          serviceDescriptor: 'synthetic English/Hindi clarified care request',
+          journeyId,
+          consentScope: 'care_coordination',
+          channel: 'web',
+          personId: personId as never,
+          purpose: 'care_coordination',
+        });
+        if (created.state === 'SUBMITTED') {
+          await journey.respond(
+            provider,
+            created.id,
+            created.version,
+            'ACKNOWLEDGED'
+          );
+          outbound.push(
+            'Simulated WACRM confirmation: request pending provider acknowledgement.'
+          );
+        }
+        return {
+          status: 'submitted',
+          message: model.text,
+          requestId: created.id,
+          providerIds: providers.map((item) => item.providerId),
+        };
+      }
+    );
+  }
+
+  it('fails closed unless explicitly enabled for tests and requires authenticated sessions', async () => {
+    expect(
+      () =>
+        new LocalSeekerJourneyBridge(async () => null, {
+          NODE_ENV: 'production',
+          WHATSMEDI_LOCAL_SEEKER_E2E: '1',
+        })
+    ).toThrow('disabled');
+    await expect(bridge().run(null, { message: 'doctor' })).rejects.toThrow(
+      'Authenticated'
+    );
+  });
+
+  it('drives existing public handoff in Chromium, then executes authenticated synthetic English/Hindi care flows', async () => {
+    const order = await readFile(
+      'apps/master-website/src/pharmacy/order/index.html',
+      'utf8'
+    );
+    const script = await readFile(
+      'apps/master-website/src/order-live.js',
+      'utf8'
+    );
+    const active = bridge();
+    const sessions = new Map<string, AccountAuthorization>();
+    let publicBase = '';
+    let wacrmBase = '';
+    publicServer = createServer((req, res) => {
+      const url = new URL(req.url ?? '/', publicBase);
+      if (
+        url.pathname === '/pharmacy/order/' ||
+        url.pathname === '/pharmacy/order'
+      ) {
+        res.end(order);
+        return;
+      }
+      if (url.pathname === '/order-live.js') {
+        res.setHeader('content-type', 'application/javascript');
+        res.end(script);
+        return;
+      }
+      if (url.pathname === '/wm-runtime-config.js') {
+        res.setHeader('content-type', 'application/javascript');
+        res.end(`window.WhatsMediResolveWacrmOrigin=()=> '${wacrmBase}';`);
+        return;
+      }
+      res.statusCode = 404;
+      res.end();
+    });
+    wacrmServer = createServer(async (req, res) => {
+      const url = new URL(req.url ?? '/', wacrmBase);
+      if (url.pathname === '/login' && req.method === 'GET') {
+        res.setHeader('content-type', 'text/html');
+        res.end(
+          '<form method="post"><input name="synthetic" value="1"><button>Continue securely</button></form>'
+        );
+        return;
+      }
+      if (url.pathname === '/login' && req.method === 'POST') {
+        const id = `local-seeker-e2e:${randomUUID()}`;
+        sessions.set(id, seeker);
+        res.statusCode = 303;
+        res.setHeader(
+          'set-cookie',
+          `local_session=${id}; HttpOnly; SameSite=Strict`
+        );
+        res.setHeader('location', '/bridge');
+        res.end();
+        return;
+      }
+      if (url.pathname === '/bridge' && req.method === 'POST') {
+        const cookie = req.headers.cookie?.match(/local_session=([^;]+)/)?.[1];
+        const chunks: Buffer[] = [];
+        for await (const part of req) chunks.push(Buffer.from(part));
+        try {
+          const result = await active.run(
+            cookie && sessions.has(cookie)
+              ? { id: cookie, actor: sessions.get(cookie)! }
+              : null,
+            JSON.parse(Buffer.concat(chunks).toString())
+          );
+          res.setHeader('content-type', 'application/json');
+          res.end(JSON.stringify(result));
+        } catch (error) {
+          res.statusCode = 403;
+          res.end(
+            JSON.stringify({
+              error: error instanceof Error ? error.message : 'denied',
+            })
+          );
+        }
+        return;
+      }
+      if (url.pathname === '/bridge') {
+        const cookie = req.headers.cookie?.match(/local_session=([^;]+)/)?.[1];
+        if (!cookie || !sessions.has(cookie)) {
+          res.statusCode = 403;
+          res.end('Authentication required');
+          return;
+        }
+        res.setHeader('content-type', 'text/html');
+        res.end(
+          '<button id="english">English</button><button id="hindi">Hindi</button>'
+        );
+        return;
+      }
+      res.statusCode = 404;
+      res.end();
+    });
+    await new Promise<void>((resolve) =>
+      wacrmServer.listen(0, '127.0.0.1', resolve)
+    );
+    const wacrmAddress = wacrmServer.address();
+    if (!wacrmAddress || typeof wacrmAddress === 'string')
+      throw new Error('Local WACRM test server did not bind');
+    wacrmBase = `http://127.0.0.1:${wacrmAddress.port}`;
+    await new Promise<void>((resolve) =>
+      publicServer.listen(0, '127.0.0.1', resolve)
+    );
+    const publicAddress = publicServer.address();
+    if (!publicAddress || typeof publicAddress === 'string')
+      throw new Error('Local public test server did not bind');
+    publicBase = `http://127.0.0.1:${publicAddress.port}`;
+    const page = await browser.newPage();
+    await page.goto(`${publicBase}/pharmacy/order/`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 5_000,
+    });
+    await Promise.all([
+      page.waitForURL(
+        `${wacrmBase}/login?next=%2Fpharmacy%2Frequest&source=public`,
+        { timeout: 5_000 }
+      ),
+      page.locator('#submitBtn').click(),
+    ]);
+    await Promise.all([
+      page.waitForURL(`${wacrmBase}/bridge`, { timeout: 5_000 }),
+      page.getByRole('button', { name: 'Continue securely' }).click(),
+    ]);
+    const send = (body: BridgeInput) =>
+      page.evaluate(
+        async (value: BridgeInput) =>
+          (
+            await fetch('/bridge', {
+              method: 'POST',
+              body: JSON.stringify(value),
+            })
+          ).json(),
+        body
+      );
+    expect((await send({ message: 'I need a doctor' })).status).toBe(
+      'consent_required'
+    );
+    const confirmed = await send({
+      message: 'I need a general physician in Delhi',
+      consent: true,
+      confirmed: true,
+    });
+    expect(confirmed).toMatchObject({
+      status: 'submitted',
+      providerIds: ['verified-doctor'],
+    });
+    const replay = await send({
+      message: 'I need a general physician in Delhi',
+      consent: true,
+      confirmed: true,
+    });
+    expect(replay.requestId).toBe(confirmed.requestId);
+    expect(
+      (
+        await send({
+          message: 'मुझे दिल्ली में डॉक्टर चाहिए',
+          consent: true,
+          confirmed: false,
+        })
+      ).status
+    ).toBe('confirmation_required');
+    expect(
+      (
+        await send({
+          message: 'मेरे सीने में दर्द है',
+          consent: true,
+          confirmed: true,
+        })
+      ).status
+    ).toBe('emergency');
+    expect(routed).toHaveLength(1);
+    expect(acknowledgements).toHaveLength(1);
+    expect(outbound).toEqual([
+      'Simulated WACRM confirmation: request pending provider acknowledgement.',
+    ]);
+    await page.close();
+  }, 15_000);
+});

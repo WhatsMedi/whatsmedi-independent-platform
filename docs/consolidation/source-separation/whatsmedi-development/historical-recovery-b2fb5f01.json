@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "path": "src/whatsmedi/medcaregpt/gate4-signed-inbound.ts",
+      "blob": "dd7e7ff9292e548e2c33af30f56745a34069c59d",
+      "size": 5371,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-dd7e7ff9292e548e2c33af30f56745a34069c59d.source"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/testing/local-seeker-journey-bridge.test.ts",
+      "blob": "51bbd3755f23f75f9929ef1791b3e31f1b845dda",
+      "size": 14740,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-51bbd3755f23f75f9929ef1791b3e31f1b845dda.source"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsapp-openai-full-path.local-e2e.test.ts",
+      "blob": "8f999df8e62bdc1f792a340f5b027c682033dc00",
+      "size": 14908,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-8f999df8e62bdc1f792a340f5b027c682033dc00.source"
+    },
+    {
+      "path": "src/app/provider/page.tsx",
+      "blob": "6ba4ea3b4ea3894d60d9ffcefa7ce77cd7613028",
+      "size": 17079,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-6ba4ea3b4ea3894d60d9ffcefa7ce77cd7613028.source"
+    },
+    {
+      "path": "src/app/provider/patients/[personId]/page.tsx",
+      "blob": "48607883a0d5bfbfd305c4cbeec81e6f0deaf0c3",
+      "size": 9569,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-48607883a0d5bfbfd305c4cbeec81e6f0deaf0c3.source"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/healthcare-action-handlers.test.ts",
+      "blob": "1af83f8f0003aa50f6cc9d0602d45daa7f5d68b3",
+      "size": 5995,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-1af83f8f0003aa50f6cc9d0602d45daa7f5d68b3.source"
+    },
+    {
+      "path": "supabase/migrations/20261009121500_whatsmedi_pharmacy_intake.sql",
+      "blob": "25c28bce5539246cc614281ff44a7551e372a982",
+      "size": 4127,
+      "ref": "66918f53340fbc4c6899e40edf54497bef6e666e",
+      "branch": "fix/frozen-master-pharmacy-cors-20261010",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-25c28bce5539246cc614281ff44a7551e372a982.source"
+    },
+    {
+      "path": "src/whatsmedi/ai-gateway/providers/openai.ts",
+      "blob": "3062c9e8e90d9192b8f7dcc779d5f9b778a88658",
+      "size": 7946,
+      "ref": "db9da90a72ee983a2959f5c2fd8d3556cbb06588",
+      "branch": "integration/openai-safety-parity",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-3062c9e8e90d9192b8f7dcc779d5f9b778a88658.source"
+    },
+    {
+      "path": "src/whatsmedi/health-ai/clinical-cancellation.test.ts",
+      "blob": "84a5f278e0bd8dfd27aecbc69c297770e1e6d9ca",
+      "size": 6291,
+      "ref": "db9da90a72ee983a2959f5c2fd8d3556cbb06588",
+      "branch": "integration/openai-safety-parity",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-84a5f278e0bd8dfd27aecbc69c297770e1e6d9ca.source"
+    },
+    {
+      "path": "src/app/provider/dashboard-view.tsx",
+      "blob": "4a706ad03d163f465ef9d41eafda78b2cd2be8c5",
+      "size": 5814,
+      "ref": "925f24d329d29d5ae3da8c2c107001d4c6e05fbb",
+      "branch": "review/base-universal-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-4a706ad03d163f465ef9d41eafda78b2cd2be8c5.source"
+    },
+    {
+      "path": "src/whatsmedi/pharmacy-bridge/database.test.ts",
+      "blob": "66673b090fc5cda6491e2643b56dfd35e0c60eb8",
+      "size": 18953,
+      "ref": "925f24d329d29d5ae3da8c2c107001d4c6e05fbb",
+      "branch": "review/base-universal-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-66673b090fc5cda6491e2643b56dfd35e0c60eb8.source"
+    },
+    {
+      "path": "src/app/pharmacy/[[...segments]]/page.tsx",
+      "blob": "fdb8f26aeb37bf1fdf60dd716127678f92014d89",
+      "size": 543,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-fdb8f26aeb37bf1fdf60dd716127678f92014d89.source"
+    }
+  ]
+}
