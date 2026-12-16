@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PharmacyNetworkLogo } from "./pharmacy-network-logo";
+import { PHARMACY_NETWORK_BRAND } from "./pharmacy-network-brand";
 import { PreviewNotice, PublicPage } from "@/whatsmedi/website/public-site";
 
 export const PHARMACY_NETWORK_JOURNEY = [
@@ -44,13 +46,15 @@ export function PharmacyProviderPage() {
     <PublicPage eyebrow="WhatsMedi Pharmacy Network™" title="Every Pharmacy. Digitally Connected."
       summary="A technology-only digital enablement network for independently licensed pharmacies. Initial rollout: Uttar Pradesh.">
       <section className="rounded-3xl bg-[#0c2723] px-6 py-10 text-white sm:px-12" aria-labelledby="pharmacy-hero-heading">
-        <p className="text-sm font-semibold tracking-wide text-[#80ddaa]">FOR PHARMACIES · INITIAL UP PROGRAMME</p>
+        <PharmacyNetworkLogo />
+        <p className="mt-4 text-sm font-semibold tracking-wide text-[#80ddaa]">FOR PHARMACIES · INITIAL UP PROGRAMME</p>
         <h2 id="pharmacy-hero-heading" className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">Get Digital. Get Compliance Ready. Connect. Grow.</h2>
         <p className="mt-5 max-w-2xl text-base leading-7 text-slate-200">Your Pharmacy. Your Brand. Your Customers. Our Technology.</p>
         <p className="mt-3 text-sm text-slate-200">Planned free-first digital readiness offering. Registration of interest is not activation or a compliance guarantee.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={PHARMACY_NETWORK_ENTRY.interest} className="rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-slate-950">Register Interest — Free</Link>
           <Link href={PHARMACY_NETWORK_ENTRY.signIn} className="rounded-xl border border-white/40 px-5 py-3 text-sm font-semibold text-white">Partner Sign In</Link>
+          <a href={PHARMACY_NETWORK_BRAND.askUrl} className="rounded-xl border border-white/40 px-5 py-3 text-sm font-semibold text-white">Ask WhatsMedi</a>
         </div>
         <ol className="mt-8 grid gap-x-8 sm:grid-cols-2">
           {PHARMACY_NETWORK_JOURNEY.map(([title, description], i) => (

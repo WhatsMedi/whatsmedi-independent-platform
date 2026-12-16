@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import { PharmacyNetworkLogo } from '@/whatsmedi/website/pharmacy-network-logo';
 import {roles,p0,stages,nextSyntheticStage,roleEntry,parseSyntheticStock,productionDecision,type Stage} from '@/whatsmedi/pharmacy-v83/review';
 const sample='brand,generic,manufacturer,quantity\nDEMO ITEM A,DEMO GENERIC A,DEMO MANUFACTURER A,20\nDEMO ITEM B,DEMO GENERIC B,DEMO MANUFACTURER B,12';
 const panel='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm';
@@ -13,7 +14,7 @@ export default function PharmacyNetworkReview(){
   const result=nextSyntheticStage(stage,event);setStage(result.state);setNotice(result.notice);if(event!=='advance')setHeld(true);
  }
  return <main className="min-h-screen bg-slate-50 text-slate-900">
- <div className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5"><div><p className="text-xl font-bold text-blue-950">WhatsMedi™ <span className="text-blue-700">Pharmacy Network</span></p><p className="text-xs text-slate-600">Every Pharmacy. Digitally Connected.</p></div><button className={secondary} onClick={()=>setHi(!hi)}>{hi?'English':'हिन्दी'}</button></div></div>
+ <div className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5"><div><PharmacyNetworkLogo /><p className="text-xs text-slate-600">Every Pharmacy. Digitally Connected.</p></div><button className={secondary} onClick={()=>setHi(!hi)}>{hi?'English':'हिन्दी'}</button></div></div>
  <div className="mx-auto max-w-6xl space-y-6 px-5 py-8">
  <div className="rounded-2xl bg-blue-950 p-6 text-white md:p-9"><p className="text-xs font-bold uppercase tracking-widest text-blue-200">V8.3 • Engineering review • Synthetic only</p><h1 className="mt-3 text-3xl font-bold md:text-4xl">{tr('One network. Every stakeholder.','एक नेटवर्क। सभी हितधारक।')}</h1><p className="mt-3 max-w-3xl text-blue-100">{tr('Explore the pharmacy digital-readiness workflow and the isolated transaction design. No real records, approvals, messages, orders, payments or deliveries are processed.','फार्मेसी डिजिटल तैयारी और काल्पनिक सेवा प्रवाह देखें। कोई वास्तविक दस्तावेज़, संदेश, ऑर्डर, भुगतान या डिलीवरी नहीं होती।')}</p></div>
  <div className="flex flex-wrap gap-2" role="group" aria-label="Review sections">{[['entry',tr('25 stakeholders','25 हितधारक')],['onboard',tr('Pharmacy activation','फार्मेसी सक्रियण')],['stock',tr('Stock & disclosure','स्टॉक व जानकारी')],['sandbox',tr('Track B sandbox','काल्पनिक सेवा परीक्षण')],['audit',tr('P0 acceptance','P0 स्वीकृति')]].map(([id,label])=><button key={id} className={tab===id?btn:secondary} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</div>
