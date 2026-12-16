@@ -56,6 +56,23 @@ describe('provider signup command', () => {
     expect(providerSignupCommand({ ...input, providerType: 'DIAGNOSTIC_LAB' }).providerType).toBe('DIAGNOSTIC_LAB');
   });
 
+  it('uses the canonical pharmacy provisioning payload across entry channels', () => {
+    for (const channel of PROVIDER_ENTRY_CHANNELS) {
+      expect(providerSignupCommand({ ...input, providerType: 'PHARMACY', channel })).toEqual({
+        displayName: 'SYNTHETIC Provider',
+        organisationName: 'SYNTHETIC Organisation',
+        clinicName: 'SYNTHETIC Clinic',
+        providerType: 'PHARMACY',
+        channel,
+      });
+    }
+  });
+
+  it('rejects inherited registry keys before any provisioning', () => {
+    for (const providerType of ['constructor', '__proto__', 'toString', 'hasOwnProperty'])
+      expect(() => providerSignupCommand({ ...input, providerType })).toThrow(/Unsupported provider type/);
+  });
+
   it('rejects a provider type outside the shared registry', () => {
     expect(() => providerSignupCommand({ ...input, providerType: 'UNKNOWN' })).toThrow(/Unsupported provider type/);
   });
