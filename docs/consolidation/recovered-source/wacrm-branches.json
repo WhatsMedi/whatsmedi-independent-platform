@@ -1,0 +1,233 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "branches": [
+    {
+      "branch": "ci/baseline-v1-pr-checks",
+      "head": "6b3139a98badb94170e335082df9aa170593dce4",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "head": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "codex/e2ebbc-009-build-recovery",
+      "head": "6801968534f1393f2c8b131a5e639ae96d2ea8bc",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "codex/healthcare-ai-home-experience-31oct",
+      "head": "e3ba2234326c2252e038b90b310c9bbedfa32a17",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "codex/report-to-care-pilot-20261105",
+      "head": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "codex/whatsmedi-chat-first-shell-31oct",
+      "head": "0f3b03be02a360a6eea6fc023d56dc2ff94fa817",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "codex/whatsmedi-conversation-demo-30oct",
+      "head": "45626a91e2cec740d56358e7f4e3584760101a9e",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "consolidation/baseline-v1",
+      "head": "dbf89d8b36b918c0375afa25b6e8471926ee35b2",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "head": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "feature/healthmap-whatsapp-derived-events-20261027",
+      "head": "53ea5ce554753142c1fe5940e56a648c72a999b4",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "feature/pharmacy-intake-contract-20261009",
+      "head": "681d2191969152585fa5a5375a6bc88c5edffe8c",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/frozen-master-pharmacy-cors-20261010",
+      "head": "66918f53340fbc4c6899e40edf54497bef6e666e",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/locale-contact-import-parity-20261010",
+      "head": "3f9c391794e3c81a236b15b1bf1868dc2aa07419",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/mfa-pending-enrollment-recovery",
+      "head": "12bf6c774cbbc5dcef84c82938ceb8ece3ef49d0",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/pharmacy-bridge-fail-closed-20261011",
+      "head": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/railway-production-credential-recovery",
+      "head": "acb1ae0b9664b13fd8ee84cd8711871e5973cbd5",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/wacrm-registration-subscription-truth-20261023",
+      "head": "6329e93ed16bc5fa6bb02eb2e94488c089963d7d",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/webhook-401-safe-diagnostics-20261023",
+      "head": "2307977b93774eb6b4c81a5861efcfbefb76a1f3",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/whatsapp-credential-recovery-ui",
+      "head": "57df12c050cea0e256d162cf8da2485bb28db0c3",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "fix/whatsapp-inbox-status-20261023",
+      "head": "b01b11802b727fb0665654c9e7c1a861cecf522d",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "governance/universal-eight-gates-20261011",
+      "head": "2b898d0ce604e4f99b844c149a38ea40f004609a",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "integration/final-canonical-20261105",
+      "head": "404bd6da5dfe38f30cd936a645d0890745650116",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "integration/final-canonical-v2-20261105",
+      "head": "a8c3235f16dc07a74982a911eaf6c18bc0786cf7",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "integration/openai-safety-parity",
+      "head": "db9da90a72ee983a2959f5c2fd8d3556cbb06588",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "integration/pharmacy-end-to-end-20261013",
+      "head": "5cae4d099bccb7bb16648241c6696c34653d6eba",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "integration/providerverse-all-categories-20261022",
+      "head": "dd416ee80f91a88aa1e3c1f5f1072e4f7d3a9a34",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "integration/universal-platform-20261011",
+      "head": "5cae4d099bccb7bb16648241c6696c34653d6eba",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "integration/whatsmedi-transaction-bridge",
+      "head": "6471001870d2275b6077b7e90a59b7d3712d42ce",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "main",
+      "head": "404bd6da5dfe38f30cd936a645d0890745650116",
+      "protected": false,
+      "disposition": "MAIN_SNAPSHOT_RECONCILED"
+    },
+    {
+      "branch": "medcaregpt-platform-20260922",
+      "head": "777af6ca9db11910f2dd1bce5c5e8d6968aee6bc",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "head": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "remediation/track-ab-p0-20261018",
+      "head": "6f062a8e0cda24ba1dc21c3c582b8c34c3849946",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "review/base-universal-20261016",
+      "head": "925f24d329d29d5ae3da8c2c107001d4c6e05fbb",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "review/master-website-source-20261016",
+      "head": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "review/universal-consolidation-20261016",
+      "head": "a4415b2d7119570cabd5281ad6501fb817d3d788",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "head": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "test/whatsmedi-isolated-webhook-contract-20261023",
+      "head": "cfe4f9773e023fe7154c908c09ce35761db602a4",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    },
+    {
+      "branch": "whatsmedi-dev",
+      "head": "87c7e3ea6e0680b316d75f180f0a570a93e49052",
+      "protected": false,
+      "disposition": "HISTORICAL_BRANCH_REVIEW_PENDING"
+    }
+  ]
+}

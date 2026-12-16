@@ -1,7 +1,7 @@
 # WhatsMedi — Single canonical engineering repository
 
 **Authoritative working branch:** consolidation/canonical-integration-20261215.
-**Scope:** founder/assistant code from 16 September 2026 onward. Parag/7pixs code, repositories, production server and vendor deployment excluded. WhatsMediHQ/wacrm is explicitly separate and excluded from consolidation. Ambiguous ownership stays quarantined. This policy supersedes older documents describing separate control repositories. Source snapshots remain historical evidence, not parallel active implementations.
+**Scope:** founder/assistant code from 16 September 2026 onward. Parag/7pixs code, repositories, production server and vendor deployment excluded. WhatsMediHQ/wacrm is included by the latest owner instruction; only the four Parag/7pixs repositories are excluded. Ambiguous ownership stays quarantined. This policy supersedes older documents describing separate control repositories. Source snapshots remain historical evidence, not parallel active implementations.
 
 ## One engineering entry point
 
@@ -65,7 +65,7 @@ Verified using the WhatsMedi GitHub account; baseline canonical commit [d1a52d2]
 | WhatsMedi/WhatsMediGPT-API-7pixs | EXCLUDED — untouched |
 | WhatsMedi/WhatsMediGPT-AI-API-7pixs | EXCLUDED — untouched |
 | WhatsMedi/WhatsMediGPT-APP-7pixs | EXCLUDED — untouched |
-| WhatsMediHQ/wacrm | EXCLUDED — independent repository; untouched |
+| WhatsMediHQ/wacrm | Included — source recovery and retirement candidate |
 
 ### Branch reconciliation (19 visible)
 
@@ -106,8 +106,14 @@ Existing feature drafts #8 (108 request templates/languages), #10 (Quick Start),
 4. Change default branch only after confirming deployment implications and review; retire old feature branches and archive historical in-house repositories only after references and retention are verified.
 5. GitHub connector currently exposes no repository archive/delete, branch delete or default-branch settings action. These changes require authorized GitHub settings access; no destructive cleanup or live deployment was performed by this inventory.
 
-## Binding three-to-one scope — 16 December 2026
+## Historical three-to-one scope — superseded by four-to-one instruction below
 
 Only WhatsMedi/whatsmedi, WhatsMedi/whatsmedi-platform and WhatsMedi/whatsmedi-independent-platform are in scope. The last is the sole target. All four 7pixs repositories and WhatsMediHQ/wacrm must remain separate and unchanged. Target: one active in-house repository plus five excluded repositories; two historical originals may be retired only after preservation and dependency checks. No source from WACRM's separate repository was accessed or imported by this operation.
 
 The four outstanding legacy control branch paths have now been copied as inert objects and independently verified against their original Git blob hashes (4/4): [manifest](recovered-source/legacy-control-01.json). This closes the identified 18-path legacy control branch delta preservation (14 previously imported + 4 now). The original workflow and registry checker are historical, not active, because they encode outdated control repository assumptions. The directory helper is a candidate for semantic comparison; connectivity document is dated evidence, not live status. CI verifier extended to cover all four objects. October platform's four held paths, full historical commit preservation, semantic integration and release/retirement gates remain open. No source repository or branch has been deleted, archived or promoted. The existing canonical draft PR #21 remains the single review.
+
+## Binding four-to-one scope — 16 December 2026
+
+Latest owner instruction supersedes the earlier WACRM exclusion. Consolidate WhatsMedi/whatsmedi, WhatsMedi/whatsmedi-platform, WhatsMedi/whatsmedi-independent-platform and WhatsMediHQ/wacrm into the existing canonical repository. Only the four named Parag/7pixs repositories remain separate. Target visible repository count: five, subject to verified retirement. WACRM is included for source and history, not live CRM data, credentials, webhooks, DNS or deployment mutation. Preserve upstream MIT attribution and existing platform improvements; do not overwrite active healthcare/security routes with older versions.
+
+WACRM main pinned commit 404bd6da5dfe38f30cd936a645d0890745650116: 511 blobs; 420 already byte-identical at the same canonical paths, 89 differing versions copied as inert content-addressed archive objects and verified by original Git hash, two environment example files held for sensitive configuration review. No duplicate active app created. [Complete path inventory](recovered-source/wacrm-main-inventory.json); nine batch manifests wacrm-main-01 through wacrm-main-09. CI verifier extended to include these 89 objects. 38 branches inventoried with pinned heads in [branch inventory](recovered-source/wacrm-branches.json); non-main branch ancestry, unique history/source and runtime semantic parity remain pending. Current source snapshot recovery is 509/511; this is not complete integration or authorization to retire the source repo. No vendor code, source repository settings or live deployment modified.
