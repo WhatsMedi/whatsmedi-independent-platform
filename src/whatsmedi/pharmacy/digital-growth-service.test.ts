@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
-import { DigitalGrowthService, type DigitalGrowthSettings, type DigitalGrowthStore, type PharmacyGrowthProfile } from './digital-growth-service';
+import { DigitalGrowthService, profileFromActivation, type DigitalGrowthSettings, type DigitalGrowthStore, type PharmacyGrowthProfile } from './digital-growth-service';
 import { createOperationalDatabase } from '@/whatsmedi/operations/testing/database';
 import { authorizeAccountAccess } from '@/whatsmedi/operations/account-authorization';
 import { pharmacyHostPath } from './host-routing';
@@ -63,5 +63,29 @@ describe('Pharmacy B2.1 digital-growth adapter', () => {
     expect(id.url).not.toContain('synthetic-pharmacy');
     expect(() => pharmacyIdentity({ ...id, localityCode: 'GNW', sequence: 2, privatePartnerOrigin: 'http://example.test' })).toThrow(/Trusted private partner origin/);
     expect(isOpenNow('09:00-18:00', new Date('2026-10-16T06:00:00.000Z'))).toBe(true);
+  });
+});
+
+describe('Pharmacy activation projection release evidence', () => {
+  const status = {
+    provider_id: 'synthetic-provider', provider_type: 'PHARMACY',
+    private_presence_path: '/provider/synthetic',
+    verification_status: 'verified', lifecycle_state: 'pending_review',
+    public_listing_enabled: false, regulated_services_enabled: false,
+  };
+  it('preserves explicit boolean release flags', () => {
+    expect(profileFromActivation(status)).toMatchObject({
+      publicListingEnabled: false, regulatedServicesEnabled: false,
+    });
+    expect(profileFromActivation({ ...status, public_listing_enabled: true, regulated_services_enabled: true }))
+      .toMatchObject({ publicListingEnabled: true, regulatedServicesEnabled: true });
+  });
+  it('rejects absent, null, string and numeric release evidence', () => {
+    for (const key of ['public_listing_enabled', 'regulated_services_enabled']) {
+      for (const value of [undefined, null, 'false', 'true', 0, 1]) {
+        expect(() => profileFromActivation({ ...status, [key]: value }))
+          .toThrow(/Explicit pharmacy release gate evidence required/);
+      }
+    }
   });
 });
