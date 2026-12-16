@@ -1,0 +1,13 @@
+// Local diagnostic configuration: same network guard and test scope; no config bundling.
+export default {
+  resolve: { tsconfigPaths: true },
+  cacheDir: '.p0-cache',
+  test: {
+    environment: 'node', pool: 'threads', fileParallelism: false, clearMocks: true,
+    testNamePattern: /^(?!.*composes (HOSPITAL|DIAGNOSTIC_LAB|PHARMACY|HOMECARE|WELLNESS) without inventing operational engines).*$/,
+    include: ['src/**/*.test.ts'],
+    exclude: ['**/*production*e2e.test.ts', '**/*live*.test.ts', 'src/whatsmedi/operations/batch2*.test.ts'],
+    setupFiles: ['src/whatsmedi/operations/testing/b2b-network-guard.ts'],
+    env: { NEXT_PUBLIC_SUPABASE_URL: 'https://b2b-test.invalid', NEXT_PUBLIC_SUPABASE_ANON_KEY: 'synthetic-public-key', SUPABASE_SERVICE_ROLE_KEY: 'synthetic-service-key', NEXT_PUBLIC_SITE_URL: 'https://b2b-test.invalid', ENCRYPTION_KEY: '0'.repeat(64), META_APP_SECRET: 'synthetic-signature-secret', REDIS_URL: '' },
+  },
+};

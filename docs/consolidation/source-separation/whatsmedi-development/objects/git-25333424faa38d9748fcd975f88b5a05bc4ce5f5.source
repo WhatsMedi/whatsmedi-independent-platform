@@ -1,0 +1,17 @@
+import { createRpcClient } from '../../src/whatsmedi/provider-whatsapp/worker.mjs';
+const url=process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+const serviceKey=process.env.SUPABASE_SERVICE_ROLE_KEY;
+if(!url || !serviceKey){
+  console.log(JSON.stringify({status:'BLOCKED',missing:[!url&&'SUPABASE_URL',!serviceKey&&'SUPABASE_SERVICE_ROLE_KEY'].filter(Boolean)}));
+  process.exitCode=2;
+}else{
+  try{
+    const rpc=createRpcClient({url,serviceKey});
+    const {data,error}=await rpc('whatsmedi_release_gate_snapshot',{p_environment:'preview'});
+    if(error)throw Error('Runtime unavailable');
+    console.log(JSON.stringify({launchReady:data.launchReady,gateSetComplete:data.gateSetComplete,
+      firstBlockingGate:data.firstBlockingGate?.gateCode,
+      gates:data.gates.map(g=>({gate:g.gateCode,status:g.status}))},null,2));
+    process.exitCode=data.launchReady?0:2;
+  }catch{console.log(JSON.stringify({status:'BLOCKED',reason:'AUTHENTICATED_RUNTIME_UNAVAILABLE'}));process.exitCode=2;}
+}

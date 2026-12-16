@@ -1,0 +1,99 @@
+import { createHash } from 'node:crypto';
+
+const audiences = new Set([
+  'individuals_and_families',
+  'healthcare_providers',
+  'organisations_and_institutions',
+  'ecosystem_and_technology_partners',
+]);
+const forbidden = new Set(['medicalRecord', 'symptoms', 'diagnosis', 'prescription', 'payment', 'governmentId', 'providerCredentialDocument']);
+const identifier = (value) => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(value);
+const digest = (value) => createHash('sha256').update(value).digest('hex').slice(0, 32);
+const text = (value, max = 160) => typeof value === 'string' && value.trim().length > 0 && value.trim().length <= max ? value.trim() : null;
+const email = (value) => { const normal = text(value, 254)?.toLowerCase(); return normal && /^[^\s@]+@[^\s@]+\.test$/.test(normal) ? normal : null; };
+
+export const earlyAccessSchemas = Object.freeze({
+  individuals_and_families: Object.freeze({ required: ['email', 'privacyAcknowledged'], optional: ['name', 'city', 'interests', 'marketingConsent'] }),
+  healthcare_providers: Object.freeze({ required: ['practitionerOrOrganizationName', 'providerCategory', 'contactEmail', 'city', 'privacyAcknowledged'], optional: ['contactPhone', 'specialty', 'marketingConsent'] }),
+  organisations_and_institutions: Object.freeze({ required: ['organizationName', 'organizationType', 'contactEmail', 'city', 'privacyAcknowledged'], optional: ['contactPerson', 'interest', 'marketingConsent'] }),
+  ecosystem_and_technology_partners: Object.freeze({ required: ['partnerName', 'partnerType', 'email', 'interest', 'privacyAcknowledged'], optional: ['businessContactNumber', 'city', 'marketingConsent'] }),
+});
+
+function normalizedAudienceInput(input) {
+  const schema = earlyAccessSchemas[input?.audienceCategory];
+  if (!schema) throw new Error('AUDIENCE_DENIED');
+  if (Object.keys(input).some((key) => forbidden.has(key))) throw new Error('SENSITIVE_FIELD_DENIED');
+  const allowed = new Set(['audienceCategory', 'synthetic', 'consent', 'privacyNoticeVersion', 'idempotencyKey', ...schema.required, ...schema.optional]);
+  if (Object.keys(input).some((key) => !allowed.has(key))) throw new Error('UNSUPPORTED_FIELD');
+  const emailField = schema.required.includes('contactEmail') ? 'contactEmail' : 'email';
+  const result = { audienceCategory: input.audienceCategory, email: email(input[emailField]), privacyAcknowledged: input.privacyAcknowledged === true, marketingConsent: input.marketingConsent === true };
+  if (!result.email || !result.privacyAcknowledged) throw new Error('CONSENT_DENIED');
+  for (const field of [...schema.required, ...schema.optional]) {
+    if (['email', 'contactEmail', 'privacyAcknowledged', 'marketingConsent'].includes(field)) continue;
+    const value = input[field];
+    if (schema.required.includes(field) && !text(value)) throw new Error('FIELD_DENIED');
+    if (value !== undefined && value !== null && !text(value)) throw new Error('FIELD_DENIED');
+    if (value !== undefined && value !== null) result[field] = text(value);
+  }
+  return Object.freeze(result);
+}
+
+/**
+ * Server-only, test-only adapter. It deliberately defaults to disabled and
+ * persists only pseudonymous CRM handoff metadata through the injected,
+ * existing CRM outbox. It is not a public route and it never sends data.
+ */
+export class SyntheticEarlyAccessIntakeAdapter {
+  constructor({ enabled = false, syntheticOnly = true, tenantId, actorId, now, outbox, authorizer }) {
+    this.enabled = enabled;
+    this.syntheticOnly = syntheticOnly;
+    this.tenantId = tenantId;
+    this.actorId = actorId;
+    this.now = now;
+    this.outbox = outbox;
+    this.authorizer = authorizer;
+  }
+
+  async register(input) {
+    if (!this.enabled || !this.syntheticOnly) throw new Error('INTAKE_DISABLED');
+    if (!identifier(this.tenantId) || !identifier(this.actorId)) throw new Error('SERVER_AUTHORITY_INVALID');
+    if (!input || typeof input !== 'object' || !audiences.has(input.audienceCategory)) throw new Error('AUDIENCE_DENIED');
+    if (input.synthetic !== true) throw new Error('SYNTHETIC_ONLY');
+    if (!input.consent || input.consent.granted !== true || typeof input.consent.version !== 'string' || !input.consent.version || typeof input.privacyNoticeVersion !== 'string' || !input.privacyNoticeVersion) throw new Error('CONSENT_DENIED');
+    if (typeof input.idempotencyKey !== 'string' || !identifier(input.idempotencyKey)) throw new Error('IDEMPOTENCY_DENIED');
+    const audience = normalizedAudienceInput(input);
+
+    // The server derives this solely from the idempotency key so a retry uses
+    // the same durable command; an altered payload then conflicts in the
+    // existing outbox rather than creating a second reservation or handoff.
+    const receipt = `receipt-${digest(input.idempotencyKey)}`;
+    if (!identifier(receipt)) throw new Error('SERVER_RECEIPT_INVALID');
+    const fingerprint = digest(JSON.stringify([audience, input.consent.version, input.privacyNoticeVersion]));
+    const command = Object.freeze({
+      version: 'v1', id: `ea:${receipt}`, tenantId: this.tenantId, actorId: this.actorId,
+      consentRef: `ea-consent:${digest(input.consent.version + input.privacyNoticeVersion + audience.email)}`,
+      proposalId: `ea-audience:${audience.audienceCategory}`,
+      transactionId: `ea-registration:${receipt}`,
+      correlationId: `ea-correlation:${receipt}`,
+      sourceEventFingerprint: `ea-source:${fingerprint}`,
+      eventVersion: 1, idempotencyKey: input.idempotencyKey, eventType: 'create', occurredAt: this.now(),
+      payloadSchemaVersion: 'v1', payload: Object.freeze({ status: 'synthetic_early_access_received', version: 1 }),
+      provenance: Object.freeze({ source: 'synthetic_early_access_adapter', eventId: `ea-event:${receipt}` }),
+    });
+    const row = await this.outbox.enqueue(command, this.authorizer);
+    return Object.freeze({ receiptId: row.command.id, correlationId: row.command.correlationId, state: row.state, audienceCategory: audience.audienceCategory });
+  }
+}
+
+/** Test-only server handler; a future route must obtain origin/IP server-side. */
+export function createSyntheticPreviewIntakeHandler({ adapter, csrfToken, allowedOrigin, now = () => Date.now(), limit = 5, windowMs = 60_000 }) {
+  const buckets = new Map();
+  return async ({ method, origin, csrf, trustedIp, body }) => {
+    if (method !== 'POST' || origin !== allowedOrigin || csrf !== csrfToken || !identifier(trustedIp)) return Object.freeze({ status: 403, code: 'PREVIEW_REQUEST_DENIED' });
+    const prior = buckets.get(trustedIp); const current = !prior || prior.expiresAt <= now() ? { count: 0, expiresAt: now() + windowMs } : prior;
+    current.count += 1; buckets.set(trustedIp, current);
+    if (current.count > limit) return Object.freeze({ status: 429, code: 'RATE_LIMITED' });
+    try { const registration = await adapter.register(body); return Object.freeze({ status: 202, code: 'SYNTHETIC_ACCEPTED', registration }); }
+    catch (error) { return Object.freeze({ status: 400, code: error instanceof Error ? error.message : 'INTAKE_DENIED' }); }
+  };
+}

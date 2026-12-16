@@ -1,0 +1,34 @@
+/* One public website header; independent of live messaging and provider activation. */
+(function () {
+  'use strict';
+  function render() {
+    if (document.getElementById('wm-public-header')) return;
+    var groups = [
+      ['WhatsMedi AI', [['Private product workspace','/workspace'],['How it works','/how-it-works'],['Safety boundary','/safety']]],
+      ['Products', [['WhatsMedi Health','/health'],['Clinical Copilot','/clinical-copilot'],['WhatsMedi One','/whatsmedi-one'],['Healthcare AI Platform','/healthcare-ai-platform']]],
+      ['Healthcare Ecosystem', [['For seekers and families','/for-you'],['For providers','/providers'],['MediMitra','/medimitra'],['Developers','/developers'],['All solutions','/solutions']]],
+      ['Trust & Privacy', [['Safety','/safety'],['Privacy','/privacy'],['Compliance','/compliance'],['Help centre','/faq']]],
+      ['Early Access', [['Four audience categories','/early-access'],['Individuals and families','/early-access#individuals'],['Healthcare providers','/early-access#providers'],['Organisations and partners','/early-access#organisations']]],
+    ];
+    var header = document.createElement('header');
+    header.id = 'wm-public-header'; header.className = 'wm-public-header';
+    header.innerHTML = '<a class="wm-public-brand" href="/" aria-label="WhatsMedi home"><img src="/brand/whatsmedi-header-light-800x200.png" width="210" height="53" alt="WhatsMedi — Healthcare on WhatsApp."></a><nav class="wm-public-navigation" aria-label="Primary navigation">'+groups.map(function(g){return '<details><summary>'+g[0]+'</summary><div class="wm-public-menu">'+g[1].map(function(a){return '<a href="'+a[1]+'">'+a[0]+'</a>';}).join('')+'</div></details>';}).join('')+'</nav><a class="wm-public-contact" href="/contact">Contact WhatsMedi</a>';
+    var existing = document.querySelector('body > header');
+    if (existing) existing.replaceWith(header); else document.body.prepend(header);
+    document.querySelectorAll('body > .topline, body > .top, body > .wm-public-supportbar').forEach(function(n){n.hidden=true;});
+    var path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
+    header.querySelectorAll('a[href]').forEach(function(a){if(a.getAttribute('href')===path)a.setAttribute('aria-current','page');});
+    header.addEventListener('toggle',function(event){if(event.target.open)header.querySelectorAll('details[open]').forEach(function(d){if(d!==event.target)d.open=false;});},true);
+    document.addEventListener('click',function(event){if(!header.contains(event.target))header.querySelectorAll('details[open]').forEach(function(d){d.open=false;});});
+    header.addEventListener('keydown',function(event){if(event.key==='Escape'){header.querySelectorAll('details[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus();});}});
+    if(!window.__wmFooterV2&&!document.querySelector('script[src="/site-shell.js"]')){var script=document.createElement('script');script.src='/site-shell.js';document.body.appendChild(script);}
+    var productHero=document.querySelector('.wm-product-hero .shell');
+    if(productHero&&!productHero.querySelector('[data-wm-availability]')){
+      var panel=document.createElement('aside');
+      panel.className='wm-availability-panel';panel.setAttribute('data-wm-availability','');panel.setAttribute('role','note');
+      panel.innerHTML='<span class="wm-availability-mark" aria-hidden="true">i</span><div><strong>Pre-launch availability</strong><p>This page describes a proposed WhatsMedi experience. No account, conversation, file connection, health record, booking, payment or clinical action is available from this page.</p><p><a href="/safety">Review safety</a> · <a href="/privacy">Review privacy</a> · <a href="/workspace">View the disabled product workspace</a></p></div>';
+      productHero.appendChild(panel);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
+})();

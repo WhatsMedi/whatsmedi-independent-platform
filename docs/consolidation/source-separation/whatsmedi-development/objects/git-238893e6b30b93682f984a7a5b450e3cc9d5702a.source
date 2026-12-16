@@ -1,0 +1,126 @@
+import { createHash, randomUUID } from 'node:crypto';
+
+const identifier = (value) => typeof value === 'string' && /^[A-Za-z0-9._:-]{1,160}$/.test(value);
+const digest = (value) => createHash('sha256').update(value).digest('hex').slice(0, 32);
+const fixedSyntheticMessage = 'I need a diagnostic appointment';
+const fixedSyntheticComposerValue = 'Synthetic diagnostic fixture ready.';
+
+/**
+ * Server-only composition adapter for a private, synthetic preview. It owns no
+ * AI, Health OS, provider, CRM, cost, or audit implementation: those trusted
+ * capabilities are injected from whatsmedi-platform at the composition root.
+ * It is deliberately not an HTTP route and defaults to unavailable.
+ */
+export class SyntheticGovernedWorkspacePreviewAdapter {
+  constructor({ enabled = false, syntheticOnly = true, governed, journey, now = () => new Date().toISOString(), newId = randomUUID }) {
+    this.enabled = enabled;
+    this.syntheticOnly = syntheticOnly;
+    this.governed = governed;
+    this.journey = journey;
+    this.now = now;
+    this.newId = newId;
+    this.sessions = new Map();
+  }
+
+  #available() {
+    return this.enabled === true && this.syntheticOnly === true && this.governed && this.journey
+      && typeof this.governed.admitReadOnly === 'function'
+      && typeof this.journey.enquire === 'function'
+      && typeof this.journey.confirm === 'function'
+      && typeof this.journey.accept === 'function'
+      && typeof this.journey.complete === 'function'
+      && typeof this.journey.status === 'function';
+  }
+
+  #session(token) {
+    if (!this.#available() || !identifier(token)) return null;
+    const session = this.sessions.get(token);
+    return session?.expiresAt > this.now() ? session : null;
+  }
+
+  /** The server issues an opaque synthetic-only session; the browser never selects tenant, actor, role or provider. */
+  beginSyntheticSeekerSession() {
+    if (!this.#available()) return Object.freeze({ status: 503, code: 'SYNTHETIC_PREVIEW_DISABLED' });
+    const sessionToken = `preview-${this.newId()}`;
+    if (!identifier(sessionToken)) return Object.freeze({ status: 503, code: 'SYNTHETIC_PREVIEW_UNAVAILABLE' });
+    const session = Object.freeze({
+      token: sessionToken,
+      tenantId: this.journey.tenantId,
+      actorId: this.journey.actorId,
+      role: 'seeker',
+      expiresAt: this.journey.sessionExpiresAt,
+      history: [],
+      proposalId: null,
+      requestId: null,
+      fingerprint: null,
+      correlationId: null,
+    });
+    if (!identifier(session.tenantId) || !identifier(session.actorId) || session.expiresAt <= this.now()) return Object.freeze({ status: 503, code: 'SYNTHETIC_PREVIEW_UNAVAILABLE' });
+    this.sessions.set(sessionToken, session);
+    return Object.freeze({ status: 201, code: 'SYNTHETIC_SESSION_STARTED', sessionToken, session: Object.freeze({ role: 'seeker', history: [] }) });
+  }
+
+  #result(session, stage, extra = {}) {
+    const history = Object.freeze([...session.history, Object.freeze({ stage, at: this.now() })]);
+    const next = Object.freeze({ ...session, history, ...extra });
+    this.sessions.set(session.token, next);
+    return next;
+  }
+
+  /** Only a fixed, harmless synthetic diagnostic command is accepted. No prompt,
+   * medical record or authority comes from the browser. The optional message
+   * exists solely so the private UI can demonstrate a real composer handler. */
+  async startConversation(input) {
+    if (!input || typeof input !== 'object' || !['command,idempotencyKey,sessionToken', 'command,idempotencyKey,message,sessionToken'].includes(Object.keys(input).sort().join(','))) return Object.freeze({ status: 400, code: 'WORKSPACE_COMMAND_DENIED' });
+    const { sessionToken, command, idempotencyKey, message } = input;
+    const session = this.#session(sessionToken);
+    if (!session) return Object.freeze({ status: 401, code: 'WORKSPACE_UNAUTHORIZED' });
+    if (command !== 'synthetic_diagnostic_request' || !identifier(idempotencyKey)) return Object.freeze({ status: 400, code: 'WORKSPACE_COMMAND_DENIED' });
+    if (message !== undefined && message !== fixedSyntheticComposerValue) return Object.freeze({ status: 400, code: 'WORKSPACE_COMMAND_DENIED' });
+    const fingerprint = digest(JSON.stringify([command, idempotencyKey]));
+    if (session.fingerprint && session.fingerprint !== fingerprint) return Object.freeze({ status: 409, code: 'WORKSPACE_REPLAY_CONFLICT' });
+    if (session.proposalId) return Object.freeze({ status: 200, code: 'WORKSPACE_REPLAYED', conversation: this.#view(session) });
+    let admission;
+    try { admission = await this.governed.admitReadOnly({ session, idempotencyKey, correlationId: `workspace:${digest(session.token + idempotencyKey)}` }); }
+    catch { return Object.freeze({ status: 503, code: 'WORKSPACE_GOVERNANCE_UNAVAILABLE' }); }
+    if (!admission || admission.state !== 'completed_read_only' || !identifier(admission.admissionId) || !identifier(admission.correlationId)) return Object.freeze({ status: 403, code: 'WORKSPACE_GOVERNANCE_DENIED' });
+    let proposal;
+    try { proposal = await this.journey.enquire(fixedSyntheticMessage, `workspace-message-${digest(idempotencyKey)}`); }
+    catch { return Object.freeze({ status: 503, code: 'WORKSPACE_JOURNEY_UNAVAILABLE' }); }
+    if (!proposal || proposal.kind !== 'proposal' || !identifier(proposal.proposalId)) return Object.freeze({ status: 403, code: 'WORKSPACE_INTENT_DENIED' });
+    const next = this.#result(session, 'structured_intent_validated', { fingerprint, proposalId: proposal.proposalId, correlationId: admission.correlationId });
+    return Object.freeze({ status: 202, code: 'WORKSPACE_PROPOSAL_READY', conversation: this.#view(next), response: Object.freeze({ kind: 'proposal', text: proposal.text }) });
+  }
+
+  /** Confirmation is still synthetic: Health OS provider transitions are invoked only through the injected trusted fixture. */
+  async confirmSyntheticProviderWorkflow(input) {
+    if (!input || typeof input !== 'object' || Object.keys(input).sort().join(',') !== 'idempotencyKey,sessionToken') return Object.freeze({ status: 400, code: 'WORKSPACE_CONFIRMATION_DENIED' });
+    const { sessionToken, idempotencyKey } = input;
+    const session = this.#session(sessionToken);
+    if (!session) return Object.freeze({ status: 401, code: 'WORKSPACE_UNAUTHORIZED' });
+    if (!identifier(idempotencyKey) || !session.proposalId || !session.correlationId) return Object.freeze({ status: 400, code: 'WORKSPACE_CONFIRMATION_DENIED' });
+    if (session.requestId) return Object.freeze({ status: 200, code: 'WORKSPACE_REPLAYED', conversation: this.#view(session) });
+    try {
+      const created = await this.journey.confirm(session.proposalId);
+      if (!created || created.kind !== 'created' || !identifier(created.requestId)) return Object.freeze({ status: 403, code: 'WORKSPACE_CONFIRMATION_DENIED' });
+      const accepted = await this.journey.accept(created.requestId, 1);
+      if (!accepted?.ok) return Object.freeze({ status: 503, code: 'WORKSPACE_PROVIDER_UNAVAILABLE' });
+      const completed = await this.journey.complete(created.requestId, 2);
+      if (!completed?.ok) return Object.freeze({ status: 503, code: 'WORKSPACE_OUTCOME_UNAVAILABLE' });
+      const outcome = await this.journey.status(created.requestId);
+      if (!outcome || outcome.kind !== 'status') return Object.freeze({ status: 503, code: 'WORKSPACE_OUTCOME_UNAVAILABLE' });
+      const next = this.#result(session, 'synthetic_provider_outcome_verified', { requestId: created.requestId });
+      return Object.freeze({ status: 200, code: 'WORKSPACE_SYNTHETIC_COMPLETED', conversation: this.#view(next), outcome: Object.freeze({ state: 'synthetic_completed', text: outcome.text, provenance: 'verified_synthetic' }) });
+    } catch { return Object.freeze({ status: 503, code: 'WORKSPACE_JOURNEY_UNAVAILABLE' }); }
+  }
+
+  #view(session) {
+    return Object.freeze({
+      role: session.role,
+      history: Object.freeze([...session.history]),
+      proposalReady: Boolean(session.proposalId),
+      requestReady: Boolean(session.requestId),
+      correlationId: session.correlationId,
+    });
+  }
+}

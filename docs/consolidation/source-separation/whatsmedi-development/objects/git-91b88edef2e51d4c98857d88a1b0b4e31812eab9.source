@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const source = new URL('../src/', import.meta.url);
+const read = (name) => readFileSync(new URL(name, source), 'utf8');
+const system = read('design-system.css');
+const shell = read('ecosystem-shell.js');
+const home = read('index.html');
+const workspace = read('workspace.html');
+
+for (const token of ['--wm-ink:', '--wm-brand:', '--wm-line:', '--wm-radius:', '--wm-space-']) assert.ok(system.includes(token), token);
+assert.match(system, /:focus-visible/);
+assert.match(system, /prefers-reduced-motion/);
+assert.match(system, /@media\(max-width:760px\)/);
+for (const label of ['WhatsMedi AI', 'Products', 'Healthcare Ecosystem', 'Trust & Privacy', 'Early Access']) assert.ok(shell.includes(label), label);
+assert.match(shell, /Pre-launch availability/);
+assert.match(shell, /No account, conversation, file connection, health record, booking, payment or clinical action/);
+assert.match(home, /design-system\.css/);
+assert.match(workspace, /design-system\.css/);
+assert.doesNotMatch(shell, /OPENAI_API_KEY|fetch\(|localStorage|sessionStorage/);
+console.log('design-system: original tokens, accessible motion/focus controls, truthful availability and unified IA passed.');
