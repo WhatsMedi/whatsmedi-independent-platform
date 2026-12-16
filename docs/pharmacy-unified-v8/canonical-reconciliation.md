@@ -67,3 +67,8 @@ Candidate only; no deployment, migration, or release approval. Original recovery
 - Synchronize the existing static browser copy byte-for-byte with the canonical module and add a parity regression. Browser validation remains advisory; server-side stock projection and owner authorization remain authoritative. No new parser, data store or public service.
 - Retain existing private website preview and synthetic counter-poster. Keep publication evidence, credential review and consent gates closed; do not introduce the unverified alternate pharma.whatsmedi.com public QR destination.
 - Digital-growth business-hour/profile settings are distinct from statutory disclosure fields; reconcile separately before introducing persistence. No hosted schema change.
+
+## V8.8.2 provider authority reconciliation
+- Port the reviewed PR #22 branded-account guard into the current canonical provider activation service, preserving the canonical method bodies, ownership queries, MFA requirements at existing routes, and lifecycle checks. The guard covers eight internal entry boundaries including shared credential-upload context; the regression covers nine exported methods. No client role mapping or new login endpoint.
+- The existing private disclosure, credentials and workspace APIs already authenticate via the canonical session and account authority. Unified workspace selection is still presentation only; do not infer a pharmacist, management or other domain membership from a generic CRM role.
+- Two withheld PR #22 paths reconciled: provider-activation.ts and provider-activation-authority.test.ts. Fresh combined CI required. No migration or environment activation.
