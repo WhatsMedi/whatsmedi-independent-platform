@@ -1,0 +1,30 @@
+{
+  "repository": "WhatsMedi/whatsmedi",
+  "ref": "consolidation/master-source-registry-20261212",
+  "records": [
+    {
+      "path": ".github/workflows/source-registry-check.yml",
+      "blob": "6f0d0a498ef1ba2e141daf4b7dd05f705b734a82",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-6f0d0a498ef1ba2e141daf4b7dd05f705b734a82.source",
+      "status": "RECOVERED"
+    },
+    {
+      "path": "docs/operations/WHATSAPP-CONNECTIVITY-2026-12-12.md",
+      "blob": "2d18a654ab39c0da523d4adac8473c5ee8116677",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-2d18a654ab39c0da523d4adac8473c5ee8116677.source",
+      "status": "RECOVERED"
+    },
+    {
+      "path": "modules/01-pharmacy/reviewed-source/directory.ts",
+      "blob": "11945aaaa1dadedbac608d692b3ba585ddf82492",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-11945aaaa1dadedbac608d692b3ba585ddf82492.source",
+      "status": "RECOVERED"
+    },
+    {
+      "path": "tools/check-registry.mjs",
+      "blob": "071d72261018e8581aeeff80d9e283a074b094b9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-071d72261018e8581aeeff80d9e283a074b094b9.source",
+      "status": "RECOVERED"
+    }
+  ]
+}
