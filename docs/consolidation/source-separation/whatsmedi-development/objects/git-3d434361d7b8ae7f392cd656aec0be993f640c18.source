@@ -1,0 +1,74 @@
+# WM-GEO-005 — HealthMap Maximum Outcome Expansion
+Status: PROPOSED SCOPE, NOT IMPLEMENTED. Authorised WhatsApp and Health OS events only.
+Applies across seeker journeys, twelve provider ecosystems, all service types and India geography. Reuse the existing WACRM, MedCareGPT, Health OS, WhatsMedi One, Value Ledger and WM-GEO-003 privacy foundation.
+
+## Locked rule
+Never ask seekers or providers to populate HealthMap. Derive governed records from ordinary WhatsApp journeys and verified provider workflows. Distinguish statements, AI classifications, qualified confirmations, service events and measured outcomes.
+
+## Capability catalogue and outcomes
+1. Seeker intelligence: unique consented participants and care demand; outcome: need-to-care conversion.
+2. Disease intelligence: mentions, self-reports and verified conditions; outcome: safe care navigation.
+3. Provider supply: verified credentials, specialties, serviceability, capacity; outcome: accessible options.
+4. Healthcare deserts: unmet need and provider gaps; outcome: fewer unserved requests.
+5. Journey command centre: SLA, owners, failures, queues; outcome: resolved cases.
+6. Verified fulfilment/outcomes: evidence, follow-up, PROM/PREM where appropriate; outcome: continuity.
+7. Forecasting: transparent, backtested demand/capacity predictions; outcome: improved resource allocation.
+8. Provider matching: eligibility, proximity, suitability and stated patient choice; outcome: confirmed connections.
+9. Family health: separately consented relationships and delegated permissions; outcome: coordinated care.
+10. Prevention: evidence-based screening access and opt-in outreach; outcome: appropriate uptake.
+11. Disease care pathways: specialist-approved follow-up templates; outcome: completed safe pathways.
+12. Emergency capability: verified transport capacity/dispatch status; outcome: confirmed dispatch, not unsupported ETA.
+13. Medicine/lab access: pharmacist and regulated-commerce controls; outcome: verified order fulfilment.
+14. Provider network expansion: ranked gaps and recruitment workflow; outcome: new verified capacity.
+15. Equity: ethically reviewed measurement of access disparities; outcome: reduced service inequalities.
+16. Quality/safety: human review, adverse incidents, escalation; outcome: safer actions.
+17. Public health signals: expert-review-only patterns; never infer outbreaks from chats alone.
+18. SaaS/value: prepaid metering, wallet, cost-to-serve, value ledger; outcome: positive unit economics.
+19. AI observability: routing accuracy, provenance, handoffs, failure, cost; outcome: safe task success.
+20. Public planning/research: aggregates only, approved purposes, no sale of health data.
+
+## Closed-loop requirements
+Every action task has: source_event_id, tenant_id, purpose, consent/authority reference,
+geo_code, capability, owner, action policy, due_at, status, evidence reference, outcome state,
+updated_at and immutable audit trail. HealthMap projections must be rebuildable and correctable.
+No AI-authorised diagnosis, prescription, emergency triage decision or unapproved patient outreach.
+
+## Priority delivery slices
+P0: Proven signed inbound WhatsApp seeker/provider events; source verified; tenant bound; durable idempotent event ingestion and retraction.
+P1: Disease/service taxonomy with source evidence; geo registry; policy/consent; secure projection and reliable freshness.
+P2: Gap-to-action engine with human approval, owner, provider matching and verified closure.
+P3: Follow-up and validated service outcome ledger; WhatsApp replies and provider Value Ledger.
+P4: Disease pathways, preventive prompts only where compliant, provider coverage and all twelve categories.
+P5: Privacy-reviewed public India map, forecasting with backtesting, equity and research review.
+
+## Suggested API boundaries
+POST /internal/healthmap/events (trusted service token only; never open to WhatsApp directly)
+GET /internal/healthmap/actions (authenticated role+tenant scope)
+POST /internal/healthmap/actions/:id/approve (authorised approval)
+GET /internal/healthmap/health (source health, last-good, lag, reconciliation)
+GET /api/public/v1/healthmap/snapshots (only pre-approved coarse geography, protected aggregates)
+Never expose raw events, patient contacts, precise home locations, free-form filters, or subject IDs.
+
+## Acceptance gates
+A1: Signed inbound verified; payload-supplied tenant/roles rejected.
+A2: Explicit purpose and patient consent respected; denied/revoked data excluded and retracted.
+A3: Dedup and out-of-order event replays preserve counts.
+A4: Self-report and suspicion never become confirmed disease without qualified evidence.
+A5: Tenant isolation and provider identity verification pass adversarial tests.
+A6: No public identification by small cells, longitudinal filter differencing, or map precision.
+A7: Gap-action tasks cannot message patients or execute bookings without permissions.
+A8: Provider acceptance + seeker confirmation + evidence determine operational closure.
+A9: False successes, source outages and stale data trigger alerts; never report as live.
+A10: Forecasts backtested against simple baselines; no predictions presented as fact.
+A11: Every urgent/clinical red flag follows approved escalation; no autonomous treatment.
+A12: Full verified WhatsApp → CRM/Health OS → action → outcome → dashboard E2E passes.
+A13: No real outbound traffic, commerce or source connection activated by feature flag defaults.
+A14: All 12 provider-specific adapters reuse core contracts with category-specific policy tests.
+A15: Compare event-derived operational denominator vs unique patient denominator; no prevalence claim.
+A16: Full privacy, clinical, legal, security and operational release review required.
+
+## Standards
+FHIR event notifications can be used where appropriate; use minimal notification payloads and authorization enforcement (FHIR Subscriptions). India interoperability must follow the actually applicable ABDM profiles, certification and consent rules. Inspect and reuse existing code before making new adapters.
+
+## Release truth
+This is a backlog/scope addition committed to the feature branch. It does not make any of the proposed capabilities live. Keep external transport and clinical action gates disabled until verified.

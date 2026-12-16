@@ -1,0 +1,51 @@
+# Preview runtime repair — 7 November 2026
+
+## Delivered and verified
+
+- Applied `20261107113657_release_gate_integrity_and_regression_invalidation` to Preview. Gate recording serializes environment writes, checks missing predecessors, rejects null inputs and string G8 attestations, and invalidates downstream passes when an upstream gate regresses. Snapshot requires the complete canonical gate set.
+- Applied `20261107113857_provider_whatsapp_outbox_lease_fencing_and_receipts` to the same existing outbox. Added lease fencing, explicit dispatch boundary, safe pre-dispatch recovery, ambiguous-send quarantine, bounded retries, dead-letter state, genuine-reference checks, and tenant-scoped idempotent delivery receipts. Unleased v1 claim/result RPCs now fail with an explicit upgrade-required error. All consumers must use v2.
+- Deployed `whatsmedi-launch-control` version 2 to Preview with platform JWT verification enabled. GET `/health` returns sanitized live gate states; POST `/provider-command` verifies the user with Auth and derives account/actor from the owned active provider. It invokes the existing provider command RPC, whose supply-owner checks remain in force. POST `/provider-action` also executes the existing canonical request-action RPC after verifying that the request belongs to that same provider/account. Expected version, idempotency key and attributable evidence remain mandatory. No new transaction engine is introduced; existing consent, state and audit checks govern each action. This does not replace the existing pharmacy bridges.
+- Added a reusable dependency-free outbox coordinator. It enforces delivery identity binding before dispatch and never automatically retries an ambiguous send. The existing official transport adapter still must be connected; the coordinator alone does not deliver WhatsApp messages.
+- Added runnable Node tests, a rollback-only Preview SQL suite, a read-only hosted smoke runner and an authenticated runtime-status command.
+
+Actual hosted smoke: health 200; anonymous provider command 401; missing gateway authorization 401; foreign Origin 403. See `hosted-smoke.json`. No authenticated real-provider positive, real model call, external WhatsApp delivery, real transaction, or real pilot was executed.
+
+29 local Node tests passed. The SQL suite passed against the actual Preview database and rolled back every synthetic fixture, gate mutation, receipt, and audit event. A post-test read confirmed zero outbox/receipt rows, unchanged Preview statuses, and local gate rows restored to NOT_STARTED. Separate missing-row destructive-fixture testing was not completed; the completeness implementation and current complete-set read were reviewed. These tests are engineering evidence, not G8 pilot evidence.
+
+## Execute
+
+From the repository root, using Node 24 or later:
+
+```sh
+node --test scripts/execution/provider-outbox.node.mjs scripts/execution/provider-gateway.node.mjs
+node scripts/execution/verify-provider-hosted.mjs
+node scripts/execution/provider-runtime-status.mjs
+```
+
+Hosted verification reads `SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) from the environment. A positive provider read additionally needs an authorized consenting test user's `WHATSMEDI_TEST_PROVIDER_JWT` and `WHATSMEDI_TEST_PROVIDER_ID`. It prints status codes only, never provider snapshot contents or tokens. Missing provider-session verification returns exit 2 rather than claiming a complete pass. The status command requires server-only `SUPABASE_SERVICE_ROLE_KEY` and the Preview `SUPABASE_URL`; it refuses other project origins. Configure credentials through secure environment settings, never command arguments or committed files.
+
+Execute `scripts/execution/provider-runtime.sql` only against an isolated empty Preview outbox, using the normal authorized SQL test connection. Its first guard prevents testing over an existing queue. The suite rolls back. Do not execute it against production.
+
+Hosted base URL:
+`https://kcwfjvyjpypysxqznqnc.supabase.co/functions/v1/whatsmedi-launch-control`
+
+For a provider command, POST JSON `{ "providerId": "<owned-provider-uuid>", "command": "INBOX" }` with the provider's authenticated Bearer session. The only browser origin allowed is the locked canonical deployment. Do not send accountId or actorId; the server rejects extra fields and derives both. Other accepted read commands: HOME, DASHBOARD, QUEUE, PATIENTS, APPOINTMENTS, FOLLOWUPS, SERVICES, ANALYTICS, STAFF.
+
+## Source reconciliation boundary
+
+This patch is based on the accessible `WhatsMediHQ/wacrm` integration branch at `a8c3235f16dc07a74982a911eaf6c18bc0786cf7`. That branch is not byte-identical to the locked CLI-deployed application: its package metadata and health route differ. No application source replacement or Vercel release was performed. Preserve the existing homepage and reconcile this patch into the actual canonical checkout before any application deployment.
+
+Thirteen exact migration-history recoveries are under `supabase/recovered-preview/20261107`, outside automatic migration discovery. Eleven were already applied before this task; two were applied in this task. They are preserved for source reconciliation, not queued for reapplication. Preview historical migration versions differ from the older repository's original versions, and earlier dependencies are not fully reconciled. Do not copy this directory blindly into `supabase/migrations` or repair migration history without content/dependency comparison. This patch is not a clean-database replay certificate.
+
+## Remaining release blockers
+
+1. Reconcile the deployed app's actual canonical checkout with the accessible integration source; restore its server environment and rerun the app's build and authenticated browser tests. Its existing Vercel `/api/health` returned 503 with Meta disabled and database/Redis unavailable during inspection. This separate hosted gateway does not fix that route.
+2. Connect the worker to the existing official WaPilot/Meta sender and verified recipient/consent/session or approved-template policy. Preserve the universal WhatsMedi entry relationship. No new transport endpoint, sender credentials, or opt-in is invented here. Persist genuine transport references and feed only authenticated, account-bound callbacks into delivery_record.
+3. Configure real OpenAI access securely and prove current model/router/safety/authorization/action/fallback behavior. No usable OpenAI key was available in this runtime, and no new key was created.
+4. Complete real provider onboarding, fulfilment, completion, Health OS/CRM follow-up, security negatives and reliability tests, then run a consenting real seeker/provider pilot. No synthetic fixture may close G8.
+
+No gate was promoted to PASS in this task. The first blocker remains G2. Production, the locked homepage and brand assets were not changed. There was no bulk sender activation, scheduled worker or unsolicited communication.
+
+## Provider action API
+
+POST `/provider-action` with the authenticated provider session and JSON fields `providerId`, `requestId`, `action`, `expectedVersion`, `idempotencyKey`, `evidenceReference`, and optional object `payload`. Allowed actions are ACCEPT, REJECT, REQUEST_CLARIFICATION, UPDATE_STATUS and COMPLETE. Clarification payload must contain the question; UPDATE_STATUS follows the existing canonical failed/cancelled rules. The canonical RPC validates consent, ownership, finalized action authority, current state, reservation, version, evidence, and replay. Provider-reported completion remains separate from independently verified fulfilment and G8 acceptance. No real provider action was performed during these tests.
