@@ -60,3 +60,10 @@ Candidate only; no deployment, migration, or release approval. Original recovery
 - Retain canonical versions of divergent shared files until line-level review.
 - Membership schema remains review-only; dashboard and command catalogue are not authorization.
 - Execute fresh isolated tests against this combined tree; prior PR #22 results do not certify it.
+
+## V8.8.1 stock, disclosure, website and QR disposition
+- Retain WPN `wpn_private_disclosure_v1`, versioned draft storage and saved receipt validation. The six-column V8 stock prototype remains withheld; it does not replace the richer catalogue/batch/GTIN model or the permitted stock-only disclosure projection.
+- Harden the existing importer with actual UTF-8 size enforcement and conservative formula/control-character rejection. Potentially legitimate leading signs or format characters require manual review. Existing numeric precision and hospital price semantics remain unchanged pending domain validation.
+- Synchronize the existing static browser copy byte-for-byte with the canonical module and add a parity regression. Browser validation remains advisory; server-side stock projection and owner authorization remain authoritative. No new parser, data store or public service.
+- Retain existing private website preview and synthetic counter-poster. Keep publication evidence, credential review and consent gates closed; do not introduce the unverified alternate pharma.whatsmedi.com public QR destination.
+- Digital-growth business-hour/profile settings are distinct from statutory disclosure fields; reconcile separately before introducing persistence. No hosted schema change.

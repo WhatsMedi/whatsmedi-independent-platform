@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import {parseCSV,importStock,importCatalogueStock,importBatchCatalogueStock} from './stock-import.mjs';
 test('quoted CSV and BOM',()=>assert.deepEqual(parseCSV('\ufeffItem,Qty\r\n"Example, A",2'),[['Item','Qty'],['Example, A','2']]));
 test('retail draft and zero stock',()=>{const r=importStock('Item,Qty\nA,0','RETAIL');assert.equal(r.status,'DRAFT_REVIEW_REQUIRED');assert.equal(r.rows[0].availability,'out of stock');});
@@ -79,4 +80,21 @@ test('batch review rejects invalid and conflicting GTINs without coercing identi
   const r=importBatchCatalogueStock(batchHeader+'\n'+batchRow+',B1,2027-01-01,012345678905\nA,G,M,20 mg,Tablet,10 tablets,2,30,B2,2027-01-01,012345678905','RETAIL','2026-12-16');
   assert.equal(r.status,'REJECTED');
   assert.match(r.errors[0].message,/GTIN maps to conflicting products/);
+});
+
+test('rejects formula-like or hidden-control text without accepting partial stock',()=>{
+  for(const value of ['=1+1','＋1','@SUM(1)','-1','\u202eDemo','\tDemo','\u200b=1']){
+    const r=importStock('Item,Qty\nSafe,1\n"'+value+'",1','RETAIL');
+    assert.equal(r.status,'REJECTED');
+    assert.deepEqual(r.rows,[]);
+    assert.equal(r.publicationAuthorized,false);
+  }
+  assert.equal(importStock('Item,Qty\nVitamin C + Zinc,1','RETAIL').status,'DRAFT_REVIEW_REQUIRED');
+});
+test('enforces the CSV limit in UTF-8 bytes rather than UTF-16 code units',()=>{
+  assert.throws(()=>parseCSV('क'.repeat(3_333_334)),/CSV missing or too large/);
+});
+test('public static stock module is an exact mirror of the canonical validator',()=>{
+  assert.equal(readFileSync(new URL('./stock-import.mjs',import.meta.url),'utf8'),
+    readFileSync(new URL('../../../apps/master-website/src/wpn-stock-import.mjs',import.meta.url),'utf8'));
 });
