@@ -18,7 +18,7 @@ describe('review-only pharmacy growth persistence on disposable PostgreSQL', () 
       // bypass and request role claim; do not grant any browser role access.
       await sql.exec(`alter role service_role bypassrls;
         create or replace function auth.role() returns text language sql stable as
-        $select coalesce(nullif(current_setting('request.jwt.claim.role',true),''),'service_role')$;`);
+        $wm_fixture$select coalesce(nullif(current_setting('request.jwt.claim.role',true),''),'service_role')$wm_fixture$;`);
       await sql.exec(await readFile(join(process.cwd(), 'docs/pharmacy-unified-v8/digital-growth-persistence.review.sql'), 'utf8'));
       await sql.query("insert into auth.users values($1,'919999000001',now()),($2,'919999000002',now())", [userId, other]);
       await sql.query('insert into accounts(id,owner_user_id) values($1,$2)', [accountId, userId]);
