@@ -1,0 +1,182 @@
+import { describe, expect, it } from "vitest";
+import {
+  PRICING_SCHEDULE_VERSION,
+  quoteUniversalProviderFee,
+  type ProviderPricingRequest,
+} from "./universal-provider-pricing";
+
+const make = (
+  overrides: Partial<ProviderPricingRequest> = {},
+): ProviderPricingRequest => ({
+  asOf: "2026-10-28",
+  providerId: "provider-1",
+  providerCategoryCode: "fitness",
+  serviceCode: "yoga-session",
+  jurisdiction: "IN",
+  categoryRisk: "NONCLINICAL",
+  plan: "CORE",
+  eligibleFulfilledMinor: 200_000, // ₹2,000
+  priorMonthEligibleMinor: 0,
+  verifiedFulfilment: true,
+  actualProcessorMinor: 3_000, // ₹30
+  actualAIAndMessagingMinor: 1_200, // ₹12
+  agreement: {
+    providerId: "provider-1",
+    agreementId: "signed-agreement-1",
+    selectedPlan: "CORE",
+    scheduleVersion: PRICING_SCHEDULE_VERSION,
+    digitallyAccepted: true,
+    effectiveFrom: "2026-10-01",
+    expiresOn: "2026-12-31",
+    processorMerchantVerified: true,
+    providerPaysVariableCosts: true,
+  },
+  legalApproval: {
+    reviewId: "legal-approval-example-nonclinical",
+    approved: true,
+    providerCategoryCode: "fitness",
+    serviceCode: "yoga-session",
+    jurisdiction: "IN",
+    risk: "NONCLINICAL",
+    effectiveFrom: "2026-10-01",
+    expiresOn: "2026-12-31",
+  },
+  ...overrides,
+});
+
+describe("WhatsMedi universal provider pricing (draft; no payment execution)", () => {
+  it("calculates 5% platform fee and separate provider-paid charges", () => {
+    const result = quoteUniversalProviderFee(make());
+    expect(result.status).toBe("APPROVED_QUOTE");
+    expect(result.platformFeeMinor).toBe(10_000); // ₹100
+    expect(result.providerTotalDeductionsMinor).toBe(14_200); // ₹142
+    expect(result.indicativeProviderNetMinor).toBe(185_800); // ₹1,858
+    expect(result.effectiveCostBasisPoints).toBe(710); // 7.1%
+  });
+
+  it.each([
+    ["ASSISTED", 14_000],
+    ["MANAGED", 18_000],
+    ["GROWTH", 6_000],
+    ["PRO", 4_000],
+  ] as const)("calculates proposed %s fee", (plan, fee) => {
+    const base = make();
+    const result = quoteUniversalProviderFee(make({
+      plan,
+      agreement: { ...base.agreement!, selectedPlan: plan },
+    }));
+    expect(result.status).toBe("APPROVED_QUOTE");
+    expect(result.platformFeeMinor).toBe(fee);
+  });
+
+  it("applies 5/4/3 percent to progressive CORE marginal bands", () => {
+    const result = quoteUniversalProviderFee(make({
+      eligibleFulfilledMinor: 300_000_000, // ₹30 lakh
+      actualProcessorMinor: 0,
+      actualAIAndMessagingMinor: 0,
+    }));
+    expect(result.status).toBe("APPROVED_QUOTE");
+    expect(result.platformFeeMinor).toBe(12_000_000); // ₹1.2 lakh
+  });
+
+  it("never charges an unaffiliated provider", () => {
+    const result = quoteUniversalProviderFee(make({ agreement: undefined }));
+    expect(result.status).toBe("NO_COMMISSION");
+    expect(result.platformFeeMinor).toBe(0);
+  });
+
+  it("rejects an unsigned agreement", () => {
+    const base = make();
+    const result = quoteUniversalProviderFee(make({
+      agreement: { ...base.agreement!, digitallyAccepted: false },
+    }));
+    expect(result.code).toBe("NO_VALID_PROVIDER_FEE_AGREEMENT");
+  });
+
+  it("defaults to zero for clinical services even if caller falsely marks nonclinical", () => {
+    const result = quoteUniversalProviderFee(make({
+      providerCategoryCode: "doctor",
+      categoryRisk: "NONCLINICAL",
+    }));
+    expect(result.code).toBe("CLINICAL_OR_REGULATED_COMMISSION_BLOCKED");
+    expect(result.platformFeeMinor).toBe(0);
+  });
+
+  it("defaults to zero for diagnostic labs", () => {
+    const result = quoteUniversalProviderFee(make({
+      providerCategoryCode: "diagnostic_lab",
+      categoryRisk: "DIAGNOSTIC",
+    }));
+    expect(result.platformFeeMinor).toBe(0);
+  });
+
+  it("requires a service/category-specific legal review", () => {
+    const result = quoteUniversalProviderFee(make({ legalApproval: undefined }));
+    expect(result.code).toBe("NO_VALID_LEGAL_FEE_APPROVAL");
+  });
+
+  it("rejects legal approval that covers a different service", () => {
+    const base = make();
+    const result = quoteUniversalProviderFee(make({
+      legalApproval: { ...base.legalApproval!, serviceCode: "different-service" },
+    }));
+    expect(result.code).toBe("NO_VALID_LEGAL_FEE_APPROVAL");
+  });
+
+  it("expires the legal approval automatically", () => {
+    const base = make();
+    const result = quoteUniversalProviderFee(make({
+      legalApproval: { ...base.legalApproval!, expiresOn: "2026-10-27" },
+    }));
+    expect(result.code).toBe("NO_VALID_LEGAL_FEE_APPROVAL");
+  });
+
+  it("requires verified service delivery to accrue quoted transaction fee", () => {
+    const result = quoteUniversalProviderFee(make({ verifiedFulfilment: false }));
+    expect(result.code).toBe("UNVERIFIED_SERVICE");
+  });
+
+  it("requires completed processor onboarding for platform checkout", () => {
+    const base = make();
+    const result = quoteUniversalProviderFee(make({
+      agreement: { ...base.agreement!, processorMerchantVerified: false },
+    }));
+    expect(result.code).toBe("MERCHANT_ONBOARDING_REQUIRED");
+  });
+
+  it("will not pass through unagreed provider messaging/gateway charges", () => {
+    const base = make();
+    const result = quoteUniversalProviderFee(make({
+      agreement: { ...base.agreement!, providerPaysVariableCosts: false },
+    }));
+    expect(result.code).toBe("VARIABLE_COST_ALLOCATION_NOT_AGREED");
+  });
+
+  it("returns no percentage for separately-negotiated enterprise or technology-only plans", () => {
+    for (const plan of ["ENTERPRISE", "TECH_ONLY"] as const) {
+      const result = quoteUniversalProviderFee(make({ plan }));
+      expect(result.status).toBe("NO_COMMISSION");
+      expect(result.code).toBe("INDEPENDENT_COMMERCIAL_CONTRACT_REQUIRED");
+    }
+  });
+
+  it("rejects fees and pass-through costs greater than eligible transaction value", () => {
+    const result = quoteUniversalProviderFee(make({
+      actualAIAndMessagingMinor: 200_000,
+    }));
+    expect(result.code).toBe("CHARGES_EXCEED_ELIGIBLE_SERVICE_VALUE");
+  });
+
+  it("does not collect on refunded or empty eligible service value", () => {
+    const result = quoteUniversalProviderFee(make({ eligibleFulfilledMinor: 0 }));
+    expect(result.code).toBe("INVALID_AMOUNT");
+    expect(result.platformFeeMinor).toBe(0);
+  });
+
+  it("keeps unknown/unreviewed new provider categories at 0% until policy is approved", () => {
+    const result = quoteUniversalProviderFee(make({
+      providerCategoryCode: "new-future-provider-category",
+    }));
+    expect(result.code).toBe("NO_VALID_LEGAL_FEE_APPROVAL");
+  });
+});

@@ -1,0 +1,61 @@
+import crypto from 'node:crypto'
+import { describe, expect, it } from 'vitest'
+import { verifyMetaWebhookSignature } from './webhook-signature'
+import { appSubscriptionState, phoneNumberBelongsToWaba } from './waba-pairing'
+
+// Deliberately synthetic IDs: this suite never talks to Meta, Vercel,
+// Supabase, the real phone number, or any production webhook.
+const WABA = '999000111'
+const PHONE = '999000222'
+const APP = '999000333'
+const SECRET = 'test-meta-app-secret' // matches vitest.config.ts test-only env
+
+function signature(payload: string, key = SECRET) {
+  return 'sha256=' + crypto.createHmac('sha256', key).update(payload).digest('hex')
+}
+
+function syntheticInbound() {
+  return JSON.stringify({
+    object: 'whatsapp_business_account',
+    entry: [{
+      id: WABA,
+      changes: [{
+        field: 'messages',
+        value: {
+          messaging_product: 'whatsapp',
+          metadata: { display_phone_number: '+1 555 0100', phone_number_id: PHONE },
+          contacts: [{ profile: { name: 'Synthetic Test' }, wa_id: '15550101' }],
+          messages: [{ from: '15550101', id: 'wamid.synthetic', timestamp: '1', type: 'text', text: { body: 'TEST ONLY' } }],
+        },
+      }],
+    }],
+  })
+}
+
+describe('isolated WhatsApp inbound contract (no network or writes)', () => {
+  it('accepts correctly signed raw inbound bytes', () => {
+    const body = syntheticInbound()
+    expect(verifyMetaWebhookSignature(body, signature(body))).toBe(true)
+  })
+  it('rejects unsigned test events and events signed for another app', () => {
+    const body = syntheticInbound()
+    expect(verifyMetaWebhookSignature(body, null)).toBe(false)
+    expect(verifyMetaWebhookSignature(body, signature(body, 'different-app-secret'))).toBe(false)
+  })
+  it('rejects any modification of an otherwise valid signed inbound message', () => {
+    const body = syntheticInbound()
+    expect(verifyMetaWebhookSignature(body.replace('TEST ONLY', 'MUTATED'), signature(body))).toBe(false)
+  })
+  it('checks phone ownership rather than equating messaging-account ID to Cloud API WABA ID', () => {
+    const numbers = [{ id: PHONE, display_phone_number: '+1 555 0100' }]
+    expect(phoneNumberBelongsToWaba(numbers, PHONE)).toBe(true)
+    expect(phoneNumberBelongsToWaba(numbers, 'different-phone')).toBe(false)
+  })
+  it('does not claim a subscription to our app merely because some app is subscribed', () => {
+    const foreignApp = [{ whatsapp_business_api_data: { id: 'other-app' } }]
+    expect(appSubscriptionState(foreignApp, APP)).toEqual({ subscribed: true, appIdMatch: false })
+    expect(appSubscriptionState(foreignApp, undefined)).toEqual({ subscribed: true, appIdMatch: null })
+    expect(appSubscriptionState([{ whatsapp_business_api_data: { id: APP } }], APP))
+      .toEqual({ subscribed: true, appIdMatch: true })
+  })
+})
