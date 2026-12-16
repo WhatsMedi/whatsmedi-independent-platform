@@ -13,6 +13,8 @@ describe('approved canonical favicon', () => {
     expect(size).toEqual({ width: 512, height: 512 });
     expect(approvedDerivative.readUInt32BE(16)).toBe(size.width);
     expect(approvedDerivative.readUInt32BE(20)).toBe(size.height);
-    expect(createHash('sha256').update(bytes).digest('hex')).toBe('c6cacffa5b53ef3a66b6aa306f92a912f7f2f47f29e198d9c7359b6383bbae1a');
+    // Approved asset installation: 5a26708d6baeccfa177dd3884728d3444d507681.
+    // The unchanged 32px asset has Git blob 6ff543fccea7178361aed063751b322380df1da7.
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe('943ae4e111c5ca5cf393af5df1faff867c7c22848d951f2188e5a35dd84e4cba');
   });
 });
