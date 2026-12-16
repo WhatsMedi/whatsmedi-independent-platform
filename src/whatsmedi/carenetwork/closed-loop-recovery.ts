@@ -43,6 +43,11 @@ export class ClosedLoopRecoveryError extends Error {
  */
 export class ClosedLoopRecovery {
   private readonly audit: ClosedLoopAudit[] = [];
+  // This adapter is intentionally in-memory. Missing binding after a restart
+  // is denied; a future durable adapter must recheck consent transactionally.
+  private readonly followUpBindings = new Map<string, {
+    episodeId: string; version: number; accountId: string; userId: string;
+  }>();
   constructor(
     private readonly seekerProvider: SeekerProviderJourney,
     private readonly referrals: ProviderReferralJourney,
@@ -80,14 +85,34 @@ export class ClosedLoopRecovery {
   async prepareFollowUp(actor: unknown, input: { episodeId: string; version: number; idempotencyKey: string; verifiedSyntheticEvent: boolean }) {
     const recipient = this.actor(actor);
     if (!input.verifiedSyntheticEvent) throw new ClosedLoopRecoveryError('follow_up_ineligible', 'Verified synthetic service event required');
+    await this.episodes.assertFollowUpRecipient(recipient, input.episodeId, input.version);
     const handoff: FollowUpHandoff = await this.episodes.prepareFollowUp(recipient, input.episodeId, input.version, true);
     const opportunity = await this.followUps.create({ idempotencyKey: input.idempotencyKey, recipientAccountId: recipient.accountId, episodeId: handoff.episodeId, correlationId: handoff.correlationId, writeHealthOS: false });
+    if (opportunity.recipientAccountId !== recipient.accountId || opportunity.episodeId !== handoff.episodeId ||
+        opportunity.correlationId !== handoff.correlationId || opportunity.idempotencyKey !== input.idempotencyKey) {
+      throw new ClosedLoopRecoveryError('forbidden', 'Follow-up binding mismatch');
+    }
+    const previous = this.followUpBindings.get(opportunity.id);
+    if (previous && (previous.episodeId !== handoff.episodeId || previous.accountId !== recipient.accountId ||
+        previous.userId !== recipient.userId || previous.version !== input.version)) {
+      throw new ClosedLoopRecoveryError('forbidden', 'Follow-up replay binding mismatch');
+    }
+    this.followUpBindings.set(opportunity.id, {
+      episodeId: handoff.episodeId, version: input.version, accountId: recipient.accountId, userId: recipient.userId,
+    });
     this.record(recipient, 'follow_up_prepared', null, handoff.episodeId, opportunity.decision, handoff.correlationId);
     return { handoff, opportunity };
   }
 
   async decideFollowUp(actor: unknown, input: { opportunityId: string; decision: Extract<FollowUpDecision, 'ACCEPTED' | 'DECLINED'> }) {
-    const recipient = this.actor(actor); const opportunity = await this.followUps.resolve({ id: input.opportunityId, recipient, decision: input.decision });
+    const recipient = this.actor(actor);
+    const binding = this.followUpBindings.get(input.opportunityId);
+    if (!binding || binding.accountId !== recipient.accountId || binding.userId !== recipient.userId)
+      throw new ClosedLoopRecoveryError('forbidden', 'Original follow-up recipient required');
+    if (input.decision !== 'ACCEPTED' && input.decision !== 'DECLINED')
+      throw new ClosedLoopRecoveryError('follow_up_ineligible', 'Unsupported follow-up decision');
+    await this.episodes.assertFollowUpRecipient(recipient, binding.episodeId, binding.version);
+    const opportunity = await this.followUps.resolve({ id: input.opportunityId, recipient, decision: input.decision });
     this.record(recipient, 'follow_up_decided', null, opportunity.episodeId, opportunity.decision, opportunity.correlationId);
     return opportunity;
   }
