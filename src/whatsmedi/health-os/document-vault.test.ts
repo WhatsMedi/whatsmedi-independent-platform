@@ -482,6 +482,50 @@ describe('Health Vault private document provenance (local PostgreSQL)', () => {
     expect(deniedWrites.rows[0].count).toBe(0);
   });
 
+  it('denies imaging-style report metadata reads for foreign recipients, expired and revoked authority after restart', async () => {
+    const recipient = await createAuthorizedPerson('imaging-recipient');
+    const foreign = await createAuthorizedPerson('imaging-foreign');
+    const storageKey = privateKey(recipient.account, recipient.person);
+    const report = await service.register(recipient.actor, {
+      personId: recipient.person,
+      commandKey: `imaging-report-${randomUUID()}`,
+      documentType: 'diagnostic_document',
+      title: 'SYNTHETIC imaging report',
+      storageKey,
+      sha256: sha('a'),
+      mimeType: 'application/pdf',
+      byteSize: 1024,
+    });
+    const before = await service.read(recipient.actor, recipient.person);
+    expect(before.documents).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: report.documentId }),
+    ]));
+    expect(JSON.stringify(before)).not.toContain(storageKey);
+    await expect(service.read(foreign.actor, recipient.person)).rejects.toMatchObject({
+      code: '42501',
+    });
+    await fixture.sql().query(
+      "update public.whatsmedi_person_authorizations set granted_at=now()-interval '2 minutes', expires_at=now()-interval '1 minute' where account_id=$1 and person_id=$2 and actor_type='provider' and actor_id=$3 and purpose='care_coordination'",
+      [recipient.account, recipient.person, recipient.user],
+    );
+    await expect(service.read(recipient.actor, recipient.person)).rejects.toMatchObject({
+      code: '42501',
+    });
+    await fixture.sql().query(
+      "update public.whatsmedi_person_authorizations set expires_at=null,status='revoked' where account_id=$1 and person_id=$2 and actor_type='provider' and actor_id=$3 and purpose='care_coordination'",
+      [recipient.account, recipient.person, recipient.user],
+    );
+    await expect(service.read(recipient.actor, recipient.person)).rejects.toMatchObject({
+      code: '42501',
+    });
+    await fixture.reopen();
+    const freshRecipient = await authorizeAccountAccess(fixture.db, { userId: recipient.user });
+    const freshService = new HealthVaultService(new SupabaseHealthVaultRepository(fixture.db));
+    await expect(freshService.read(freshRecipient, recipient.person)).rejects.toMatchObject({
+      code: '42501',
+    });
+  }, 30000);
+
   it('keeps provenance tables and RPCs server-only with RLS and append-only enforcement', async () => {
     for (const table of [
       'whatsmedi_health_document_versions',
