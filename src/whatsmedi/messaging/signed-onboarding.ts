@@ -3,6 +3,8 @@ import { verifyMetaWebhookSignature } from '@/lib/whatsapp/webhook-signature'
 import { advanceOnboardingText } from './onboarding-text'
 import { createOnboardingSession, normalizeWhatsAppSender, type OnboardingSession } from './onboarding-state'
 import { isWhatsAppOnboardingStart } from './whatsapp-handoff'
+import { pharmacyOnboardingGuidance } from './pharmacy-onboarding-guidance'
+import { isPrivatePharmacyPreviewConfigured } from '../pharmacy-network/private-preview-config'
 
 type Envelope = { entry?: { changes?: { value?: { metadata?: { phone_number_id?: string }; messages?: { id?: string; type?: string; from?: string; from_user_id?: string; text?: { body?: string } }[] } }[] }[] }
 export type SignedOnboardingInput = { accountId: string; conversationId: string; messageId: string; phoneNumberId: string; rawBody: string; signature: string | null }
@@ -37,8 +39,11 @@ export async function handleSignedOnboarding(db: SupabaseClient, input: SignedOn
     : stored.session as OnboardingSession
   if (session.tenantId !== input.accountId || session.id !== stored.id) throw new Error('Onboarding session scope mismatch')
   const control = /^(help|resume|continue|status|edit(?: name| language| role| details)?|correct|back|stop|unsubscribe|cancel|start)$/i.test(text.trim())
-  if (['ONBOARDING_RECORDED','VERIFY_PENDING'].includes(session.state) && !control) return {handled:false}
-  const result = advanceOnboardingText(session, input.messageId, text)
+  const pharmacyOrigin = process.env.WHATSMEDI_WPN_WHATSAPP_GUIDANCE_ENABLED === 'true' &&
+    isPrivatePharmacyPreviewConfigured(process.env, false) ? process.env.WHATSMEDI_WPN_PRIVATE_ORIGIN : undefined
+  const pharmacyGuidance = pharmacyOnboardingGuidance(session, text, pharmacyOrigin)
+  if (['ONBOARDING_RECORDED','VERIFY_PENDING'].includes(session.state) && !control && !pharmacyGuidance) return {handled:false}
+  const result = advanceOnboardingText(session, input.messageId, text, pharmacyOrigin)
   const committed = await db.rpc('whatsmedi_whatsapp_onboarding_commit', {
     p_account: input.accountId, p_conversation: input.conversationId, p_message: input.messageId,
     p_version: stored.version, p_session: { ...result.session, eventIds: result.session.eventIds.slice(-64) },

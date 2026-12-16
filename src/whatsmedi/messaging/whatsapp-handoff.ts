@@ -3,6 +3,7 @@
  * or imply a live WhatsApp Business integration.
  */
 import { PROVIDER_ONBOARDING_CATEGORIES } from '../provider-experience/provider-type-registry';
+import { classifyPharmacyCommand } from '../pharmacy/unified-whatsapp-command-proposal';
 
 export const WHATSMEDI_UNIVERSAL_WHATSAPP_NUMBER = "+917060112112";
 export const WHATSMEDI_WHATSAPP_DISPLAY_NUMBER = '+91 70601 12112';
@@ -29,6 +30,8 @@ const intentCopy: Record<WhatsAppHandoffIntent, string> = {
 export function isWhatsAppOnboardingStart(raw: string): boolean {
   const text = raw.trim();
   if (!text || text.length > 500) return false;
+  // Registration is interest only; the existing language, consent and identity steps still apply.
+  if (classifyPharmacyCommand(text) === 'pharmacy.register') return true;
   if (/^(hi|hello|start|register|register provider|register seeker|\/start)$/i.test(text)) return true;
   const copy = text.toLowerCase();
   if (Object.values(intentCopy).some(value => value.toLowerCase() === copy)) return true;

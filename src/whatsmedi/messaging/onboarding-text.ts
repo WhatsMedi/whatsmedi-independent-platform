@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { PROVIDER_ONBOARDING_CATEGORIES } from '../provider-experience/provider-type-registry'
 import { advanceOnboarding, type OnboardingResult, type OnboardingSession } from './onboarding-state'
+import { pharmacyOnboardingGuidance } from './pharmacy-onboarding-guidance'
 
 export const WHATSAPP_ONBOARDING_NOTICE = 'whatsapp-onboarding-v1'
 const categories = () => PROVIDER_ONBOARDING_CATEGORIES.map((item, index) => `${index + 1}. ${item.label}`).join('\n')
@@ -45,7 +46,7 @@ function response(session: OnboardingSession, eventId: string, reply: string, te
 }
 
 /** Normal text adapter after verified inbound identity resolution. No sender or role creates access authority. */
-export function advanceOnboardingText(session: OnboardingSession, eventId: string, raw: string): OnboardingResult {
+export function advanceOnboardingText(session: OnboardingSession, eventId: string, raw: string, pharmacyGuidanceOrigin?: string): OnboardingResult {
   if (!eventId || eventId.length > 200) throw new Error('Bounded onboarding event required')
   if (session.eventIds.includes(eventId)) return { session, reply: hindi(session)?'यह संदेश पहले ही दर्ज किया जा चुका है।':'This message was already processed.', outbox: { eventId: createHash('sha256').update(`${session.tenantId}:${session.id}:${eventId}`).digest('hex'), status: 'queued', template: 'duplicate' } }
   if (!raw.trim() || raw.length > 500) return response(session,eventId,(hindi(session)?'कृपया छोटा उत्तर दें। ':'Please use a short reply for this onboarding step. ')+onboardingQuestion(session))
@@ -57,6 +58,8 @@ export function advanceOnboardingText(session: OnboardingSession, eventId: strin
     const restarted: OnboardingSession = { ...session, state: 'LANGUAGE', consent: undefined, name: undefined, role: undefined, language: undefined, roleDetails: undefined, providerDetails: undefined, providerDraft: undefined, editReturnState: undefined }
     return response(restarted, eventId, onboardingQuestion(restarted))
   }
+  const pharmacyGuidance = pharmacyOnboardingGuidance(session, raw, pharmacyGuidanceOrigin)
+  if (pharmacyGuidance) return response(session, eventId, pharmacyGuidance)
   if (['HELP','RESUME','CONTINUE','STATUS'].includes(command)) return response(session,eventId,onboardingQuestion(session)+tips(session))
   if (['EDIT','CORRECT','BACK'].includes(command)) return response(session,eventId,hindi(session)?'नाम बदलें, भाषा बदलें, भूमिका बदलें या विवरण बदलें चुनें। बाकी उत्तर सहेजे रहेंगे।':'Choose EDIT NAME, EDIT LANGUAGE, EDIT ROLE or EDIT DETAILS. Other valid answers will be kept.')
   if ((command === 'EDIT NAME' && !session.name) || (command === 'EDIT LANGUAGE' && !session.language)) return response(session,eventId,onboardingQuestion(session))
