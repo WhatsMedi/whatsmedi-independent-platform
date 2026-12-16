@@ -32,7 +32,8 @@ async function serviceFor(actor: Awaited<ReturnType<typeof requireOperator>>, re
   const profile = { ...profileFromActivation(status), accountId: actor.authorization.accountId };
   // Default OFF. Only an explicitly approved staging installation may enable
   // this private settings path. Never enable it through request data or CRM API keys.
-  const enabled = process.env.WHATSMEDI_PHARMACY_SETTINGS_PERSISTENCE === 'approved' &&
+  const enabled = process.env.VERCEL_ENV === 'preview' &&
+    process.env.WHATSMEDI_PHARMACY_SETTINGS_PERSISTENCE === 'approved' &&
     !request.headers.has('authorization');
   const store = unavailableStore();
   if (enabled) {
