@@ -1,0 +1,59 @@
+# WhatsMedi™ Universal Platform — Master Programme Governance
+
+Status: GOVERNING BASELINE (programme scope; not a claim of technical acceptance)
+Principle: **Build the universal platform once. Validate each stakeholder independently. Release commercially in stages.**
+
+## Authority and hierarchy
+1. WhatsMedi Universal Platform: WACRM (industry-neutral communication/CRM), MedCareGPT (healthcare intelligence), WhatsMedi Health OS (authoritative healthcare state and governed actions).
+2. Eight universal engineering gates: master architectural, contract, security and production acceptance programme.
+3. Stakeholder-specific acceptance tracks: Pharmacy, Diagnostics, Doctors, Clinics, Hospitals, Homecare, Phlebotomists, Patients/Families, and future providers.
+4. Commercial releases: independently approved verticals, sequentially launched; first release WhatsMedi Pharmacy™.
+
+## Universal gates
+- G1: Architecture & Contracts
+- G2: CRM & Patient Journeys
+- G3: Health OS & Health Orbit
+- G4: MedCareGPT → WhatsMedi Next → AI Workforce → Governed Action
+- G5: CareNetwork, Provider Ecosystem, Transactions & Fulfilment
+- G6: Security, Privacy, Clinical Safety & Audit
+- G7: Production, Reliability & Scale
+- G8: Controlled Real-User Pilot, Fix & Scale
+
+## Separation of decisions
+- UNIVERSAL_GATE_ACCEPTED: verified shared capabilities and contracts, scoped to the signed evidence and commit/deployment identity.
+- STAKEHOLDER_TRACK_ACCEPTED: independently verified workflow, safety, permissions, provider roles and outcomes for one stakeholder.
+- RELEASE_APPROVED: deployment-specific signoff for a stakeholder, market and operational scope.
+- A stakeholder gate closure file does not close a universal gate. Universal gate closure does not automatically approve all stakeholders or releases.
+- Historical gate closures remain historical evidence; do not overwrite them. New defects create tracked remediation and may suspend a release without rewriting history.
+
+## Architecture invariants
+- WACRM remains reusable and industry-neutral. No hard-coded pharmacy-only dependencies in shared CRM primitives.
+- Health OS owns healthcare identity, consent, longitudinal state, governed actions and healthcare commerce. MedCareGPT does not become the system of record.
+- Tenant, provider and WhatsApp Business number boundaries remain explicit; provider self-service onboarding and tenant isolation are shared capabilities.
+- Stakeholder business logic lives in domain adapters/configurations with independent acceptance tests.
+- The public 2026 initial release is corporate WhatsMedi + WhatsMedi Pharmacy™ only. This limits exposure, not platform architecture.
+- Pharmacy prescription, quote, payment and medicine transactions use secure web/PWA flows; WhatsApp remains a policy-compliant access and communication channel.
+- Prohibited products and regulated actions are blocked by platform-level controls, not merely operator judgment.
+
+## Evidence ledger required for every gate/track/release
+Record: classification (universal/stakeholder/release); gate number; owner; scope; branch and commit SHA; deployment ID/URL/environment; tests and commands; result and date; security/clinical exceptions; evidence artifact paths and hashes; independent reviewer; signed decision; open issues; remediation owner and due date.
+Allowed decisions: PASS / CONDITIONAL / FAIL / UNVERIFIED. File presence alone = UNVERIFIED.
+
+## Reconciliation protocol (non-destructive)
+1. Inventory GitHub branches, local working directories, backups, archives, release candidates and production deployments. Identify each by commit SHA or artifact hash.
+2. Classify each item as universal, stakeholder-specific or commercial release evidence. Preserve originals.
+3. Compare branch diffs against the universal contracts; identify overlapping, divergent or unmerged changes.
+4. Verify fresh typecheck, unit/integration tests, migrations, security controls, hosted E2E and production parity against the exact target SHA.
+5. Reconcile prior closure decisions chronologically; flag contradictions rather than silently replacing older decisions.
+6. Establish the master evidence ledger, universal gate matrix and separate stakeholder matrices.
+7. Merge only reviewed changes through CI and a PR; do not overwrite main or deploy based on inventory alone.
+8. Approve Pharmacy as Release 1 only after pharmacy-specific, security, operational and deployed transaction-loop acceptance.
+
+## First alignment work items
+- Locate authoritative universal G1–G8 closure records; distinguish them from docs/gates/gate-*/pharmacy/*.
+- Reconcile Oct 5 Gate 7 blockers with Oct 6 certification and Oct 7 final logs, using source content and deployed SHA.
+- Reconcile Gate 8 golden-loop and pharmacy closure with actual controlled pilot results.
+- Verify production branch parity across WACRM, MedCareGPT and pharmacy transaction bridge.
+- Run end-to-end tenant isolation and provider onboarding tests before any multi-stakeholder launch.
+
+This document defines governance. It does not certify gates, merge branches, modify the user's C: drive, or approve production deployment.

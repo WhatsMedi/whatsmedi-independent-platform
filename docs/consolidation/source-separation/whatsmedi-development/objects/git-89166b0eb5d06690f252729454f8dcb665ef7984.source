@@ -1,0 +1,35 @@
+# WhatsMedi Universal Platform Integration Candidate
+
+**Status:** STAGING / NOT RELEASE APPROVED
+**Branch:** `integration/universal-platform-20261011`
+**Initial base:** `medcaregpt-platform-20260922`
+**Master governance:** `docs/governance/UNIVERSAL-EIGHT-GATE-MASTER.md` on `governance/universal-eight-gates-20261011` (not yet merged).
+**Certified historical Gate 7 candidate:** `471c76f0161c5d0afc83811c7f1a61c59baac2e0` (not resolvable as GitHub compare base at time of review; check local archive).
+
+## Verified GitHub branch ancestry
+- `whatsmedi-dev` -> `medcaregpt-platform-20260922`: ahead 27, behind 0. Platform branch descends from whatsmedi-dev.
+- `main` -> `medcaregpt-platform-20260922`: ahead 47, behind 0.
+- `medcaregpt-platform-20260922` -> `integration/whatsmedi-transaction-bridge`: diverged; bridge ahead 21, behind 47, with 11 changed files (relative to common ancestor).
+- These comparisons do NOT certify production readiness, tests, security, or merge conflict absence.
+
+## Integration sequence
+1. Preserve original branch heads and archived certified release. Establish exact source and deployment provenance.
+2. Review and cherry-pick/merge master governance documents into this candidate via reviewed PR, preserving all gate evidence.
+3. Review bridge changes file-by-file and stage integration. Do not overwrite platform `.env.local.example` or schema verification changes without reconciliation.
+4. Preserve the boundary: WACRM industry-neutral; Health OS authoritative healthcare state and actions; MedCareGPT non-authoritative healthcare intelligence; pharmacy a separate vertical.
+5. Verify shared schema migration ordering, rollback/restore, idempotency and tenant boundaries.
+6. Run typecheck, lint, unit, integration, E2E, clinical/security tests and provider self-service onboarding acceptance against exact candidate SHA.
+7. Compare build artifact to actual hosted deployments and the Oct 6 Gate 7 archive.
+8. Issue separate universal gate, Pharmacy acceptance and Pharmacy release decisions with evidence and reviewers.
+
+## Mandatory Pharmacy bridge review
+- `src/app/api/v1/integrations/whatsmedi/events/route.ts`: HMAC verification, replay and event idempotency, partial failure, tenant identity.
+- `src/app/api/v1/whatsmedi/pharmacy/requests/route.ts`: retry delivery of failed CRM events and transaction consistency.
+- `src/app/api/v1/whatsmedi/pharmacy/prescriptions/route.ts`: authenticated ownership of upload session, storage policy and access control.
+- `supabase/migrations/20261008174500_whatsmedi_transaction_bridge.sql` and `20261009121500_whatsmedi_pharmacy_intake.sql`: migration parity and RLS.
+- `supabase/ci/verify-schema.sql`: reconcile with platform CI expectations.
+
+## Stop conditions
+- No automatic merge to `main`, no production deploy and no gate status changes from this document.
+- Do not treat a passing synthetic loop as a completed real-world pilot.
+- Do not approve live pharmacy operations until licensed provider, prescription-to-fulfilment, backup/restore and real-world monitoring controls are verified.

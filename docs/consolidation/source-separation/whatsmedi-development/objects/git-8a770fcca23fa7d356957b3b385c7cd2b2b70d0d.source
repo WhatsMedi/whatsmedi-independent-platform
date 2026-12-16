@@ -1,0 +1,47 @@
+# Pharmacy Transaction Bridge — Source Review and Integration Blockers
+
+**Review date:** 2026-10-11
+**Source:** GitHub branch `integration/whatsmedi-transaction-bridge`, read-only source inspection.
+**Target:** `integration/universal-platform-20261011`.
+**Decision:** HOLD integration pending remediation and regression tests. No runtime tests or deployment checks were performed.
+
+## Architecture fit
+The bridge keeps prescription document bytes and medicine details out of WACRM notes and stores CRM operational references. This is compatible with the master hierarchy (universal platform -> stakeholder acceptance -> commercial release). However, it currently uses a single `WACRM_INTEGRATION_ACCOUNT_ID` for pilot routing and is not a multi-provider universal contract.
+
+## Findings
+
+### P0 — Prescription ownership and intake binding
+- `src/app/api/v1/whatsmedi/pharmacy/prescriptions/route.ts` accepts client-provided `uploadSessionId`, checks only minimum length, then uses `supabaseAdmin()` to write private storage and document metadata. No authenticated session ownership or signed upload token is established in this handler.
+- `src/app/api/v1/whatsmedi/pharmacy/requests/route.ts` accepts UUID-shaped `prescriptionDocumentIds` without querying whether those documents belong to the current customer/upload session/account/request.
+- Required: server-issued short-lived scoped upload grant, ownership binding, atomic document attachment, authorization checks, negative tests for cross-session IDs and replay. CORS is not authentication.
+
+### P1 — Durable retries and idempotency
+- Intake checks `clientRequestId` and immediately returns `ok:true duplicate` even if stored status is `FAILED`. It does not re-drive failed CRM event delivery. A successful CRM event followed by failed intake status update is also not checked.
+- Signed event handler returns `ok:true duplicate` on unique constraint collision for `whatsmedi_integration_events` even while another worker may still be processing; two workers can observe and update a non-processed event without an atomic lease/claim.
+- Required: transactional claim/outbox and retry worker, state-aware response contract, lease expiry and dead-letter handling, concurrency and crash-recovery tests.
+
+### P1 — Tenant identity
+- Both intake and signed event handlers use a single env account ID. This can be appropriate for a strictly isolated pilot, but is not acceptable as a universal provider routing design.
+- Required: signed integration-to-tenant mapping, provider/branch identity and authorization, negative cross-tenant tests. Keep shared CRM primitives industry-neutral.
+
+### P1 — Workflow ordering and audit integrity
+- `stageForEvent` maps some statuses to Completed; the handler does not visibly enforce a monotonic state transition or version guard before updating deal stages.
+- `addTimelineNote` deduplicates by `ilike` text marker, not by an atomic unique event-to-note key.
+- Required: event sequence/version, allowed transition rules, structured idempotency key and audit consistency tests.
+
+### P1 — Migration and operational controls
+- Review the two added migrations (`20261008174500`, `20261009121500`) against actual production migration history, RLS, retention, private storage policies, rollback and recoverable backups.
+- Confirm consent version and retention policy for sensitive prescriptions and intake data; verify MIME signature/malware controls beyond claimed Content-Type.
+
+## Integration acceptance checklist
+- [ ] Source diff and dependency compatibility review
+- [ ] Scoped upload grant and document ownership verification
+- [ ] Durable outbox, retries and concurrent event claims
+- [ ] Tenant/provider mapping and cross-tenant isolation tests
+- [ ] Event state-ordering and idempotent audit tests
+- [ ] Migration dry run + backup/restore test
+- [ ] Typecheck/lint/test suite and hosted E2E on exact candidate SHA
+- [ ] Independent security/privacy review
+- [ ] Pharmacy acceptance decision separate from universal gate decision
+
+**This document records review findings only. It does not modify Pharmacy source, merge branches, or approve deployment.**

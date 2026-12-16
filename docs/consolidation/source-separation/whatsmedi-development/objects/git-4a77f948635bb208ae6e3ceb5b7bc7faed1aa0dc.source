@@ -1,0 +1,38 @@
+# WhatsMedi Pharmacy Transaction Core → WACRM
+
+WACRM receives signed, idempotent transaction events at:
+
+`POST /api/v1/integrations/whatsmedi/events`
+
+Required server environment variables:
+
+- `WACRM_INTEGRATION_SECRET` — shared HMAC secret. Never expose client-side.
+- `WACRM_INTEGRATION_ACCOUNT_ID` — WACRM account/tenant that owns the Pharmacy pilot.
+
+The sender must set:
+
+- `x-whatsmedi-event-id`
+- `x-whatsmedi-timestamp` (Unix milliseconds)
+- `x-whatsmedi-signature: sha256=<HMAC_SHA256(secret, timestamp + "." + rawBody)>`
+
+Accepted events:
+
+- `whatsmedi.request.created`
+- `whatsmedi.quote.ready`
+- `whatsmedi.order.created`
+- `whatsmedi.order.status_changed`
+- `whatsmedi.order.verified`
+
+## CRM mapping
+
+- Mobile number is normalized to E.164 and resolved through WACRM's existing contact find-or-create path.
+- One WACRM contact is reused for later events.
+- One visible deal/work item is created in the `WhatsMedi Pharmacy` pipeline per Transaction Core request.
+- Stages are: Request Received → Quote Ready → Order Created → Fulfilment → Completed / Exception.
+- Each event appends a concise operational note to the contact timeline.
+- `whatsmedi_integration_events` provides idempotency/audit.
+- `whatsmedi_pharmacy_requests` maps request/quote/order IDs to the WACRM contact/work item.
+
+## Data-minimization rule
+
+Medicine names and prescription bytes are NOT copied into the WACRM integration tables or timeline note. WACRM receives operational state and references; sensitive document content remains in the transaction/document system.

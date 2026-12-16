@@ -1,0 +1,144 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/src/sitemap.xml",
+      "blob": "3235a91635f01180886c767ded4ff27a7773ad1a",
+      "size": 4615,
+      "ref": "6801968534f1393f2c8b131a5e639ae96d2ea8bc",
+      "branch": "codex/e2ebbc-009-build-recovery",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-3235a91635f01180886c767ded4ff27a7773ad1a.source"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob": "b9519927efd69c9245429610319a304d2397ff25",
+      "size": 2177,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-b9519927efd69c9245429610319a304d2397ff25.source"
+    },
+    {
+      "path": "docs/execution/pr6-governed-ai-safety.md",
+      "blob": "33faafe47ff186da94928b427a210553b1bd60a9",
+      "size": 5944,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-33faafe47ff186da94928b427a210553b1bd60a9.source"
+    },
+    {
+      "path": "package.json",
+      "blob": "89dac98c03fa0c76543e8adfb3cbde0e99d10cee",
+      "size": 2552,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-89dac98c03fa0c76543e8adfb3cbde0e99d10cee.source"
+    },
+    {
+      "path": "apps/master-website/src/index.html",
+      "blob": "99423dcbe2d9134054fc773a6336f69326a342b2",
+      "size": 17694,
+      "ref": "0f3b03be02a360a6eea6fc023d56dc2ff94fa817",
+      "branch": "codex/whatsmedi-chat-first-shell-31oct",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-99423dcbe2d9134054fc773a6336f69326a342b2.source"
+    },
+    {
+      "path": "package.json",
+      "blob": "f0ce26fafd6eeb997170a41eeb1417514f0a1669",
+      "size": 2431,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-f0ce26fafd6eeb997170a41eeb1417514f0a1669.source"
+    },
+    {
+      "path": ".github/workflows/pharmacy-intake-ci.yml",
+      "blob": "321a93eba238c1d6882703b953521cf6faca7fb1",
+      "size": 880,
+      "ref": "681d2191969152585fa5a5375a6bc88c5edffe8c",
+      "branch": "feature/pharmacy-intake-contract-20261009",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-321a93eba238c1d6882703b953521cf6faca7fb1.source"
+    },
+    {
+      "path": "docs/whatsmedi-transaction-integration.md",
+      "blob": "4a77f948635bb208ae6e3ceb5b7bc7faed1aa0dc",
+      "size": 1569,
+      "ref": "66918f53340fbc4c6899e40edf54497bef6e666e",
+      "branch": "fix/frozen-master-pharmacy-cors-20261010",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-4a77f948635bb208ae6e3ceb5b7bc7faed1aa0dc.source"
+    },
+    {
+      "path": "docs/governance/UNIVERSAL-EIGHT-GATE-MASTER.md",
+      "blob": "5b0e0c1901ed38c30d467af48f3b91e4df8ebe50",
+      "size": 5145,
+      "ref": "2b898d0ce604e4f99b844c149a38ea40f004609a",
+      "branch": "governance/universal-eight-gates-20261011",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-5b0e0c1901ed38c30d467af48f3b91e4df8ebe50.source"
+    },
+    {
+      "path": "docs/governance/UNIVERSAL-G1-G8-AUTHORITATIVE-EVIDENCE-LEDGER-20261011.md",
+      "blob": "a4debc623e0f7f2a6c71dcec8c073d3530008bd0",
+      "size": 6573,
+      "ref": "2b898d0ce604e4f99b844c149a38ea40f004609a",
+      "branch": "governance/universal-eight-gates-20261011",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a4debc623e0f7f2a6c71dcec8c073d3530008bd0.source"
+    },
+    {
+      "path": "docs/governance/UNIVERSAL-GATES-EVIDENCE-RECONCILIATION.md",
+      "blob": "17915ab3abf8f985ac73e93d87c32e77b09c62d5",
+      "size": 4199,
+      "ref": "2b898d0ce604e4f99b844c149a38ea40f004609a",
+      "branch": "governance/universal-eight-gates-20261011",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-17915ab3abf8f985ac73e93d87c32e77b09c62d5.source"
+    },
+    {
+      "path": "docs/integration/PHARMACY-BRIDGE-SECURITY-REVIEW.md",
+      "blob": "8a770fcca23fa7d356957b3b385c7cd2b2b70d0d",
+      "size": 4157,
+      "ref": "5cae4d099bccb7bb16648241c6696c34653d6eba",
+      "branch": "integration/pharmacy-end-to-end-20261013",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-8a770fcca23fa7d356957b3b385c7cd2b2b70d0d.source"
+    },
+    {
+      "path": "docs/integration/UNIVERSAL-PLATFORM-INTEGRATION-PLAN.md",
+      "blob": "89166b0eb5d06690f252729454f8dcb665ef7984",
+      "size": 3076,
+      "ref": "5cae4d099bccb7bb16648241c6696c34653d6eba",
+      "branch": "integration/pharmacy-end-to-end-20261013",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-89166b0eb5d06690f252729454f8dcb665ef7984.source"
+    },
+    {
+      "path": "FOUR_HEALTHCARE_PRODUCTS_READINESS.md",
+      "blob": "52d33bba3a4abc7e8a88c18c9f1187f82c0e44c3",
+      "size": 2631,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-52d33bba3a4abc7e8a88c18c9f1187f82c0e44c3.source"
+    }
+  ]
+}
