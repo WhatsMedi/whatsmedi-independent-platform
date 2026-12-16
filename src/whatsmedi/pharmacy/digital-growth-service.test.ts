@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
-import { DigitalGrowthService, profileFromActivation, type DigitalGrowthSettings, type DigitalGrowthStore, type PharmacyGrowthProfile } from './digital-growth-service';
+import { DigitalGrowthService, profileFromActivation, privateStorefrontPreview, type DigitalGrowthSettings, type DigitalGrowthStore, type PharmacyGrowthProfile } from './digital-growth-service';
 import { createOperationalDatabase } from '@/whatsmedi/operations/testing/database';
 import { authorizeAccountAccess } from '@/whatsmedi/operations/account-authorization';
 import { pharmacyHostPath } from './host-routing';
@@ -87,5 +87,34 @@ describe('Pharmacy activation projection release evidence', () => {
           .toThrow(/Explicit pharmacy release gate evidence required/);
       }
     }
+  });
+});
+
+describe('Private pharmacy storefront preview', () => {
+  const profile: PharmacyGrowthProfile = {
+    accountId: 'synthetic-account', providerId: 'synthetic-provider',
+    providerType: 'PHARMACY', privatePresencePath: '/provider/synthetic',
+    verificationStatus: 'verified', lifecycleState: 'pending_review',
+    publicListingEnabled: false, regulatedServicesEnabled: false,
+  };
+  const settings: DigitalGrowthSettings = {
+    enabledServices: ['local_presence'], businessHours: '09:00-18:00',
+    profileSummary: 'Synthetic pharmacy description',
+  };
+  it('projects only saved non-clinical settings into a private preview', () => {
+    expect(privateStorefrontPreview(profile, settings)).toEqual({
+      state: 'private_preview', businessHours: '09:00-18:00',
+      profileSummary: 'Synthetic pharmacy description', publicListingEnabled: false,
+    });
+  });
+  it('denies missing verification, paused state and unsaved settings', () => {
+    expect(privateStorefrontPreview({...profile, verificationStatus:'pending_review'},settings)).toEqual({state:'unavailable',reason:'verification_required'});
+    expect(privateStorefrontPreview({...profile, lifecycleState:'paused'},settings)).toEqual({state:'unavailable',reason:'lifecycle_unavailable'});
+    expect(privateStorefrontPreview(profile,null)).toEqual({state:'unavailable',reason:'settings_not_saved'});
+    expect(privateStorefrontPreview(profile,{...settings,enabledServices:[]})).toEqual({state:'unavailable',reason:'local_presence_disabled'});
+  });
+  it('denies conflicting public and regulated release gates', () => {
+    for (const flags of [{publicListingEnabled:true},{regulatedServicesEnabled:true}])
+      expect(privateStorefrontPreview({...profile,...flags},settings)).toEqual({state:'unavailable',reason:'release_gate_conflict'});
   });
 });
