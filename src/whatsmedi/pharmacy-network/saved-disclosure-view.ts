@@ -10,15 +10,22 @@ export function parseSavedDisclosureReceipt(value: unknown): SavedDisclosureRece
   if (typeof r.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r.id) ||
       typeof r.version !== 'number' || !Number.isSafeInteger(r.version) || r.version < 1 ||
       r.publicationAuthorized !== false || typeof r.observedAt !== 'string' ||
-      !Number.isFinite(Date.parse(r.observedAt)) || !Array.isArray(r.stock) || r.stock.length > 10000) throw Error('Invalid response');
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(r.observedAt) ||
+      !Number.isFinite(Date.parse(r.observedAt)) || new Date(r.observedAt).toISOString() !== r.observedAt ||
+      !Array.isArray(r.stock) || r.stock.length > 10000) throw Error('Invalid response');
   const disclosure = parsePharmacyDraft(r.disclosure);
   if (disclosure.category !== 'retail') throw Error('Invalid response');
+  const seenNames = new Set<string>();
   const stock: DraftStockRow[] = r.stock.map((row: unknown) => {
     if (!row || typeof row !== 'object' || Array.isArray(row)) throw Error('Invalid stock response');
     const item = row as Record<string, unknown>;
-    if (typeof item.medicine !== 'string' || !item.medicine.trim() || item.medicine.length > 200 ||
+    if (typeof item.medicine !== 'string' || !item.medicine.trim() || item.medicine.length > 200 || /[\u0000-\u001f\u007f]/.test(item.medicine) ||
         (item.availability !== 'in_stock' && item.availability !== 'out_of_stock') ||
         Object.keys(item).some(k => k !== 'medicine' && k !== 'availability')) throw Error('Invalid stock response');
+    // Match import-time duplicate validation at the persisted read boundary.
+    const key = item.medicine.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+    if (seenNames.has(key)) throw Error('Invalid stock response');
+    seenNames.add(key);
     return { medicine: item.medicine, availability: item.availability };
   });
   return { id: r.id, version: r.version, disclosure, stock, observedAt: r.observedAt, publicationAuthorized: false };

@@ -207,6 +207,14 @@ describe('private disclosure repository transaction contract',()=>{
       expect(draftReadiness(readback,new Date('2026-01-08T10:00:00.000Z')).stock).toBe('review_required');
       expect(()=>parseSavedDisclosureReceipt({...readback,publicationAuthorized:true})).toThrow('Invalid response');
       expect(()=>parseSavedDisclosureReceipt({...readback,stock:[{medicine:'Fictional A',availability:'in_stock',patient:'must reject'}]})).toThrow('Invalid stock response');
+      for(const observedAt of ['2026-01-01','2026-02-30T10:00:00.000Z','2026-01-01T10:00:00+00:00']){
+        expect(()=>parseSavedDisclosureReceipt({...readback,observedAt})).toThrow('Invalid response');
+      }
+      for(const medicine of ['fictional   a','Ｆictional A','Fictional A']){
+        expect(()=>parseSavedDisclosureReceipt({...readback,stock:[{medicine:'Fictional A',availability:'in_stock'},{medicine,availability:'out_of_stock'}]})).toThrow('Invalid stock response');
+      }
+      expect(()=>parseSavedDisclosureReceipt({...readback,stock:[{medicine:'Fictional\u0000A',availability:'in_stock'}]})).toThrow('Invalid stock response');
+      expect(parseSavedDisclosureReceipt({...readback,stock:[{medicine:'Fictional A 10 mg',availability:'in_stock'},{medicine:'Fictional A 20 mg',availability:'out_of_stock'}]}).stock).toHaveLength(2);
       expect(await repo.save(auth,input,now)).toMatchObject({id:first.id,replayed:true});
       await expect(repo.save(auth,{...input,expectedVersion:1},now)).rejects.toThrow('COMMAND_CONFLICT');
       await expect(repo.save(auth,{...input,commandKey:secondCommand},now)).rejects.toThrow('STALE_VERSION');
