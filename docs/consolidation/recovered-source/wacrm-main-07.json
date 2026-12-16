@@ -1,0 +1,78 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "ref": "404bd6da5dfe38f30cd936a645d0890745650116",
+  "records": [
+    {
+      "path": "src/app/globals.css",
+      "blob": "ee8f58dac7ffe2040d3ff233ae9cedf41c8b8be3",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ee8f58dac7ffe2040d3ff233ae9cedf41c8b8be3.source"
+    },
+    {
+      "path": "src/app/icon.tsx",
+      "blob": "a56784d0812cdd724f67c57e60627642fd3106db",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a56784d0812cdd724f67c57e60627642fd3106db.source"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "blob": "4a8c05a344b377bad2c720adcf0b836fbc46cdb5",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4a8c05a344b377bad2c720adcf0b836fbc46cdb5.source"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "blob": "7073c0739ee51b68d13712a06fca46db50d54203",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-7073c0739ee51b68d13712a06fca46db50d54203.source"
+    },
+    {
+      "path": "src/components/flows/flow-editor-shell.tsx",
+      "blob": "ec82ba510244e192953192d664012fc643fe4c4c",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ec82ba510244e192953192d664012fc643fe4c4c.source"
+    },
+    {
+      "path": "src/components/flows/shared.tsx",
+      "blob": "352b0a7c81449e0fb7733e5b67c254f634bf3ef1",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-352b0a7c81449e0fb7733e5b67c254f634bf3ef1.source"
+    },
+    {
+      "path": "src/components/settings/browser-notifications-card.tsx",
+      "blob": "8d4b112c543697e444a0c2d007ed6c0bda3828c4",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-8d4b112c543697e444a0c2d007ed6c0bda3828c4.source"
+    },
+    {
+      "path": "src/components/settings/invite-member-dialog.tsx",
+      "blob": "03b5c8ed0650bfb88eafbe4e136f2ba9209c194c",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-03b5c8ed0650bfb88eafbe4e136f2ba9209c194c.source"
+    },
+    {
+      "path": "src/components/settings/security-panel.tsx",
+      "blob": "a63a18e1a65f974e0a1e0b56b968f15b00059961",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a63a18e1a65f974e0a1e0b56b968f15b00059961.source"
+    },
+    {
+      "path": "src/hooks/use-browser-notifications.ts",
+      "blob": "3652e0a40b5479377addb7ba06c3ae8899b23e54",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-3652e0a40b5479377addb7ba06c3ae8899b23e54.source"
+    },
+    {
+      "path": "src/lib/ai/auto-reply.ts",
+      "blob": "bcb4ccbf4d9952c187fbd6956fc40ee515de5bfd",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-bcb4ccbf4d9952c187fbd6956fc40ee515de5bfd.source"
+    },
+    {
+      "path": "src/lib/api-keys/keys.ts",
+      "blob": "fa75a13b32ca1b363950369b5c6cd3515940e745",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-fa75a13b32ca1b363950369b5c6cd3515940e745.source"
+    }
+  ]
+}
