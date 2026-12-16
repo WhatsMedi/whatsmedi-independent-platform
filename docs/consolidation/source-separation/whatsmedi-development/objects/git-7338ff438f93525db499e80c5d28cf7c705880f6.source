@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>WhatsMedi Workspace — Private demo shell</title>
+  <link rel="stylesheet" href="/ecosystem-shell.css">
+  <link rel="stylesheet" href="/p0-prelaunch.css">
+  <link rel="stylesheet" href="/design-system.css">
+  <link rel="stylesheet" href="/workspace-shell.css">
+</head>
+<body class="wm-workspace-body">
+  <main class="wm-workspace" aria-labelledby="workspace-title">
+    <section class="wm-workspace-intro">
+      <p class="wm-kicker">WhatsMedi · private demonstration</p>
+      <h1 id="workspace-title">One governed workspace for healthcare relationships.</h1>
+      <p>This is the original WhatsMedi product shell. It is not a public AI service, medical-record portal, booking system, or clinical decision tool.</p>
+      <div class="wm-workspace-warning" role="status">Public conversation and file connection are disabled. Private synthetic demonstrations use separate, local governed platform contracts.</div>
+    </section>
+
+    <section class="wm-status-list" aria-label="Current product availability">
+      <article><span class="wm-status-tag">Available now</span><h2>Product information</h2><p>Explore the four product concepts, safety boundaries and Early Access categories without creating an account or sharing data.</p></article>
+      <article><span class="wm-status-tag pending">Private synthetic proof</span><h2>Governed journey evidence</h2><p>Local engineering tests exercise consent, provider eligibility, durable audit and cost controls using synthetic data only.</p></article>
+      <article><span class="wm-status-tag pending">Unavailable</span><h2>Records, actions and messaging</h2><p>No health record, clinician workflow, provider action, booking, payment or external message can be started from this website.</p></article>
+    </section>
+
+    <nav class="wm-role-tabs" aria-label="Workspace role">
+      <button type="button" aria-pressed="true">Seeker &amp; family</button>
+      <button type="button" disabled>Clinical Copilot · verified role required</button>
+      <button type="button" disabled>WhatsMedi One · provider workspace required</button>
+      <button type="button" disabled>Developer platform · sandbox approval required</button>
+    </nav>
+
+    <section class="wm-workspace-grid" aria-label="Workspace preview">
+      <aside class="wm-history" aria-label="Conversation history">
+        <div class="wm-panel-heading"><span>Conversations</span><button type="button" disabled aria-label="Start a new conversation">New</button></div>
+        <p class="wm-empty">No public conversation history is stored in this website.</p>
+        <a href="/health">Explore WhatsMedi Health</a>
+        <a href="/clinical-copilot">Explore Clinical Copilot</a>
+      </aside>
+
+      <section class="wm-conversation" aria-label="Governed conversation">
+        <div class="wm-panel-heading"><span>Governed conversation</span><span class="wm-state">Disabled</span></div>
+        <div class="wm-empty wm-conversation-empty">
+          <h2>Ask, understand, discover, connect.</h2>
+          <p>When a private synthetic workspace is authorized, every request is checked for identity, consent, policy, provider eligibility, cost limits and audit provenance before any read-only tool can be considered.</p>
+          <p class="wm-muted">No live model, provider message, clinical recommendation, booking, payment or record access is available here.</p>
+        </div>
+        <label for="wm-disabled-composer">Conversation composer</label>
+        <textarea id="wm-disabled-composer" rows="3" disabled placeholder="Public conversation is not enabled."></textarea>
+        <button type="button" disabled>Send securely</button>
+      </section>
+
+      <aside class="wm-context" aria-label="Context and safeguards">
+        <section><h2>Tools &amp; actions</h2><p><strong>None connected.</strong> Any future action must be proposed, independently authorized, provider-acknowledged and auditable.</p></section>
+        <section><h2>Files &amp; records</h2><p>No files or health records are attached. File metadata and content sharing require separate consent and release approval.</p></section>
+        <section><h2>Evidence</h2><p>No clinical evidence source is connected. Future citations must show source, version, date and verification status.</p></section>
+        <section><h2>Privacy</h2><p>Controls, retention and connected-context permissions are unavailable until an approved identity and consent service is configured.</p></section>
+        <a class="wm-provider-entry" href="/whatsmedi-one">Provider workspace entry →</a>
+      </aside>
+    </section>
+  </main>
+  <script src="/ecosystem-shell.js"></script>
+</body>
+</html>

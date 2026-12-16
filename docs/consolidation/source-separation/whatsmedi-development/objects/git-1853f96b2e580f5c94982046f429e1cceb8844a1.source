@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
+
+<title>Request Medicines | WhatsMedi Pharmacy™</title>
+
+<meta name="description"
+      content="Request medicines or upload a prescription for pharmacist review.">
+
+<meta name="robots"
+      content="noindex,nofollow">
+
+<meta name="theme-color"
+      content="#25D366">
+
+<link rel="stylesheet"
+      href="/home-final.css">
+
+<link rel="stylesheet"
+      href="/pharmacy-order-final.css">
+
+<style>
+
+body{
+ margin:0;
+ background:#fafafa;
+ font-family:Arial,sans-serif;
+ color:#111
+}
+
+.wrap{
+ max-width:720px;
+ margin:auto;
+ padding:32px 18px 70px
+}
+
+.card{
+ background:#fff;
+ border:1px solid #e8e8e8;
+ border-radius:22px;
+ padding:26px
+}
+
+.field{
+ margin:19px 0
+}
+
+label{
+ display:block;
+ font-weight:650;
+ margin-bottom:7px
+}
+
+input[type=text],
+input[type=tel],
+textarea{
+ width:100%;
+ box-sizing:border-box;
+ padding:13px 14px;
+ border:1px solid #ccc;
+ border-radius:12px;
+ font:inherit
+}
+
+textarea{
+ min-height:130px;
+ resize:vertical
+}
+
+.choice{
+ display:flex;
+ gap:22px;
+ flex-wrap:wrap;
+ margin:18px 0
+}
+
+.choice label{
+ font-weight:500
+}
+
+button{
+ border:0;
+ border-radius:999px;
+ padding:13px 22px;
+ font-weight:700;
+ cursor:pointer;
+ background:#111;
+ color:#fff
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed
+}
+
+.muted{
+ color:#666;
+ font-size:14px;
+ line-height:1.5
+}
+
+.hidden{
+ display:none!important
+}
+
+.success{
+ margin-top:20px;
+ padding:22px;
+ border:1px solid #b8e4c5;
+ border-radius:18px;
+ background:#f4fff7
+}
+
+.error{
+ color:#b42318;
+ margin-top:15px
+}
+
+#status{
+ margin-top:15px
+}
+
+a{
+ color:inherit
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<p>
+<a href="/pharmacy">
+← WhatsMedi Pharmacy™
+</a>
+</p>
+
+<div class="card">
+
+<h1>Request Medicines</h1>
+
+<p class="muted">
+Send your medicine list or prescription.
+A pharmacist checks availability, pricing and fulfilment
+before an order is confirmed.
+</p>
+
+<form id="requestForm">
+
+<div class="field">
+
+<label for="name">
+Name
+<span class="muted">(optional)</span>
+</label>
+
+<input id="name"
+       type="text"
+       autocomplete="name">
+
+</div>
+
+
+<div class="field">
+
+<label for="mobile">
+Mobile number
+</label>
+
+<input id="mobile"
+       type="tel"
+       inputmode="numeric"
+       maxlength="10"
+       autocomplete="tel"
+       placeholder="10-digit mobile number"
+       required>
+
+</div>
+
+
+<div class="field">
+
+<label for="location">
+Delivery locality / PIN
+</label>
+
+<input id="location"
+       type="text"
+       placeholder="e.g. Greater Noida West"
+       required>
+
+</div>
+
+
+<div class="choice">
+
+<label>
+<input type="radio"
+       name="type"
+       value="medicine"
+       checked>
+Medicine list
+</label>
+
+<label>
+<input type="radio"
+       name="type"
+       value="prescription">
+Prescription
+</label>
+
+</div>
+
+
+<div id="medicineBlock"
+     class="field">
+
+<label for="medicines">
+Medicines / healthcare items
+</label>
+
+<textarea id="medicines"
+          placeholder="Enter one medicine or item per line"></textarea>
+
+</div>
+
+
+<div id="prescriptionBlock"
+     class="field hidden">
+
+<label for="prescription">
+Upload prescription
+</label>
+
+<input id="prescription"
+       type="file"
+       accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+       multiple>
+
+<p class="muted">
+JPG, PNG or PDF.
+Maximum 6 MB per file.
+Maximum 4 files.
+</p>
+
+</div>
+
+
+<div class="field">
+
+<label style="font-weight:500">
+
+<input id="consent"
+       type="checkbox">
+
+I understand that a pharmacist must review this request
+and confirm availability, pricing and fulfilment before
+an order is completed.
+
+</label>
+
+</div>
+
+
+<button id="submitBtn"
+        type="submit">
+Submit Request
+</button>
+
+<div id="status"></div>
+
+</form>
+
+
+<div id="success"
+     class="success hidden">
+
+<h2>Request received</h2>
+
+<p>
+Your request has been securely received.
+</p>
+
+<p>
+<strong>Request ID:</strong>
+<span id="requestId"></span>
+</p>
+
+<p class="muted">
+A pharmacy will review the request before confirming
+availability, price or fulfilment.
+</p>
+
+</div>
+
+</div>
+
+</main>
+
+<script src="/order-live.js"
+        defer></script>
+
+</body>
+</html>
