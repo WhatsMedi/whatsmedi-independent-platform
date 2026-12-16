@@ -1,0 +1,90 @@
+# WhatsMedi™ Zero-Credit & Cash-First Financial Policy
+
+**Decision ID:** WM-FIN-CASH-001 • **Date:** 2026-10-28 • **Status:** Proposed in draft PR #19, NOT deployed, no live provider payment or wallet enabled.
+
+## STRICT BANK-FIRST OVERRIDE — 28 October 2026
+
+**Highest-priority owner directive:** "Bank mein hamesha paisa pahle aana chahiye; credit mein kuch nahin." This override takes precedence over any earlier language that allows a PSP capture, pending UPI transfer, gateway screenshot, expected settlement, advance promise or invoice receivable to be treated as spendable provider funding.
+
+**Every chargeable WhatsMedi-owned service starts ONLY AFTER WhatsMedi's own designated bank account has actually received and reconciled the applicable provider's advance.** Confirm using trusted, bank-originated posted-credit data (statement/bank API or formally reconciled deposit record). A processor `payment_authorized` or `payment_captured` record alone is NOT enough for activating paid services under this deliberately stricter rule, because gateway settlement may still be pending. If using an approved PSP, wait for its funds to be settled and reconciled as received in WhatsMedi's bank. When a bank credit is reversible, keep a separately funded refund/chargeback reserve and enforce vendor limits; a bank entry does not guarantee irreversibility.
+
+Provider's bank-confirmed payment is assigned to **one identified tenant/payer and commercial purpose**:
+1. **INR transaction-fee advance**: provider real ₹ for WhatsMedi's own valid contracted fee. Before committing any legally fee-bearing booking, atomically reserve the maximum agreed INR fee from bank-funded available advance. The 5%, 7%, 9% fees (or approved discounts) stay in ₹ **and are never converted into WMT**. Fee becomes *earned* only on the contractually valid, evidence-backed trigger.
+2. **AI and communication WMT entitlement**: only *after bank-confirmed ₹ funds* are received may WhatsMedi create nontransferable service-entitlement units in the provider's separate prepaid account for WhatsMedi's own AI, WhatsApp, voice, API and workflow usage. WMT is a service measure, not crypto or external payment money; reserve sufficient units before any paid operation.
+3. **SaaS, implementation, enterprise and premium subscriptions**: bank-confirmed prepaid INR deposits against the service period or a funded milestone before provisioning chargeable capacity and incurring discretionary third-party vendor costs.
+
+**No bank credit ⇒ no wallet top-up ⇒ no reserve ⇒ no paid service commitment.** No credit lines, overdrafts, manual admin "temporary balance", postpaid overages, negative balances, third-party promissory notes, bank settlement pending treated as received, or cross-provider advance lending. No ability for an AI agent to bypass this deterministic financial control. On insufficient available funds, do not silently execute a billable service. Offer top-up and hold a request as pending; free discovery/external handoff and emergency safety/human rights remain intact. Only immutable accounting corrections and statutory refunds/reversals can adjust financial ledgers, not arbitrary hidden charges.
+
+**Patient and healthcare-provider service funds are never WhatsMedi cash.** A patient's ₹2000 hospital/lab/doctor service charge is due to the actual healthcare merchant through a licensed/authorised bank/PA and is NOT to be deposited into or spent from the WhatsMedi operating/prepaid provider-fee account. The bank-first rule applies to **WhatsMedi's own fees and issuer-owned chargeable services**, not a requirement for WhatsMedi to hold patient care money or an excuse to delay provider settlement.
+
+Financial integrity: A ₹1000 provider bank-confirmed recharge with ₹280 of delivered WhatsMedi services leaves an unapplied ₹720 customer advance obligation (subject to taxes/refunds and plan terms). It is **not ₹1000 earned revenue or unrestricted profit**. Never promise always-positive cash flow; separately report cash, protected liabilities, revenue earned, refundable advances, GST, PSP charges, chargebacks, operating burn, cash reserves and true contribution margins.
+
+**Release gate:** fail closed until reliable real-bank posted-credit verification and reconciliation, tenant attribution, split provider-ledger reserves, refunds/reversals, zero-negative balance concurrency checks, audit/approval controls and financial/legal review are demonstrated. This override is SPECIFICATION ONLY; not production enforcement.
+
+---
+
+## Binding financial doctrine
+
+**Every chargeable WhatsMedi service must be 100% prepaid and adequately funded before service activation. No provider credit, routine postpaid receivables, negative balances, overdrafts, or uncapped AI/WhatsApp usage.** The company aspires to consistently positive operating cash flow and positive unit contribution but **cannot guarantee positive cash flow or profitability in every period**, especially prior to real revenue. Actual provider clinical-service payments are never WhatsMedi-owned funds.
+
+Provider subscription fees, AI usage, eligible transaction fees, WhatsApp communication, API, analytics, financial-software and implementation services follow this universal prepayment requirement, subject to legally required free/safety obligations and existing data rights.
+
+## Three separate accounts/financial records
+
+### 1. INR Platform Transaction Fee Advance
+Providers pay **real ₹ in advance to WhatsMedi for WhatsMedi's own legally eligible contracted fees**, stored in integer paise. Proposed percentage tiers: **5% Core, 7% Assisted, 9% Managed, 3% Growth and 2% Pro**, but clinical/doctor/hospital/diagnostic referral patient-linked commissions **0% by default** and never enabled by paying in advance. No agreement or legal permission = zero provider fee.
+
+**Before a chargeable booking is committed**, verify category legal policy, merchant contract, authenticated provider and actual quote, then **reserve** the full maximum permitted INR fee (plus any expressly accepted/estimated taxes or fixed charge exposure) from provider's confirmed available advance. An insufficient advance → top-up or do not start paid flow; free navigation/external handoff remains available, no false confirmation. Reconfirm price increases and reserve the difference before commitment. Hold reservations have explicit expiries and refund/cancellation terms.
+
+**After evidence of earned service obligation**: convert only the permitted amount from reserved advance to earned platform revenue, with tax invoice, provider-facing explanation and independent reconciliation. Failed, cancelled, partly fulfilled or unverified services require hold release or lawful adjustment, not fabricated earnings. Never treat pre-reservation as completed booking, provider payment as service fulfilment, or customer advances as fully earned revenue.
+
+### 2. WMT AI & WhatsApp Service Units
+Provider tops up with **real ₹** to purchase internal, nontransferable WhatsMedi Tokens™ for services **owned and delivered by WhatsMedi**: MedCareGPT, specialist agents, model input/cached/output usage, voice, WhatsApp messages and eligible metered workflows/API. Model tokens and WM service tokens are separate concepts. WMT is **not crypto, financial money, blockchain, transferable or redeemable by third parties**; provider service fees **5/7/9% remain 100% INR, never deducted as WMT**. Pre-authorise a conservative maximum WMT debit before AI operation, consume only verified chargeable usage, release unused hold; zero overage, negative balance or unapproved credit. BYO-API-key vendor inference must not be billed twice. Essential safety/human escalation and access to owned records remain.
+
+### 3. Third-Party Healthcare Merchant Payments
+Real patient, insurer or employer **INR healthcare service payments** use authorised bank/payment aggregator rails and merchant verification. These amounts belong to actual healthcare providers subject to lawful settlement, and **must never be recorded as unrestricted WhatsMedi cash, internal WMT service-unit credit, or WhatsMedi-owned customer fee advances**. No unlicensed escrow, discretionary merchant money holds or unilateral platform fee deductions.
+
+## Prepaid business rules by revenue line
+
+| Revenue line | Before paid work starts |
+|---|---|
+| Provider SaaS | Verify prepaid ₹ period; suspend chargeable access on expiry, preserve essential records |
+| AI agent/voice/document | Hold sufficient WMT before tool invocation, release unused on completion |
+| WhatsApp/communication | Hold sufficient WMT or explicitly contracted ₹, verify policy and message status |
+| Provider platform 5/7/9% | Confirm lawful signed fee terms and reserve ₹ before eligible booking commitment |
+| Provider financial operations | Prepaid ₹ or WMT for defined own-service work, no duplicate platform fees |
+| Enterprise/API | Prepaid ₹ term, milestone or WMT usage pool; no postpaid enterprise credit by default |
+| Implementation | Cleared ₹ upfront or fully funded milestones before external vendor commitments |
+| Seeker premium | ₹ prepayment where user chooses optional service; no hidden clinical fee |
+| Independent/uncontracted provider | No provider fee; external referral/contact option only |
+| Emergencies and basic safety | Safety/clinical escalation continues regardless of wallet |
+
+## Demonstration, not a live booking
+
+Provider available platform-fee advance ₹1,000 and AI account 500 WMT. Eligible nonclinical ₹2,000 service on legally approved 5% contract: **reserve ₹100 INR** before paid booking commitment, leaving ₹900 available and ₹100 reserved. AI operation consumes 8 WMT only if separately billable; balance 492. Real patient ₹2,000 goes to actual merchant/approved PA. On verified qualifying fulfilment, ₹100 reserve becomes earned platform fee. On cancellation with no fee entitlement, release it. A doctor/lab referral never automatically triggers a 5% charge simply because funds are prefunded.
+
+## Positive cash flow is a financial target, not a feature flag
+
+**Track separately**:
+- Bank cash belonging to WhatsMedi, customer advances and corresponding liabilities, taxes/refund reserve, provider/merchant pass-through obligations and outstanding PSP settlements.
+- Earned revenue vs advance deposits; contribution margin after AI/WhatsApp/PA/support costs; fixed operational costs and true cash flow.
+- Financial cash planning: maintain a **proposed 3–6 months fixed operating expense runway from unrestricted retained funds/capital**, not by spending refundable customer advances.
+- Approve paid plans only with measured positive expected contribution margins and bounded usage; no default unfunded marketing, API or manual-calling spend. Set caps and alert thresholds; track outliers.
+- Rule `expected_revenue_collected_before_service >= supplier_and_other_committed_cash_costs + required_margins` for discretionary prepaid service execution, subject to accurate estimates and safety.
+- Contractual refunds, disputes, refunds pending, chargebacks and legally required services can produce cash outflows, so **never assert guaranteed perpetual positive cash flow**.
+- `cash_receipts` less `cash_outflows` is actual net period cash flow; advance receipts can raise cash yet leave liabilities. Ind AS 115 deals with contract liabilities/revenue recognition.
+
+## State & automation gates
+
+`TOPUP_INITIATED` → `TOPUP_CONFIRMED` (only PSP evidence) → `AVAILABLE` → `RESERVED` → `EARNED_AND_DEBITED` or `RELEASED/REFUNDED`. Pending card/UPI payments never count as available advance. Atomic balances, auditable double-entry event entries, idempotency, strict tenant isolation, seller KYC, verified service events, expiry/versioning, tax documents and payment reconciliation required. No fabricated booking/payment/settlement statuses.
+
+**Test cases:** insufficient funds; two concurrent reservations (no double spend); quote increased after hold; refund; partial fulfilment; provider agrees but legal commission blocked; category unknown; no provider contract; payment captured not settled; external provider pays cash directly; emergency requiring free support; wallet exhausted while patient needs records; BYO API key; wrong-tenant/event replay; tax liability; positive-looking bank balance composed solely of customer advances.
+
+## Official references
+
+RBI PPI Directions (issuer-only closed-loop restriction): https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12156  
+RBI Payment Aggregator Directions 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896  
+Ind AS 115 revenue and contract liabilities: https://www.mca.gov.in/Ministry/pdf/IndAS115_2020_10112020.pdf  
+NMC medical ethics §6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+
+**Financial decision:** Pay first → reserve → authorised service → verify → earn → reconcile. Never finance a provider's transaction or clinical merchant payout; never count unused advances as earned income.

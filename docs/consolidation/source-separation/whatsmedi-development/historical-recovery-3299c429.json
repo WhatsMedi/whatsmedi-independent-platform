@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "path": "docs/product/whatsmedi-dual-prepaid-inr-transaction-and-ai-tokens-v3.md",
+      "blob": "ddc47fa24dc5a650a078034613596ae24f4d37be",
+      "size": 10998,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ddc47fa24dc5a650a078034613596ae24f4d37be.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-final-universal-financial-transactions-structure-v4.md",
+      "blob": "74c3b9d4f292167f9da5071ed0dc88528068a615",
+      "size": 20519,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-74c3b9d4f292167f9da5071ed0dc88528068a615.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-financial-architecture-review-v4-1.md",
+      "blob": "9aec300bd14a48c3506edeaaf23665aa8d352423",
+      "size": 3489,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-9aec300bd14a48c3506edeaaf23665aa8d352423.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-inr-money-bound-transaction-proof-v1.md",
+      "blob": "33a79781d5fe738e7407dff90747b32e1879b011",
+      "size": 14516,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-33a79781d5fe738e7407dff90747b32e1879b011.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-inr-only-universal-revenue-architecture-v1.md",
+      "blob": "f98df7236cb7158e9a8e9ec24456beacaf5396ca",
+      "size": 6587,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-f98df7236cb7158e9a8e9ec24456beacaf5396ca.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-provider-payment-tokens-prepaid-inr-v2.md",
+      "blob": "687069a979ec55cf597d4b3cf651911abaa0cffc",
+      "size": 12352,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-687069a979ec55cf597d4b3cf651911abaa0cffc.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-tokenized-revenue-credits-wallet-v1.md",
+      "blob": "a7194f725d8ac871d529c29fb2cfd7f1208ecf61",
+      "size": 15918,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a7194f725d8ac871d529c29fb2cfd7f1208ecf61.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-zero-credit-cash-first-provider-finance-policy-v1.md",
+      "blob": "90b3179c756d3c35508b9852919b1e785e005924",
+      "size": 13140,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-90b3179c756d3c35508b9852919b1e785e005924.source"
+    },
+    {
+      "path": "package.json",
+      "blob": "03d6d3df7be677e948cddbdc212fbbcc3e0e44db",
+      "size": 2407,
+      "ref": "87c7e3ea6e0680b316d75f180f0a570a93e49052",
+      "branch": "whatsmedi-dev",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-03d6d3df7be677e948cddbdc212fbbcc3e0e44db.source"
+    }
+  ]
+}
