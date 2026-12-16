@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/artifacts/whatsmedi-product-first-001-browser/mobile-home.png",
+      "blob": "a653319130fc0840da970501f4bac0d39c903b88",
+      "size": 1276968,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a653319130fc0840da970501f4bac0d39c903b88.source",
+      "category": "HISTORICAL_SCREENSHOT_EVIDENCE"
+    },
+    {
+      "path": "apps/master-website/artifacts/e2ebbc-009-public/desktop-home.png",
+      "blob": "8e5ba03028d9056786bd52f60789fbb28f717e78",
+      "size": 2610858,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-8e5ba03028d9056786bd52f60789fbb28f717e78.source",
+      "category": "HISTORICAL_SCREENSHOT_EVIDENCE"
+    },
+    {
+      "path": "apps/master-website/artifacts/whatsmedi-end-product-003-browser/desktop-home.png",
+      "blob": "442f0a56a1b947f01cfdd2801abea0b0b88cec94",
+      "size": 2913163,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-442f0a56a1b947f01cfdd2801abea0b0b88cec94.source",
+      "category": "HISTORICAL_SCREENSHOT_EVIDENCE"
+    }
+  ]
+}
