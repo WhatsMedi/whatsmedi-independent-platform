@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "blob": "20b72e7959bf7407c9a3196bfeacc61df18e1aea",
+      "size": 59097,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-20b72e7959bf7407c9a3196bfeacc61df18e1aea.source"
+    },
+    {
+      "path": "src/components/settings/whatsapp-config.tsx",
+      "blob": "abdb3e854de30432711e0d9d764e2d8fb105248d",
+      "size": 40912,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-abdb3e854de30432711e0d9d764e2d8fb105248d.source"
+    },
+    {
+      "path": "messages/es.json",
+      "blob": "26c19bc00e1e0f92f2718658e317200629c6ea55",
+      "size": 101868,
+      "ref": "3f9c391794e3c81a236b15b1bf1868dc2aa07419",
+      "branch": "fix/locale-contact-import-parity-20261010",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-26c19bc00e1e0f92f2718658e317200629c6ea55.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "blob": "968e55297e9145e8c50406e2a63a7b7bf423fca1",
+      "size": 53811,
+      "ref": "2307977b93774eb6b4c81a5861efcfbefb76a1f3",
+      "branch": "fix/webhook-401-safe-diagnostics-20261023",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-968e55297e9145e8c50406e2a63a7b7bf423fca1.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "blob": "010a1baae2cd70b1b5da78e8256554e81bd69958",
+      "size": 54782,
+      "ref": "87c7e3ea6e0680b316d75f180f0a570a93e49052",
+      "branch": "whatsmedi-dev",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-010a1baae2cd70b1b5da78e8256554e81bd69958.source"
+    }
+  ]
+}
