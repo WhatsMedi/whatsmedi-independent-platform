@@ -14,7 +14,7 @@ function parse(value:unknown):PharmacyCredentialReadback {
     !Array.isArray(c.credentials)||c.credentials.length!==2||!types.every(type=>c.credentials.filter(x=>x.type===type&&states.includes(x.status)).length===1))throw Error('Invalid credential response');
   return c;
 }
-export function PrivateCredentialWorkspace(){
+export function PrivateCredentialWorkspace({onStatusInvalidated}: {onStatusInvalidated?:()=>void} = {}){
   const [view,setView]=useState<PharmacyCredentialReadback|null>(null);
   const [busy,setBusy]=useState(false);
   const [type,setType]=useState<typeof types[number]>('drug_licence');
@@ -31,15 +31,15 @@ export function PrivateCredentialWorkspace(){
   }
   async function connect(){
     if(lock.current)return;
-    lock.current=true;setBusy(true);
+    lock.current=true;setBusy(true);onStatusInvalidated?.();
     try{await read();setStatus('Credential review states loaded.');}catch(e){setView(null);clear();setStatus(e instanceof Error?e.message:'Readback unavailable.');}
-    finally{lock.current=false;setBusy(false);}
+    finally{lock.current=false;setBusy(false);onStatusInvalidated?.();}
   }
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(lock.current||!view||!file||!confirmed)return;
     if(file.size<4||file.size>5*1024*1024||!['application/pdf','image/png','image/jpeg'].includes(file.type)){setStatus('Choose a fictional PDF, PNG or JPEG up to 5 MB.');return;}
-    lock.current=true;setBusy(true);setStatus('Submitting private fixture…');
+    lock.current=true;setBusy(true);onStatusInvalidated?.();setStatus('Submitting private fixture…');
     try{
       const form=new FormData();form.set('credentialType',type);form.set('file',file);form.set('fictional','yes');
       const r=await fetch(endpoint,{method:'POST',body:form,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(30000)});
@@ -50,7 +50,7 @@ export function PrivateCredentialWorkspace(){
       try{await read();setStatus('Private submission recorded. Independent review is still required.');}
       catch{setView(null);setStatus('Submission recorded, but updated status unavailable. Reconnect to review it.');}
     }catch{clear();setView(null);setStatus('Submission outcome unknown. Reconnect before retrying; do not submit duplicates.');}
-    finally{lock.current=false;setBusy(false);}
+    finally{lock.current=false;setBusy(false);onStatusInvalidated?.();}
   }
   return <section aria-label="Private pharmacy credential workspace" className="space-y-4 rounded-2xl border border-[#d6e2f4] p-4">
     <header><p className="text-xs font-semibold text-[#1259ba]">WhatsMedi Pharmacy Network™</p><h3 className="mt-1 text-lg font-semibold text-[#112290]">Drug licence and pharmacist credentials</h3><p className="mt-1 text-sm text-slate-600">Restricted preview. Use fictional evidence only. Do not upload real licences, photographs, identity documents or patient information.</p></header>

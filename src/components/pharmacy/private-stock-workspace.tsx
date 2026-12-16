@@ -14,7 +14,7 @@ function message(status:number){
   if(status===400||status===413||status===415)return 'The stock or profile was rejected. Check the file format, fields and observation time.';
   return 'Private storage is unavailable. No save has been confirmed.';
 }
-export function PrivateStockWorkspace(){
+export function PrivateStockWorkspace({onStatusInvalidated}: {onStatusInvalidated?:()=>void} = {}){
   const [ready,setReady]=useState(false);
   const [busy,setBusy]=useState(false);
   const [receipt,setReceipt]=useState<Receipt|null>(null);
@@ -33,7 +33,7 @@ export function PrivateStockWorkspace(){
   function resetAccess(){setReady(false);setReceipt(null);setProfile(blank);clearUpload();pending.current=null;setUncertain(false);}
   async function load(){
     if(lock.current)return;
-    lock.current=true;setBusy(true);setStatus('Loading private draft…');
+    lock.current=true;setBusy(true);onStatusInvalidated?.();setStatus('Loading private draft…');
     try{
       const response=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000)});
       if(!response.ok){if(response.status===401||response.status===403||response.status===503)resetAccess();setStatus(message(response.status));return;}
@@ -43,7 +43,7 @@ export function PrivateStockWorkspace(){
       setReceipt(saved);setProfile(saved?.disclosure??blank);clearUpload();pending.current=null;setUncertain(false);setReady(true);
       setStatus(saved?'Saved draft loaded from the backend.':'No saved private draft exists. You may prepare a fictional retail pharmacy draft.');
     }catch{resetAccess();setStatus('Could not load private storage. No draft status is confirmed.');}
-    finally{lock.current=false;setBusy(false);}
+    finally{lock.current=false;setBusy(false);onStatusInvalidated?.();}
   }
   async function chooseFile(file:File|undefined){
     const epoch=++fileEpoch.current;
@@ -59,7 +59,7 @@ export function PrivateStockWorkspace(){
   async function save(event?:FormEvent<HTMLFormElement>){
     event?.preventDefault();
     if(lock.current||!ready||(!pending.current&&(!csv||!confirmed)))return;
-    lock.current=true;setBusy(true);
+    lock.current=true;setBusy(true);onStatusInvalidated?.();
     try{
       if(!pending.current){
         const clean=parsePharmacyDraft(profile);
@@ -89,7 +89,7 @@ export function PrivateStockWorkspace(){
         setStatus('Private draft saved. Reload to verify the persisted version.');
       }catch{setUncertain(true);setStatus('Save receipt could not be verified. Retry the same submission or reload.');}
     }catch(error){setStatus(error instanceof Error?error.message:'Invalid draft');}
-    finally{lock.current=false;setBusy(false);}
+    finally{lock.current=false;setBusy(false);onStatusInvalidated?.();}
   }
   const field=(key:'legalName'|'premisesAddress'|'district'|'pinCode',label:string,max:number)=><label className="grid gap-1 text-sm font-medium">{label}<input required maxLength={max} value={profile[key]} onChange={e=>setProfile(v=>({...v,[key]:e.target.value}))} className="rounded-lg border p-2" /></label>;
   return <section className="space-y-4 rounded-xl border p-4" aria-label="Private stock and disclosure workspace">

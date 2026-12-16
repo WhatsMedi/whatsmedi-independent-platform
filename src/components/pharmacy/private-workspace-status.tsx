@@ -29,10 +29,10 @@ function parse(value:unknown):View{
   }
   return {checkedAt:r.checkedAt,draft,credentials:{credentials}};
 }
-export function PrivateWorkspaceStatus(){
+export function PrivateWorkspaceStatus({invalidated=false}: {invalidated?:boolean} = {}){
   const [view,setView]=useState<View|null>(null);
   const [busy,setBusy]=useState(false);
-  const [status,setStatus]=useState('Connect to read current credential and stock-draft status from the private backend.');
+  const [status,setStatus]=useState(invalidated ? 'Previous summary cleared. Refresh to read the current saved credential and stock-draft status.' : 'Connect to read current credential and stock-draft status from the private backend.');
   const lock=useRef(false);
   async function refresh(){
     if(lock.current)return;
