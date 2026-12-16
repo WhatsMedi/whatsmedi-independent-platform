@@ -117,6 +117,9 @@ export function profileFromActivation(status: Record<string, unknown>): Pharmacy
   const text = (key: string) => status[key];
   if (!['provider_id', 'provider_type', 'private_presence_path', 'verification_status', 'lifecycle_state'].every((key) => typeof text(key) === 'string'))
     reject('Provider activation profile unavailable', '42501');
+  // Missing or malformed release flags are not evidence that a gate is closed.
+  if (typeof text('public_listing_enabled') !== 'boolean' || typeof text('regulated_services_enabled') !== 'boolean')
+    reject('Explicit pharmacy release gate evidence required');
   return {
     accountId: '', // The trusted route fills this from AccountAuthorization, never from database projection input.
     providerId: text('provider_id') as string,
