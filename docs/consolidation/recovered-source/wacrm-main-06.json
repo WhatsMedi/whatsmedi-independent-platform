@@ -1,0 +1,78 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "ref": "404bd6da5dfe38f30cd936a645d0890745650116",
+  "records": [
+    {
+      "path": "src/app/api/ai/autoreply/[conversationId]/route.ts",
+      "blob": "aaa69fbb27a4879768639441ba6b7f8f71645a12",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-aaa69fbb27a4879768639441ba6b7f8f71645a12.source"
+    },
+    {
+      "path": "src/app/api/ai/config/route.ts",
+      "blob": "08025dffbe1beb37cdbe9823637e2d4ebb50904e",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-08025dffbe1beb37cdbe9823637e2d4ebb50904e.source"
+    },
+    {
+      "path": "src/app/api/ai/draft/route.ts",
+      "blob": "0f359953f7d735ff4bab33e08eeb9cdfd1848c8c",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-0f359953f7d735ff4bab33e08eeb9cdfd1848c8c.source"
+    },
+    {
+      "path": "src/app/api/ai/knowledge/[id]/route.ts",
+      "blob": "6b7d151e1928779f1e0c3bae71a0257601a1a630",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-6b7d151e1928779f1e0c3bae71a0257601a1a630.source"
+    },
+    {
+      "path": "src/app/api/ai/knowledge/reindex/route.ts",
+      "blob": "875ddf8b113512e6757e08fca73313750b704c07",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-875ddf8b113512e6757e08fca73313750b704c07.source"
+    },
+    {
+      "path": "src/app/api/ai/knowledge/route.ts",
+      "blob": "8cede6b6b80b973fe9ad9337c8990e4cbf6dfd7c",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-8cede6b6b80b973fe9ad9337c8990e4cbf6dfd7c.source"
+    },
+    {
+      "path": "src/app/api/ai/playground/route.ts",
+      "blob": "12ff0db0ef77eaeeb07b8abd194af4e1791bd498",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-12ff0db0ef77eaeeb07b8abd194af4e1791bd498.source"
+    },
+    {
+      "path": "src/app/api/ai/test/route.ts",
+      "blob": "8fa1f5f014dc75e4d9792de6f81ad7cc09555bb2",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-8fa1f5f014dc75e4d9792de6f81ad7cc09555bb2.source"
+    },
+    {
+      "path": "src/app/api/health/route.test.ts",
+      "blob": "428f8c0a5060d493630b17b79c8be21cd3e49cb7",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-428f8c0a5060d493630b17b79c8be21cd3e49cb7.source"
+    },
+    {
+      "path": "src/app/api/health/route.ts",
+      "blob": "e6919d114f4b7633204e7b82d7508c29fa327c43",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-e6919d114f4b7633204e7b82d7508c29fa327c43.source"
+    },
+    {
+      "path": "src/app/api/invitations/[token]/peek/route.ts",
+      "blob": "ef25a4f0452f3902e1e3f64184ad39162257296b",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ef25a4f0452f3902e1e3f64184ad39162257296b.source"
+    },
+    {
+      "path": "src/app/api/invitations/[token]/redeem/route.ts",
+      "blob": "538e6fe9a6f4ff43d7c036f0c3f60b23de6d9ded",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-538e6fe9a6f4ff43d7c036f0c3f60b23de6d9ded.source"
+    }
+  ]
+}
