@@ -1,0 +1,75 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+const { adminState, requireAdminMfa, requireRole, verifyPhoneNumber } = vi.hoisted(() => ({
+  adminState: {
+    config: { id: 'cfg-1', phone_number_id: '123456', updated_at: '2026-10-05T00:00:00.000Z' } as Record<string, unknown> | null,
+    updatePayload: null as Record<string, unknown> | null,
+    updateResult: { id: 'cfg-1' } as Record<string, unknown> | null,
+    updateCalls: 0,
+  },
+  requireRole: vi.fn(), requireAdminMfa: vi.fn(), verifyPhoneNumber: vi.fn(),
+}))
+
+vi.mock('@/lib/auth/account', () => ({
+  requireRole,
+  toErrorResponse: vi.fn((error: { message?: string; status?: number }) => Response.json({ error: error.message || 'Forbidden' }, { status: error.status || 403 })),
+}))
+vi.mock('@/lib/auth/assurance', () => ({ requireAdminMfa }))
+vi.mock('@/lib/whatsapp/meta-api', () => ({ verifyPhoneNumber }))
+vi.mock('@supabase/supabase-js', () => ({
+  createClient: vi.fn(() => ({ from: vi.fn(() => {
+    let updating = false
+    const builder: Record<string, unknown> = {}
+    builder.select = vi.fn(() => builder); builder.eq = vi.fn(() => builder)
+    builder.maybeSingle = vi.fn(async () => ({ data: updating ? adminState.updateResult : adminState.config, error: null }))
+    builder.update = vi.fn((payload: Record<string, unknown>) => { updating = true; adminState.updatePayload = payload; adminState.updateCalls += 1; return builder })
+    return builder
+  }) })),
+}))
+
+import { decrypt } from '@/lib/whatsapp/encryption'
+import { PATCH } from './route'
+
+const ORIGINAL_KEY = process.env.ENCRYPTION_KEY
+const ACCESS_TOKEN = 'synthetic-meta-access-token'
+const VERIFY_TOKEN = 'synthetic-webhook-verify-token'
+const context = { accountId: 'acct-1', userId: 'user-1', role: 'admin', supabase: {} as never }
+const request = (body: Record<string, unknown>) => new Request('https://example.test/api/whatsapp/config/recover', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+
+describe('PATCH /api/whatsapp/config/recover', () => {
+  beforeEach(() => {
+    process.env.ENCRYPTION_KEY = 'ab'.repeat(32)
+    adminState.config = { id: 'cfg-1', phone_number_id: '123456', updated_at: '2026-10-05T00:00:00.000Z' }
+    adminState.updatePayload = null; adminState.updateResult = { id: 'cfg-1' }; adminState.updateCalls = 0
+    requireRole.mockResolvedValue(context); requireAdminMfa.mockResolvedValue(undefined); verifyPhoneNumber.mockResolvedValue({ verified_name: 'Synthetic Test Number' })
+  })
+  afterEach(() => { if (ORIGINAL_KEY === undefined) delete process.env.ENCRYPTION_KEY; else process.env.ENCRYPTION_KEY = ORIGINAL_KEY; vi.restoreAllMocks() })
+
+  it('requires admin AAL2 MFA, Meta-validates, and replaces only encrypted credential fields', async () => {
+    const log = vi.spyOn(console, 'info').mockImplementation(() => undefined)
+    const response = await PATCH(request({ access_token: ACCESS_TOKEN, verify_token: VERIFY_TOKEN }))
+    expect(response.status).toBe(200); expect(requireRole).toHaveBeenCalledWith('admin'); expect(requireAdminMfa).toHaveBeenCalledWith(context.supabase, 'admin')
+    expect(verifyPhoneNumber).toHaveBeenCalledWith({ phoneNumberId: '123456', accessToken: ACCESS_TOKEN }); expect(adminState.updateCalls).toBe(1)
+    expect(Object.keys(adminState.updatePayload ?? {}).sort()).toEqual(['access_token', 'updated_at', 'verify_token'])
+    expect(decrypt(String(adminState.updatePayload?.access_token))).toBe(ACCESS_TOKEN); expect(decrypt(String(adminState.updatePayload?.verify_token))).toBe(VERIFY_TOKEN)
+    expect(log.mock.calls.flat().join(' ')).not.toContain(ACCESS_TOKEN); expect(log.mock.calls.flat().join(' ')).not.toContain(VERIFY_TOKEN)
+  })
+  it('rejects a caller without admin permission before reading or writing', async () => {
+    requireRole.mockRejectedValueOnce(Object.assign(new Error('Insufficient role'), { name: 'ForbiddenError', status: 403 }))
+    expect((await PATCH(request({ access_token: ACCESS_TOKEN, verify_token: VERIFY_TOKEN }))).status).toBe(403); expect(requireAdminMfa).not.toHaveBeenCalled(); expect(adminState.updateCalls).toBe(0)
+  })
+  it('rejects failed privileged MFA before Meta validation or writes', async () => {
+    requireAdminMfa.mockRejectedValueOnce(Object.assign(new Error('Administrator MFA required'), { name: 'ForbiddenError', status: 403 }))
+    expect((await PATCH(request({ access_token: ACCESS_TOKEN, verify_token: VERIFY_TOKEN }))).status).toBe(403); expect(verifyPhoneNumber).not.toHaveBeenCalled(); expect(adminState.updateCalls).toBe(0)
+  })
+  it('returns conflict when the configuration changes concurrently', async () => {
+    adminState.updateResult = null
+    const response = await PATCH(request({ access_token: ACCESS_TOKEN, verify_token: VERIFY_TOKEN })); expect(response.status).toBe(409); expect(adminState.updateCalls).toBe(1)
+  })
+  it('does not write or disclose credentials on Meta network failure', async () => {
+    verifyPhoneNumber.mockRejectedValueOnce(new Error('synthetic network failure')); const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const response = await PATCH(request({ access_token: ACCESS_TOKEN, verify_token: VERIFY_TOKEN })); const body = await response.json()
+    expect(response.status).toBe(502); expect(adminState.updateCalls).toBe(0); expect(JSON.stringify(body)).not.toContain(ACCESS_TOKEN); expect(JSON.stringify(body)).not.toContain(VERIFY_TOKEN)
+    expect(errorLog.mock.calls.flat().join(' ')).not.toContain(ACCESS_TOKEN); expect(errorLog.mock.calls.flat().join(' ')).not.toContain(VERIFY_TOKEN)
+  })
+})

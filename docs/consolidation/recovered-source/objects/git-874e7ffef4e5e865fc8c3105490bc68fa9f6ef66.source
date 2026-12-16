@@ -1,0 +1,12 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { ForbiddenError } from '@/lib/auth/account'
+import { hasMinRole, type AccountRole } from '@/lib/auth/roles'
+
+/** Require a verified AAL2 session for credential recovery, independent of account MFA policy. */
+export async function requireAdminMfa(supabase: SupabaseClient, role: AccountRole): Promise<void> {
+  if (!hasMinRole(role, 'admin')) throw new ForbiddenError('Admin access required')
+  const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+  if (error || data?.currentLevel !== 'aal2') {
+    throw new ForbiddenError('MFA verification required')
+  }
+}
