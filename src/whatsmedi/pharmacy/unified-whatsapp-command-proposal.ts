@@ -57,13 +57,12 @@ export function proposePharmacyCommand(raw: unknown, login: WorkspaceLoginResult
   const id = classifyPharmacyCommand(raw);
   if (!id) return proposal('unrecognized');
   const cap = PHARMACY_MVP_CAPABILITIES[id];
-  if (cap.phase === 'DEFERRED' || (cap.whatsapp as string) === 'blocked') return proposal('blocked', id);
+  if (cap.phase === 'DEFERRED' || cap.whatsapp === 'blocked') return proposal('blocked', id);
   if (login.state !== 'selected') return proposal('authentication_required');
   const role = login.workspace.role;
   if (!(cap.roles as readonly string[]).includes(role) || (role as string) === 'ai_agent')
     return proposal('role_denied');
   // Sensitive actions, including workspace switching, never become ordinary chat actions.
   const surface = cap.sensitive ? 'secure_handoff_candidate' : cap.whatsapp;
-  if (surface === 'blocked') return proposal('blocked', id);
   return proposal('candidate', id, surface);
 }
