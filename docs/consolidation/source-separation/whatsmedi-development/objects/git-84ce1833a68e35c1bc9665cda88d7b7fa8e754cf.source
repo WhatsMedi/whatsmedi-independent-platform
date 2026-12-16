@@ -1,0 +1,71 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+
+const APP_ID = '1650348346878722';
+const CONFIG_ID = '1060490313616108';
+type FacebookSdk = {
+  init: (options: Record<string, unknown>) => void;
+  login: (callback: (result: { authResponse?: { code?: string }; status?: string }) => void, options: Record<string, unknown>) => void;
+};
+declare global { interface Window { FB?: FacebookSdk; fbAsyncInit?: () => void } }
+
+export function CoexistenceLaunchDiagnostic() {
+  const [ready, setReady] = useState(false);
+  const [state, setState] = useState('Launch not started.');
+  useEffect(() => {
+    let mounted = true;
+    const init = () => {
+      window.FB?.init({ appId: APP_ID, cookie: true, xfbml: false, version: 'v26.0' });
+      if (mounted) setReady(Boolean(window.FB));
+    };
+    if (window.FB) init();
+    else {
+      window.fbAsyncInit = init;
+      if (!document.getElementById('nkhc-facebook-sdk')) {
+        const script = document.createElement('script');
+        script.id = 'nkhc-facebook-sdk';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.src = 'https://connect.facebook.net/en_US/sdk.js';
+        script.onerror = () => { if (mounted) setState('Meta JavaScript SDK could not load.'); };
+        document.head.appendChild(script);
+      }
+    }
+    function onMessage(event: MessageEvent) {
+      if (event.origin !== 'https://www.facebook.com' && event.origin !== 'https://web.facebook.com') return;
+      let payload: unknown;
+      try { payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
+      if (!payload || typeof payload !== 'object' || !('type' in payload) || (payload as { type?: string }).type !== 'WA_EMBEDDED_SIGNUP') return;
+      const eventName = (payload as { event?: string }).event;
+      // Deliberately do not persist or display business identifiers, auth codes, or tokens.
+      setState(eventName === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING' ? 'Meta reported Coexistence onboarding completed. Server-side code exchange and subscription still require a separate approved implementation.' : eventName === 'CANCEL' ? 'Meta onboarding cancelled.' : eventName === 'ERROR' ? 'Meta onboarding error. Review Meta eligibility and app approval.' : 'Meta onboarding event received.');
+    }
+    window.addEventListener('message', onMessage);
+    return () => { mounted = false; window.removeEventListener('message', onMessage); };
+  }, []);
+
+  const launch = () => {
+    if (!window.FB || !ready) { setState('Meta SDK not ready.'); return; }
+    setState('Opening Meta Coexistence onboarding...');
+    window.FB.login((response) => {
+      // Intentionally do not log, display, or exchange a short-lived OAuth code.
+      if (response.authResponse?.code) setState('Meta returned a temporary authorization code. No credentials were stored or exchanged. A secure server-side completion flow is still needed.');
+      else if (response.status !== 'connected') setState('Meta onboarding was cancelled or not authorized.');
+    }, {
+      config_id: CONFIG_ID,
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3' },
+    });
+  };
+  return (
+    <div className="rounded-lg border p-4 space-y-3">
+      <h3 className="font-semibold">NKHC WhatsApp Business App Coexistence — diagnostic launch</h3>
+      <p className="text-sm text-muted-foreground">Opens the official Meta onboarding popup using the existing NKHC app. This diagnostic does not change WACRM credentials, register a number, or store onboarding results. Only continue in Meta if it explicitly offers retaining your existing Business App number.</p>
+      <Button type="button" disabled={!ready} onClick={launch}>Launch Meta Coexistence</Button>
+      <p role="status" className="text-sm">{state}</p>
+    </div>
+  );
+}

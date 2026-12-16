@@ -1,0 +1,99 @@
+/**
+ * WhatsMedi HealthMap: private, pure projection from governed events.
+ * No webhook authentication, consent collection or durable persistence here.
+ * Caller MUST verify signatures, tenancy, authorisation, consent and source provenance.
+ * Never export the underlying events or subjectKey to a public endpoint.
+ */
+export type HealthMapMetric =
+  | "diabetes_mention"
+  | "diabetes_self_report"
+  | "diabetes_confirmed"
+  | "hba1c_request"
+  | "care_service_completed";
+
+export type HealthMapInput = {
+  eventId: string;
+  sourceEventId: string;
+  subjectKey: string; // internal pseudonymous identity; never publish
+  tenantId: string;
+  geoCode: string; // authoritative region code, not free-form or coordinates
+  period: string; // validated UTC month YYYY-MM
+  metric: HealthMapMetric;
+  provenance: "seeker_statement" | "clinician_verified" | "workflow_verified";
+  eligibleForAnalytics: boolean; // derived from applicable consent/purpose policy
+  sourceVerified: boolean; // caller must verify cryptographically/operationally
+  operation: "upsert" | "retract";
+};
+
+export type HealthMapAggregate = {
+  geoCode: string;
+  period: string;
+  metric: HealthMapMetric;
+  count: number | null;
+  suppressed: boolean;
+  freshness: "snapshot"; // do not imply real-time
+};
+
+const METRICS: readonly HealthMapMetric[] = [
+  "diabetes_mention", "diabetes_self_report", "diabetes_confirmed",
+  "hba1c_request", "care_service_completed",
+];
+
+const provenanceAllowed: Record<HealthMapMetric, HealthMapInput["provenance"][]> = {
+  diabetes_mention: ["seeker_statement"],
+  diabetes_self_report: ["seeker_statement"],
+  diabetes_confirmed: ["clinician_verified"],
+  hba1c_request: ["workflow_verified"],
+  care_service_completed: ["workflow_verified"],
+};
+
+const periodPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
+const codePattern = /^[A-Z0-9_-]{2,40}$/;
+
+/** Internal replay-safe projector. Holds no clinical narrative or exact coordinates. */
+export class HealthMapProjection {
+  private readonly seen = new Set<string>();
+  private readonly active = new Map<string, HealthMapInput>();
+
+  apply(input: HealthMapInput): boolean {
+    if (!input.eventId || !input.sourceEventId || !input.subjectKey || !input.tenantId) return false;
+    if (this.seen.has(input.eventId)) return false;
+    if (!codePattern.test(input.geoCode) || !periodPattern.test(input.period)) return false;
+    if (!METRICS.includes(input.metric)) return false;
+    if (!input.sourceVerified || !input.eligibleForAnalytics) return false;
+    if (!provenanceAllowed[input.metric].includes(input.provenance)) return false;
+
+    // Only the same tenant and subject may change an existing source fact.
+    const existing = this.active.get(input.sourceEventId);
+    if (existing && (existing.tenantId !== input.tenantId || existing.subjectKey !== input.subjectKey)) return false;
+
+    this.seen.add(input.eventId);
+    if (input.operation === "retract") {
+      this.active.delete(input.sourceEventId);
+    } else if (input.operation === "upsert") {
+      this.active.set(input.sourceEventId, { ...input });
+    } else {
+      return false;
+    }
+    return true;
+  }
+
+  /** For public release, caller supplies a reviewed coarse geography and closed period.
+   * No free-form querying, arbitrary filter intersection or locality drill-down.
+   * k threshold is a floor, not proof of resistance to differencing attacks.
+   */
+  publicSnapshot(geoCode: string, period: string, minCohort = 20): HealthMapAggregate[] {
+    if (!codePattern.test(geoCode) || !periodPattern.test(period)) throw new Error("Invalid geography/period");
+    if (!Number.isInteger(minCohort) || minCohort < 20) throw new Error("Public minimum cohort must be >=20");
+    return METRICS.map((metric) => {
+      const distinct = new Set<string>();
+      for (const event of this.active.values()) {
+        if (event.geoCode === geoCode && event.period === period && event.metric === metric) {
+          distinct.add(event.subjectKey);
+        }
+      }
+      const suppressed = distinct.size < minCohort;
+      return { geoCode, period, metric, count: suppressed ? null : distinct.size, suppressed, freshness: "snapshot" };
+    });
+  }
+}
