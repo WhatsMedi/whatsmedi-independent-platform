@@ -1,0 +1,213 @@
+import { createHmac, randomBytes } from 'node:crypto';
+
+import { NextResponse } from 'next/server';
+
+import { POST as receiveWhatsMediEvent } from '@/app/api/v1/integrations/whatsmedi/events/route';
+import { supabaseAdmin } from '@/lib/automations/admin-client';
+import {
+  arrayValue,
+  normalizeWebsiteMobile,
+  textValue,
+} from '@/lib/integrations/whatsmedi';
+import { checkRateLimit, rateLimitResponse } from '@/lib/rate-limit';
+
+export const runtime = 'nodejs';
+
+// Explicitly trust release aliases; do not wildcard arbitrary vercel.app hosts.
+const APPROVED_RELEASE_ORIGINS = new Set([
+  'https://whatsmedi-home-public-review.vercel.app',
+  'https://whatsmedi-frozen-final-master.vercel.app',
+  'https://whatsmedi-merged-master-review.vercel.app',
+]);
+
+function env(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`missing_env:${name}`);
+  return value;
+}
+
+function allowedOrigin(origin: string): boolean {
+  if (APPROVED_RELEASE_ORIGINS.has(origin)) return true;
+  if (/^https:\/\/whatsmedi-home-public-review-[a-z0-9-]+-drsmhealth-2137\.vercel\.app$/i.test(origin)) return true;
+  return /^http:\/\/localhost(?::\d+)?$/i.test(origin);
+}
+
+function cors(origin: string): Record<string, string> {
+  return allowedOrigin(origin)
+    ? {
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Methods': 'POST,OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Max-Age': '600',
+        Vary: 'Origin',
+      }
+    : { Vary: 'Origin' };
+}
+
+function json(origin: string, body: Record<string, unknown>, status = 200) {
+  return NextResponse.json(body, { status, headers: cors(origin) });
+}
+
+export async function OPTIONS(request: Request) {
+  const origin = request.headers.get('origin') ?? '';
+  if (!allowedOrigin(origin)) return new NextResponse(null, { status: 403 });
+  return new NextResponse(null, { status: 204, headers: cors(origin) });
+}
+
+export async function POST(request: Request) {
+  const origin = request.headers.get('origin') ?? '';
+  if (!allowedOrigin(origin)) return json(origin, { ok: false, error: 'origin_not_allowed' }, 403);
+
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0]?.trim() || 'unknown';
+  const limit = await checkRateLimit(`whatsmedi-pharmacy-intake:${ip}`, { limit: 15, windowMs: 60_000 });
+  if (!limit.success) {
+    const response = rateLimitResponse(limit);
+    for (const [key, value] of Object.entries(cors(origin))) response.headers.set(key, value);
+    return response;
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    const parsed = await request.json();
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error();
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return json(origin, { ok: false, error: 'invalid_json' }, 400);
+  }
+
+  const mobile = normalizeWebsiteMobile(body.mobile);
+  const name = textValue(body.name, 120);
+  const location = textValue(body.location, 240);
+  const source = textValue(body.source, 80) || 'pharmacy-website';
+  const medicineList = textValue(body.medicineList, 4000);
+  const clientRequestId = textValue(body.clientRequestId, 100).replace(/[^a-zA-Z0-9_.:-]/g, '');
+  const documentIds = arrayValue(body.prescriptionDocumentIds)
+    .map((value) => textValue(value, 80))
+    .filter((value) => /^[0-9a-f-]{36}$/i.test(value))
+    .slice(0, 4);
+
+  if (!mobile) return json(origin, { ok: false, error: 'invalid_mobile' }, 400);
+  if (!location) return json(origin, { ok: false, error: 'location_required' }, 400);
+  if (!medicineList && documentIds.length === 0) {
+    return json(origin, { ok: false, error: 'request_details_required' }, 400);
+  }
+  if (body.consent !== true) return json(origin, { ok: false, error: 'consent_required' }, 400);
+
+  const accountId = env('WACRM_INTEGRATION_ACCOUNT_ID');
+  const secret = env('WACRM_INTEGRATION_SECRET');
+  const db = supabaseAdmin();
+
+  if (clientRequestId) {
+    const existing = await db
+      .from('whatsmedi_pharmacy_intake_requests')
+      .select('request_id,status,crm_contact_id,crm_deal_id')
+      .eq('account_id', accountId)
+      .eq('client_request_id', clientRequestId)
+      .maybeSingle();
+
+    if (existing.error) return json(origin, { ok: false, error: 'database_error' }, 500);
+    if (existing.data) {
+      return json(origin, {
+        ok: true,
+        duplicate: true,
+        requestId: existing.data.request_id,
+        status: existing.data.status,
+      });
+    }
+  }
+
+  const suffix = `${Date.now().toString(36)}-${randomBytes(4).toString('hex')}`;
+  const requestId = `req-${suffix}`;
+  const eventId = `evt-${suffix}`;
+  const requestType = medicineList && documentIds.length ? 'mixed' : documentIds.length ? 'prescription' : 'medicine_list';
+
+  const inserted = await db.from('whatsmedi_pharmacy_intake_requests').insert({
+    account_id: accountId,
+    request_id: requestId,
+    client_request_id: clientRequestId || null,
+    customer_name: name || null,
+    mobile_e164: mobile,
+    location_text: location,
+    request_type: requestType,
+    medicine_list_text: medicineList || null,
+    prescription_document_ids: documentIds,
+    source,
+    consent_version: 'pharmacy-request-v1',
+    consent_at: new Date().toISOString(),
+    status: 'RECEIVED',
+    crm_event_id: eventId,
+  });
+  if (inserted.error) return json(origin, { ok: false, error: 'database_error' }, 500);
+
+  const itemCount = Math.max(
+    medicineList.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean).length,
+    documentIds.length ? 1 : 0,
+  );
+
+  const event = {
+    eventId,
+    type: 'whatsmedi.request.created',
+    source: 'whatsmedi-pharmacy-website',
+    schemaVersion: 1,
+    createdAt: new Date().toISOString(),
+    entity: { type: 'pharmacy_request', id: requestId },
+    payload: {
+      contact: { mobile, name: name || mobile },
+      request: {
+        id: requestId,
+        state: 'RECEIVED',
+        location,
+        items: Array.from({ length: itemCount }, () => ({ redacted: true })),
+      },
+    },
+  };
+
+  const rawEvent = JSON.stringify(event);
+  const timestamp = String(Date.now());
+  const signature = createHmac('sha256', secret)
+    .update(`${timestamp}.${rawEvent}`)
+    .digest('hex');
+
+  const crmResponse = await receiveWhatsMediEvent(
+    new Request('http://internal/api/v1/integrations/whatsmedi/events', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-whatsmedi-event-id': eventId,
+        'x-whatsmedi-timestamp': timestamp,
+        'x-whatsmedi-signature': `sha256=${signature}`,
+      },
+      body: rawEvent,
+    }),
+  );
+
+  const crmResult = (await crmResponse.json()) as Record<string, unknown>;
+
+  if (!crmResponse.ok || crmResult.ok !== true) {
+    await db
+      .from('whatsmedi_pharmacy_intake_requests')
+      .update({ status: 'FAILED', last_error: textValue(crmResult.error, 120), updated_at: new Date().toISOString() })
+      .eq('account_id', accountId)
+      .eq('request_id', requestId);
+    return json(origin, { ok: false, requestId, error: 'crm_bridge_failed' }, 502);
+  }
+
+  await db
+    .from('whatsmedi_pharmacy_intake_requests')
+    .update({
+      status: 'CRM_CREATED',
+      crm_contact_id: crmResult.contactId || null,
+      crm_deal_id: crmResult.workItemId || null,
+      last_error: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('account_id', accountId)
+    .eq('request_id', requestId);
+
+  return json(origin, {
+    ok: true,
+    requestId,
+    status: 'RECEIVED',
+    workItemStage: crmResult.workItemStage || 'Request Received',
+  }, 201);
+}

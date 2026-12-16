@@ -1,0 +1,518 @@
+import { NextResponse } from 'next/server';
+
+import { supabaseAdmin } from '@/lib/automations/admin-client';
+import {
+  findOrCreateContact,
+  resolveAuditUserId,
+} from '@/lib/api/v1/contacts';
+import {
+  arrayValue,
+  normalizeWebsiteMobile,
+  numberValue,
+  objectValue,
+  parseWhatsMediEvent,
+  textValue,
+  verifyWhatsMediSignature,
+} from '@/lib/integrations/whatsmedi';
+
+export const runtime = 'nodejs';
+
+const PIPELINE_NAME = 'WhatsMedi Pharmacy';
+const STAGES = [
+  { name: 'Request Received', position: 0, color: '#25D366' },
+  { name: 'Quote Ready', position: 1, color: '#0EA5E9' },
+  { name: 'Order Created', position: 2, color: '#8B5CF6' },
+  { name: 'Fulfilment', position: 3, color: '#F59E0B' },
+  { name: 'Completed', position: 4, color: '#16A34A' },
+  { name: 'Exception', position: 5, color: '#DC2626' },
+] as const;
+
+function env(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`missing_env:${name}`);
+  return value;
+}
+
+function stageForEvent(type: string, payload: Record<string, unknown>): string {
+  if (type === 'whatsmedi.request.created') return 'Request Received';
+  if (type === 'whatsmedi.quote.ready') return 'Quote Ready';
+  if (type === 'whatsmedi.order.created') return 'Order Created';
+  if (type === 'whatsmedi.order.verified') return 'Completed';
+
+  const order = objectValue(payload.order);
+  const state = textValue(order.state || payload.state, 60).toUpperCase();
+  if (state === 'VERIFIED' || state === 'DELIVERED') return 'Completed';
+  if (state === 'CANCELLED' || state === 'DELIVERY_FAILED') return 'Exception';
+  return 'Fulfilment';
+}
+
+function requestIdFor(type: string, payload: Record<string, unknown>, entityId: string) {
+  if (type === 'whatsmedi.request.created') {
+    const request = objectValue(payload.request);
+    return textValue(request.id || entityId, 100);
+  }
+  return textValue(payload.requestId, 100);
+}
+
+function eventSummary(
+  type: string,
+  eventId: string,
+  payload: Record<string, unknown>
+): Record<string, unknown> {
+  const requestId = requestIdFor(type, payload, '');
+  const quote = objectValue(payload.quote);
+  const order = objectValue(payload.order);
+  const contact = objectValue(payload.contact);
+  const items = arrayValue(
+    objectValue(payload.request).items || objectValue(payload.order).items
+  );
+  return {
+    eventId,
+    type,
+    requestId: requestId || null,
+    quoteId: textValue(quote.id || payload.quoteId, 100) || null,
+    orderId: textValue(order.id, 100) || null,
+    state:
+      textValue(order.state || quote.state || objectValue(payload.request).state, 60) ||
+      null,
+    customerMobilePresent: Boolean(textValue(contact.mobile, 30)),
+    itemCount: items.length || undefined,
+    total: numberValue(order.total ?? quote.total),
+    currency: textValue(order.currency || quote.currency, 8) || null,
+    pharmacy: textValue(objectValue(order.pharmacy).name || objectValue(quote.pharmacy).name, 120) || null,
+  };
+}
+
+async function ensurePipeline(
+  db: ReturnType<typeof supabaseAdmin>,
+  accountId: string,
+  auditUserId: string
+) {
+  let { data: pipeline, error } = await db
+    .from('pipelines')
+    .select('id')
+    .eq('account_id', accountId)
+    .eq('name', PIPELINE_NAME)
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  if (!pipeline) {
+    const created = await db
+      .from('pipelines')
+      .insert({
+        account_id: accountId,
+        user_id: auditUserId,
+        name: PIPELINE_NAME,
+      })
+      .select('id')
+      .single();
+    if (created.error || !created.data) throw created.error ?? new Error('pipeline_create_failed');
+    pipeline = created.data;
+  }
+
+  const { data: existingStages, error: stagesError } = await db
+    .from('pipeline_stages')
+    .select('id,name,position')
+    .eq('pipeline_id', pipeline.id);
+  if (stagesError) throw stagesError;
+
+  const byName = new Map((existingStages ?? []).map((s) => [s.name as string, s]));
+  for (const stage of STAGES) {
+    if (byName.has(stage.name)) continue;
+    const inserted = await db
+      .from('pipeline_stages')
+      .insert({
+        pipeline_id: pipeline.id,
+        name: stage.name,
+        position: stage.position,
+        color: stage.color,
+      })
+      .select('id,name,position')
+      .single();
+    if (inserted.error || !inserted.data) {
+      throw inserted.error ?? new Error('stage_create_failed');
+    }
+    byName.set(stage.name, inserted.data);
+  }
+
+  return { pipelineId: pipeline.id as string, stages: byName };
+}
+
+async function addTimelineNote(args: {
+  db: ReturnType<typeof supabaseAdmin>;
+  accountId: string;
+  auditUserId: string;
+  contactId: string;
+  eventId: string;
+  eventType: string;
+  requestId: string;
+  entityId: string;
+  payload: Record<string, unknown>;
+}) {
+  const { db, accountId, auditUserId, contactId, eventId, eventType, requestId, entityId, payload } =
+    args;
+
+  const quote = objectValue(payload.quote);
+  const order = objectValue(payload.order);
+  const request = objectValue(payload.request);
+  const pharmacy = objectValue(order.pharmacy || quote.pharmacy);
+  const state =
+    textValue(order.state || quote.state || request.state, 60) ||
+    eventType.replace('whatsmedi.', '');
+  const quoteId = textValue(quote.id || payload.quoteId, 100);
+  const orderId = textValue(order.id, 100);
+  const total = numberValue(order.total ?? quote.total);
+
+  const parts = [
+    '[WhatsMedi Pharmacy]',
+    state,
+    requestId ? `Request ${requestId}` : '',
+    quoteId ? `Quote ${quoteId}` : '',
+    orderId ? `Order ${orderId}` : '',
+    textValue(pharmacy.name, 120) ? `Pharmacy: ${textValue(pharmacy.name, 120)}` : '',
+    total !== null ? `Value: ₹${total.toFixed(2)}` : '',
+    `Event: ${eventId}`,
+  ].filter(Boolean);
+
+  // Retry-safe: an event may be replayed if the sender did not receive
+  // our final 2xx. Do not duplicate the customer timeline note.
+  const marker = `Event: ${eventId}`;
+  const existing = await db
+    .from('contact_notes')
+    .select('id')
+    .eq('account_id', accountId)
+    .eq('contact_id', contactId)
+    .ilike('note_text', `%${marker}%`)
+    .limit(1)
+    .maybeSingle();
+  if (existing.error) throw existing.error;
+  if (existing.data) return;
+
+  const { error } = await db.from('contact_notes').insert({
+    account_id: accountId,
+    user_id: auditUserId,
+    contact_id: contactId,
+    note_text: parts.join(' · '),
+  });
+  if (error) throw error;
+}
+
+export async function POST(request: Request) {
+  const rawBody = await request.text();
+  const timestamp = request.headers.get('x-whatsmedi-timestamp') ?? '';
+  const signature = request.headers.get('x-whatsmedi-signature') ?? '';
+  const headerEventId = request.headers.get('x-whatsmedi-event-id') ?? '';
+
+  let secret: string;
+  let accountId: string;
+  try {
+    secret = env('WACRM_INTEGRATION_SECRET');
+    accountId = env('WACRM_INTEGRATION_ACCOUNT_ID');
+  } catch (error) {
+    console.error('[whatsmedi-integration] configuration error', error);
+    return NextResponse.json(
+      { ok: false, error: 'integration_not_configured' },
+      { status: 503 }
+    );
+  }
+
+  if (
+    !verifyWhatsMediSignature({
+      rawBody,
+      timestamp,
+      signature,
+      secret,
+    })
+  ) {
+    return NextResponse.json({ ok: false, error: 'invalid_signature' }, { status: 401 });
+  }
+
+  let event;
+  try {
+    event = parseWhatsMediEvent(rawBody);
+  } catch (error) {
+    const code = error instanceof Error ? error.message : 'invalid_event';
+    return NextResponse.json({ ok: false, error: code }, { status: 400 });
+  }
+
+  if (headerEventId && headerEventId !== event.eventId) {
+    return NextResponse.json(
+      { ok: false, error: 'event_id_mismatch' },
+      { status: 400 }
+    );
+  }
+
+  const db = supabaseAdmin();
+
+  const existing = await db
+    .from('whatsmedi_integration_events')
+    .select('status,contact_id,deal_id,request_id')
+    .eq('account_id', accountId)
+    .eq('event_id', event.eventId)
+    .maybeSingle();
+
+  if (existing.error) {
+    console.error('[whatsmedi-integration] idempotency read failed', existing.error);
+    return NextResponse.json({ ok: false, error: 'database_error' }, { status: 500 });
+  }
+
+  // Never acknowledge an in-flight event as successfully processed.
+  if (existing.data?.status === 'processing') {
+    return NextResponse.json(
+      { ok: false, eventId: event.eventId, error: 'event_processing' },
+      { status: 409, headers: { 'Retry-After': '5' } }
+    );
+  }
+
+  if (existing.data?.status === 'processed') {
+    return NextResponse.json({
+      ok: true,
+      duplicate: true,
+      eventId: event.eventId,
+      requestId: existing.data.request_id,
+      contactId: existing.data.contact_id,
+      workItemId: existing.data.deal_id,
+    });
+  }
+
+  const requestId = requestIdFor(event.type, event.payload, event.entity.id);
+  const summary = eventSummary(event.type, event.eventId, event.payload);
+
+  if (!existing.data) {
+    const claimed = await db.from('whatsmedi_integration_events').insert({
+      account_id: accountId,
+      event_id: event.eventId,
+      event_type: event.type,
+      entity_type: event.entity.type,
+      entity_id: event.entity.id,
+      request_id: requestId || null,
+      status: 'processing',
+      payload_summary: summary,
+    });
+    if (claimed.error) {
+      if (claimed.error.code === '23505') {
+        // Concurrent claim does not imply successful processing.
+        return NextResponse.json(
+          { ok: false, eventId: event.eventId, error: 'event_processing' },
+          { status: 409, headers: { 'Retry-After': '5' } }
+        );
+      }
+      console.error('[whatsmedi-integration] idempotency claim failed', claimed.error);
+      return NextResponse.json({ ok: false, error: 'database_error' }, { status: 500 });
+    }
+  } else {
+    // A failed event needs a leased, atomic retry claim before side effects.
+    // Fail closed until durable reconciliation is implemented.
+    return NextResponse.json(
+      { ok: false, eventId: event.eventId, error: 'event_reconciliation_required' },
+      { status: 409, headers: { 'Retry-After': '30' } }
+    );
+  }
+
+  try {
+    const auditUserId = await resolveAuditUserId(db, accountId);
+
+    let mapping = requestId
+      ? await db
+          .from('whatsmedi_pharmacy_requests')
+          .select('*')
+          .eq('account_id', accountId)
+          .eq('request_id', requestId)
+          .maybeSingle()
+      : { data: null, error: null };
+
+    if (mapping.error) throw mapping.error;
+
+    let contactId = mapping.data?.contact_id as string | undefined;
+    let dealId = mapping.data?.deal_id as string | undefined;
+
+    if (!contactId) {
+      const contact = objectValue(event.payload.contact);
+      const requestPayload = objectValue(event.payload.request);
+      const sourceContact =
+        Object.keys(contact).length > 0 ? contact : objectValue(requestPayload.contact);
+      const mobile = normalizeWebsiteMobile(sourceContact.mobile);
+      const name = textValue(sourceContact.name, 120);
+
+      if (!mobile) throw new Error('contact_mobile_missing');
+
+      const resolved = await findOrCreateContact(
+        db,
+        accountId,
+        auditUserId,
+        {
+          phone: mobile,
+          name: name || mobile,
+          company: 'WhatsMedi Pharmacy',
+        }
+      );
+      contactId = resolved.id;
+    }
+
+    const { pipelineId, stages } = await ensurePipeline(db, accountId, auditUserId);
+    const stageName = stageForEvent(event.type, event.payload);
+    const stage = stages.get(stageName);
+    if (!stage) throw new Error('pipeline_stage_missing');
+
+    if (!dealId) {
+      const title = requestId
+        ? `Pharmacy Request · ${requestId}`
+        : `WhatsMedi Pharmacy · ${event.entity.id}`;
+      const total =
+        numberValue(objectValue(event.payload.order).total) ??
+        numberValue(objectValue(event.payload.quote).total) ??
+        0;
+
+      // Retry-safe recovery: if a prior attempt created the deal but
+      // failed before persisting the request mapping, reuse it.
+      const priorDeal = await db
+        .from('deals')
+        .select('id')
+        .eq('account_id', accountId)
+        .eq('pipeline_id', pipelineId)
+        .eq('contact_id', contactId)
+        .eq('title', title)
+        .order('created_at', { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      if (priorDeal.error) throw priorDeal.error;
+
+      if (priorDeal.data?.id) {
+        dealId = priorDeal.data.id as string;
+      } else {
+        const created = await db
+          .from('deals')
+          .insert({
+            account_id: accountId,
+            user_id: auditUserId,
+            pipeline_id: pipelineId,
+            stage_id: stage.id,
+            contact_id: contactId,
+            title,
+            value: total,
+            currency: 'INR',
+            notes: requestId
+              ? `WhatsMedi Transaction Core request ${requestId}`
+              : 'WhatsMedi Transaction Core event',
+            status: 'open',
+          })
+          .select('id')
+          .single();
+        if (created.error || !created.data) {
+          throw created.error ?? new Error('work_item_create_failed');
+        }
+        dealId = created.data.id as string;
+      }
+    } else {
+      const total =
+        numberValue(objectValue(event.payload.order).total) ??
+        numberValue(objectValue(event.payload.quote).total);
+      const patch: Record<string, unknown> = {
+        pipeline_id: pipelineId,
+        stage_id: stage.id,
+        updated_at: new Date().toISOString(),
+      };
+      if (total !== null) {
+        patch.value = total;
+        patch.currency = 'INR';
+      }
+      if (stageName === 'Completed') patch.status = 'won';
+      if (stageName === 'Exception') patch.status = 'lost';
+
+      const updated = await db
+        .from('deals')
+        .update(patch)
+        .eq('account_id', accountId)
+        .eq('id', dealId);
+      if (updated.error) throw updated.error;
+    }
+
+    const requestPayload = objectValue(event.payload.request);
+    const quotePayload = objectValue(event.payload.quote);
+    const orderPayload = objectValue(event.payload.order);
+    const location = textValue(requestPayload.location, 240);
+    const itemCount = arrayValue(requestPayload.items).length;
+    const quoteId = textValue(quotePayload.id || event.payload.quoteId, 100);
+    const orderId = textValue(orderPayload.id, 100);
+    const state =
+      textValue(orderPayload.state || quotePayload.state || requestPayload.state, 60) ||
+      stageName.toUpperCase().replaceAll(' ', '_');
+
+    if (requestId) {
+      const persisted = await db
+        .from('whatsmedi_pharmacy_requests')
+        .upsert(
+          {
+            account_id: accountId,
+            request_id: requestId,
+            contact_id: contactId,
+            deal_id: dealId,
+            quote_id: quoteId || mapping.data?.quote_id || null,
+            order_id: orderId || mapping.data?.order_id || null,
+            state,
+            location_text: location || mapping.data?.location_text || null,
+            item_count: itemCount || mapping.data?.item_count || 0,
+            last_event_id: event.eventId,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'account_id,request_id' }
+        );
+      if (persisted.error) throw persisted.error;
+    }
+
+    await addTimelineNote({
+      db,
+      accountId,
+      auditUserId,
+      contactId,
+      eventId: event.eventId,
+      eventType: event.type,
+      requestId,
+      entityId: event.entity.id,
+      payload: event.payload,
+    });
+
+    const finished = await db
+      .from('whatsmedi_integration_events')
+      .update({
+        status: 'processed',
+        request_id: requestId || null,
+        contact_id: contactId,
+        deal_id: dealId,
+        processed_at: new Date().toISOString(),
+        last_error: null,
+      })
+      .eq('account_id', accountId)
+      .eq('event_id', event.eventId);
+    if (finished.error) throw finished.error;
+
+    return NextResponse.json({
+      ok: true,
+      eventId: event.eventId,
+      requestId: requestId || null,
+      contactId,
+      workItemId: dealId,
+      workItemStage: stageName,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'integration_failed';
+    console.error('[whatsmedi-integration] processing failed', error);
+    await db
+      .from('whatsmedi_integration_events')
+      .update({
+        status: 'failed',
+        last_error: message.slice(0, 500),
+        processed_at: new Date().toISOString(),
+      })
+      .eq('account_id', accountId)
+      .eq('event_id', event.eventId);
+
+    return NextResponse.json(
+      { ok: false, error: 'processing_failed', detail: message },
+      { status: 500 }
+    );
+  }
+}

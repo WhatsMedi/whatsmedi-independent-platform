@@ -1,0 +1,151 @@
+import { createHash, randomUUID } from 'node:crypto';
+
+import { NextResponse } from 'next/server';
+
+import { supabaseAdmin } from '@/lib/automations/admin-client';
+import { textValue } from '@/lib/integrations/whatsmedi';
+import { checkRateLimit, rateLimitResponse } from '@/lib/rate-limit';
+
+export const runtime = 'nodejs';
+
+// Explicitly trust release aliases; do not wildcard arbitrary vercel.app hosts.
+const APPROVED_RELEASE_ORIGINS = new Set([
+  'https://whatsmedi-home-public-review.vercel.app',
+  'https://whatsmedi-frozen-final-master.vercel.app',
+  'https://whatsmedi-merged-master-review.vercel.app',
+]);
+const BUCKET = 'whatsmedi-prescriptions';
+const MAX_BYTES = 6 * 1024 * 1024;
+
+const ALLOWED = new Map([
+  ['image/jpeg', 'jpg'],
+  ['image/png', 'png'],
+  ['application/pdf', 'pdf'],
+]);
+
+function env(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`missing_env:${name}`);
+  return value;
+}
+
+function allowedOrigin(origin: string): boolean {
+  if (APPROVED_RELEASE_ORIGINS.has(origin)) return true;
+  if (/^https:\/\/whatsmedi-home-public-review-[a-z0-9-]+-drsmhealth-2137\.vercel\.app$/i.test(origin)) return true;
+  return /^http:\/\/localhost(?::\d+)?$/i.test(origin);
+}
+
+function cors(origin: string): Record<string, string> {
+  return allowedOrigin(origin)
+    ? {
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Methods': 'POST,OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Max-Age': '600',
+        Vary: 'Origin',
+      }
+    : { Vary: 'Origin' };
+}
+
+function json(origin: string, body: Record<string, unknown>, status = 200) {
+  return NextResponse.json(body, { status, headers: cors(origin) });
+}
+
+export async function OPTIONS(request: Request) {
+  const origin = request.headers.get('origin') ?? '';
+  if (!allowedOrigin(origin)) return new NextResponse(null, { status: 403 });
+  return new NextResponse(null, { status: 204, headers: cors(origin) });
+}
+
+export async function POST(request: Request) {
+  const origin = request.headers.get('origin') ?? '';
+  if (!allowedOrigin(origin)) return json(origin, { ok: false, error: 'origin_not_allowed' }, 403);
+
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0]?.trim() || 'unknown';
+  const limit = await checkRateLimit(`whatsmedi-prescription-upload:${ip}`, { limit: 8, windowMs: 60_000 });
+  if (!limit.success) {
+    const response = rateLimitResponse(limit);
+    for (const [key, value] of Object.entries(cors(origin))) response.headers.set(key, value);
+    return response;
+  }
+
+  const contentLength = Number(request.headers.get('content-length') ?? '0');
+  if (contentLength > MAX_BYTES + 1024 * 1024) {
+    return json(origin, { ok: false, error: 'file_too_large' }, 413);
+  }
+
+  const accountId = env('WACRM_INTEGRATION_ACCOUNT_ID');
+
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return json(origin, { ok: false, error: 'invalid_multipart' }, 400);
+  }
+
+  const uploadSessionId = textValue(form.get('uploadSessionId'), 80)
+    .replace(/[^a-zA-Z0-9_-]/g, '');
+  const file = form.get('file');
+
+  if (uploadSessionId.length < 8) {
+    return json(origin, { ok: false, error: 'upload_session_required' }, 400);
+  }
+  if (!(file instanceof File)) {
+    return json(origin, { ok: false, error: 'file_required' }, 400);
+  }
+
+  const extension = ALLOWED.get(file.type);
+  if (!extension) {
+    return json(origin, { ok: false, error: 'unsupported_file_type' }, 415);
+  }
+  if (file.size <= 0 || file.size > MAX_BYTES) {
+    return json(origin, { ok: false, error: 'file_too_large' }, 413);
+  }
+
+  const bytes = Buffer.from(await file.arrayBuffer());
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const db = supabaseAdmin();
+
+  const duplicate = await db
+    .from('whatsmedi_pharmacy_documents')
+    .select('id')
+    .eq('account_id', accountId)
+    .eq('upload_session_id', uploadSessionId)
+    .eq('sha256', sha256)
+    .maybeSingle();
+
+  if (duplicate.error) return json(origin, { ok: false, error: 'database_error' }, 500);
+  if (duplicate.data?.id) {
+    return json(origin, { ok: true, duplicate: true, documentId: duplicate.data.id });
+  }
+
+  const storagePath = `${accountId}/${uploadSessionId}/${randomUUID()}.${extension}`;
+
+  const uploaded = await db.storage.from(BUCKET).upload(storagePath, bytes, {
+    contentType: file.type,
+    upsert: false,
+  });
+
+  if (uploaded.error) return json(origin, { ok: false, error: 'upload_failed' }, 500);
+
+  const inserted = await db
+    .from('whatsmedi_pharmacy_documents')
+    .insert({
+      account_id: accountId,
+      upload_session_id: uploadSessionId,
+      storage_path: storagePath,
+      original_filename: file.name.slice(0, 240) || `prescription.${extension}`,
+      mime_type: file.type,
+      byte_size: file.size,
+      sha256,
+    })
+    .select('id')
+    .single();
+
+  if (inserted.error || !inserted.data) {
+    await db.storage.from(BUCKET).remove([storagePath]);
+    return json(origin, { ok: false, error: 'database_error' }, 500);
+  }
+
+  return json(origin, { ok: true, documentId: inserted.data.id }, 201);
+}
