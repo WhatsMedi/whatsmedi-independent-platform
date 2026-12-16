@@ -1,0 +1,155 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "baseline": "80c3f9a1aecdaf21b98311f230fdaaaec7d85f7d",
+  "branches": [
+    {
+      "branch": "main",
+      "head": "404bd6da5dfe38f30cd936a645d0890745650116",
+      "total": 511,
+      "unchanged": 497,
+      "delta": [
+        {
+          "path": "messages/es.json",
+          "blob": "211eccada18bb955bfda2188413f16d51744edf9",
+          "size": 101868,
+          "change": "MODIFIED",
+          "originalBlob": "ca6c35040babd101a651481370e5cf3118bde980",
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/messages/es.json.source"
+        },
+        {
+          "path": "messages/pt.json",
+          "blob": "4e207264e4702a86ba75616f4be67018919cd0c6",
+          "size": 100250,
+          "change": "MODIFIED",
+          "originalBlob": "ce47a3071be1a503dca513e010c7df0db65d54a3",
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/messages/pt.json.source"
+        },
+        {
+          "path": "src/app/(dashboard)/inbox/page.tsx",
+          "blob": "ffae9a99b15305ff7a657ef4438692bbbfa1bda3",
+          "size": 25473,
+          "change": "MODIFIED",
+          "originalBlob": "f73a7e2ba323d879075d034044389c7f8e92c02b",
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/app/(dashboard)/inbox/page.tsx.source"
+        },
+        {
+          "path": "src/app/api/health/route.test.ts",
+          "blob": "428f8c0a5060d493630b17b79c8be21cd3e49cb7",
+          "size": 329,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/app/api/health/route.test.ts.source"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "blob": "e6919d114f4b7633204e7b82d7508c29fa327c43",
+          "size": 155,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/app/api/health/route.ts.source"
+        },
+        {
+          "path": "src/app/api/whatsapp/config/recover/route.test.ts",
+          "blob": "225b893355fa2fd48001ad07b6d8aca4bdce7fef",
+          "size": 5616,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/app/api/whatsapp/config/recover/route.test.ts.source"
+        },
+        {
+          "path": "src/app/api/whatsapp/config/recover/route.ts",
+          "blob": "c62387f2ec09560c2f79849cec964587f0220c41",
+          "size": 5523,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/app/api/whatsapp/config/recover/route.ts.source"
+        },
+        {
+          "path": "src/app/api/whatsapp/config/verify-registration/route.ts",
+          "blob": "f178cb989807f1a57ea856a5db2327693fd14035",
+          "size": 5348,
+          "change": "MODIFIED",
+          "originalBlob": "3dea7210aa2d9821a27bbbdd718f6d5c46676c84",
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/app/api/whatsapp/config/verify-registration/route.ts.source"
+        },
+        {
+          "path": "src/components/settings/mfa-settings-card.tsx",
+          "blob": "e9f3e0507e3b18838f1b8d59bd807020d2d89f4a",
+          "size": 3908,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/components/settings/mfa-settings-card.tsx.source"
+        },
+        {
+          "path": "src/components/settings/security-panel.tsx",
+          "blob": "a63a18e1a65f974e0a1e0b56b968f15b00059961",
+          "size": 825,
+          "change": "MODIFIED",
+          "originalBlob": "d3477a647dad514c46d1d0af1800fd1820006aba",
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/components/settings/security-panel.tsx.source"
+        },
+        {
+          "path": "src/components/settings/whatsapp-config.tsx",
+          "blob": "7334636c9ffa5947be8312e972dc6a77312f6178",
+          "size": 44003,
+          "change": "MODIFIED",
+          "originalBlob": "ecce5e7bc638560b5df171d4ab1dc0d13ba2a66a",
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/components/settings/whatsapp-config.tsx.source"
+        },
+        {
+          "path": "src/lib/auth/assurance.ts",
+          "blob": "874e7ffef4e5e865fc8c3105490bc68fa9f6ef66",
+          "size": 655,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/lib/auth/assurance.ts.source"
+        },
+        {
+          "path": "src/lib/whatsapp/credential-recovery-state.test.ts",
+          "blob": "288d97c2f47c1943aa8f2dddfa2e9ebb9f2f763e",
+          "size": 515,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/lib/whatsapp/credential-recovery-state.test.ts.source"
+        },
+        {
+          "path": "src/lib/whatsapp/credential-recovery-state.ts",
+          "blob": "e178c89d12a1c9a1a9a7c3ec673d44343adb7854",
+          "size": 493,
+          "change": "ADDED",
+          "originalBlob": null,
+          "origin": "POST_BASELINE_VERSION",
+          "disposition": "CANONICAL_PRESENT",
+          "archivePath": "docs/consolidation/source-separation/whatsmedi-development/main/src/lib/whatsapp/credential-recovery-state.ts.source"
+        }
+      ],
+      "deleted": []
+    }
+  ]
+}
