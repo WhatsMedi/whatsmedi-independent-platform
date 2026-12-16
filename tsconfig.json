@@ -71,6 +71,7 @@
   "exclude": [
     "node_modules",
     "mcp-server/**",
-    "apps/master-website/**"
+    "apps/master-website/**",
+    "original-wacrm/**"
   ]
 }

@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     // The Master Website is preserved as a separately tested static
     // application boundary, not part of WACRM's Next.js lint program.
     "apps/master-website/**",
+    "original-wacrm/**",
     // Vendored minified opus-recorder encoder worker (served statically).
     "public/opus/**",
   ]),
