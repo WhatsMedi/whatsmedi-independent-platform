@@ -133,10 +133,14 @@ export async function principal(): Promise<{
   const { data: session, error: se } = await ctx.supabase.auth.getSession();
   if (se || !session.session?.access_token)
     throw new BridgeError('authentication_required', 401);
-  const resolved = await rpc(db, 'wm_bridge_resolve_principal', {});
-  if (!resolved || typeof resolved !== 'object' || !isUuid((resolved as Record<string, unknown>).personId))
+  // Reuse the canonical consent-aware identity resolver. Its arguments are
+  // derived from the verified server session and account, never the request body.
+  const personId: unknown = await rpc(db, 'wm_bridge_customer_person', {
+    p_account: ctx.accountId,
+    p_customer: ctx.userId,
+  });
+  if (!isUuid(personId))
     throw new BridgeError('customer_consent_required');
-  const personId = (resolved as Record<string, unknown>).personId as string;
   return {
     db,
     p: {

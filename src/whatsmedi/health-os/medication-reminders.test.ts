@@ -24,6 +24,7 @@ describe('Medication reminder authority (local PostgreSQL)', () => {
   let person: PersonId;
   let medicationId: string;
   let ruleId: string;
+  let activeRuleEndDate: string;
 
   async function provisionPerson(label: string) {
     const nextAccount = randomUUID();
@@ -67,6 +68,12 @@ describe('Medication reminder authority (local PostgreSQL)', () => {
       [medication, account, person, user]
     );
     medicationId = medication;
+    // Preserve the fixed timezone regression dates while keeping the rule
+    // eligible for resume on the actual database clock.
+    const horizon = await fixture.sql().query<{ end_date: string }>(
+      "select greatest(date '2026-11-08', current_date + 4)::text as end_date"
+    );
+    activeRuleEndDate = horizon.rows[0].end_date;
     service = new MedicationReminderService(new SupabaseMedicationReminderRepository(fixture.db));
   }, 30000);
 
@@ -84,7 +91,7 @@ describe('Medication reminder authority (local PostgreSQL)', () => {
       localTime: '09:00',
       timezone: 'Asia/Kolkata',
       startDate: '2026-11-05',
-      endDate: '2026-11-08',
+      endDate: activeRuleEndDate,
     };
   }
 

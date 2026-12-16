@@ -2,13 +2,21 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { PROVIDER_TYPE_REGISTRY, type ProviderType } from '@/whatsmedi/provider-experience/provider-type-registry';
 import { providerSignupCommand, signupProvider, type ProviderSignupInput } from './provider-signup';
 import { OperationalError, type Operator } from './service';
+import { isAccountAuthorization } from './account-authorization';
 import { validateFile } from '@/whatsmedi/pharmacy/programme';
 import { randomUUID } from 'node:crypto';
 import type { ProviderCredentialStorage } from './provider-credential-storage';
 
+/** Reject caller-created actor objects before using a privileged database client. */
+function requireActivationActor(actor: Operator) {
+  if (!isAccountAuthorization(actor))
+    throw new OperationalError('Application authorization required', '42501');
+}
+
 type CredentialReferences = Partial<Record<(typeof PROVIDER_TYPE_REGISTRY)[ProviderType]['credentials'][number], string>>;
 
 export async function beginProviderActivation(db: SupabaseClient, actor: Operator, key: string, input: ProviderSignupInput & { credentialReferences: CredentialReferences }) {
+  requireActivationActor(actor);
   const command = providerSignupCommand(input);
   const type = command.providerType as ProviderType;
   const required = PROVIDER_TYPE_REGISTRY[type].credentials;
@@ -34,6 +42,7 @@ export async function beginProviderActivation(db: SupabaseClient, actor: Operato
 }
 
 export async function setProviderPaused(db: SupabaseClient, actor: Operator, paused: boolean) {
+  requireActivationActor(actor);
   const provider = await db.from('whatsmedi_providers').select('id').eq('account_id', actor.accountId).eq('user_id', actor.userId).single();
   if (provider.error || !provider.data) throw new OperationalError('Owned provider required', '42501');
   const { data, error } = await db.rpc('whatsmedi_provider_activation', { p_account: actor.accountId, p_actor: actor.userId, p_provider: provider.data.id, p_type: '', p_credentials: [], p_paused: paused });
@@ -43,6 +52,7 @@ export async function setProviderPaused(db: SupabaseClient, actor: Operator, pau
 
 /** Account-scoped status projection for the existing provider workspace. */
 export async function providerActivationStatus(db: SupabaseClient, actor: Operator) {
+  requireActivationActor(actor);
   const provider = await db.from('whatsmedi_providers').select('id').eq('account_id', actor.accountId).eq('user_id', actor.userId).single();
   if (provider.error || !provider.data) throw new OperationalError('Owned provider required', '42501');
   const profile = await db.from('whatsmedi_provider_activation_profiles').select('provider_id,provider_type,private_presence_path,lifecycle_state,verification_status,public_listing_enabled,regulated_services_enabled').eq('account_id', actor.accountId).eq('provider_id', provider.data.id).single();
@@ -56,6 +66,7 @@ export async function providerActivationStatus(db: SupabaseClient, actor: Operat
 
 /** Explicit reviewer decision; credential approval alone never verifies a provider. */
 export async function decideProviderVerification(db: SupabaseClient, actor: Operator, providerId: string, decision: 'verify' | 'suspend', reason: string) {
+  requireActivationActor(actor);
   if (!['owner', 'admin'].includes(actor.role)) throw new OperationalError('Qualified reviewer required', '42501');
   const profile = await db.from('whatsmedi_provider_activation_profiles').select('provider_type').eq('account_id', actor.accountId).eq('provider_id', providerId).single();
   if (profile.error || !profile.data) throw new OperationalError('Provider outside account', '42501');
@@ -68,6 +79,7 @@ export async function decideProviderVerification(db: SupabaseClient, actor: Oper
 }
 
 async function credentialUploadContext(db: SupabaseClient, actor: Operator, credentialType: string, bytes: Uint8Array, mime: string) {
+  requireActivationActor(actor);
   const sha256 = validateFile(bytes, mime);
   const provider = await db.from('whatsmedi_providers').select('id').eq('account_id', actor.accountId).eq('user_id', actor.userId).single();
   if (provider.error || !provider.data) throw new OperationalError('Owned provider required', '42501');
@@ -105,6 +117,7 @@ export async function uploadCredentialDocument(db: SupabaseClient, actor: Operat
 }
 
 export async function credentialDocumentAccess(db: SupabaseClient, actor: Operator, documentId: string, reviewer = false) {
+  requireActivationActor(actor);
   const document = await db.from('whatsmedi_provider_credential_documents').select('id,provider_id,storage_key,mime,submitted_by').eq('account_id', actor.accountId).eq('id', documentId).single();
   if (document.error || !document.data) throw new OperationalError('Credential document outside account', '42501');
   if (reviewer) {
@@ -118,6 +131,7 @@ export async function credentialDocumentAccess(db: SupabaseClient, actor: Operat
 
 /** Metadata-only queue; private object bytes require a separate reviewer-only stream request. */
 export async function reviewerCredentialQueue(db: SupabaseClient, actor: Operator) {
+  requireActivationActor(actor);
   if (!['owner', 'admin'].includes(actor.role))
     throw new OperationalError('Qualified reviewer required', '42501');
   const documents = await db.from('whatsmedi_provider_credential_documents').select('id,provider_id,credential_type,status,submitted_at,submitted_by,reviewer_reason').eq('account_id', actor.accountId).eq('status', 'pending_review');
@@ -126,6 +140,7 @@ export async function reviewerCredentialQueue(db: SupabaseClient, actor: Operato
 }
 
 export async function reviewCredentialDocument(db: SupabaseClient, actor: Operator, documentId: string, decision: 'approve' | 'reject' | 'request_correction', reason: string) {
+  requireActivationActor(actor);
   const { data, error } = await db.rpc('whatsmedi_provider_credential_review', { p_account: actor.accountId, p_actor: actor.userId, p_document: documentId, p_decision: decision, p_reason: reason });
   if (error) throw new OperationalError(error.message, error.code);
   return data;

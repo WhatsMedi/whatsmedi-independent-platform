@@ -8,7 +8,14 @@ site=base/'apps/master-website/src'
 paths=set(json.loads(Path(sys.argv[1]).read_text())) if len(sys.argv)>1 else set(subprocess.check_output(['git','-C',str(base),'ls-tree','-r','--name-only','HEAD'],text=True).splitlines())
 paths.update(str(p.relative_to(base)) for p in site.rglob('*') if p.is_file())
 registry=(base/'src/whatsmedi/provider-experience/provider-type-registry.ts').read_text()
-ids=set(re.findall(r'^  ([A-Z_]+):',registry,re.M))
+registry_ids=set(re.findall(r'^  ([A-Z_]+):',registry,re.M))
+# The existing static site is not the complete universal activation registry.
+# A newly introduced category must receive an explicit reviewed scope decision.
+deferred={'OPTICAL_PRACTICE','OPTOMETRIST','SPECIALTY_CARE','HOMECARE','WELLNESS'}
+models=json.loads((base/'apps/master-website/tools/provider-service-models.json').read_text())
+ids=set(models)
+assert not ids & deferred and ids | deferred == registry_ids,(ids,deferred,registry_ids)
+assert len(ids)==12
 class Page(HTMLParser):
  def __init__(self):super().__init__(convert_charrefs=True);self.links=[];self.ids=set();self.h1=0;self.title=0;self.alts=[];self.stack=[]
  def handle_starttag(self,tag,attrs):
@@ -27,7 +34,7 @@ class Page(HTMLParser):
   assert self.stack and self.stack[-1]==tag,('invalid HTML nesting',tag,self.stack[-4:])
   self.stack.pop()
 files=[site/'providers.html' ,site/'provider-resources.html',*sorted((site/'providers').glob('*.html'))]
-assert len(files)==14
+assert len(files)==len(ids)+2
 parsed={}
 for p in files:
  html=p.read_text();doc=Page();doc.feed(html);assert not doc.stack,(p,doc.stack);parsed[p]=doc
@@ -60,6 +67,9 @@ for p in files:
  assert any(urlsplit(x).path==route for x in locs),route
 # Ensure query preselection is allowlisted and starts at step one even after a saved draft.
 onboarding=(site/'partner/onboarding.html').read_text()
+allowed_match=re.search(r"allowed=new Set\(\[([^\]]+)\]\)",onboarding)
+assert allowed_match,'Missing static onboarding category allowlist'
+assert set(re.findall(r"'([A-Z_]+)'",allowed_match.group(1)))==ids
 assert "if(allowed.has(requestedType)){category.value=requestedType;s=1}" in onboarding
 assert "url.searchParams.set('next','/provider')" in onboarding
 assert "url.searchParams.set('providerType',category)" in onboarding
