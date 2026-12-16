@@ -40,3 +40,22 @@ assert.equal(wacrm.records.filter(r=>r.status==='ALREADY_IDENTICAL').length,420)
 assert.equal(wacrm.records.filter(r=>r.status==='RECOVERED').length,89);
 assert.equal(wacrm.records.filter(r=>r.status==='SENSITIVE_REVIEW').length,2);
 for(const r of wacrm.records.filter(r=>r.status==='RECOVERED')) {const p=resolve(objectRoot,basename(r.archivePath)); const bytes=readFileSync(p);assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),r.blob);}
+
+// Provenance separation: pinned upstream baseline and extracted in-house deltas.
+const separationRoot=resolve('docs/consolidation/source-separation');
+const separationRead=(p)=>JSON.parse(readFileSync(resolve(separationRoot,p),'utf8'));
+function verifySeparated(r){
+  assert(r.archivePath.startsWith('docs/consolidation/source-separation/'));
+  const p=resolve(r.archivePath);assert(p.startsWith(separationRoot+'/'));
+  assert(lstatSync(p).isFile()&&!lstatSync(p).isSymbolicLink());
+  const bytes=readFileSync(p);assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),r.blob,'Separated source mismatch: '+r.path);
+}
+const original=separationRead('wacrm-original/manifest.json');
+assert.equal(original.ref,'80c3f9a1aecdaf21b98311f230fdaaaec7d85f7d');assert.equal(original.records.length,503);assert.equal(original.records.filter(r=>r.status==='PRESERVED').length,502);
+for(const r of original.records.filter(r=>r.status==='PRESERVED'))verifySeparated(r);
+const mainDelta=separationRead('whatsmedi-development/main-manifest.json').branches[0].delta;
+assert.equal(mainDelta.length,14);for(const r of mainDelta)verifySeparated(r);
+const recovery=separationRead('whatsmedi-development/unique-recovery-queue.json');
+assert.equal(recovery.branchesCompared,38);assert.equal(new Set(recovery.records.map(r=>r.blob)).size,recovery.records.length);
+for(const r of recovery.records.filter(r=>r.disposition==='RECOVERED'))verifySeparated(r);
+console.log('PROVENANCE SEPARATION PASS: original baseline, main delta and recovered historical objects verified');
