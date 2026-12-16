@@ -42,7 +42,7 @@ function requirePharmacy(actor: AccountAuthorization, profile: PharmacyGrowthPro
 function requireEligible(profile: PharmacyGrowthProfile) {
   if (profile.verificationStatus !== 'verified') reject('Independent pharmacy verification required');
   if (profile.lifecycleState === 'paused') reject('Paused pharmacy cannot operate');
-  if (profile.publicListingEnabled || profile.regulatedServicesEnabled) reject('Digital-growth adapter cannot alter public or regulated-service gates');
+  if (profile.publicListingEnabled !== false || profile.regulatedServicesEnabled !== false) reject('Digital-growth adapter cannot alter public or regulated-service gates');
 }
 function cleanSettings(input: unknown): DigitalGrowthSettings {
   if (typeof input !== 'object' || input === null) reject('Digital-growth settings required', '22023');
@@ -74,6 +74,8 @@ export class DigitalGrowthService {
     return new URL('/pharmacy/partner', origin).href;
   }
   private project(profile: PharmacyGrowthProfile, settings: DigitalGrowthSettings | null) {
+    if (profile.publicListingEnabled !== false || profile.regulatedServicesEnabled !== false)
+      reject('Digital-growth adapter cannot represent conflicting release gates');
     return {
       providerId: profile.providerId,
       privatePresencePath: profile.privatePresencePath,
@@ -117,6 +119,9 @@ export function profileFromActivation(status: Record<string, unknown>): Pharmacy
   const text = (key: string) => status[key];
   if (!['provider_id', 'provider_type', 'private_presence_path', 'verification_status', 'lifecycle_state'].every((key) => typeof text(key) === 'string'))
     reject('Provider activation profile unavailable', '42501');
+  // Missing or malformed flags cannot be treated as closed gates.
+  if (typeof text('public_listing_enabled') !== 'boolean' || typeof text('regulated_services_enabled') !== 'boolean')
+    reject('Explicit pharmacy release gate evidence required');
   return {
     accountId: '', // The trusted route fills this from AccountAuthorization, never from database projection input.
     providerId: text('provider_id') as string,

@@ -85,3 +85,17 @@ Candidate only; no deployment, migration, or release approval. Original recovery
 
 ## V8.8.6 management intelligence contract
 - Add an offline privacy-minimized daily aggregate projection reusing private-workspace evidence. Require an explicitly approved roster, complete single observation per roster account, exact cutoff coverage and readbacks younger than 24 hours; do not emit counts on incomplete or contradictory inputs. Re-evaluate stock freshness at report cutoff. Emit proposed responsibility groups, not actual assignments, and no account identifiers. Current synthetic readback remains synthetic; a source-declared verified label does not establish authorization or hosted verification. No acquisition conversion or delivery KPI inferred from snapshots. No cross-account query, endpoint, role grant, scheduled delivery or new store; live reporting requires a separately approved scoped management adapter. Five tests added, fresh combined CI required.
+
+
+## Post-freeze reconciliation audit — 2026-12-16
+Compared all 45 changed paths of PR #22 at cca863bcdad72c36ca0540811b5a3283c3151b1d against tested candidate 7419cf4e0928bbf3f4776d0f9dddf354692692b9: 21 exact matches, 24 non-identical. The DB-role review branch is a strict ancestor of PR #22 (10 commits behind); it is not a second independent merge. Fourteen other historical branches are ancestors of the tested candidate. This audit does not establish local disk completeness.
+
+Disposition for the 24 non-identical paths:
+- CI and master website build/check (3): retain the canonical workflow and more complete static provider category guides; prior twelve-category scope would regress canonical coverage. Existing CI passed at frozen pin.
+- Shared application fixes (7): retain canonical icon test, continuity readback, personal records, domain outbox worker, medication reminder test, onboarding persistence test and pharmacy bridge authority. Canonical implementation includes locked favicon checks, keyed refresh, typed outbox query (nullable location typing still differs), clock-relative fixture, typed onboarding persistence and existing consent-aware identity resolver. Do not overwrite shared code.
+- Provider activation (1): authority guard reconciled in V8.8.2; preserve canonical lifecycle behavior.
+- Alternate QR/stock models and dependent integration test (5): retain canonical WPN equivalents; old counter QR payload, stock parser and their tests plus unified integration fixture are preserved in PR #22, not runtime dependencies.
+- Digital growth service, service test, partner component (3): recover explicit boolean release evidence, reject conflicting release state, and clear the old rendered workspace after successful pause/offboard. Preserve existing WPN credential and stock workspace. Separate older storefront settings preview/request inbox wiring remains deferred; no duplicate storefront or request activation.
+- Digital growth SQL, persistence adapter, persistence tests and route (5): retain the approved default-unavailable store; existing separately gated settings persistence is not installed or enabled. Review-only source remains available at old pin. No migration, new endpoint or hosted authorization.
+
+This is a reconciliation-only correction, not new feature scope. Requires fresh combined CI. C-drive recovery branch still not found at audit time; no deletion, merge or production operation.

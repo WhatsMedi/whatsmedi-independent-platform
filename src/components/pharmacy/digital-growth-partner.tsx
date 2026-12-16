@@ -23,6 +23,7 @@ export function DigitalGrowthPartner() {
       const response = await fetch('/api/pharmacy/digital-growth', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() }, body: JSON.stringify({ action, reason: action === 'pause' ? 'Owner requested digital-growth pause' : 'Owner requested non-destructive digital-growth exit' }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error?.message ?? 'Operation unavailable');
+      setView(null);
       setStatus(action === 'pause' ? 'Digital-growth access paused. No public or regulated service was activated.' : 'Digital-growth exit recorded as a non-destructive pause.');
     } catch (error) { setStatus(error instanceof Error ? error.message : 'Operation unavailable'); }
     finally { setBusy(false); }

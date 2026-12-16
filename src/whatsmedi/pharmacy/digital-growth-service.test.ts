@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
-import { DigitalGrowthService, type DigitalGrowthSettings, type DigitalGrowthStore, type PharmacyGrowthProfile } from './digital-growth-service';
+import { DigitalGrowthService, profileFromActivation, type DigitalGrowthSettings, type DigitalGrowthStore, type PharmacyGrowthProfile } from './digital-growth-service';
 import { createOperationalDatabase } from '@/whatsmedi/operations/testing/database';
 import { authorizeAccountAccess } from '@/whatsmedi/operations/account-authorization';
 import { pharmacyHostPath } from './host-routing';
@@ -49,6 +49,10 @@ describe('Pharmacy B2.1 digital-growth adapter', () => {
       await expect(service.configure(actor, { ...base, providerType: 'DOCTOR' }, { enabledServices: [] }, 'wrong-category')).rejects.toThrow(/Pharmacy provider/);
       await expect(service.configure(actor, { ...base, verificationStatus: 'pending_review' }, { enabledServices: [] }, 'unverified')).rejects.toThrow(/Independent pharmacy verification/);
       await expect(service.configure(actor, { ...base, lifecycleState: 'paused' }, { enabledServices: [] }, 'paused')).rejects.toThrow(/Paused pharmacy/);
+      for (const flags of [{publicListingEnabled:true},{regulatedServicesEnabled:true}]) {
+        await expect(service.status(actor, {...base,...flags})).rejects.toThrow(/conflicting release gates/);
+        await expect(service.configure(actor, {...base,...flags}, {enabledServices:[]}, 'gate-conflict')).rejects.toThrow(/public or regulated-service gates/);
+      }
       for (const serviceName of ['prescription_upload', 'medicine_order', 'catalogue', 'checkout', 'payment', 'invoice', 'delivery', 'whatsapp_message', 'public_listing'])
         await expect(service.configure(actor, base, { enabledServices: [serviceName] }, `deny-${serviceName}`)).rejects.toThrow(/Unsupported digital-growth service/);
     } finally { await fixture.close(); }
@@ -65,3 +69,28 @@ describe('Pharmacy B2.1 digital-growth adapter', () => {
     expect(isOpenNow('09:00-18:00', new Date('2026-10-16T06:00:00.000Z'))).toBe(true);
   });
 });
+
+describe('Pharmacy activation projection release evidence', () => {
+  const status = {
+    provider_id: 'synthetic-provider', provider_type: 'PHARMACY',
+    private_presence_path: '/provider/synthetic',
+    verification_status: 'verified', lifecycle_state: 'pending_review',
+    public_listing_enabled: false, regulated_services_enabled: false,
+  };
+  it('preserves explicit boolean release flags', () => {
+    expect(profileFromActivation(status)).toMatchObject({
+      publicListingEnabled: false, regulatedServicesEnabled: false,
+    });
+    expect(profileFromActivation({ ...status, public_listing_enabled: true, regulated_services_enabled: true }))
+      .toMatchObject({ publicListingEnabled: true, regulatedServicesEnabled: true });
+  });
+  it('rejects absent, null, string and numeric release evidence', () => {
+    for (const key of ['public_listing_enabled', 'regulated_services_enabled']) {
+      for (const value of [undefined, null, 'false', 'true', 0, 1]) {
+        expect(() => profileFromActivation({ ...status, [key]: value }))
+          .toThrow(/Explicit pharmacy release gate evidence required/);
+      }
+    }
+  });
+});
+
