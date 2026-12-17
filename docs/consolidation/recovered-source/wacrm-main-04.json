@@ -1,0 +1,78 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "ref": "404bd6da5dfe38f30cd936a645d0890745650116",
+  "records": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob": "a1601041c2696e23751f7de1c0837fd0f15c3cfb",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a1601041c2696e23751f7de1c0837fd0f15c3cfb.source"
+    },
+    {
+      "path": ".github/workflows/migrations.yml",
+      "blob": "2875f4c5a51cba4d7ec64118d0916397ae754f72",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-2875f4c5a51cba4d7ec64118d0916397ae754f72.source"
+    },
+    {
+      "path": ".gitignore",
+      "blob": "7f57002d22a4ab5615f6abdd8f1671e54a24ab31",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-7f57002d22a4ab5615f6abdd8f1671e54a24ab31.source"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "8bd0e39085d5260e7f8faffcad2fdc45e10aef33",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-8bd0e39085d5260e7f8faffcad2fdc45e10aef33.source"
+    },
+    {
+      "path": "Dockerfile",
+      "blob": "e32bbea3f66c4e5387ddfd8fdf44bcac2ca16685",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-e32bbea3f66c4e5387ddfd8fdf44bcac2ca16685.source"
+    },
+    {
+      "path": "README.md",
+      "blob": "69be3d2777ea2d79024959989028f53fd2beaa44",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-69be3d2777ea2d79024959989028f53fd2beaa44.source"
+    },
+    {
+      "path": "docker-compose.yml",
+      "blob": "3df1e2e7d47f9fd113ddd14f1e93ee9c8e94a30e",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-3df1e2e7d47f9fd113ddd14f1e93ee9c8e94a30e.source"
+    },
+    {
+      "path": "docs/docker.md",
+      "blob": "7d0bb7814059d7c06eb49e53c3454eecef583e64",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-7d0bb7814059d7c06eb49e53c3454eecef583e64.source"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "blob": "5b9d5aab82faf4afbedd43161fdbfe106085439a",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-5b9d5aab82faf4afbedd43161fdbfe106085439a.source"
+    },
+    {
+      "path": "mcp-server/package-lock.json",
+      "blob": "d52aee99d19e16671c571ad187885412ce866eda",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-d52aee99d19e16671c571ad187885412ce866eda.source"
+    },
+    {
+      "path": "next.config.ts",
+      "blob": "ffd005ca78878731e131c57b0003e9325430de9d",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ffd005ca78878731e131c57b0003e9325430de9d.source"
+    },
+    {
+      "path": "package.json",
+      "blob": "19859b7e80a84107dc306053ca7799da5f9577c3",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-19859b7e80a84107dc306053ca7799da5f9577c3.source"
+    }
+  ]
+}

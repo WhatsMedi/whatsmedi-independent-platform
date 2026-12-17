@@ -1,0 +1,78 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {DatabaseSync} from 'node:sqlite'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {FollowupBinding} from '../../apps/provider/local/followup-binding.mjs'
+import {SqliteCareRequestRepository} from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import {CommunicationStore} from '../../build/platform-core/communication/src/sqlite-store.js'
+import {CommunicationGateway} from '../../build/platform-core/communication/src/gateway.js'
+import {MockWaPilot} from '../../build/platform-core/communication/src/mock-wapilot.js'
+import {RetryableNotAccepted} from '../../build/platform-core/communication/src/contracts.js'
+import {LocalSessions} from '../../platform-core/identity/local-session.mjs'
+
+function fixture(t){
+ const dir=mkdtempSync(join(tmpdir(),'wm-binding-contract-')),path=join(dir,'fixture.sqlite'),repo=new SqliteCareRequestRepository(path),db=new DatabaseSync(path)
+ t.after(()=>{store.close();db.close();repo.close();rmSync(dir,{recursive:true,force:true})})
+ db.exec(`CREATE TABLE workspace_followups(id TEXT PRIMARY KEY,tenant TEXT,request_id TEXT,provider TEXT,requester TEXT,state TEXT,scheduled_at TEXT,expires_at TEXT); CREATE TABLE workspace_consent_grants(tenant TEXT PRIMARY KEY,expires_at TEXT,revoked INTEGER); CREATE TABLE workspace_followup_events(followup_id TEXT,tenant TEXT,actor TEXT,event TEXT,at TEXT);`)
+ const store=new CommunicationStore(path)
+ const at='2026-10-26T10:00:00.000Z',until='2026-10-27T10:00:00.000Z',source='workspace-east',tenant='workspace-lab',actor='person-7',provider='lab-12',id='care-9'
+ let principal={tenantId:source,actorId:actor,role:'seeker',authenticatedUntil:until},clock=at
+ const binding=new FollowupBinding(db,()=>clock,()=>principal,[{tenantId:source,actorId:actor,recipient:'mock-recipient-42'}])
+ db.prepare('INSERT INTO care_requests(id,tenant_id,requester_id,service_code,provider_id,status,version,created_at,updated_at,completion_code,follow_up_state) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(id,tenant,actor,'diagnostic',provider,'completed',1,at,at,'synthetic','synthetic_follow_up_pending')
+ db.prepare('INSERT INTO discovery_requests VALUES(?,?,?,?,?,?)').run(id,source,tenant,provider,'booking','123456')
+ db.prepare('INSERT INTO discovery_grants VALUES(?,?,?,?,?,?,?)').run(source,actor,tenant,provider,'service_booking',until,0)
+ db.prepare('INSERT INTO workspace_consent_grants VALUES(?,?,0)').run(source,until)
+ return {db,binding,store,at,until,source,tenant,actor,provider,id,setPrincipal:x=>principal=x,getPrincipal:()=>principal,setClock:x=>clock=x}
+}
+
+test('new synthetic seeker receives only its own mock route and revoked routes stay revoked',t=>{
+ const x=fixture(t),auth=new LocalSessions(x.db),account=auth.registerSyntheticSeeker('binding-seeker','synthetic-binding-seeker-password')
+ let enabled=true;const binding=new FollowupBinding(x.db,()=>x.at,(tenant,actor)=>enabled&&tenant===account.tenantId&&actor===account.accountId?{tenantId:tenant,actorId:actor,role:'seeker',authenticatedUntil:x.until}:null)
+ assert.equal(binding.resolve(account.tenantId,account.accountId).recipient,account.accountId)
+ assert.equal(binding.resolve('wrong-tenant',account.accountId),null)
+ x.db.prepare('UPDATE workspace_mock_recipients SET active=0 WHERE source_tenant=? AND actor=?').run(account.tenantId,account.accountId)
+ assert.equal(binding.resolve(account.tenantId,account.accountId),null)
+ enabled=false;assert.equal(binding.resolve(account.tenantId,account.accountId),null)
+})
+
+test('follow-up contract resolves a non-default identity and freezes purpose, channel and consent version',t=>{
+ const x=fixture(t),{db,binding,source,tenant,actor,provider,id,until}=x
+ assert.equal(binding.validate(tenant,id,actor),null)
+ const grant=binding.consent(source,actor,id,true);assert.equal(grant.consentVersion,1);assert.equal(binding.consent(source,actor,id,true).consentVersion,1)
+ const b=binding.validate(tenant,id,actor);assert.equal(b.actorId,'person-7');assert.equal(b.recipient,'mock-recipient-42');assert.equal(b.provider,'lab-12');assert.equal(b.channel,'mock');assert.equal(b.purpose,'completed_diagnostic_followup');assert.equal(b.expiresAt,until)
+ const f={id:'follow-9',request_id:id,tenant,provider,requester:actor,state:'scheduled',scheduled_at:x.at,binding_json:binding.encode(b)}
+ assert.equal(binding.matches(f,b),true);assert.equal(binding.validate(source,id,actor),null);assert.equal(binding.validate(tenant,id,'wrong-seeker'),null)
+ for(const [column,value] of [['channel','whatsapp'],['purpose','advertising'],['consent_version',0],['recipient','someone-else']]){
+  const previous=db.prepare(`SELECT ${column} AS value FROM workspace_followup_grants WHERE request_id=?`).get(id).value
+  db.prepare(`UPDATE workspace_followup_grants SET ${column}=? WHERE request_id=?`).run(value,id);assert.equal(binding.validate(tenant,id,actor),null,column);db.prepare(`UPDATE workspace_followup_grants SET ${column}=? WHERE request_id=?`).run(previous,id)
+ }
+ binding.consent(source,actor,id,false);assert.equal(binding.validate(tenant,id,actor),null);assert.equal(binding.consent(source,actor,id,true).consentVersion,3);const renewed=binding.validate(tenant,id,actor);assert.equal(binding.matches(f,renewed),false)
+ db.prepare('INSERT INTO workspace_followups VALUES(?,?,?,?,?,?,?,?,?)').run(f.id,tenant,id,provider,actor,'scheduled',x.at,until,f.binding_json)
+ db.prepare('INSERT INTO gateway_outbox(id,tenant,connection,conversation,correlation,body,state) VALUES(?,?,?,?,?,?,?)').run('followup:follow-9',tenant,`${tenant}-connection`,b.conversation,'followup:follow-9','Synthetic follow-up','pending')
+ db.exec('BEGIN IMMEDIATE');binding.reconcileUnsent(f,renewed,'lab-owner','Verified new request consent');db.exec('COMMIT');const current=db.prepare('SELECT * FROM workspace_followups WHERE id=?').get(f.id);assert.equal(binding.matches(current,renewed),true)
+ db.prepare("UPDATE workspace_mock_recipients SET recipient='mock-other',version=version+1").run();assert.equal(binding.validate(tenant,id,actor),null);binding.consent(source,actor,id,true);const redirected=binding.validate(tenant,id,actor);assert.equal(binding.matches(current,redirected),false);assert.throws(()=>binding.reconcileUnsent(current,redirected,'lab-owner','Cannot redirect an existing intent'),/cannot change recipient/)
+})
+
+test('final mock boundary rejects consent revoked after gateway policy approval without an effective send',async t=>{
+ const x=fixture(t),{db,binding,store,source,tenant,actor,provider,id}=x;binding.consent(source,actor,id,true);const b=binding.validate(tenant,id,actor)
+ db.prepare('INSERT INTO workspace_followups VALUES(?,?,?,?,?,?,?,?,?)').run('boundary',tenant,id,provider,actor,'pending',x.at,x.until,binding.encode(b))
+ const mock=new MockWaPilot(),originalSend=mock.send.bind(mock);mock.send=async message=>{if(!binding.dispatchBinding(message))throw new RetryableNotAccepted('Consent changed immediately before mock send');return originalSend(message)}
+ let checks=0;const policy={allow:async()=>{if(++checks===2)binding.consent(source,actor,id,false);return true}}
+ const gateway=new CommunicationGateway(mock,policy,store,{}, {},{record:()=>{}},()=> 'unused')
+ const token=mock.issue({tenantId:tenant,connectionId:`${tenant}-connection`,actorId:actor,role:'seeker',humanOperator:false,transport:'synthetic'},{eventId:'followup:boundary',conversationId:b.conversation,interaction:'text'})
+ assert.equal((await gateway.sendFollowUp(token,'followup:boundary','Synthetic follow-up')).kind,'retryable');assert.equal(checks,2);assert.equal(mock.sent.length,0);assert.equal(store.outbound('followup:boundary').state,'retryable');assert.equal(db.prepare('SELECT state FROM workspace_followups WHERE id=?').get('boundary').state,'pending')
+ binding.consent(source,actor,id,true);let f=db.prepare('SELECT * FROM workspace_followups WHERE id=?').get('boundary');const renewed=binding.validate(tenant,id,actor);assert.equal(binding.matches(f,renewed),false);db.exec('BEGIN IMMEDIATE');binding.reconcileUnsent(f,renewed,'lab-owner','Verified renewed consent after confirmed non-acceptance');db.exec('COMMIT');db.prepare("UPDATE workspace_followups SET state='pending' WHERE id=?").run('boundary');assert.equal((await gateway.sendFollowUp(token,'followup:boundary','Synthetic follow-up')).kind,'sent');assert.equal((await gateway.sendFollowUp(token,'followup:boundary','Synthetic follow-up')).kind,'duplicate');assert.equal(mock.sent.length,1)
+})
+
+test('follow-up binding rejects inactive identity, route, consent, changed care state and rolls back consent audit failure',t=>{
+ const x=fixture(t),{db,binding,source,tenant,actor,id}=x;binding.consent(source,actor,id,true)
+ db.exec("CREATE TRIGGER fail_grant_audit BEFORE INSERT ON workspace_followup_grant_events BEGIN SELECT RAISE(ABORT,'synthetic audit failure'); END")
+ assert.throws(()=>binding.consent(source,actor,id,false));assert.equal(db.prepare('SELECT revoked,consent_version FROM workspace_followup_grants WHERE request_id=?').get(id).revoked,0);assert.equal(binding.validate(tenant,id,actor).consentVersion,1);db.exec('DROP TRIGGER fail_grant_audit')
+ const p=x.getPrincipal();for(const invalid of [null,{...p,role:'owner'},{...p,tenantId:'other'},{...p,actorId:'other'},{...p,authenticatedUntil:undefined},{...p,authenticatedUntil:'2000-01-01T00:00:00.000Z'},{...p,revokedAt:x.at}]){x.setPrincipal(invalid);assert.equal(binding.validate(tenant,id,actor),null)}x.setPrincipal(p)
+ db.prepare('UPDATE workspace_mock_recipients SET active=0').run();assert.equal(binding.validate(tenant,id,actor),null);db.prepare('UPDATE workspace_mock_recipients SET active=1').run()
+ for(const status of ['requested','accepted','cancelled','escalated']){db.prepare('UPDATE care_requests SET status=? WHERE id=?').run(status,id);assert.equal(binding.validate(tenant,id,actor),null)}db.prepare("UPDATE care_requests SET status='completed' WHERE id=?").run(id)
+ db.prepare('UPDATE discovery_grants SET revoked=1').run();assert.equal(binding.validate(tenant,id,actor),null);db.prepare('UPDATE discovery_grants SET revoked=0').run();db.prepare('UPDATE workspace_consent_grants SET revoked=1').run();assert.equal(binding.validate(tenant,id,actor),null);db.prepare('UPDATE workspace_consent_grants SET revoked=0').run()
+ x.setClock('2026-10-28T10:00:00.000Z');assert.equal(binding.validate(tenant,id,actor),null)
+})

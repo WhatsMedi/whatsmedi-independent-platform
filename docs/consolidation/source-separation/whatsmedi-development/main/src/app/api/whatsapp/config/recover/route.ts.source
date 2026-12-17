@@ -1,0 +1,127 @@
+import { NextResponse } from 'next/server'
+import { requireRole, toErrorResponse } from '@/lib/auth/account'
+import { requireAdminMfa } from '@/lib/auth/assurance'
+import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { verifyPhoneNumber } from '@/lib/whatsapp/meta-api'
+import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
+import { explainMetaError, metaErrorPayload } from '@/lib/whatsapp/meta-error-explain'
+import { randomUUID } from 'node:crypto'
+
+function supabaseAdmin() {
+  return createAdminClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } },
+  )
+}
+
+/** Replace only credentials that are known to be undecryptable. */
+export async function PATCH(request: Request) {
+  let step: 'auth' | 'read_config' | 'meta_validation' | 'encryption' | 'persist' = 'auth'
+  try {
+    const { accountId, userId, role, supabase } = await requireRole('admin')
+    // Recovery changes credentials even when the broader account MFA policy
+    // is disabled, so AAL2 is mandatory for this narrow privileged action.
+    await requireAdminMfa(supabase, role)
+    const body = await request.json()
+    const accessToken = typeof body.access_token === 'string' ? body.access_token.trim() : ''
+    const verifyToken = typeof body.verify_token === 'string' ? body.verify_token.trim() : ''
+    if (!accessToken || !verifyToken || accessToken.length > 8192 || verifyToken.length > 1024) {
+      return NextResponse.json({ error: 'A valid access token and webhook verify token are required.' }, { status: 400 })
+    }
+
+    const admin = supabaseAdmin()
+    step = 'read_config'
+    const { data: config, error: readError } = await admin
+      .from('whatsapp_config')
+      .select('id, phone_number_id, updated_at')
+      .eq('account_id', accountId)
+      .maybeSingle()
+    if (readError) throw readError
+    if (!config) return NextResponse.json({ error: 'WhatsApp configuration not found.' }, { status: 404 })
+
+    // Validate the supplied Meta token before changing the row.
+    step = 'meta_validation'
+    const phoneInfo = await verifyPhoneNumber({ phoneNumberId: config.phone_number_id, accessToken })
+    step = 'encryption'
+    const encryptedAccessToken = encrypt(accessToken)
+    const encryptedVerifyToken = encrypt(verifyToken)
+    if (decrypt(encryptedAccessToken) !== accessToken || decrypt(encryptedVerifyToken) !== verifyToken) {
+      return NextResponse.json({ error: 'Credential encryption verification failed.' }, { status: 500 })
+    }
+
+    // Compare-and-swap on the row version; only the two credential columns change.
+    step = 'persist'
+    const { data: updated, error: updateError } = await admin
+      .from('whatsapp_config')
+      .update({ access_token: encryptedAccessToken, verify_token: encryptedVerifyToken, updated_at: new Date().toISOString() })
+      .eq('id', config.id)
+      .eq('account_id', accountId)
+      .eq('updated_at', config.updated_at)
+      .select('id')
+      .maybeSingle()
+    if (updateError) throw updateError
+    if (!updated) return NextResponse.json({ error: 'Configuration changed concurrently; reload and retry.' }, { status: 409 })
+
+    // Secret-free operational audit event. Never log request bodies or provider errors.
+    console.info(JSON.stringify({
+      event: 'whatsapp.credentials.replaced',
+      account_id: accountId,
+      config_id: config.id,
+      actor_id: userId,
+      fields: ['access_token', 'verify_token'],
+      request_id: request.headers.get('x-request-id') || randomUUID(),
+      occurred_at: new Date().toISOString(),
+      encryption_verified: true,
+      meta_access_token_verified: Boolean(phoneInfo),
+    }))
+    return NextResponse.json({ success: true, encryption_verified: true })
+  } catch (error) {
+    // Error text from the provider may contain request context; do not return or log it.
+    if (error instanceof Error && (error.name === 'UnauthorizedError' || error.name === 'ForbiddenError')) {
+      return toErrorResponse(error)
+    }
+    // Safe structured classification; never return exception text because a
+    // provider client or database driver can include request context.
+    if (step === 'meta_validation') {
+      const explained = explainMetaError(error, 'verify_number')
+      console.error('[whatsapp/config/recover] step=meta_validation', {
+        code: explained.code,
+        subcode: explained.subcode,
+        fbtrace_id: explained.fbtraceId,
+      })
+      return NextResponse.json(
+        {
+          error: explained.summary,
+          code: 'RECOVERY_META_VALIDATION_FAILED',
+          step,
+          meta: metaErrorPayload(explained),
+        },
+        { status: explained.httpStatus },
+      )
+    }
+
+    const dbCode =
+      typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code?: unknown }).code ?? '')
+        : ''
+    const code =
+      step === 'encryption'
+        ? 'RECOVERY_ENCRYPTION_FAILED'
+        : step === 'read_config'
+          ? 'RECOVERY_CONFIG_READ_FAILED'
+          : step === 'persist'
+            ? 'RECOVERY_CONFIG_PERSIST_FAILED'
+            : 'RECOVERY_UNCLASSIFIED_FAILED'
+    console.error('[whatsapp/config/recover] failed', { step, code, db_code: dbCode || null })
+    return NextResponse.json(
+      {
+        error: 'Credential replacement failed; no secrets were recorded.',
+        code,
+        step,
+        db_code: dbCode || null,
+      },
+      { status: 500 },
+    )
+  }
+}

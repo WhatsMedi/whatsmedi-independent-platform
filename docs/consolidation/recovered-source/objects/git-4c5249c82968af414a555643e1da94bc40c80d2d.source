@@ -1,0 +1,51 @@
+import { RetryableNotAccepted, type AuthenticatedEvent, type Interaction, type MessagingProvider, type OutboundMessage, type TrustedConnection } from './contracts.ts'
+
+export type MetaAccount=Readonly<{tenantId:string;phoneNumberId?:string}>
+export type MetaSender=Readonly<{phone:string|null;waUserId:string|null}>
+export type MetaAccountResolver=(phoneNumberId:string)=>Promise<MetaAccount|null>
+export type MetaIdentityResolver=(account:MetaAccount,sender:MetaSender)=>Promise<TrustedConnection|null>
+type MetaMessage=Readonly<{id?:string;from?:string;from_user_id?:string;type?:string;text?:Readonly<{body?:string}>}>
+type MetaStatus=Readonly<{id?:string;status?:string;timestamp?:string;recipient_id?:string}>
+type MetaChange=Readonly<{field?:string;value?:Readonly<{metadata?:Readonly<{phone_number_id?:string}>;messages?:readonly MetaMessage[];statuses?:readonly MetaStatus[]}>}>
+type MetaPayload=Readonly<{entry?:readonly Readonly<{changes?:readonly MetaChange[]}>[]}>
+export type AuthenticatedMetaStatus=Readonly<{tenantId:string;phoneNumberId:string;wamid:string;recipientId:string;status:'sent'|'delivered'|'read'|'failed';timestamp:string}>
+
+/**
+ * Narrow translator for the observed WACRM Meta webhook contract. It verifies
+ * x-hub-signature-256 over the original body before using phone_number_id to
+ * resolve an account, then resolves phone/BSUID through server-side identity.
+ * It deliberately has no live outbound implementation.
+ */
+export class MetaWebhookAdapter implements MessagingProvider {
+ constructor(private readonly appSecrets:readonly string[],private readonly accountFor:MetaAccountResolver,private readonly identityFor:MetaIdentityResolver){}
+ capabilities():readonly Interaction[]{return ['text','delivery']}
+ private async valid(raw:string,header:unknown):Promise<boolean>{
+  if(typeof header!=='string'||!header.startsWith('sha256=')||!this.appSecrets.length)return false
+  const supplied=header.slice(7);if(!/^[a-f0-9]{64}$/i.test(supplied))return false
+  let result=0
+  for(const secret of this.appSecrets){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);const bytes=new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(raw)));let difference=0;for(let i=0;i<bytes.length;i++)difference|=bytes[i]^Number.parseInt(supplied.slice(i*2,i*2+2),16);result|=difference===0?1:0}
+  return result===1
+ }
+ async authenticate(raw:unknown):Promise<AuthenticatedEvent|null>{
+  const input=raw as {rawBody?:unknown;signature?:unknown};if(typeof input?.rawBody!=='string'||!await this.valid(input.rawBody,input.signature))return null
+  let payload:unknown;try{payload=JSON.parse(input.rawBody)}catch{return null}
+  const change=(payload as MetaPayload).entry?.flatMap(entry=>entry.changes??[]).find(item=>item.field==='messages'&&item.value?.messages?.length)
+  const value=change?.value,message=value?.messages?.[0],phoneNumberId=value?.metadata?.phone_number_id
+  if(!message||typeof phoneNumberId!=='string'||typeof message.id!=='string'||(message.type!=='text'||typeof message.text?.body!=='string'))return null
+  const account=await this.accountFor(phoneNumberId);if(!account)return null
+  const connection=await this.identityFor(account,{phone:typeof message.from==='string'?message.from:null,waUserId:typeof message.from_user_id==='string'?message.from_user_id:null});if(!connection||connection.tenantId!==account.tenantId)return null
+  return {connection,event:{eventId:message.id,conversationId:`meta:${message.from_user_id??message.from??message.id}`,interaction:'text',text:message.text.body}}
+ }
+ /** Status webhooks use the same signed raw Meta payload, but are intentionally
+  * separate from inbound conversations: a status cannot impersonate a seeker. */
+ async authenticateStatus(raw:unknown):Promise<AuthenticatedMetaStatus|null>{
+  const input=raw as {rawBody?:unknown;signature?:unknown};if(typeof input?.rawBody!=='string'||!await this.valid(input.rawBody,input.signature))return null
+  let payload:unknown;try{payload=JSON.parse(input.rawBody)}catch{return null}
+  const change=(payload as MetaPayload).entry?.flatMap(entry=>entry.changes??[]).find(item=>item.field==='messages'&&item.value?.statuses?.length)
+  const value=change?.value,status=value?.statuses?.[0],phoneNumberId=value?.metadata?.phone_number_id
+  if(!status||typeof phoneNumberId!=='string'||typeof status.id!=='string'||typeof status.recipient_id!=='string'||typeof status.timestamp!=='string'||!['sent','delivered','read','failed'].includes(String(status.status)))return null
+  const account=await this.accountFor(phoneNumberId);if(!account)return null
+  return {tenantId:account.tenantId,phoneNumberId,wamid:status.id,recipientId:status.recipient_id,status:status.status as AuthenticatedMetaStatus['status'],timestamp:status.timestamp}
+ }
+ async send(_message:OutboundMessage):Promise<never>{throw new RetryableNotAccepted('Meta outbound transport is disabled')}
+}

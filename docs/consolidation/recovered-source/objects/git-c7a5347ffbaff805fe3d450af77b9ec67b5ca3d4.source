@@ -1,0 +1,42 @@
+# Mission OWN AI 2030 — proposed implementation charter
+
+Status: DRAFT / isolated prototype / no production or clinical approval. Existing Master SRS v2.1, its original requirement IDs, preservation boundaries, contracts and safety gates remain authoritative. Reconcile these work packages before assigning new IDs. Do not expand P0 vendor scope implicitly.
+
+YC reference: https://www.ycombinator.com/rfs — Own Your Intelligence, Vertical Foundation Models, Multiplayer AI, physical-world operating systems, AI-enabled expert workers, air-gapped AI. Alignment is a strategy, not proof of acceptance.
+
+## Ownership backlog
+
+| Work package | Existing owner boundary | First evidence | Gate |
+|---|---|---|---|
+| Model-neutral gateway and versioned model inventory | ai-intelligence/ai-gateway | synthetic adapter contract, policy-selected routing, cost/latency metrics, safe failure | P0 |
+| Evidence-linked medical knowledge and report extraction | ai-intelligence/health-ai | licensed source register; schema and citation accuracy on synthetic reports | P0 |
+| Identity, purpose consent, audit and typed actions | platform-core | denied access/revocation/idempotency tests | P0 |
+| Longitudinal health context | healthcare/health-context | scoped, provenance-linked record with corrections and deletion controls | P0 |
+| MedBench evaluation and release evidence | testing/ + AI owner | clinician-reviewed case manifest; critical failure blocks release | P0 |
+| Real-world outcome receipts | healthcare/cases + platform-core/action-engine | provider-origin evidence; distinguish booking from attendance and clinical outcome | P0 |
+| Intelligence Foundry | ai-intelligence; governed by evaluation owners | rights manifest, dataset version, reproducible eval, independent review | P1 |
+| Durable agent workflows and shared care | existing agent-runtime and CareCircle | permissions, human approval, retries, cancel, cross-user isolation | P1 |
+| Provider workforce and commerce | provider-os and specialty packs | measured admin effort saved; approved quotes and verified fulfilment | P1 |
+| Health world model and validated risk | existing health context and predictive owners | independent cohort validation, calibrated risk, appropriate intended use | P2 |
+| Developer interfaces and jurisdiction policy packs | developer-platform and platform-core | versioned APIs, least privilege, policy approval and sandbox | P2 |
+| Private/offline inference | infrastructure + AI gateway | isolated deployment with no external inference calls, threat model | P3 |
+
+## First code slice
+
+`ai-intelligence/foundry-prototype/evidence-gate.mjs` is a dependency-free structural pre-review checker. It checks required evaluation cases, result provenance references, dataset purpose/rights metadata, failures and duplicate results. It can only block or mark a candidate eligible for independent review; it never authorizes deployment.
+
+`testing/unit/whie-foundry-evidence-gate.test.mjs` contains synthetic tests. Run `node --test testing/unit/whie-foundry-evidence-gate.test.mjs` from repository root.
+
+Limitations: supplied metadata and evidence references are not independently verified; no persistent registry, signatures, authorization, policy store, integration with existing MedBench, model adapters, clinical review or real model training is implemented. Do not use as production release gate or with patient data. No migration, production changes or deployment authorized.
+
+## Next release evidence
+
+Inventory existing modules, reconcile SRS and ownership, establish real CI and baseline, implement approved policy and evidence registry with access controls, bind actual artifacts to signed review, integrate with existing MedBench, then validate a single seeker journey using synthetic inputs before approved controlled pilot. Do not copy or restore preserved legacy source without reviewed provenance.
+
+## Metrics
+
+Critical safety/privacy failures block release; report extraction correctness including unit/reference-range fidelity; unsupported clinical claims; appropriate escalation; multilingual comprehension; p95 latency; cost per completed task; verified provider acceptance and fulfilment; retention; contribution margin. Define denominators and release thresholds with product, clinical and technical owners. No fabricated traction.
+
+## IP and privacy
+
+Company-controlled code, infrastructure accounts, licensed models and sources, contributor IP agreements, SBOM and dependency licences, documented dataset rights and purposes, no default reuse of patient records for training, no patient data in code or fixtures. Formal corporate IP assignment requires legal review.

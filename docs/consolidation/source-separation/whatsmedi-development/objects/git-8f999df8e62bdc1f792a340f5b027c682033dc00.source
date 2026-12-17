@@ -1,0 +1,445 @@
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
+import { createHmac, randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { createOperationalDatabase } from '../operations/testing/database';
+import {
+  authorizeAccountAccess,
+  type AccountAuthorization,
+} from '../operations/account-authorization';
+import { operate } from '../operations/service';
+import { AiGateway } from '../ai-gateway/gateway';
+import { OpenAiAdapter } from '../ai-gateway/providers/openai';
+
+/**
+ * Local-only boundary test. Meta, the WACRM route store/outbound sender, and
+ * OpenAI's HTTP endpoint are replaced with deterministic in-memory doubles.
+ * Gate 4 itself runs against its existing PGlite operational fixture.
+ */
+const h = vi.hoisted(() => ({
+  after: [] as Array<() => Promise<void> | void>,
+  messageRows: [] as Record<string, unknown>[],
+  outbound: [] as Record<string, unknown>[],
+  duplicate: false,
+  gate4: vi.fn(),
+}));
+
+vi.mock('next/server', () => ({
+  after: (callback: () => Promise<void> | void) => h.after.push(callback),
+  NextResponse: {
+    json: (body: unknown, init?: { status?: number }) => ({ body, init }),
+  },
+}));
+vi.mock('@supabase/supabase-js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@supabase/supabase-js')>();
+  return {
+    ...actual,
+    createClient: (...args: Parameters<typeof actual.createClient>) => {
+      // Gate 4's established PGlite fixture supplies this isolated transport.
+      if (args[0] === 'https://gate1-test.invalid')
+        return actual.createClient(...args);
+      return {
+        from: (table: string) => {
+          if (table === 'whatsapp_config')
+            return {
+              select: () => ({
+                eq: () =>
+                  Promise.resolve({
+                    data: [
+                      {
+                        account_id: '00000000-0000-4000-8000-000000000001',
+                        user_id: 'synthetic-user',
+                        access_token: 'encrypted-local-only',
+                        mirror_inbound_media: false,
+                      },
+                    ],
+                    error: null,
+                  }),
+              }),
+            };
+          if (table === 'conversations')
+            return {
+              select: () => ({
+                eq: () => ({
+                  eq: () => ({
+                    order: () => ({
+                      limit: () =>
+                        Promise.resolve({
+                          data: [
+                            {
+                              id: 'synthetic-conversation',
+                              unread_count: 0,
+                              account_id:
+                                '00000000-0000-4000-8000-000000000001',
+                            },
+                          ],
+                          error: null,
+                        }),
+                    }),
+                  }),
+                }),
+              }),
+            };
+          if (table === 'messages')
+            return {
+              select: (_columns: string, options?: { head?: boolean }) =>
+                options?.head
+                  ? {
+                      eq: () => ({
+                        eq: () => Promise.resolve({ count: 0, error: null }),
+                      }),
+                    }
+                  : {
+                      eq: () => ({
+                        eq: () => ({
+                          maybeSingle: () =>
+                            Promise.resolve({ data: null, error: null }),
+                        }),
+                      }),
+                    },
+              upsert: (row: Record<string, unknown>) => ({
+                select: () => {
+                  h.messageRows.push(row);
+                  return Promise.resolve({
+                    data: h.duplicate ? [] : [{ id: 'synthetic-inbound-row' }],
+                    error: null,
+                  });
+                },
+              }),
+            };
+          throw new Error(`Unexpected local-only route table: ${table}`);
+        },
+        rpc: () => Promise.resolve({ data: null, error: null }),
+      };
+    },
+  };
+});
+vi.mock('@/lib/whatsapp/encryption', () => ({
+  decrypt: () => 'local-meta-token',
+  encrypt: (value: string) => value,
+  isLegacyFormat: () => false,
+}));
+vi.mock('@/lib/contacts/dedupe', () => ({
+  findExistingContact: vi.fn(async () => ({
+    id: 'synthetic-contact',
+    name: 'Synthetic patient',
+    phone: '12025550185',
+  })),
+  isUniqueViolation: () => false,
+}));
+vi.mock('@/lib/whatsapp/meta-api', () => ({
+  getMediaUrl: vi.fn(),
+  downloadMedia: vi.fn(),
+}));
+vi.mock('@/lib/whatsapp/mirror-inbound-media', () => ({
+  mirrorInboundMedia: vi.fn(),
+}));
+vi.mock('@/lib/automations/engine', () => ({
+  runAutomationsForTrigger: vi.fn(),
+}));
+vi.mock('@/lib/flows/engine', () => ({ dispatchInboundToFlows: vi.fn() }));
+vi.mock('@/lib/ai/auto-reply', () => ({ dispatchInboundToAiReply: vi.fn() }));
+vi.mock('@/lib/webhooks/deliver', () => ({ dispatchWebhookEvent: vi.fn() }));
+vi.mock('@/lib/whatsapp/template-webhook', () => ({
+  isTemplateWebhookField: () => false,
+  handleTemplateWebhookChange: vi.fn(),
+}));
+vi.mock('@/whatsmedi/provider-experience/whatsapp-handoff', () => ({
+  handleSignedProviderInbound: vi.fn(),
+}));
+vi.mock('@/whatsmedi/medcaregpt/gate4-signed-inbound', () => ({
+  handleSignedGate4Inbound: h.gate4,
+}));
+vi.mock('@/lib/whatsapp/send-message', () => ({
+  sendMessageToConversation: vi.fn(
+    async (
+      _db: unknown,
+      _account: string,
+      message: Record<string, unknown>
+    ) => {
+      h.outbound.push(message);
+      return { success: true, messageId: 'synthetic-outbound' };
+    }
+  ),
+}));
+
+import { POST } from '@/app/api/whatsapp/webhook/route';
+
+let operational: Awaited<ReturnType<typeof createOperationalDatabase>>;
+let actor: AccountAuthorization;
+let provider: Record<string, string>;
+let service: Record<string, string>;
+let patient: Record<string, string>;
+const account = '00000000-0000-4000-8000-000000000001';
+const user = randomUUID();
+const metaSecret = 'synthetic-meta-webhook-secret';
+
+beforeAll(async () => {
+  vi.stubEnv('META_APP_SECRET', metaSecret);
+  operational = await createOperationalDatabase();
+  for (const migration of [
+    '20260927090000_whatsmedi_health_os_transactions.sql',
+    '20260927110000_whatsmedi_gate4_operational_execution.sql',
+  ]) {
+    await operational
+      .sql()
+      .exec(await readFile(`supabase/migrations/${migration}`, 'utf8'));
+  }
+  await operational
+    .sql()
+    .query("insert into auth.users values($1,'12025550186',now())", [user]);
+  await operational
+    .sql()
+    .query('insert into accounts(id,owner_user_id) values($1,$2)', [
+      account,
+      user,
+    ]);
+  await operational
+    .sql()
+    .query("insert into profiles values($1,$2,'owner')", [user, account]);
+  actor = await authorizeAccountAccess(operational.db, {
+    userId: user,
+    requestedAccountId: account,
+  });
+  provider = await operate(operational.db, actor, randomUUID(), 'provision', {
+    displayName: 'SYNTHETIC provider',
+    organisationName: 'SYNTHETIC organisation',
+    clinicName: 'SYNTHETIC clinic',
+  });
+  service = await operate(operational.db, actor, randomUUID(), 'service', {
+    providerId: provider.providerId,
+    clinicId: provider.clinicId,
+    name: 'SYNTHETIC consultation',
+  });
+  patient = await operate(operational.db, actor, randomUUID(), 'entry', {
+    name: 'SYNTHETIC patient',
+    phone: '12025550185',
+  });
+  await operational
+    .sql()
+    .query(
+      "insert into whatsmedi_person_authorizations(id,account_id,person_id,actor_type,actor_id,purpose,relationship) values($1,$2,$3::uuid,'patient',$3::text,'appointment_booking','self')",
+      [randomUUID(), account, patient.personId]
+    );
+  await operate(operational.db, actor, randomUUID(), 'consent', {
+    personId: patient.personId,
+    purpose: 'care_coordination',
+    channel: 'synthetic_local_test',
+    evidenceReference: 'local-only',
+  });
+  await operational
+    .sql()
+    .query(
+      "insert into whatsapp_config values($1,'synthetic-phone-number-id','connected')",
+      [account]
+    );
+
+  h.gate4.mockImplementation(
+    async (_routeDb: unknown, input: Record<string, unknown>) => {
+      const gateway = new AiGateway([new OpenAiAdapter({ enabled: true })]);
+      const ai = await gateway.generate(
+        {
+          accountId: account,
+          mode: 'managed',
+          provider: 'openai',
+          model: 'synthetic-local-model',
+          system: 'Do not prescribe or claim provider confirmation.',
+          message: 'Summarize the requested appointment safely.',
+          correlationId: String(input.messageId),
+        },
+        'synthetic-openai-key'
+      );
+      expect(ai.text).toContain('pending provider confirmation');
+      const envelope = JSON.parse(String(input.rawBody));
+      const text = envelope.entry[0].changes[0].value.messages[0].text.body;
+      // The route's mocked WACRM persistence is intentionally separate from the
+      // Gate 4 PGlite fixture. Mirror only the already-accepted durable inbound
+      // row into that fixture so Gate 4 can perform its real context checks.
+      await operational
+        .sql()
+        .query(
+          "insert into messages(id,conversation_id,sender_type,status,message_id,content_text) values($1,$2,'customer','delivered',$3,$4)",
+          [randomUUID(), patient.conversationId, input.messageId, text]
+        );
+      const actual = await vi.importActual<
+        typeof import('./gate4-signed-inbound')
+      >('./gate4-signed-inbound');
+      return actual.handleSignedGate4Inbound(operational.db, {
+        ...input,
+        accountId: account,
+        contactId: patient.contactId,
+        conversationId: patient.conversationId,
+        phoneNumberId: 'synthetic-phone-number-id',
+      } as never);
+    }
+  );
+}, 30000);
+
+beforeEach(() => {
+  h.after = [];
+  h.messageRows = [];
+  h.outbound = [];
+  h.duplicate = false;
+  vi.clearAllMocks();
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            output_text:
+              'Appointment request recorded; pending provider confirmation.',
+            usage: { input_tokens: 7, output_tokens: 9, total_tokens: 16 },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        )
+    )
+  );
+});
+afterAll(async () => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  await operational?.close();
+});
+
+function signedRequest(
+  overrides: {
+    signature?: string | null;
+    messageId?: string;
+    confirmed?: boolean;
+  } = {}
+) {
+  const messageId = overrides.messageId ?? randomUUID();
+  const command = {
+    providerId: provider.providerId,
+    serviceId: service.serviceId,
+    scheduledAt: '2026-11-01T10:00:00Z',
+    appointmentType: 'SYNTHETIC consultation',
+    confirmed: overrides.confirmed ?? true,
+    idempotencyKey: `synthetic-${messageId}`,
+  };
+  const raw = JSON.stringify({
+    entry: [
+      {
+        changes: [
+          {
+            field: 'messages',
+            value: {
+              metadata: { phone_number_id: 'synthetic-phone-number-id' },
+              contacts: [
+                {
+                  wa_id: '12025550185',
+                  profile: { name: 'Synthetic patient' },
+                },
+              ],
+              messages: [
+                {
+                  id: messageId,
+                  from: '12025550185',
+                  timestamp: '1793527200',
+                  type: 'text',
+                  text: {
+                    body: `/health workflow.appointment ${JSON.stringify(command)}`,
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    ],
+  });
+  const signature =
+    overrides.signature === undefined
+      ? `sha256=${createHmac('sha256', metaSecret).update(raw).digest('hex')}`
+      : overrides.signature;
+  return new Request('http://localhost/api/whatsapp/webhook', {
+    method: 'POST',
+    headers: signature ? { 'x-hub-signature-256': signature } : {},
+    body: raw,
+  });
+}
+async function drainAfter() {
+  // Consume callbacks once, matching the runtime's one-shot `after()` work.
+  while (h.after.length) await h.after.shift()!();
+}
+
+describe('local-only WhatsApp → OpenAI → Gate 4 → WACRM synthetic full path', () => {
+  it('validates the signed Meta event, persists it once, applies AI safety constraints, executes Gate 4 durably, and records simulated WACRM outbound', async () => {
+    const response = await POST(signedRequest());
+    expect(
+      (response as unknown as { init?: { status?: number } }).init?.status
+    ).toBe(200);
+    await drainAfter();
+    expect(h.messageRows).toHaveLength(1);
+    expect(h.messageRows[0]).toMatchObject({
+      sender_type: 'customer',
+      message_id: expect.any(String),
+      status: 'delivered',
+    });
+    expect(fetch).toHaveBeenCalledWith(
+      'https://api.openai.com/v1/responses',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({
+          Authorization: 'Bearer synthetic-openai-key',
+        }),
+      })
+    );
+    expect(h.gate4).toHaveBeenCalledTimes(1);
+    expect(h.outbound).toEqual([
+      expect.objectContaining({
+        conversationId: 'synthetic-conversation',
+        messageType: 'text',
+        contentText: expect.stringContaining('pending'),
+      }),
+    ]);
+    const executions = await operational
+      .sql()
+      .query<{ status: string }>(
+        'select status from whatsmedi_action_executions where account_id=$1',
+        [account]
+      );
+    expect(executions.rows).toEqual([
+      expect.objectContaining({ status: 'completed' }),
+    ]);
+  });
+
+  it('fails closed before persistence or AI when the Meta signature is invalid', async () => {
+    const response = await POST(
+      signedRequest({ signature: 'sha256=not-a-valid-signature' })
+    );
+    expect(
+      (response as unknown as { init?: { status?: number } }).init?.status
+    ).toBe(401);
+    expect(h.after).toHaveLength(0);
+    expect(h.messageRows).toEqual([]);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(h.gate4).not.toHaveBeenCalled();
+  });
+
+  it('treats a replay as a durable no-op and rejects unconfirmed Gate 4 actions without outbound success', async () => {
+    h.duplicate = true;
+    await POST(signedRequest({ messageId: 'synthetic-duplicate-event' }));
+    await drainAfter();
+    expect(h.gate4).not.toHaveBeenCalled();
+    expect(h.outbound).toEqual([]);
+
+    h.duplicate = false;
+    await POST(signedRequest({ confirmed: false }));
+    await drainAfter();
+    expect(h.gate4).toHaveBeenCalledTimes(1);
+    expect(h.outbound).toEqual([
+      expect.objectContaining({
+        contentText: expect.stringMatching(/confirm|not|request/i),
+      }),
+    ]);
+  });
+});

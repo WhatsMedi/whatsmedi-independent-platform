@@ -1,0 +1,21 @@
+# F03.3 lifecycle acceptance matrix
+
+F03.3 is partial. This matrix records synthetic local evidence; it does not authorise production healthcare, CRM, messaging or clinical workflows.
+
+| Transition | Evidence | Status | Boundary |
+| --- | --- | --- | --- |
+| Authenticated seeker consent → Laboratory booking | `seeker/consent`, `seeker/discover`, `seeker/select` | Integrated | Real local session, CSRF and server-resolved discovery/consent. |
+| Booking → provider acceptance/assignment → `sample_collected` | `inbox/act`, `diagnostic/action` | Integrated | Authorised owner/collector workflow and durable Laboratory audit/lineage/outbox. |
+| `sample_collected` → CRM handoff | `diagnostic/test-compose-crm` | Integrated, test-only route | Route accepts request ID only, requires `NODE_ENV=test` plus explicit flag, and reloads authority/source server-side. |
+| CRM handoff → governed ledger → fenced acknowledgement | `ProvenanceProjectionWorker` | Integrated | Exact envelope, tenant chain and durable `verified_projection`; CRM outbox remains pending. |
+| `in_transit` → `specimen_received` → `processing_completed` → `quality_reviewed` | `diagnostic/action` plus worker | Integrated | Same request, authorised collector/lab actors, persisted lineage/outbox and fenced acknowledgement. |
+| Recollection-specific `quality_reviewed` → `report_released` | `diagnostic/recollect`, `diagnostic/action`, `ProvenanceProjectionWorker` | Integrated, separate recollection request | The normal F03.3 request remains `quality_reviewed` and is explicitly denied recollection release. A separately booked request is rejected, assigned to a distinct active collector, quality-reviewed, granted report access and then released by an active laboratory actor. Missing/revoked grant, pre-review state, unauthorised actor, cross-tenant actor and conflicting replay are denied without release evidence. |
+| Ordinary report release | `diagnostic/action` | Not integrated / denied at `quality_reviewed` | Ordinary receipt-to-release is not an approved quality-gated release path and is not fabricated. |
+| Released recollection service → independent seeker outcome confirmation | `seeker/outcome-decision`, `ProvenanceProjectionWorker` | Integrated, separate recollection request | Only the correctly authenticated seeker may explicitly confirm the completed, report-released request with a current report grant. Confirmation has separate audit/lineage/outbox and fenced acknowledgement; it does not alter report state or content. |
+| Consent-authorised follow-up | cross-tenant diagnostic suite | Standalone proven | Follow-up has no real message dispatch and is not yet connected to the F03.3 lifecycle. |
+| MedCareGPT proposal confirmation | proposal confirmation suites | Standalone proven | Not the source of this slice. |
+| Provider approval/execution | provider suites | Standalone proven | Not connected to this Laboratory slice. |
+
+## Next slice
+
+Connect the confirmed recollection service to consent-authorised follow-up scheduling without introducing delivery. Any additional CRM source milestone needs separate server-authority and evidence acceptance.

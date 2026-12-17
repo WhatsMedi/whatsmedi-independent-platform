@@ -1,0 +1,81 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { GovernedProvenanceLedger } from '../../build/platform-core/audit/src/governed-provenance.js'
+import { ProvenanceProjectionWorker } from '../../build/platform-core/audit/src/provenance-projection-worker.js'
+import { syntheticAuthorization } from './synthetic-authorization.mjs'
+
+const at = '2026-10-25T00:00:00.000Z'
+const request = (id) => ({ id, tenantId: 't', requesterId: 's', serviceCode: 'diagnostic', providerId: 'p', status: 'requested', version: 1, createdAt: at, updatedAt: at, completionCode: null, followUpState: 'not_applicable' })
+const audit = (id) => ({ event: 'care_request_created', eventId: `${id}:1:care_request_created`, requestId: id, tenantId: 't', actorId: 's', at, requestVersion: 1 })
+const lineage = (id) => ({ version: 'v1', consentRef: 'consent-1', consentVersion: 'v1', policyId: 'service_booking', policyVersion: 'v1', proposalId: 'proposal-1', sourceEventFingerprint: 'fingerprint-1', authorizationDecisionRef: 'decision-1', correlationId: `care:${id}` })
+const context = (id, governed = true) => ({ tenantId: 't', actorId: 's', actorRole: 'seeker', requesterId: 's', action: 'create_care_request', decidedAt: at, ...(governed ? { lineage: lineage(id) } : {}) })
+
+async function create(repo, id, governed = true, override = {}) {
+  const ctx = { ...context(id, governed), ...override }
+  return repo.withinAuthorizedUnitOfWork(ctx, async unit => {
+    await unit.authorize(ctx)
+    return unit.commitCreate({ request: request(id), idempotency: { tenantId: 't', requesterId: 's', key: `key-${id}`, fingerprint: `fingerprint-${id}`, requestId: id }, audit: audit(id) })
+  })
+}
+
+test('governed lineage and canonical audit commit atomically while legacy remains unverified', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'wm-lineage-'))
+  const path = join(dir, 'lineage.sqlite')
+  const repo = new SqliteCareRequestRepository(path, syntheticAuthorization('t', 's', 'p'))
+  let ledger, worker
+  t.after(() => { worker?.close(); ledger?.close(); repo.close(); rmSync(dir, { recursive: true, force: true }) })
+
+  await create(repo, 'r1')
+  const db = new DatabaseSync(path)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM care_transaction_lineage').get().n, 1)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM care_audit_lineage').get().n, 1)
+  assert.equal(db.prepare("SELECT count(*) AS n FROM governed_provenance_outbox WHERE state='pending_projection'").get().n, 1)
+  const persisted = db.prepare('SELECT actor_id, actor_role, server_timestamp, consent_ref, policy_id, proposal_id, source_fingerprint, correlation_id FROM care_transaction_lineage WHERE request_id = ?').get('r1')
+  assert.equal(persisted.actor_id, 's')
+  assert.equal(persisted.actor_role, 'seeker')
+  assert.equal(persisted.server_timestamp, at)
+  assert.equal(persisted.consent_ref, 'consent-1')
+  assert.equal(persisted.policy_id, 'service_booking')
+  assert.equal(persisted.proposal_id, 'proposal-1')
+  assert.equal(persisted.source_fingerprint, 'fingerprint-1')
+  assert.equal(persisted.correlation_id, 'care:r1')
+  db.close()
+  ledger = new GovernedProvenanceLedger(path, () => at); worker = new ProvenanceProjectionWorker(path, ledger, () => at)
+  await ledger.append({id:'provenance:r1:1:care_request_created',tenantId:'t',actorId:'s',actorRole:'owner',consentRef:'consent-1',transactionId:'r1',correlationId:'care:r1',sourceEventId:'r1:1:care_request_created',schemaVersion:'v1',action:'care_request_created',occurredAt:at,previousEventId:null,payloadDigest:'sha256:altered',category:'care_metadata'}, { authorize: async event => event.tenantId === 't' })
+  const claim = worker.claimPendingProjection('t', 'provenance:r1:1:care_request_created', 'projection-worker', 1000)
+  assert.equal(ledger.verify('t').ok, true)
+  assert.throws(() => worker.acknowledgeProjection('t', 'provenance:r1:1:care_request_created', 'projection-worker', claim.fenceToken), /EVIDENCE_MISMATCH/)
+  const tamper = new DatabaseSync(path)
+  tamper.exec('DROP TRIGGER governed_provenance_no_update')
+  tamper.prepare("UPDATE governed_provenance_events SET payload_digest='sha256:tampered' WHERE event_id=?").run('provenance:r1:1:care_request_created')
+  tamper.close()
+  assert.deepEqual(ledger.verify('t'), { ok: false, reason: 'BROKEN_CHAIN' })
+  assert.throws(() => worker.acknowledgeProjection('t', 'provenance:r1:1:care_request_created', 'projection-worker', claim.fenceToken), /INTEGRITY_FAILURE/)
+  const statusDb = new DatabaseSync(path)
+  assert.equal(statusDb.prepare("SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?").get('provenance:r1:1:care_request_created').state, 'projecting')
+  statusDb.close()
+
+  await assert.rejects(create(repo, 'r2', true, { lineage: { ...lineage('r2'), consentRef: '' } }))
+  await assert.rejects(create(repo, 'r3', true, { lineage: { ...lineage('r3'), correlationId: 'care:r1' } }))
+  assert.equal(repo.snapshot().requests, 1)
+
+  repo.faults.outboxFailure = true
+  await assert.rejects(create(repo, 'r4'))
+  repo.faults.outboxFailure = false
+  const afterFailure = new DatabaseSync(path)
+  assert.equal(afterFailure.prepare('SELECT count(*) AS n FROM care_requests').get().n, 1)
+  assert.equal(afterFailure.prepare('SELECT count(*) AS n FROM care_audit_events').get().n, 1)
+  assert.equal(afterFailure.prepare('SELECT count(*) AS n FROM governed_provenance_outbox').get().n, 1)
+  afterFailure.close()
+
+  await create(repo, 'legacy', false)
+  const legacy = new DatabaseSync(path)
+  assert.equal(legacy.prepare('SELECT count(*) AS n FROM care_transaction_lineage WHERE request_id = ?').get('legacy').n, 0)
+  assert.equal(legacy.prepare('SELECT count(*) AS n FROM care_audit_lineage WHERE request_id = ?').get('legacy').n, 0)
+  legacy.close()
+})

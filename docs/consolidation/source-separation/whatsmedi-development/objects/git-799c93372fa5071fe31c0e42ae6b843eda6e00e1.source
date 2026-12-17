@@ -1,0 +1,116 @@
+/** Server-only coordinator for the canonical provider WhatsApp outbox.
+ * Transport and identity policy remain owned by the existing application adapter.
+ * Unknown outcomes never receive an automatic retry.
+ */
+export class OutboxError extends Error {
+  constructor(code, message = code) { super(message); this.code = code; }
+}
+
+async function call(rpc, name, args) {
+  const { data, error } = await rpc(name, args);
+  if (error) throw new OutboxError('RPC_FAILED', name);
+  return data;
+}
+
+function validateBinding(item, prepared) {
+  if (!prepared || prepared.authorized !== true || prepared.policyChecked !== true
+      || prepared.accountId !== item.accountId || prepared.providerId !== item.providerId
+      || prepared.recipientUserId !== item.recipientUserId || typeof prepared.send !== 'function') {
+    throw new OutboxError('DELIVERY_AUTHORIZATION_DENIED');
+  }
+}
+
+export async function runProviderOutboxBatch(deps, options = {}) {
+  const { workerId, limit = 5 } = options;
+  if (typeof workerId !== 'string' || !workerId.trim() || workerId.length > 128
+      || !Number.isInteger(limit) || limit < 1 || limit > 10) {
+    throw new OutboxError('INVALID_WORKER_OPTIONS');
+  }
+  // Global configuration failures must not consume queue attempts.
+  await deps.preflight();
+  const items = await call(deps.rpc, 'whatsmedi_provider_whatsapp_outbox_claim_v2', {
+    p_worker: workerId, p_limit: limit, p_lease_seconds: 120,
+  });
+  if (!Array.isArray(items)) throw new OutboxError('INVALID_CLAIM_RESPONSE');
+  return Promise.all(items.map(async (item) => {
+    const resultArgs = {
+      p_outbox: item.outboxId, p_lease_token: item.leaseToken,
+      p_transport_reference: null, p_error_code: null, p_retry_after: 60,
+    };
+    let prepared;
+    try {
+      prepared = await deps.prepare(item);
+      validateBinding(item, prepared);
+    } catch (error) {
+      // No dispatch has occurred. Classify only explicit policy failures as terminal.
+      const terminal = ['DELIVERY_AUTHORIZATION_DENIED','DELIVERY_POLICY_DENIED'].includes(error?.code);
+      try {
+        const saved = await call(deps.rpc, 'whatsmedi_provider_whatsapp_outbox_result_v2', {
+          ...resultArgs, p_result: terminal ? 'PERMANENT_FAILURE' : 'RETRYABLE',
+          p_error_code: terminal ? error.code : 'PREPARATION_UNAVAILABLE',
+        });
+        return { outboxId: item.outboxId, state: saved.transportState };
+      } catch {
+        return { outboxId: item.outboxId, state: 'CLAIM_RECOVERY_REQUIRED' };
+      }
+    }
+    let dispatch;
+    try {
+      dispatch = await call(deps.rpc, 'whatsmedi_provider_whatsapp_outbox_dispatch_v2', {
+        p_outbox: item.outboxId, p_lease_token: item.leaseToken,
+      });
+    } catch {
+      // A failed response may hide a committed dispatch. Never attempt the send.
+      return { outboxId: item.outboxId, state: 'DISPATCH_RECONCILIATION_REQUIRED' };
+    }
+    if (dispatch?.shouldSend !== true) return { outboxId: item.outboxId, state: 'SKIPPED_REPLAY' };
+    let sent;
+    try {
+      sent = await prepared.send();
+      if (typeof sent?.transportReference !== 'string' || !sent.transportReference.trim()
+          || sent.transportReference.length > 512) {
+        throw new OutboxError('MISSING_TRANSPORT_REFERENCE');
+      }
+    } catch {
+      // Existing transport owns network timeout and explicit provider error handling.
+      // Once dispatch starts, an exception is not proof that no message was accepted.
+      try {
+        await call(deps.rpc, 'whatsmedi_provider_whatsapp_outbox_result_v2', {
+          ...resultArgs, p_result: 'UNKNOWN', p_error_code: 'TRANSPORT_OUTCOME_UNKNOWN',
+        });
+      } catch { /* Lease recovery also quarantines an expired dispatch. */ }
+      return { outboxId: item.outboxId, state: 'UNKNOWN' };
+    }
+    try {
+      const saved = await call(deps.rpc, 'whatsmedi_provider_whatsapp_outbox_result_v2', {
+        ...resultArgs, p_result: 'ACCEPTED', p_transport_reference: sent.transportReference,
+      });
+      return { outboxId: item.outboxId, state: saved.transportState };
+    } catch {
+      // Preserve a minimal reference for trusted operator reconciliation, never recipient/body/secrets.
+      try { await deps.reconcile?.({ outboxId: item.outboxId, transportReference: sent.transportReference }); }
+      catch { /* The attempt remains quarantined; failure here never triggers another send. */ }
+      return { outboxId: item.outboxId, state: 'ACCEPTANCE_RECONCILIATION_REQUIRED' };
+    }
+  }));
+}
+
+/** Service-role PostgREST RPC client. No dependency installation or key in command arguments. */
+export function createRpcClient({ url, serviceKey, fetchImpl = fetch }) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'kcwfjvyjpypysxqznqnc.supabase.co'
+      || parsed.pathname !== '/' || parsed.username || parsed.password || parsed.search || parsed.hash) {
+    throw new OutboxError('INVALID_SUPABASE_ORIGIN');
+  }
+  if (!serviceKey) throw new OutboxError('SERVER_CREDENTIAL_REQUIRED');
+  return async (name, args) => {
+    if (!/^whatsmedi_[a-z0-9_]+$/.test(name)) throw new OutboxError('RPC_NOT_ALLOWED');
+    const response = await fetchImpl(new URL(`/rest/v1/rpc/${name}`, parsed), {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args),
+    });
+    if (!response.ok) return { data: null, error: { code: 'RPC_HTTP_ERROR', status: response.status } };
+    return { data: await response.json(), error: null };
+  };
+}

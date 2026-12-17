@@ -1,0 +1,85 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync,rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { ProviderRegistry } from '../../build/provider-os/registry/src/registry.js'
+import { ProviderActionInbox } from '../../build/provider-os/inbox/src/action-inbox.js'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { HealthOsBridge } from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+const clock=()=> '2026-10-25T12:00:00.000Z', until='2026-10-26T00:00:00.000Z'
+async function fixture(){
+ const dir=mkdtempSync(join(tmpdir(),'wm-inbox-008a-')),path=join(dir,'synthetic.sqlite')
+ const principals=new Map([['owner',{tenantId:'t',actorId:'owner',role:'owner'}],['reviewer',{tenantId:'t',actorId:'reviewer',role:'reviewer'}],['staff',{tenantId:'t',actorId:'staff',role:'staff'}]])
+ const registry=new ProviderRegistry(path,{authenticate:t=>principals.get(t)??null})
+ registry.register('owner','provider','organisation','diagnostic','Synthetic');registry.review('reviewer','provider','verified');registry.setStaff('owner','provider','staff',true)
+ const evidence={active:true};const auth={validate:async c=>evidence.active&&c.tenantId==='t'&&(['create_care_request','cancel_care_request'].includes(c.action)?c.actorId==='seeker'&&c.requesterId==='seeker':c.action.startsWith('provider_inbox_')&&['owner','staff'].includes(c.actorId)&&['*','seeker'].includes(c.requesterId))}
+ let repo=new SqliteCareRequestRepository(path,auth)
+ const sessions={authenticate:t=>t==='staff'?{tenantId:'t',actorId:'staff',authenticatedUntil:until}:t==='owner'?{tenantId:'t',actorId:'owner',authenticatedUntil:until}:t==='other'?{tenantId:'other',actorId:'staff',authenticatedUntil:until}:null}
+ let inbox=new ProviderActionInbox(repo,sessions,clock)
+ const health=new HealthOsBridge(repo,clock), seeker={tenantId:'t',actorId:'seeker',role:'seeker',authenticatedUntil:until}
+ const create=async id=>{let r=await health.create(seeker,'seeker',id,'key-'+id,'diagnostic','provider');assert.equal(r.ok,true)}
+ const act=(action,key,version,requestId='r1',value=null,token='staff')=>inbox.act(token,'provider',{requestId,requesterId:'seeker',key,action,expectedVersion:version,value})
+ return {path,registry,evidence,auth,create,act,get repo(){return repo},get inbox(){return inbox},reopen(){repo.close();repo=new SqliteCareRequestRepository(path,auth);inbox=new ProviderActionInbox(repo,sessions,clock)},close(){repo.close();registry.close();rmSync(dir,{recursive:true,force:true})}}
+}
+test('inbox actions are explicit, atomic, audited, idempotent and survive reopen',async()=>{const f=await fixture();try{
+ await f.create('r1');assert.equal((await f.inbox.list('staff','provider')).length,1)
+ await assert.rejects(()=>f.inbox.list('other','provider'))
+ assert.equal((await f.act('complete','early',1)).state,'failed')
+ assert.equal((await f.act('accept','a',1)).state,'applied')
+ assert.equal((await f.act('accept','a',1)).version,2)
+ await assert.rejects(()=>f.act('reject','a',1,'r1','reason'))
+ assert.equal((await f.act('appointment','appt',2,'r1','Synthetic 10:00')).state,'applied')
+ assert.equal((await f.act('evidence','ev',3,'r1','Synthetic receipt')).state,'applied')
+ assert.equal((await f.act('complete','done',4)).state,'applied')
+ f.reopen();const view=await f.inbox.read('staff','provider','seeker','r1')
+ assert.equal(view.request.status,'completed');assert.equal(view.request.version,5);assert.equal(view.evidence,'Synthetic receipt')
+ assert.deepEqual(view.history.map(x=>x.event_type),['care_request_created','care_request_accepted','appointment_confirmed','fulfilment_evidence_recorded','care_request_completed'])
+ assert.equal(view.history.at(-1).actor_id,'staff');assert.equal((await f.act('complete','done',4)).version,5)
+ }finally{f.close()}})
+test('denial, revocation, malformed inputs, competing versions and audit failure fail closed',async()=>{const f=await fixture();try{
+ await f.create('r1');await assert.rejects(()=>f.inbox.act('staff','provider',{requestId:'r1',requesterId:'seeker',key:'x',action:'bogus',expectedVersion:1}))
+ f.evidence.active=false;await assert.rejects(()=>f.inbox.read('staff','provider','seeker','r1'));f.evidence.active=true
+ f.registry.setStaff('owner','provider','staff',false);await assert.rejects(()=>f.act('accept','revoked',1));f.registry.setStaff('owner','provider','staff',true)
+ f.repo.faults.auditFailure=true;const failed=await f.act('accept','audit',1);assert.equal(failed.state,'failed');f.repo.faults.auditFailure=false
+ assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.version,1)
+ assert.equal((await f.act('accept','winner',1)).state,'applied');assert.equal((await f.act('reject','loser',1,'r1','Synthetic reason')).state,'failed')
+ assert.equal((await f.inbox.read('staff','provider','seeker','r1')).history.length,2)
+ }finally{f.close()}})
+test('interrupted pending claim persists without replay and rejects key reuse',async()=>{const f=await fixture();try{
+ await f.create('r1');f.repo.faults.inboxInterruptedAfterClaim=true;assert.equal((await f.act('accept','pending',1)).state,'pending');f.reopen()
+ assert.equal((await f.act('accept','pending',1)).state,'pending');assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'requested')
+ await assert.rejects(()=>f.act('reject','pending',1,'r1','different'));await assert.rejects(()=>f.act('accept','another-key',1))
+ }finally{f.close()}})
+test('clarification, rejection, and escalation are canonical states',async()=>{const f=await fixture();try{
+ await f.create('r1');await f.create('r2');await f.create('r3')
+ assert.equal((await f.act('clarify','c',1,'r1','Need a suitable time')).state,'applied')
+ assert.equal((await f.inbox.read('staff','provider','seeker','r1')).request.status,'clarification_required')
+ assert.equal((await f.act('accept','c2',2,'r1')).state,'applied')
+ assert.equal((await f.act('reject','r',1,'r2','Unavailable')).state,'applied')
+ assert.equal((await f.inbox.read('staff','provider','seeker','r2')).request.status,'rejected')
+ assert.equal((await f.act('escalate','e',1,'r3','Human review')).state,'applied')
+ assert.equal((await f.inbox.read('staff','provider','seeker','r3')).request.status,'escalated')
+ }finally{f.close()}})
+
+test('independent writers competing on one request cannot both commit',async()=>{const f=await fixture();try{
+ await f.create('r1')
+ const { fork }=await import('node:child_process')
+ const { once }=await import('node:events')
+ const { fileURLToPath }=await import('node:url')
+ const worker=fileURLToPath(new URL('./provider-action-worker.mjs',import.meta.url))
+ const a=fork(worker,[f.path,'accept','race-a'],{stdio:['ignore','ignore','ignore','ipc']})
+ const b=fork(worker,[f.path,'reject','race-b'],{stdio:['ignore','ignore','ignore','ipc']})
+ await Promise.all([once(a,'message'),once(b,'message')]);const aa=once(a,'message'),bb=once(b,'message'),ae=once(a,'exit'),be=once(b,'exit');a.send('go');b.send('go')
+ const [ar,br]=(await Promise.all([aa,bb])).map(x=>x[0]);await Promise.all([ae,be]);assert.equal([ar,br].filter(x=>x.state==='applied').length,1)
+ const view=await f.inbox.read('owner','provider','seeker','r1');assert.equal(view.request.version,2);assert.equal(view.history.length,2)
+ }finally{f.close()}})
+
+
+test('cancelled requests are terminal in the inbox',async()=>{const f=await fixture();try{
+ await f.create('r1')
+ const context={tenantId:'t',actorId:'seeker',actorRole:'seeker',requesterId:'seeker',action:'cancel_care_request',decidedAt:clock()}
+ await f.repo.withinAuthorizedUnitOfWork(context,async unit=>{await unit.authorize(context);const old=await unit.getOwned('r1');const next={...old,status:'cancelled',version:2,updatedAt:clock()};await unit.commitTransition({next,expectedVersion:1,audit:{eventId:'r1:2:care_request_cancelled',event:'care_request_cancelled',requestId:'r1',tenantId:'t',actorId:'seeker',at:clock(),requestVersion:2}})})
+ assert.equal((await f.inbox.read('owner','provider','seeker','r1')).request.status,'cancelled')
+ assert.equal((await f.act('accept','after-cancel',2)).state,'failed')
+ }finally{f.close()}})

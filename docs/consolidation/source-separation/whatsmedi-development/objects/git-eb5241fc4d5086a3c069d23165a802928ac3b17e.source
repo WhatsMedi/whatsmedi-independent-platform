@@ -1,0 +1,72 @@
+# WHATSMEDI-FINAL-PRODUCT-002 evidence
+
+Date: 30 October 2026
+
+## Scope and source authority
+
+- Isolated website worktree: `whatsmedi-wacrm-p0-014`, branch `codex/p0-014-business-model`, created from the verified WACRM deployment source commit `0a021385b9e99f7e817a4e86c5cf22876b34532b`.
+- Public-site presentation remains in `apps/master-website/src`. No production deployment, domain, DNS, or public route was changed.
+- `src/whatsmedi/operations/provider-signup.ts` and `/api/provider/provision` remain the existing authenticated provider-provision authority. They are not used as, and do not authorise, public Early Access registration.
+- `../whatsmedi-platform/platform-core/crm/src/versioned-handoff.ts` remains the existing durable SQLite CRM-handoff evidence contract. It is local/synthetic only and is not claimed as a production CRM tenant.
+
+## Added, default-disabled intake boundary
+
+| Artifact | Purpose | Safety boundary |
+| --- | --- | --- |
+| `apps/master-website/contracts/early-access-intake-v1.json` | Versioned vocabulary for Individuals and Families, Healthcare Providers, Organisations and Institutions, and Ecosystem and Technology Partners | `disabled_pending_founder_and_legal_approval`; all CRM classifications are `unapproved` |
+| `apps/master-website/server/synthetic-early-access-intake-adapter.mjs` | Server-only test adapter exercising the existing synthetic CRM outbox | Default disabled; accepts `.test` synthetic contacts only; has no public route or client import |
+| `apps/master-website/tools/test-synthetic-early-access-vertical-slice.mjs` | Reproducible synthetic seeker vertical slice | Creates and removes its own temporary SQLite database; never connects to a network, production CRM, or public site |
+
+The adapter stores only the existing outbox command metadata plus a hashed source fingerprint. Its payload carries the fixed status `synthetic_early_access_received`, not name, contact, medical, clinical, financial, or applicant content. It rejects prohibited health/financial fields, ungranted consent, a non-synthetic contact or name, invalid idempotency, unauthorised tenant/actor combinations, and disabled state.
+
+## Synthetic seeker vertical-slice evidence
+
+The test uses a server-controlled tenant and actor, a server-derived receipt from the idempotency key, a granted synthetic consent version, and the reusable `SqliteCrmHandoffOutbox`.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Valid synthetic seeker submission | PASS | Durable outbox record reaches `pending` |
+| Concurrent identical submission | PASS | `Promise.all` produces one receipt and one pending outbox entry |
+| Identical replay | PASS | Same receipt is returned |
+| Altered replay | PASS | Existing tenant/idempotency fingerprint conflict is denied |
+| Consent denial | PASS | No enqueue occurs |
+| Sensitive-field denial | PASS | `symptoms` field is rejected |
+| Wrong tenant/unauthorised access | PASS | Reusable outbox authorizer denies enqueue |
+| Durable lifecycle | PASS | Existing outbox enforces `pending → sending → accepted → delivered` |
+| Restart persistence | PASS | Reopened SQLite outbox reads the delivered record |
+| Public collection | NO-GO | No enabled form, endpoint, database, or deployment exists |
+
+The delivery acknowledgement is synthetic. It does not send a message or create a real CRM contact.
+
+## Commands and results
+
+| Command | Exit/result |
+| --- | --- |
+| `node apps/master-website/tools/test-early-access-contract.mjs` | PASS, exit 0 |
+| `node apps/master-website/tools/test-synthetic-early-access-vertical-slice.mjs` | PASS, exit 0 |
+| Eight existing master-website static regression commands (universal, runtime config, provider onboarding, seeker handoff, provider draft, P0 prelaunch, four products, intake contract) plus the vertical slice | PASS, exit 0 |
+| `git diff --check` | PASS, exit 0; CRLF conversion advisory only |
+| `npm run typecheck` | BLOCKED: clean worktree initially had no local `tsc`; locked install did not complete its `.bin` links in this runner |
+| `npm run build` | BLOCKED: not run after the failed typecheck; direct build attempt produced no `.next` output in this runner |
+
+Existing P0-014 browser evidence remains applicable to the information-only product and Early Access pages. For this mission, a local static preview was started with Python on port `4176` and stopped after the browser surface timed out waiting to attach. Therefore the new browser capture is **BLOCKED**; no screenshot is represented as a registration result. A public registration browser test is also **not applicable / blocked** because no public registration form or endpoint is permitted until the stated approvals are recorded.
+
+## Four-audience readiness
+
+| Audience | Route/presentation | Intake state |
+| --- | --- | --- |
+| Individuals and Families | `/early-access#individuals` and WhatsMedi Health CTA | Synthetic contract tested; public collection disabled |
+| Healthcare Providers | `/early-access#providers` and WhatsMedi One CTA | Configuration only; WACRM provider provision not connected |
+| Organisations and Institutions | `/early-access#organisations` | Configuration only; public collection disabled |
+| Ecosystem and Technology Partners | `/early-access#partners` and Platform CTA | Configuration only; public collection disabled |
+
+## Release assessment
+
+- **PASS:** one reusable four-audience contract; server-side synthetic seeker slice; durable idempotency, audit-backed outbox lifecycle and restart proof; original branded presentation remains intact.
+- **PARTIAL:** WACRM-to-platform integration is deliberately test-only and keeps the repositories separate.
+- **BLOCKED:** WACRM typecheck/build runner readiness; public browser registration evidence cannot exist without an approved public registration contract.
+- **NO-GO:** real applicant collection, CRM persistence, public registration, deployment, PHI, clinical care, bookings, prescriptions, payments, OpenAI, Meta, and WaPilot activation.
+
+## Required approval checkpoint and smallest next step
+
+Before any non-synthetic intake is enabled, founder/legal must approve the field schema, privacy and consent text/versioning, retention/deletion schedule, canonical CRM tenant and ownership, duplicate policy, server-side identity model, rate/abuse limits, audit access, and rollback/backup owner. Then the smallest safe implementation is a preview-only server endpoint for the **Individuals and Families** configuration, guarded by those approved controls and wired to the verified CRM tenant—not this synthetic outbox.

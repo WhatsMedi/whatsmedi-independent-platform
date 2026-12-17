@@ -1,0 +1,210 @@
+# Seeker intent × provider category × service mode: evidence register
+
+## Caregiver/dependent authority foundation — synthetic local PARTIAL
+
+A reusable, provider-category-neutral authority record now separates dependent, guardian/caregiver, scopes, purposes, validity and review state. An independent synthetic reviewer must verify a pending dependent before delegation. An owner can grant an active synthetic seeker narrowly scoped, expiring authority; duplicate exact grants are idempotent, wrong actors cannot revoke, revoked delegates no longer enumerate the dependent, and state survives restart. `testing/integration/caregiver-authority-contract.test.mjs` passed; the complete synthetic suite passed **283/283**.
+
+This is **not** evidence of a dependent request, document access, follow-up dispatch, Homecare fulfilment or browser journey. The current canonical request path remains requester-bound to the authenticated seeker until the next explicit dependent-request integration increment completes. Legal guardianship is not inferred from the synthetic relationship label.
+
+## Homecare missed-visit recovery — synthetic local evidence
+
+**IMPLEMENTED & TESTED for one adult seeker / Homecare provider recovery path; category acceptance remains PARTIAL.** A confirmed Homecare booking can record an authorised professional no-show without changing canonical care to completed or cancelled. The provider owner can then assign one different, active, branch-scoped professional with an unexpired synthetic assignment. The repository preserves `visit_no_show`, original assignment details and a versioned `homecare_replacement_assigned` audit event, while the replacement is a distinct persisted episode. The replacement professional must still record check-in, attendance and provider completion; the seeker independently confirms the outcome.
+
+Evidence: `testing/integration/homecare-replacement-contract.test.mjs` passed with wrong-branch denial, idempotent replay and restart recovery; the focused Homecare/professional suite passed 3/3; the full synthetic suite passed **282/282**. Browser evidence `testing/evidence/homecare-replacement/visit-homecare-confirmed.png` was produced by the existing provider-activation browser harness after a no-show and owner-controlled replacement.
+
+This does **not** establish caregiver/dependent authority, repeat shifts, rescheduling/cancellation exceptions, multi-shift capacity, staff-replacement conflicts across all schedules, follow-up recipient binding, or real Homecare delivery.
+
+## Staff-enabled common-control evidence — synthetic local PASS
+
+The shared Provider OS staff contract is now browser-evidenced for a newly provisioned hospital provider: server-generated single-use invitation, independent staff authentication, active tenant/provider/branch scope, Action Inbox acceptance of a cross-tenant consented enquiry, owner suspension, immediate protected-session denial and restart persistence. Historical collector/lab/pharmacist fixtures retain their explicit authorised roles; an invitation-created staff account is never substituted for them. This proves common staff controls only, not hospital clinical fulfilment. Evidence: `testing/integration/provider-activation-browser.mjs`, `testing/integration/provider-staff-management.test.mjs`, and `testing/evidence/provider-activation/`.
+
+## Universal synthetic provider self-onboarding — 27 October 2026
+
+**Common controls: VERIFIED synthetic; specialty fulfilment: INCOMPLETE.** All eleven provider groups now use one tenant-scoped onboarding architecture with category-specific synthetic credential requirements, a distinct assigned reviewer, durable approval/rejection/revocation, branch creation, catalogue publication, entitlement activation and discovery eligibility. The focused registry test creates, reviews, publishes and discovers one synthetic provider for every group, and proves wrong-reviewer denial and revoked-pharmacy removal. The browser test creates a non-demo reviewer, hospital provider and seeker; it verifies credential approval, publication, plan activation, a cross-tenant consented enquiry and a governed Assistant proposal/approval/execution action. Typecheck/build pass and the full suite passes 276/276. These are synthetic common-control results only: clinical verification, regulated workflows, all category-specific fulfilment, real payments and live messaging remain out of scope.
+
+## Synthetic seeker self-registration — 26 October 2026
+
+**Seeker identity: PARTIAL; diagnostic cross-tenant synthetic journey: browser tested; universal acceptance: INCOMPLETE.** A newly self-registered seeker, not demo-a, used the existing browser harness to discover a provisioned demo-b diagnostic provider, give consent, book, confirm the provider-recorded outcome and receive a consent-bound mock follow-up after an application restart. Fresh provider registration and branch creation were separately observed, but that provider remains pending and did not serve the request. New mock recipient mappings are server-derived and inactive mappings do not reactivate. The full suite passed 275/275; typecheck/build and browser acceptance passed. Provider-category scope and the seven-mode matrix below are unchanged; no new category fulfilment, live AI, real WhatsApp or production readiness is claimed. Phase 0B remains separate.
+
+## Synthetic non-demo identity increment — 26 October 2026
+
+**Common onboarding: PARTIAL; all-category acceptance: NOT VERIFIED.** A browser created a new synthetic owner and tenant, submitted a diagnostic provider registration and created a branch, then checked persistence after restart. The provider remains pending: no independent reviewer assignment or category-specific credential workflow exists for the new tenant. The separate completed Diagnostics and billing journey in the same script still uses provisioned demo accounts. Public discovery now enumerates registered provider tenants while retaining existing publication and verification gates, but no new category is claimed as independently verified or fulfilled. Typecheck/build passed, full regression passed 273/273, and the synthetic browser harness passed after the session-selector change. Phase 0B risks remain separate.
+
+## Diagnostic seeker verification increment — 26 October 2026
+
+**Scoped synthetic diagnostic outcome: IMPLEMENTED and browser tested; all-provider acceptance: INCOMPLETE.** After provider completion, the authenticated seeker can confirm the outcome or report a discrepancy. The decision is a separate versioned care audit event; retries of the same decision are idempotent and contradictory decisions fail. Focused tests cover wrong tenant, consent revocation, audit rollback and restart. The existing browser journey confirms the outcome, verifies its audit, demonstrates synthetic usage depletion, blocked assistant action, recharge and recovery, and restarts the server before follow-up delivery. It uses pre-provisioned accounts and does not establish category-wide or production coverage. Typecheck/build and 272/272 regressions passed; additional final revoked-consent assertions passed in the focused test. One overlapping focused run failed to start its second worker and passed when rerun independently.
+
+## Integrated activation attempt — 26 October 2026
+
+**Diagnostics: PARTIAL browser evidence; universal provider acceptance: BLOCKED.** A fresh local browser test used separately provisioned synthetic accounts to register and independently verify a diagnostic provider, publish a service, activate a synthetic plan, fund usage, accept a cross-tenant booking via a human-approved assistant action, record diagnostic milestones and completion, and send a consent-bound mock follow-up. Screenshots are under `testing/evidence/provider-activation/`; `testing/integration/provider-activation-browser.mjs` records the steps. The test did not create a new account through JOIN, explicitly verify the diagnostic outcome as seeker, restart during this journey, or prove the entire billing/insufficient-funds workflow in the browser. Its result is not an all-provider or production acceptance.
+
+The workspace exposes diagnostic, pharmacy and clinic registration choices; category-specific registration/credential policies and evidence for all 11 requested groups are not present in the inspected workspace. No additional category-specific fulfilment is claimed. Follow-up state changes now append care-correlated audit evidence atomically; the owner can view a scoped care trace. Full end-to-end administrative correlation remains incomplete. Focused tests passed 9/9; typecheck, build and full synthetic regression passed 272/272. Phase 0B risks remain separate.
+
+**26 October re-verification:** The existing pharmacy integration test passed again, as did typecheck, build and all **265/265** regressions. The retained provider and seeker-after-restart screenshots were inspected and show the recorded milestones and the completed, receipt-confirmed order with delivered mock follow-up. This verification did not rerun the previously recorded browser journey or add functionality; the synthetic-only and prescription restrictions below remain in force.
+
+## Current increment — governed synthetic pharmacy quote-to-receipt and follow-up
+
+**CAT-01 / E2E-H1: scoped non-medicine synthetic order IMPLEMENTED & TESTED; full pharmacy category remains PARTIAL.** Public discovery, current pharmacist quote/revision, explicit seeker acceptance and order consent reuse the same canonical Health OS request. An independently approved synthetic pharmacist records confirmation and evidence for ready, pickup handover or delivery dispatch/delivery. Provider delivery does not complete care: source seeker receipt is required. The explicit non-medicine service policy denies prescription templates; real medicines and prescription-dependent fulfilment are unavailable. No real stock, professional registration or delivery is inferred.
+
+Authoritative order states: placed → confirmed → ready → handed_over (pickup) or dispatched → delivered (synthetic delivery) → receipt_confirmed/care completed. Alternatives are cancelled before dispatch/handover, rejected before confirmation, failed/care escalated, or audited provider-resolution request after performed work. Details, audit, canonical care version and idempotency are transactionally coordinated in existing SQLite; generic provider/legacy cancellation shortcuts are blocked. Versioned consent-bound follow-up uses `completed_pharmacy_followup` and existing scheduler/gateway/billing; acceptance stays pending until a separate synthetic delivery acknowledgement.
+
+Evidence: `testing/integration/pharmacy-order-workspace.test.mjs` covers cross-tenant success, revised/current quote, stale/expired/cancelled quote denial, explicit consent, prescription denial, duplicates, wrong seeker/owner, revoked/expired credentials/staff, conflicting versions, audit rollback, pickup, delivery, cancellation/resolution, rejection, failure, suspension, revocation and restart. Typecheck, build and all **265/265** offline regressions passed after final source changes. Prior diagnostic tests remain passing.
+
+Browser acceptance used actual controls at `http://127.0.0.1:4198/#seeker`, retained request `0784d1bd-cc6f-4e22-89d3-20a24784adb1`: A discovered verified Pharmacy B's published empty organiser kit, B pharmacist issued and revised quote to 12 illustrative units, A accepted revision 2 and placed delivery order, B confirmed/prepared/dispatched/recorded delivery, A explicitly confirmed receipt, and existing Health OS recorded completion. A separately consented; the due worker dispatched a request-bound mock follow-up to A, remained pending, then a separate callback recorded delivery. An actual server stop/restart preserved A's completed/receipt-confirmed/delivered outcome. Screenshots: `apps/provider/local/.synthetic-pharmacy-demo/browser-provider.png`, `browser-seeker-restart.png`.
+
+Code evidence: existing SQLite care repository `pharmacyAction`/`readPharmacyOrder`, typed Health OS pharmacy events, Provider Inbox `pharmacy`, existing workspace server/UI and `FollowupBinding.scope`; no duplicate request or billing registry. Historical rows below describing all pharmacy orders as missing are superseded **only for this named synthetic template**. Quote itemisation, secure prescription files, real professional verification, regulated transactions, inventory/live logistics, disputed-receipt resolution and other services/categories remain incomplete. Zero additional universally complete category groups or modes are claimed. No production or live messaging acceptance.
+
+## Historical increment — versioned cross-tenant diagnostic follow-up
+
+**IMPLEMENTED & TESTED for this scoped synthetic integration; full category acceptance remains PARTIAL.** The binding now persists purpose `completed_diagnostic_followup`, channel `mock`, explicit consent version, recipient route version, canonical request and authenticated seeker/provider scopes plus expiry. Identity comes from the canonical request and existing trusted principal directory; the recipient comes from a persisted authorised mock route rather than provider-default seeker reconstruction or client input. Scheduling stores an immutable dispatch snapshot transactionally with the existing follow-up, audit and outbox intent. Dispatch rechecks the current completed care state, identity/role, provider, sharing and purpose consent, versions, recipient/channel and expiry, including immediately at mock execution. Revoked/replaced consent cannot silently reactivate an old snapshot. Audited owner reconciliation can renew consent only for a proven unaccepted intent without redirecting the recipient or scope. Old unversioned cross-tenant intents fail closed for new sends.
+
+Fresh browser request `4519788d-ac44-41db-9546-47b2d1aed713`: seeker A discovered/booked B; B confirmed; authorised collector collected; lab received and released an expiring consented synthetic reference; owner recorded evidence and completion. Missing follow-up consent visibly blocked scheduling. A granted request-specific consent v1; the provider showed mock channel, consent v1 and recipient `demo-a-seeker`. The due worker dispatched once; duplicate send remained pending. A real server restart recovered that pending binding/history. Only a separate owner-triggered mock callback produced delivered, which A then verified in the seeker interface. Browser evidence: `apps/provider/local/.synthetic-cross-diagnostic-demo/browser-versioned-provider.png` and `browser-versioned-seeker.png`.
+
+New contract tests (`testing/integration/followup-binding-contract.test.mjs`, three tests) cover a non-default seeker and distinct recipient, absent/inactive/wrong-role/expired identity, revoked/expired/mismatched consent, channel/purpose/version/recipient mismatch, changed care state, immutable destination, consent audit rollback, and revocation after gateway approval with zero effective messages and safe explicit recovery. The expanded `cross-tenant-diagnostic.test.mjs` additionally verifies two independent workers against SQLite with exactly one send attempt, versioned reconciliation with audit rollback, wrong client destination/channel, cancellation/collection competition, failed delivery, duplicate callbacks and restart. `followup-workspace.test.mjs` now verifies the stronger queued-outbox cancellation state. Typecheck, build and all **264/264** regressions pass. No new provider category or unrelated mode was implemented.
+
+Coverage counts remain service-specific: one fresh diagnostic fulfilment/follow-up browser journey in this increment; zero additional universally complete provider categories or shared modes. Clinical report files, independent credentials and production identity/messaging remain outside this synthetic evidence. The earlier 261-test browser evidence below is historical; it did not yet prove explicit purpose/channel/consent-version snapshots.
+
+## Historical 261-test increment — cross-tenant diagnostics and quote revision
+
+**Scoped cross-tenant diagnostic acceptance: IMPLEMENTED & TESTED. Universal category acceptance remains PARTIAL.** Seeker A selected Lab B's published diagnostic service and reserved a real synthetic slot. B accepted and confirmed through the Action Inbox, assigned an authorised collector, recorded collection and lab receipt, released an expiring consented synthetic report reference, and explicitly recorded evidence and completion. A request-specific follow-up grant binds A's authenticated seeker, synthetic recipient, B's provider and selected request. The existing gateway uses B's connection with a request-scoped destination for A. Consent, sharing grant, recipient, provider permissions and destination are rechecked before dispatch. Acceptance remains pending; a separate authorised synthetic callback establishes delivery. Provider and seeker recover the same records after restart. Same-workspace tests remain intact.
+
+Browser evidence: retained request `015c305c-1b2f-487e-bb39-e25d1af8bb14` at `http://127.0.0.1:4196/`; screenshot `apps/provider/local/.synthetic-cross-diagnostic-demo/browser-seeker-restart.png`. The local due worker dispatched automatically, provider history showed pending after acceptance, a separate callback recorded completion, and a real server restart preserved the seeker result. Browser cancellation after completion showed provider resolution while retaining completed/report-released/delivered statuses.
+
+`testing/integration/cross-tenant-diagnostic.test.mjs` verifies missing and expired purpose consent, revoked consent, wrong seeker/tenant, wrong recipient and outbox destination, duplicate selection/scheduling/callbacks, concurrent sends with one attempt, restart, failed delivery, canonical cancellation/collection competition, cancellation audit rollback, and recovery from delivered-gateway/pending-follow-up audit failure by reasoned reconciliation. `diagnostic-workspace.test.mjs` retains same-workspace coverage. A collected service creates an idempotent resolution event rather than reversing performed work. Manual resolution execution and clinical disputes remain broader gaps.
+
+The next universal-mandate increment adds provider quote revision within the existing canonical transaction, with immutable version snapshots and expected-revision decisions. The pharmacy browser journey issued revision 1, revised it to revision 2, and the seeker explicitly accepted revision 2. `testing/integration/quote-revision.test.mjs` verifies stale/missing revision denial, competing revisions, audit rollback, immutable terms, duplicate actions, wrong tenant and restart. Quote itemisation and pharmacy order fulfilment remain open.
+
+| Category | Specialty | Service | Supported Mode | Seeker Intent | Provider Action | Outcome | Failure/Recovery | Source Evidence | Code Evidence | Test ID | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAT-02 Diagnostics | Synthetic general lab | Home collection fixture, catalogue service `diagnostic` | Booking + scoped report reference + follow-up | Book Lab B from A | Confirm, assign, collect, receive, release, evidence, complete | Authoritative completion and independently acknowledged mock follow-up | Pre-collection cancellation; post-collection resolution; consent/recipient denial; audit rollback and restart | E2E-H2, SVC-04, SVC-07; current cross-tenant task | Existing repository, inbox, server and `followup-binding.mjs` | `cross-tenant-diagnostic.test.mjs`; retained browser request above | IMPLEMENTED & TESTED for this scoped synthetic journey; PARTIAL for full H2 |
+| CAT-01 Pharmacy | Synthetic administrative estimate | Service estimate fixture, catalogue service `pharmacy` | Quote | Receive revised terms and decide | Issue/revise current offer | Explicit acceptance of revision 2; canonical care stays requested | Stale/competing revision denial; immutable history; audit rollback and restart | SVC-03; universal mandate B | Existing `quoteAction`, workspace quote controls and `service_quote_versions` | `quote-revision.test.mjs`; browser request `fa165696-5ddc-4c95-8cde-1af34c8fd607` | IMPLEMENTED & TESTED for revision increment; PARTIAL for full pharmacy journey |
+
+Current verification: typecheck, build and **261/261** regressions passed. These counts are regression counts, not 261 service journeys. Two browser journeys are evidenced in this increment; none establishes completion of all services in any category. Dedicated secure document files, pharmacy orders, rescheduling and the other specialty fulfilment journeys remain unimplemented or partial as recorded below.
+
+## Current safety increment — synthetic, not universal completion
+
+### Diagnostic cancellation increment
+
+`cancelDiagnosticBooking` records canonical cancellation and slot release before collection, including after provider acceptance. After collection it records an idempotent `cancellation_resolution_requested` audit event. The latest cross-tenant increment above supersedes the former cancellation-race and follow-up limitations.
+
+`provider-os/registry/src/mode-policy.ts` now limits new discovery and canonical request creation to implemented category/mode paths: pharmacy quote; diagnostic and clinic quote/booking; information and enquiry for other categories. This is a fail-closed restriction, not proof that these modes or categories satisfy all acceptance criteria. In particular, ambulance dispatch/booking and unrecognised categories remain intentionally restricted even when a provider asserts broader modes. Existing records are not migrated or reclassified. `provider-discovery.test.mjs` exercises the allowlist and ambulance/unknown-category restrictions; `discovery-selection.test.mjs` attempts direct ambulance booking with otherwise valid synthetic evidence, consent and slot. Independent clinical credential and category-taxonomy verification remain missing.
+
+Acceptance counts: 0 of 11 groups have all mandated specialty and exception acceptance demonstrated; 0 of 7 modes have the full mandated contract demonstrated. Existing diagnostic, enquiry, quote, booking and mock follow-up paths remain partial; safe blocking does not count as implementation. Full service-by-service inventory and browser evidence remain outstanding.
+
+Status: **reconciled requirements, incomplete implementation**. Primary sources are the original `WhatsMedi — End-to-End Journey Hyperlocal Seekers to All Providers.pdf`, 25 October 2026, and [Master SRS v3.3](https://drive.google.com/file/d/1U7hVwrzfnHrgePMKTsNgkyFA8_aS4D9p/view?usp=drivesdk). Both describe proposed requirements, not delivered capabilities. The table compares them with the actual synthetic source and tests; it does not declare that every mode applies to every category.
+
+## Discovery increment (synthetic, incomplete)
+
+`provider-os/registry/src/registry.ts` now matches exact declared PIN/locality, provider and service category, verification, active lifecycle, publication, provider-reported availability, explicitly declared mode, and evidence at most 24 hours old. It sorts by provider and service ID and does not claim a confirmed slot or a distance. Editing a service invalidates its discovery evidence. `testing/integration/provider-discovery.test.mjs` exercises three synthetic categories, all seven mode filters, missing verification, wrong area and tenant, expiry, suspension, unauthorized evidence updates and restart. The full offline suite passed 254/254.
+
+The workspace now discovers published synthetic catalogue entries across the two fixture tenants. A seeker must explicitly approve sharing for an enquiry; the SQLite repository revalidates the selected provider, service, area, freshness and mode within the transaction that creates the canonical request, idempotency record and audit. The selected provider's inbox can accept, reject, request clarification or escalate; appointment and fulfilment actions are denied for enquiries. `testing/integration/discovery-selection.test.mjs` and `discovery-workspace.test.mjs` cover wrong area and tenant, absent or revoked consent, stale evidence, suspension, idempotency, audit rollback, rejection and unsupported actions. A browser journey selected a workspace B diagnostic provider from workspace A and showed the provider's accepted status to the seeker. Full regression: 256/256.
+
+The legacy workspace diagnostic confirmation route is disabled in favour of discovery. The information result now shows published description, price or quote rule, and hours without creating a request. Quote selection, provider issuance and seeker acceptance or decline now use purpose-specific sharing consent, versioned canonical audit and idempotent actions; `testing/integration/discovery-workspace.test.mjs` covers issuance, both decisions, replay and booking denial. A browser demonstration showed a synthetic pharmacy quote issued and accepted across fixture tenants; it did not exercise an order. Full regression remains 256/256.
+
+Synthetic booking now reserves an owner-entered future slot in the same SQLite transaction as the canonical request and audit. Provider acceptance and confirmation are separate inbox actions; confirmation rechecks consent and discovery evidence. `testing/integration/booking-workspace.test.mjs` exercises a cross-tenant clinic reservation, competing requests, an invented-slot denial and authorised confirmation. A browser-operated diagnostic example reached provider-confirmed status. This does not establish real-world availability or completed diagnostic and clinic journeys. Order and document exchange are not implemented through discovery. The existing mock follow-up remains exercised by its prior completed-care fixture, but is not yet connected to a newly discovered booking or order. The emergency route records a synthetic event, but no operator queue or separately approved guidance was demonstrated. Synthetic identities and public catalogue access are fixture-only; production identity, independent credentials, locality semantics and capacity remain unverified. These limitations leave all-specialty end-to-end acceptance incomplete.
+
+### Historical 259-test diagnostic milestone increment (superseded by latest section)
+
+The previous paragraph's diagnostic follow-up limitation is superseded for same-workspace synthetic bookings. A browser-operated journey reserved a diagnostic slot, confirmed it, assigned an explicitly authorised collector, recorded collection and lab receipt, released a consented expiring synthetic report reference through an authorised lab identity, completed the canonical care request, and recorded a mock follow-up delivery callback. The seeker view showed the persisted report reference and delivered follow-up. `testing/integration/diagnostic-workspace.test.mjs` checks these milestones, role separation, report-consent denial and revocation, replay, unavailable report, missed and failed collection, and restart recovery. The full suite passed 259/259. Cross-tenant follow-up is deliberately denied pending correct recipient and consent binding; cancellation after provider acceptance is not supported. No report file or clinical result is generated, and report access expires with the synthetic consent grant. Production identities and secure clinical document handling remain unverified.
+
+## Legend
+
+- **P** — a partial synthetic path is evidenced; the full mode and exceptions are not verified.
+- **U** — no integrated end-to-end path was found in the inspected platform; suitability and blueprint mapping require verification.
+- **?** — category/taxonomy information unavailable.
+
+All entries are synthetic-only. None constitutes evidence of clinical capability, a real provider's credentials, actual capacity or live service delivery.
+
+| Example seeker intent | Provider category named in request | Information | Enquiry | Quote | Booking | Order | Document exchange | Follow-up |
+|---|---|---|---|---|---|---|---|---|
+| Diagnostic test or appointment | Diagnostics | U | P | U | P | U | U | P |
+| Medicine supply or pharmacy service | Pharmacy | U | U | P | U | U | U | U |
+| Medical consultation | Clinic | U | U | U | P | U | U | U |
+| Dental care | Dental | U | U | U | U | U | U | U |
+| Rehabilitation | Physiotherapy | U | U | U | U | U | U | U |
+| Imaging investigation | Imaging | U | U | U | U | U | U | U |
+| Care at home | Homecare | U | U | U | U | U | U | U |
+| Hospital service | Hospital | U | U | U | U | U | U | U |
+| Mental health support | Mental health | U | U | U | U | U | U | U |
+| Emergency transport | Ambulance | U | U | U | U | U | U | U |
+| Other: equipment, blood bank, AYUSH, dietitian, opticians | Other (CAT-11) | U | U | U | U | U | U | U |
+
+The original PDF defines CAT-01 pharmacy; CAT-02 pathology/diagnostics; CAT-03 doctor/clinic; CAT-04 dental; CAT-05 physiotherapy/rehabilitation; CAT-06 homecare/nursing; CAT-07 imaging/radiology; CAT-08 hospital/nursing home; CAT-09 mental health; CAT-10 ambulance/transport; and CAT-11 other. Each requires its stated category-specific verification evidence. Unimplemented templates must be labelled enquiry-only and not represented as bookable. The PDF's proposed activation waves and SRS v3.3 phase targets differ; neither is evidence of live delivery.
+
+`P` for booking includes the synthetic slot and inbox confirmation described above; it is not evidence of real capacity or a complete specialty journey. `P` for follow-up means a mock delivery workflow exists after a completed request, with a separate synthetic delivery callback; it is not real delivery. Quote issuance and acceptance or decline have synthetic test coverage as described above. Discovery availability is owner-entered and is not evidence of real capacity.
+
+## Evidence and scope
+
+| Evidence | What it establishes | What it does not establish |
+|---|---|---|
+| `healthcare/medcaregpt/src/medcaregpt.ts` | Synthetic diagnostic intent, explicit confirmation, safety escalation, no-provider and changed-service responses. | General intent routing, other specialties or complete emergency handling. |
+| `provider-os/registry/src/registry.ts` | Tenant-scoped provider verification and publication gates; diagnostic lookup checks active, verified, available and published. | Verified professional credentials and specialty, a patient-location match, operating-hour evaluation, available slots or broad category eligibility. |
+| `provider-os/inbox/src/action-inbox.ts` | Explicit provider accept, reject, clarify, appointment, evidence, complete and escalation commands. | Per-specialty fulfilment, quote negotiation, medication supply or booking-system integration. |
+| `testing/synthetic-e2e/provider-interactive-journey.mjs` and `testing/integration/provider-interactive-journey.test.mjs` | Diagnostic synthetic request, explicitly approved inbox actions and audited outcome. | End-to-end coverage for other categories or modes. |
+| `testing/integration/followup-workspace.test.mjs` | Synthetic follow-up consent, mock gateway, confirmation, failure and recovery. | Real patient follow-up or delivery. |
+| `testing/integration/provider-action-inbox.test.mjs` and `testing/integration/medcaregpt.test.mjs` | Selected unit/integration exceptions, including rejection, clarification, cancellation state and unavailable provider. | Every exception through a complete browser-operated journey. |
+| `CONTINUATION_STATUS.md` | Prior recorded browser and 251-test results. | A new test run or broad specialty coverage. |
+
+## Universal exception reconciliation
+
+| Exception | Evidence now | Remaining gap |
+|---|---|---|
+| Provider unavailable or service changes | Diagnostic directory miss and reconfirmation rejection are integration-tested. | Availability by time/slot, area and service eligibility; complete browser exception journey. |
+| Rejection or clarification | Inbox state transitions tested. | Seeker communication and resolution end to end for every applicable mode. |
+| Cancellation | Canonical requested-state cancellation and inbox terminal behavior tested; seeker interface now exposes an authorized requested-state cancellation. | Cancellation after acceptance and mode-specific outcomes need explicit contracts. |
+| Failed booking | Synthetic slot reservation prevents competing use; cancellation, rejection and escalation release its slot transactionally. | Broader failure and recovery tests, including restart and specialist workflows, remain. |
+| Emergency | Synthetic classifier and gateway handover tests exist. | Complete human escalation, real routing and specialty-specific emergency behavior; no real emergency service connection is authorized. |
+| Caregiver authorization | Canonical principal is seeker or provider; no integrated caregiver journey found. | Delegation, scope, consent, revocation and safe authorization tests. |
+| Cross-provider coordination | No integrated, tested path identified in the inspected platform. | Scoped consent, secure information sharing, explicit handover and verified outcomes. |
+
+## Routing gate required before broadening
+
+For each applicable intent and service mode, require a verified and active provider, a published matching service, appropriate verified credentials/specialty and authorized staff, service area/location match, service-specific eligibility, and current availability. Recheck before committing an action. Missing evidence must result in an unavailable or human-review state, never an inferred match or fabricated booking. Tenant boundaries, seeker/caregiver consent, emergency handling, idempotency and audit must remain enforced. The current registry does not supply all of these inputs, so marking other categories as supported or implementing broad routing on the basis of the existing boolean would be misleading.
+
+## Original PDF requirements and scenarios
+
+SVC-01 through SVC-07 are information, enquiry, quote, booking, order, document exchange and follow-up. SVC-08 requires an explicit highest-supported mode per service; this is missing in the current catalogue. Discovered synthetic bookings reserve an actual local slot before confirmation. Regulated order and document exchange require separately governed secure workflows; neither is present in this synthetic workspace.
+
+| Scenario | Required behavior | Implementation evidence / status |
+|---|---|---|
+| E2E-H1 pharmacy | Local pharmacy selection, secure prescription when needed, pharmacist response and quote, seeker agreement, fulfilment and receipt. | **PARTIAL.** Published pharmacy quote, revision and explicit seeker decision tested; secure prescription, regulated orders, fulfilment and receipt remain missing. |
+| E2E-H2 home blood test | Serviceable PIN and slot, lab acceptance, collector, secure report and consented follow-up. | **PARTIAL overall.** Scoped cross-tenant synthetic collection/report-reference/follow-up journey implemented and browser-tested above. Clinical preparation, independent credential verification and secure report files remain missing. |
+| E2E-H3 clinic | Language, eligible nearby clinician, live slot reservation, reminder and visit outcome. | **Missing.** No clinic intent, clinician credential, live slot or visit integration. |
+| E2E-H4 dental, physio, imaging | Category-specific enquiry, appointments, packages/home visits or preparation and reports. | **Missing.** No category journeys or their mode restrictions. |
+| E2E-H5 homecare | Authorized caregiver/dependent, agency assignment and authoritative visit. | **Missing.** No integrated caregiver delegation, dependent or staff assignment. |
+| E2E-H6 hospital, mental health | Department enquiry and authoritative hospital response; registered professional and crisis path. | **Missing.** No department/clinical credential routing, hospital authority or category-specific crisis path. |
+| E2E-H7 urgent situation | Bypass discovery, guidance, emergency number, no dispatch promise and operator event. | **Partial.** Deterministic mock classification bypasses model and discovery and explicitly states no dispatch (`medcaregpt.test.mjs`); documented number and operator event remain missing. |
+| E2E-H8 nobody nearby | Honest no-provider result, consented widening/human handoff and operator coverage record. | **Partial.** Diagnostic no-provider result tested; no location-based match, widening consent or operator coverage view. |
+
+HL-001/002 request-scoped, consented location and ambiguity resolution: **missing**. HL-003 service area per mode and HL-004 location eligibility: **missing**; verification/publication/active/boolean availability are partial checks. HL-005 transparent ranking: **missing**. HL-006 provider data freshness and current open/slots/stock: **missing**. HL-007 filters, HL-009 operator coverage, HL-010 per-request alternate area and HL-012 geocoding cost disclosure: **missing**. HL-008 no-provider handling and HL-011 emergency bypass: **partial** as above. No distance, open status or slot is fabricated.
+
+Failure/recovery: duplicate diagnostic requests and audit/idempotency are tested; mock delivery failures do not establish care completion; empty wallet pauses chargeable usage; selected consent revocation paths deny sharing. Missing paths include provider-response timeout and human ownership, contested/taken slot handling, broad mid-request revocation behavior, suspended-provider handoff, and ambiguous locality clarification. HG-01 through HG-07 cannot be marked passed without their exact acceptance evidence, including 50 locality cases, mode honesty, wave scenarios and scoped cross-provider privacy.
+
+## Next reconciliation inputs
+
+1. Expand each scenario into its applicable intent/category/mode cases and link each case to its exact automated and browser evidence. Leave unsupported and not-applicable cases distinct.
+2. Implement mode honesty, consented locality/service-area matching and authoritative availability before offering broader category actions. Use synthetic data until separate approvals and readiness gates exist.
+3. Close gaps incrementally in the existing platform, starting with trustworthy category, credential, service-area and current-availability inputs and their negative tests; then integrate one complete journey at a time.
+
+## Historical 253-test verification
+
+Typecheck, build and all 253 offline tests passed. The added cancellation test covers wrong tenant, revoked consent, replay and denial after provider acceptance; the new emergency test verifies that model and directory are not called. In the local browser, a synthetic seeker submitted and cancelled a diagnostic request; the seeker saw `cancelled` and the provider inbox showed the same canonical state. This does not pass the full H2 scenario or HG-01–HG-07.
+
+## Gate 1 professional visit evidence — synthetic local
+
+| Category | Browser evidence | Supported bounded journey | Explicit limit |
+|---|---|---|---|
+| Clinic | `testing/evidence/provider-activation/visit-clinic-confirmed.png` | Authorised consultation booking, assigned professional check-in/attendance/completion and separate seeker confirmation. | No clinical finding or treatment claim. |
+| Hospital | `testing/evidence/provider-activation/visit-hospital-confirmed.png` | OPD booking and visit milestones with separate seeker confirmation. | No admission, bed or emergency-dispatch claim. |
+| Dental | `testing/evidence/provider-activation/visit-dental-confirmed.png` | Consultation booking and authorised visit milestones. | No treatment or prescription claim. |
+| Physiotherapy | `testing/evidence/provider-activation/visit-physiotherapy-confirmed.png` | Assessment/session attendance and completed synthetic visit. | No clinical-improvement claim. |
+| Mental Health | `testing/evidence/provider-activation/visit-mental_health-confirmed.png` | Professional appointment and separate seeker confirmation. | No diagnosis, autonomous counselling or crisis intervention. |
+
+All five use the shared booking, consent, assignment, staff, Health OS and audit contracts. They are synthetic browser acceptance only, not production credential verification, clinical care, live availability or real healthcare fulfilment.
+
+## Imaging seeker session safety — synthetic partial
+
+The Seeker Workspace clears its Imaging report reference and authorisation-derived UI state on context reload, identity switch, discovery request switch and report-status refresh. Late report responses are ignored unless their captured generation and request still match the active seeker context. The server remains the authority for exact requester, tenant, grant expiry, grant revocation, report-release and global consent checks; global consent withdrawal now durably revokes matching Imaging report grants. Syntax, typecheck, build, focused workspace contracts and the post-change full regression command completed successfully. A dedicated Imaging browser journey and report-access contract suite have not yet been added, so this is not evidence of Imaging end-to-end acceptance.
+
+The dedicated synthetic Imaging browser journey now passes through authorised report release, the correct seeker's reference access, outcome confirmation, grant revocation and restart recovery. Evidence is `testing/evidence/provider-activation/imaging-browser-postfix.log` and `testing/evidence/provider-activation/imaging-revoked-restart.png`. It is not yet two-seeker privacy, expired-grant, rollback or concurrency acceptance evidence.
+

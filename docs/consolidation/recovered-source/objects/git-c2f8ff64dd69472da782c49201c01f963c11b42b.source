@@ -1,0 +1,5 @@
+# Batch 003 Health OS provenance
+
+`src/care-request.ts` is newly authored Batch 003 synthetic, nonproduction code. It does not copy WACRM, Meta, WaPilot, OpenAI, database, or patient-record source. It imports only the Batch 001 canonical `PersonId` type, whose preservation, SHA-256, dependency analysis, and retained MIT notice are recorded in `../../migration/provenance/BATCH_001_PROVENANCE.md`.
+
+The design separately applies the reviewed Batch 002 boundary properties (trusted authentication port, exact tenant/record envelope validation, active consent, write-specific permissions, mandatory audit acknowledgement, and compare-and-set). It does not import Batch 002 runtime code, so it has no WACRM runtime dependency. No Phase 0B exception is consumed or altered.

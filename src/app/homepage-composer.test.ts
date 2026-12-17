@@ -15,16 +15,22 @@ describe('homepage composer interactions', () => {
   })
 
   it('preserves the current healthcare actions and returns focus on Escape', () => {
-    for (const label of ['Find Care', 'Health Check', 'Family Health', 'Pharmacy Network']) expect(source).toContain(label)
+    for (const label of ['Understand a report', 'Check symptoms', 'Improve my health', 'Find healthcare', 'Take a Health Check', 'Manage Family Health']) expect(source).toContain(label)
     expect(source).toContain('ref={moreButtonRef}')
     expect(source).toContain('moreButtonRef.current?.focus()')
     expect(source).not.toContain('position: fixed')
   })
 
   it('exposes only existing healthcare routes from the tools menu', () => {
-    for (const path of ['/seekers/understand-medical-report', '/seekers/understand-symptom', '/seekers/find-care', '/seekers/family-health', '/seekers/follow-up', '/providers']) {
+    for (const path of ['/seekers/understand-medical-report', '/seekers/understand-symptom', '/seekers/find-care', '/seekers/family-health', '/seekers/follow-up', '/seekers/health-check']) {
       expect(source).toContain(`href="${path}"`)
     }
     expect(source).toContain('authenticated, consented workspace')
+  })
+  it('protects free-text health content from the synthetic preview URL', () => {
+    expect(source).not.toContain('name="prompt"')
+    expect(source).toContain('Text entered here is not transferred or clinically processed.')
+    expect(source).toContain("The secure web destination is a synthetic preview.")
+    expect(source).not.toContain('FoundingProviderOffer')
   })
 })

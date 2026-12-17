@@ -1,0 +1,24 @@
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { HealthOsBridge } from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+import { MedCareGpt, MockModel } from '../../build/healthcare/medcaregpt/src/medcaregpt.js'
+import { CommunicationGateway } from '../../build/platform-core/communication/src/gateway.js'
+import { CommunicationStore } from '../../build/platform-core/communication/src/sqlite-store.js'
+import { MockWaPilot } from '../../build/platform-core/communication/src/mock-wapilot.js'
+import { syntheticAuthorization } from '../integration/synthetic-authorization.mjs'
+import { randomUUID } from 'node:crypto'
+
+export function gatewayFixture(carePath,messagePath){
+  const now=()=> '2026-10-25T12:00:00.000Z', auth=syntheticAuthorization('tenant-1','seeker-1','provider-1')
+  const care=new SqliteCareRequestRepository(carePath,auth), health=new HealthOsBridge(care,now)
+  const seeker={tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'}
+  const provider={...seeker,actorId:'provider-1',role:'provider'}
+  const agent=new MedCareGpt({authenticate:async t=>t==='trusted-seeker'?seeker:null},new MockModel(),{diagnostic:async()=>({providerId:'provider-1',serviceCode:'diagnostic'})},health,now,()=>`synthetic-care-${randomUUID()}`)
+  const adapter=new MockWaPilot(), state={consent:true,window:true,active:true}, metrics=[]
+  const policy={allow:async (c)=>state.consent&&state.window&&state.active&&c.tenantId==='tenant-1'&&c.connectionId==='synthetic-connection-1'}
+  const router={route:async c=>`Synthetic ${c.role} route received.`}, meter={record:(event,units)=>metrics.push({event,units})}
+  const connection={connectionId:'synthetic-connection-1',tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',humanOperator:false,transport:'trusted-seeker'}
+  let store=new CommunicationStore(messagePath)
+  const make=()=>new CommunicationGateway(adapter,policy,store,agent,router,meter,()=>`synthetic-out-${randomUUID()}`)
+  let gateway=make()
+  return {care,health,provider,agent,adapter,policy,state,metrics,connection,get store(){return store},get gateway(){return gateway},restart(){store.close();store=new CommunicationStore(messagePath);gateway=make()},close(){store.close();care.close()}, event(id,interaction='text',text,extra={}){return adapter.issue(connection,{eventId:id,conversationId:'synthetic-conversation',interaction,text,...extra})}}
+}

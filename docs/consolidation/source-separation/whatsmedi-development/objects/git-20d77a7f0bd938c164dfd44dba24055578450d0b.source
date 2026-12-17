@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pharmacy Quote™ — WhatsMedi Pharmacy™</title>
+<meta name="description" content="Review a pharmacy's current availability, quantity, pricing, delivery and total before deciding whether to proceed.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#25D366">
+<link rel="canonical" href="https://whatsmedi-launch.vercel.app/pharmacy/quote">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/home-final.css"><link rel="stylesheet" href="/home-hardening.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>
+<style>
+.qt-hero{background:linear-gradient(180deg,#fbf5e9 0%,#fff 100%);border-top:1px solid #efe5d4;padding:64px 0 50px}
+.qt-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:30px;align-items:center}.qt-hero h1{font-size:clamp(52px,6.3vw,82px);line-height:.95;letter-spacing:-.055em;margin:10px 0 12px}.qt-hero h2{font-size:clamp(25px,3vw,38px);line-height:1.1;letter-spacing:-.035em;margin:0 0 15px;color:#15352c}.qt-lead{font-size:18px;line-height:1.68;color:#58686e;max-width:760px}.qt-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.qt-proof{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.qt-proof span{padding:7px 10px;border-radius:999px;background:#fff;border:1px solid #d9e1e5;font-size:10px;font-weight:850}.qt-law-card{background:#0a211b;color:#fff;border-radius:30px;padding:28px;box-shadow:0 20px 55px rgba(17,27,33,.14)}.qt-law-card h3{font-size:29px;margin:7px 0 12px}.qt-law-card p{color:#bdd0c9;line-height:1.6}.qt-law{margin-top:16px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);border-radius:17px;padding:16px;color:#82f4aa;font-size:16px;font-weight:950;line-height:1.5}
+.qt-section{padding:72px 0}.qt-section.alt{background:#f5f8f6}.qt-section.cream{background:#fbf5e9}.qt-section.dark{background:#071319;color:#fff}.qt-head{max-width:900px;margin-bottom:29px}.qt-head.center{text-align:center;margin-left:auto;margin-right:auto}.qt-head h2{font-size:clamp(38px,4.8vw,60px);line-height:1.03;letter-spacing:-.045em;margin:8px 0 12px}.qt-sub{font-size:16px;line-height:1.65;color:#5c6c72}.dark .qt-sub{color:#b3c3c8}
+.qt-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.qt-node{border:1px solid #dce5e1;background:#fff;border-radius:18px;padding:16px;text-align:center}.qt-node b{display:block;font-size:13px}.qt-node small{display:block;color:#65747a;margin-top:5px;line-height:1.35}
+.quote-shell{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.quote-card{border:1px solid #dce5e1;background:#fff;border-radius:28px;padding:24px;box-shadow:0 12px 35px rgba(17,27,33,.05)}.quote-card h3{font-size:28px;margin:7px 0}.quote-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.meta-box{background:#f5f8f6;border:1px solid #dce5e1;border-radius:14px;padding:12px}.meta-box small{display:block;color:#65747a;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.meta-box b{display:block;margin-top:4px;font-size:13px}.state-badge{display:inline-flex;padding:7px 10px;border-radius:999px;background:#fff7dc;border:1px solid #eedc9a;color:#665414;font-size:10px;font-weight:900}.demo-banner{margin-top:13px;padding:11px 12px;border-radius:14px;background:#fff7dc;border:1px solid #eedc9a;color:#665414;font-size:12px;line-height:1.5}
+.item-table{margin-top:18px;border:1px solid #dce5e1;border-radius:18px;overflow:hidden}.item-head,.item-row{display:grid;grid-template-columns:1.4fr .8fr .7fr .7fr;gap:10px;align-items:center;padding:12px 14px}.item-head{background:#f5f8f6;color:#52646a;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.item-row{border-top:1px solid #e5ebe8;font-size:13px}.item-row:first-of-type{border-top:0}.item-row .muted{color:#6b7a7f}.item-row .pending{font-weight:850;color:#6b7a7f}.alt-row{background:#fff8e8}.alt-tag{display:inline-flex;margin-top:5px;padding:4px 7px;border-radius:999px;background:#f4e7b4;color:#665414;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.summary{margin-top:18px;display:grid;gap:8px}.sum-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #e5ebe8;font-size:13px}.sum-row:last-child{border-bottom:0}.sum-row.total{font-size:20px;font-weight:950;padding-top:13px}.sum-row .pending{color:#6b7a7f;font-weight:800}
+.quote-side{display:grid;gap:14px}.side-card{border:1px solid #dce5e1;background:#fff;border-radius:24px;padding:22px}.side-card h3{font-size:22px;margin:7px 0}.side-card p{color:#5d6d72;line-height:1.55}.side-card.dark{background:#0b211c;color:#fff;border-color:#0b211c}.side-card.dark p{color:#bdd0c9}.side-card .note{margin-top:12px;border:1px solid #dce5e1;background:#f5f8f6;border-radius:13px;padding:11px;font-size:12px;line-height:1.5;color:#485d56}.side-card.dark .note{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.055);color:#c8d8d2}
+.validity{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #dce5e1;background:#f5f8f6;border-radius:14px;padding:12px;margin-top:12px}.validity b{font-size:13px}.validity span{font-size:11px;color:#65747a}.status-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.status-card{border:1px solid #dce5e1;background:#fff;border-radius:18px;padding:16px;text-align:center}.status-card b{display:block;font-size:13px}.status-card small{display:block;color:#65747a;margin-top:5px;line-height:1.35}
+.alt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.alt-card{border:1px solid #dce5e1;background:#fff;border-radius:24px;padding:22px}.alt-card h3{font-size:23px;margin:7px 0}.alt-card p{color:#5d6d72;line-height:1.55}.alt-card.warn{background:#fff8e8;border-color:#ead89f}.alt-card.warn h3{color:#574815}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.compare div{border:1px solid #dce5e1;background:#fff;border-radius:14px;padding:12px}.compare small{display:block;color:#65747a;font-size:10px;font-weight:850;text-transform:uppercase}.compare b{display:block;margin-top:5px;font-size:13px}
+.decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.decision-card{border:1px solid #dce5e1;background:#fff;border-radius:24px;padding:22px}.decision-card h3{font-size:23px;margin:7px 0}.decision-card p{color:#5d6d72;line-height:1.55}.decision-card.primary{background:#eff9f3;border-color:#cfe8d8}.decision-card .checkline{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:11px;border:1px solid #dce5e1;background:#fff;border-radius:13px;font-size:12px;color:#425952;line-height:1.45}.decision-card input{margin-top:2px}.disabled-btn{opacity:.55;cursor:not-allowed}.decision-status{font-size:12px;color:#5d6d72;margin-top:10px}
+.exception-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.exception-card{border:1px solid #dce5e1;background:#fff;border-radius:20px;padding:20px}.exception-card h3{font-size:17px;margin-bottom:7px}.exception-card p{font-size:13px;color:#5d6d72;line-height:1.5;margin:0}.qt-final{padding:74px 0;background:#071319;color:#fff;text-align:center}.qt-final h2{font-size:clamp(44px,6vw,70px);margin:8px 0 12px;letter-spacing:-.045em}.qt-final .choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.qt-final .btn.light{color:#111b21!important;background:#fff!important}
+@media(max-width:1050px){.qt-grid,.quote-shell,.alt-grid,.decision-grid{grid-template-columns:1fr}.qt-flow,.status-grid{grid-template-columns:repeat(3,1fr)}.exception-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.qt-hero{padding:48px 0}.qt-hero h1{font-size:49px}.qt-flow,.status-grid{grid-template-columns:1fr}.qt-section{padding:56px 0}.qt-head h2{font-size:38px}.quote-meta{grid-template-columns:1fr}.item-head{display:none}.item-row{grid-template-columns:1fr 1fr}.item-row>div:first-child{grid-column:1/-1}.compare{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="home-final">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div><span>Healthcare on WhatsApp.</span><a href="https://wa.me/917060112112">WhatsApp Support · +91 70 60 112 112</a></div></div>
+<header class="nav">
+<a class="brand" href="/"><span class="mark">∞</span><span class="brand-copy"><b>WhatsMedi™</b><small>Healthcare on WhatsApp.</small></span></a>
+<nav aria-label="Primary navigation"><a href="/for-you">For You</a><a href="/pharmacy">Pharmacy</a><a href="/pharmacy-marketplace">Marketplace</a><a href="/find-pharmacy">Find a Pharmacy</a><a href="/pharmacy-partners">For Pharmacies</a><a href="/how-it-works">How It Works</a><a href="/safety">Safety</a></nav>
+<div class="nav-actions"><a class="btn light" href="/pharmacy/order/">Back to Request</a><a class="btn green" href="#decision">Review Decision</a></div>
+<button id="mobileToggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation">☰</button>
+</header>
+<div id="mobileDrawer" class="mobile-drawer"><a href="/for-you">For You</a><a href="/pharmacy">Pharmacy</a><a href="/pharmacy-marketplace">Marketplace</a><a href="/find-pharmacy">Find a Pharmacy</a><a href="/pharmacy-partners">For Pharmacies</a><a href="/how-it-works">How It Works</a><a href="/safety">Safety</a><a href="/my-pharmacy">My Pharmacy™</a></div>
+
+<main id="main">
+<section class="qt-hero">
+<div class="shell qt-grid">
+<div><div class="eyebrow">WhatsMedi Pharmacy™ · Pharmacy Quote™</div><h1>Review the Quote Before You Decide.</h1><h2>The pharmacy quotes. You decide.</h2><p class="qt-lead">Review the Pharmacy Partner, requested items, current availability, offered quantity, pricing, delivery or pickup, and total. Nothing should move to checkout until you explicitly approve the current quote.</p><div class="qt-actions"><a class="btn green" href="#quote">Review Quote</a><a class="btn dark" href="#alternatives">Check Alternatives</a><a class="btn light" href="/pharmacy/order/">Change Request</a></div><div class="qt-proof"><span>Current Pharmacy Quote™</span><span>Item-by-Item Review</span><span>No Silent Substitution</span><span>Customer Approval Required</span></div></div>
+<div class="qt-law-card"><div class="eyebrow" style="color:#84f4ad">Quote law</div><h3>The Pharmacy Quotes. The Customer Decides.</h3><p>A medicine request is not an order. A quote becomes actionable only after the customer reviews the pharmacy's current offer and explicitly chooses to proceed.</p><div class="qt-law">REQUEST → PHARMACY CHECK → PHARMACY QUOTE™ → CUSTOMER APPROVAL → ORDER</div><span class="state-badge" style="margin-top:14px">Static preview · live quote backend pending</span></div>
+</div>
+</section>
+
+<section class="qt-section dark" data-track="boundary">
+<div class="shell"><div class="qt-head center"><div class="eyebrow" style="color:#84f4ad">Transaction boundary</div><h2>Quote first. Approval second. Checkout only after.</h2></div>
+<div class="qt-flow"><div class="qt-node"><b>REQUEST</b><small>Customer tells the pharmacy what is needed.</small></div><div class="qt-node"><b>CHECK</b><small>Pharmacy/pharmacist reviews current fulfilment.</small></div><div class="qt-node"><b>QUOTE</b><small>Current item, price, delivery and total.</small></div><div class="qt-node"><b>APPROVE</b><small>Customer accepts the exact current quote.</small></div><div class="qt-node"><b>ORDER</b><small>Only then proceed to payment/COD and fulfilment.</small></div></div>
+</div>
+</section>
+
+<section class="qt-section" id="quote" data-track="quote-anatomy">
+<div class="shell quote-shell">
+<div class="quote-card"><div class="eyebrow">Current Pharmacy Quote™</div><h3>Quote details</h3><div class="quote-meta"><div class="meta-box"><small>Quote ID</small><b>Available when live quote is loaded</b></div><div class="meta-box"><small>Pharmacy Partner</small><b>Shown only from current verified quote data</b></div><div class="meta-box"><small>Request reference</small><b>Linked from the current request</b></div><div class="meta-box"><small>Quote status</small><b>Waiting for customer decision</b></div></div><div class="demo-banner"><strong>No live quote is loaded in this public preview.</strong> The rows below show the quote structure without inventing a real pharmacy, medicine availability, price or ETA.</div>
+<div class="item-table">
+<div class="item-head"><div>Requested item</div><div>Availability / Qty</div><div>Price</div><div>Item total</div></div>
+<div class="item-row"><div><b>Requested medicine</b><div class="muted">Exact customer request appears here</div></div><div class="pending">Pharmacy confirms</div><div class="pending">Current price</div><div class="pending">Calculated live</div></div>
+<div class="item-row alt-row"><div><b>Alternative, only if proposed</b><div class="alt-tag">Customer approval required</div></div><div class="pending">Separate from original</div><div class="pending">Clearly priced</div><div class="pending">Not auto-selected</div></div>
+</div>
+<div class="summary"><div class="sum-row"><span>Items subtotal</span><span class="pending">Live quote data</span></div><div class="sum-row"><span>Delivery fee / pickup</span><span class="pending">Shown when known</span></div><div class="sum-row"><span>Other permitted charges</span><span class="pending">Itemised, not hidden</span></div><div class="sum-row total"><span>Total payable</span><span class="pending">Fresh quote required</span></div></div>
+</div>
+<div class="quote-side">
+<div class="side-card dark"><div class="eyebrow" style="color:#84f4ad">Pharmacy identity</div><h3>Know who is quoting.</h3><p>The live quote should name the Pharmacy Partner and show verification only when WhatsMedi's actual verification process has been completed.</p><div class="note">No anonymous or hidden pharmacy should control a medicine fulfilment quote.</div></div>
+<div class="side-card"><div class="eyebrow">Quote validity</div><h3>A quote is current information — not a permanent price promise.</h3><p>If availability, quantity, price, delivery fee or ETA changes materially, the customer should receive a revised quote and approve again.</p><div class="validity"><div><b>Valid until</b><span>Displayed from live quote data</span></div><a href="/pharmacy/quote-expired">Expired-state preview</a></div></div>
+</div>
+</div>
+</section>
+
+<section class="qt-section alt" data-track="pharmacy-check">
+<div class="shell"><div class="qt-head center"><div class="eyebrow">What the pharmacy has checked</div><h2>Quote data should reflect current fulfilment reality.</h2></div>
+<div class="status-grid"><div class="status-card"><b>Prescription</b><small>Applicable requirement/status from pharmacy review.</small></div><div class="status-card"><b>Requested Item</b><small>Exact medicine/request the customer submitted.</small></div><div class="status-card"><b>Availability + Qty</b><small>What the pharmacy can fulfil now.</small></div><div class="status-card"><b>Price + Delivery</b><small>Current price, fee, pickup/delivery and ETA.</small></div><div class="status-card"><b>Permitted Fulfilment</b><small>Pharmacist and policy controls remain applicable.</small></div></div>
+</div>
+</section>
+
+<section class="qt-section cream" id="alternatives" data-track="alternatives">
+<div class="shell"><div class="qt-head center"><div class="eyebrow">Alternative / substitution governance</div><h2>No silent substitution. Ever.</h2></div>
+<div class="alt-grid"><div class="alt-card warn"><div class="eyebrow">If an alternative is proposed</div><h3>ALTERNATIVE PROPOSED — CUSTOMER APPROVAL REQUIRED</h3><p>The original requested item and the proposed alternative must be shown separately. The system should never silently replace one with the other.</p><div class="compare"><div><small>Original request</small><b>Customer's requested item</b></div><div><small>Proposed alternative</small><b>Pharmacy/pharmacist-proposed item, if permitted</b></div></div></div><div class="alt-card"><div class="eyebrow">Decision rule</div><h3>The customer must know what changed.</h3><p>Where an alternative is permitted and proposed, the reason and commercial effect should be clear. Applicable professional/pharmacist judgement remains in the loop.</p><div class="qt-law" style="background:#0b211c">ORIGINAL REQUEST ≠ PROPOSED ALTERNATIVE<br>NO CHANGE WITHOUT EXPLICIT CUSTOMER APPROVAL</div></div></div>
+</div>
+</section>
+
+<section class="qt-section" id="decision" data-track="decision">
+<div class="shell"><div class="qt-head center"><div class="eyebrow">Customer decision</div><h2>Approve only the exact quote you reviewed.</h2></div>
+<div class="decision-grid"><div class="decision-card primary"><div class="eyebrow">Approve Quote</div><h3>Proceed only when live quote data exists.</h3><p>Approval should bind to the exact quote version, pharmacy, items, quantities, prices, delivery/pickup choice and total the customer reviewed.</p><label class="checkline"><input id="approveAck" type="checkbox"> I understand this preview has no live quote loaded. In production, approval must apply only to the exact current quote shown to me.</label><div class="qt-actions"><button id="approvePreview" class="btn green disabled-btn" type="button" disabled>Approve Quote</button><a id="checkoutPreview" class="btn light" href="/pharmacy/checkout?source=quote" hidden>Preview Checkout</a></div><div id="decisionStatus" class="decision-status">No live Pharmacy Quote™ is loaded, so this page will not create an order.</div></div>
+<div class="decision-card"><div class="eyebrow">Not ready?</div><h3>You remain in control.</h3><p>Ask the pharmacy for clarification, decline the current quote, or return to the request if something is wrong.</p><div class="qt-actions"><a class="btn dark" href="/support?source=quote">Ask / Clarify</a><a class="btn light" href="/pharmacy/order/?source=quote">Change Request</a><a class="btn light" href="/pharmacy">Decline / Exit</a></div></div></div>
+</div>
+</section>
+
+<section class="qt-section dark" data-track="after-approval">
+<div class="shell"><div class="qt-head center"><div class="eyebrow" style="color:#84f4ad">After approval</div><h2>Approval is the handoff to checkout — not proof of payment or fulfilment.</h2><p class="qt-sub">The next step collects or confirms delivery/pickup details and payment/COD choice. Actual payment, order formation and fulfilment require the connected backend.</p></div><div class="qt-law" style="max-width:900px;margin:0 auto;text-align:center">QUOTE APPROVED → CHECKOUT → PAYMENT / COD → ORDER → FULFILMENT → DELIVERY → VERIFY</div></div>
+</section>
+
+<section class="qt-section alt" data-track="exceptions">
+<div class="shell"><div class="qt-head center"><div class="eyebrow">Quote exceptions</div><h2>When the quote changes, the customer should know.</h2></div>
+<div class="exception-grid"><div class="exception-card"><h3>Quote expired</h3><p>Do not allow checkout. The pharmacy must issue a fresh quote.</p></div><div class="exception-card"><h3>Item becomes unavailable</h3><p>Update the quote and require customer re-approval rather than silently dropping or replacing the item.</p></div><div class="exception-card"><h3>Price changes</h3><p>A material price change requires a revised quote and a new customer decision.</p></div><div class="exception-card"><h3>Alternative proposed</h3><p>Show original and proposed item separately and require explicit customer approval.</p></div><div class="exception-card"><h3>Delivery changes</h3><p>Recalculate fee/ETA where needed and show the changed total before approval.</p></div><div class="exception-card"><h3>No live backend</h3><p>Keep the page in preview mode and never represent placeholders as a real pharmacy quote.</p></div></div>
+</div>
+</section>
+
+<section class="qt-final">
+<div class="shell"><div class="eyebrow" style="color:#84f4ad">Pharmacy Quote™</div><h2>Review the Quote. Approve Only When You're Ready.</h2><p class="qt-sub">The pharmacy provides the current offer. You decide whether that exact offer should become the next transaction step.</p><div class="choices"><a class="btn green" href="#quote">Review Quote</a><a class="btn light" href="/pharmacy/order/">Back to Request</a><a class="btn outline" style="color:#fff;border-color:#59736c" href="/pharmacy/quote-expired">See Expired Quote State</a></div></div>
+</section>
+</main>
+
+<footer style="background:#03090b;color:#91a39d;padding:28px 0"><div class="shell" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><div><strong style="color:#fff">WhatsMedi™</strong><div>Healthcare on WhatsApp.</div></div><div style="display:flex;gap:16px;flex-wrap:wrap"><a href="/about">About</a><a href="/safety">Safety</a><a href="/compliance">Compliance</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div></div></footer>
+<script>
+(function(){
+function evt(name,action,label){try{if(window.va)window.va('event',{name:name,action:String(action||'').slice(0,60),label:String(label||'').slice(0,60)});}catch(e){}}
+var t=document.getElementById('mobileToggle'),d=document.getElementById('mobileDrawer');if(t&&d){t.addEventListener('click',function(){var o=d.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');t.textContent=o?'×':'☰';});d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';});});}
+var ack=document.getElementById('approveAck'), btn=document.getElementById('approvePreview'), checkout=document.getElementById('checkoutPreview'), status=document.getElementById('decisionStatus');
+if(ack&&btn){ack.addEventListener('change',function(){btn.disabled=!ack.checked;btn.classList.toggle('disabled-btn',!ack.checked);status.textContent=ack.checked?'Preview acknowledgement selected. No live quote is loaded, so approval remains a simulation only.':'No live Pharmacy Quote™ is loaded, so this page will not create an order.';evt('quote_action','approval_ack',ack.checked?'checked':'unchecked');});btn.addEventListener('click',function(){if(!ack.checked)return;status.textContent='Preview only: no order was created. You can open the checkout preview to inspect the next stage.';checkout.hidden=false;evt('quote_action','approve_preview','no_live_quote');});}
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var href=a.getAttribute('href')||'',txt=(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60),group='quote_navigation';if(href.indexOf('checkout')>-1)group='checkout_preview';else if(href.indexOf('quote-expired')>-1)group='quote_expired';else if(href.indexOf('support')>-1)group='clarify';else if(href.indexOf('/pharmacy/order')>-1)group='change_request';evt('quote_cta',group,txt);});
+var seen={};if('IntersectionObserver'in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){var id=en.target.dataset.track;if(id&&!seen[id]){seen[id]=1;evt('quote_section','view',id);}}});},{threshold:.35});document.querySelectorAll('[data-track]').forEach(function(el){io.observe(el);});}
+})();
+</script>
+</body></html>

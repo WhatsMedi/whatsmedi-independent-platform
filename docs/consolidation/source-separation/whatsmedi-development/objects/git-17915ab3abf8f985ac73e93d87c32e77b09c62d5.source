@@ -1,0 +1,42 @@
+# Universal G1–G8 Evidence Reconciliation Register
+
+**Status:** OPEN — inventory verified, source evidence not yet fully inspected.
+**Master:** [UNIVERSAL-EIGHT-GATE-MASTER.md](./UNIVERSAL-EIGHT-GATE-MASTER.md)
+**Scope:** universal platform first; pharmacy acceptance and commercial release tracked separately.
+**Source inventory:** user-provided WhatsMedi-Gate-Integrity.txt, generated 2026-10-11 09:01:39 +05:30, from local backup `C:\Users\pc\WhatsMedi-Backups\20261011-083605\WhatsMedi\wacrm`.
+
+## Preliminary evidence map (file presence only, NOT gate certification)
+
+| Gate | Universal evidence identified in local inventory | Pharmacy-specific closure | Verification |
+|---|---|---|---|
+| G1 Architecture & Contracts | GATE-1-2-REPOSITORY-AUDIT.txt, GATE-1-FULL-REGRESSION-LATEST.txt, docs/gates/gate-1/00-GATE-1-ACCEPTANCE.md, gate1 production E2E tests | docs/gates/gate-1/pharmacy/GATE-1-PHARMACY-CLOSURE.md (Oct 7) | UNVERIFIED |
+| G2 CRM & Journeys | docs/gates/gate-2/GATE-2-FINAL-CLOSURE-REPORT.md, evidence-20260926/GATE-2-CLOSURE-REPORT.md | docs/gates/gate-2/pharmacy/GATE-2-PHARMACY-CLOSURE.md (Oct 8) | UNVERIFIED |
+| G3 Health OS & Orbit | gate3 typecheck/repair reports, src/whatsmedi/build-control/gate3-closure.ts and test | docs/gates/gate-3/pharmacy/GATE-3-PHARMACY-CLOSURE.md (Oct 8) | UNVERIFIED; reconcile older type errors |
+| G4 Intelligence & Governed Action | src/whatsmedi/medcaregpt/gate4-e2e.test.ts, hosted test cases, closure code | docs/gates/gate-4/pharmacy/GATE-4-PHARMACY-CLOSURE.md (Oct 8) | UNVERIFIED |
+| G5 CareNetwork & Commerce | supply migration, carenetwork/gate5.test.ts and hosted cases | docs/gates/gate-5/pharmacy/GATE-5-PHARMACY-CLOSURE.md (Oct 8) | UNVERIFIED |
+| G6 Security & Safety | build-control/gate6.test.ts and gate6-hosted.test.ts | docs/gates/gate-6/pharmacy/GATE-6-PHARMACY-CLOSURE.md (Oct 8) | UNVERIFIED |
+| G7 Production & Scale | docs/gates/gate-7/GATE-7-CLOSURE-MATRIX.md, Oct 6 approved deployment/parity/production smoke JSON, Oct 7 pharmacy-programme-gate7-final.log | docs/gates/gate-7/pharmacy/GATE-7-PHARMACY-CLOSURE.md (Oct 8) | UNVERIFIED; reconcile Oct 5 blockers vs Oct 6–7 results |
+| G8 Controlled Pilot | docs/gates/gate-8/GATE-8-READINESS-MATRIX.md, golden-loop JSON, targeted regression JSON, pilot documents | docs/gates/gate-8/pharmacy/GATE-8-PHARMACY-CLOSURE.md (Oct 8) | IN PROGRESS at programme level; pharmacy evidence UNVERIFIED |
+
+## Source-of-truth questions — block integration until resolved
+
+1. Which GitHub commit SHA corresponds to the current working local `wacrm` source?
+2. Which branch/commit was deployed to Railway/Vercel for WACRM, MedCareGPT and Pharmacy?
+3. Which universal closure documents are authoritative, and where are the signed decisions?
+4. Do Oct 6/7 Gate 7 approvals supersede the Oct 5 production encryption/migration/smoke blockers? Inspect actual JSON and deployed SHA.
+5. Does Gate 8 evidence prove a controlled *real-user* pilot or only a harness/golden-loop test?
+6. Are the pharmacy transaction bridge and MedCareGPT implementation merged into the same deployment-ready source?
+7. Have tenant isolation, self-service provider onboarding and healthcare permissions been tested on the exact release SHA?
+
+## Reconciliation order
+
+1. Read universal G7 closure matrix and approved production smoke JSON, then G8 readiness matrix/golden-loop JSON and final pharmacy closure.
+2. Record branch/commit/deployment IDs and verify hashes and timestamps.
+3. Compare current `main`, `whatsmedi-dev`, `medcaregpt-platform-20260922`, `integration/whatsmedi-transaction-bridge`, and release-candidate snapshots.
+4. Run fresh tests on a known working checkout, not the immutable backup.
+5. Produce independent universal G1–G8 decisions and a separate pharmacy acceptance/release decision.
+6. Create reviewed PR(s) to reconcile architecture and code. No direct production changes based on inventory.
+
+## Evidence integrity
+
+This register reflects *filenames and timestamps*, not the contents of the named evidence files. A closure filename or test filename does not establish that a test passed. Historical programme status is preserved, but current verification remains pending.

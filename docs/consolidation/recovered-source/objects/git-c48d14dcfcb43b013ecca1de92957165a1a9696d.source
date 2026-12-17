@@ -1,0 +1,30 @@
+# Batch 001 source provenance and compatibility
+
+Source repository: `C:\Users\pc\WhatsMedi\wacrm`.
+Protected source snapshot: `C:\Users\pc\Documents\ChatGPT\MAKE IT WHATSMEDI WEBSITE QCLINIC\whatsmedi-preservation-20261025\source-snapshot-20261025-verified\files\WhatsMedi\wacrm`.
+Selected source paths were clean at Git HEAD `909c11762700b05e3824d0d014bf50a2c08fb849` at preflight.
+
+Before adjustment, source bytes matched the protected snapshot for all three files. The existing contracts target matched the source byte-for-byte. Both new files were created exclusively, then their bytes and SHA-256 hashes were verified against the source before any import edits.
+
+| Source under `wacrm` | Platform target | Source and raw-copy SHA-256 |
+| --- | --- | --- |
+| `src/whatsmedi/types.ts` | `platform-core/contracts/src/types.ts` | `9da077810263379b40db15ba5b69f26be4aee33622143e833ae5e9988a52753e` |
+| `src/whatsmedi/identity/types.ts` | `platform-core/identity/src/types.ts` | `85a1d665b0c85b944fc8b7f82c725a6a2f9ef09648a0b1ed058c48c2d0b6b1c1` |
+| `src/whatsmedi/health-context/types.ts` | `healthcare/health-context/src/types.ts` | `e26ff68eab83cfc7746d881fd3b71c748c72f8a11d64b035a7d3c9faed5dc890` |
+
+The source files are retained unchanged. The original WACRM MIT license and copyright notice are retained without alteration at [`documentation/third-party-notices/WACRM-LICENSE.txt`](../../documentation/third-party-notices/WACRM-LICENSE.txt); source, protected snapshot and retained notice SHA-256: `375f592fd62ab27a76e97c31106d6fb3a095bad6805915f109c1b60cf50157c5`.
+
+Identity definitions `WacrmContactMapping`, `WacrmContactInput`, and `ResolvedIdentityContext` are transitional WACRM compatibility types; they do not establish vendor-neutral behavior by themselves. The identity module depends on the shared WhatsMedi ID contract. The health-context module depends on the identity contract.
+
+After raw-copy verification, exactly the following import paths were adjusted in the new copies:
+
+- `platform-core/identity/src/types.ts`: `../types` to `../../contracts/src/types`.
+- `healthcare/health-context/src/types.ts`: `../identity/types` to `../../../platform-core/identity/src/types`.
+
+Final files were compared byte-for-byte with the original bytes after exactly these substitutions. This preserves all remaining bytes, including any BOM and line endings.
+
+| Platform target | Final SHA-256 |
+| --- | --- |
+| `platform-core/contracts/src/types.ts` | `9da077810263379b40db15ba5b69f26be4aee33622143e833ae5e9988a52753e` |
+| `platform-core/identity/src/types.ts` | `bd04a5662ef650ffbd4d99e003142e157d52adc92fee585be9b5279c96e32694` |
+| `healthcare/health-context/src/types.ts` | `226154c6528a59d7fc4c6a557c5e91781acd1af3843d34e64ec05dbf6f97a7f9` |

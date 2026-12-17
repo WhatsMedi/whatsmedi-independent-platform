@@ -1,0 +1,20 @@
+# Existing assets audit
+
+Scope: project documentation, manifest, local workspace and selected historical verification reports, read-only inspection; not a complete inventory of every historical repository or its rights. Status applies to evidence available here, not current production.
+
+| Asset | Status | Evidence and constraints |
+| --- | --- | --- |
+| Independent Health OS, SQLite and audit | PARTIAL | documentation/BATCH_004C_VERIFICATION.md; synthetic only, not production RLS |
+| Provider registry, catalogue and Action Inbox | PARTIAL | documentation/BATCH_008B_VERIFICATION.md; synthetic verification and approvals |
+| Diagnostics and non-medicine pharmacy | PARTIAL | SEEKER_PROVIDER_COVERAGE.md and CONTINUATION_STATUS.md; limited synthetic categories |
+| MedCareGPT | PARTIAL | documentation/BATCH_005_VERIFICATION.md; deterministic mock and bounded actions |
+| Messaging gateway | PARTIAL | documentation/BATCH_006_VERIFICATION.md; mock only |
+| Commercial wallet | PARTIAL | CONTINUATION_STATUS.md; illustrative units, no real payments |
+| WACRM source | UNVERIFIED | Existing reports document selected preservation/provenance, not blanket clearance; original runtime not used |
+| Website | UNVERIFIED | Outside scope of changes; production behavior not audited |
+| WaPilot source, account and rights | UNVERIFIED | Source ownership, SaaS and self-host licence, API and enabled features require evidence |
+| Mobile, Qdrant, Temporal and live AI adapters | MISSING | Not established by the inspected independent platform |
+| Production authentication, backups, dashboard and monitoring | UNVERIFIED | No production certification inferred from local fixtures |
+
+The root README describes the initial empty scaffold and is historical, not a current inventory. Preserve original code, archives and Phase 0B exceptions; do not inspect secrets or patient data. No historical source was newly copied in this increment.
+

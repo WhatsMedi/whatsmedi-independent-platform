@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { HealthMapProjection, type HealthMapInput } from "./projection";
+
+const base: HealthMapInput = {
+  eventId: "event-1", sourceEventId: "source-1", subjectKey: "private-1",
+  tenantId: "tenant-1", geoCode: "IN_UP", period: "2026-10",
+  metric: "diabetes_self_report", provenance: "seeker_statement",
+  eligibleForAnalytics: true, sourceVerified: true, operation: "upsert",
+};
+describe("WhatsMedi HealthMap derived event projection", () => {
+  it("rejects unverified or ineligible source events", () => {
+    const p = new HealthMapProjection();
+    expect(p.apply({ ...base, sourceVerified: false })).toBe(false);
+    expect(p.apply({ ...base, eligibleForAnalytics: false })).toBe(false);
+    expect(p.publicSnapshot("IN_UP", "2026-10").every(x => x.count === null)).toBe(true);
+  });
+  it("rejects self-reported claims masquerading as confirmed diagnoses", () => {
+    const p = new HealthMapProjection();
+    expect(p.apply({ ...base, metric: "diabetes_confirmed" })).toBe(false);
+  });
+  it("deduplicates repeated webhooks and distinct people per metric", () => {
+    const p = new HealthMapProjection();
+    for (let i = 0; i < 20; i++) {
+      expect(p.apply({ ...base, eventId: "e" + i, sourceEventId: "s" + i, subjectKey: "person" + i })).toBe(true);
+    }
+    expect(p.apply({ ...base, eventId: "e0" })).toBe(false);
+    expect(p.apply({ ...base, eventId: "duplicate-discussion", sourceEventId: "extra", subjectKey: "person0" })).toBe(true);
+    expect(p.publicSnapshot("IN_UP", "2026-10").find(x => x.metric === "diabetes_self_report")?.count).toBe(20);
+  });
+  it("suppresses small counts and permits same-source retraction", () => {
+    const p = new HealthMapProjection();
+    expect(p.apply(base)).toBe(true);
+    expect(p.publicSnapshot("IN_UP", "2026-10")[1].count).toBeNull();
+    expect(p.apply({ ...base, eventId: "retract-1", operation: "retract" })).toBe(true);
+    expect(p.apply({ ...base, eventId: "retract-1", operation: "retract" })).toBe(false);
+  });
+  it("rejects tenant substitution and invalid geographic codes", () => {
+    const p = new HealthMapProjection();
+    expect(p.apply(base)).toBe(true);
+    expect(p.apply({ ...base, eventId: "replacement", tenantId: "another" })).toBe(false);
+    expect(p.apply({ ...base, eventId: "bad-geo", sourceEventId: "new", geoCode: "raw precise address" })).toBe(false);
+  });
+});

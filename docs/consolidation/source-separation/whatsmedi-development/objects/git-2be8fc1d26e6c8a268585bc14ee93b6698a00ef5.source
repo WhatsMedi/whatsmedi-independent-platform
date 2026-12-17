@@ -1,0 +1,30 @@
+// Read-only hosted smoke. Public key and optional provider session come from the environment.
+const base='https://kcwfjvyjpypysxqznqnc.supabase.co/functions/v1/whatsmedi-launch-control';
+const key=process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+if(!key){console.log(JSON.stringify({status:'BLOCKED',missing:['SUPABASE_ANON_KEY']}));process.exitCode=2;}
+else{
+  const results=[];
+  async function check(name,path,expected,options={}){
+    const r=await fetch(base+path,{...options,redirect:'error',signal:AbortSignal.timeout(20000),
+      headers:{Authorization:`Bearer ${key}`,...options.headers}});
+    const body=await r.json();
+    const pass=r.status===expected;
+    // Never print provider snapshot contents or tokens.
+    results.push({name,httpStatus:r.status,pass,...(name==='health'?{
+      launchReady:body.launchReady,gateSetComplete:body.gateSetComplete,firstBlockingGate:body.firstBlockingGate}: {})});
+    return body;
+  }
+  try{
+    await check('health','/health',200);
+    await check('anonymous_provider_denied','/provider-command',401,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({providerId:'11111111-1111-4111-8111-111111111111',command:'INBOX'})});
+    await check('foreign_origin_denied','/health',403,{headers:{Origin:'https://foreign.example'}});
+    if(process.env.WHATSMEDI_TEST_PROVIDER_JWT && process.env.WHATSMEDI_TEST_PROVIDER_ID){
+      await check('authenticated_provider_inbox','/provider-command',200,{method:'POST',headers:{
+        Authorization:`Bearer ${process.env.WHATSMEDI_TEST_PROVIDER_JWT}`,'Content-Type':'application/json'},
+        body:JSON.stringify({providerId:process.env.WHATSMEDI_TEST_PROVIDER_ID,command:'INBOX'})});
+    }else results.push({name:'authenticated_provider_inbox',status:'NOT_RUN',reason:'No consenting provider test session configured'});
+    console.log(JSON.stringify(results,null,2));
+    process.exitCode=results.some(x=>x.pass===false)?1:results.some(x=>x.status==='NOT_RUN')?2:0;
+  }catch{console.log(JSON.stringify({status:'BLOCKED',reason:'HOSTED_RUNTIME_UNAVAILABLE'}));process.exitCode=2;}
+}

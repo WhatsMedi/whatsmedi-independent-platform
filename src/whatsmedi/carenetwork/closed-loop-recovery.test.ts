@@ -28,5 +28,21 @@ describe('J6-A closed-loop recovery',()=>{
   it('returns referral decline to the authorised source and holds ineligible providers without mutation',async()=>{const s=build();const r=await s.j2.submit(doctor,referral(randomUUID() as PersonId));const decline=await s.recovery.declineReferral(lab,r,doctor);expect(decline).toMatchObject({request:{state:'DECLINED'},sourceStatus:{state:'DECLINED'}});const held=s.recovery.holdForIneligibleProvider(doctor,{requestId:r.id,correlationId:r.auditCorrelationId,eligibility:{...status('DOCTOR'),paused:true}});expect(held).toMatchObject({status:'HELD',downstreamAction:'NONE'});});
   it('prepares idempotent non-mutating follow-up and permits recipient accept or decline only',async()=>{const x=await ready();const first=await x.recovery.prepareFollowUp(seeker,{episodeId:x.episode.episodeId,version:x.episode.version,idempotencyKey:'follow-up',verifiedSyntheticEvent:true});const replay=await x.recovery.prepareFollowUp(seeker,{episodeId:x.episode.episodeId,version:x.episode.version,idempotencyKey:'follow-up',verifiedSyntheticEvent:true});expect(first).toMatchObject({handoff:{writeHealthOS:false},opportunity:{decision:'PENDING'}});expect(replay.opportunity.id).toBe(first.opportunity.id);await expect(x.recovery.decideFollowUp(outsider,{opportunityId:first.opportunity.id,decision:'ACCEPTED'})).rejects.toMatchObject({code:'forbidden'});expect(await x.recovery.decideFollowUp(seeker,{opportunityId:first.opportunity.id,decision:'DECLINED'})).toMatchObject({decision:'DECLINED'});});
   it('denies follow-up before a verified event, after consent withdrawal, or on stale episode version',async()=>{const x=await ready();await expect(x.recovery.prepareFollowUp(seeker,{episodeId:x.episode.episodeId,version:x.episode.version,idempotencyKey:'no-evidence',verifiedSyntheticEvent:false})).rejects.toMatchObject({code:'follow_up_ineligible'});consentStatus='revoked';await expect(x.recovery.prepareFollowUp(seeker,{episodeId:x.episode.episodeId,version:x.episode.version,idempotencyKey:'revoked',verifiedSyntheticEvent:true})).rejects.toMatchObject({code:'consent_denied'});consentStatus='active';await expect(x.recovery.prepareFollowUp(seeker,{episodeId:x.episode.episodeId,version:1,idempotencyKey:'stale',verifiedSyntheticEvent:true})).rejects.toMatchObject({code:'stale_version'});});
+  it('rechecks consent after preparation and before a recipient decision',async()=>{
+    const x=await ready();
+    const prepared=await x.recovery.prepareFollowUp(seeker,{episodeId:x.episode.episodeId,version:x.episode.version,idempotencyKey:'decision-consent',verifiedSyntheticEvent:true});
+    consentStatus='revoked';
+    try {
+      await expect(x.recovery.decideFollowUp(seeker,{opportunityId:prepared.opportunity.id,decision:'ACCEPTED'})).rejects.toMatchObject({code:'consent_denied'});
+      await expect(x.recovery.decideFollowUp(seeker,{opportunityId:prepared.opportunity.id,decision:'DECLINED'})).rejects.toMatchObject({code:'consent_denied'});
+      expect(x.recovery.allAudit().filter(a=>a.action==='follow_up_decided')).toHaveLength(0);
+    } finally { consentStatus='active'; }
+    expect(await x.recovery.decideFollowUp(seeker,{opportunityId:prepared.opportunity.id,decision:'ACCEPTED'})).toMatchObject({decision:'ACCEPTED'});
+  });
+  it('rejects provider preparation and unknown follow-up IDs',async()=>{
+    const x=await ready();
+    await expect(x.recovery.prepareFollowUp(lab,{episodeId:x.episode.episodeId,version:x.episode.version,idempotencyKey:'provider-not-recipient',verifiedSyntheticEvent:true})).rejects.toMatchObject({code:'forbidden'});
+    await expect(x.recovery.decideFollowUp(seeker,{opportunityId:randomUUID(),decision:'ACCEPTED'})).rejects.toMatchObject({code:'forbidden'});
+  });
   it('relies on J0 to block completion without verified outcome and leaves denied operations unrouted',async()=>{const s=build();const routes=s.network.routes.length;await expect(s.j1.submit({},request())).rejects.toMatchObject({code:'unauthenticated'});expect(s.network.routes.length).toBe(routes);});
 });

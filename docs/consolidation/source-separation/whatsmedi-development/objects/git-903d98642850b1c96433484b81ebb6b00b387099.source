@@ -1,0 +1,37 @@
+import type { AccountAuthorization } from '../../operations/account-authorization';
+
+export interface LocalSeekerJourneySession {
+  id: string;
+  actor: AccountAuthorization;
+}
+
+/**
+ * Test harness boundary only. This is deliberately not a Next route and is
+ * impossible to enable outside Vitest's synthetic local environment.
+ */
+export class LocalSeekerJourneyBridge<TInput, TResult> {
+  constructor(
+    private readonly execute: (
+      actor: AccountAuthorization,
+      input: TInput
+    ) => Promise<TResult>,
+    env: NodeJS.ProcessEnv = process.env
+  ) {
+    if (
+      env.NODE_ENV !== 'test' ||
+      env.WHATSMEDI_LOCAL_SEEKER_E2E !== '1' ||
+      env.WHATSMEDI_OPENAI_REAL_API_ENABLED === 'true'
+    ) {
+      throw new Error('Local seeker journey bridge is disabled');
+    }
+  }
+
+  async run(
+    session: LocalSeekerJourneySession | null,
+    input: TInput
+  ): Promise<TResult> {
+    if (!session?.id.startsWith('local-seeker-e2e:'))
+      throw new Error('Authenticated local test session required');
+    return this.execute(session.actor, input);
+  }
+}

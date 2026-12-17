@@ -1,0 +1,4 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {resolveProviderApprovalPolicy} from '../../build/healthcare/medcaregpt/src/provider/approval-policy.js'
+test('server-owned provider approval policy resolves v1 only',()=>{const p=resolveProviderApprovalPolicy('provider_assistant_human_approval','1');assert.equal(p?.action,'approve_provider_assistant_proposal');assert.equal(resolveProviderApprovalPolicy('provider_assistant_human_approval','2'),null);assert.equal(resolveProviderApprovalPolicy('client-supplied','1'),null)})

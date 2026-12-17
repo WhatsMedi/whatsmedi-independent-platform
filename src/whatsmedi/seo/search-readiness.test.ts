@@ -6,6 +6,8 @@ import {
   PROHIBITED_ANALYTICS_FIELDS,
   canRecordEarlyAccessSuccess,
   createPublicPlgEvent,
+  createUniversalFunnelEvent,
+  governedRequestMetrics,
   searchCrawlerDisallow,
 } from "./search-readiness";
 
@@ -33,5 +35,14 @@ describe("search readiness release controls", () => {
       consented: true,
       occurredAt: "2026-11-01T00:00:00.000Z",
     });
+  });
+
+  it("calculates only aggregate governed-request measures", () => {
+    expect(governedRequestMetrics({ activatedProviders: 1, qualifiedRequests: 3, fulfilledRequests: 1, retainedSeekers: 1, successfulActions: 1, totalLatencyMs: 125, totalCostMinor: 40 })).toEqual({ activation: 1, qualifiedRequests: 3, fulfilment: 1, retention: 1, averageLatencyMs: 125, costPerSuccessfulActionMinor: 40 });
+    expect(governedRequestMetrics({ activatedProviders: 0, qualifiedRequests: 0, fulfilledRequests: 0, retainedSeekers: 0, successfulActions: 0, totalLatencyMs: 0, totalCostMinor: 0 }).averageLatencyMs).toBeNull();
+  });
+  it('defines consent-minimised seeker and provider funnel events without an analytics sink', () => {
+    expect(createUniversalFunnelEvent({ name: 'seeker_entry', audience: 'seeker', consented: false })).toBeNull();
+    expect(createUniversalFunnelEvent({ name: 'provider_verified', audience: 'provider', consented: true, occurredAt: '2026-11-03T00:00:00.000Z' })).toEqual({ name: 'provider_verified', audience: 'provider', consented: true, occurredAt: '2026-11-03T00:00:00.000Z' });
   });
 });

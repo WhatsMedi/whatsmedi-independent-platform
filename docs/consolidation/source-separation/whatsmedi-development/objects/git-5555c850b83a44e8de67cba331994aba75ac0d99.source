@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const source = (name) => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8');
+const products = [
+  ['health.html', 'WhatsMedi Health', 'individuals'],
+  ['clinical-copilot.html', 'WhatsMedi Clinical Copilot', 'providers'],
+  ['whatsmedi-one.html', 'WhatsMedi One', 'providers'],
+  ['healthcare-ai-platform.html', 'WhatsMedi Healthcare AI Platform', 'partners'],
+];
+
+for (const [file, product, audience] of products) {
+  const page = source(file);
+  assert.ok(page.includes(product), `${file}: product name`);
+  assert.match(page, /COMING SOON|PRE-LAUNCH/i, `${file}: pre-launch boundary`);
+  assert.match(page, new RegExp(`/early-access#${audience}`), `${file}: Early Access mapping`);
+  assert.match(page, /Questions/, `${file}: FAQ`);
+  assert.doesNotMatch(page, /<form\b|fetch\(|localStorage|sessionStorage/i, `${file}: no registration/runtime`);
+  assert.doesNotMatch(page, /official partnership|embedded in WhatsMedi|available today/i, `${file}: no affiliation or availability claim`);
+}
+const shell = source('ecosystem-shell.js');
+for (const route of ['/health', '/clinical-copilot', '/whatsmedi-one', '/healthcare-ai-platform']) assert.ok(shell.includes(route), route);
+console.log('four-healthcare-products: original, pre-launch, disabled-registration product pages passed.');

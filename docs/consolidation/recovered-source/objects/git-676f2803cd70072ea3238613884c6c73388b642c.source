@@ -1,0 +1,17 @@
+# Proposed Universal Communication Gateway
+
+This is a design contract only. No transport, adapter, endpoint or vendor compatibility has been implemented or verified in this scaffold.
+
+The gateway is a vendor-neutral port owned by `communications/contracts/`, with shared policy in `communications/policy/`. Applications and governed actions use versioned gateway contracts; they do not import a vendor SDK or depend on vendor-specific payloads.
+
+## Interface requirements
+
+- **Send command:** tenant and authorized actor, channel, recipient reference, message/template reference, purpose and applicable consent reference, correlation and idempotency keys. The gateway reports accepted or rejected for processing; acceptance is not delivery.
+- **Inbound event:** normalized channel, tenant routing, external message reference, sender reference, event time and correlation data. Vendor-specific webhook authentication occurs at the adapter boundary.
+- **Delivery event:** normalized message reference, status and timestamp. Consumers must handle duplicates, retries and out-of-order events idempotently.
+- **Capability discovery:** an adapter declares supported channels and features; policy must reject unavailable or unauthorized operations rather than assume portability.
+- **Policy and audit:** tenant scoping, authorization, purpose-specific consent where applicable, rate controls, redacted audit and error classification are enforced before vendor dispatch. Sensitive payloads and credentials do not enter ordinary audit logs.
+
+`integrations/adapters/wapilot/` is a separate future implementation of the gateway port. It would translate normalized commands and events, verify inbound authenticity and map vendor errors while keeping vendor credentials and payloads within the adapter. It owns no identity, provider, consent, case or ledger records. `integrations/adapters/wacrm/` is a separate boundary for reviewed existing CRM integrations.
+
+Future vendor interchangeability is a requirement to be demonstrated through adapter contract tests, capability checks and operational review. This scaffold does not prove that WaPilot or any other vendor supports the proposed interface, fallback, migration or live delivery.

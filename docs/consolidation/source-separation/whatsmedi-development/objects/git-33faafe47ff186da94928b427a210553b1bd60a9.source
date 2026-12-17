@@ -1,0 +1,29 @@
+# PR #6 governed healthcare response and external-processing consent
+
+## Response boundary
+MedCareGPT remains the existing orchestration/classification stack. Its healthcare schema now carries decisions only: intent, emergencyEscalation, providerLookupRequested and needsHumanReview. There is no generated reply field. The application renders one of four fixed English/Hindi navigation or human-review templates. Raw model text and structured payloads are not returned through ClinicalAiResult, even when a provider returns unexpected prose. The executor accepts only exact application catalogue messages; other model implementations receive a safe human-review fallback.
+
+This intentionally removes unreviewed clinical explanation from the outward AI surface. Unsupported clinical questions require human review. A human-review fallback is not evidence that a human was dispatched or a review queue item was created. No AI decision can confirm availability, appointment, medication, diagnosis or emergency dispatch. Existing verified-provider/Gate 4/database-backed transaction handlers remain the authority for transaction state; they are not driven by model reply text.
+
+## Minimum compatible persisted inference consent
+No explicit external-AI-processing scope was found in the existing repository schema/capture contracts. General clinical self-access and appointment/action grants are insufficient. Reuse the existing whatsmedi_person_authorizations and whatsmedi_consent_evidence tables without a migration or new public endpoint:
+
+- Active account/person membership is mandatory.
+- Authorization: actor_type=agent, actor_id=external-ai-processing:v1, purpose=clinical_conversation, relationship=explicit_external_ai_processing:openai,google:v1.
+- The versioned scope denotes separately captured, explicit permission to send this subject's clinical context and messages to the named external processors. Both processors must be disclosed before a grant using this scope. Do not relabel an old grant or infer permission from self-access, login, booking confirmation or message submission.
+- Active status, valid granted_at and any expiry are checked. Matching capture evidence must include captured_by, channel and evidence_reference for the disclosure/permission, with a grant event not older than granted_at. A revocation event at or after granted_at denies even if authorization status is stale. Missing, malformed, unavailable, ambiguous or excessive evidence fails closed.
+- No grant is auto-created. There is no new browser-supplied consent boolean, grant API or anonymous write policy. A separately reviewed authenticated capture flow must persist real explicit permission through existing trusted server-owned data access before real inference can operate. No hosted consent rows were created or inspected for this work.
+- Consent is checked before lazy protected-context serialization and rechecked after tenant configuration resolution immediately before inference transport. It is not a claim of transactional atomicity across an external network request.
+- Existing grants, memberships, schema and production data are unchanged. Ordinary clinical and transaction consent behavior is preserved outside the stricter external-inference gate.
+
+## Cancellation
+Caller AbortSignal flows from clinical/agent inputs through orchestration, TenantAiService and OpenAiAdapter. Pre-cancelled requests do not serialize protected context or call transport. Cancellation is checked around consent/configuration/transport and before returning a result, so a transport that ignores abort cannot produce usable late success. Timeouts and aborts are not retried. ActionExecutor and durable appointment runtime check the signal before subsequent governed execution/provider calls.
+Cancellation is not rollback of an already-started external action. An abort after a durable claim can leave the claim requiring existing reconciliation; it is not automatically retried or represented as a completed appointment. Existing WhatsApp background lifecycle behavior is unchanged unless a caller supplies a signal.
+
+## Inherited development advisory assessment
+GHSA-vfj7-8cjw-p6xm / CVE-2026-93687 affects braces <=3.0.3 (stack-exhaustion DoS on deeply nested glob patterns). Locked development chain: eslint-config-next 16.3.8 -> @next/eslint-plugin-next 16.3.8 -> fast-glob 3.3.1 -> micromatch 4.0.8 -> braces 3.0.3. Registry latest braces remains 3.0.3 with no published patched version. Latest micromatch 4.0.8 and fast-glob 3.3.3 still depend on the affected chain; @next/eslint-plugin-next 16.4.2 still depends on fast-glob 3.3.1. Updating the compatible tooling does not remove this advisory. npm suggests a major downgrade to eslint-config-next 14.2.35; that is not a safe narrow fix for this Next 16 repository. No forced update, fabricated patch, ignored advisory, lockfile deletion or audit suppression is applied.
+
+Exposure: development lint/glob processing of repository-controlled patterns, including PR-controlled source trees. A malicious deeply nested pattern can terminate the lint process/CI job. Do not accept untrusted glob patterns into tooling. This dependency is not in the production-only dependency audit. Full and exact-base npm audits exit 1 with five affected chain entries; production-only audit exits 0 with zero reported findings. The inherited tooling advisory remains OPEN for independent review and an upstream compatible fix; it is not called a passing security audit.
+
+## Proven boundaries
+All inference transports and outbound services in tests are deterministic doubles. PostgreSQL consent/Gate 4 tests use disposable PGlite only. No evidence here proves genuine OpenAI/Meta connectivity, live Supabase tenant isolation, deployment eligibility or clinical launch readiness. Real API mode remains default-off. Budget stays zero, PR stays Draft/unmerged, and independent review/merge authorization are still required.

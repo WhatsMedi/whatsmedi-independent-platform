@@ -133,10 +133,18 @@ export async function principal(): Promise<{
   const { data: session, error: se } = await ctx.supabase.auth.getSession();
   if (se || !session.session?.access_token)
     throw new BridgeError('authentication_required', 401);
-  const resolved = await rpc(db, 'wm_bridge_resolve_principal', {});
-  if (!resolved || typeof resolved !== 'object' || !isUuid((resolved as Record<string, unknown>).personId))
+  // The account context already verifies the signed-in user with getUser().
+  // Resolve the consent-bound person through the original server-only bridge
+  // contract. The contact-based, auth.uid()-dependent legacy resolver is
+  // incompatible with an administrative client and must not be a fallback.
+  if (!isUuid(ctx.accountId) || !isUuid(ctx.userId))
+    throw new BridgeError('identity_scope_denied');
+  const personId = await rpc(db, 'wm_bridge_customer_person', {
+    p_account: ctx.accountId,
+    p_customer: ctx.userId,
+  });
+  if (!isUuid(personId))
     throw new BridgeError('customer_consent_required');
-  const personId = (resolved as Record<string, unknown>).personId as string;
   return {
     db,
     p: {

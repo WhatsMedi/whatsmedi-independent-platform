@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Longevity — WhatsMedi Saathi™</title><meta name="description" content="Build a healthier-for-longer profile with simple daily actions and progress."><meta name="theme-color" content="#25D366"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/phase1.css"></head><body><a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div><span>Healthcare on WhatsApp.</span><a href="https://wa.me/917060112112">WhatsApp Support · +91 70 60 112 112</a></div></div>
+<header class="nav">
+<a class="brand" href="/"><span class="mark">∞</span><span class="brand-copy"><b>WhatsMedi™</b><small>Healthcare on WhatsApp.</small></span></a>
+<nav aria-label="Primary navigation">
+<a class="active" href="/for-you.html">For You</a>
+<a class="" href="/pharmacy.html">Pharmacy</a>
+<a class="" href="/pharmacy-partners.html">For Pharmacies</a>
+<a href="/#how">How It Works</a>
+<a class="" href="/safety.html">Safety</a>
+<a href="/faq.html">FAQs</a>
+</nav>
+<div class="nav-actions"><a class="support-pill" href="https://wa.me/917060112112">WhatsApp Support</a><a class="btn small" href="/order.html">Order Medicines</a></div>
+<button class="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+<main id="main"><section class="pagehero p1-hero"><div class="eyebrow">LONGEVITY</div><h1>Live healthier.<br><span>For longer.</span></h1><p>Start with a transparent health-and-lifestyle baseline, identify opportunities and turn them into small daily actions. No mysterious biological-age claim without a defined method.</p><div class="actions"><a class="btn" href="/daily-health.html">See Daily Health</a></div></section>
+<section class="section"><div class="journey-six"><article><span class="journey-icon">1</span><h3>Baseline</h3><p>Health context and habits.</p></article><article><span class="journey-icon">2</span><h3>Priorities</h3><p>What matters most.</p></article><article><span class="journey-icon">3</span><h3>Daily action</h3><p>Small doable steps.</p></article><article><span class="journey-icon">4</span><h3>Check-in</h3><p>What actually happened.</p></article><article><span class="journey-icon">5</span><h3>Progress</h3><p>Trends, not vanity scores.</p></article><article><span class="journey-icon">6</span><h3>Next step</h3><p>Adjust and continue.</p></article></div></section></main><footer class="footer"><div class="inner">
+<div><a class="brand" href="/"><span class="mark">∞</span><span class="brand-copy"><b>WhatsMedi™</b><small>Healthcare on WhatsApp.</small></span></a><p>One conversation for your health and your family.</p><div class="footer-number">+91 70 60 112 112</div></div>
+<div><h4>For You</h4><a href="/saathi.html">WhatsMedi Saathi™</a><a href="/ask.html">Ask WhatsMedi</a><a href="/health-check.html">Health Check</a><a href="/longevity.html">Longevity</a><a href="/family.html">Family Health</a></div>
+<div><h4>Pharmacy</h4><a href="/pharmacy.html">WhatsMedi Pharmacy™</a><a href="/order.html">Order Medicines</a><a href="/pharmacy-partners.html">For Pharmacies</a><a href="/join.html">Join the Network</a></div>
+<div><h4>Trust & Support</h4><a href="/safety.html">Safety</a><a href="/faq.html">FAQs</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+<div class="fine">Phase 1 focuses on WhatsMedi Saathi™ + WhatsMedi Pharmacy™. WhatsApp is used for access, conversation and support where permitted. Prescription upload, quote, payment and regulated pharmacy commerce take place on WhatsMedi’s secure web experience. Simulated health-companion screens on this site demonstrate the intended experience and are not live clinical services.</div>
+</div></footer><script src="/script.js"></script></body></html>

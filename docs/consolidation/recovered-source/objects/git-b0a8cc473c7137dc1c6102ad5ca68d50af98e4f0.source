@@ -1,0 +1,34 @@
+# Batch 004C final acceptance
+
+**Verdict: PASS for the two approved local synthetic SQLite verification gaps.** This is not production readiness or proof of physical power-loss durability.
+
+## Actual SQLite COMMIT failure
+
+The acceptance test creates an isolated schema with a deferred foreign key and an `AFTER INSERT` trigger that inserts an invalid child reference. The adapter's authorized `commitCreate` callback completes and stages the care request, idempotency and audit records; SQLite then rejects the adapter's actual `COMMIT` due to the deferred constraint. The existing transaction handler explicitly executes `ROLLBACK` on that error and returns `UNAVAILABLE`, with no success acknowledgement.
+
+The test verifies zero care requests, idempotency records, audit events and test child rows; closes and reopens the database; verifies `integrity_check=ok`; removes its test-only trigger; and successfully commits a fresh request using the reopened adapter. This is not the earlier pre-COMMIT fault flag.
+
+## Competing versioned updates
+
+Two independently opened adapter connections read the same authorized synthetic request at version 1. A deterministic barrier holds the first writer after its version-2 transition and audit are staged. The second writer attempts the same version-1 transition while the first holds the SQLite write lock and receives `UNAVAILABLE`; after the first commits, the second retries its version-1 transition and receives `CONFLICT`. Reopened storage contains version 2, status `accepted`, exactly one create event and one acceptance event, and `integrity_check=ok`.
+
+## Verification
+
+Commands run separately from the platform root, all exit code 0:
+
+- `npm run typecheck` — PASS.
+- `npm run build` — PASS.
+- `npm test` — PASS, **208 tests, 0 failures**.
+- `npm run demo` — PASS, synthetic requested → accepted → completed journey.
+- `node --test --test-isolation=none testing/integration/health-os-sqlite-repository.test.mjs` — PASS, **13 tests, 0 failures**, including the two new acceptance tests and existing SQLite tests.
+
+The test harness created unique disposable databases under `testing/.batch004b-tmp` and removed its own test directories. The directory was empty after verification.
+
+## Files modified for final acceptance
+
+- `testing/integration/health-os-sqlite-repository.test.mjs`: two acceptance tests. The adapter and existing tests were retained.
+- `documentation/BATCH_004C_FINAL_ACCEPTANCE.md`: this report.
+
+## Remaining limitations
+
+The authorization adapter remains a synthetic fixture; production identity, consent, revocation ordering, access control and SQLite application-level tenant predicates require separate work. SQLite is not PostgreSQL/Supabase row-level security; durable append-only audit enforcement, backups, retention and operating procedures remain unverified. Process termination and FULL synchronous mode do not prove physical power-loss behavior or hardware guarantees. Phase 0B preservation exceptions remain separately tracked in `../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md`. No MedCareGPT integration was started.

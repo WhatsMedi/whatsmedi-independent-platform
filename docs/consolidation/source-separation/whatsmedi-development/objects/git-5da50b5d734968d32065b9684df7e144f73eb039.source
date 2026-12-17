@@ -1,0 +1,76 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const h = vi.hoisted(() => ({
+  rows: [] as Array<{ id: string; verify_token: string }>,
+  error: null as { message: string } | null,
+  select: vi.fn(),
+  update: vi.fn(),
+}));
+
+vi.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    from: () => ({
+      select: () => {
+        h.select();
+        return Promise.resolve({ data: h.rows, error: h.error });
+      },
+      update: h.update,
+    }),
+  }),
+}));
+
+import { encrypt } from '@/lib/whatsapp/encryption';
+import { GET } from './route';
+
+const request = (token = 'synthetic-verification-token') =>
+  new Request(
+    `https://synthetic.invalid/api/whatsapp/webhook?hub.mode=subscribe&hub.challenge=synthetic-challenge&hub.verify_token=${encodeURIComponent(token)}`
+  );
+
+describe('synthetic Meta webhook challenge', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    h.rows = [
+      {
+        id: 'synthetic-config',
+        verify_token: encrypt('synthetic-verification-token'),
+      },
+    ];
+    h.error = null;
+  });
+
+  it('returns only the challenge for a matching encrypted token without a write', async () => {
+    const response = await GET(request());
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe('synthetic-challenge');
+    expect(response.headers.get('content-type')).toBe('text/plain');
+    expect(h.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects missing parameters before accessing configuration', async () => {
+    const response = await GET(
+      new Request('https://synthetic.invalid/api/whatsapp/webhook')
+    );
+    expect(response.status).toBe(400);
+    expect(h.select).not.toHaveBeenCalled();
+  });
+
+  it('rejects mismatched tokens without a write', async () => {
+    expect((await GET(request('wrong-synthetic-token'))).status).toBe(403);
+    expect(h.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects unavailable configuration', async () => {
+    h.error = { message: 'synthetic service unavailable' };
+    expect((await GET(request())).status).toBe(403);
+    expect(h.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects missing or malformed encrypted token rows', async () => {
+    h.rows = [];
+    expect((await GET(request())).status).toBe(403);
+    h.rows = [{ id: 'synthetic-config', verify_token: 'malformed' }];
+    expect((await GET(request())).status).toBe(403);
+    expect(h.update).not.toHaveBeenCalled();
+  });
+});

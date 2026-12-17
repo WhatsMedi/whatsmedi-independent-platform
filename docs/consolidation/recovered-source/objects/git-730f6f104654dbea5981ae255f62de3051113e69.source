@@ -1,0 +1,7 @@
+# Shared WhatsMedi ID contract: source provenance
+
+`src/types.ts` was copied without modification from `C:/Users/pc/WhatsMedi/wacrm/src/whatsmedi/types.ts`. The source, protected source snapshot, and this copy share SHA-256 `9da077810263379b40db15ba5b69f26be4aee33622143e833ae5e9988a52753e`. The captured main WACRM HEAD was `909c11762700b05e3824d0d014bf50a2c08fb849`; the file was introduced in local commit `4b61e9b` and is absent from the locally recorded upstream/main. This records provenance, not a claim about contributor ownership.
+
+This file has no imports, external packages, network, filesystem, database, environment or service dependencies. It exports a branded string type `WhatsMediId` and a pure function `createWhatsMediId`, which trims a supplied string and rejects an empty result. It does not generate IDs, ensure uniqueness, verify identity, authorize access or persist data. The brand exists only at compile time. Use synthetic values for tests.
+
+The source repository's MIT copyright and permission notice is retained at `../../documentation/third-party-notices/WACRM-LICENSE.txt` relative to this document's directory; the notice does not by itself license the entire platform or determine all contributor rights. The original WACRM file remains in place.

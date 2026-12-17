@@ -1,0 +1,45 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {createHmac} from 'node:crypto'
+import {MetaWebhookAdapter} from '../../build/platform-core/communication/src/meta-webhook-adapter.js'
+import {CommunicationGateway} from '../../build/platform-core/communication/src/gateway.js'
+import {gatewayFixture} from '../synthetic-e2e/gateway-fixture.mjs'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+const secret='synthetic-meta-secret',body=JSON.stringify({entry:[{changes:[{field:'messages',value:{metadata:{phone_number_id:'phone-number-1'},messages:[{id:'wamid.synthetic.1',from_user_id:'US.1234',type:'text',text:{body:'I want a blood test'}}]}}]}]})
+const raw=(signature=`sha256=${createHmac('sha256',secret).update(body).digest('hex')}`)=>({rawBody:body,signature})
+test('verified Meta-shaped WACRM inbound resolves account then server-side seeker identity',async()=>{
+ const adapter=new MetaWebhookAdapter([secret],async id=>id==='phone-number-1'?{tenantId:'tenant-1'}:null,async(account,sender)=>account.tenantId==='tenant-1'&&sender.waUserId==='US.1234'?{connectionId:'meta:tenant-1:seeker-1',tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',humanOperator:false,transport:'server'}:null)
+ const a=await adapter.authenticate(raw());assert.equal(a?.connection.actorId,'seeker-1');assert.equal(a?.event.text,'I want a blood test')
+})
+test('invalid signature, unknown phone-number account, and unresolved sender fail closed',async()=>{
+ const adapter=new MetaWebhookAdapter([secret],async()=>null,async()=>null)
+ assert.equal(await adapter.authenticate(raw('sha256='+'00'.repeat(32))),null);assert.equal(await adapter.authenticate(raw()),null)
+})
+test('signed Meta-shaped status exposes only verified callback correlation fields',async()=>{
+ const statusBody=JSON.stringify({entry:[{changes:[{field:'messages',value:{metadata:{phone_number_id:'phone-number-1'},statuses:[{id:'wamid.outbound.1',recipient_id:'919999999999',status:'delivered',timestamp:'1790000000'}]}}]}]})
+ const adapter=new MetaWebhookAdapter([secret],async id=>id==='phone-number-1'?{tenantId:'tenant-1'}:null,async()=>null)
+ const signature=`sha256=${createHmac('sha256',secret).update(statusBody).digest('hex')}`
+ assert.deepEqual(await adapter.authenticateStatus({rawBody:statusBody,signature}),{tenantId:'tenant-1',phoneNumberId:'phone-number-1',wamid:'wamid.outbound.1',recipientId:'919999999999',status:'delivered',timestamp:'1790000000'})
+ assert.equal(await adapter.authenticateStatus({rawBody:statusBody,signature:'sha256='+'00'.repeat(32)}),null)
+})
+test('verified Meta-shaped inbound reaches governed discovery, then an explicit authenticated confirmation owns one canonical outcome',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'whatsmedi-meta-'));const fixture=gatewayFixture(join(dir,'care.sqlite'),join(dir,'gateway.sqlite'))
+ t.after(()=>{fixture.close();rmSync(dir,{recursive:true,force:true,maxRetries:3,retryDelay:25})})
+ const adapter=new MetaWebhookAdapter([secret],async()=>({tenantId:'tenant-1'}),async()=>fixture.connection)
+ const gateway=new CommunicationGateway(adapter,fixture.policy,fixture.store,fixture.agent,{route:async()=>''},{record:()=>{}},()=> 'meta-out-1')
+ const result=await gateway.receive(raw())
+ assert.equal(result.kind,'retryable')
+ assert.deepEqual(fixture.care.snapshot(),{requests:0,idempotency:0,audit:0})
+ assert.deepEqual(fixture.store.traceFor('tenant-1','synthetic-connection-1','meta:US.1234').map(x=>x.stage),['inbound_authenticated','agent_decision','outbound_result'])
+ const conversation=fixture.store.conversation({connection:fixture.connection,event:{eventId:'synthetic-read',conversationId:'meta:US.1234',interaction:'text'}})
+ assert.equal(typeof conversation.proposal_id,'string')
+ const created=await fixture.agent.confirm('trusted-seeker',conversation.proposal_id)
+ assert.equal(created.kind,'created');assert.ok(created.requestId)
+ assert.equal((await fixture.agent.confirm('trusted-seeker',conversation.proposal_id)).requestId,created.requestId)
+ assert.equal((await fixture.health.accept(fixture.provider,'seeker-1',created.requestId,1)).ok,true)
+ assert.equal((await fixture.health.complete(fixture.provider,'seeker-1',created.requestId,2)).ok,true)
+ assert.match((await fixture.agent.status('trusted-seeker',created.requestId)).text,/Service completed/)
+ assert.deepEqual(fixture.care.snapshot(),{requests:1,idempotency:1,audit:3})
+})

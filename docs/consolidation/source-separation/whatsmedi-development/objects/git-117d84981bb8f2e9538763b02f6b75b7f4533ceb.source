@@ -1,0 +1,260 @@
+/**
+ * WhatsMedi universal provider pricing — fail-closed, pure proposal calculator.
+ *
+ * DRAFT / NOT CONNECTED TO CHECKOUT OR PRODUCTION LEDGER.
+ * Legal permissions and contract/fulfilment proofs must originate in governed
+ * backend registries, not from a message, LLM response, or client request.
+ *
+ * A universal rate card does NOT mean universal clinical referral commission.
+ * Unknown/regulated categories return zero provider commission by default.
+ */
+
+export const PRICING_SCHEDULE_VERSION = "WM-COM-UNIVERSAL-2026-10-V1" as const;
+
+export type ProviderPlan =
+  | "CORE"
+  | "ASSISTED"
+  | "MANAGED"
+  | "GROWTH"
+  | "PRO"
+  | "ENTERPRISE"
+  | "TECH_ONLY";
+
+export type CategoryRisk =
+  | "NONCLINICAL"
+  | "CLINICAL"
+  | "DIAGNOSTIC"
+  | "PHARMACY"
+  | "EMERGENCY"
+  | "INSURANCE"
+  | "PUBLIC_PROGRAMME"
+  | "UNKNOWN";
+
+export interface ProviderFeeAgreement {
+  readonly providerId: string;
+  readonly agreementId: string;
+  readonly selectedPlan: ProviderPlan;
+  readonly scheduleVersion: typeof PRICING_SCHEDULE_VERSION;
+  readonly digitallyAccepted: boolean;
+  readonly effectiveFrom: string; // YYYY-MM-DD, checked by caller
+  readonly expiresOn: string;
+  readonly processorMerchantVerified: boolean;
+  readonly providerPaysVariableCosts: boolean;
+}
+
+export interface GovernedLegalApproval {
+  /** Must be loaded from WhatsMedi's protected legal-policy registry. */
+  readonly reviewId: string;
+  readonly approved: boolean;
+  readonly providerCategoryCode: string;
+  readonly serviceCode: string;
+  readonly jurisdiction: string;
+  readonly risk: CategoryRisk;
+  readonly effectiveFrom: string;
+  readonly expiresOn: string;
+}
+
+export interface ProviderPricingRequest {
+  readonly asOf: string; // YYYY-MM-DD (injected by trusted server)
+  readonly providerId: string;
+  readonly providerCategoryCode: string;
+  readonly serviceCode: string;
+  readonly jurisdiction: string;
+  readonly categoryRisk: CategoryRisk;
+  readonly plan: ProviderPlan;
+  /** Net eligible amount, excluding taxes, refunds and disallowed pass-throughs. */
+  readonly eligibleFulfilledMinor: number; // INR paise
+  /** Month-to-date previously priced eligible fulfilled amount (for CORE volume). */
+  readonly priorMonthEligibleMinor: number;
+  readonly verifiedFulfilment: boolean;
+  readonly agreement?: ProviderFeeAgreement;
+  readonly legalApproval?: GovernedLegalApproval;
+  /** Real itemised external fees — never invented by an LLM. */
+  readonly actualProcessorMinor: number;
+  readonly actualAIAndMessagingMinor: number;
+}
+
+export interface ProviderPricingResult {
+  readonly status: "APPROVED_QUOTE" | "NO_COMMISSION";
+  readonly code: string;
+  readonly pricingScheduleVersion: typeof PRICING_SCHEDULE_VERSION;
+  readonly serviceValueMinor: number;
+  readonly platformFeeMinor: number;
+  readonly processingMinor: number;
+  readonly aiAndMessagingMinor: number;
+  readonly providerTotalDeductionsMinor: number;
+  /** Pro-forma only; actual settlement requires an authorised payment processor. */
+  readonly indicativeProviderNetMinor: number;
+  readonly effectiveCostBasisPoints: number;
+}
+
+const STANDARD_BPS: Partial<Record<ProviderPlan, number>> = {
+  CORE: 500,
+  ASSISTED: 700,
+  MANAGED: 900,
+  GROWTH: 300,
+  PRO: 200,
+};
+
+/**
+ * A deliberately conservative initial blocklist. Future categories require a
+ * legally reviewed, controlled registry. Never infer nonclinical status from
+ * a provider's marketing label or an AI-classified request.
+ */
+const CLINICAL_OR_REGULATED_PROVIDER_CODES = new Set([
+  "doctor", "doctors", "specialist", "clinic", "clinics",
+  "hospital", "hospitals", "emergency_department", "surgery",
+  "diagnostic_lab", "laboratory", "laboratories", "pathology",
+  "radiology", "imaging", "pharmacy", "pharmacies",
+  "ambulance", "clinical_homecare", "nursing", "physiotherapy",
+  "mental_health", "psychiatry", "dentistry", "ophthalmology",
+  "dialysis", "infusion", "blood_bank", "transplant",
+  "fertility", "obstetrics", "paediatrics", "vaccination",
+  "telemedicine", "palliative_care", "insurance", "tpa",
+  "government_scheme", "public_hospital",
+]);
+
+const FIRST_BAND_END_MINOR = 500_000 * 100;
+const SECOND_BAND_END_MINOR = 2_500_000 * 100;
+const MAX_AMOUNT_MINOR = 100_000_000_000;
+
+/** No side-effects and no payment execution, by design. */
+function noCommission(
+  code: string,
+  eligibleFulfilledMinor: number,
+): ProviderPricingResult {
+  const serviceValueMinor =
+    Number.isSafeInteger(eligibleFulfilledMinor) && eligibleFulfilledMinor > 0
+      ? eligibleFulfilledMinor
+      : 0;
+  return {
+    status: "NO_COMMISSION",
+    code,
+    pricingScheduleVersion: PRICING_SCHEDULE_VERSION,
+    serviceValueMinor,
+    platformFeeMinor: 0,
+    processingMinor: 0,
+    aiAndMessagingMinor: 0,
+    providerTotalDeductionsMinor: 0,
+    indicativeProviderNetMinor: serviceValueMinor,
+    effectiveCostBasisPoints: 0,
+  };
+}
+
+function dateValid(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const parsed = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) &&
+    parsed.toISOString().slice(0, 10) === s;
+}
+
+function activeRange(now: string, from: string, through: string): boolean {
+  return dateValid(now) && dateValid(from) && dateValid(through)
+    && from <= now && now <= through;
+}
+
+function validMoney(n: number): boolean {
+  return Number.isSafeInteger(n) && n >= 0 && n <= MAX_AMOUNT_MINOR;
+}
+
+function graduatedCoreFeeMinor(prior: number, amount: number): number {
+  const end = prior + amount;
+  const first = Math.max(0, Math.min(end, FIRST_BAND_END_MINOR) - Math.max(prior, 0));
+  const second = Math.max(
+    0,
+    Math.min(end, SECOND_BAND_END_MINOR) - Math.max(prior, FIRST_BAND_END_MINOR),
+  );
+  const third = Math.max(0, end - Math.max(prior, SECOND_BAND_END_MINOR));
+  return Math.round((first * 500 + second * 400 + third * 300) / 10_000);
+}
+
+export function quoteUniversalProviderFee(
+  request: ProviderPricingRequest,
+): ProviderPricingResult {
+  const zero = (code: string) => noCommission(code, request.eligibleFulfilledMinor);
+
+  if (
+    !validMoney(request.eligibleFulfilledMinor) ||
+    request.eligibleFulfilledMinor === 0 ||
+    !validMoney(request.priorMonthEligibleMinor) ||
+    !validMoney(request.actualProcessorMinor) ||
+    !validMoney(request.actualAIAndMessagingMinor) ||
+    request.eligibleFulfilledMinor + request.priorMonthEligibleMinor > MAX_AMOUNT_MINOR
+  ) return zero("INVALID_AMOUNT");
+
+  if (request.plan === "ENTERPRISE" || request.plan === "TECH_ONLY") {
+    return zero("INDEPENDENT_COMMERCIAL_CONTRACT_REQUIRED");
+  }
+
+  if (request.categoryRisk !== "NONCLINICAL" ||
+      CLINICAL_OR_REGULATED_PROVIDER_CODES.has(
+        request.providerCategoryCode.toLowerCase(),
+      )) {
+    return zero("CLINICAL_OR_REGULATED_COMMISSION_BLOCKED");
+  }
+
+  const { agreement: contract, legalApproval: law } = request;
+  if (
+    !contract ||
+    !contract.agreementId ||
+    !contract.digitallyAccepted ||
+    contract.providerId !== request.providerId ||
+    contract.selectedPlan !== request.plan ||
+    contract.scheduleVersion !== PRICING_SCHEDULE_VERSION ||
+    !activeRange(request.asOf, contract.effectiveFrom, contract.expiresOn)
+  ) return zero("NO_VALID_PROVIDER_FEE_AGREEMENT");
+
+  if (!contract.processorMerchantVerified) {
+    return zero("MERCHANT_ONBOARDING_REQUIRED");
+  }
+
+  if (
+    !law ||
+    !law.approved ||
+    !law.reviewId ||
+    law.providerCategoryCode !== request.providerCategoryCode ||
+    law.serviceCode !== request.serviceCode ||
+    law.jurisdiction !== request.jurisdiction ||
+    law.risk !== "NONCLINICAL" ||
+    !activeRange(request.asOf, law.effectiveFrom, law.expiresOn)
+  ) return zero("NO_VALID_LEGAL_FEE_APPROVAL");
+
+  if (!request.verifiedFulfilment) return zero("UNVERIFIED_SERVICE");
+
+  if (
+    (request.actualProcessorMinor > 0 || request.actualAIAndMessagingMinor > 0) &&
+    !contract.providerPaysVariableCosts
+  ) return zero("VARIABLE_COST_ALLOCATION_NOT_AGREED");
+
+  const bps = STANDARD_BPS[request.plan];
+  if (bps === undefined) return zero("UNRECOGNISED_PLAN");
+
+  const platformFeeMinor = request.plan === "CORE"
+    ? graduatedCoreFeeMinor(
+      request.priorMonthEligibleMinor,
+      request.eligibleFulfilledMinor,
+    )
+    : Math.round(request.eligibleFulfilledMinor * bps / 10_000);
+
+  const providerTotalDeductionsMinor = platformFeeMinor +
+    request.actualProcessorMinor + request.actualAIAndMessagingMinor;
+
+  if (providerTotalDeductionsMinor > request.eligibleFulfilledMinor) {
+    return zero("CHARGES_EXCEED_ELIGIBLE_SERVICE_VALUE");
+  }
+
+  return {
+    status: "APPROVED_QUOTE",
+    code: "CONTRACTED_NONCLINICAL_FEE_QUOTE",
+    pricingScheduleVersion: PRICING_SCHEDULE_VERSION,
+    serviceValueMinor: request.eligibleFulfilledMinor,
+    platformFeeMinor,
+    processingMinor: request.actualProcessorMinor,
+    aiAndMessagingMinor: request.actualAIAndMessagingMinor,
+    providerTotalDeductionsMinor,
+    indicativeProviderNetMinor: request.eligibleFulfilledMinor - providerTotalDeductionsMinor,
+    effectiveCostBasisPoints: Math.round(
+      providerTotalDeductionsMinor * 10_000 / request.eligibleFulfilledMinor,
+    ),
+  };
+}

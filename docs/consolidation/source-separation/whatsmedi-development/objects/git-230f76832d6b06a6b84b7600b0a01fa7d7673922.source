@@ -1,0 +1,25 @@
+{
+  "contractVersion": "v1",
+  "status": "disabled_pending_founder_and_legal_approval",
+  "purpose": "Define the minimum public Early Access intake compatibility boundary without collecting or transmitting a registration.",
+  "audiences": {
+    "individuals_and_families": { "publicRoute": "/early-access#individuals", "crmClassification": "unapproved", "required": ["email", "privacyAcknowledged"], "optional": ["name", "city", "interests", "marketingConsent"] },
+    "healthcare_providers": { "publicRoute": "/early-access#providers", "crmClassification": "unapproved", "required": ["practitionerOrOrganizationName", "providerCategory", "contactEmail", "city", "privacyAcknowledged"], "optional": ["contactPhone", "specialty", "marketingConsent"], "disclosure": "Interest only; not provider verification." },
+    "organisations_and_institutions": { "publicRoute": "/early-access#organisations", "crmClassification": "unapproved", "required": ["organizationName", "organizationType", "contactEmail", "city", "privacyAcknowledged"], "optional": ["contactPerson", "interest", "marketingConsent"], "disclosure": "Registration is not a service contract." },
+    "ecosystem_and_technology_partners": { "publicRoute": "/early-access#partners", "crmClassification": "unapproved", "required": ["partnerName", "partnerType", "email", "interest", "privacyAcknowledged"], "optional": ["businessContactNumber", "city", "marketingConsent"] }
+  },
+  "minimumFieldsPendingApproval": ["audienceCategory", "email", "privacyAcknowledged", "consentVersion", "privacyNoticeVersion", "idempotencyKey"],
+  "prohibitedFields": ["medicalRecord", "symptoms", "diagnosis", "prescription", "payment", "governmentId", "providerCredentialDocument"],
+  "activationRequirements": ["founderApproval", "legalPrivacyApproval", "retentionSchedule", "canonicalCrmTenant", "serverSideIdentity", "consentPersistence", "duplicatePolicy", "rateLimit", "auditPolicy", "serverSideCsrf", "previewEnvironment", "backupAndRollbackOwner"],
+  "retentionProposal": { "inactiveLeadReviewAfterMonths": 12, "status": "proposal_pending_legal_approval" },
+  "wacrmCompatibility": {
+    "providerProvisionBoundary": "/api/provider/provision",
+    "status": "not_connected",
+    "reason": "The authenticated provider-provision command is not an approved four-audience public intake endpoint."
+  },
+  "syntheticPlatformCompatibility": {
+    "crmHandoffContract": "platform-core/crm/src/versioned-handoff.ts",
+    "status": "not_connected",
+    "reason": "The SQLite handoff outbox is synthetic evidence, not a verified production CRM authority."
+  }
+}

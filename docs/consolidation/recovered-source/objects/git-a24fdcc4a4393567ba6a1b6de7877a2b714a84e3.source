@@ -1,0 +1,50 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {DatabaseSync} from 'node:sqlite'
+import {mkdtempSync, rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {SyntheticCommercial} from '../../apps/provider/local/commercial.mjs'
+
+test('synthetic prepaid ledger enforces funding, entitlements, cap and idempotency',()=>{
+ const db=new DatabaseSync(':memory:'),c=new SyntheticCommercial(db,()=> '2026-10-26T00:00:00.000Z')
+ assert.throws(()=>c.activate('tenant-a','activate-1','starter'),/Insufficient/)
+ c.recharge('tenant-a','plan-topup','plan',100);c.recharge('tenant-a','plan-topup','plan',100)
+ assert.equal(c.read('tenant-a').plan_balance,100);c.activate('tenant-a','activate-1','starter')
+ assert.throws(()=>c.consume('tenant-a','use-1','assistant'),/Insufficient/)
+ assert.throws(()=>c.consume('tenant-a','use-1','messaging'),/entitlement/)
+ c.recharge('tenant-a','wallet-topup','usage',3);c.consume('tenant-a','use-1','assistant');c.consume('tenant-a','use-1','assistant')
+ assert.equal(c.read('tenant-a').usage_balance,0);assert.equal(c.read('tenant-b').usage_balance,0);assert.throws(()=>c.recharge('tenant-a','wallet-topup','usage',5),/conflict/)
+ assert.throws(()=>c.consume('tenant-a','use-2','assistant'),/Insufficient/);assert.equal(c.read('tenant-a').ledger.filter(x=>x.kind==='usage').length,1)
+ db.close()
+})
+
+test('basket, trial expiry and spending cap fail closed',()=>{
+ let time='2026-10-26T00:00:00.000Z';const db=new DatabaseSync(':memory:'),c=new SyntheticCommercial(db,()=>time)
+ c.trial('trial-tenant','trial-1');assert.equal(c.read('trial-tenant').active,true);assert.throws(()=>c.trial('trial-tenant','trial-2'),/already/)
+ time='2026-11-03T00:00:00.000Z';assert.equal(c.read('trial-tenant').active,false);assert.throws(()=>c.consume('trial-tenant','use','assistant'),/entitlement/)
+ c.recharge('basket-tenant','fund-plan','plan',160);c.activate('basket-tenant','basket-1','basket',['assistant','messaging']);c.recharge('basket-tenant','fund-use','usage',10);c.setCap('basket-tenant','cap-1',3);c.consume('basket-tenant','use-a','assistant');assert.throws(()=>c.consume('basket-tenant','use-b','messaging'),/cap/);assert.equal(c.read('basket-tenant').usage_balance,7)
+ db.close()
+})
+
+test('reservations settle or release once and fail closed on duplicate or insufficient funds',()=>{
+ const db=new DatabaseSync(':memory:'),c=new SyntheticCommercial(db,()=> '2026-10-26T00:00:00.000Z');c.recharge('a','p','plan',100);c.activate('a','a','starter');c.recharge('a','u','usage',3)
+ assert.equal(c.reserve('a','op','assistant','request-1').state,'reserved');assert.equal(c.reserve('a','op','assistant','request-1').state,'reserved');assert.throws(()=>c.reserve('a','other','assistant','request-2'),/Insufficient/);assert.throws(()=>c.reserve('a','op','assistant','changed'),/conflict/)
+ assert.equal(c.finish('a','op','released').state,'released');assert.equal(c.finish('a','op','released').state,'released');assert.equal(c.read('a').usage_balance,3)
+ c.reserve('a','second','assistant','request-2');c.finish('a','second','settled');assert.equal(c.read('a').usage_balance,0);assert.throws(()=>c.finish('a','second','released'),/resolved/);db.close()
+})
+
+test('unresolved reservations survive restart and reconcile without duplicate debit',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'whatsmedi-commercial-test-')), file=join(dir,'synthetic.sqlite')
+ try {
+  let db=new DatabaseSync(file),c=new SyntheticCommercial(db,()=> '2026-10-26T00:00:00.000Z')
+  c.recharge('a','plan','plan',100);c.activate('a','activate','starter');c.recharge('a','wallet','usage',3)
+  c.reserve('a','interrupted','assistant','request');db.close()
+  db=new DatabaseSync(file);c=new SyntheticCommercial(db,()=> '2026-10-26T00:01:00.000Z')
+  assert.equal(c.reserve('a','interrupted','assistant','request').fresh,false)
+  assert.equal(c.read('a').usage_balance,0);assert.equal(c.read('a').reservations.length,1)
+  c.finish('a','interrupted','released','Synthetic operator confirmed no execution')
+  assert.equal(c.read('a').usage_balance,3);c.finish('a','interrupted','released')
+  assert.equal(c.read('a').usage_balance,3);db.close()
+ } finally {rmSync(dir,{recursive:true,force:true})}
+})

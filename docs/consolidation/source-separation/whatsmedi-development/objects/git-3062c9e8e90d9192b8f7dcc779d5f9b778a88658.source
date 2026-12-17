@@ -1,0 +1,223 @@
+﻿import type { AiProviderAdapter, AiRequest, AiResponse } from '../types';
+import { readOpenAiRuntimeConfig } from './openai-runtime';
+
+export class OpenAiRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status?: number,
+    readonly retryable = false
+  ) {
+    super(message);
+    this.name = 'OpenAiRequestError';
+  }
+}
+
+export interface OpenAiAdapterOptions {
+  enabled?: boolean;
+  timeoutMs?: number;
+  maxRetries?: number;
+  fetchFn?: typeof fetch;
+}
+
+// Validate the JSON-schema subset used by our navigation contract independently
+// of provider enforcement. Reject undeclared keys and missing/wrong-type fields.
+function matchesSchema(
+  value: unknown,
+  schema: Record<string, unknown>
+): boolean {
+  if (Array.isArray(schema.enum) && !schema.enum.includes(value)) return false;
+  if ('const' in schema && value !== schema.const) return false;
+  if (schema.type === 'string') return typeof value === 'string';
+  if (schema.type === 'boolean') return typeof value === 'boolean';
+  if (schema.type === 'object') {
+    if (!value || typeof value !== 'object' || Array.isArray(value))
+      return false;
+    const record = value as Record<string, unknown>;
+    const properties = (schema.properties ?? {}) as Record<
+      string,
+      Record<string, unknown>
+    >;
+    if (
+      Array.isArray(schema.required) &&
+      schema.required.some(
+        (key) => typeof key !== 'string' || !Object.hasOwn(record, key)
+      )
+    )
+      return false;
+    return Object.entries(record).every(([key, item]) =>
+      Object.hasOwn(properties, key)
+        ? matchesSchema(item, properties[key])
+        : schema.additionalProperties !== false
+    );
+  }
+  return schema.type === undefined;
+}
+
+export class OpenAiAdapter implements AiProviderAdapter {
+  readonly provider = 'openai' as const;
+  private readonly enabled: boolean;
+  private readonly timeoutMs: number;
+  private readonly maxRetries: number;
+  private readonly fetchFn: typeof fetch;
+
+  constructor(options: OpenAiAdapterOptions = {}) {
+    const config = readOpenAiRuntimeConfig();
+    this.enabled = options.enabled ?? config.enabled;
+    this.timeoutMs = options.timeoutMs ?? config.timeoutMs;
+    this.maxRetries = options.maxRetries ?? config.maxRetries;
+    this.fetchFn = options.fetchFn ?? fetch;
+  }
+
+  async generate(request: AiRequest, apiKey: string): Promise<AiResponse> {
+    if (!this.enabled)
+      throw new OpenAiRequestError('OpenAI real API mode is disabled');
+    if (!apiKey.trim())
+      throw new OpenAiRequestError('OpenAI API key is unavailable');
+    for (let attempt = 0; attempt <= this.maxRetries; attempt += 1) {
+      try {
+        if (request.signal?.aborted) throw new OpenAiRequestError('OpenAI request cancelled or timed out');
+        const result = await this.request(request, apiKey);
+        request.signal?.throwIfAborted();
+        return result;
+      } catch (error) {
+        const retryable =
+          error instanceof OpenAiRequestError && error.retryable;
+        if (request.signal?.aborted || !retryable || attempt === this.maxRetries) throw error;
+      }
+    }
+    throw new OpenAiRequestError('OpenAI request exhausted its retry limit');
+  }
+
+  private async request(
+    request: AiRequest,
+    apiKey: string
+  ): Promise<AiResponse> {
+    const controller = new AbortController();
+    if (request.signal?.aborted)
+      throw new OpenAiRequestError('OpenAI request cancelled or timed out');
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    const abort = () => controller.abort();
+    request.signal?.addEventListener('abort', abort, { once: true });
+    let response: Response;
+    let payload: unknown;
+    try {
+      response = await this.fetchFn('https://api.openai.com/v1/responses', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: request.model,
+          instructions: request.system,
+          input: request.message,
+          ...(request.structuredOutput
+            ? {
+                text: {
+                  format: {
+                    type: 'json_schema',
+                    name: request.structuredOutput.name,
+                    strict: true,
+                    schema: request.structuredOutput.schema,
+                  },
+                },
+              }
+            : {}),
+          // Responses are retained by default; healthcare conversations stay stateless.
+          store: false,
+        }),
+        signal: controller.signal,
+      });
+      // Keep the abort deadline active while the response body is consumed.
+      if (response.ok) payload = await response.json();
+    } catch (error) {
+      if (controller.signal.aborted)
+        throw new OpenAiRequestError('OpenAI request cancelled or timed out');
+      if (error instanceof SyntaxError)
+        throw new OpenAiRequestError('OpenAI response schema is invalid');
+      throw new OpenAiRequestError(
+        'OpenAI network request failed',
+        undefined,
+        true
+      );
+    } finally {
+      clearTimeout(timer);
+      request.signal?.removeEventListener('abort', abort);
+    }
+
+    if (!response.ok) {
+      throw new OpenAiRequestError(
+        `OpenAI request failed: HTTP ${response.status}`,
+        response.status,
+        response.status === 429 || response.status >= 500
+      );
+    }
+
+    const data = payload as {
+      output_text?: string;
+      status?: string;
+      output?: Array<{
+        type?: string;
+        content?: Array<{ type?: string; text?: string }>;
+      }>;
+      usage?: {
+        input_tokens?: number;
+        output_tokens?: number;
+        total_tokens?: number;
+      };
+    };
+
+    if (data.status && data.status !== 'completed')
+      throw new OpenAiRequestError('OpenAI response did not complete');
+    if (data.output?.some((item) => item.type === 'message' && item.content?.some((part) => part.type === 'refusal')))
+      throw new OpenAiRequestError('OpenAI response contains a refusal');
+    const outputText =
+      data.output
+        ?.filter((item) => item.type === 'message')
+        .flatMap((item) => item.content ?? [])
+        .filter(
+          (item) => item.type === 'output_text' && typeof item.text === 'string'
+        )
+        .map((item) => item.text)
+        .join('') ?? data.output_text;
+    if (typeof outputText !== 'string' || !outputText.trim())
+      throw new OpenAiRequestError('OpenAI response schema is invalid');
+    let text = outputText;
+    let structured: Record<string, unknown> | null = null;
+    if (request.structuredOutput) {
+      try {
+        const parsed = JSON.parse(outputText) as unknown;
+        if (
+          !parsed ||
+          typeof parsed !== 'object' ||
+          Array.isArray(parsed) ||
+          !matchesSchema(parsed, request.structuredOutput.schema) ||
+          (Object.hasOwn((request.structuredOutput.schema.properties ?? {}) as object, 'reply') && (typeof (parsed as { reply?: unknown }).reply !== 'string' || !(parsed as { reply: string }).reply.trim()))
+        )
+          throw new Error('invalid structured response');
+        structured = parsed as Record<string, unknown>;
+        text = typeof (parsed as { reply?: unknown }).reply === 'string' ? (parsed as { reply: string }).reply : '';
+      } catch {
+        throw new OpenAiRequestError('OpenAI structured response is invalid');
+      }
+    }
+    const promptTokens = data.usage?.input_tokens ?? 0;
+    const completionTokens = data.usage?.output_tokens ?? 0;
+
+    return {
+      text,
+      provider: 'openai',
+      model: request.model,
+      usage: data.usage
+        ? {
+            promptTokens,
+            completionTokens,
+            totalTokens:
+              data.usage.total_tokens ?? promptTokens + completionTokens,
+          }
+        : null,
+      correlationId: request.correlationId,
+      structured,
+    };
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-12",
+  "control_account": {
+    "git_login": "WhatsMedi",
+    "connected_email": "whatsmedi@gmail.com"
+  },
+  "central_repo": "WhatsMedi/whatsmedi",
+  "org_target": "WhatsMediHQ (not transferred)",
+  "account_access": {
+    "dr.smhealth@gmail.com": "connected but no GitHub app repository installations returned",
+    "whatsmedi@gmail.com": "8 repositories visible",
+    "whatsmediadmin@gmail.com": "not connected; not independently auditable"
+  },
+  "repositories": [
+    {
+      "full_name": "WhatsMedi/whatsmedi",
+      "default_branch": "main",
+      "role": "central_registry_initialized",
+      "verification": "source_census_only",
+      "planned_action": "preserve original history; do not delete"
+    },
+    {
+      "full_name": "WhatsMedi/whatsmedi-platform",
+      "default_branch": "main",
+      "role": "existing_code_source",
+      "verification": "source_census_only",
+      "planned_action": "review provenance + extract approved modules"
+    },
+    {
+      "full_name": "WhatsMedi/whatsmedi-independent-platform",
+      "default_branch": "codex/independent-preview",
+      "role": "existing_code_source",
+      "verification": "source_census_only",
+      "planned_action": "review provenance + extract approved modules"
+    },
+    {
+      "full_name": "WhatsMedi/WhatsMediGPT-7pixs",
+      "default_branch": "main",
+      "role": "no_application_code_observed",
+      "verification": "source_census_only",
+      "planned_action": "preserve original history; do not delete"
+    },
+    {
+      "full_name": "WhatsMedi/WhatsMediGPT-API-7pixs",
+      "default_branch": "main",
+      "role": "no_application_code_observed",
+      "verification": "source_census_only",
+      "planned_action": "preserve original history; do not delete"
+    },
+    {
+      "full_name": "WhatsMedi/WhatsMediGPT-AI-API-7pixs",
+      "default_branch": "main",
+      "role": "no_application_code_observed",
+      "verification": "source_census_only",
+      "planned_action": "preserve original history; do not delete"
+    },
+    {
+      "full_name": "WhatsMedi/WhatsMediGPT-APP-7pixs",
+      "default_branch": "main",
+      "role": "no_application_code_observed",
+      "verification": "source_census_only",
+      "planned_action": "preserve original history; do not delete"
+    },
+    {
+      "full_name": "WhatsMediHQ/wacrm",
+      "default_branch": "main",
+      "role": "existing_code_source",
+      "verification": "source_census_only",
+      "planned_action": "review provenance + extract approved modules"
+    }
+  ],
+  "protected_branches_require_review": true
+}

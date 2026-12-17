@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {assessReferral,estimateCommission} from './partner-attribution.mjs';
+const base={partner:{id:'P1',accountId:'A1',approved:true},pharmacy:{id:'PH1',accountId:'A2',jurisdiction:'IN-UP'},ownerAccepted:true};
+const receipt={kind:'first_year_subscription',netCollectedPaise:199900,attributionConfirmed:true,activationVerified:true,receiptReconciled:true};
+test('approved candidate has no payout authority',()=>assert.deepEqual(assessReferral(base),{status:'CANDIDATE',pharmacyId:'PH1',partnerId:'P1',payoutAuthorized:false}));
+test('requires owner acceptance and approved partner',()=>{assert.equal(assessReferral({...base,ownerAccepted:false}).status,'DENIED');assert.equal(assessReferral({...base,partner:{...base.partner,approved:false}}).status,'DENIED');});
+test('denies outside UP and same-account referral',()=>{assert.equal(assessReferral({...base,pharmacy:{...base.pharmacy,jurisdiction:'IN-DL'}}).status,'DENIED');assert.equal(assessReferral({...base,pharmacy:{...base.pharmacy,accountId:'A1'}}).status,'DENIED');});
+test('existing attribution cannot be replaced',()=>{assert.equal(assessReferral({...base,existing:{pharmacyId:'PH1',partnerId:'P1'}}).status,'ALREADY_ATTRIBUTED');assert.equal(assessReferral({...base,existing:{pharmacyId:'PH1',partnerId:'P2'}}).status,'ATTRIBUTION_CONFLICT');assert.equal(assessReferral({...base,existing:{pharmacyId:'PH2',partnerId:'P1'}}).status,'DENIED');});
+test('illustrative rates are 30, 25, and 10 percent',()=>{for(const [kind,expected] of [['assisted_onboarding',59970],['first_year_subscription',49975],['renewal',19990]])assert.deepEqual(estimateCommission({...receipt,kind}),{estimatedPaise:expected,payoutAuthorized:false});});
+test('no commission on medicine sales, patient referrals or free signup',()=>{for(const kind of ['medicine_sale','patient_referral','free_registration','toString'])assert.equal(estimateCommission({...receipt,kind}).estimatedPaise,0);});
+test('requires reconciled receipt, activation and attribution',()=>{for(const key of ['receiptReconciled','activationVerified','attributionConfirmed'])assert.equal(estimateCommission({...receipt,[key]:false}).estimatedPaise,0);});
+test('invalid amounts rejected and integer arithmetic exact',()=>{for(const netCollectedPaise of [0,-1,1.2,NaN,Infinity,Number.MAX_SAFE_INTEGER+1])assert.equal(estimateCommission({...receipt,netCollectedPaise}).estimatedPaise,0);assert.equal(estimateCommission({...receipt,netCollectedPaise:101}).estimatedPaise,25);});

@@ -1,0 +1,14 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {DatabaseSync} from 'node:sqlite'
+import {SyntheticPartners} from '../../apps/provider/local/partner.mjs'
+import {SyntheticCommercial} from '../../apps/provider/local/commercial.mjs'
+
+test('verified assistance requires provider confirmation, verification and funded activation; duplicate awards are idempotent',()=>{
+ const db=new DatabaseSync(':memory:');db.exec('CREATE TABLE providers(tenant TEXT,id TEXT,verification TEXT,lifecycle TEXT) STRICT');const p=new SyntheticPartners(db),c=new SyntheticCommercial(db)
+ p.register('demo-a','Synthetic partner');assert.throws(()=>p.invite('demo-a','demo-b'),/Verified partner/);p.review('demo-a','verified')
+ const {code}=p.invite('demo-a','demo-b');assert.throws(()=>p.claim('demo-a',code),/unavailable/);assert.throws(()=>p.invite('demo-a','demo-b'));p.claim('demo-b',code);p.claim('demo-b',code)
+ p.contribute('demo-a',code,'Helped configure synthetic provider onboarding');assert.throws(()=>p.award('demo-a',code),/Confirmed assistance/);assert.throws(()=>p.confirm('demo-a',code),/unavailable/);p.confirm('demo-b',code)
+ db.prepare("INSERT INTO providers VALUES('demo-b','demo-b-provider','pending','active')").run();c.recharge('demo-b','fund','plan',100);c.activate('demo-b','activate','starter');assert.throws(()=>p.award('demo-a',code),/verified provider/)
+ db.prepare("UPDATE providers SET verification='verified'").run();assert.equal(p.award('demo-a',code).state,'eligible');assert.equal(p.award('demo-a',code).state,'eligible');assert.equal(p.read('demo-a').earnings.length,1);assert.equal(p.read('demo-a').earnings[0].units,10);assert.equal(p.read('demo-b').earnings.length,0);db.close()
+})

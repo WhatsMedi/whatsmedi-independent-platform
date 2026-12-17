@@ -1,0 +1,144 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/tools/test-private-workspace-preview-browser.mjs",
+      "blob": "01f5a89e8768cb03807af07ea1eff6c67d520b55",
+      "size": 15319,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-01f5a89e8768cb03807af07ea1eff6c67d520b55.source"
+    },
+    {
+      "path": "apps/master-website/tools/test-synthetic-early-access-vertical-slice.mjs",
+      "blob": "ab2f799ed6c13415491b10627b77c023a0959b67",
+      "size": 3969,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ab2f799ed6c13415491b10627b77c023a0959b67.source"
+    },
+    {
+      "path": "apps/master-website/tools/test-synthetic-governed-workspace-preview.mjs",
+      "blob": "895521ab9b1a04542a0c8b49829a659a2a5939db",
+      "size": 7688,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-895521ab9b1a04542a0c8b49829a659a2a5939db.source"
+    },
+    {
+      "path": "apps/master-website/tools/test-synthetic-preview-intake-handler.mjs",
+      "blob": "278480337d0f1f7255b0e471e74ec7405fd988be",
+      "size": 4910,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-278480337d0f1f7255b0e471e74ec7405fd988be.source"
+    },
+    {
+      "path": "apps/master-website/tools/test-website-browser.mjs",
+      "blob": "7757f0a6fd7ff14e5a64b96ef0bd9f4882257243",
+      "size": 5521,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-7757f0a6fd7ff14e5a64b96ef0bd9f4882257243.source"
+    },
+    {
+      "path": "apps/master-website/tools/test-workspace-shell.mjs",
+      "blob": "178764ce291e959c3fd316e0cce3964b957b1722",
+      "size": 1048,
+      "ref": "7ff3a49b0ea97897532605fafad0549f29629433",
+      "branch": "preservation/whatsmedihq-2026-11-05",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-178764ce291e959c3fd316e0cce3964b957b1722.source"
+    },
+    {
+      "path": "apps/master-website/src/order-live.js",
+      "blob": "0d526351fee9debf188278cebc331f68ad9d359a",
+      "size": 6989,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-0d526351fee9debf188278cebc331f68ad9d359a.source"
+    },
+    {
+      "path": "apps/master-website/src/wm-global-shell.js",
+      "blob": "f725f8eb629ba0d0ec4ac37fa4ba2b0f5e6cf7bd",
+      "size": 8243,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-f725f8eb629ba0d0ec4ac37fa4ba2b0f5e6cf7bd.source"
+    },
+    {
+      "path": "apps/master-website/src/wm-master-home.js",
+      "blob": "ef84ab49821ac6797c84f0914f0ffd8fcd1bbb08",
+      "size": 5727,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ef84ab49821ac6797c84f0914f0ffd8fcd1bbb08.source"
+    },
+    {
+      "path": "apps/master-website/src/wm-runtime-config.js",
+      "blob": "09137301f3d5bfd37adacf0ceb2b4f8d72819201",
+      "size": 9626,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-09137301f3d5bfd37adacf0ceb2b4f8d72819201.source"
+    },
+    {
+      "path": "apps/master-website/tools/test-public-provider-onboarding.mjs",
+      "blob": "a1049008ec58427808a5334fda84039ba4100d99",
+      "size": 1358,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a1049008ec58427808a5334fda84039ba4100d99.source"
+    },
+    {
+      "path": "apps/master-website/tools/test-wm-runtime-config.mjs",
+      "blob": "e92c9ab3530e677217f5266cc2fe0bc7d60764d0",
+      "size": 1588,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-e92c9ab3530e677217f5266cc2fe0bc7d60764d0.source"
+    },
+    {
+      "path": "apps/master-website/tools/whatsmedi-route-aware-preview.py",
+      "blob": "a8955c7ebee8d4abde7dbfa01b26b8fc2579df5d",
+      "size": 11047,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a8955c7ebee8d4abde7dbfa01b26b8fc2579df5d.source"
+    },
+    {
+      "path": "apps/master-website/src/admin/human-escalation.html",
+      "blob": "29152be21c2fe5c01f48296e6803f34e03736082",
+      "size": 3379,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-29152be21c2fe5c01f48296e6803f34e03736082.source"
+    }
+  ]
+}

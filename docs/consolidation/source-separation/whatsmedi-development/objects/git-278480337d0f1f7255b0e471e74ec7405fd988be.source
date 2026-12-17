@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { SqliteCrmHandoffOutbox } from '../../../../whatsmedi-platform/build/platform-core/crm/src/versioned-handoff.js';
+import { SyntheticEarlyAccessIntakeAdapter, createSyntheticPreviewIntakeHandler } from '../server/synthetic-early-access-intake-adapter.mjs';
+
+const folder = mkdtempSync(join(tmpdir(), 'whatsmedi-preview-intake-'));
+const file = join(folder, 'preview.sqlite');
+const now = () => '2026-10-30T12:00:00.000Z';
+const common = Object.freeze({ synthetic: true, privacyAcknowledged: true, consent: Object.freeze({ granted: true, version: 'ea-consent-v1' }), privacyNoticeVersion: 'ea-privacy-v1' });
+const records = Object.freeze([
+  { ...common, audienceCategory: 'individuals_and_families', email: 'family@example.test', name: 'SYNTHETIC Family', idempotencyKey: 'preview-family-1' },
+  { ...common, audienceCategory: 'healthcare_providers', practitionerOrOrganizationName: 'SYNTHETIC Clinic', providerCategory: 'clinic', contactEmail: 'provider@example.test', city: 'Synthetic City', idempotencyKey: 'preview-provider-1' },
+  { ...common, audienceCategory: 'organisations_and_institutions', organizationName: 'SYNTHETIC Institution', organizationType: 'employer', contactEmail: 'organisation@example.test', city: 'Synthetic City', idempotencyKey: 'preview-organisation-1' },
+  { ...common, audienceCategory: 'ecosystem_and_technology_partners', partnerName: 'SYNTHETIC Partner', partnerType: 'technology', email: 'partner@example.test', interest: 'SYNTHETIC integration', idempotencyKey: 'preview-partner-1' },
+]);
+
+try {
+  const outbox = new SqliteCrmHandoffOutbox(file, now);
+  const adapter = new SyntheticEarlyAccessIntakeAdapter({ enabled: true, syntheticOnly: true, tenantId: 'preview-tenant', actorId: 'preview-service', now, outbox, authorizer: { authorize: async command => command.tenantId === 'preview-tenant' } });
+  const handle = createSyntheticPreviewIntakeHandler({ adapter, csrfToken: 'preview-csrf', allowedOrigin: 'https://preview.whatsmedi.test', limit: 12 });
+  const request = (body, override = {}) => handle({ method: 'POST', origin: 'https://preview.whatsmedi.test', csrf: 'preview-csrf', trustedIp: 'preview-ip-1', body, ...override });
+  const accepted = await Promise.all(records.map(request));
+  assert.deepEqual(accepted.map(result => result.status), [202, 202, 202, 202]);
+  assert.equal(outbox.diagnostics('preview-tenant').pending, 4);
+  assert.equal(outbox.read(accepted[0].registration.receiptId).command.payload.status, 'synthetic_early_access_received');
+  assert.equal(JSON.stringify(outbox.read(accepted[0].registration.receiptId).command.payload).includes('@example.test'), false);
+  assert.equal((await request(records[0])).registration.receiptId, accepted[0].registration.receiptId);
+  assert.equal((await Promise.all([request(records[1]), request(records[1])]))[0].registration.receiptId, accepted[1].registration.receiptId);
+  assert.equal((await request({ ...records[0], idempotencyKey: 'preview-no-consent', privacyAcknowledged: false })).code, 'CONSENT_DENIED');
+  assert.equal((await request({ ...records[0], idempotencyKey: 'preview-sensitive', symptoms: 'not permitted' })).code, 'SENSITIVE_FIELD_DENIED');
+  assert.equal((await request({ ...records[0], idempotencyKey: 'preview-unknown', unapprovedPayload: 'not permitted' })).code, 'UNSUPPORTED_FIELD');
+  assert.equal((await request(records[0], { csrf: 'wrong' })).status, 403);
+  assert.equal((await request(records[0], { origin: 'https://other.test' })).status, 403);
+  const limited = createSyntheticPreviewIntakeHandler({ adapter, csrfToken: 'preview-csrf', allowedOrigin: 'https://preview.whatsmedi.test', limit: 1 });
+  const limitedRequest = body => limited({ method: 'POST', origin: 'https://preview.whatsmedi.test', csrf: 'preview-csrf', trustedIp: 'preview-ip-limited', body });
+  assert.equal((await limitedRequest({ ...records[0], idempotencyKey: 'preview-rate-1' })).status, 202);
+  assert.equal((await limitedRequest({ ...records[0], idempotencyKey: 'preview-rate-2' })).status, 429);
+  const wrongTenant = new SyntheticEarlyAccessIntakeAdapter({ enabled: true, syntheticOnly: true, tenantId: 'other-tenant', actorId: 'preview-service', now, outbox, authorizer: { authorize: async () => false } });
+  await assert.rejects(() => wrongTenant.register({ ...records[0], idempotencyKey: 'wrong-tenant-key' }));
+  outbox.close();
+  const reopened = new SqliteCrmHandoffOutbox(file, now);
+  assert.equal(reopened.diagnostics('preview-tenant').pending, 5);
+  reopened.close();
+  console.log('synthetic-preview-intake-handler: four audiences, CSRF/origin, consent, sensitive data, replay, concurrency, tenant denial and restart checks passed.');
+} finally {
+  try { rmSync(folder, { recursive: true, force: true }); } catch {}
+}

@@ -1,0 +1,53 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    112,
+    118
+  ],
+  "records": [
+    {
+      "path": "testing/synthetic-e2e/provider-registry-journey.mjs",
+      "blob": "cb0e3f092de711641d4c95ad618a311744e80c01",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-cb0e3f092de711641d4c95ad618a311744e80c01.source",
+      "status": "RECOVERED",
+      "length": 4201
+    },
+    {
+      "path": "testing/unit/contracts.test.mjs",
+      "blob": "634b701b22a64218e3b28d3dd35569d6d05ae697",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-634b701b22a64218e3b28d3dd35569d6d05ae697.source",
+      "status": "RECOVERED",
+      "length": 933
+    },
+    {
+      "path": "testing/unit/health-context/authorized-read.test.mjs",
+      "blob": "4c4a6b4e11b76201359d245c308e4186c67143b7",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4c4a6b4e11b76201359d245c308e4186c67143b7.source",
+      "status": "RECOVERED",
+      "length": 25316
+    },
+    {
+      "path": "testing/unit/health-context/scope.test.mjs",
+      "blob": "cac361a9287b0431fed8bd152299655b0c44da59",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-cac361a9287b0431fed8bd152299655b0c44da59.source",
+      "status": "RECOVERED",
+      "length": 3343
+    },
+    {
+      "path": "testing/unit/health-os/care-request.test.mjs",
+      "blob": "1027ed91d21374927ded850b84cc9b0f0799f8cf",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1027ed91d21374927ded850b84cc9b0f0799f8cf.source",
+      "status": "RECOVERED",
+      "length": 7133
+    },
+    {
+      "path": "tsconfig.json",
+      "blob": "3ff5e9fd5a149f7fd58bab6d70fa5e3dcca80b96",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-3ff5e9fd5a149f7fd58bab6d70fa5e3dcca80b96.source",
+      "status": "RECOVERED",
+      "length": 463
+    }
+  ]
+}

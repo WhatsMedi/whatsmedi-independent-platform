@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    14,
+    28
+  ],
+  "records": [
+    {
+      "path": "TEST_EVIDENCE.md",
+      "blob": "829216a945824314c9c1f82b9ad4011b9af90131",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-829216a945824314c9c1f82b9ad4011b9af90131.source",
+      "status": "RECOVERED",
+      "length": 7843
+    },
+    {
+      "path": "apps/provider/local/.gitignore",
+      "blob": "a00da9dbd392d1ebc0cd68ab31c7a25301566168",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a00da9dbd392d1ebc0cd68ab31c7a25301566168.source",
+      "status": "RECOVERED",
+      "length": 17
+    },
+    {
+      "path": "apps/provider/local/app.js",
+      "blob": "a7b285cd81baede7685072c08cf8158ff94e3ba0",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a7b285cd81baede7685072c08cf8158ff94e3ba0.source",
+      "status": "RECOVERED",
+      "length": 54269
+    },
+    {
+      "path": "apps/provider/local/commercial.mjs",
+      "blob": "ef66d107e2e43dd76887a5b514e5938329074d98",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ef66d107e2e43dd76887a5b514e5938329074d98.source",
+      "status": "RECOVERED",
+      "length": 7824
+    },
+    {
+      "path": "apps/provider/local/followup-binding.mjs",
+      "blob": "9f7a6c58335ed33fbdd595146f4b4829f48a55db",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9f7a6c58335ed33fbdd595146f4b4829f48a55db.source",
+      "status": "RECOVERED",
+      "length": 11890
+    },
+    {
+      "path": "apps/provider/local/index.html",
+      "blob": "4f823982fcba57c63b2af200104c02a7eff12dc7",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4f823982fcba57c63b2af200104c02a7eff12dc7.source",
+      "status": "RECOVERED",
+      "length": 13936
+    },
+    {
+      "path": "apps/provider/local/partner-ui.js",
+      "blob": "2c2f87d44722e10be75885e2a86f6c7154d9b607",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-2c2f87d44722e10be75885e2a86f6c7154d9b607.source",
+      "status": "RECOVERED",
+      "length": 4006
+    },
+    {
+      "path": "apps/provider/local/partner.mjs",
+      "blob": "d9eeee73a83cd444e812711f3c5475c9de3b7932",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-d9eeee73a83cd444e812711f3c5475c9de3b7932.source",
+      "status": "RECOVERED",
+      "length": 7379
+    },
+    {
+      "path": "apps/provider/local/provision-synthetic.mjs",
+      "blob": "1bad8aecb1b9644c415f66dfa1c070c0a03d189c",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1bad8aecb1b9644c415f66dfa1c070c0a03d189c.source",
+      "status": "RECOVERED",
+      "length": 1150
+    },
+    {
+      "path": "apps/provider/local/server.mjs",
+      "blob": "689479fe8b4f3e2fd09a7e975ba18aedc1ff957f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-689479fe8b4f3e2fd09a7e975ba18aedc1ff957f.source",
+      "status": "RECOVERED",
+      "length": 90557
+    },
+    {
+      "path": "apps/provider/local/style.css",
+      "blob": "6984cc81d49b1a8613ba5fe475cf73d45a9a1894",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-6984cc81d49b1a8613ba5fe475cf73d45a9a1894.source",
+      "status": "RECOVERED",
+      "length": 5285
+    },
+    {
+      "path": "communications/README.md",
+      "blob": "676f2803cd70072ea3238613884c6c73388b642c",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-676f2803cd70072ea3238613884c6c73388b642c.source",
+      "status": "RECOVERED",
+      "length": 2225
+    },
+    {
+      "path": "data/repositories/src/health-os-durable-contract.ts",
+      "blob": "33dc6e00bfeb7690d6ea3f6bf569bab673a06ca2",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-33dc6e00bfeb7690d6ea3f6bf569bab673a06ca2.source",
+      "status": "RECOVERED",
+      "length": 3122
+    },
+    {
+      "path": "data/repositories/src/node-sqlite.d.ts",
+      "blob": "ac6d17555e93b95b7f752ee83df12e59937f1bf9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ac6d17555e93b95b7f752ee83df12e59937f1bf9.source",
+      "status": "RECOVERED",
+      "length": 375
+    }
+  ]
+}

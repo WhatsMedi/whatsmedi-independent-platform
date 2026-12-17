@@ -40,6 +40,7 @@ import {
   DollarSign,
   LayoutTemplate,
 } from 'lucide-react';
+import { validContactPhone } from '@/lib/whatsapp/phone-utils';
 import { useTranslations } from 'next-intl';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
 
@@ -201,6 +202,10 @@ export function ContactDetailView({
   async function saveDetails() {
     if (!contactId || !editPhone.trim()) {
       toast.error(t('toastPhoneRequired'));
+      return;
+    }
+    if (!validContactPhone(editPhone, contact?.phone)) {
+      toast.error(t('phoneNeedsCountryCode'));
       return;
     }
 

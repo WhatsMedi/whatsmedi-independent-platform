@@ -1,0 +1,66 @@
+import type { CareActorRole, CareEvent, CareRequest } from '../../../healthcare/health-os/src/care-request.ts'
+
+/**
+ * Batch 004 vendor-neutral persistence boundary. These contracts deliberately
+ * contain no database, transport, clinical record, or AI capability.
+ */
+export type RepositoryErrorCode =
+  | 'AUTHORIZATION_REQUIRED' | 'DENIED' | 'NOT_FOUND' | 'CONFLICT'
+  | 'IDEMPOTENCY_CONFLICT' | 'AUDIT_FAILED' | 'TIMEOUT' | 'UNAVAILABLE' | 'INCOMPLETE_TRANSACTION'
+
+export class RepositoryFailure extends Error {
+  readonly code: RepositoryErrorCode
+  constructor(code: RepositoryErrorCode) { super(code); this.code = code }
+}
+
+export interface AuthorizedTransactionContext {
+  readonly tenantId: string
+  readonly actorId: string
+  readonly actorRole: CareActorRole
+  readonly requesterId: string
+  readonly action: 'create_care_request' | 'accept_care_request' | 'complete_care_request' | 'cancel_care_request' | 'provider_inbox_read' | 'provider_inbox_action'
+  /** Must be calculated by the authoritative clock at transaction decision time. */
+  readonly decidedAt: string
+}
+
+export interface IdempotencyRecord {
+  readonly tenantId: string
+  readonly requesterId: string
+  readonly key: string
+  /** Immutable command fingerprint; same key with a different fingerprint conflicts. */
+  readonly fingerprint: string
+  readonly requestId: string
+}
+
+export interface AppendOnlyAuditEvent extends CareEvent {
+  readonly eventId: string
+  readonly requestVersion: number
+}
+
+/** Internal append-only capability. AI/action callers must never receive this port. */
+export interface AuditEventRepository {
+  appendWithinUnitOfWork(event: AppendOnlyAuditEvent, unitOfWorkId: string): Promise<void>
+  readForRecovery(tenantId: string, requestId: string): Promise<readonly AppendOnlyAuditEvent[]>
+}
+
+export interface CareRequestUnitOfWork {
+  /** Revalidates revocable membership, consent and ownership at the decision point. */
+  authorize(context: AuthorizedTransactionContext): Promise<void>
+  /** Must reject before returning a record unless authorize() succeeded for this scope. */
+  getOwned(requestId: string): Promise<CareRequest | null>
+  findIdempotency(record: Pick<IdempotencyRecord, 'key' | 'fingerprint'>): Promise<CareRequest | null>
+  /** Atomically persists the request, idempotency record and audit event, or persists none. */
+  commitCreate(input: Readonly<{ request: CareRequest; idempotency: IdempotencyRecord; audit: AppendOnlyAuditEvent }>): Promise<CareRequest>
+  /** Atomically persists the versioned transition and audit event, or persists neither. */
+  commitTransition(input: Readonly<{ next: CareRequest; expectedVersion: number; audit: AppendOnlyAuditEvent }>): Promise<CareRequest>
+}
+
+/**
+ * Implementations commit only after the callback resolves and an atomic durable
+ * write has succeeded. They discard staged state on every exception, timeout,
+ * authorization change, audit failure, or incomplete callback.
+ */
+export interface CareRequestRepository {
+  withinAuthorizedUnitOfWork<T>(context: AuthorizedTransactionContext, work: (unit: CareRequestUnitOfWork) => Promise<T>): Promise<T>
+}
+

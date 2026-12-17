@@ -72,6 +72,15 @@ const nextConfig: NextConfig = {
   // Harmless outside Docker: `next start` keeps working as before.
   output: "standalone",
 
+  // Preserve the historical public Ask preview entry without exposing the
+  // static application's simulated medicine-order or private workspace routes.
+  async redirects() {
+    return [
+      { source: "/ask", destination: "/whatsmedi-ai", permanent: false },
+      { source: "/ask.html", destination: "/whatsmedi-ai", permanent: false },
+    ];
+  },
+
   /**
    * Cross-origin dev access (Next.js 16).
    *

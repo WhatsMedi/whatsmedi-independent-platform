@@ -1,0 +1,64 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/src/faq.html",
+      "blob": "5367acc7f0faf5f32343ee3a14cf70f6912433f0",
+      "size": 41485,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-5367acc7f0faf5f32343ee3a14cf70f6912433f0.source"
+    },
+    {
+      "path": "apps/master-website/src/wm-v4-pharmacy-additions.js",
+      "blob": "ab55acac35d8d19d9a4d243831bfc60f36ab0987",
+      "size": 34405,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ab55acac35d8d19d9a4d243831bfc60f36ab0987.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.test.ts",
+      "blob": "edeba8ba2de96008b253dedf26783901857c13aa",
+      "size": 36914,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-edeba8ba2de96008b253dedf26783901857c13aa.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "blob": "496c725645cfea9ca316a427064f20ea2cfac6ca",
+      "size": 60719,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-496c725645cfea9ca316a427064f20ea2cfac6ca.source"
+    },
+    {
+      "path": "src/whatsmedi/health-os/health-os.test.ts",
+      "blob": "dc61d0b077dd305ff0da1c4282fcf4262ecafe04",
+      "size": 38063,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-dc61d0b077dd305ff0da1c4282fcf4262ecafe04.source"
+    },
+    {
+      "path": "apps/master-website/src/providers/pharmacies.html",
+      "blob": "0ed35cef805ed857f2bae9da2b873b8299b18bae",
+      "size": 71731,
+      "ref": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-0ed35cef805ed857f2bae9da2b873b8299b18bae.source"
+    }
+  ]
+}

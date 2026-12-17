@@ -391,6 +391,7 @@
       "dupSimilar": "매우 유사한 번호를 가진 연락처가 이미 있습니다.",
       "loadingTags": "태그를 불러오는 중...",
       "noTagsAvailable": "사용 가능한 태그가 없습니다. 설정에서 태그를 만드세요.",
+      "phoneNeedsCountryCode": "전화번호 앞에 +와 국가 코드를 입력하세요.",
       "phoneRequired": "전화번호는 필수입니다"
     },
     "detailView": {
@@ -442,6 +443,7 @@
       "sendTemplateBtn": "템플릿 보내기",
       "saveChangesBtn": "변경 사항 저장",
       "saveCustomFieldsBtn": "커스텀 필드 저장",
+      "phoneNeedsCountryCode": "전화번호 앞에 +와 국가 코드를 입력하세요.",
       "toastPhoneRequired": "전화번호는 필수입니다",
       "toastUpdateFailed": "연락처를 업데이트하지 못했습니다",
       "toastUpdated": "연락처가 업데이트되었습니다",
@@ -774,6 +776,8 @@
         "csvContactsFound": "CSV에서 유효한 연락처 {count}개를 찾았습니다.",
         "errorLoadTags": "태그를 불러오지 못했습니다",
         "errorLoadFields": "커스텀 필드를 불러오지 못했습니다",
+        "csvNoNumbers": "유효한 번호가 없습니다. +와 국가 코드로 시작하세요.",
+        "csvInvalidPhones": "잘못된 행 {count}개를 건너뛰었습니다.",
         "errorCsvParse": "CSV 파일을 파싱할 수 없습니다.",
         "errorCsvMissingPhone": "CSV에 'phone' 열이 있어야 합니다.",
         "audienceSummary": "대상 요약",

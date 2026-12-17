@@ -1,0 +1,72 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { ProviderRegistry } from '../../build/provider-os/registry/src/registry.js'
+import { ProviderActionInbox } from '../../build/provider-os/inbox/src/action-inbox.js'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { HealthOsBridge } from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+import { ProviderAssistant } from '../../build/healthcare/medcaregpt/src/provider/provider-assistant.js'
+import { GovernedProvenanceLedger } from '../../build/platform-core/audit/src/governed-provenance.js'
+import { ProvenanceProjectionWorker } from '../../build/platform-core/audit/src/provenance-projection-worker.js'
+
+async function fixture(t){
+ let now='2026-10-25T12:00:00.000Z';const dir=mkdtempSync(join(tmpdir(),'wm-provider-approval-projection-')),path=join(dir,'synthetic.sqlite'),clock=()=>now
+ const tokens=new Map([['owner',{tenantId:'t',actorId:'owner',role:'owner'}],['reviewer',{tenantId:'t',actorId:'reviewer',role:'reviewer'}],['staff',{tenantId:'t',actorId:'staff',role:'staff'}]])
+ const registry=new ProviderRegistry(path,{authenticate:token=>tokens.get(token)??null});registry.register('owner','provider','organisation','diagnostic','Synthetic');registry.review('reviewer','provider','verified');registry.setStaff('owner','provider','staff',true);registry.putService('owner','provider',{id:'diagnostic',category:'diagnostic',description:'Synthetic',price:10,quotation:null,available:true,hours:'Mon',area:'Synthetic'});registry.publish('owner','provider','diagnostic')
+ const auth={validate:async c=>c.tenantId==='t'&&(c.action==='create_care_request'?c.actorId==='seeker'&&c.requesterId==='seeker':c.action.startsWith('provider_inbox_')&&c.actorId==='staff'&&c.requesterId==='seeker')}
+ const sessions={authenticate:t=>{const p=tokens.get(t);return p?{tenantId:p.tenantId,actorId:p.actorId,authenticatedUntil:'2026-10-26T00:00:00.000Z',humanOperator:true}:null}}
+ let repo=new SqliteCareRequestRepository(path,auth),inbox=new ProviderActionInbox(repo,sessions,clock),assistant=new ProviderAssistant(repo,inbox,sessions,(token,provider)=>registry.catalogue(token,provider),clock)
+ const health=new HealthOsBridge(repo,clock),seeker={tenantId:'t',actorId:'seeker',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'};assert.equal((await health.create(seeker,'seeker','request','create','diagnostic','provider')).ok,true)
+ t.after(()=>{try{repo.close()}catch{}registry.close();rmSync(dir,{recursive:true,force:true})})
+ return {path,clock,setNow:v=>{now=v},repo,inbox,assistant,close(){repo.close();registry.close()},reopen(){repo.close();repo=new SqliteCareRequestRepository(path,auth)},async approve(id){assert.equal((await assistant.propose('staff','provider','seeker','request',id,{action:'accept',value:null},'2026-10-25T12:30:00.000Z')).state,'proposed');return assistant.approve('staff','provider','seeker',id)}}
+}
+
+test('authenticated human approval projects its persisted approval evidence exactly and survives restart',async t=>{
+ const f=await fixture(t);const approved=await f.approve('approval-projection');assert.equal(approved.state,'approved')
+ const db=new DatabaseSync(f.path);const outbox=db.prepare('SELECT * FROM provider_approval_provenance_outbox WHERE proposal_id=?').get('approval-projection'),lineage=db.prepare('SELECT * FROM provider_approval_lineage WHERE proposal_id=?').get('approval-projection'),audit=db.prepare("SELECT seq FROM assistant_events WHERE proposal_id=? AND event='approved'").get('approval-projection');assert.ok(outbox&&lineage&&audit);assert.equal(outbox.tenant_id,'t');assert.equal(lineage.approving_actor_id,'staff');assert.equal(lineage.policy_ref,'provider_assistant_human_approval:1');db.close()
+ const ledger=new GovernedProvenanceLedger(f.path,f.clock),worker=new ProvenanceProjectionWorker(f.path,ledger,f.clock);try{
+  const claim=worker.claimPendingProjection('t',outbox.outbox_id,'approval-worker',1000);const projected=await worker.projectClaimed('t',outbox.outbox_id,'approval-worker',claim.fenceToken,{authorize:async event=>event.tenantId==='t'&&event.transactionId===outbox.decision_id&&event.actorId==='staff'&&event.consentRef==='provider_assistant_human_approval:1'});assert.equal(projected.eventId,outbox.outbox_id)
+  const event=ledger.readVerifiedEvent('t',outbox.outbox_id);assert.equal(event.transactionId,outbox.decision_id);assert.equal(event.correlationId,lineage.correlation_id);assert.equal(event.sourceEventId,`provider-approval-audit:${audit.seq}`);assert.equal(event.action,'provider_assistant_approved');assert.equal(worker.acknowledgeProjection('t',outbox.outbox_id,'approval-worker',claim.fenceToken).state,'verified_projection');assert.equal(ledger.verify('t').ok,true)
+  assert.throws(()=>worker.claimPendingProjection('other',outbox.outbox_id,'other-worker',1000),/DENIED|CLAIM_UNAVAILABLE/);assert.equal((await f.inbox.read('staff','provider','seeker','request')).request.status,'requested')
+ }finally{worker.close();ledger.close()}
+ const restartedLedger=new GovernedProvenanceLedger(f.path,f.clock),restartedWorker=new ProvenanceProjectionWorker(f.path,restartedLedger,f.clock),check=new DatabaseSync(f.path);try{assert.equal(check.prepare('SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?').get(outbox.outbox_id).state,'verified_projection');assert.equal(restartedLedger.readVerifiedEvent('t',outbox.outbox_id).transactionId,outbox.decision_id);assert.equal(restartedLedger.verify('t').ok,true);assert.equal(check.prepare('SELECT count(*) AS n FROM governed_provenance_events WHERE event_id=?').get(outbox.outbox_id).n,1)}finally{check.close();restartedWorker.close();restartedLedger.close()}
+})
+
+test('provider approval acknowledgement rejects same-ID altered evidence and a broken tenant chain',async t=>{
+ const f=await fixture(t);await f.approve('approval-altered');const db=new DatabaseSync(f.path),row=db.prepare(`SELECT o.*,l.approving_actor_id,l.authorised_role,l.policy_ref,l.event_version,l.server_timestamp,a.seq AS approval_audit_seq
+  FROM provider_approval_provenance_outbox o JOIN provider_approval_lineage l ON l.tenant_id=o.tenant_id AND l.provider_id=o.provider_id AND l.proposal_id=o.proposal_id AND l.decision_id=o.decision_id
+  JOIN assistant_events a ON a.tenant_id=o.tenant_id AND a.provider_id=o.provider_id AND a.proposal_id=o.proposal_id AND a.actor_id=l.approving_actor_id AND a.event='approved' AND a.occurred_at=l.server_timestamp WHERE o.proposal_id=?`).get('approval-altered');db.close();assert.ok(row)
+ const ledger=new GovernedProvenanceLedger(f.path,f.clock),worker=new ProvenanceProjectionWorker(f.path,ledger,f.clock);try{
+  const claim=worker.claimPendingProjection('t',row.outbox_id,'alter-worker',1000)
+  // The fixture is a valid one-event chain; only the canonical metadata digest differs.
+  await ledger.append({id:row.outbox_id,tenantId:'t',actorId:row.approving_actor_id,actorRole:row.authorised_role,consentRef:row.policy_ref,transactionId:row.decision_id,correlationId:row.correlation_id,sourceEventId:`provider-approval-audit:${row.approval_audit_seq}`,schemaVersion:'v1',action:'provider_assistant_approved',occurredAt:row.server_timestamp,previousEventId:null,payloadDigest:'sha256:altered-metadata',category:'provider_approval_metadata'},{authorize:async()=>true})
+  assert.equal(ledger.verify('t').ok,true);assert.throws(()=>worker.acknowledgeProjection('t',row.outbox_id,'alter-worker',claim.fenceToken),/EVIDENCE_MISMATCH/)
+  const status=new DatabaseSync(f.path);assert.equal(status.prepare('SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?').get(row.outbox_id).state,'projecting');status.close()
+ }finally{worker.close();ledger.close()}
+
+ const broken=await fixture(t);await broken.approve('approval-broken');const sourceDb=new DatabaseSync(broken.path),source=sourceDb.prepare('SELECT outbox_id FROM provider_approval_provenance_outbox WHERE proposal_id=?').get('approval-broken');sourceDb.close();const validLedger=new GovernedProvenanceLedger(broken.path,broken.clock),validWorker=new ProvenanceProjectionWorker(broken.path,validLedger,broken.clock);const claim=validWorker.claimPendingProjection('t',source.outbox_id,'chain-worker',1000);await validWorker.projectClaimed('t',source.outbox_id,'chain-worker',claim.fenceToken,{authorize:async()=>true});validWorker.close();validLedger.close()
+ const tamper=new DatabaseSync(broken.path);tamper.exec('DROP TRIGGER governed_provenance_no_update');tamper.prepare("UPDATE governed_provenance_events SET payload_digest='tampered' WHERE event_id=?").run(source.outbox_id);tamper.close()
+ const brokenLedger=new GovernedProvenanceLedger(broken.path,broken.clock),brokenWorker=new ProvenanceProjectionWorker(broken.path,brokenLedger,broken.clock);try{assert.deepEqual(brokenLedger.verify('t'),{ok:false,reason:'BROKEN_CHAIN'});assert.throws(()=>brokenWorker.acknowledgeProjection('t',source.outbox_id,'chain-worker',claim.fenceToken),/INTEGRITY_FAILURE/);const status=new DatabaseSync(broken.path);assert.equal(status.prepare('SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?').get(source.outbox_id).state,'projecting');status.close()}finally{brokenWorker.close();brokenLedger.close()}
+})
+
+test('stale provider approval worker cannot acknowledge a reclaimed event',async t=>{
+ const f=await fixture(t);await f.approve('approval-fence');const db=new DatabaseSync(f.path),outbox=db.prepare('SELECT outbox_id,decision_id FROM provider_approval_provenance_outbox WHERE proposal_id=?').get('approval-fence');db.close();const ledger=new GovernedProvenanceLedger(f.path,f.clock),a=new ProvenanceProjectionWorker(f.path,ledger,f.clock),b=new ProvenanceProjectionWorker(f.path,ledger,f.clock);try{
+  const first=a.claimPendingProjection('t',outbox.outbox_id,'worker-a',1000);f.setNow('2026-10-25T12:00:02.000Z');const second=b.claimPendingProjection('t',outbox.outbox_id,'worker-b',1000);assert.ok(second.fenceToken>first.fenceToken);await b.projectClaimed('t',outbox.outbox_id,'worker-b',second.fenceToken,{authorize:async()=>true});assert.throws(()=>a.acknowledgeProjection('t',outbox.outbox_id,'worker-a',first.fenceToken),/OWNERSHIP_LOST/);assert.equal(b.acknowledgeProjection('t',outbox.outbox_id,'worker-b',second.fenceToken).state,'verified_projection');assert.equal(ledger.readVerifiedEvent('t',outbox.outbox_id).transactionId,outbox.decision_id)}finally{a.close();b.close();ledger.close()}
+})
+
+test('human-authorised execution stages and projects distinct immutable evidence',async t=>{
+ const f=await fixture(t);await f.approve('execution-projection');assert.equal((await f.assistant.execute('staff','provider','seeker','execution-projection')).state,'applied')
+ const db=new DatabaseSync(f.path),approval=db.prepare('SELECT decision_id FROM provider_approval_lineage WHERE proposal_id=?').get('execution-projection'),execution=db.prepare('SELECT * FROM provider_execution_lineage WHERE proposal_id=?').get('execution-projection'),outbox=db.prepare('SELECT * FROM provider_execution_provenance_outbox WHERE proposal_id=?').get('execution-projection');db.close();assert.ok(approval&&execution&&outbox);assert.notEqual(execution.execution_id,approval.decision_id);assert.equal(execution.approval_decision_id,approval.decision_id)
+ const ledger=new GovernedProvenanceLedger(f.path,f.clock),worker=new ProvenanceProjectionWorker(f.path,ledger,f.clock);try{const claim=worker.claimPendingProjection('t',outbox.outbox_id,'execution-worker',1000);await worker.projectClaimed('t',outbox.outbox_id,'execution-worker',claim.fenceToken,{authorize:async e=>e.tenantId==='t'&&e.transactionId===execution.execution_id});assert.equal(worker.acknowledgeProjection('t',outbox.outbox_id,'execution-worker',claim.fenceToken).state,'verified_projection');const event=ledger.readVerifiedEvent('t',outbox.outbox_id);assert.equal(event.transactionId,execution.execution_id);assert.equal(event.action,'provider_assistant_executed');assert.equal(ledger.verify('t').ok,true)}finally{worker.close();ledger.close()}
+})
+
+test('confirmed execution-outbox rollback preserves human approval for one safe retry',async t=>{
+ const f=await fixture(t);await f.approve('execution-retry');f.repo.faults.executionOutboxFailure=true
+ const failed=await f.assistant.execute('staff','provider','seeker','execution-retry');assert.deepEqual(failed,{state:'pending',version:null,error:'EXECUTION_OUTBOX_ROLLED_BACK'})
+ let db=new DatabaseSync(f.path);assert.equal(db.prepare('SELECT state FROM assistant_proposals WHERE proposal_id=?').get('execution-retry').state,'executing');assert.equal(db.prepare("SELECT count(*) AS n FROM assistant_events WHERE proposal_id=? AND event='approved'").get('execution-retry').n,1);assert.equal(db.prepare("SELECT count(*) AS n FROM assistant_events WHERE proposal_id=? AND event='applied'").get('execution-retry').n,0);assert.equal(db.prepare('SELECT count(*) AS n FROM provider_execution_lineage WHERE proposal_id=?').get('execution-retry').n,0);assert.equal(db.prepare('SELECT count(*) AS n FROM provider_execution_provenance_outbox WHERE proposal_id=?').get('execution-retry').n,0);assert.equal(db.prepare("SELECT state,error_code FROM inbox_actions WHERE action_key='proposal:execution-retry'").get().state,'pending');assert.equal(db.prepare("SELECT state,error_code FROM inbox_actions WHERE action_key='proposal:execution-retry'").get().error_code,'EXECUTION_OUTBOX_ROLLED_BACK');db.close()
+ f.repo.faults.executionOutboxFailure=false;assert.equal((await f.assistant.execute('staff','provider','seeker','execution-retry')).state,'applied');assert.equal((await f.assistant.execute('staff','provider','seeker','execution-retry')).state,'applied')
+ db=new DatabaseSync(f.path);assert.equal(db.prepare('SELECT count(*) AS n FROM provider_execution_lineage WHERE proposal_id=?').get('execution-retry').n,1);assert.equal(db.prepare('SELECT count(*) AS n FROM provider_execution_provenance_outbox WHERE proposal_id=?').get('execution-retry').n,1);assert.equal(db.prepare("SELECT count(*) AS n FROM assistant_events WHERE proposal_id=? AND event='applied'").get('execution-retry').n,1);db.close()
+})

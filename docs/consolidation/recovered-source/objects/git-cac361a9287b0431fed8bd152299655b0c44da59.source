@@ -1,0 +1,66 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { selectScope } from '../../../healthcare/health-context/src/access-policy.ts'
+
+// Expected maps are independently stated as synthetic policy requirements.
+const expected = {
+  clinical_conversation: ['condition', 'medication', 'allergy', 'observation', 'encounter', 'document', 'event'],
+  health_assessment: ['condition', 'medication', 'allergy', 'observation'],
+  medication_action: ['condition', 'medication', 'allergy', 'observation'],
+  appointment_booking: ['condition', 'encounter', 'procedure', 'document'],
+  diagnostic_action: ['condition', 'observation', 'document', 'encounter'],
+  care_coordination: ['condition', 'medication', 'allergy', 'observation', 'encounter', 'procedure', 'document', 'event'],
+  follow_up: ['condition', 'medication', 'observation', 'encounter', 'procedure', 'event'],
+}
+
+for (const [purpose, allowed] of Object.entries(expected)) {
+  test(`known purpose ${purpose} returns its exact domains`, () => {
+    const scope = selectScope(purpose)
+    assert.equal(scope.ok, true)
+    assert.equal(scope.purpose, purpose)
+    assert.deepEqual(scope.domains, allowed)
+  })
+}
+
+test('missing and malformed purposes return controlled denial without coercion', () => {
+  const throwingObject = { toString() { throw new Error('must not coerce') } }
+  for (const purpose of [undefined, null, false, 0, NaN, 1n, Symbol('x'), '', ' ', [], {}, throwingObject, () => 'follow_up']) {
+    assert.deepEqual(selectScope(purpose), { ok: false, code: 'INVALID_PURPOSE' })
+  }
+})
+
+test('unknown, case-variant, whitespace and prototype property names are rejected', () => {
+  for (const purpose of ['bogus', 'FOLLOW_UP', ' follow_up', 'follow_up ', '__proto__', 'constructor', 'toString', 'valueOf', 'hasOwnProperty']) {
+    assert.deepEqual(selectScope(purpose), { ok: false, code: 'INVALID_PURPOSE' })
+  }
+})
+
+test('returned scopes and arrays are frozen and cannot be widened', () => {
+  const scope = selectScope('health_assessment')
+  assert.equal(scope.ok, true)
+  assert.equal(Object.isFrozen(scope), true)
+  assert.equal(Object.isFrozen(scope.domains), true)
+  assert.throws(() => scope.domains.push('procedure'), TypeError)
+  assert.throws(() => scope.domains.splice(0, 1), TypeError)
+  assert.throws(() => Object.defineProperty(scope.domains, '0', { value: 'procedure' }), TypeError)
+  assert.equal(Reflect.set(scope, 'purpose', 'care_coordination'), false)
+  assert.equal(Reflect.set(scope, 'domains', ['procedure']), false)
+  assert.deepEqual(scope.domains, expected.health_assessment)
+})
+
+test('each successful request receives a fresh array unaffected by mutation attempts', () => {
+  const first = selectScope('health_assessment')
+  const second = selectScope('health_assessment')
+  assert.notEqual(first, second)
+  assert.notEqual(first.domains, second.domains)
+  assert.throws(() => first.domains.push('procedure'), TypeError)
+  assert.equal(second.domains.includes('procedure'), false)
+  assert.deepEqual(selectScope('health_assessment').domains, expected.health_assessment)
+})
+
+test('invalid results are frozen and do not reveal a scope', () => {
+  const result = selectScope('__proto__')
+  assert.equal(Object.isFrozen(result), true)
+  assert.equal(Reflect.set(result, 'ok', true), false)
+  assert.equal('domains' in result, false)
+})

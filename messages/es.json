@@ -391,6 +391,7 @@
                                   "dupSimilar":  "Ya existe un contacto con un nÃºmero muy parecido.",
                                   "loadingTags":  "Cargando etiquetas...",
                                   "noTagsAvailable":  "No hay etiquetas disponibles. Crea etiquetas en ConfiguraciÃ³n.",
+                                  "phoneNeedsCountryCode": "Introduce el número con + y el código de país.",
                                   "phoneRequired":  "El nÃºmero de telÃ©fono es obligatorio"
                               },
                      "detailView":  {
@@ -442,6 +443,7 @@
                                         "sendTemplateBtn":  "Enviar plantilla",
                                         "saveChangesBtn":  "Guardar cambios",
                                         "saveCustomFieldsBtn":  "Guardar campos personalizados",
+                                        "phoneNeedsCountryCode": "Introduce el número con + y el código de país.",
                                         "toastPhoneRequired":  "El nÃºmero de telÃ©fono es obligatorio",
                                         "toastUpdateFailed":  "Error al actualizar el contacto",
                                         "toastUpdated":  "Contacto actualizado",
@@ -774,6 +776,8 @@
                                                              "csvContactsFound":  "{count} contacto(s) vÃ¡lido(s) encontrado(s) en el CSV.",
                                                              "errorLoadTags":  "Error al cargar las etiquetas",
                                                              "errorLoadFields":  "Error al cargar los campos personalizados",
+                                                             "csvNoNumbers": "No hay números válidos. Empieza con + y el código de país.",
+                                                             "csvInvalidPhones": "Se omitieron {count} filas no válidas.",
                                                              "errorCsvParse":  "No se pudo leer el archivo CSV.",
                                                              "errorCsvMissingPhone":  "El CSV debe tener una columna \u0027phone\u0027.",
                                                              "audienceSummary":  "Resumen de la audiencia",

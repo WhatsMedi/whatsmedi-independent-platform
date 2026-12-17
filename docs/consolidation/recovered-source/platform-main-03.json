@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    28,
+    42
+  ],
+  "records": [
+    {
+      "path": "data/repositories/src/sqlite-care-request-repository.ts",
+      "blob": "c5a058928b35136a5910c3280629dfe0e9aa8a40",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c5a058928b35136a5910c3280629dfe0e9aa8a40.source",
+      "status": "RECOVERED",
+      "length": 87754
+    },
+    {
+      "path": "data/repositories/src/synthetic-durable-care-repository.ts",
+      "blob": "95e3b499cef0f920afc69588f383233a54695a7f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-95e3b499cef0f920afc69588f383233a54695a7f.source",
+      "status": "RECOVERED",
+      "length": 5357
+    },
+    {
+      "path": "documentation/BATCH_003_VERIFICATION.md",
+      "blob": "59c97dc05c0af4f16ff5bc20723fefbb0b32cb06",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-59c97dc05c0af4f16ff5bc20723fefbb0b32cb06.source",
+      "status": "RECOVERED",
+      "length": 4378
+    },
+    {
+      "path": "documentation/BATCH_004B_VERIFICATION.md",
+      "blob": "b31a03a046462b86e260d1bdac0068d919ec1cfe",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-b31a03a046462b86e260d1bdac0068d919ec1cfe.source",
+      "status": "RECOVERED",
+      "length": 4891
+    },
+    {
+      "path": "documentation/BATCH_004C_FINAL_ACCEPTANCE.md",
+      "blob": "b0a8cc473c7137dc1c6102ad5ca68d50af98e4f0",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-b0a8cc473c7137dc1c6102ad5ca68d50af98e4f0.source",
+      "status": "RECOVERED",
+      "length": 3128
+    },
+    {
+      "path": "documentation/BATCH_004C_VERIFICATION.md",
+      "blob": "4809a86d10d4f34777f0737a7d12ab3c3b07bd9c",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4809a86d10d4f34777f0737a7d12ab3c3b07bd9c.source",
+      "status": "RECOVERED",
+      "length": 4398
+    },
+    {
+      "path": "documentation/BATCH_004_DURABLE_REPOSITORY_CONTRACTS.md",
+      "blob": "368928f745b4b433f6063280762c4f7cb756a999",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-368928f745b4b433f6063280762c4f7cb756a999.source",
+      "status": "RECOVERED",
+      "length": 2757
+    },
+    {
+      "path": "documentation/BATCH_004_VERIFICATION.md",
+      "blob": "638eba71c6669f5895ba368fd8740946ae695524",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-638eba71c6669f5895ba368fd8740946ae695524.source",
+      "status": "RECOVERED",
+      "length": 3835
+    },
+    {
+      "path": "documentation/BATCH_005_VERIFICATION.md",
+      "blob": "d254e0a5187816083788334f51550b2dd1fef3c7",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-d254e0a5187816083788334f51550b2dd1fef3c7.source",
+      "status": "RECOVERED",
+      "length": 6536
+    },
+    {
+      "path": "documentation/BATCH_006_VERIFICATION.md",
+      "blob": "4b9172a9679659aed7aed6595ef13b4bd6b2c2f7",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4b9172a9679659aed7aed6595ef13b4bd6b2c2f7.source",
+      "status": "RECOVERED",
+      "length": 7552
+    },
+    {
+      "path": "documentation/BATCH_008A_VERIFICATION.md",
+      "blob": "943e0d1b9e17feabc0abd3881a726ed8e8d908b1",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-943e0d1b9e17feabc0abd3881a726ed8e8d908b1.source",
+      "status": "RECOVERED",
+      "length": 5651
+    },
+    {
+      "path": "documentation/BATCH_008B_VERIFICATION.md",
+      "blob": "1581b64bd00cf344d5ae2b4bdb8636eeacc2172e",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1581b64bd00cf344d5ae2b4bdb8636eeacc2172e.source",
+      "status": "RECOVERED",
+      "length": 4909
+    },
+    {
+      "path": "documentation/README.md",
+      "blob": "ec98eebdb6a851f7c3cffe6115972431d780dcc8",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-ec98eebdb6a851f7c3cffe6115972431d780dcc8.source",
+      "status": "RECOVERED",
+      "length": 7445
+    },
+    {
+      "path": "documentation/third-party-notices/WACRM-LICENSE.txt",
+      "blob": "58da02aaced40f2d0c15bef448b07227e2199705",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-58da02aaced40f2d0c15bef448b07227e2199705.source",
+      "status": "RECOVERED",
+      "length": 1072
+    }
+  ]
+}

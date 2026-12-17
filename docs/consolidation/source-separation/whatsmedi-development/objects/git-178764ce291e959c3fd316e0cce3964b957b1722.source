@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const root = new URL('../src/', import.meta.url);
+const html = readFileSync(new URL('workspace.html', root), 'utf8');
+const css = readFileSync(new URL('workspace-shell.css', root), 'utf8');
+for (const text of ['One governed workspace for healthcare relationships.', 'Product information', 'Governed journey evidence', 'Records, actions and messaging', 'Seeker &amp; family', 'Clinical Copilot', 'WhatsMedi One', 'Developer platform', 'Conversation composer', 'Tools &amp; actions', 'Files &amp; records', 'Evidence', 'Privacy']) assert.ok(html.includes(text), text);
+assert.match(html, /textarea[^>]*disabled/);
+assert.match(html, /Public conversation and file connection are disabled/);
+assert.match(html, /ecosystem-shell\.css/);
+assert.doesNotMatch(html, /<form\b|fetch\(|localStorage|sessionStorage|OPENAI_API_KEY|Meta|WaPilot/);
+assert.match(css, /@media\(max-width:900px\)/);
+console.log('workspace-shell: original role-aware disabled product shell passed.');

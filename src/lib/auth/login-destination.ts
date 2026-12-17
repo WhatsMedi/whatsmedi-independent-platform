@@ -1,4 +1,8 @@
+export const PHARMACY_SETUP_PATH = '/provider?providerType=PHARMACY&source=public';
+export const pharmacySetupSignInHref = () => `/login?next=${encodeURIComponent(PHARMACY_SETUP_PATH)}`;
+
 const destinations = new Set([
+  PHARMACY_SETUP_PATH,
   '/provider', '/provider/handoff', '/provider/patients',
   '/provider/appointments', '/provider/follow-ups', '/seekers', '/ai-platform',
   '/whatsmedi-ai', '/whatsmedi-ai?view=Today', '/whatsmedi-ai?view=Next',

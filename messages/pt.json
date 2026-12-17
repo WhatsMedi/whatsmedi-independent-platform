@@ -391,6 +391,7 @@
                                   "dupSimilar":  "JÃ¡ existe um contato com um nÃºmero muito parecido.",
                                   "loadingTags":  "Carregando tags...",
                                   "noTagsAvailable":  "Nenhuma tag disponÃ­vel. Crie tags em ConfiguraÃ§Ãµes.",
+                                  "phoneNeedsCountryCode": "Digite o número com + e o código do país.",
                                   "phoneRequired":  "O nÃºmero de telefone Ã© obrigatÃ³rio"
                               },
                      "detailView":  {
@@ -442,6 +443,7 @@
                                         "sendTemplateBtn":  "Enviar modelo",
                                         "saveChangesBtn":  "Salvar alteraÃ§Ãµes",
                                         "saveCustomFieldsBtn":  "Salvar campos personalizados",
+                                        "phoneNeedsCountryCode": "Digite o número com + e o código do país.",
                                         "toastPhoneRequired":  "O nÃºmero de telefone Ã© obrigatÃ³rio",
                                         "toastUpdateFailed":  "Falha ao atualizar o contato",
                                         "toastUpdated":  "Contato atualizado",
@@ -774,6 +776,8 @@
                                                              "csvContactsFound":  "{count} contato(s) vÃ¡lido(s) encontrado(s) no CSV.",
                                                              "errorLoadTags":  "Falha ao carregar as tags",
                                                              "errorLoadFields":  "Falha ao carregar os campos personalizados",
+                                                             "csvNoNumbers": "Nenhum número válido. Comece com + e o código do país.",
+                                                             "csvInvalidPhones": "Linhas inválidas ignoradas: {count}.",
                                                              "errorCsvParse":  "NÃ£o foi possÃ­vel ler o arquivo CSV.",
                                                              "errorCsvMissingPhone":  "O CSV deve ter uma coluna \u0027phone\u0027.",
                                                              "audienceSummary":  "Resumo do pÃºblico",

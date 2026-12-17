@@ -1,0 +1,68 @@
+[
+  {
+    "name": "hosted_health",
+    "http_status": 200,
+    "body": {
+      "status": "runtime_ready",
+      "launchReady": false,
+      "gateSetComplete": true,
+      "firstBlockingGate": "G2",
+      "gates": [
+        {
+          "gate": "G1",
+          "status": "PASS"
+        },
+        {
+          "gate": "G2",
+          "status": "PARTIAL"
+        },
+        {
+          "gate": "G3",
+          "status": "PARTIAL"
+        },
+        {
+          "gate": "G4",
+          "status": "PARTIAL"
+        },
+        {
+          "gate": "G5",
+          "status": "PARTIAL"
+        },
+        {
+          "gate": "G6",
+          "status": "PARTIAL"
+        },
+        {
+          "gate": "G7",
+          "status": "BLOCKED"
+        },
+        {
+          "gate": "G8",
+          "status": "BLOCKED"
+        }
+      ]
+    }
+  },
+  {
+    "name": "unauthenticated_provider_denied",
+    "http_status": 401,
+    "body": {
+      "error": "AUTHENTICATION_REQUIRED"
+    }
+  },
+  {
+    "name": "missing_gateway_auth_denied",
+    "http_status": 401,
+    "body": {
+      "code": "UNAUTHORIZED_NO_AUTH_HEADER",
+      "message": "Missing authorization header"
+    }
+  },
+  {
+    "name": "foreign_origin_denied",
+    "http_status": 403,
+    "body": {
+      "error": "ORIGIN_DENIED"
+    }
+  }
+]

@@ -1,0 +1,34 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+import {fileURLToPath} from 'node:url'
+
+test('reviewer-verified caregiver authority is scoped, durable and revocable',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-caregiver-authority-')),port=47000+Math.floor(Math.random()*1000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url)),password='synthetic-caregiver-authority-password';let child
+ const start=async()=>{child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server failed')})])}
+ const stop=async()=>{if(child?.exitCode===null){child.kill();await once(child,'exit')}}
+ t.after(async()=>{await stop();rmSync(dir,{recursive:true,force:true})})
+ const post=async(path,body={},session={})=>fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,'content-type':'application/json',...(session.cookie?{cookie:session.cookie,'x-workspace-csrf':session.csrf}:{})},body:JSON.stringify(body)})
+ const data=async(r,label)=>{const body=await r.json();assert.equal(r.status,200,`${label}: ${JSON.stringify(body)}`);return body.data}
+ const register=async(kind,handle)=>data(await post(`register-${kind}`,{handle,password}),`register ${kind}`)
+ const login=async id=>{const r=await post('login',{username:id,password}),body=await r.json();assert.equal(r.status,200,JSON.stringify(body));const cookie=r.headers.get('set-cookie').split(';')[0],context=await (await fetch(base+'/api/context',{headers:{cookie}})).json();return {cookie,csrf:context.csrf,context}}
+ await start()
+ const [reviewerAccount,guardianAccount,caregiverAccount,outsiderAccount]=await Promise.all([register('reviewer','caregiver-reviewer'),register('seeker','caregiver-guardian'),register('seeker','caregiver-authorised'),register('seeker','caregiver-outsider')])
+ const [reviewer,guardian,caregiver,outsider]=await Promise.all([login(reviewerAccount.accountId),login(guardianAccount.accountId),login(caregiverAccount.accountId),login(outsiderAccount.accountId)])
+ const dependent=await data(await post('caregiver/dependent/create',{displayName:'Synthetic dependent',relationship:'guardian'},guardian),'create dependent')
+ assert.notEqual((await post('caregiver/authority/grant',{dependentId:dependent.id,caregiverActor:caregiverAccount.accountId,scopes:['request_care'],purposes:['service_booking'],expiresAt:'2099-01-01T00:00:00.000Z'},guardian)).status,200,'pending dependent cannot be delegated')
+ await data(await post('caregiver/dependent/review',{dependentId:dependent.id,decision:'verified'},reviewer),'independent review')
+ const grant={dependentId:dependent.id,caregiverActor:caregiverAccount.accountId,scopes:['request_care','view_status','confirm_outcome'],purposes:['service_booking','completed_followup'],expiresAt:'2099-01-01T00:00:00.000Z'}
+ assert.equal((await data(await post('caregiver/authority/grant',grant,guardian),'grant authority')).state,'active')
+ assert.equal((await data(await post('caregiver/authority/grant',grant,guardian),'replay authority')).idempotent,true)
+ const permitted=await data(await post('caregiver/dependents',{},caregiver),'list delegated dependent');assert.equal(permitted.length,1);assert.deepEqual(permitted[0].scopes,['confirm_outcome','request_care','view_status'])
+ assert.equal((await data(await post('caregiver/dependents',{},outsider),'list outsider dependents')).length,0)
+ assert.notEqual((await post('caregiver/authority/revoke',{dependentId:dependent.id,caregiverActor:caregiverAccount.accountId},outsider)).status,200,'wrong caregiver cannot revoke')
+ await stop();await start();const guardianAfter=await login(guardianAccount.accountId),caregiverAfter=await login(caregiverAccount.accountId);assert.equal((await data(await post('caregiver/dependents',{},caregiverAfter),'restart list')).length,1)
+ assert.equal((await data(await post('caregiver/authority/revoke',{dependentId:dependent.id,caregiverActor:caregiverAccount.accountId},guardianAfter),'revoke authority')).state,'revoked')
+ assert.equal((await data(await post('caregiver/dependents',{},caregiverAfter),'revoked list')).length,0)
+})

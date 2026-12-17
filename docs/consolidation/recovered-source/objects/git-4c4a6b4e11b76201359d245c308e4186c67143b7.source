@@ -1,0 +1,491 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { AuthorizedRead } from '../../../healthcare/health-context/src/authorized-read.ts'
+
+// This fixture contains invented identities and data only. The fake
+// transaction snapshots its state at a synthetic decision point. It is not a
+// real identity provider, database, isolation mechanism, or production adapter.
+const NOW = Date.parse('2026-10-25T00:00:00.000Z')
+const FUTURE = '2026-10-26T00:00:00.000Z'
+const PAST = '2026-10-24T00:00:00.000Z'
+const PURPOSE = 'clinical_conversation'
+
+function syntheticItem(changes = {}) {
+  return {
+    id: 'synthetic-row-1', domain: 'condition', displayText: 'synthetic-health-canary',
+    verificationStatus: 'verified', source: 'provider_entered', sourceReference: 'synthetic-source-1',
+    recordedAt: PAST, effectiveAt: null, ...changes,
+  }
+}
+
+function fixture(kind = 'provider', options = {}) {
+  const actorId = kind === 'patient' ? 'synthetic-patient-1' : 'synthetic-provider-1'
+  const tenantId = 'synthetic-tenant-1'
+  const subjectId = 'synthetic-patient-1'
+  const request = { tenantId, subjectId, purpose: PURPOSE }
+  const state = {
+    principal: { tenantId, actorId, actorType: kind, authenticatedUntil: FUTURE },
+    actorMembership: { tenantId, actorId, actorType: kind, status: 'active' },
+    subjectMembership: { tenantId, subjectId, status: 'active' },
+    consent: { tenantId, subjectId, actorId, actorType: kind, purpose: PURPOSE, status: 'active', expiresAt: FUTURE },
+    grant: { tenantId, subjectId, actorId, actorType: 'provider', purpose: PURPOSE, relationship: 'treating_provider', status: 'active', expiresAt: FUTURE },
+    rows: [{ tenantId, subjectId, item: syntheticItem() }],
+  }
+  const calls = { auth: 0, transaction: 0, actor: 0, subject: 0, consent: 0, grant: 0, audit: 0, items: 0 }
+  const settings = { failure: null, beforeDecision: null, beforeFinal: null, auditHook: null, overrides: Object.create(null), nonconformingRows: null, bypassTransaction: false, badClock: false, clockValues: [], auditResponse: true }
+  const auditEvents = []
+  const validTransport = Symbol('synthetic-authenticated-transport')
+  function failure(stage) { if (settings.failure === stage) throw new Error('SYNTHETIC_INTERNAL_ERROR_DO_NOT_EXPOSE') }
+  const authenticator = { async authenticate(transport) { calls.auth++; failure('auth'); return transport === validTransport ? state.principal : null } }
+  const clock = { now() { failure('clock'); return settings.badClock ? NaN : settings.clockValues.length ? settings.clockValues.shift() : NOW } }
+  const audit = { async record(event) { calls.audit++; auditEvents.push(event); failure('audit'); if (settings.auditHook) settings.auditHook(state); return settings.auditResponse } }
+  const repository = {
+    async withAuthorizationTransaction(work) {
+      calls.transaction++
+      failure('transaction')
+      if (settings.bypassTransaction) return { ok: true, items: state.rows }
+      if (settings.beforeDecision) settings.beforeDecision(state)
+      // The fake captures preliminary facts, then refreshes at the final
+      // decision point so a committed revocation during audit is observed.
+      // A real adapter must establish the documented ordering guarantee.
+      const snapshot = () => structuredClone({ actorMembership: state.actorMembership, subjectMembership: state.subjectMembership, consent: state.consent, grant: state.grant, rows: state.rows })
+      let snap = snapshot()
+      const record = key => Object.hasOwn(settings.overrides, key) ? settings.overrides[key] : structuredClone(snap[key])
+      return work({
+        async getActorMembership() { calls.actor++; failure('actor'); if (calls.actor === 2) { if (settings.beforeFinal) settings.beforeFinal(state); snap = snapshot() } return record('actorMembership') },
+        async getSubjectMembership() { calls.subject++; failure('subject'); return record('subjectMembership') },
+        async getConsent() { calls.consent++; failure('consent'); return record('consent') },
+        async getProviderGrant() { calls.grant++; failure('grant'); return record('grant') },
+        async readItems(tenant, subject, domains) {
+          calls.items++
+          failure('items')
+          if (settings.nonconformingRows !== null) return settings.nonconformingRows
+          return snap.rows.filter(row => row.tenantId === tenant && row.subjectId === subject && domains.includes(row.item?.domain))
+        },
+      })
+    },
+  }
+  const boundary = new AuthorizedRead(authenticator, repository, clock, options.missingAudit ? undefined : audit)
+  return { state, settings, calls, request, validTransport, auditEvents,
+    read: (input = request, transport = validTransport) => boundary.getContext(transport, input),
+    readMissingRequest: () => boundary.getContext(validTransport, undefined) }
+}
+
+async function expectPreReadDenial(f, code = 'DENIED', input = f.request, transport = f.validTransport) {
+  const result = await f.read(input, transport)
+  assert.deepEqual(result, { ok: false, code })
+  assert.equal(f.calls.items, 0, 'denial must happen before healthcare data retrieval')
+}
+
+test('authorized provider receives only a synthetic item in the allowed scope', async () => {
+  const f = fixture()
+  f.state.rows.push({ tenantId: 'synthetic-other-tenant', subjectId: f.request.subjectId, item: syntheticItem({ id: 'synthetic-wrong-tenant', displayText: 'synthetic-other' }) })
+  f.state.rows.push({ tenantId: f.request.tenantId, subjectId: f.request.subjectId, item: syntheticItem({ id: 'synthetic-unscoped', domain: 'procedure', displayText: 'synthetic-procedure' }) })
+  const result = await f.read()
+  assert.deepEqual(result, { ok: true, items: [syntheticItem()] })
+  assert.equal(f.calls.items, 1)
+  assert.equal(Object.isFrozen(result.items), true)
+  assert.equal(Object.isFrozen(result.items[0]), true)
+})
+
+test('authorized patient self-access requires same authenticated identity, active membership and consent', async () => {
+  const f = fixture('patient')
+  const result = await f.read()
+  assert.equal(result.ok, true)
+  assert.equal(f.calls.items, 1)
+  assert.equal(f.calls.grant, 0, 'patient self does not use the provider-only grant')
+})
+
+test('missing trusted authentication denies before data retrieval', async () => {
+  const f = fixture()
+  await expectPreReadDenial(f, 'UNAUTHENTICATED', f.request, Symbol('untrusted'))
+})
+
+for (const [label, value] of [
+  ['missing', null], ['false', false], ['zero', 0], ['string', 'synthetic-fake'],
+  ['missing actor', { tenantId: 'synthetic-tenant-1', actorType: 'provider', authenticatedUntil: FUTURE }],
+  ['bad actor', { tenantId: 'synthetic-tenant-1', actorId: '', actorType: 'provider', authenticatedUntil: FUTURE }],
+  ['bad tenant', { tenantId: '', actorId: 'synthetic-provider-1', actorType: 'provider', authenticatedUntil: FUTURE }],
+  ['unsupported role', { tenantId: 'synthetic-tenant-1', actorId: 'synthetic-provider-1', actorType: 'admin', authenticatedUntil: FUTURE }],
+  ['expired', { tenantId: 'synthetic-tenant-1', actorId: 'synthetic-provider-1', actorType: 'provider', authenticatedUntil: PAST }],
+  ['missing expiration', { tenantId: 'synthetic-tenant-1', actorId: 'synthetic-provider-1', actorType: 'provider' }],
+]) {
+  test(`invalid trusted-principal result ${label} denies`, async () => {
+    const f = fixture()
+    f.state.principal = value
+    await expectPreReadDenial(f, 'UNAUTHENTICATED')
+  })
+}
+
+for (const [label, extra] of [
+  ['revoked status', { status: 'revoked' }], ['disabled status', { status: 'disabled' }],
+  ['malformed status', { status: null }], ['revoked flag', { revoked: true }],
+  ['disabled flag', { disabled: true }], ['revoked time', { revokedAt: PAST }],
+  ['disabled time', { disabledAt: PAST }], ['present malformed revoked marker', { revoked: undefined }],
+]) {
+  test(`principal with ${label} denies before data retrieval`, async () => {
+    const f = fixture()
+    Object.assign(f.state.principal, extra)
+    await expectPreReadDenial(f, 'UNAUTHENTICATED')
+  })
+}
+
+for (const field of ['revokedAt', 'disabled', 'status']) {
+  test(`principal with accessor ${field} denies without evaluating getter`, async () => {
+    const f = fixture()
+    let evaluated = false
+    Object.defineProperty(f.state.principal, field, { get() { evaluated = true; return field === 'status' ? 'active' : null } })
+    await expectPreReadDenial(f, 'UNAUTHENTICATED')
+    assert.equal(evaluated, false)
+  })
+}
+
+for (const [label, mutate] of [
+  ['actor id', r => { r.actorId = 'synthetic-provider-other' }],
+  ['actor type', r => { r.actorType = 'patient' }],
+  ['forged principal', r => { r.principal = { actorId: 'synthetic-provider-other' } }],
+  ['same claimed actor', r => { r.actorId = 'synthetic-provider-1' }],
+]) {
+  test(`untrusted ${label} field cannot override server authentication`, async () => {
+    const f = fixture()
+    mutate(f.request)
+    await expectPreReadDenial(f)
+  })
+}
+
+test('authenticated principal from another tenant cannot select the requested tenant', async () => {
+  const f = fixture()
+  f.state.principal.tenantId = 'synthetic-other-tenant'
+  await expectPreReadDenial(f)
+})
+
+test('patient cannot impersonate another subject even with a valid session', async () => {
+  const f = fixture('patient')
+  f.request.subjectId = 'synthetic-patient-other'
+  await expectPreReadDenial(f)
+})
+
+for (const [label, record, value] of [
+  ['missing actor membership', 'actorMembership', null],
+  ['false actor membership', 'actorMembership', false],
+  ['zero actor membership', 'actorMembership', 0],
+  ['inactive actor membership', 'actorMembership', { tenantId: 'synthetic-tenant-1', actorId: 'synthetic-provider-1', actorType: 'provider', status: 'inactive' }],
+  ['contradictorily revoked actor membership', 'actorMembership', { tenantId: 'synthetic-tenant-1', actorId: 'synthetic-provider-1', actorType: 'provider', status: 'active', revokedAt: PAST }],
+  ['wrong tenant actor membership', 'actorMembership', { tenantId: 'synthetic-other-tenant', actorId: 'synthetic-provider-1', actorType: 'provider', status: 'active' }],
+  ['wrong actor membership', 'actorMembership', { tenantId: 'synthetic-tenant-1', actorId: 'synthetic-provider-other', actorType: 'provider', status: 'active' }],
+  ['wrong actor type membership', 'actorMembership', { tenantId: 'synthetic-tenant-1', actorId: 'synthetic-provider-1', actorType: 'patient', status: 'active' }],
+  ['missing subject membership', 'subjectMembership', null],
+  ['zero subject membership', 'subjectMembership', 0],
+  ['inactive subject membership', 'subjectMembership', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-1', status: 'revoked' }],
+  ['contradictorily revoked subject membership', 'subjectMembership', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-1', status: 'active', revoked: true }],
+  ['cross-tenant subject membership', 'subjectMembership', { tenantId: 'synthetic-other-tenant', subjectId: 'synthetic-patient-1', status: 'active' }],
+  ['wrong subject membership', 'subjectMembership', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-other', status: 'active' }],
+]) {
+  test(`${label} denies before data retrieval`, async () => {
+    const f = fixture()
+    f.state[record] = value
+    await expectPreReadDenial(f)
+  })
+}
+
+for (const record of ['actorMembership', 'subjectMembership']) {
+  for (const expiry of [PAST, null, undefined, 'not-a-time', '2026-10-25T00:00:00.000Z']) {
+    test(`${record} with invalid or expired explicit expiry ${String(expiry)} denies`, async () => {
+      const f = fixture()
+      f.state[record].expiresAt = expiry
+      await expectPreReadDenial(f)
+    })
+  }
+  test(`${record} with valid future expiry permits the normal request`, async () => {
+    const f = fixture()
+    f.state[record].expiresAt = FUTURE
+    assert.equal((await f.read()).ok, true)
+    assert.equal(f.calls.items, 1)
+  })
+  test(`${record} with accessor expiry denies without evaluating getter`, async () => {
+    const f = fixture()
+    let evaluated = false
+    const malformed = { ...f.state[record] }
+    Object.defineProperty(malformed, 'expiresAt', { get() { evaluated = true; return FUTURE } })
+    f.settings.overrides[record] = malformed
+    await expectPreReadDenial(f)
+    assert.equal(evaluated, false)
+  })
+  test(`${record} expiring during checks denies before the final data read`, async () => {
+    const f = fixture()
+    const longExpiry = '2027-10-26T00:00:00.000Z'
+    f.state.principal.authenticatedUntil = longExpiry
+    f.state.consent.expiresAt = longExpiry
+    f.state.grant.expiresAt = longExpiry
+    f.state[record].expiresAt = FUTURE
+    f.settings.clockValues = [NOW, NOW, Date.parse(FUTURE)]
+    await expectPreReadDenial(f)
+  })
+}
+
+for (const [label, edit] of [
+  ['missing', () => null], ['false', () => false], ['zero', () => 0],
+  ['revoked', x => ({ ...x, status: 'revoked' })],
+  ['withdrawn', x => ({ ...x, status: 'withdrawn' })],
+  ['contradictory revocation marker', x => ({ ...x, revokedAt: PAST })],
+  ['contradictory withdrawal marker', x => ({ ...x, withdrawn: true })],
+  ['expired', x => ({ ...x, expiresAt: PAST })],
+  ['exact expiry', x => ({ ...x, expiresAt: '2026-10-25T00:00:00.000Z' })],
+  ['unbounded', x => ({ ...x, expiresAt: null })],
+  ['malformed expiry', x => ({ ...x, expiresAt: 'not-a-time' })],
+  ['impossible date', x => ({ ...x, expiresAt: '2026-02-30T00:00:00.000Z' })],
+  ['wrong tenant', x => ({ ...x, tenantId: 'synthetic-other-tenant' })],
+  ['wrong subject', x => ({ ...x, subjectId: 'synthetic-patient-other' })],
+  ['wrong actor', x => ({ ...x, actorId: 'synthetic-provider-other' })],
+  ['wrong role', x => ({ ...x, actorType: 'patient' })],
+  ['wrong purpose', x => ({ ...x, purpose: 'follow_up' })],
+]) {
+  test(`${label} required consent denies before data retrieval`, async () => {
+    const f = fixture()
+    f.state.consent = edit(f.state.consent)
+    await expectPreReadDenial(f)
+  })
+}
+
+test('patient self-access without active required consent is denied', async () => {
+  const f = fixture('patient')
+  f.state.consent = null
+  await expectPreReadDenial(f)
+})
+
+for (const record of ['actorMembership', 'subjectMembership', 'consent', 'grant']) {
+  test(`malformed accessor revocation marker on ${record} denies without evaluating getter`, async () => {
+    const f = fixture()
+    let evaluated = false
+    const malformed = { ...f.state[record] }
+    Object.defineProperty(malformed, 'revokedAt', { get() { evaluated = true; return null } })
+    f.settings.overrides[record] = malformed
+    await expectPreReadDenial(f)
+    assert.equal(evaluated, false)
+  })
+}
+
+for (const [label, edit] of [
+  ['missing', () => null], ['false', () => false], ['zero', () => 0],
+  ['revoked', x => ({ ...x, status: 'revoked' })],
+  ['contradictory revocation marker', x => ({ ...x, revokedAt: PAST })],
+  ['expired', x => ({ ...x, expiresAt: PAST })],
+  ['exact expiry', x => ({ ...x, expiresAt: '2026-10-25T00:00:00.000Z' })],
+  ['unbounded', x => ({ ...x, expiresAt: null })],
+  ['malformed expiry', x => ({ ...x, expiresAt: 'not-a-time' })],
+  ['wrong tenant', x => ({ ...x, tenantId: 'synthetic-other-tenant' })],
+  ['wrong subject', x => ({ ...x, subjectId: 'synthetic-patient-other' })],
+  ['wrong actor', x => ({ ...x, actorId: 'synthetic-provider-other' })],
+  ['wrong role', x => ({ ...x, actorType: 'patient' })],
+  ['wrong purpose', x => ({ ...x, purpose: 'follow_up' })],
+  ['wrong relationship', x => ({ ...x, relationship: 'untrusted_other' })],
+]) {
+  test(`${label} provider grant denies before data retrieval`, async () => {
+    const f = fixture()
+    f.state.grant = edit(f.state.grant)
+    await expectPreReadDenial(f)
+  })
+}
+
+for (const [label, input] of [
+  ['missing', null], ['array', []], ['false', false], ['number', 0], ['missing purpose', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-1' }],
+  ['missing tenant', { subjectId: 'synthetic-patient-1', purpose: PURPOSE }],
+  ['invalid tenant', { tenantId: '', subjectId: 'synthetic-patient-1', purpose: PURPOSE }],
+  ['invalid subject', { tenantId: 'synthetic-tenant-1', subjectId: '', purpose: PURPOSE }],
+  ['invalid purpose', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-1', purpose: 'synthetic-unknown' }],
+  ['prototype purpose', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-1', purpose: '__proto__' }],
+  ['unknown field', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-1', purpose: PURPOSE, extra: true }],
+]) {
+  test(`malformed ${label} request denies before data retrieval`, async () => {
+    const f = fixture()
+    await expectPreReadDenial(f, 'DENIED', input)
+  })
+}
+
+test('accessor-backed and inherited request claims cannot supply authorization facts', async () => {
+  const f = fixture()
+  const input = { tenantId: f.request.tenantId, subjectId: f.request.subjectId }
+  Object.defineProperty(input, 'purpose', { enumerable: true, get() { throw new Error('must not evaluate') } })
+  await expectPreReadDenial(f, 'DENIED', input)
+})
+
+test('undefined request denies before data retrieval', async () => {
+  const f = fixture()
+  assert.deepEqual(await f.readMissingRequest(), { ok: false, code: 'DENIED' })
+  assert.equal(f.calls.items, 0)
+})
+
+for (const stage of ['auth', 'clock', 'transaction', 'actor', 'subject', 'consent', 'grant', 'audit']) {
+  test(`${stage} dependency failure gives sanitized unavailable before healthcare data retrieval`, async () => {
+    const f = fixture()
+    f.settings.failure = stage
+    await expectPreReadDenial(f, 'UNAVAILABLE')
+  })
+}
+
+test('invalid trusted-clock result fails closed', async () => {
+  const f = fixture()
+  f.settings.badClock = true
+  await expectPreReadDenial(f, 'UNAVAILABLE')
+})
+
+for (const response of [false, null, 0, undefined, 'true']) {
+  test(`invalid mandatory audit acknowledgement ${String(response)} denies before data retrieval`, async () => {
+    const f = fixture()
+    f.settings.auditResponse = response
+    await expectPreReadDenial(f, 'UNAVAILABLE')
+  })
+}
+
+test('missing mandatory audit capability denies before data retrieval', async () => {
+  const f = fixture('provider', { missingAudit: true })
+  await expectPreReadDenial(f, 'UNAVAILABLE')
+})
+
+test('audit uses a frozen allowlisted event without identities, health data or raw errors', async () => {
+  const f = fixture()
+  assert.equal((await f.read()).ok, true)
+  assert.equal(f.calls.audit, 1)
+  assert.deepEqual(f.auditEvents, [{ event: 'health_context_authorized_read', phase: 'attempt' }])
+  assert.equal(Object.isFrozen(f.auditEvents[0]), true)
+  assert.doesNotMatch(JSON.stringify(f.auditEvents), /synthetic-(?:patient|provider|tenant|health)|SYNTHETIC_INTERNAL_ERROR/)
+})
+
+for (const [label, changed, expected] of [
+  ['session', null, 'UNAUTHENTICATED'],
+  ['consent', 'consent', 'DENIED'],
+  ['grant', 'grant', 'DENIED'],
+]) {
+  test(`${label} expiring during checks is denied before data retrieval`, async () => {
+    const f = fixture()
+    const longExpiry = '2027-10-26T00:00:00.000Z'
+    f.state.principal.authenticatedUntil = changed === null ? FUTURE : longExpiry
+    f.state.consent.expiresAt = changed === 'consent' ? FUTURE : longExpiry
+    f.state.grant.expiresAt = changed === 'grant' ? FUTURE : longExpiry
+    f.settings.clockValues = [NOW, NOW, Date.parse(FUTURE)]
+    await expectPreReadDenial(f, expected)
+  })
+}
+
+test('clock rollback between preliminary and final check fails closed', async () => {
+  const f = fixture()
+  f.settings.clockValues = [NOW, NOW, NOW - 1]
+  await expectPreReadDenial(f, 'UNAVAILABLE')
+})
+
+test('request descriptors are snapshotted once so a proxy cannot swap tenant claims', async () => {
+  const f = fixture()
+  let tenantReads = 0
+  const proxy = new Proxy(f.request, { getOwnPropertyDescriptor(target, key) {
+    const descriptor = Reflect.getOwnPropertyDescriptor(target, key)
+    if (key === 'tenantId') return { ...descriptor, value: tenantReads++ === 0 ? target.tenantId : 'synthetic-other-tenant' }
+    return descriptor
+  } })
+  assert.equal((await f.read(proxy)).ok, true)
+  assert.equal(tenantReads, 1)
+})
+
+test('trusted principal descriptors are snapshotted once before asynchronous lookups', async () => {
+  const f = fixture()
+  let tenantReads = 0
+  f.state.principal = new Proxy(f.state.principal, { getOwnPropertyDescriptor(target, key) {
+    const descriptor = Reflect.getOwnPropertyDescriptor(target, key)
+    if (key === 'tenantId') return { ...descriptor, value: tenantReads++ === 0 ? target.tenantId : 'synthetic-other-tenant' }
+    return descriptor
+  } })
+  assert.equal((await f.read()).ok, true)
+  assert.equal(tenantReads, 1)
+})
+
+test('data repository failure exposes neither error details nor synthetic healthcare data', async () => {
+  const f = fixture()
+  f.settings.failure = 'items'
+  assert.deepEqual(await f.read(), { ok: false, code: 'UNAVAILABLE' })
+  assert.equal(f.calls.items, 1)
+})
+
+for (const [label, row] of [
+  ['wrong tenant', { tenantId: 'synthetic-other-tenant', subjectId: 'synthetic-patient-1', item: syntheticItem({ id: 'synthetic-wrong-tenant', displayText: 'synthetic-secret' }) }],
+  ['wrong subject', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-other', item: syntheticItem({ id: 'synthetic-wrong-person', displayText: 'synthetic-secret' }) }],
+  ['outside selected domain', { tenantId: 'synthetic-tenant-1', subjectId: 'synthetic-patient-1', item: syntheticItem({ id: 'synthetic-unscoped', domain: 'procedure', displayText: 'synthetic-secret' }) }],
+]) {
+  test(`nonconforming data adapter ${label} result is not disclosed`, async () => {
+    const f = fixture()
+    f.settings.nonconformingRows = [row]
+    assert.deepEqual(await f.read(), { ok: false, code: 'UNAVAILABLE' })
+    assert.equal(f.calls.items, 1)
+  })
+}
+
+for (const [label, changes] of [
+  ['missing verification status', { verificationStatus: undefined }],
+  ['unrecognized verification status', { verificationStatus: 'trusted_without_verification' }],
+  ['missing source', { source: undefined }],
+  ['unrecognized source', { source: 'unknown_source' }],
+  ['missing source reference', { sourceReference: undefined }],
+  ['invalid source reference', { sourceReference: false }],
+  ['missing recorded time', { recordedAt: undefined }],
+  ['unparseable recorded time', { recordedAt: 'not-a-time' }],
+  ['impossible recorded date', { recordedAt: '2026-02-30T00:00:00.000Z' }],
+  ['non-ISO recorded time', { recordedAt: '1' }],
+  ['noncanonical offset recorded time', { recordedAt: '2026-10-24T00:00:00+00:00' }],
+  ['missing effective time', { effectiveAt: undefined }],
+  ['unparseable effective time', { effectiveAt: 'not-a-time' }],
+  ['impossible effective date', { effectiveAt: '2026-02-30T00:00:00.000Z' }],
+]) {
+  test(`invalid canonical ${label} is not disclosed`, async () => {
+    const f = fixture()
+    f.settings.nonconformingRows = [{ tenantId: f.request.tenantId, subjectId: f.request.subjectId, item: syntheticItem(changes) }]
+    assert.deepEqual(await f.read(), { ok: false, code: 'UNAVAILABLE' })
+    assert.equal(f.calls.items, 1)
+  })
+}
+
+test('verification, provenance and timestamp metadata survive an authorized read', async () => {
+  const f = fixture()
+  const item = syntheticItem({ verificationStatus: 'unverified', source: 'ai_suggested', sourceReference: null, effectiveAt: FUTURE })
+  f.state.rows = [{ tenantId: f.request.tenantId, subjectId: f.request.subjectId, item }]
+  const result = await f.read()
+  assert.deepEqual(result, { ok: true, items: [item] })
+  assert.equal(Object.isFrozen(result.items[0]), true)
+  assert.throws(() => { result.items[0].verificationStatus = 'verified' }, TypeError)
+})
+
+test('an accessor-backed safety field is not evaluated or disclosed', async () => {
+  const f = fixture()
+  let evaluated = false
+  const item = syntheticItem()
+  Object.defineProperty(item, 'verificationStatus', { get() { evaluated = true; return 'verified' } })
+  f.settings.nonconformingRows = [{ tenantId: f.request.tenantId, subjectId: f.request.subjectId, item }]
+  assert.deepEqual(await f.read(), { ok: false, code: 'UNAVAILABLE' })
+  assert.equal(evaluated, false)
+})
+
+test('malformed data repository result is not disclosed', async () => {
+  const f = fixture()
+  f.settings.nonconformingRows = false
+  assert.deepEqual(await f.read(), { ok: false, code: 'UNAVAILABLE' })
+})
+
+test('transaction adapter cannot fabricate success without executing boundary checks', async () => {
+  const f = fixture()
+  f.settings.bypassTransaction = true
+  assert.deepEqual(await f.read(), { ok: false, code: 'UNAVAILABLE' })
+  assert.equal(f.calls.items, 0)
+})
+
+for (const record of ['consent', 'grant', 'actorMembership', 'subjectMembership']) {
+  test(`${record} revoked before synthetic transaction decision denies before data retrieval`, async () => {
+    const f = fixture()
+    f.settings.beforeDecision = state => { state[record].status = 'revoked' }
+    await expectPreReadDenial(f)
+  })
+}
+
+for (const record of ['consent', 'grant', 'actorMembership', 'subjectMembership']) {
+  test(`${record} revoked after preliminary checks and before final decision is denied`, async () => {
+    const f = fixture()
+    f.settings.auditHook = state => { state[record].status = 'revoked' }
+    await expectPreReadDenial(f)
+  })
+}

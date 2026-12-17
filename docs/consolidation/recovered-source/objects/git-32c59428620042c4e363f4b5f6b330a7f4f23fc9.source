@@ -1,0 +1,49 @@
+import { DatabaseSync } from 'node:sqlite'
+import type { AuthenticatedEvent, DeliveryStatus, OutboundMessage } from './contracts.ts'
+
+/** Local synthetic store. An interrupted processing row requires reconciliation. */
+export class CommunicationStore {
+  private readonly db:DatabaseSync
+  constructor(path:string) {
+    this.db=new DatabaseSync(path)
+    this.db.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
+      CREATE TABLE IF NOT EXISTS gateway_inbox(tenant TEXT NOT NULL, connection TEXT NOT NULL, event_id TEXT NOT NULL, fingerprint TEXT NOT NULL, state TEXT NOT NULL, reply TEXT, outbound_id TEXT, PRIMARY KEY(tenant,connection,event_id)) STRICT;
+      CREATE TABLE IF NOT EXISTS gateway_conversations(tenant TEXT NOT NULL, connection TEXT NOT NULL, conversation TEXT NOT NULL, paused INTEGER NOT NULL DEFAULT 0, opted_out INTEGER NOT NULL DEFAULT 0, proposal_id TEXT, request_id TEXT, PRIMARY KEY(tenant,connection,conversation)) STRICT;
+      CREATE TABLE IF NOT EXISTS gateway_outbox(id TEXT PRIMARY KEY, tenant TEXT NOT NULL, connection TEXT NOT NULL, conversation TEXT NOT NULL, correlation TEXT NOT NULL, body TEXT NOT NULL, state TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0) STRICT;
+      CREATE TABLE IF NOT EXISTS gateway_trace_events(seq INTEGER PRIMARY KEY, tenant TEXT NOT NULL, connection TEXT NOT NULL, conversation TEXT NOT NULL, correlation TEXT NOT NULL, stage TEXT NOT NULL, detail TEXT NOT NULL) STRICT;`)
+  }
+  close(){this.db.close()}
+  claim(a:AuthenticatedEvent):'new'|'duplicate'|'conflict'|'uncertain' {
+    const {connection:c,event:e}=a, fingerprint=JSON.stringify([e.conversationId,e.interaction,e.text??null,e.correlationId??null,e.delivery??null,c.actorId,c.role])
+    const inserted=this.db.prepare('INSERT OR IGNORE INTO gateway_inbox(tenant,connection,event_id,fingerprint,state) VALUES(?,?,?,?,?)').run(c.tenantId,c.connectionId,e.eventId,fingerprint,'processing').changes
+    if(inserted===1)return 'new'
+    const row=this.db.prepare('SELECT fingerprint,state FROM gateway_inbox WHERE tenant=? AND connection=? AND event_id=?').get(c.tenantId,c.connectionId,e.eventId)
+    return row?.fingerprint!==fingerprint?'conflict':row.state==='processing'?'uncertain':'duplicate'
+  }
+  previous(a:AuthenticatedEvent){return this.db.prepare('SELECT state,reply,outbound_id FROM gateway_inbox WHERE tenant=? AND connection=? AND event_id=?').get(a.connection.tenantId,a.connection.connectionId,a.event.eventId)}
+  conversation(a:AuthenticatedEvent){const c=a.connection,e=a.event;this.db.prepare('INSERT OR IGNORE INTO gateway_conversations(tenant,connection,conversation) VALUES(?,?,?)').run(c.tenantId,c.connectionId,e.conversationId);return this.db.prepare('SELECT * FROM gateway_conversations WHERE tenant=? AND connection=? AND conversation=?').get(c.tenantId,c.connectionId,e.conversationId)!}
+  updateConversation(a:AuthenticatedEvent, field:'paused'|'opted_out'|'proposal_id'|'request_id', value:string|number|null){this.conversation(a); this.db.prepare(`UPDATE gateway_conversations SET ${field}=? WHERE tenant=? AND connection=? AND conversation=?`).run(value,a.connection.tenantId,a.connection.connectionId,a.event.conversationId)}
+  finish(a:AuthenticatedEvent, state:string, reply:string|null=null, outboundId:string|null=null){this.db.prepare('UPDATE gateway_inbox SET state=?,reply=?,outbound_id=? WHERE tenant=? AND connection=? AND event_id=?').run(state,reply,outboundId,a.connection.tenantId,a.connection.connectionId,a.event.eventId)}
+  queue(a:AuthenticatedEvent, m:OutboundMessage){
+    this.db.exec('BEGIN IMMEDIATE')
+    try {this.db.prepare('INSERT INTO gateway_outbox(id,tenant,connection,conversation,correlation,body,state) VALUES(?,?,?,?,?,?,?)').run(m.id,m.tenantId,m.connectionId,m.conversationId,m.correlationId,m.text,'pending');this.finish(a,'queued',m.text,m.id);this.db.exec('COMMIT')}
+    catch(e){this.db.exec('ROLLBACK');throw e}
+  }
+  queueFollowUp(m:OutboundMessage):boolean {
+    this.db.prepare('INSERT OR IGNORE INTO gateway_outbox(id,tenant,connection,conversation,correlation,body,state) VALUES(?,?,?,?,?,?,?)').run(m.id,m.tenantId,m.connectionId,m.conversationId,m.correlationId,m.text,'pending')
+    const r=this.outbound(m.id)
+    return !!r && r.tenant===m.tenantId && r.connection===m.connectionId && r.conversation===m.conversationId && r.correlation===m.correlationId && r.body===m.text
+  }
+  outbound(id:string){return this.db.prepare('SELECT * FROM gateway_outbox WHERE id=?').get(id)}
+  delivery(a:AuthenticatedEvent, id:string, status:DeliveryStatus):boolean {
+    const c=a.connection;const row=this.db.prepare('SELECT state FROM gateway_outbox WHERE id=? AND tenant=? AND connection=? AND conversation=?').get(id,c.tenantId,c.connectionId,a.event.conversationId)
+    if(!row || !['accepted','delivered','failed'].includes(String(row.state)))return false
+    if(row.state==='delivered' && status!=='delivered')return false
+    this.db.prepare('UPDATE gateway_outbox SET state=? WHERE id=? AND tenant=? AND connection=?').run(status,id,c.tenantId,c.connectionId);return true
+  }
+  claimSend(id:string):boolean{return this.db.prepare("UPDATE gateway_outbox SET state='sending',attempts=attempts+1 WHERE id=? AND state IN ('pending','retryable')").run(id).changes===1}
+  attempted(id:string,state:string){this.db.prepare('UPDATE gateway_outbox SET state=?,attempts=attempts+? WHERE id=?').run(state,state==='sending'?1:0,id)}
+  counts(){return {inbox:Number(this.db.prepare('SELECT count(*) AS n FROM gateway_inbox').get()?.n),outbox:Number(this.db.prepare('SELECT count(*) AS n FROM gateway_outbox').get()?.n)}}
+  trace(a:AuthenticatedEvent,stage:string,detail:string){if(!/^[a-z_]{1,80}$/.test(stage)||typeof detail!=='string'||detail.length>500)throw new Error('Invalid trace event');const c=a.connection,e=a.event;this.db.prepare('INSERT INTO gateway_trace_events(tenant,connection,conversation,correlation,stage,detail) VALUES(?,?,?,?,?,?)').run(c.tenantId,c.connectionId,e.conversationId,e.eventId,stage,detail)}
+  traceFor(tenant:string,connection:string,conversation:string){return this.db.prepare('SELECT correlation,stage,detail FROM gateway_trace_events WHERE tenant=? AND connection=? AND conversation=? ORDER BY seq').all(tenant,connection,conversation)}
+}

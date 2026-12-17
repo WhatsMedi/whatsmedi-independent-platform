@@ -1,0 +1,110 @@
+-- REVIEW DRAFT ONLY. Not applied to Supabase, M5 or production.
+-- Requires existing AI tenant tables. SECURITY INVOKER, service-role only.
+alter table public.whatsmedi_ai_config
+  add column request_max_output_tokens integer not null default 512 check(request_max_output_tokens between 1 and 2048),
+  add column request_max_cost_microusd bigint not null default 10000 check(request_max_cost_microusd between 1 and 1000000),
+  add column max_concurrent_requests integer not null default 1 check(max_concurrent_requests between 1 and 4),
+  add column budget_pricing_model text,
+  add column input_microusd_per_token numeric,
+  add column output_microusd_per_token numeric;
+-- Rates MUST be reviewed upper bounds including billed reasoning output for the exact model.
+-- NULL pricing or NULL/nonpositive monthly budgets denies inference. No pricing guessed here.
+create table public.whatsmedi_ai_reservations (
+  id uuid primary key default gen_random_uuid(),
+  account_id uuid not null references public.whatsmedi_ai_config(account_id),
+  correlation_id text not null check(correlation_id ~ '^[0-9a-f]{64}$'),
+  reserved_tokens bigint not null check(reserved_tokens > 0),
+  reserved_microusd bigint not null check(reserved_microusd > 0),
+  status text not null default 'reserved' check(status in ('reserved','completed','uncertain','not_sent')),
+  created_at timestamptz not null default now(),
+  unique(account_id, correlation_id)
+);
+alter table public.whatsmedi_ai_reservations enable row level security;
+revoke all on public.whatsmedi_ai_reservations from public, anon, authenticated;
+grant select, insert, update on public.whatsmedi_ai_reservations to service_role;
+grant select, update on public.whatsmedi_ai_config to service_role;
+grant select on public.whatsmedi_ai_usage to service_role;
+grant select, insert on public.whatsmedi_ai_audit to service_role;
+create index on public.whatsmedi_ai_reservations(account_id,created_at);
+
+create function public.reserve_whatsmedi_ai_request(p_account_id uuid,p_correlation_id text,p_model text,p_input_bytes integer)
+returns jsonb language plpgsql security invoker set search_path = '' as $$
+declare c public.whatsmedi_ai_config; r public.whatsmedi_ai_reservations;
+  tokens bigint; cost bigint; used_tokens numeric; used_cost numeric;
+begin
+  -- Serialize admission, including configuration changes, across every worker for this tenant.
+  select * into c from public.whatsmedi_ai_config where account_id=p_account_id for update;
+  if not found or not c.enabled or c.provider <> 'openai' or c.model <> p_model
+    or c.budget_pricing_model is distinct from p_model
+    or p_input_bytes is null or p_input_bytes not between 1 and 64000
+    or p_correlation_id is null or p_correlation_id !~ '^[0-9a-f]{64}$'
+    or c.monthly_token_limit is null or c.monthly_token_limit <= 0
+    or c.monthly_cost_limit is null or c.monthly_cost_limit <= 0
+    or c.input_microusd_per_token is null or c.input_microusd_per_token <= 0
+    or c.output_microusd_per_token is null or c.output_microusd_per_token <= 0
+  then raise exception 'ai_budget_denied'; end if;
+  -- UTF-8 byte count is a conservative upper bound for text tokens, plus framing/schema overhead.
+  tokens := p_input_bytes + 4096 + c.request_max_output_tokens;
+  cost := ceil((p_input_bytes+4096)*c.input_microusd_per_token + c.request_max_output_tokens*c.output_microusd_per_token);
+  if cost > c.request_max_cost_microusd then raise exception 'ai_request_budget_exceeded'; end if;
+  if exists(select 1 from public.whatsmedi_ai_reservations where account_id=p_account_id and correlation_id=p_correlation_id)
+    then raise exception 'ai_request_already_reserved'; end if;
+  if (select count(*) from public.whatsmedi_ai_reservations where account_id=p_account_id and status='reserved') >= c.max_concurrent_requests
+    then raise exception 'ai_concurrency_exceeded'; end if;
+  -- Charge upper bounds, including unknown/failed/aborted transport. Never recycle on ambiguous failure.
+  select coalesce(sum(reserved_tokens),0),coalesce(sum(reserved_microusd),0) into used_tokens,used_cost
+    from public.whatsmedi_ai_reservations where account_id=p_account_id and status <> 'not_sent'
+      and created_at >= date_trunc('month',now());
+  -- Include legacy usage not associated with a reservation. NULL cost blocks rather than treating it as free.
+  if exists(select 1 from public.whatsmedi_ai_usage u where u.account_id=p_account_id and u.created_at >= date_trunc('month',now())
+      and u.estimated_cost is null and not exists(select 1 from public.whatsmedi_ai_reservations x where x.account_id=u.account_id and x.correlation_id=u.correlation_id))
+    then raise exception 'ai_legacy_cost_unknown'; end if;
+  select used_tokens+coalesce(sum(total_tokens),0),used_cost+ceil(coalesce(sum(estimated_cost),0)*1000000) into used_tokens,used_cost
+    from public.whatsmedi_ai_usage u where u.account_id=p_account_id and u.created_at >= date_trunc('month',now())
+      and not exists(select 1 from public.whatsmedi_ai_reservations x where x.account_id=u.account_id and x.correlation_id=u.correlation_id);
+  if used_tokens+tokens > c.monthly_token_limit or used_cost+cost > floor(c.monthly_cost_limit*1000000)
+    then raise exception 'ai_monthly_budget_exceeded'; end if;
+  insert into public.whatsmedi_ai_reservations(account_id,correlation_id,reserved_tokens,reserved_microusd)
+    values(p_account_id,p_correlation_id,tokens,cost) returning * into r;
+  return jsonb_build_object('id',r.id,'maxOutputTokens',c.request_max_output_tokens);
+end $$;
+
+create function public.finish_whatsmedi_ai_request(p_account_id uuid,p_id uuid,p_status text)
+returns boolean language plpgsql security invoker set search_path = '' as $$
+begin
+  if p_status is null or p_status not in ('completed','uncertain','not_sent') then raise exception 'invalid_status'; end if;
+  update public.whatsmedi_ai_reservations set status=p_status where account_id=p_account_id and id=p_id and status='reserved';
+  if found then return true; end if;
+  return exists(select 1 from public.whatsmedi_ai_reservations where account_id=p_account_id and id=p_id and status=p_status);
+end $$;
+
+-- Scope uniqueness to new events only. Existing audit rows are never deleted/deduplicated.
+create unique index whatsmedi_health_p0_event on public.whatsmedi_ai_audit(account_id,correlation_id,action)
+  where action like 'healthcare.p0.%';
+create function public.record_whatsmedi_health_outcome(p_account_id uuid,p_correlation_id text,p_stage text,p_metadata jsonb)
+returns boolean language plpgsql security invoker set search_path = '' as $$
+declare affected integer;
+begin
+  if p_stage is null or p_stage not in ('runtime','outbound.claim','outbound.accepted','outbound.uncertain','cancelled','blocked')
+    or p_correlation_id is null or p_correlation_id !~ '^[0-9a-f]{64}$'
+    or p_metadata is null or jsonb_typeof(p_metadata) <> 'object'
+    or exists(select 1 from jsonb_object_keys(p_metadata) k where k not in ('status','actionCount','hasTransportReference'))
+    or (p_metadata ? 'status' and (jsonb_typeof(p_metadata->'status') <> 'string' or p_metadata->>'status' not in ('completed','needs_input','action_required','handed_off','blocked','failed')))
+    or (p_metadata ? 'actionCount' and (jsonb_typeof(p_metadata->'actionCount') <> 'number' or (p_metadata->>'actionCount')::numeric not between 0 and 100))
+    or (p_metadata ? 'hasTransportReference' and jsonb_typeof(p_metadata->'hasTransportReference') <> 'boolean')
+  then raise exception 'invalid_outcome'; end if;
+  insert into public.whatsmedi_ai_audit(account_id,correlation_id,action,metadata)
+    values(p_account_id,p_correlation_id,'healthcare.p0.'||p_stage,p_metadata)
+    on conflict(account_id,correlation_id,action) where action like 'healthcare.p0.%' do nothing;
+  get diagnostics affected=row_count;
+  return affected=1;
+end $$;
+
+revoke all on function public.reserve_whatsmedi_ai_request(uuid,text,text,integer) from public,anon,authenticated;
+revoke all on function public.finish_whatsmedi_ai_request(uuid,uuid,text) from public,anon,authenticated;
+revoke all on function public.record_whatsmedi_health_outcome(uuid,text,text,jsonb) from public,anon,authenticated;
+grant execute on function public.reserve_whatsmedi_ai_request(uuid,text,text,integer) to service_role;
+grant execute on function public.finish_whatsmedi_ai_request(uuid,uuid,text) to service_role;
+grant execute on function public.record_whatsmedi_health_outcome(uuid,text,text,jsonb) to service_role;
+-- No authenticated policies: server derives tenant from signed routing, never browser input.
+-- Crashed reserved requests stay held (including concurrency slot) until explicit reviewed reconciliation.

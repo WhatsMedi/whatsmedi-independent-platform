@@ -1,0 +1,84 @@
+# SRS v5.0 traceability register
+
+Source: WhatsMedi Master SRS v5.0, pages 2–4 and 13–15. This is an initial evidence-based inventory, not production acceptance. PARTIAL includes synthetic-only implementation; UNVERIFIED means access, rights or functioning have not been established. MISSING means not established in the inspected independent platform. Status is deliberately conservative. Each referenced report describes its own test environment and limits. The checker validates the register's shape, not the evidence or legal conclusions.
+
+| ID | Deliverable | Status | Implementation | Dependencies / remaining acceptance | Evidence / tests |
+| --- | --- | --- | --- | --- | --- |
+| WM-001 | Web AI Chat Application | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-002 | iOS Application | MISSING | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-003 | Android Application | MISSING | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-004 | User Login/Signup | PARTIAL | Local synthetic password sessions, tenant grants and offline provisioning | Production identity, secure deployment and signup remain unverified | TEST_EVIDENCE.md; testing/integration/workspace-auth.test.mjs; testing/integration/partner-auth-migration.test.mjs |
+| WM-005 | Chat History | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-006 | WhatsApp AI Integration | PARTIAL | Mock gateway; real vendor contract | Vendor rights, account/API proof | documentation/BATCH_006_VERIFICATION.md |
+| WM-007 | Wapilot API Integration | UNVERIFIED | Mock gateway; real vendor contract | Vendor rights, account/API proof | documentation/BATCH_006_VERIFICATION.md |
+| WM-008 | RAG Pipeline | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-009 | Qdrant Vector Database Integration | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-010 | Healthcare Knowledge Base | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-011 | OpenAI Integration | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-012 | Google Gemini Integration | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-013 | Admin Dashboard | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-014 | User Management | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-015 | Conversation Monitoring | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-016 | AI Evaluation Metrics | MISSING | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-017 | Failed/Unanswered Query Monitoring | MISSING | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-018 | Automated Follow-Up Workflows | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-019 | Temporal Workflow Integration | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-020 | User Data Collection | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-021 | Analytics Dashboard | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-022 | MCP Integration Framework | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-023 | Initial 1–3 MCP integrations/options | UNVERIFIED | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-024 | Basic deployment/configuration support | UNVERIFIED | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-025 | Complete White-Label WaPilot CRM | UNVERIFIED | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-026 | Self-Hosted WaPilot Deployment | UNVERIFIED | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-027 | WaPilot Source Code & Commercial Licence | UNVERIFIED | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-028 | Multi-Tenant Healthcare CRM | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-029 | Provider WhatsApp Inbox & CRM | PARTIAL | Mock gateway; real vendor contract | Vendor rights, account/API proof | documentation/BATCH_006_VERIFICATION.md |
+| WM-030 | WhatsMedi–WaPilot–WACRM Integration | UNVERIFIED | Mock gateway; real vendor contract | Vendor rights, account/API proof | documentation/BATCH_006_VERIFICATION.md |
+| WM-031 | Universal WhatsMedi Assistant | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-032 | Natural-Language Task Execution | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-033 | AI Agent Orchestration Engine | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-034 | MedCareGPT Specialised AI Agents | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-035 | WhatsApp-Based Provider Operations | UNVERIFIED | Mock gateway; real vendor contract | Vendor rights, account/API proof | documentation/BATCH_006_VERIFICATION.md |
+| WM-036 | Governed Agentic Action Engine | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-037 | Universal Provider Onboarding | PARTIAL | Synthetic provider and seeker workflow | Real verification, production safety | SEEKER_PROVIDER_COVERAGE.md |
+| WM-038 | Provider Identity & Licence Verification | PARTIAL | Synthetic provider and seeker workflow | Real verification, production safety | SEEKER_PROVIDER_COVERAGE.md |
+| WM-039 | Smart Provider Service Catalogue | PARTIAL | Synthetic provider and seeker workflow | Real verification, production safety | SEEKER_PROVIDER_COVERAGE.md |
+| WM-040 | Provider Digital WhatsApp Shop | PARTIAL | Synthetic provider and seeker workflow | Real verification, production safety | SEEKER_PROVIDER_COVERAGE.md |
+| WM-041 | Provider Enquiry & Transaction Management | PARTIAL | Synthetic provider and seeker workflow | Real verification, production safety | SEEKER_PROVIDER_COVERAGE.md |
+| WM-042 | Verified Healthcare Fulfilment Workflow | PARTIAL | Synthetic provider and seeker workflow | Real verification, production safety | SEEKER_PROVIDER_COVERAGE.md |
+| WM-043 | Health OS / Longitudinal Health Profile | PARTIAL | Synthetic Health OS / SQLite | Production identity, access and recovery | documentation/BATCH_004C_VERIFICATION.md |
+| WM-044 | Clinical Safety & Human Escalation System | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-045 | Consent, Privacy & Audit Management | PARTIAL | Synthetic Health OS / SQLite; scoped provider and care correlated audit | AI routing, follow-up, failures and complete journey correlation; production identity, access and recovery | TEST_EVIDENCE.md; documentation/BATCH_004C_VERIFICATION.md |
+| WM-046 | Agent Evaluation & Safety Testing | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-047 | Provider SaaS Subscription & Prepaid Wallet | PARTIAL | Illustrative local commercial ledger | Actual pricing, finance and reconciliation | CONTINUATION_STATUS.md |
+| WM-048 | Provider & Super-Admin Command Centres | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-049 | Complete Technical & IP Handover | UNVERIFIED | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-050 | End-to-End Production UAT, Deployment & Warranty | UNVERIFIED | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-051 | WhatsApp gateway verification and policy engine | PARTIAL | Mock gateway; real vendor contract | Vendor rights, account/API proof | documentation/BATCH_006_VERIFICATION.md |
+| WM-052 | Production architecture and database contracts | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-053 | Unified identity, roles and account linking | PARTIAL | Synthetic Health OS / SQLite | Production identity, access and recovery | documentation/BATCH_004C_VERIFICATION.md |
+| WM-054 | Agent permission and human approval engine | PARTIAL | Synthetic Health OS / SQLite | Production identity, access and recovery | documentation/BATCH_004C_VERIFICATION.md |
+| WM-055 | Clinical safety validation | PARTIAL | Mock assistant / governed actions | Clinical review, real model evaluation | documentation/BATCH_005_VERIFICATION.md |
+| WM-056 | Privacy/security lifecycle operations | PARTIAL | Synthetic Health OS / SQLite | Production identity, access and recovery | documentation/BATCH_004C_VERIFICATION.md |
+| WM-057 | Real provider fulfilment integration tests | PARTIAL | Synthetic provider and seeker workflow | Real verification, production safety | SEEKER_PROVIDER_COVERAGE.md |
+| WM-058 | Reliability, backup and disaster recovery | PARTIAL | Synthetic Health OS / SQLite | Production identity, access and recovery | documentation/BATCH_004C_VERIFICATION.md |
+| WM-059 | Usage metering and unit economics | PARTIAL | Illustrative local commercial ledger | Actual pricing, finance and reconciliation | CONTINUATION_STATUS.md |
+| WM-060 | Automated deployment and release management | UNVERIFIED | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-061 | Solopreneur operations and exception centre | PARTIAL | Synthetic workspace or not established | See implementation plan and blockers | CONTINUATION_STATUS.md |
+| WM-062 | Provider activation, retention and revenue analytics | PARTIAL | Illustrative local commercial ledger | Actual pricing, finance and reconciliation | CONTINUATION_STATUS.md |
+| WM-063 | LLM token metering, attribution and optimisation | PARTIAL | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+| WM-064 | Prepaid token/credit wallet and billing controls | PARTIAL | Illustrative local commercial ledger | Actual pricing, finance and reconciliation | CONTINUATION_STATUS.md |
+| WM-065 | Sensitive-data tokenization and detokenization vault | MISSING | Not established in inspected platform | Approved integration and safety design | BLOCKERS.md |
+
+Detailed gaps, next tasks and safety gates: IMPLEMENTATION_PLAN.md, BLOCKERS.md and SECURITY_AND_CLINICAL_SAFETY.md. Existing assets audit is limited to accessible project evidence and does not certify all historic source trees.
+
+## Administrative journey increment — 26 October 2026
+
+Phase 0C-1: WM-004 and WM-053 remain PARTIAL: local HTTP login and reviewer approval are covered by API/process-restart tests, but eight legacy workspace regressions fail, partner provisioning and real browser acceptance are unfinished. No production identity claim. See `TEST_EVIDENCE.md`.
+
+Session continuation: WM-004 and WM-053 remain PARTIAL; persisted principal and grant lookup has component-level reopen evidence, but application integration and restart acceptance remain unverified. WM-013, WM-045, WM-048 and WM-057 have no new end-to-end verification. See `TEST_EVIDENCE.md`.
+
+Phase 0C component increment: WM-004 and WM-053 remain **PARTIAL**: a nonproduction session/grant component is tested but not wired to any workspace endpoint. WM-045 remains **PARTIAL**: provider registry events now include timestamps and provider workflow references, but end-to-end request correlation and rejected-action coverage remain incomplete. WM-013, WM-048 and WM-057 remain **BLOCKED** for the requested authenticated end-to-end journey. See `TEST_EVIDENCE.md` and `CONTINUATION_STATUS.md` for exact tests and limitations.
+
+The existing register status is unchanged. Increment-specific status: WM-004 and WM-053 **BLOCKED** for trusted admin/reviewer authentication; WM-013 and WM-048 **BLOCKED** for an authorised journey dashboard; WM-037 and WM-038 **PARTIAL** because the existing reviewer is synthetic and selectable; WM-045 **PARTIAL** because the inspected provider audit lacks timestamp and request correlation; WM-057 **BLOCKED** for the complete requested browser journey. No item is marked VERIFIED by this audit. Existing synthetic workflows remain as documented; see `BLOCKERS.md` and `TEST_EVIDENCE.md`.
+

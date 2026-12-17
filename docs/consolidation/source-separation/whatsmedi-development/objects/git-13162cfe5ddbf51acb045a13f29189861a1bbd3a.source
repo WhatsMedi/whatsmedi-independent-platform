@@ -1,0 +1,151 @@
+-- Synthetic acceptance tests against the actual Preview database.
+-- Every fixture, gate change, receipt, and audit event is rolled back.
+begin;
+set local lock_timeout='5s';
+set local statement_timeout='30s';
+lock table public.whatsmedi_provider_whatsapp_outbox in exclusive mode;
+select set_config('request.jwt.claim.role','service_role',true);
+do $$
+declare j jsonb; t uuid; old_t uuid; a uuid:=gen_random_uuid();
+  id1 uuid:=gen_random_uuid(); id2 uuid:=gen_random_uuid(); id3 uuid:=gen_random_uuid();
+  id4 uuid:=gen_random_uuid(); id5 uuid:=gen_random_uuid(); stamp timestamptz:=now();
+  n integer;
+begin
+  if exists(select 1 from public.whatsmedi_provider_whatsapp_outbox) then
+    raise exception 'Run synthetic outbox tests only against an empty isolated Preview queue'; end if;
+  -- Snapshot and dependency checks must fail closed on missing state.
+  update public.whatsmedi_release_gate_state set status='PASS' where environment='local';
+  j:=public.whatsmedi_release_gate_snapshot('local');
+  assert (j->>'launchReady')::boolean,'Complete fixture should pass';
+  update public.whatsmedi_release_gate_state set status='FAIL'
+    where environment='local' and gate_code='G2';
+  begin
+    perform public.whatsmedi_release_gate_record('local','G3','PASS','db_runtime',
+      'synthetic-test',null,'Failed predecessor test','{}');
+    raise exception 'Failed predecessor accepted';
+  exception when check_violation then null; end;
+  update public.whatsmedi_release_gate_state set status='PASS'
+    where environment='local' and gate_code='G2';
+  begin
+    perform public.whatsmedi_release_gate_record('local','G8','PASS','db_runtime',
+      'synthetic-test',null,'Synthetic pilot must fail','{"realUser":true,"realProvider":true,"verifiedCompletion":true}');
+    raise exception 'Synthetic G8 accepted';
+  exception when check_violation then null; end;
+  begin
+    perform public.whatsmedi_release_gate_record('local','G8','PASS','real_pilot',
+      'synthetic-test',null,'String booleans must fail','{"realUser":"true","realProvider":"true","verifiedCompletion":"true"}');
+    raise exception 'String G8 attestations accepted';
+  exception when check_violation then null; end;
+  begin
+    perform public.whatsmedi_release_gate_snapshot(null);
+    raise exception 'Null environment accepted';
+  exception when invalid_parameter_value then null; end;
+  perform public.whatsmedi_release_gate_record('local','G2','FAIL','db_runtime',
+    'synthetic-test',null,'Upstream regression test','{}');
+  select count(*) into n from public.whatsmedi_release_gate_state
+    where environment='local' and gate_code in ('G3','G4','G5','G6','G7','G8') and status='BLOCKED';
+  assert n=6,'Regression must invalidate all six dependent passes';
+
+  insert into public.whatsmedi_provider_whatsapp_outbox(
+    id,account_id,provider_id,recipient_user_id,event_type,payload,command_key,correlation_id)
+  values(id1,a,gen_random_uuid(),gen_random_uuid(),'SERVICE_PUBLISHED','{}','test:one','test:one');
+  j:=public.whatsmedi_provider_whatsapp_outbox_claim_v2('test-worker',1,30);
+  assert jsonb_array_length(j)=1,'Exactly one item claimed';
+  t:=(j->0->>'leaseToken')::uuid;
+  assert jsonb_array_length(public.whatsmedi_provider_whatsapp_outbox_claim_v2('other',1,30))=0,
+    'Second worker must not claim an owned item';
+  begin
+    perform public.whatsmedi_provider_whatsapp_outbox_dispatch_v2(id1,gen_random_uuid());
+    raise exception 'Foreign lease accepted';
+  exception when insufficient_privilege then null; end;
+  begin
+    perform public.whatsmedi_provider_whatsapp_outbox_result_v2(id1,t,'ACCEPTED','synthetic:one');
+    raise exception 'Acceptance before dispatch accepted';
+  exception when check_violation then null; end;
+  j:=public.whatsmedi_provider_whatsapp_outbox_dispatch_v2(id1,t);
+  assert (j->>'shouldSend')::boolean,'First dispatch is allowed';
+  j:=public.whatsmedi_provider_whatsapp_outbox_dispatch_v2(id1,t);
+  assert not (j->>'shouldSend')::boolean,'Dispatch replay must not send again';
+  begin
+    perform public.whatsmedi_provider_whatsapp_outbox_result_v2(id1,t,'ACCEPTED',null);
+    raise exception 'Null transport reference accepted';
+  exception when invalid_parameter_value then null; end;
+  j:=public.whatsmedi_provider_whatsapp_outbox_result_v2(id1,t,'ACCEPTED','synthetic:one');
+  assert j->>'transportState'='ACCEPTED','Accepted result persisted';
+  j:=public.whatsmedi_provider_whatsapp_outbox_result_v2(id1,t,'ACCEPTED','synthetic:one');
+  assert (j->>'replayed')::boolean,'Identical accepted result replays';
+  begin
+    perform public.whatsmedi_provider_whatsapp_outbox_result_v2(id1,t,'ACCEPTED','synthetic:different');
+    raise exception 'Conflicting reference replay accepted';
+  exception when check_violation then null; end;
+  j:=public.whatsmedi_provider_whatsapp_delivery_record(a,'receipt:read','synthetic:one','read',stamp);
+  assert j->>'transportState'='READ','Read receipt persisted';
+  j:=public.whatsmedi_provider_whatsapp_delivery_record(a,'receipt:sent','synthetic:one','sent',stamp);
+  assert j->>'transportState'='READ','Late sent receipt must not regress read';
+  j:=public.whatsmedi_provider_whatsapp_delivery_record(a,'receipt:read','synthetic:one','read',stamp);
+  assert (j->>'replayed')::boolean,'Duplicate receipt is idempotent';
+  begin
+    perform public.whatsmedi_provider_whatsapp_delivery_record(a,'receipt:read','synthetic:one','failed',stamp);
+    raise exception 'Conflicting receipt key accepted';
+  exception when check_violation then null; end;
+  begin
+    perform public.whatsmedi_provider_whatsapp_delivery_record(gen_random_uuid(),'foreign','synthetic:one','read',stamp);
+    raise exception 'Cross-account receipt accepted';
+  exception when no_data_found then null; end;
+
+  insert into public.whatsmedi_provider_whatsapp_outbox(
+    id,account_id,provider_id,recipient_user_id,event_type,payload,command_key,correlation_id)
+  values(id2,a,gen_random_uuid(),gen_random_uuid(),'SERVICE_PUBLISHED','{}','test:two','test:two');
+  j:=public.whatsmedi_provider_whatsapp_outbox_claim_v2('test-worker',1,30);
+  old_t:=(j->0->>'leaseToken')::uuid;
+  update public.whatsmedi_provider_whatsapp_outbox set lease_expires_at=now()-interval '1 second' where id=id2;
+  j:=public.whatsmedi_provider_whatsapp_outbox_claim_v2('recovery-worker',1,30);
+  t:=(j->0->>'leaseToken')::uuid;
+  assert t<>old_t and (j->0->>'attempt')::integer=2,'Expired unstarted claim safely rotates lease';
+  begin
+    perform public.whatsmedi_provider_whatsapp_outbox_dispatch_v2(id2,old_t);
+    raise exception 'Stale recovered lease accepted';
+  exception when insufficient_privilege then null; end;
+  perform public.whatsmedi_provider_whatsapp_outbox_dispatch_v2(id2,t);
+  update public.whatsmedi_provider_whatsapp_outbox set lease_expires_at=now()-interval '1 second' where id=id2;
+  j:=public.whatsmedi_provider_whatsapp_outbox_claim_v2('recovery-worker',1,30);
+  assert jsonb_array_length(j)=0,'Expired dispatch must not be blindly resent';
+  assert (select transport_state='UNKNOWN' from public.whatsmedi_provider_whatsapp_outbox where id=id2),
+    'Ambiguous dispatch quarantined';
+  perform public.whatsmedi_provider_whatsapp_outbox_result_v2(id2,t,'ACCEPTED','synthetic:late');
+  assert (select transport_state='ACCEPTED' from public.whatsmedi_provider_whatsapp_outbox where id=id2),
+    'Late definitive acceptance reconciles unknown outcome';
+
+  insert into public.whatsmedi_provider_whatsapp_outbox(
+    id,account_id,provider_id,recipient_user_id,event_type,payload,command_key,correlation_id)
+  values(id3,a,gen_random_uuid(),gen_random_uuid(),'SERVICE_PUBLISHED','{}','test:three','test:three');
+  j:=public.whatsmedi_provider_whatsapp_outbox_claim_v2('test-worker',1,30);
+  t:=(j->0->>'leaseToken')::uuid;
+  perform public.whatsmedi_provider_whatsapp_outbox_result_v2(id3,t,'RETRYABLE',null,'KNOWN_NOT_SENT',60);
+  assert jsonb_array_length(public.whatsmedi_provider_whatsapp_outbox_claim_v2('test-worker',1,30))=0,
+    'Retry backoff must be respected';
+  update public.whatsmedi_provider_whatsapp_outbox set next_attempt_at=now()-interval '1 second',attempt_count=4 where id=id3;
+  j:=public.whatsmedi_provider_whatsapp_outbox_claim_v2('test-worker',1,30);
+  t:=(j->0->>'leaseToken')::uuid;
+  perform public.whatsmedi_provider_whatsapp_outbox_result_v2(id3,t,'RETRYABLE',null,'KNOWN_NOT_SENT',60);
+  assert (select transport_state='DEAD_LETTER' from public.whatsmedi_provider_whatsapp_outbox where id=id3),
+    'Fifth failed attempt must stop automatic retries';
+  begin
+    perform public.whatsmedi_provider_whatsapp_outbox_claim(1);
+    raise exception 'Unleased legacy claim still active';
+  exception when feature_not_supported then null; end;
+  perform set_config('request.jwt.claim.role','anon',true);
+  begin
+    perform public.whatsmedi_provider_whatsapp_outbox_claim_v2('test-worker',1,30);
+    raise exception 'Anonymous body guard failed';
+  exception when insufficient_privilege then null; end;
+  perform set_config('request.jwt.claim.role','service_role',true);
+  assert not has_function_privilege('anon','public.whatsmedi_provider_whatsapp_outbox_claim_v2(text,integer,integer)','EXECUTE'),
+    'Anonymous grant must be absent';
+  assert not has_function_privilege('authenticated','public.whatsmedi_release_gate_record(text,text,text,text,text,text,text,jsonb,uuid)','EXECUTE'),
+    'Authenticated users must not record gate acceptance';
+  perform set_config('whatsmedi.test_result','PASS: gate completeness, dependencies, regression, real-pilot guards, lease fencing, dispatch replay, receipt isolation, crash recovery, retry backoff, dead-letter, grants',true);
+end $$;
+select current_setting('whatsmedi.test_result') as result;
+rollback;
+

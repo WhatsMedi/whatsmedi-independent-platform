@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const contract = JSON.parse(readFileSync(new URL('../contracts/early-access-intake-v1.json', import.meta.url), 'utf8'));
+assert.equal(contract.contractVersion, 'v1');
+assert.equal(contract.status, 'disabled_pending_founder_and_legal_approval');
+assert.deepEqual(Object.keys(contract.audiences), [
+  'individuals_and_families',
+  'healthcare_providers',
+  'organisations_and_institutions',
+  'ecosystem_and_technology_partners',
+]);
+for (const [key, audience] of Object.entries(contract.audiences)) {
+  assert.match(audience.publicRoute, /^\/early-access#/);
+  assert.equal(audience.crmClassification, 'unapproved', key);
+  assert.ok(Array.isArray(audience.required) && audience.required.length > 0, `${key} required`);
+  assert.ok(Array.isArray(audience.optional), `${key} optional`);
+  assert.ok(audience.required.includes('privacyAcknowledged'), `${key} privacy acknowledgement`);
+}
+for (const required of ['founderApproval', 'legalPrivacyApproval', 'canonicalCrmTenant', 'consentPersistence', 'duplicatePolicy']) {
+  assert.ok(contract.activationRequirements.includes(required), required);
+}
+for (const forbidden of ['medicalRecord', 'symptoms', 'diagnosis', 'prescription', 'payment']) {
+  assert.ok(contract.prohibitedFields.includes(forbidden), forbidden);
+}
+assert.equal(contract.wacrmCompatibility.status, 'not_connected');
+assert.equal(contract.syntheticPlatformCompatibility.status, 'not_connected');
+assert.equal(contract.retentionProposal.inactiveLeadReviewAfterMonths, 12);
+assert.equal(contract.retentionProposal.status, 'proposal_pending_legal_approval');
+console.log('early-access-contract: disabled four-audience compatibility contract passed.');

@@ -1,0 +1,71 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync,rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { HealthOsBridge } from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+import { SqliteCrmHandoffOutbox,CrmHandoffWorker,RetryableCrmFailure } from '../../build/platform-core/crm/src/versioned-handoff.js'
+import { GovernedProvenanceLedger } from '../../build/platform-core/audit/src/governed-provenance.js'
+import { ProvenanceProjectionWorker } from '../../build/platform-core/audit/src/provenance-projection-worker.js'
+import { syntheticAuthorization } from './synthetic-authorization.mjs'
+
+function fixture(t){
+ const dir=mkdtempSync(join(tmpdir(),'wm-crm-handoff-')),path=join(dir,'synthetic.sqlite'),state={now:'2026-10-25T12:00:00.000Z',consent:true,actor:true,consentExpiresAt:'2026-10-26T00:00:00.000Z'},auth=syntheticAuthorization('tenant-1','seeker-1','provider-1'),repo=new SqliteCareRequestRepository(path,auth),health=new HealthOsBridge(repo,()=>state.now),outbox=new SqliteCrmHandoffOutbox(path,()=>state.now)
+ const seeker={tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'}
+ const command=(overrides={})=>({version:'v1',id:'handoff-1',tenantId:'tenant-1',actorId:'seeker-1',consentRef:'consent-1',proposalId:'proposal-1',transactionId:'care-1',correlationId:'care:care-1',sourceEventFingerprint:'source-fingerprint-1',eventVersion:1,idempotencyKey:'crm:care-1:create',eventType:'create',occurredAt:state.now,payloadSchemaVersion:'v1',payload:{status:'requested',version:1},provenance:{source:'health_os',eventId:'care-1:1:care_request_created'},...overrides})
+ const authorizer={authorize:async c=>state.consent&&state.actor&&state.now<state.consentExpiresAt&&c.tenantId==='tenant-1'&&c.actorId==='seeker-1'&&c.consentRef==='consent-1'&&c.proposalId==='proposal-1'&&c.sourceEventFingerprint==='source-fingerprint-1'&&c.transactionId==='care-1'}
+ t.after(()=>{outbox.close();repo.close();rmSync(dir,{recursive:true,force:true})})
+ return {state,auth,repo,health,outbox,seeker,command,authorizer,path}
+}
+test('v1 handoff is tenant-authorised, replay-safe and never mutates canonical care',async t=>{
+ const f=fixture(t);assert.equal((await f.health.create(f.seeker,'seeker-1','care-1','care-key','diagnostic','provider-1')).ok,true)
+ const before=f.repo.snapshot(),queued=await f.outbox.enqueue(f.command(),f.authorizer);assert.equal(queued.state,'pending')
+ assert.equal((await f.outbox.enqueue(f.command(),f.authorizer)).command.id,'handoff-1')
+ await assert.rejects(()=>f.outbox.enqueue(f.command({payload:{status:'accepted',version:2}}),f.authorizer))
+ await assert.rejects(()=>f.outbox.enqueue(f.command({id:'handoff-x',tenantId:'other',idempotencyKey:'other'}),f.authorizer))
+ f.state.actor=false;await assert.rejects(()=>f.outbox.enqueue(f.command({id:'handoff-y',idempotencyKey:'unauthorised'}),f.authorizer));f.state.actor=true
+ f.state.consent=false;await assert.rejects(()=>f.outbox.enqueue(f.command({id:'handoff-z',idempotencyKey:'revoked'}),f.authorizer));f.state.consent=true
+ f.state.consentExpiresAt='2020-01-01T00:00:00.000Z';await assert.rejects(()=>f.outbox.enqueue(f.command({id:'handoff-expired',idempotencyKey:'expired'}),f.authorizer));f.state.consentExpiresAt='2026-10-26T00:00:00.000Z'
+ assert.deepEqual(f.repo.snapshot(),before)
+ assert.deepEqual(f.outbox.reconcile('handoff-1',{transactionId:'care-1',status:'requested',version:1}),{state:'matched'})
+ assert.deepEqual(f.outbox.reconcile('handoff-1',{transactionId:'care-1',status:'accepted',version:2}),{state:'stale'})
+})
+test('v1 adapter timeout retries after backoff, acknowledges in order, and recovers after restart',async t=>{
+ const f=fixture(t);await f.outbox.enqueue(f.command(),f.authorizer);let calls=0
+ const adapter={dispatch:async c=>{calls++;if(calls===1)throw new RetryableCrmFailure('timeout');return {handoffId:c.id,tenantId:c.tenantId,state:'accepted',ackId:'ack-1',occurredAt:f.state.now,adapter:'synthetic'}}}
+ assert.equal(f.outbox.acknowledge({handoffId:'handoff-1',tenantId:'tenant-1',state:'delivered',ackId:'early',occurredAt:f.state.now,adapter:'synthetic'}),false)
+ const worker=new CrmHandoffWorker(f.outbox,adapter);await worker.run();assert.equal(f.outbox.read('handoff-1').state,'retryable')
+ f.state.now='2026-10-25T12:00:01.000Z';const reopened=new SqliteCrmHandoffOutbox(f.path,()=>f.state.now),restarted=new CrmHandoffWorker(reopened,adapter);await restarted.run();assert.equal(reopened.read('handoff-1').state,'accepted')
+ assert.equal(reopened.acknowledge({handoffId:'handoff-1',tenantId:'tenant-1',state:'accepted',ackId:'ack-1',occurredAt:f.state.now,adapter:'synthetic'}),true)
+ assert.equal(reopened.acknowledge({handoffId:'handoff-1',tenantId:'tenant-1',state:'delivered',ackId:'ack-2',occurredAt:f.state.now,adapter:'synthetic'}),true)
+ assert.equal(reopened.acknowledge({handoffId:'handoff-1',tenantId:'other',state:'delivered',ackId:'forged',occurredAt:f.state.now,adapter:'synthetic'}),false)
+ reopened.close();assert.equal(calls,2)
+})
+test('v1 dead-letters bounded failures and exposes tenant-safe operational diagnostics',async t=>{
+ const f=fixture(t);await f.outbox.enqueue(f.command(),f.authorizer);const worker=new CrmHandoffWorker(f.outbox,{dispatch:async()=>{throw new RetryableCrmFailure('timeout')}})
+ for(let n=0;n<3;n++){await worker.run();f.state.now=new Date(Date.parse(f.state.now)+4000).toISOString()}
+ assert.equal(f.outbox.read('handoff-1').state,'dead_letter');assert.deepEqual(f.outbox.diagnostics('tenant-1'),{dead_letter:1});assert.deepEqual(f.outbox.diagnostics('other'),{})
+})
+test('persisted CRM handoff projects once through fenced governed provenance and survives restart',async t=>{
+ const f=fixture(t);await f.outbox.enqueue(f.command(),f.authorizer);const before=f.repo.snapshot(),ledger=new GovernedProvenanceLedger(f.path,()=>f.state.now),worker=new ProvenanceProjectionWorker(f.path,ledger,()=>f.state.now)
+ try{assert.throws(()=>worker.claimPendingProjection('other','handoff-1','wrong-worker',1000),/DENIED/);const claim=worker.claimPendingProjection('tenant-1','handoff-1','crm-worker',1000);await worker.projectClaimed('tenant-1','handoff-1','crm-worker',claim.fenceToken,{authorize:async event=>event.tenantId==='tenant-1'&&event.transactionId==='care-1'&&event.sourceEventId==='care-1:1:care_request_created'});assert.equal(worker.acknowledgeProjection('tenant-1','handoff-1','crm-worker',claim.fenceToken).state,'verified_projection');const event=ledger.readVerifiedEvent('tenant-1','handoff-1');assert.equal(event.action,'crm_handoff_staged');assert.equal(event.correlationId,'care:care-1');assert.equal(ledger.verify('tenant-1').ok,true);assert.deepEqual(f.repo.snapshot(),before)}finally{worker.close();ledger.close()}
+ const restartedLedger=new GovernedProvenanceLedger(f.path,()=>f.state.now),restartedWorker=new ProvenanceProjectionWorker(f.path,restartedLedger,()=>f.state.now);try{assert.equal((await restartedWorker.project('handoff-1',{authorize:async()=>true})).state,'verified_projection');assert.equal(restartedLedger.readVerifiedEvent('tenant-1','handoff-1').transactionId,'care-1')}finally{restartedWorker.close();restartedLedger.close()}
+})
+test('CRM acknowledgement rejects same-ID altered evidence on a valid tenant chain',async t=>{
+ const f=fixture(t);await f.outbox.enqueue(f.command(),f.authorizer);const before=f.repo.snapshot(),rowDb=new DatabaseSync(f.path),row=rowDb.prepare('SELECT * FROM crm_handoff_outbox WHERE id=?').get('handoff-1');rowDb.close();const ledger=new GovernedProvenanceLedger(f.path,()=>f.state.now),worker=new ProvenanceProjectionWorker(f.path,ledger,()=>f.state.now)
+ try{await ledger.append({id:'handoff-1',tenantId:'tenant-1',actorId:'seeker-1',actorRole:'system',consentRef:'consent-1',transactionId:'care-1',correlationId:'care:care-1',sourceEventId:JSON.parse(row.provenance_json).eventId,schemaVersion:'v1',action:'crm_handoff_staged',occurredAt:f.state.now,previousEventId:null,payloadDigest:'sha256:altered-crm-metadata',category:'crm_handoff_metadata'},{authorize:async()=>true});assert.equal(ledger.verify('tenant-1').ok,true);const claim=worker.claimPendingProjection('tenant-1','handoff-1','crm-altered-worker',1000);assert.throws(()=>worker.acknowledgeProjection('tenant-1','handoff-1','crm-altered-worker',claim.fenceToken),/EVIDENCE_MISMATCH/);const status=new DatabaseSync(f.path);assert.equal(status.prepare('SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?').get('handoff-1').state,'projecting');status.close();assert.equal(f.outbox.read('handoff-1').state,'pending');assert.deepEqual(f.repo.snapshot(),before)}finally{worker.close();ledger.close()}
+})
+test('CRM acknowledgement rejects a broken governed provenance chain',async t=>{
+ const f=fixture(t);await f.outbox.enqueue(f.command(),f.authorizer);const before=f.repo.snapshot(),ledger=new GovernedProvenanceLedger(f.path,()=>f.state.now),worker=new ProvenanceProjectionWorker(f.path,ledger,()=>f.state.now)
+ const claim=worker.claimPendingProjection('tenant-1','handoff-1','crm-chain-worker',1000);await worker.projectClaimed('tenant-1','handoff-1','crm-chain-worker',claim.fenceToken,{authorize:async()=>true});worker.close();ledger.close();const tamper=new DatabaseSync(f.path);tamper.exec('DROP TRIGGER governed_provenance_no_update');tamper.prepare("UPDATE governed_provenance_events SET payload_digest='tampered' WHERE event_id=?").run('handoff-1');tamper.close();const brokenLedger=new GovernedProvenanceLedger(f.path,()=>f.state.now),brokenWorker=new ProvenanceProjectionWorker(f.path,brokenLedger,()=>f.state.now)
+ try{assert.deepEqual(brokenLedger.verify('tenant-1'),{ok:false,reason:'BROKEN_CHAIN'});assert.throws(()=>brokenWorker.acknowledgeProjection('tenant-1','handoff-1','crm-chain-worker',claim.fenceToken),/INTEGRITY_FAILURE/);const status=new DatabaseSync(f.path);assert.equal(status.prepare('SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?').get('handoff-1').state,'projecting');status.close();assert.equal(f.outbox.read('handoff-1').state,'pending');assert.deepEqual(f.repo.snapshot(),before)}finally{brokenWorker.close();brokenLedger.close()}
+})
+test('stale CRM worker cannot acknowledge a reclaimed fenced handoff',async t=>{
+ const f=fixture(t);await f.outbox.enqueue(f.command(),f.authorizer);const before=f.repo.snapshot(),ledger=new GovernedProvenanceLedger(f.path,()=>f.state.now),a=new ProvenanceProjectionWorker(f.path,ledger,()=>f.state.now),b=new ProvenanceProjectionWorker(f.path,ledger,()=>f.state.now)
+ try{const first=a.claimPendingProjection('tenant-1','handoff-1','crm-worker-a',1000);f.state.now='2026-10-25T12:00:02.000Z';const second=b.claimPendingProjection('tenant-1','handoff-1','crm-worker-b',1000);assert.ok(second.fenceToken>first.fenceToken);await b.projectClaimed('tenant-1','handoff-1','crm-worker-b',second.fenceToken,{authorize:async()=>true});assert.throws(()=>a.acknowledgeProjection('tenant-1','handoff-1','crm-worker-a',first.fenceToken),/OWNERSHIP_LOST/);const claimed=new DatabaseSync(f.path);assert.equal(claimed.prepare('SELECT state,worker_id,fence_token FROM governed_provenance_projection_status WHERE outbox_id=?').get('handoff-1').worker_id,'crm-worker-b');claimed.close();assert.equal(b.acknowledgeProjection('tenant-1','handoff-1','crm-worker-b',second.fenceToken).state,'verified_projection');assert.equal(ledger.readVerifiedEvent('tenant-1','handoff-1').id,'handoff-1');assert.equal(ledger.verify('tenant-1').count,1);assert.equal(f.outbox.read('handoff-1').state,'pending');assert.deepEqual(f.repo.snapshot(),before)}finally{a.close();b.close();ledger.close()}
+})
+test('CRM conflicting replay preserves the original persisted handoff',async t=>{
+ const f=fixture(t),before=f.repo.snapshot();const original=await f.outbox.enqueue(f.command(),f.authorizer),exact=await f.outbox.enqueue(f.command(),f.authorizer);assert.equal(exact.command.id,original.command.id);await assert.rejects(()=>f.outbox.enqueue(f.command({sourceEventFingerprint:'changed-source-fingerprint'}),{authorize:async()=>true}),/IDEMPOTENCY_CONFLICT/);const emptyLedger=new GovernedProvenanceLedger(f.path,()=>f.state.now),emptyWorker=new ProvenanceProjectionWorker(f.path,emptyLedger,()=>f.state.now);emptyWorker.close();emptyLedger.close();const db=new DatabaseSync(f.path),rows=db.prepare('SELECT id,source_event_fingerprint,payload_json,event_version,state FROM crm_handoff_outbox WHERE tenant_id=? AND idempotency_key=?').all('tenant-1','crm:care-1:create'),events=db.prepare('SELECT count(*) AS n FROM governed_provenance_events WHERE tenant_id=?').get('tenant-1'),status=db.prepare('SELECT count(*) AS n FROM governed_provenance_projection_status WHERE tenant_id=?').get('tenant-1');db.close();assert.equal(rows.length,1);assert.equal(rows[0].id,'handoff-1');assert.equal(rows[0].source_event_fingerprint,'source-fingerprint-1');assert.equal(rows[0].event_version,1);assert.equal(rows[0].state,'pending');assert.equal(events.n,0);assert.equal(status.n,0);assert.deepEqual(f.repo.snapshot(),before)
+})

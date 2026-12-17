@@ -19,6 +19,7 @@
  * way to add the next template.
  */
 
+import { buildWhatsMediFormTemplates } from './whatsmedi-form-templates';
 import { buildWhatsMediProviderTemplate } from './whatsmedi-provider-template';
 import type {
   CollectInputNodeConfig,
@@ -291,6 +292,7 @@ const LEAD_CAPTURE: FlowTemplate = {
 // ============================================================
 
 const TEMPLATES: Record<string, FlowTemplate> = {
+  ...Object.fromEntries(buildWhatsMediFormTemplates().map(template => [template.slug, template])),
   whatsmedi_providerverse: buildWhatsMediProviderTemplate(),
   welcome_menu: WELCOME_MENU,
   faq_bot: FAQ_BOT,
@@ -304,4 +306,5 @@ export function getFlowTemplate(slug: string): FlowTemplate | null {
 export function listFlowTemplates(): FlowTemplate[] {
   return Object.values(TEMPLATES);
 }
+
 

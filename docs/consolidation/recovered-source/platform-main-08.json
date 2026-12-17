@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    98,
+    112
+  ],
+  "records": [
+    {
+      "path": "testing/integration/provider-registry.test.mjs",
+      "blob": "60151b5c55caf699e897340a520f6d56b065b8d3",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-60151b5c55caf699e897340a520f6d56b065b8d3.source",
+      "status": "RECOVERED",
+      "length": 5020
+    },
+    {
+      "path": "testing/integration/provider-staff-management.test.mjs",
+      "blob": "15109c3fe92e4f6786b60ddb74d83651f8433ec9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-15109c3fe92e4f6786b60ddb74d83651f8433ec9.source",
+      "status": "RECOVERED",
+      "length": 4702
+    },
+    {
+      "path": "testing/integration/quote-revision.test.mjs",
+      "blob": "b68e2bed571f78d81fd17577b98a845178b2871d",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-b68e2bed571f78d81fd17577b98a845178b2871d.source",
+      "status": "RECOVERED",
+      "length": 5073
+    },
+    {
+      "path": "testing/integration/quote-workspace.test.mjs",
+      "blob": "65da85c9559ae82608b6ad42cd04806a08b43a02",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-65da85c9559ae82608b6ad42cd04806a08b43a02.source",
+      "status": "RECOVERED",
+      "length": 5776
+    },
+    {
+      "path": "testing/integration/synthetic-authorization.mjs",
+      "blob": "b805a6e05c0f9999400c3b352bf1a7e3f6f5bd81",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-b805a6e05c0f9999400c3b352bf1a7e3f6f5bd81.source",
+      "status": "RECOVERED",
+      "length": 863
+    },
+    {
+      "path": "testing/integration/synthetic-partner.test.mjs",
+      "blob": "24580a9c365b0b793c946dd091b4eeee9c4b44c1",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-24580a9c365b0b793c946dd091b4eeee9c4b44c1.source",
+      "status": "RECOVERED",
+      "length": 1726
+    },
+    {
+      "path": "testing/integration/workspace-auth-fixture.mjs",
+      "blob": "6cb32a269a449c850f0f2766527e477b87dbbadd",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-6cb32a269a449c850f0f2766527e477b87dbbadd.source",
+      "status": "RECOVERED",
+      "length": 1581
+    },
+    {
+      "path": "testing/integration/workspace-auth.test.mjs",
+      "blob": "942f2c3a847edb08e79a3d40822cd150faaaa0e9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-942f2c3a847edb08e79a3d40822cd150faaaa0e9.source",
+      "status": "RECOVERED",
+      "length": 5019
+    },
+    {
+      "path": "testing/synthetic-e2e/communication-journey.mjs",
+      "blob": "fc6164fa507ced46149a9aee8606f8a1c114e9c9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-fc6164fa507ced46149a9aee8606f8a1c114e9c9.source",
+      "status": "RECOVERED",
+      "length": 1746
+    },
+    {
+      "path": "testing/synthetic-e2e/gateway-fixture.mjs",
+      "blob": "4f9f05050c1d9b44b61805b44dcbeab9f852509f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-4f9f05050c1d9b44b61805b44dcbeab9f852509f.source",
+      "status": "RECOVERED",
+      "length": 2495
+    },
+    {
+      "path": "testing/synthetic-e2e/health-os-journey.mjs",
+      "blob": "2612c0926a98965d9a6f9dff424826fbe3979fd2",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-2612c0926a98965d9a6f9dff424826fbe3979fd2.source",
+      "status": "RECOVERED",
+      "length": 2007
+    },
+    {
+      "path": "testing/synthetic-e2e/medcaregpt-journey.mjs",
+      "blob": "1a263965025cf04304166eb7e3c363d5a96fb69d",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1a263965025cf04304166eb7e3c363d5a96fb69d.source",
+      "status": "RECOVERED",
+      "length": 2357
+    },
+    {
+      "path": "testing/synthetic-e2e/provider-assistant-journey.mjs",
+      "blob": "f217a2b35f2aac79f49467c4e36dffeed4dd097c",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-f217a2b35f2aac79f49467c4e36dffeed4dd097c.source",
+      "status": "RECOVERED",
+      "length": 5137
+    },
+    {
+      "path": "testing/synthetic-e2e/provider-interactive-journey.mjs",
+      "blob": "7ba638c45c1fc66469e5c1cc3b53cef06b305470",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-7ba638c45c1fc66469e5c1cc3b53cef06b305470.source",
+      "status": "RECOVERED",
+      "length": 5700
+    }
+  ]
+}

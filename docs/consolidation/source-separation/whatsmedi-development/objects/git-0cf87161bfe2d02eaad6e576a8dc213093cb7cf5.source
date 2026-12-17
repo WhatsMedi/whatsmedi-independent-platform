@@ -1,0 +1,16 @@
+/** Ends waiting on abort even when an injected transport ignores AbortSignal.
+ * It cannot undo an external operation; the durable reservation/claim remains charged. */
+export function abortable<T>(
+  pending: Promise<T>,
+  signal: AbortSignal
+): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const abort = () =>
+      reject(new DOMException('Operation cancelled', 'AbortError'));
+    signal.addEventListener('abort', abort, { once: true });
+    if (signal.aborted) abort();
+    pending
+      .then(resolve, reject)
+      .finally(() => signal.removeEventListener('abort', abort));
+  });
+}

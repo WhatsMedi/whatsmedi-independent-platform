@@ -1,0 +1,144 @@
+{
+  "records": [
+    {
+      "path": "src/app/auth/callback/route.test.ts",
+      "blob": "cf9ec7503041bdee7fdc082dd02e3d135303c835",
+      "size": 2506,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-cf9ec7503041bdee7fdc082dd02e3d135303c835.source"
+    },
+    {
+      "path": "src/app/auth/callback/route.ts",
+      "blob": "f8da569a90dd8af1910dc7d33f7844582845af4b",
+      "size": 2397,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-f8da569a90dd8af1910dc7d33f7844582845af4b.source"
+    },
+    {
+      "path": "src/app/build-control/gate-overview.tsx",
+      "blob": "6aeb8613d413c20d1d87d50796bcca6d81ac1bbf",
+      "size": 7754,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-6aeb8613d413c20d1d87d50796bcca6d81ac1bbf.source"
+    },
+    {
+      "path": "src/middleware.ts",
+      "blob": "ef2a1d39a70dea052c504f907a80db5eabc8e069",
+      "size": 3985,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ef2a1d39a70dea052c504f907a80db5eabc8e069.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/governed-whatsapp-command-bridge.test.ts",
+      "blob": "bdd446e5a81fd1c79bdb4342e8734583727f1d08",
+      "size": 13504,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-bdd446e5a81fd1c79bdb4342e8734583727f1d08.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/governed-whatsapp-command-bridge.ts",
+      "blob": "9228d47bd19bf14966d27052ac4ed8c39838662e",
+      "size": 9093,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-9228d47bd19bf14966d27052ac4ed8c39838662e.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-agent.test.ts",
+      "blob": "b45dba858e1e7bb8822a27816ded365fd20e4ad6",
+      "size": 4353,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-b45dba858e1e7bb8822a27816ded365fd20e4ad6.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-executor.test.ts",
+      "blob": "ef86110c4e64deb6324e39e55b8c0a2764a72388",
+      "size": 4253,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ef86110c4e64deb6324e39e55b8c0a2764a72388.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/health-information-executor.ts",
+      "blob": "dcc06cc4da9e6f0b9d97ea65308ad90c4eb0d395",
+      "size": 1804,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-dcc06cc4da9e6f0b9d97ea65308ad90c4eb0d395.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/model.ts",
+      "blob": "32c98b1f0d77fa8b4f5a6d313958019b33dce612",
+      "size": 241,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-32c98b1f0d77fa8b4f5a6d313958019b33dce612.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/runtime.test.ts",
+      "blob": "4199211731b2051866517335f657ef8c8ef9d08e",
+      "size": 6202,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-4199211731b2051866517335f657ef8c8ef9d08e.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/wacrm-agent-model.ts",
+      "blob": "253a66c04919dbf8acf510bcbcad918c56bd41a6",
+      "size": 946,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-253a66c04919dbf8acf510bcbcad918c56bd41a6.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-health-adapter.test.ts",
+      "blob": "6314afc4c937cad4af64c800f6fa85e4c2d44e71",
+      "size": 2339,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-6314afc4c937cad4af64c800f6fa85e4c2d44e71.source"
+    },
+    {
+      "path": "src/whatsmedi/agent-runtime/whatsapp-health-adapter.ts",
+      "blob": "4ae297378c5f094950352a14df20fd76fc939850",
+      "size": 4277,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-4ae297378c5f094950352a14df20fd76fc939850.source"
+    }
+  ]
+}

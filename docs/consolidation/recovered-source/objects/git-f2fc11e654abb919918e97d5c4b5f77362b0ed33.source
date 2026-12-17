@@ -1,0 +1,32 @@
+import { SqliteCareRequestRepository } from '../../../data/repositories/src/sqlite-care-request-repository.ts'
+import { RepositoryFailure, type AuthorizedTransactionContext } from '../../../data/repositories/src/health-os-durable-contract.ts'
+
+export type InboxPrincipal=Readonly<{tenantId:string;actorId:string;authenticatedUntil:string;humanOperator?:boolean}>
+export interface InboxSessions { authenticate(token:unknown):InboxPrincipal|null }
+export type InboxCommand=Readonly<{requestId:string;requesterId:string;key:string;action:'accept'|'reject'|'clarify'|'appointment'|'evidence'|'complete'|'escalate';expectedVersion:number;value?:string|null}>
+const validId=(v:unknown):v is string=>typeof v==='string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/.test(v)
+const actions=['accept','reject','clarify','appointment','evidence','complete','escalate']
+/** Trusted sessions and repository authorization decide access; this class never accepts a principal from request data. */
+export class ProviderActionInbox {
+  constructor(private readonly repository:SqliteCareRequestRepository, private readonly sessions:InboxSessions, private readonly clock:()=>string){}
+  private context(token:unknown, requesterId:string, action:AuthorizedTransactionContext['action']):AuthorizedTransactionContext {
+    const p=this.sessions.authenticate(token),now=this.clock()
+    if(!p||!validId(p.tenantId)||!validId(p.actorId)||!validId(requesterId)&&requesterId!=='*'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(now)||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(p.authenticatedUntil)||p.authenticatedUntil<=now)throw new RepositoryFailure('DENIED')
+    return {tenantId:p.tenantId,actorId:p.actorId,actorRole:'provider',requesterId,action,decidedAt:now}
+  }
+  async list(token:unknown,provider:string){if(!validId(provider))throw new RepositoryFailure('DENIED');return this.repository.listAssigned(this.context(token,'*','provider_inbox_read'),provider)}
+  async read(token:unknown,provider:string,requester:string,requestId:string){if(![provider,requester,requestId].every(validId))throw new RepositoryFailure('DENIED');return this.repository.readProviderRequest(this.context(token,requester,'provider_inbox_read'),provider,requestId)}
+  async act(token:unknown,provider:string,cmd:InboxCommand){return this.dispatch(token,provider,cmd)}
+  async pharmacy(token:unknown,provider:string,cmd:Readonly<{requestId:string;requesterId:string;key:string;action:'confirm'|'ready'|'dispatch'|'deliver'|'handover'|'reject'|'fail';expectedVersion:number;evidence:string}>){return this.repository.pharmacyAction(this.context(token,cmd.requesterId,'provider_inbox_action'),provider,cmd.requestId,cmd.key,cmd.action,cmd.expectedVersion,cmd.evidence,null,null,this.clock)}
+  /** Only the assistant may supply an approval reference; the repository verifies it. */
+  async actApproved(token:unknown,provider:string,cmd:InboxCommand,approvalId:string){
+    if(!validId(approvalId))throw new RepositoryFailure('DENIED')
+    return this.dispatch(token,provider,cmd,approvalId)
+  }
+  private async dispatch(token:unknown,provider:string,cmd:InboxCommand,approvalId?:string){
+    if(!validId(provider)||!cmd||typeof cmd!=='object'||![cmd.requestId,cmd.requesterId,cmd.key].every(validId)||!actions.includes(cmd.action)||!Number.isSafeInteger(cmd.expectedVersion)||cmd.expectedVersion<1)throw new RepositoryFailure('DENIED')
+    const value=cmd.value??null,needsValue=cmd.action==='appointment'||cmd.action==='evidence'||cmd.action==='clarify'||cmd.action==='reject'||cmd.action==='escalate'
+    if(needsValue?(typeof value!=='string'||!value.trim()||value.length>500):value!==null)throw new RepositoryFailure('DENIED')
+    return this.repository.providerAction(this.context(token,cmd.requesterId,'provider_inbox_action'),provider,{...cmd,value,approvalId},this.clock)
+  }
+}

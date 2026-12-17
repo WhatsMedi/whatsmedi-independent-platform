@@ -1,0 +1,56 @@
+// Explicit local-only browser acceptance, invoked separately from the regression suite.
+import assert from 'node:assert/strict'
+import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+import { DatabaseSync } from 'node:sqlite'
+import { LocalSessions } from '../../platform-core/identity/local-session.mjs'
+const require=createRequire(import.meta.url)
+const {chromium}=require(process.env.WHATSMEDI_PLAYWRIGHT_PATH)
+const dir=mkdtempSync(join(tmpdir(),'wm-auth-browser-')),db=new DatabaseSync(join(dir,'synthetic.sqlite')),auth=new LocalSessions(db),password='synthetic-browser-password-2026'
+for(const role of ['owner','reviewer','partner'])auth.provision(`demo-a-${role}`,password,[{tenant:'demo-a',role}]);db.close()
+const port=35000+Math.floor(Math.random()*10000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url))
+const child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});let browser
+try {
+ const [output]=await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('Application did not start')})])
+ assert.equal(String(output).trim(),`Synthetic Provider Workspace: ${base}`)
+ const response=await fetch(base+'/');assert.equal(response.status,200);assert.match(await response.text(),/WhatsMedi \| Provider workspace/)
+ assert.equal((await fetch(base+'/api/context')).status,401)
+ console.log(`Verified local synthetic application: ${base}`)
+ browser=await chromium.launch({headless:true,executablePath:process.env.WHATSMEDI_CHROME_PATH})
+ const context=await browser.newContext(),page=await context.newPage()
+ await context.route('**/*',route=>{const url=new URL(route.request().url());return url.origin===base?route.continue():route.abort()})
+ await page.goto(base,{waitUntil:'domcontentloaded'});assert.equal(await page.title(),'WhatsMedi | Provider workspace')
+ assert.equal(await page.locator('#login-form').isVisible(),true)
+ const screenshots=process.env.WHATSMEDI_BROWSER_EVIDENCE;if(screenshots)mkdirSync(screenshots,{recursive:true})
+ if(screenshots)await page.screenshot({path:join(screenshots,'login.png')})
+ async function login(role){await page.locator('#login-form [name=username]').fill(`demo-a-${role}`);await page.locator('#login-form [name=password]').fill(password);await page.locator('#login-form button').click();await page.getByText('Signed in to synthetic workspace.').waitFor()}
+ async function logout(){await page.getByRole('button',{name:'Sign out'}).click();await page.locator('#login-form').waitFor()}
+ async function post(path,body){return page.evaluate(async ({path,body})=>{const c=await (await fetch('/api/context')).json();return (await fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json','x-workspace-csrf':c.csrf},body:JSON.stringify(body)})).status},{path,body})}
+ await login('owner');assert.match(await page.locator('#session-label').innerText(),/Workspace A.*Provider owner/)
+ await page.locator('#register-form button').click();await page.waitForFunction(async()=>{const r=await fetch('/api/context');return (await r.json()).provider!==null})
+ assert.notEqual(await post('review',{decision:'verified'}),200)
+ assert.notEqual(await post('session',{tenant:'demo-a',role:'reviewer'}),200)
+ assert.notEqual(await post('session',{tenant:'demo-b',role:'owner'}),200)
+ await logout();await login('reviewer')
+ await page.locator('#review-form button[value=verified]').click()
+ await page.waitForFunction(()=>document.querySelector('#notice')?.textContent?.toLowerCase().includes('verif'))
+ if(screenshots)await page.screenshot({path:join(screenshots,'reviewer-approved.png'),fullPage:true})
+ const reviewerCookie=(await context.cookies()).find(x=>x.name==='wm_session');assert.ok(reviewerCookie)
+ await logout();assert.equal((await fetch(base+'/api/context',{headers:{cookie:`wm_session=${reviewerCookie.value}`}})).status,401)
+ await login('owner');assert.equal(await page.evaluate(async()=> (await (await fetch('/api/context')).json()).provider.verification),'verified');await logout()
+ await login('partner');assert.match(await page.locator('#session-label').innerText(),/MediMitra partner/)
+ assert.notEqual(await post('review',{decision:'verified'}),200)
+ assert.notEqual(await post('session',{tenant:'demo-a',role:'admin'}),200)
+ assert.notEqual(await post('session',{tenant:'demo-b',role:'partner'}),200)
+ if(screenshots)await page.screenshot({path:join(screenshots,'partner.png')})
+ await logout();console.log('PASS: browser login, owner denial, separate reviewer approval, logout revocation and partner isolation')
+} finally {
+ if(browser)await browser.close()
+ if(child.exitCode===null&&child.signalCode===null){child.kill();await once(child,'exit')}
+ rmSync(dir,{recursive:true,force:true})
+}

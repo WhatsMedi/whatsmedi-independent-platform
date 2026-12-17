@@ -1,0 +1,47 @@
+# WhatsMedi HealthMap — WhatsApp-derived intelligence integration
+Status: FOUNDATION ONLY. Not connected to live messaging. No clinical claims.
+Branch: feature/healthmap-whatsapp-derived-events-20261027
+
+## Locked implementation principle
+Seekers and providers must not enter data into a separate HealthMap form.
+Only consent/purpose-authorised, verified source events from normal WhatsApp-linked
+CRM and Health OS workflows may contribute to derived HealthMap projections.
+
+## Implemented
+- src/lib/healthmap/projection.ts: pure, private in-memory event projection
+- src/lib/healthmap/projection.test.ts: negative/positive regression tests
+- Diabetes mention, self-report, clinician confirmation, HbA1c requests, verified service completion
+- Source event deduplication, distinct pseudonymous subject counting, same-tenant retraction
+- Public snapshot returns null for counts below 20; rejects unapproved raw geography.
+- No outbound messages or live transport changes.
+
+## Before deployment (BLOCKING)
+1. Map actual signed WaPilot/WACRM inbound contracts into validated structured events.
+   Trust server-side tenant resolution only; never accept claims of role or consent from payload text.
+2. Authenticate provider identities/roles and bind verified clinical confirmation to a qualified source.
+3. Implement consent records, purpose checks, retention, deletion and data subject corrections in Health OS.
+4. Persist an idempotent event inbox and projection transactionally in Postgres; replay-safe with tenant RLS.
+5. Register versioned official geographic codes and parent hierarchies. No address or lat/long in public tables.
+6. Add publication review, secondary suppression, geography/time coarsening, rate limiting
+   and overlapping-query / differencing protections. Threshold 20 alone is insufficient.
+7. Produce aggregates from closed windows or disclosure-reviewed snapshots; do not allow user-defined SQL filters.
+8. Add authenticated provider WhatsApp reporting, command policy and audit before action execution.
+9. Link the public dashboard to read-only snapshot APIs with freshness and outage status.
+10. Run npm test, typecheck, build, migration, cross-tenant, replay, security and full WhatsApp E2E.
+11. Do not label public metrics 'real-time' until measured ingestion latency and reconciliation pass.
+12. Manual approvals remain for high-risk clinical actions, provider verification, messaging activation.
+
+## Required E2E proof
+Signed seeker WhatsApp inbound → verified seeker identity/consent → diabetes self-report
+→ coarse location → service request → verified provider WhatsApp acceptance
+→ fulfilment/confirmation → governed Health OS event → persisted projection
+→ disclosure-reviewed public aggregate → dashboard updated with source timestamp.
+
+## Monitoring / upgrading
+Continuous development is not automatically enabled by merging code. Monitor:
+- webhook signature failures and source drift
+- dedupe rate, reconciliation differences, late events, correction lag
+- public publication suppression/privacy anomalies
+- event ingestion-to-map refresh delay and stale sources
+- clinical misclassification and provider tenant leaks
+Upgrades require tests and a reviewed PR; never self-modify a production clinical pipeline.

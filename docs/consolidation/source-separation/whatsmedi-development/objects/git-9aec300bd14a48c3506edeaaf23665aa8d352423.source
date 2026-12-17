@@ -1,0 +1,22 @@
+# WhatsMedi Financial Architecture Review V4.1
+Date: 28 October 2026. Draft architecture review; no production payment changes.
+
+The V4 commercial model is directionally appropriate but **not ready for deployment**. The following corrections are mandatory before activation.
+
+1. **Single bank collection, distinct accounts in the ledger.** Use a WhatsMedi-owned collection account for company services and segregated accounting subledgers for transaction-fee advances, AI usage entitlements, subscriptions, tax, refunds and earned revenue. Actual patient medical payments remain with the provider and authorised payment processor.
+
+2. **Verified receipts.** Treat payment initiation, intermediary capture, bank receipt, refund and chargeback as different states. Under the owner's bank-first rule only a reconciled bank receipt activates paid provider entitlements. Do not assume that a bank credit is irreversible.
+
+3. **Transaction rate and AI units stay separate.** The 5%, 7% and 9% fees remain rupee-denominated and require a signed lawful provider agreement. Pre-authorise and reserve rupee fees before chargeable booking commitment; release unearned funds if the service does not qualify. AI/WhatsApp service units may be bought using INR for WhatsMedi's own services. No cryptocurrency, or third-party merchant payments with service units. No duplicate deduction from provider settlement.
+
+4. **Regulated healthcare cannot carry universal commissions.** Physician, hospital and diagnostic referral arrangements require specialist review against NMC rules; default patient-linked commission is zero pending clearance. Contractually distinct provider software or operational services may be priced on genuine value, not disguised patient procurement.
+
+5. **Revenue, cash, tax and liability are different.** A provider's prepaid cash is not automatically earned revenue. Ind AS 115 requires recognising obligations where relevant. CBIC tax-invoice and time-of-supply rules can create GST obligations at advance payment even before revenue recognition. Obtain India-qualified accountant approval for token entitlements, advances, GST and refunds.
+
+6. **Actual contribution and liquidity.** Track fully allocated vendor AI, messaging, payment processor, support, refunds and acquisition costs. Require positive projected contribution for discretionary paid workflows. Keep 3–6 months of operating expenses in genuinely unrestricted liquidity rather than consuming refundable customer advances. Prepayment cannot guarantee positive cash flow every month.
+
+7. **Operational exception controls.** Automatic prepaid stop on insufficient funds, no negative balance, no unrestricted postpaid usage, category-level legal checks, duplicate-payment prevention, tenant isolation and transparent provider accounting. Emergency safety, legally necessary access to records and clinical communication cannot be withheld due to a wallet balance.
+
+8. **Release checklist.** Confirm actual bank reconciliation, transaction fee reservation and release, taxed advance invoices, provider agreement and merchant identity, accepted payment processor integration, proper refunds, anti-double-billing and tested economics on a genuine pilot. Keep the project draft until these tests and approvals are complete.
+
+**Decision:** retain the prepaid-first architecture with these eight corrections. Do not confuse patient healthcare bill value with WhatsMedi revenue. Do not represent planned technology as live.

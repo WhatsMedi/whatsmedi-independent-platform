@@ -42,6 +42,10 @@ describe('Early Access activation policy', () => {
     expect(isEarlyAccessConfigured({ ...preview, SUPABASE_SERVICE_ROLE_KEY: 'sb_publishable_not_secret' })).toBe(false);
     expect(isEarlyAccessConfigured({ ...preview, EARLY_ACCESS_ALLOWED_ORIGIN: undefined })).toBe(false);
   });
+  it('rejects legacy plural and comma-separated origin configuration in protected Preview', () => {
+    expect(isEarlyAccessConfigured({ ...preview, EARLY_ACCESS_ALLOWED_ORIGIN: undefined, EARLY_ACCESS_ALLOWED_ORIGINS: 'https://one.example.invalid,https://two.example.invalid' })).toBe(false);
+    expect(earlyAccessAllowedOrigin({ ...preview, EARLY_ACCESS_ALLOWED_ORIGIN: 'https://one.example.invalid,https://two.example.invalid' })).toBeNull();
+  });
   it('rejects unsafe notice paths and origin URLs', () => {
     expect(earlyAccessNoticePath({ ...preview, EARLY_ACCESS_PRIVACY_NOTICE_URL: '//evil.example' })).toBeNull();
     expect(earlyAccessNoticePath({ ...preview, EARLY_ACCESS_PRIVACY_NOTICE_URL: 'https://evil.example' })).toBeNull();

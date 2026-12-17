@@ -1,0 +1,98 @@
+# WhatsMedi engineering backlog
+
+This is the single active engineering backlog for the independent, synthetic WhatsMedi platform. It is ordered by dependency and safety rather than by a launch percentage. `REQUIREMENTS_TRACEABILITY.md` remains the authoritative SRS mapping; `CONTINUATION_STATUS.md` and `SEEKER_PROVIDER_COVERAGE.md` are the evidence registers.
+
+## Active synthetic delivery
+
+1. **Laboratory Diagnostics / WM-LAB-013 — accepted synthetic reference.** The gateway-led Diagnostics booking/report flow now covers immutable rejection, distinct recollection, custody, receipt, acceptance, processing, quality review, consent-bound reference access, independent outcome and restart. Focused Diagnostics **3/3**, browser exit **0**, and full regression **291/291**, exit **0**. Next: failed-recollection/cancellation/retry policy and provider-neutral collector marketplace; keep all live laboratory connections deferred.
+2. **Conversation transport follow-through — synthetic adapter accepted.** The authenticated synthetic gateway routes Clinic, Physiotherapy and Diagnostics intent to constrained discovery and the existing Workspace exposes it through an authenticated control. The controlled MedCareGPT adapter now supports an OpenAI-compatible Responses invoker behind a server-process-only runtime secret provider and three explicit live flags; it has closed intent output, timeout/retry/call/token/cost bounds and no direct Health OS write authority. Mock/default mode remains active. The local `SqliteMedCareProposalLedger` now makes a MedCareGPT diagnostic proposal restart-safe and provenance-bound to its one canonical Health OS request without granting it provider-execution authority; the separate human-approved Provider Assistant remains the only provider-task executor. Next: production CRM adapter, operator-approved live-model evaluation, and spend/privacy/clinical-safety gates; do not treat this synthetic adapter evidence as real AI or WhatsApp capability. The committed GitHub workflow is present but its private-repository Actions run cannot be retrieved via the configured connector (REST 404) and no GitHub CLI is installed.
+3. **WaPilot transport activation gate — readiness only.** The vendor boundary now verifies the documented signed webhook format before server-side sender association and fails closed for outbound delivery. Focused signed-adapter/gateway tests passed 16/16. Next: a reviewed live vendor client, verified provider configuration, outbound template/conversation-policy implementation, authenticated end-to-end vendor acknowledgement and explicit founder activation approval. Do not use the public number or claim live WhatsApp availability.
+4. **Verified Meta/WACRM translation — readiness only.** WACRM source confirms Meta raw-body `x-hub-signature-256` inbound authentication, `phone_number_id` tenancy and BSUID/phone sender identifiers; it is distinct from WACRM's outbound webhook signature. A synthetic translator now proves the signed event reaches governed discovery with no automatic booking or delivery acknowledgement. Focused Meta/WaPilot/gateway contracts passed 19/19. Next: secure server-side account/sender association, reviewed outbound client, delivery callback mapping, approved policies and activation review; no live traffic is authorised.
+5. **Durable Meta association — readiness only.** Sender binding is now persisted with separate BSUID/phone keys, expiry, revocation and audit. Next: approved account provisioning, runtime session association, recipient/template policy and a reviewed outbound client/callback mapper. No phone number establishes healthcare identity by itself.
+6. **Durable Meta outbound ledger — readiness only.** Intent/replay correlation and the verified `wamid`/status ladder are persisted separately from care completion. Next: wire approved association + consent/template/window policy into a disabled client and signed callback route; no live sender or endpoint is authorised.
+7. **WM-LAUNCH-019 signed synthetic transport acceptance — complete.** The local signed inbound route, durable association, canonical Laboratory journey, mock `wamid` acknowledgement, signed callback ladder and restart recovery are covered by `meta-transport-e2e.test.mjs`. Next: retain the synthetic evidence and obtain independent vendor-contract, policy/template/window and operational approval before considering any live configuration.
+3. **Homecare exceptions — next increment.** Add caregiver/dependent authority, repeat-shift scheduling, cancellation/rescheduling, capacity conflicts and consent-bound follow-up recipient acceptance. The existing adult-seeker no-show/replacement path is accepted, but does not satisfy these items.
+4. **Other provider templates.** Deliver separately evidenced, policy-bound synthetic workflows for Dietetics, Optometry, AYUSH, Medical Equipment and Blood Bank coordination. Blood Bank remains enquiry/coordination-only until an authorised fulfilment contract exists.
+5. **Ambulance safety.** Maintain and test information/enquiry-only restrictions; no dispatch, ETA, vehicle-availability, booking or emergency-response claims.
+6. **Correlated administrative trace.** The local v1 CRM handoff projection records a tenant-authorised canonical-state envelope with MedCareGPT proposal/source-event lineage and operational counts. The governed provenance ledger adds correction lineage, review-only retention policy/holds and local hash-chain verification, but is not yet wired to canonical Health OS/Provider/CRM emitters. Next: one fail-closed authorised projection with server-resolved consent/policy/proposal lineage, then protected backup/restore, independently anchored checkpoints and authorised trace coverage before considering any external consumer.
+
+   **F03.0 checkpoint:** the canonical care repository now atomically persists optional `v1` lineage, care audit and a `pending_projection` provenance outbox item. The authenticated local discovery-selection writer supplies this for Laboratory booking from server-held consent and selection data; absent lineage is legacy/unverified. Next: bind proposal lineage where available and add a downstream ledger projection that can verify, rather than merely stage, governance.
+
+   **F03.1A.1A checkpoint:** durable local projection claims now use leases and monotonically increasing fencing tokens. Next: fence-validated acknowledgement, crash-boundary reconciliation, retry ceilings and full Laboratory acceptance.
+
+   **F03.1A.1B checkpoint:** exact-evidence and fenced acknowledgement security is focused-tested. Next: crash recovery and bounded retry/exhaustion, then full regression and Laboratory acceptance.
+
+   **F03.1A.1C-T01 checkpoint:** fenced retry, exhaustion and true restart persistence are focused-tested. Next: deterministic crash injection/reconciliation, then full regression and Laboratory acceptance.
+
+   **F03.1A.1C-T02A checkpoint:** CRASH-01/02 real process termination is focused-tested. Next: append/ack crash reconciliation, then full regression and Laboratory acceptance.
+
+   **F03.1A.1C-T02B checkpoint:** CRASH-03/04 append recovery is focused-tested. Next: acknowledgement crash reconciliation, then full regression and Laboratory acceptance.
+
+   **F03.1A.1C-T02C checkpoint:** CRASH-05/06 acknowledgement transaction recovery is focused-tested. Next: full regression and Laboratory acceptance.
+
+   **F03.1A direct Laboratory selection acceptance:** COMPLETE for the existing authenticated `/seeker/select` Laboratory writer only. The browser-created request is now reconciled through care, correlated audit, immutable lineage, pending outbox, deterministic ledger evidence and fenced durable acknowledgement after a fresh SQLite reopen. Full synthetic regression passed 326/326. Next smallest dependency-ready task: add the same server-authoritative lineage resolver and fail-closed projection to the MedCareGPT proposal-confirmation writer; do not project Provider Assistant, fulfilment, CRM or follow-up emitters until their authoritative lineage contracts are present.
+
+   **F03.1B MedCareGPT proposal confirmation:** every durable proposal confirmation now requires the server composition-root resolver; missing resolver, invalid v1 policy, consent, tenant/seeker, proposal or fingerprint evidence fails closed before the atomic canonical write. The local browser/API confirmation route remains intentionally denied under the discovery-only gateway policy, so browser acceptance is not claimed. Next: obtain an approved authenticated confirmation surface or trusted server conversation contract, then add independent provenance coverage for Provider Assistant decisions; do not loosen the discovery booking gate.
+
+   **F03.1B.3 explicit confirmation:** the local synthetic seeker UI now exposes a separate CSRF-protected proposal-confirmation action, not a gateway booking action. Keep `/seeker/confirm` and gateway inbound disabled for confirmation. Next: add browser/API reconciliation evidence for this narrow route, then govern Provider Assistant decisions.
+
+   **F03.2A-01B Provider Assistant approval staging:** COMPLETE for one authorised human approval. The existing SQLite approval transaction now persists approved state, assistant audit, metadata-only approval lineage and a tenant-bound provider-approval `pending_projection` outbox atomically. Focused file-backed rollback evidence confirms an outbox failure leaves no approved state, approval audit, lineage or outbox record; approval does not execute provider work. Next: define a provider-decision projection envelope compatible with the governed ledger, then add claim/append/exact-evidence/fenced-acknowledgement coverage without treating the approval as a care transaction.
+
+   **F03.2A-01C Provider approval projection:** COMPLETE for the synthetic human-approval writer. The existing governed worker now projects the actual approval outbox under lease/fence ownership into one deterministic ledger event, verifies exact persisted approval metadata and acknowledges durably. Focused security/restart tests and the authenticated Chrome approval bridge passed. Next: independently govern provider execution, then fulfilment; do not imply that projected approval authorises either action.
+
+   **F03.2A-02 Provider execution projection:** COMPLETE for one locally authenticated synthetic execution. Its atomic execution lineage/outbox is separate from approval provenance; confirmed local outbox rollback is retryable exactly once under the original approval/action identity, while unknown outcomes remain fail-closed. Existing worker fencing and exact evidence checks govern the durable projection.
+
+   **F03.2B-01 Laboratory fulfilment projection:** COMPLETE for the authenticated `sample_collected` custody milestone only. The existing `diagnosticAction` transaction now atomically commits canonical transition/audit, immutable metadata-only fulfilment lineage and a pending fulfilment outbox after server-side collector, assignment credential, tenant/provider and transition checks. The common worker projects that exact event to a fenced verified acknowledgement. Next: add independently authorised provenance for Laboratory receipt or processing; do not imply report release, seeker confirmation, CRM or follow-up coverage.
+
+   **F03.2B-02 Laboratory receipt projection:** COMPLETE for the authenticated `in_transit → specimen_received` Laboratory milestone only. Active server-authorised Laboratory staff and an explicit prior handoff are required; audit, receipt lineage and outbox commit atomically and the common worker produces durable fenced evidence. The legacy direct `collected → received` route remains unprojected by design. Next: add separately authorised processing or quality-review provenance; do not imply report release, seeker confirmation, CRM or follow-up coverage.
+
+   **F03.2B-03 Laboratory processing projection:** COMPLETE for `specimen_accepted → processing_completed` only. Existing active Laboratory staff authority is reused, but processing stages evidence only after persisted custody-backed receipt lineage exists; legacy direct receipt cannot be promoted. The shared worker produces a deterministic, exact-evidence-verified processing event. Next: implement quality-review provenance; do not imply report release, seeker confirmation, CRM or follow-up coverage.
+
+   **F03.2B-04 Laboratory quality-review projection:** COMPLETE for `processing_completed → quality_reviewed` only. The existing active Laboratory role and persisted governed processing lineage are required; audit, quality lineage and outbox commit atomically. Report release remains intentionally unprojected because ordinary release and recollection quality-gated release are distinct existing contracts. Next: define the authoritative recollection-release evidence boundary before projecting report release.
+
+   **F03.2B-05 Recollection report-release projection:** COMPLETE for `quality_reviewed → report_released` within the existing recollection contract only. The active lab actor, current report grant and persisted quality lineage are required; rollback retains the quality-reviewed state. Ordinary receipt-based release remains intentionally unprojected. Next: separately scope seeker confirmation, CRM handoff and follow-up writers.
+
+   **F03.2B-06 Independent seeker confirmation projection:** COMPLETE for authenticated confirmation of a completed, released recollection service only. A current report grant and seeker/request binding are required; confirmation audit, lineage and outbox roll back together. Next: CRM handoff and follow-up projection remain separate writers.
+
+   **F03.2C-01B CRM adapter security:** COMPLETE for persisted local CRM v1 handoffs only. S01–S04 establish exact evidence, chain, fencing and replay protections.
+
+   **F03.2C-01C Laboratory-to-CRM composition:** COMPLETE for one authenticated local `sample_collected` source. A narrow server-side composer re-resolves the committed request, audit, Laboratory lineage, provider/staff authority, canonical lineage and active discovery grant before deterministically staging a CRM v1 handoff; wrong tenant/actor, inactive staff, revoked grant and changed-source replay fail closed. The same source audit is reconciled through the CRM outbox and the existing fenced governed-provenance acknowledgement after SQLite reopen. Next: authorise and test any additional source milestones independently; synthetic adapter acknowledgement is not external CRM delivery.
+
+   **F03.2C-01D Authenticated Laboratory-to-CRM bridge:** COMPLETE for one local synthetic collector journey. A server-process-only test hook accepts only a request ID from the authenticated collector, resolves the actual persisted source outbox server-side, and invokes the existing composition service. The CRM handoff is independently projected and survives fresh SQLite reads. The hook is disabled outside the test flag and never dispatches CRM.
+
+   **F03.2C-02 Consent-aware follow-up projection:** PARTIAL for one authenticated local Diagnostic follow-up scheduling event. Existing explicit request-scoped follow-up consent and completed-care checks are revalidated within the owner scheduling transaction, which atomically adds audit, metadata-only lineage and a pending outbox. The existing worker projects the schedule evidence under its normal fence and exact-evidence protections. Next: follow-up-source-specific altered-envelope and broken-chain acknowledgement cases. Delivery remains separately evidenced and synthetic; no external communication is authorised.
+
+## Release-gated readiness work
+
+5. **Production identity, data and operations.** Independently reviewed identity, RLS-backed data isolation, secrets, retention, monitoring, backups and recovery. This is not approved for implementation against production systems.
+6. **Real AI readiness.** Model/provider selection, controlled credentials, spend guardrails, evaluation, clinical-safety governance and human escalation acceptance. No live model calls without founder approval.
+7. **WhatsApp/WaPilot readiness.** Verify vendor contract, permissions, account ownership, webhook authentication, consent/template policy and commercial rights. No live connection or sender configuration without founder approval.
+8. **Commercial and regulatory readiness.** Payments, invoicing/taxes, refunds/disputes, provider verification, clinical/privacy/legal approvals and controlled pilot criteria.
+
+## Engineering workflow
+
+- Implement each backlog item in a focused increment: inspect, implement, integrate, test, review, checkpoint and update the two evidence registers.
+- Local synthetic databases, secrets, browser evidence and dependencies are deliberately excluded from Git.
+- No item above implies production readiness or authorises live patient data, external messaging, paid AI, payments or deployment.
+# WM-LAUNCH-018B — outbound callback activation gates
+
+- [x] Connect the local completed-follow-up workflow to a disabled-by-default Meta outbound ledger with injected synthetic acknowledgement.
+- [x] Authenticate and correlate signed Meta-shaped status callbacks by account, `wamid`, recipient and timestamp.
+- [ ] Run and retain transport-driven authenticated Laboratory browser/API acceptance with the synthetic Meta mock enabled.
+- [ ] Obtain separate security, Meta/WACRM contract, template/conversation-window and production operational approvals before any live transport configuration.
+
+## BBCE2E-F03.2C-02A — completed local synthetic security acceptance
+
+- [x] R01–R06 Laboratory-to-CRM route matrix: dual test gate, authentication, tenant, actor and active-staff authority checks; authorised collector composition, idempotency and fenced governed projection.
+- [x] Follow-up altered-envelope and broken-chain provenance acknowledgement rejection.
+- [x] Local regression evidence: Laboratory 3/3, CRM 8/8, follow-up 1/1 and full synthetic regression 70/70; typecheck and build pass.
+- [ ] Keep CRM dispatch external integration disabled. Any production deployment, live CRM transport, real message delivery and clinical/communications approval requires separate review and acceptance.
+
+## BBCE2E-F03.3 — integrated synthetic lifecycle (partial)
+
+- [x] F03.3-01: direct authenticated Laboratory booking → authorised collection → test-only server-authorised CRM handoff → exact governed projection and fenced acknowledgement; focused suites and full synthetic regression 67/67 pass.
+- [x] F03.3-02A: same-request authorised receipt, processing and quality review with exact fenced provenance projection; ordinary report release intentionally excluded; full synthetic regression 68/68 pass.
+- [x] F03.3-02B: separate rejected-specimen request → owner-authorised recollection episode → quality-gated release → exact fenced provenance acknowledgement. The normal F03.3 request remains quality-reviewed and rejects recollection-only release; missing/revoked grant, stale state, unauthorised/cross-tenant actor and conflicting replay also fail closed without evidence. No generic release is implied.
+- [x] F03.3-02C: released recollection service → explicitly authenticated seeker confirmation → separate confirmation audit/lineage/outbox → exact fenced provenance acknowledgement. Provider release neither implies nor creates the seeker action.
+- [ ] Connect the independently confirmed recollection service to consent-authorised follow-up as a separately bounded vertical slice.
+- [ ] Maintain external CRM and communication delivery disabled; no F03.3 item authorises production healthcare automation.

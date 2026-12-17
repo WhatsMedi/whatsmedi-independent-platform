@@ -1,0 +1,10 @@
+@font-face{font-family:'Noto Sans Devanagari';src:url('/fonts/NotoSansDevanagari.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+html[data-language=hi] body,html[data-language=hi] body *:not(svg):not(svg *){font-family:Poppins,'Noto Sans Devanagari',Arial,sans-serif!important}
+#wm-language{display:flex;gap:4px;justify-content:center;padding:8px 16px;background:var(--wm-background);border-top:1px solid #b3c2d6;flex-wrap:wrap}
+#wm-language button{font:600 16px/1.5 Poppins,'Noto Sans Devanagari',sans-serif!important;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid #526581;background:#F5F8FF;color:#0B1F42;cursor:pointer}
+#wm-language button[aria-pressed=true]{background:#0B1F42;color:#F5F8FF;border-color:#0B1F42}
+.wm-language-status{font:400 14px/1.6 Poppins,'Noto Sans Devanagari',sans-serif!important;background:var(--wm-background);color:var(--wm-text);margin:0;padding:10px 20px;text-align:center}
+:focus-visible{outline:3px solid #005BFF!important;outline-offset:4px!important}
+html[data-theme=dark] :focus-visible{outline-color:#00D4FF!important}
+
+#wm-language{padding:0!important;border:0!important;background:transparent!important;gap:4px!important;flex-wrap:nowrap!important}#wm-language button{min-height:40px!important;padding:6px 10px!important;font-size:14px!important}#wm-language-status[hidden]{display:none!important}@media(min-width:1101px){#wmfix-site-nav .wmfix-inner{grid-template-columns:220px minmax(0,1fr) auto!important;gap:10px!important}#wmfix-site-nav .wmfix-nav{gap:2px!important}#wmfix-site-nav .wmfix-trigger{padding-inline:8px!important}#wmfix-site-nav .wmfix-actions{gap:6px!important}#wmfix-site-nav .wmfix-cta{padding-inline:10px!important}}

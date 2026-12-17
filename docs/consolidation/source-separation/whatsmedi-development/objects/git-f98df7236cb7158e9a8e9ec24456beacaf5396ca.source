@@ -1,0 +1,45 @@
+# WhatsMedi™ INR Revenue Architecture V1 — amended for Provider Service Tokens (28 Oct 2026)
+
+> **AUTHORITATIVE AMENDMENT:** The user clarified that *providers will purchase prepaid service tokens using real Indian rupees and consume those tokens for WhatsMedi's own services*, in the manner of API prepaid credits. **This supersedes this V1 document's blanket exclusion of WhatsMedi Credits/service tokens; it does not supersede the ban on cryptocurrency, blockchain, tokenised third-party money, transferable tokens or digital-rupee issuance.** All invoices, real receipts, monetary values, tax and financial statements remain ₹. See the governing [Provider Payment Tokens V2](whatsmedi-provider-payment-tokens-prepaid-inr-v2.md). Any contradictory no-credit clause below is historical and must not be implemented.
+
+# WhatsMedi™ Universal INR-Only Revenue Architecture V1.0
+**Decision date:** 2026-10-28 · **Status:** Proposed specification in draft PR #19, not live.
+
+## Final, overriding product decision
+**No crypto, blockchain, coins, speculative assets, native e₹ integration, tradable money tokens, cryptographic money certificates or WhatsMedi Credits.** All provider and seeker charges are priced, paid, invoiced, refunded and settled in **real Indian rupees (₹)** using banks, UPI, cards and authorised payment processors. Provider service amounts remain merchant money, not WhatsMedi account funds. Store amounts as integer INR paise.
+
+Unique `request_id`, `order_id`, `payment_id` and `receipt_id` are ordinary record references, **not instruments of monetary value**. Standard encryption, authenticated payment webhooks and integrity checks are necessary background security, not a cryptocurrency or financial token system.
+
+## Nine universal revenue engines, all in ₹
+1. **Universal Transaction OS:** Core 5%, Assisted 7%, Managed 9% (only contractually agreed **legally eligible** transactions); growth 3%, pro 2% with independent SaaS plans; network payments by real contract; patient-linked commissions on clinical/diagnostic referrals **0% by default** until exact legal clearance.
+2. **WhatsMedi One SaaS:** monthly/annual prepaid ₹ subscription and module/branch/seat fees.
+3. **MedCareGPT AI:** meter actual calls, token usage internally only as engineering cost measurement; **bill providers in ₹**, not tokens, for AI work, voice, documents and workflows.
+4. **WhatsApp communication:** bill in ₹ per contracted message/workflow; transparent Meta/BSP pass-through and any markup.
+5. **Payment/financial operations:** invoice generation, reconciliation, refund support and payments-related software **charged in ₹**, distinct from the licensed payment gateway's own fees and merchant funds.
+6. **Enterprise / insurance / corporate:** contracts, member pricing and API services in ₹.
+7. **Healthcare AI APIs / licensing:** priced and billed in ₹ per call/service/term.
+8. **Provider analytics / implementation:** ₹ subscriptions or signed SOW charges; no selling identifiable patient data.
+9. **Optional seeker/family premium:** ₹ monthly/annual subscription or disclosed concierge service fee.
+
+**No double billing:** packages specify included AI/messages and transaction support; extras disclosed before use. Every charge must have an identified lawful payer and measurable delivered service.
+
+## INR prepaid SaaS and AI usage account (not a token wallet)
+Provider optionally prepays **₹1,000** for WhatsMedi-owned AI, communication or software services; 25 actions costing ₹4 each debit **₹100**; if total verified provider use is ₹280 the unapplied service advance is **₹720**, before applicable tax/refund treatment. No credits unit, cash withdrawal product, P2P transfers, exchange, or use at third-party hospital/pharmacy. Track `available_paise`, `spent_paise`, `reserved_paise`, `tax_paise`, `refund_paise`, `invoice_id`, `tenant_id`, `price_version` and audit events. Treat advance receipts as liabilities until earned according to applicable accounting rules. Cap usage, no negative balances, preserve essential record access and emergency safety guidance.
+
+## Actual ₹2,000 transaction (hypothetical eligible nonclinical service)
+- Seeker: ₹2,000 service price through permitted payment route.
+- Provider: **₹100** WhatsMedi Core 5% platform fee, **only with lawful contracted entitlement**, after verified earning event. Additional provider-borne gateway ₹30 and AI/message ₹12 if explicitly accepted, giving indicative pre-tax provider receipt ₹1,858.
+- Assisted 7% = ₹140; Managed 9% = ₹180. Provider SaaS plans eligible 3%/2%; enterprise custom.
+- No contract = provider fee ₹0. Medical/diagnostic patient-procurement/referral percentage = **₹0 by default** independent of provider consent until applicable legal authorisation.
+- Money movement, settlement timing, refunds, reversals, KYC and linked merchants controlled by authorised bank/PA, not in-house escrow.
+- Quote is not payment; captured is not settled; payment is not completion; AI text is not proof of any of them.
+
+## Verified transaction workflow
+Seeker and provider each talk to the same WhatsMedi number +91 7060 112 112 in separate consent-aware conversations → single transaction ID → trustworthy provider quote & approval → licensed checkout / provider direct payment → authenticated INR payment confirmation → real service provider milestone evidence → processor settlement → rupee invoice & reconciliation → authorised Health OS follow-up. Do not block medical direct contact or emergency support.
+
+## Implementation
+Keep PR #19 draft. Deliver a pure INR charge/rate-card calculator, transaction and cash-advance ledgers, provider contractual consent, approved merchant KYC, idempotent PSP webhooks, verified completion signals, dispute and refund accounting, role-scoped records and category legal policy. No real money flow, fee activation or live production use until processor integration, financial and healthcare legal/CA review, evidence tests and live pilot signoff.
+
+**Supersedes** `whatsmedi-tokenized-revenue-credits-wallet-v1.md` and `whatsmedi-inr-money-bound-transaction-proof-v1.md` and any language suggesting crypto, credits or digitally issued money.
+
+**References:** RBI Payment Aggregator Directions 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896 ; NMC medical ethics §6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002 ; Meta WhatsApp Policy: https://whatsappbusiness.com/policy/ .

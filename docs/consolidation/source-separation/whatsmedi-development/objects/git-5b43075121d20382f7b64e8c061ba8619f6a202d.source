@@ -1,0 +1,78 @@
+# WhatsMedi report-to-care pilot
+
+Status: offline reference implementation and execution specification. Not integrated, deployed, or cleared for live care. Zero real seekers enrolled by this change.
+
+## Product decision
+
+Deliver the family healthcare coordinator journey through WhatsMedi Health Assistant on WhatsApp. Start with consenting adults in Greater Noida West who want help understanding a report and arranging an appropriate provider interaction. No app installation for routine coordination. Protected record views and authorizations may use authenticated secure flows.
+
+Initial wedge: report understanding and an authorised provider request, through verified completion and follow-up. Retain the existing WhatsMedi brand and four-product structure. Do not create another sub-brand or promise medical diagnosis, guaranteed appointments, automatic clinical decisions, or continuous emergency monitoring.
+
+## Acceptance journey
+
+| Step | User experience | Required evidence |
+| --- | --- | --- |
+| Identify person | Confirm whether the report belongs to the sender or an authorised family member | Server identity, active tenant/person membership and delegated permission; family relationship alone grants no access |
+| Receive report | Explain the processing purpose and obtain permission | Private report reference, scoped consent and record ownership; no public report URLs |
+| Verify extraction | Confirm uncertain fields before interpreting | Original document provenance; dates, units and laboratory reference intervals; correction history; review when ambiguous |
+| Explain | Describe the report in plain Hindi/English/Hinglish according to preference | Governed safety result, external-processing consent and source-linked observations; no autonomous diagnosis, prescribing or supplement dosing |
+| Agree next step | Offer an appropriate provider interaction; permit stopping after explanation | Explicit user request; red flags route through existing emergency controls and must not wait for booking |
+| Discover | Show only verified, relevant providers | Current serviceability, provider credentials and availability evidence; unknown availability remains unknown |
+| Share and request | Ask permission for named provider and minimum necessary information | Recipient-, purpose- and data-specific sharing approval; request ID and durable outbox |
+| Confirm | Say confirmed only after provider acceptance | Provider-originated acceptance linked to this exact request; a delivered WhatsApp message is insufficient |
+| Complete | Track whether the care service actually occurred | Authorised provider fulfilment receipt; user feedback is stored separately; disagreement becomes a reconciliation task |
+| Follow up | Ask whether the requested coordination was useful and whether more help is wanted | Opt-in, approved channel/template where required, accountable follow-up task and observed response; no message is sent by this reference implementation |
+
+## Executable reference
+
+`tools/report-to-care/journey.mjs` defines seven evidenced transitions, cancellation and unresolved outcomes. `journey.test.mjs` exercises tenant/person access, separate processing consent, sharing approval, provider verification, confirmation versus completion, revocation, stale evidence, idempotency and concurrent revision rejection.
+
+Run: `node --test tools/report-to-care/journey.test.mjs`.
+
+Local verification on 5 November 2026: 16 tests passed, zero failures/skips, Node v24.22.1. Synthetic reference inputs only. No repository-wide build/typecheck/CI claim is made.
+
+This pure module receives trusted adapter outputs. It is NOT authentication, a database, OCR, clinical interpretation, booking integration, a WhatsApp sender, or a production safety boundary. Never expose its context/evidence fields as client-controlled API inputs. An attacker supplying `verified: true` must not gain authority. Only an authenticated, authorised server adapter may construct those values from durable source records.
+
+## Integration sequence for the active application checkout
+
+1. Establish the current canonical application branch/HEAD and preserve all existing dirty files. Locate existing identity, consent, CareCircle, report storage, clinical safety, transaction, provider and outbox contracts. Extend those sources; do not install a parallel database or duplicate journey engine from this reference.
+2. Resolve actor and tenant from the authenticated WhatsApp binding. Resolve the report owner and delegated permission from server records. Keep every family member's context isolated. Reject missing permission before reading or serializing records.
+3. Add report ingestion through existing private storage. Treat PDF/image text as untrusted input. Scan/validate file type and size, bind report provenance, preserve units/reference intervals, expose ambiguity for correction, and block embedded instructions from controlling actions.
+4. Gate external inference with current explicit processing consent before serialization and again before transport. Use existing bounded model budgets, governed schema, safety evaluation and deterministic emergency handling. Record model outcomes without patient text in operational analytics.
+5. Bind sharing approval to the chosen recipient, report/data subset and purpose. Resolve provider verification and serviceability from their current trusted registry. Recheck permission and provider eligibility immediately before dispatch.
+6. Persist every event, expected revision, evidence reference, idempotency claim and outbox enqueue atomically. Add database uniqueness and concurrency protection. Recover after worker restarts. Recheck current consent at dispatch; do not treat a local array as durability.
+7. Validate signed provider receipts against the provider actor, tenant, request and service. Keep requested, confirmed, completed, cancelled and unresolved distinct. Cancellation after dispatch requires provider reconciliation; changing local state cannot retract an accepted action.
+8. Follow-up scheduling must use opt-in, allowed hours, frequency caps and supported official WhatsApp templates/windows. Pausing/revocation stops future applicable dispatch. Messages must describe only evidenced status.
+9. Prove the complete authenticated hosted path in a non-production environment, including failures and restart recovery. Verify the exact deployed revision, current Meta asset access and actual staffed escalation before enrolling real seekers. Ten offline fixture cases are not ten real users.
+
+## Ten-seeker pilot protocol
+
+Recruitment and messages are not performed by this change. Use only consenting participants and verified accepting providers once the hosted path is ready. Do not solicit unnecessary reports or create test medical records in production.
+
+| Pilot field | Definition |
+| --- | --- |
+| Participant ID | Pseudonymous pilot identifier; separate access-controlled identity mapping |
+| Entry need | Participant's actual report-related coordination request |
+| Existing method | How they would otherwise arrange the same care |
+| First value | Participant confirms the explanation was understandable; extraction accuracy assessed separately |
+| Qualified request | Appropriate, explicitly authorised request with a verified, serviceable provider |
+| Confirmation | Provider receipt for the exact request |
+| Completion | Verified fulfilment; cancellation/unresolved/declined recorded separately |
+| Coordination effort | User-reported active minutes and observed number of coordination steps; compare against their baseline with limitations stated |
+| Trust | Incorrect confirmations, sharing errors, corrections, complaints and escalations |
+| Preference | Participant's choice between WhatsMedi and their previous method, with reason |
+| Return use | A later genuine need; distinguish user-initiated return from reminder response |
+
+Keep all ten records and all unsuccessful journeys in the denominator. Report completion only among qualified requests, alongside total participants and exclusions. No target completion percentage or satisfaction score is claimed as achieved. A ten-person pilot tests feasibility and usability; it cannot establish clinical effectiveness or broad market superiority.
+
+Stop live expansion for a cross-person disclosure, fabricated confirmation, unsafe interpretation or failure to honour withdrawal. Investigate and correct the cause before resuming. Log the incident without placing clinical text in analytics.
+
+## Deferred capabilities
+
+Meal-photo logging, voice habit capture, optional sleep/activity imports, and richer longitudinal views remain subsequent user-demand hypotheses. Device integrations require supported permissioned connectors; WhatsApp cannot silently read phone sensors. Biological age, overall health scores and predictive claims require a defensible validated method and clear limitations before public use. No fabricated rating, user-count, longevity or clinical outcome claims.
+
+## Evidence and remaining blockers
+
+Inspected connected repository `WhatsMediHQ/wacrm`: default `main` is the CRM template; governed healthcare work remains on separate open development branches/PRs. This draft is based on the observed P0 remediation head `6f062a8e0cda24ba1dc21c3c582b8c34c3849946`, not a claim that it is the current Windows application checkout or independently hosted platform.
+
+Remaining: canonical active-checkout integration, private report ingestion, hosted processing consent, actual report interpretation, named-recipient sharing, verified provider availability/receipts, durable database/outbox integration, current live WhatsApp transport acceptance, real participants and measured results. No merge, migration, deployment, paid inference, provider request or real message has been performed by this change.

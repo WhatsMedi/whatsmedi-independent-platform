@@ -1,0 +1,164 @@
+# WhatsMedi™ — UNIVERSAL PROVIDER AI RELAY & ACTION CATALOGUE (WM-E2E-ALL-002)
+
+**Version:** 2.0, 2026-10-28 • **Scope:** all provider classes and extensible future subtypes • **Status:** proposal / draft PR #19; not built, integrated or activated.  
+**Supersedes interpretation that diagnostic laboratories are the primary product:** blood-testing is one of many vertical service examples. The platform is a category-agnostic healthcare agent orchestration framework, not a diagnostic booking product.
+
+## Vision and invariant experience
+
+**One WhatsMedi public WhatsApp identity +91 7060 112 112**, one role-scoped Seeker AI, one role-scoped Provider AI, one MedCareGPT orchestrator, one ServiceRequest/Episode graph, one per-tenant CRM and Health OS event pipeline, one consent-aware action executor, plus many category plugins and authorised provider adapters.
+
+A seeker sends a request to WhatsMedi from their own WhatsApp; a provider/staff actor uses their own WhatsApp to reach **the same number**; WhatsMedi creates two distinct private chats and links permitted message summaries, service/quote/booking actions and signed evidence by request ID. The AI relay may mask personal phone IDs where lawful/feasible but must always disclose real provider identity/clinical credentials where appropriate and must never block care, emergency contact or dispute rights. Messaging contacts and outgoing messages require recipient opt-in and approved templates outside the recipient's own 24-hour service window. First contact to an independent provider may require an off-WhatsApp compliant invitation or a contracted network; no unsolicited WhatsApp messaging.
+
+"Universal" means a common registry can add new categories without redesigning core components; it **does not mean instant integration, national service fulfilment, omnipresent access or universal transaction commission**.
+
+## Core provider adapter contract
+
+`ProviderPluginV1`:
+- `category_code`, `specialty_code`, `catalogue_version`, `service_codes`, `service_type`, `site/branch`, `delivery_mode` (in-person, at-home, tele, facility, transport, digital, recurring)
+- `identity_and_license_policy`, `disclosure_requirements`, `geo_serviceability`, `age/eligibility rules`, `clinical_risk_class`, `mandatory_human_review`
+- `clinical_preconditions`, `consent_scopes`, `documents_required`, `minimum_necessary_data_policy`, `restricted_goods_channel_policy`
+- `provider_commercial_status` (unaffiliated/contacted/transaction-only/fully-enrolled/network), `integration_grade` (directory/human-verified/portal/network/direct API)
+- `quote`, `slot/capacity`, `reserve`, `provider_confirm`, `user_authorise`, `payment/eligibility`, `service_start`, `milestones`, `outcome_evidence`, `cancel`, `reschedule`, `refund/dispute`, `closure`
+- `lawful_fee_policy_id` (defaults to zero for regulated medical/referral categories until counsel approval), `usage_wallet`, `taxation`, `ledger`, `integrations`, `retention/audit`
+- `role_permissions`, `seeker_agent_playbook`, `provider_agent_playbook`, `escalation_human_owner`, `synthetic_acceptance_tests`, `go_live_evidence`
+
+Provider adapters advertise **only methods that are actually live-certified**. No fabricated quote, slot, clinical availability, coverage, emergency ETA, doctor diagnosis or confirmation. Category plugins use a safety and legal policy gate before tool access.
+
+## All major provider ecosystems — role-specific orchestration
+
+The initial product contract covers these 12 mandatory **families**, plus versioned specialties. The rows below are expanded provider classes (not a claim that each is already supported).
+
+| # | Provider/Service class | Seeker AI goal | Provider AI operational work | Fulfilment evidence + key gate | Revenue archetype (subject to legal & contract checks) |
+|---|---|---|---|---|---|
+| 01 | Individual doctors, GPs & specialists | Find credentialed clinician, appointment, video/in-person care, second opinion, follow-up | availability, registration, confirmed appointment, intake and notes routing | actual appointment/clinician-reviewed encounter; no auto prescribing | independent SaaS / scheduling software; no patient referral fee |
+| 02 | Clinics, OPD & polyclinics | booking, token, check-in, subsequent consultation | calendars, queue, room/staff, reminders, billing status | facility check-in and visit outcome | SaaS + lawful operational service |
+| 03 | Hospitals, tertiary and multispecialty | department navigation, OPD/admissions, investigation, discharge | admissions coordination, beds only if live, ward/department and billing events | real hospital confirmation; clinician actions | enterprise/operations SaaS |
+| 04 | Emergency departments | immediate emergency escalation, ED direction | ED capacity alerts, intake, transfer coordination | emergency service handoff; never delay for fees | institutional ops contracts |
+| 05 | Pathology laboratories | prescribed/relevant tests, quote, home collection, report | sample route, lab slot, LIMS status, report release | sample receipt and lab report | lab operations SaaS; no diagnostic referral commission |
+| 06 | Radiology & imaging | indication/requisition, modality, preparation, appointment | modality availability, technician, prep, radiologist reporting | completed scan/report and professional oversight | radiology scheduling SaaS |
+| 07 | Retail pharmacies | availability support, fulfil prescription under law, delivery/refill | licensed pharmacist verification, order approval, fulfilment | lawful prescription and pharmacist confirmation | pharmacy OS/secure commerce software |
+| 08 | Hospital pharmacies/medical stores | post-discharge medication availability and status | licensed dispense, inventory, discharge order status | verified dispensing; controlled drugs rules | licensed operations SaaS |
+| 09 | Ambulance/medical transportation | identify emergency, call emergency services, ETA when confirmed | verified vehicle dispatch, location, crew qualification, handover | confirmed dispatch/arrival/handover | lawful dispatch operations; no emergency paywall |
+| 10 | Home nursing, caregivers, attendants | choose credentialed nurse/attendant, schedule home visit | staffing, skills, shifts, attendance, tasks, issue escalation | checked visit, verified duty sign-off | homecare SaaS or legally approved service fee |
+| 11 | Physiotherapy and occupational therapy | appointment, plan continuity, sessions | qualified therapist allocation, visit cadence, session evidence | therapist-confirmed visit | operations SaaS; fee policies reviewed |
+| 12 | Mental health, psychology, psychiatry | safe appropriate triage navigation, confidential appointment | clinical staff booking, crisis handoff, secure records | licensed clinician encounter where required; crisis escalation | clinic SaaS; no risky referral rewards |
+| 13 | Dental care & orthodontics | exam, treatment estimate, procedures | chairs, consent, procedure schedule, follow-up | signed clinician procedure and billing evidence | practice SaaS |
+| 14 | Eye care, optometry, ophthalmology | consultation, investigations, optics/surgery navigation | consultation, referral, surgical booking, care coordination | qualified provider event; clinical safety | practice SaaS and eligible nonclinical product flow |
+| 15 | Dialysis & infusion centres | recurring authorised sessions, capacity, transport | chair/station, trained staff, equipment, clinical order, sessions | session log and clinician approval | facility workflow SaaS |
+| 16 | Rehabilitation, prosthetics & orthotics | assessment, equipment fitting, training | rehab plan and devices, servicing, fitting and follow-up | specialist confirmation/service proof | software; reviewed device commerce |
+| 17 | Maternity, obstetrics, paediatrics & fertility | specialist care pathways, counselling, visit schedules | clinical triage, gestational service scheduling, specialist sign-offs | licensed clinical services, consent restrictions | care coordination SaaS |
+| 18 | Vaccination & immunisation | eligibility, available approved vaccines, appointment | stock/age protocol, provider administration, record | vaccinator-authorised record | SaaS / approved programme contract |
+| 19 | Blood banks & transfusion services | licensed blood-bank contacts and authorised transfusion coordination | inventory visibility only where verified, donation slots, crossmatch workflow | authorised blood-bank event; no paid blood trading | institutional software contracts |
+| 20 | Organ donation/transplant centres | referral and legal coordination only | qualified teams, lawful eligibility, allocation processes | verified transplant workflow with statutory oversight | institutional software; no organ brokerage |
+| 21 | Palliative, hospice, geriatric services | care navigation, family coordination, equipment/home support | staff schedules, clinical plan, caregiver communication | care team/service evidence | SaaS / authorised operational fees |
+| 22 | Nutrition, dietetics, preventive coaching | qualified dietician consultations and plans | consultation, tracking, coaching sessions | coach/dietician delivery evidence | SaaS; eligible nonclinical service fees |
+| 23 | Fitness, yoga, nonclinical wellness | booking programmes/classes and memberships | class schedule, packages, trainer, attendance | attendance/services under contract | possible percentage for legally eligible nonclinical services |
+| 24 | AYUSH/traditional medicine | recognised qualified practitioners and treatments | provider credentials, booking, encounter | lawful licensed scope and regulatory review | SaaS |
+| 25 | Medical device and durable equipment suppliers | quote, purchase/rent/repair mobility/respiratory devices | inventory, delivery, returns, maintenance, calibration | delivery/installation and lawful device checks | eligible commerce platform fees subject to review |
+| 26 | Surgical / day-care centres | procedure enquiries, clinician prerequisites, scheduling | surgeon, OT, anaesthesia staffing, preop checklist | clinician authorisation and procedure record | hospital/centre software, not referral |
+| 27 | Telemedicine platforms | reach licensed clinician or linked provider | authenticated clinical session, clinician controls | clinician-confirmed encounter & telemedicine rules | SaaS/API contracts |
+| 28 | Home diagnostics/point-of-care services | available home testing or monitoring | staff allocation, device, QA, result routing | device/clinician validated result | operations SaaS, no unapproved clinical take rate |
+| 29 | Insurers, TPAs, third-party benefits administrators | coverage, network, preauth, claim status | member eligibility, claim workflow, regulated controls | payer/TPA outcome status | contracted enterprise per-member/API fee |
+| 30 | Employers, occupational health & corporate clinics | preventive care, occupational screening, EAP navigation | roster, permissions, programmes, reports (privacy-safe) | eligible programme/visit completion | employer contracts, not HR access to sensitive reports |
+| 31 | Public hospitals & government health schemes | scheme-aware access, facility information, eligible benefits | public programme workflows, queue/coverage | government authorised service evidence | government/authorised institutional payment; no hidden surcharge |
+| 32 | Community health workers, NGOs, outreach/mobile units | beneficiary help, home/community visits | outreach schedules, staff, follow-up, referrals | worker-verified authorised event | institutional programme SaaS |
+| 33 | Assisted living and residential care | availability, services, admission, care plan | resident services, shift management, escalation | approved admission and documented service | enterprise/operations SaaS |
+| 34 | Medical logistics and sample transport | courier for medical goods/samples where lawful | pickup/chain of custody/cold chain/logistics tracking | chain-of-custody handoff | fulfilment logistics software fee |
+| 35 | Specialist lab support and pathology interpretation | authorised second review, specialist pathologist consultation | credentialed assignment, verified signout | signed specialist report | professional software contracts |
+| 36 | Diagnostic imaging interpretation / teleradiology | credentialed reporting workflow | assign/read/sign clinical reports | radiologist-signed report | professional workflow/API fee |
+| 37 | Hearing/audiology/speech therapy | exams, aids, therapy booking | provider staff/sessions/device fitting | clinician/therapist-confirmed service | SaaS and eligible device services |
+| 38 | Dermatology and aesthetics | medical consult and permitted nonclinical procedures | suitability assessment, booking, procedure | regulated clinical vs nonclinical separation | SaaS; category reviewed services |
+| 39 | Home medical oxygen and respiratory care | supplier/service coordination | prescription/equipment appropriateness, deployment | authorized supply, safety checks and installation | equipment/software contracts |
+| 40 | Medical billing, revenue cycle and provider administrative BPO | navigate approved nonclinical backoffice services | claims/denials, scheduling, reconciliation | contracted workflow completion | B2B software/API and managed service |
+
+Future classes must be added by a versioned registry entry and pass legal, clinical, cybersecurity, consent, messaging and billing review; categories are **not guaranteed** as real-time available at launch.
+
+## All seeker and provider intents
+
+**Seeker:** ask condition / symptoms / prevention; understand a report/prescription; request primary/secondary/tertiary care; compare provider capability, cost and distances; choose named provider regardless of contract; schedule/reschedule/cancel; ask care team question; upload/download in secure channel; obtain consented reports; request transportation/home support; apply eligibility/insurance; pay; monitor service status; request receipt; complaint/refund/dispute; consented family coordination; reminder/repeat follow-up.
+
+**Provider:** respond to offered enquiry; reject/accept; provide verified catalogue, licenses, hours, branches, staff shifts, service geography, quote, stock, capacity, availability, waitlist, cancellation; issue provider confirmation; schedule professional resources; initiate staff task, collect compliance evidence, update service milestone, issue verified invoice, submit payer requests, handle refund/dispute, manage prepaid WACRM/AI wallet and dashboards; use human overrides.
+
+Each intent needs a versioned **domain-specific playbook** with:
+- seeker prompt and role-scoped allowed response;
+- provider prompt and scoped allowed action;
+- mandatory clinician/qualified operator review;
+- source-of-truth and evidence to promote state;
+- standard failure/cancel/refund/human escalation route;
+- provider identity, consent, pricing and messaging policy;
+- unit economics and merchant contract status.
+
+## Universal multi-provider episode (the platform itself is not a lab bot)
+
+Illustrative sequence:
+Seeker: "My mother needs a consultation, an MRI, home nursing and ambulance transport; please coordinate" → MedCareGPT safety + consent → **Episode ID** E1 and four separate provider **ServiceRequest** children (doctor, imaging, homecare, ambulance) → independent provider matching and transparency → independent quotes, clinician appropriateness, consent and approvals → independently verified status events → separate legal contracts/charges/merchant settlements → permitted care team document sharing → seeker sees one coherent timeline and can change any provider.
+
+No single provider receives unrelated family or clinical data. Do not combine payment to different unaffiliated merchants into an unlicensed pooled escrow. If one subservice fails, the others stay accurate and user can reschedule. Emergency transport must never be conditional on completing checkout.
+
+## Commercial decision engine (universal, not a blanket clinical commission)
+
+Three **orthogonal** axes define every case:
+1. Provider relationship: full SaaS + contracted, transaction-only contracted, authorised network, independent/uncontracted, public provider.
+2. Adapter capability: listing, contact only, human confirmation, portal, certified network API, certified direct API.
+3. Legal fee eligibility: commission/success-fee permitted, fixed technology fee permitted, SaaS only, public programme contract, no fee.
+
+A *provider may stay non-enrolled* as SaaS customer yet accept a contract for a specific legally eligible transaction (plus merchant KYC). Uncontracted provider owes zero, even if WhatsMedi relays messages or the patient voluntarily uses WhatsMedi. No unilateral provider billing, no disguised fee splitting.
+
+Provider-funded variable expense allocation may be the commercial default **only after provider accepts it**: WhatsMedi software/AI usage, WhatsApp messages, gateway payment processing if the provider/processor agreement allows, and a lawful contract-specific fee. Charge the provider's *all-in effective cost*, not only an attractive headline take rate. Nonclinical wellness and certain goods/services might lawfully allow % after review; medical treatment, diagnostics, prescriptions, emergencies and payers have stricter independent restrictions. Base platform fee for non-approved clinical/referral categories: zero.
+
+Provider SaaS subscription and per-conversation AI usage can support categories that cannot support a transaction commission, but charges must be genuinely for services and not a repackaged referral arrangement. Other revenue: institutional/enterprise per-member, network/API agreements, optional seeker concierge/membership where separately authorised. Patient neutrality and care quality override fee optimisation.
+
+## Message privacy and anti-bypass economics
+
+Both actor classes communicate with the **same** WhatsMedi public business number, in separate chats. Internal system assigns `request_id` / `episode_id`; provider and seeker see short safe reference codes. Relay vetted operational text and role-specific status, never blind-forward sensitive personal messages. Send provider name, licensing and safety-critical contact information as applicable; do not promise that real professionals cannot talk. Contact masking is not a substitute for contract-based fee enforceability.
+
+Messaging consent is **per recipient and use case**, and outbound initiations to unknown providers need compliant invitation/opt-in; approved template beyond per-recipient 24h window. Secure PWA for restricted prescription commerce, clinical records and payments when necessary. No vendor or platform terms allow general-purpose AI claims without separate product/legal review.
+
+## Data and record model
+
+`Actor`, `EntityProvider`, `Branch`, `ProviderStaffRole`, `ProviderCredential`, `ProviderCatalogue`, `ProviderCapability`, `CoverageArea`, `PricingQuote`, `Availability`, `Episode`, `ServiceRequest`, `RelatedServiceRequest`, `CareSafetyAssessment`, `ConsentGrant`, `MessageRelayPolicy`, `ProviderAction`, `ProviderAgreement`, `MerchantOnboarding`, `Order`, `PaymentInstruction`, `Settlement`, `ServiceMilestone`, `ClinicalDocumentRef`, `OutcomeEvidence`, `FollowUpTask`, `ProviderAIUsage`, `RevenueLedger`, `ConsentAwareHealthMapEvent`, `AuditTrace`.
+
+Required cross-cutting: stable IDs, role scopes/tenant isolation, event idempotency and replay resistance, human override, immutable provenance, credential expiry, cancellation/refund, zero-commission policy fallback, narrow consent on documents, patient identity validation, financial reconciliation and failure transparency.
+
+## Primary acceptance matrix — not just lab
+
+For **every one of the first 12 provider families**, implement no fewer than:
+1. Informational request; determine service type, location/availability and appropriate professional.
+2. Seeker-selected provider with no WhatsMedi agreement: show verified identity, external contact, no invented appointment, no provider revenue.
+3. Provider willing to accept through verified authenticated Provider WhatsApp: contract and appropriate KYC before platform merchant checkout, role-scoped quote and confirmation.
+4. Provider declines/nonresponse; source-truth status and alternate navigation.
+5. Seeker approves quote or declines; price changes require reconfirmation.
+6. Provider confirmed service; ongoing milestones that fit the category (clinical consult vs medicine dispense vs ambulance dispatch).
+7. Provider fails/cancels/does not deliver; dispute/cancellation/refund workflows, zero false VERIFIED state.
+8. Payment to provider direct vs compliant network/PA; compute fees only with signed authority/legal approval; prevent duplicate charges.
+9. Another simultaneous seeker and provider branch; prevent message cross-routing and clinical data leakage.
+10. Human escalation and urgent safety case specific to service.
+11. Message opt-in and window expiry behaviour; privacy-scoped role relay.
+12. Completion evidence, permitted Health OS/HealthMap update and follow-up.
+13. Prepaid wallet exhaustion without harming essential patient safety.
+14. Complaint, privacy withdrawal, rectification and records access.
+15. Multi-provider episode linked by `Episode` without wrong-merchant settlement.
+
+At least 12 × 15 = 180 category × scenario acceptance fixtures **before declaring broad coverage**. Expand deeper fixtures for 40 service classes, specialised clinical and regulated goods gates, provider category and legal differences. Mock-only fixtures DO NOT satisfy live integration gates.
+
+## Implementation gates (solopreneur feasible)
+
+- P0 Reuse current WACRM, MedCareGPT/HealthOS branches and PR #5/#18/#19 source contracts. Do not replace public WhatsApp number; do not assume live WaPilot transport.
+- P1 Core schema: registry plugins, identity/consent, policy-checked action executor, evidence, role-scoped two-chat relays and many-to-one Episode graph.
+- P2 Build **12 category playbooks and mock adapters concurrently** with standardised acceptance fixtures; no need for 12 custom microservices.
+- P3 Live certify **one fully permitted provider in one category** end-to-end (diagnostics can be a benchmark, but not platform centre). Parallel mock acceptance for all 12.
+- P4 Live certify doctors/clinics, homecare, imaging, pharmacy and others only after appropriate regulatory and authorised provider integrations. Demonstrate multi-provider Episode with four distinct legal merchants.
+- P5 Add more provider classes from registry (40 listed), network/UHI adapters if actually authorised, state-by-state policy versions and scaling measurement.
+- P6 Scheduled governed policy/drift/security reviews with staging tests/canary, rollback and human approvals; never unreviewed autonomous prod upgrades.
+
+## Success measures
+
+Coverage: fraction of national requests receiving **accurate** navigation, fraction that are actually executable, median provider response and verification latency, confirmed bookings vs model-generated assertions, category-level fulfilment and dispute rates, clinical safety incidents, consent failure rate, duplicate/misrouted message rate, patient/provider repeat engagement, net margin **after** AI, WhatsApp, processor, support and operational costs. Provider SaaS opt-in and chargeable transaction participation measured separately.
+
+## Source references
+
+- WhatsApp Business Messaging Policy updated Sept 23, 2026: https://whatsappbusiness.com/policy/
+- NMC 2002 Medical Ethics regulation 6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+- RBI PA directions 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+
+**Lock:** **Provider-agnostic universal AI interface, category-specific agent/action playbooks, one central WhatsMedi number, no fabricated bookings or forced commissions, and a design that can accommodate future legally supported provider types without rebuilding the product.**

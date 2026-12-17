@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHandler } from '../../supabase/functions/whatsmedi-launch-control/handler.mjs';
+const provider='11111111-1111-4111-8111-111111111111';
+const actor='22222222-2222-4222-8222-222222222222';
+const account='33333333-3333-4333-8333-333333333333';
+function make({user={id:actor},providers=[{id:provider,account_id:account,user_id:actor}],requests=[{id:provider}],rpcError=null,ready=true}={}){
+  const calls=[];return {calls,handler:createHandler({env:(k)=>k==='SUPABASE_URL'?
+    'https://kcwfjvyjpypysxqznqnc.supabase.co':ready?'synthetic-server-key':undefined,
+    fetchImpl:async(url,options)=>{calls.push({url,options});
+      if(url.includes('/auth/v1/user'))return Response.json(user??{},{status:user?200:401});
+      if(url.includes('/whatsmedi_providers?'))return Response.json(providers);
+      if(url.includes('/whatsmedi_provider_requests?'))return Response.json(requests);
+      if(url.includes('/rpc/whatsmedi_provider_request_action')&&rpcError)return Response.json({code:rpcError,message:'private'}, {status:400});
+      if(url.includes('release_gate_snapshot'))return Response.json({launchReady:false,gateSetComplete:true,
+        firstBlockingGate:{gateCode:'G2',summary:'sensitive evidence'},gates:[{gateCode:'G2',status:'PARTIAL',lastEvidence:'private'}]});
+      return Response.json({providerId:provider,inbox:[]});
+    }})};
+}
+function request(body={providerId:provider,command:'INBOX'},headers={},path='provider-command'){
+  return new Request('https://example/functions/v1/whatsmedi-launch-control/'+path,{
+    method:'POST',headers:{Authorization:'Bearer synthetic-user-session','Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+}
+test('health strips evidence and reports launch false',async()=>{
+  const h=make();const r=await h.handler(new Request('https://example/health'));const body=await r.json();
+  assert.equal(r.status,200);assert.equal(body.launchReady,false);assert.ok(!JSON.stringify(body).includes('private'));
+});
+test('missing server credential fails closed',async()=>{
+  const h=make({ready:false});assert.equal((await h.handler(request())).status,503);assert.equal(h.calls.length,0);
+});
+test('provider identity is derived from Auth and stored provider account',async()=>{
+  const h=make();const r=await h.handler(request());assert.equal(r.status,200);
+  assert.deepEqual(JSON.parse(h.calls.at(-1).options.body),{p_account:account,p_actor:actor,p_provider:provider,p_command:'INBOX'});
+});
+test('caller cannot inject actor or account',async()=>{
+  const h=make();const r=await h.handler(request({providerId:provider,command:'INBOX',actorId:'foreign'}));
+  assert.equal(r.status,400);assert.equal(h.calls.length,1);
+});
+test('foreign provider denies without calling RPC',async()=>{
+  const h=make({providers:[]});assert.equal((await h.handler(request())).status,403);
+  assert.equal(h.calls.length,2);
+});
+test('expired/invalid user token fails Auth verification',async()=>{
+  const h=make({user:null});assert.equal((await h.handler(request())).status,401);
+});
+test('anonymous Auth users cannot use provider workspace',async()=>{
+  const h=make({user:{id:actor,is_anonymous:true}});assert.equal((await h.handler(request())).status,401);
+});
+test('unknown origins rejected before database access',async()=>{
+  const h=make();assert.equal((await h.handler(request(undefined,{Origin:'https://foreign.example'}))).status,403);
+  assert.equal(h.calls.length,0);
+});
+test('oversized input rejected before provider lookup',async()=>{
+  const h=make();assert.equal((await h.handler(request({providerId:provider,command:'x'.repeat(5000)}))).status,400);
+  assert.equal(h.calls.length,1);
+});
+test('unknown commands cannot select arbitrary RPCs',async()=>{
+  const h=make();assert.equal((await h.handler(request({providerId:provider,command:'ACCEPT'}))).status,400);
+  assert.equal(h.calls.length,1);
+});
+const action={providerId:provider,requestId:provider,action:'ACCEPT',expectedVersion:1,
+  idempotencyKey:'synthetic-command',evidenceReference:'synthetic-proof',payload:{}};
+test('provider action uses canonical RPC with verified actor, version and command key',async()=>{
+  const h=make();assert.equal((await h.handler(request(action,{},'provider-action'))).status,200);
+  assert.deepEqual(JSON.parse(h.calls.at(-1).options.body),{p_account:account,p_actor:actor,p_request:provider,
+    p_key:'synthetic-command',p_version:1,p_action:'ACCEPT',p_evidence:'synthetic-proof',p_payload:{}});
+});
+test('provider action cannot reach another providers request',async()=>{
+  const h=make({requests:[]});assert.equal((await h.handler(request(action,{},'provider-action'))).status,403);
+  assert.equal(h.calls.length,3);
+});
+test('provider action requires attributable evidence',async()=>{
+  const h=make();assert.equal((await h.handler(request({...action,evidenceReference:''},{},'provider-action'))).status,400);
+  assert.equal(h.calls.length,1);
+});
+test('provider action requires an expected version',async()=>{
+  const h=make();assert.equal((await h.handler(request({...action,expectedVersion:null},{},'provider-action'))).status,400);
+});
+test('unsupported provider action cannot bypass action authorization',async()=>{
+  const h=make();assert.equal((await h.handler(request({...action,action:'PRESCRIBE'},{},'provider-action'))).status,400);
+});
+test('canonical stale state errors return conflict without leaking database text',async()=>{
+  const h=make({rpcError:'23505'});const r=await h.handler(request(action,{},'provider-action'));
+  assert.equal(r.status,409);assert.ok(!(await r.text()).includes('private'));
+});

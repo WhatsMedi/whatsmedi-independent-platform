@@ -1,0 +1,151 @@
+import { DatabaseSync } from 'node:sqlite'
+import { createHash } from 'node:crypto'
+import { GovernedProvenanceLedger, type ProvenanceAuthorizer, type ProvenanceEvent } from './governed-provenance.ts'
+
+/** Local durable consumer. Status is separate because the original outbox is append-only. */
+export class ProvenanceProjectionWorker {
+  private readonly db: DatabaseSync
+  /** Test-process only hooks; no HTTP/API path supplies these values. */
+  readonly testFaults={beforeClaim:false,afterClaim:false,beforeAppend:false,afterAppend:false,beforeAcknowledgeCommit:false,afterAcknowledgeCommit:false}
+  readonly testHooks:{afterAcknowledgementStaged?:()=>void;afterAcknowledgementCommitted?:()=>void}={}
+  constructor(path:string, private readonly ledger:GovernedProvenanceLedger, private readonly now:()=>string) {
+    this.db=new DatabaseSync(path);this.db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS governed_provenance_projection_status(outbox_id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN (\'pending_projection\',\'projecting\',\'verified_projection\',\'blocked\')),attempts INTEGER NOT NULL,last_error TEXT,updated_at TEXT NOT NULL) STRICT;')
+    const columns=new Set(this.db.prepare('PRAGMA table_info(governed_provenance_projection_status)').all().map((r:any)=>String(r.name)))
+    for(const [name,type] of [['worker_id','TEXT'],['lease_expires_at','TEXT'],['fence_token','INTEGER NOT NULL DEFAULT 0'],['attempt_count','INTEGER NOT NULL DEFAULT 0'],['next_retry_at','TEXT'],['last_failure_code','TEXT'],['claimed_at','TEXT'],['acknowledged_at','TEXT']] as const)if(!columns.has(name))this.db.exec(`ALTER TABLE governed_provenance_projection_status ADD COLUMN ${name} ${type}`)
+  }
+  close(){this.db.close()}
+  /**
+   * Reconstruct only server-persisted projection sources. Provider approval
+   * decisions deliberately use their decision ID as the transaction identity;
+   * they never masquerade as care requests.
+   */
+  private projectionSource(outboxId:string,tenantId?:string):any {
+    const care=this.db.prepare(`SELECT 'care' AS source_kind,o.*,l.actor_id,l.actor_role,l.consent_ref,l.source_fingerprint,l.context_version,a.audit_event_id
+      FROM governed_provenance_outbox o
+      JOIN care_transaction_lineage l ON l.request_id=o.request_id AND l.request_version=o.request_version
+      JOIN care_audit_lineage a ON a.request_id=o.request_id AND a.request_version=o.request_version
+      WHERE o.outbox_id=?${tenantId?' AND o.tenant_id=?':''}`).get(...(tenantId?[outboxId,tenantId]:[outboxId]))
+    if(care)return care
+    const approval=this.db.prepare(`SELECT 'provider_approval' AS source_kind,o.*,l.approving_actor_id,l.authorised_role,l.policy_ref,l.event_version,l.server_timestamp,a.seq AS approval_audit_seq
+      FROM provider_approval_provenance_outbox o
+      JOIN provider_approval_lineage l ON l.tenant_id=o.tenant_id AND l.provider_id=o.provider_id AND l.proposal_id=o.proposal_id AND l.decision_id=o.decision_id
+      JOIN assistant_proposals p ON p.tenant_id=o.tenant_id AND p.provider_id=o.provider_id AND p.proposal_id=o.proposal_id
+      JOIN assistant_events a ON a.tenant_id=o.tenant_id AND a.provider_id=o.provider_id AND a.proposal_id=o.proposal_id AND a.actor_id=l.approving_actor_id AND a.event='approved' AND a.occurred_at=l.server_timestamp
+      WHERE o.outbox_id=?${tenantId?' AND o.tenant_id=?':''}`).get(...(tenantId?[outboxId,tenantId]:[outboxId]))
+    if(approval)return approval
+    const execution=this.db.prepare(`SELECT 'provider_execution' AS source_kind,o.*,l.execution_id,l.approval_decision_id,l.inbox_action_key,l.executing_actor_id,l.authorised_role,l.policy_ref,l.request_id,l.request_version,l.event_version,l.server_timestamp,a.seq AS execution_audit_seq
+      FROM provider_execution_provenance_outbox o
+      JOIN provider_execution_lineage l ON l.tenant_id=o.tenant_id AND l.provider_id=o.provider_id AND l.proposal_id=o.proposal_id AND l.execution_id=o.execution_id
+      JOIN assistant_proposals p ON p.tenant_id=o.tenant_id AND p.provider_id=o.provider_id AND p.proposal_id=o.proposal_id AND p.state='applied'
+      JOIN inbox_actions i ON i.tenant_id=l.tenant_id AND i.provider_id=l.provider_id AND i.action_key=l.inbox_action_key AND i.request_id=l.request_id AND i.state='applied' AND i.result_version=l.request_version
+      JOIN assistant_events a ON a.tenant_id=o.tenant_id AND a.provider_id=o.provider_id AND a.proposal_id=o.proposal_id AND a.actor_id=l.executing_actor_id AND a.event='applied' AND a.occurred_at=l.server_timestamp
+      WHERE o.outbox_id=?${tenantId?' AND o.tenant_id=?':''}`).get(...(tenantId?[outboxId,tenantId]:[outboxId]))
+    if(execution)return execution
+    const confirmation=this.db.prepare(`SELECT 'seeker_confirmation' AS source_kind,o.*,l.seeker_actor_id,l.authorised_role,l.authority_ref,l.source_event_id,l.event_version,l.server_timestamp,a.event_type AS audit_event_type,a.request_version AS audit_request_version
+      FROM seeker_confirmation_provenance_outbox o
+      JOIN seeker_confirmation_lineage l ON l.tenant_id=o.tenant_id AND l.provider_id=o.provider_id AND l.request_id=o.request_id AND l.confirmation_id=o.confirmation_id
+      JOIN care_audit_events a ON a.event_id=l.source_event_id AND a.tenant_id=o.tenant_id AND a.request_id=o.request_id
+      WHERE o.outbox_id=?${tenantId?' AND o.tenant_id=?':''}`).get(...(tenantId?[outboxId,tenantId]:[outboxId]))
+    if(confirmation)return confirmation
+    if(this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='followup_provenance_outbox'").get()){
+      const followup=this.db.prepare(`SELECT 'followup' AS source_kind,o.*,l.provider_id,l.seeker_actor_id,l.scheduling_actor_id,l.authority_ref,l.purpose,l.consent_version,l.source_event_seq,l.event_version,l.server_timestamp,e.event,e.at AS source_event_at
+        FROM followup_provenance_outbox o JOIN followup_provenance_lineage l ON l.followup_id=o.followup_id AND l.tenant_id=o.tenant_id
+        JOIN workspace_followup_events e ON e.seq=l.source_event_seq AND e.followup_id=o.followup_id AND e.tenant=o.tenant_id
+        WHERE o.outbox_id=?${tenantId?' AND o.tenant_id=?':''}`).get(...(tenantId?[outboxId,tenantId]:[outboxId]))
+      if(followup)return followup
+    }
+    if(this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='crm_handoff_outbox'").get()){
+      const crm=this.db.prepare(`SELECT 'crm_handoff' AS source_kind,* FROM crm_handoff_outbox WHERE id=?${tenantId?' AND tenant_id=?':''}`).get(...(tenantId?[outboxId,tenantId]:[outboxId]))
+      if(crm)return crm
+    }
+    return this.db.prepare(`SELECT 'laboratory_fulfilment' AS source_kind,o.*,l.fulfilment_id,l.milestone,l.actor_id,l.authorised_role,l.policy_ref,l.source_event_id,l.previous_milestone,l.event_version,l.server_timestamp,a.event_type AS audit_event_type,a.request_version AS audit_request_version
+      FROM laboratory_fulfilment_provenance_outbox o
+      JOIN laboratory_fulfilment_lineage l ON l.tenant_id=o.tenant_id AND l.provider_id=o.provider_id AND l.request_id=o.request_id AND l.fulfilment_id=o.fulfilment_id
+      JOIN care_audit_events a ON a.event_id=l.source_event_id AND a.tenant_id=o.tenant_id AND a.request_id=o.request_id
+      WHERE o.outbox_id=?${tenantId?' AND o.tenant_id=?':''}`).get(...(tenantId?[outboxId,tenantId]:[outboxId]))
+  }
+  private validSource(row:any){
+    if(!row||(String(row.source_kind)==='crm_handoff'? !['pending','retryable','accepted','delivered'].includes(String(row.state)):String(row.state)!=='pending_projection'))return false
+    if(String(row.source_kind)==='care')return String(row.context_version)==='v1'&&String(row.correlation_id)===`care:${row.request_id}`&&/^[A-Za-z0-9._:-]{1,160}$/.test(String(row.source_fingerprint))
+    if(String(row.source_kind)==='provider_approval')return String(row.policy_ref)==='provider_assistant_human_approval:1'&&Number(row.event_version)===1&&/^[A-Za-z0-9._:-]{1,160}$/.test(String(row.decision_id))&&String(row.correlation_id)===`provider-approval:${row.tenant_id}:${row.provider_id}:${row.proposal_id}`&&Number.isSafeInteger(Number(row.approval_audit_seq))
+    if(String(row.source_kind)==='provider_execution')return String(row.policy_ref)==='provider_assistant_human_approval:1'&&Number(row.event_version)===1&&/^[A-Za-z0-9._:-]{1,160}$/.test(String(row.execution_id))&&String(row.correlation_id)===`provider-execution:${row.tenant_id}:${row.provider_id}:${row.proposal_id}:${row.request_version}`&&Number.isSafeInteger(Number(row.execution_audit_seq))
+    if(String(row.source_kind)==='seeker_confirmation')return String(row.authorised_role)==='seeker'&&String(row.authority_ref)==='diagnostic_report_grant:1'&&Number(row.event_version)===1&&Number.isSafeInteger(Number(row.audit_request_version))&&String(row.correlation_id)===`seeker-confirmation:${row.request_id}:${row.audit_request_version}`&&String(row.source_event_id)===`${row.request_id}:${row.audit_request_version}:seeker_outcome_confirmed`&&String(row.audit_event_type)==='seeker_outcome_confirmed'
+    if(String(row.source_kind)==='followup')return Number(row.event_version)===1&&Number(row.consent_version)>0&&String(row.authority_ref).startsWith('followup-consent:')&&String(row.correlation_id)===`care:${row.request_id}`&&String(row.event)==='scheduled'&&Number.isSafeInteger(Number(row.source_event_seq))&&/^[A-Za-z0-9._:-]{1,160}$/.test(String(row.followup_id))
+    if(String(row.source_kind)==='crm_handoff')return String(row.payload_schema_version)==='v1'&&Number(row.event_version)===1&&['create','update','status'].includes(String(row.event_type))&&/^[A-Za-z0-9._:-]{1,160}$/.test(String(row.id))&&String(row.correlation_id)===`care:${row.transaction_id}`&&String(row.state)!=='dead_letter'
+    if(String(row.source_kind)!=='laboratory_fulfilment'||Number(row.event_version)!==1||!Number.isSafeInteger(Number(row.audit_request_version))||String(row.correlation_id)!==(String(row.milestone)==='report_released'?`laboratory-release:${row.request_id}:${row.audit_request_version}`:`laboratory-fulfilment:${row.tenant_id}:${row.provider_id}:${row.request_id}:${row.audit_request_version}`)||!/^[A-Za-z0-9._:-]{1,160}$/.test(String(row.fulfilment_id)))return false
+    return String(row.milestone)==='sample_collected'&&String(row.authorised_role)==='collector'&&String(row.policy_ref)==='diagnostic_custody_collection_authority:1'&&String(row.audit_event_type)==='diagnostic_collected'||String(row.milestone)==='specimen_received'&&String(row.previous_milestone)==='in_transit'&&String(row.authorised_role)==='lab'&&String(row.policy_ref)==='diagnostic_laboratory_receipt_authority:1'&&String(row.audit_event_type)==='diagnostic_received'||String(row.milestone)==='processing_completed'&&String(row.previous_milestone)==='specimen_accepted'&&String(row.authorised_role)==='lab'&&String(row.policy_ref)==='diagnostic_laboratory_processing_authority:1'&&String(row.audit_event_type)==='diagnostic_processing_completed'||String(row.milestone)==='quality_reviewed'&&String(row.previous_milestone)==='processing_completed'&&String(row.authorised_role)==='lab'&&String(row.policy_ref)==='diagnostic_laboratory_quality_review_authority:1'&&String(row.audit_event_type)==='diagnostic_quality_reviewed'||String(row.milestone)==='report_released'&&String(row.previous_milestone)==='quality_reviewed'&&String(row.authorised_role)==='lab'&&String(row.policy_ref)==='diagnostic_laboratory_recollection_report_release_authority:1'&&String(row.audit_event_type)==='diagnostic_report_released'
+  }
+  private eventFor(row:any,previousEventId:string|null):ProvenanceEvent {
+    if(String(row.source_kind)==='care')return {id:String(row.outbox_id),tenantId:String(row.tenant_id),actorId:String(row.actor_id),actorRole:String(row.actor_role),consentRef:String(row.consent_ref),transactionId:String(row.request_id),correlationId:String(row.correlation_id),sourceEventId:String(row.audit_event_id),schemaVersion:'v1',action:'care_request_created',occurredAt:String(row.created_at),previousEventId,payloadDigest:`sha256:${createHash('sha256').update(`${row.outbox_id}:${row.source_fingerprint}:${row.context_version}`).digest('hex')}`,category:'care_metadata'}
+    // The v1 ledger names this required field consentRef. For provider decisions
+    // it carries the actual server-owned processing-authority policy reference,
+    // not an invented seeker-consent assertion.
+    const authority=String(row.policy_ref)
+    if(String(row.source_kind)==='crm_handoff'){const payload=[String(row.id),String(row.tenant_id),String(row.actor_id),String(row.consent_ref),String(row.proposal_id),String(row.transaction_id),String(row.correlation_id),String(row.source_event_fingerprint),Number(row.event_version),String(row.idempotency_key),String(row.event_type),String(row.occurred_at),String(row.payload_schema_version),String(row.fingerprint)];return {id:String(row.id),tenantId:String(row.tenant_id),actorId:String(row.actor_id),actorRole:'system',consentRef:String(row.consent_ref),transactionId:String(row.transaction_id),correlationId:String(row.correlation_id),sourceEventId:JSON.parse(String(row.provenance_json)).eventId,schemaVersion:'v1',action:'crm_handoff_staged',occurredAt:String(row.occurred_at),previousEventId,payloadDigest:`sha256:${createHash('sha256').update(JSON.stringify(payload)).digest('hex')}`,category:'crm_handoff_metadata'}}
+    if(String(row.source_kind)==='seeker_confirmation'){const authority=String(row.authority_ref),payload=[String(row.outbox_id),String(row.tenant_id),String(row.provider_id),String(row.request_id),String(row.confirmation_id),String(row.seeker_actor_id),authority,String(row.correlation_id),String(row.source_event_id),Number(row.event_version),String(row.server_timestamp)];return {id:String(row.outbox_id),tenantId:String(row.tenant_id),actorId:String(row.seeker_actor_id),actorRole:'seeker',consentRef:authority,transactionId:String(row.confirmation_id),correlationId:String(row.correlation_id),sourceEventId:String(row.source_event_id),schemaVersion:'v1',action:'seeker_service_outcome_confirmed',occurredAt:String(row.server_timestamp),previousEventId,payloadDigest:`sha256:${createHash('sha256').update(JSON.stringify(payload)).digest('hex')}`,category:'seeker_confirmation_metadata'}}
+    if(String(row.source_kind)==='followup'){const authority=String(row.authority_ref),payload=[String(row.outbox_id),String(row.tenant_id),String(row.provider_id),String(row.request_id),String(row.followup_id),String(row.seeker_actor_id),String(row.scheduling_actor_id),authority,String(row.purpose),Number(row.consent_version),String(row.correlation_id),Number(row.source_event_seq),Number(row.event_version),String(row.server_timestamp)];return {id:String(row.outbox_id),tenantId:String(row.tenant_id),actorId:String(row.scheduling_actor_id),actorRole:'owner',consentRef:authority,transactionId:String(row.followup_id),correlationId:String(row.correlation_id),sourceEventId:`followup-schedule:${row.followup_id}:${row.source_event_seq}`,schemaVersion:'v1',action:'consent_authorised_followup_scheduled',occurredAt:String(row.server_timestamp),previousEventId,payloadDigest:`sha256:${createHash('sha256').update(JSON.stringify(payload)).digest('hex')}`,category:'followup_metadata'}}
+    if(String(row.source_kind)==='laboratory_fulfilment'){const payload=[String(row.outbox_id),String(row.tenant_id),String(row.provider_id),String(row.request_id),String(row.fulfilment_id),String(row.milestone),String(row.actor_id),String(row.authorised_role),authority,String(row.correlation_id),String(row.source_event_id),String(row.previous_milestone??''),Number(row.event_version),String(row.server_timestamp)],action={sample_collected:'laboratory_sample_collected',specimen_received:'laboratory_specimen_received',processing_completed:'laboratory_processing_completed',quality_reviewed:'laboratory_quality_reviewed',report_released:'laboratory_recollection_report_released'}[String(row.milestone)];return {id:String(row.outbox_id),tenantId:String(row.tenant_id),actorId:String(row.actor_id),actorRole:String(row.authorised_role),consentRef:authority,transactionId:String(row.fulfilment_id),correlationId:String(row.correlation_id),sourceEventId:String(row.source_event_id),schemaVersion:'v1',action:String(action),occurredAt:String(row.server_timestamp),previousEventId,payloadDigest:`sha256:${createHash('sha256').update(JSON.stringify(payload)).digest('hex')}`,category:'laboratory_fulfilment_metadata'}}
+    if(String(row.source_kind)==='provider_execution'){const payload=[String(row.outbox_id),String(row.tenant_id),String(row.provider_id),String(row.proposal_id),String(row.execution_id),String(row.approval_decision_id),String(row.inbox_action_key),String(row.executing_actor_id),String(row.authorised_role),authority,String(row.correlation_id),String(row.request_id),Number(row.request_version),Number(row.event_version),Number(row.execution_audit_seq),String(row.server_timestamp)];return {id:String(row.outbox_id),tenantId:String(row.tenant_id),actorId:String(row.executing_actor_id),actorRole:String(row.authorised_role),consentRef:authority,transactionId:String(row.execution_id),correlationId:String(row.correlation_id),sourceEventId:`provider-execution-audit:${row.execution_audit_seq}`,schemaVersion:'v1',action:'provider_assistant_executed',occurredAt:String(row.server_timestamp),previousEventId,payloadDigest:`sha256:${createHash('sha256').update(JSON.stringify(payload)).digest('hex')}`,category:'provider_execution_metadata'}}
+    const payload=[String(row.outbox_id),String(row.tenant_id),String(row.provider_id),String(row.proposal_id),String(row.decision_id),String(row.approving_actor_id),String(row.authorised_role),authority,String(row.correlation_id),Number(row.event_version),Number(row.approval_audit_seq),String(row.server_timestamp)]
+    return {id:String(row.outbox_id),tenantId:String(row.tenant_id),actorId:String(row.approving_actor_id),actorRole:String(row.authorised_role),consentRef:authority,transactionId:String(row.decision_id),correlationId:String(row.correlation_id),sourceEventId:`provider-approval-audit:${row.approval_audit_seq}`,schemaVersion:'v1',action:'provider_assistant_approved',occurredAt:String(row.server_timestamp),previousEventId,payloadDigest:`sha256:${createHash('sha256').update(JSON.stringify(payload)).digest('hex')}`,category:'provider_approval_metadata'}
+  }
+  /** Database transaction and conditional update make ownership exclusive. */
+  claimPendingProjection(tenantId:string,outboxId:string,workerId:string,leaseMs:number){
+    if(this.testFaults.beforeClaim)throw Error('TEST_CRASH_BEFORE_CLAIM')
+    if(!/^[A-Za-z0-9._:-]{1,160}$/.test(workerId)||leaseMs<1||leaseMs>300000)throw Error('DENIED')
+    const at=this.now(),until=new Date(Date.parse(at)+leaseMs).toISOString();this.db.exec('BEGIN IMMEDIATE')
+    try { const source=this.projectionSource(outboxId,tenantId);if(!source)throw Error('DENIED')
+      this.db.prepare("INSERT INTO governed_provenance_projection_status(outbox_id,tenant_id,state,attempts,last_error,updated_at,worker_id,lease_expires_at,fence_token,attempt_count,next_retry_at,last_failure_code,claimed_at,acknowledged_at) VALUES(?,?,'pending_projection',0,NULL,?,NULL,NULL,0,0,NULL,NULL,NULL,NULL) ON CONFLICT(outbox_id) DO NOTHING").run(outboxId,tenantId,at)
+      const changed=this.db.prepare("UPDATE governed_provenance_projection_status SET state='projecting',worker_id=?,lease_expires_at=?,fence_token=fence_token+1,attempt_count=attempt_count+1,claimed_at=?,updated_at=? WHERE outbox_id=? AND tenant_id=? AND state IN ('pending_projection','projecting') AND (state='pending_projection' OR lease_expires_at<?) AND (next_retry_at IS NULL OR next_retry_at<=?)").run(workerId,until,at,at,outboxId,tenantId,at,at).changes
+      if(changed!==1)throw Error('CLAIM_UNAVAILABLE');const claim=this.db.prepare('SELECT fence_token,lease_expires_at FROM governed_provenance_projection_status WHERE outbox_id=? AND tenant_id=?').get(outboxId,tenantId) as any;this.db.exec('COMMIT');if(this.testFaults.afterClaim)throw Error('TEST_CRASH_AFTER_CLAIM');return {fenceToken:Number(claim.fence_token),leaseExpiresAt:String(claim.lease_expires_at)}
+    }catch(e){this.db.exec('ROLLBACK');throw e}
+  }
+  renewProjectionLease(tenantId:string,outboxId:string,workerId:string,fenceToken:number,leaseMs:number){const at=this.now(),until=new Date(Date.parse(at)+leaseMs).toISOString(),changed=this.db.prepare("UPDATE governed_provenance_projection_status SET lease_expires_at=?,updated_at=? WHERE outbox_id=? AND tenant_id=? AND state='projecting' AND worker_id=? AND fence_token=? AND lease_expires_at>?").run(until,at,outboxId,tenantId,workerId,fenceToken,at).changes;if(changed!==1)throw Error('OWNERSHIP_LOST');return {leaseExpiresAt:until}}
+  releaseProjectionClaim(tenantId:string,outboxId:string,workerId:string,fenceToken:number){const at=this.now(),changed=this.db.prepare("UPDATE governed_provenance_projection_status SET state='pending_projection',worker_id=NULL,lease_expires_at=NULL,next_retry_at=?,updated_at=? WHERE outbox_id=? AND tenant_id=? AND state='projecting' AND worker_id=? AND fence_token=? AND lease_expires_at>?").run(at,at,outboxId,tenantId,workerId,fenceToken,at).changes;if(changed!==1)throw Error('OWNERSHIP_LOST')}
+  failProjection(tenantId:string,outboxId:string,workerId:string,fenceToken:number,code:'TRANSIENT'|'INTEGRITY_FAILURE',maxAttempts=3){
+    const at=this.now(),row=this.db.prepare("SELECT attempt_count FROM governed_provenance_projection_status WHERE outbox_id=? AND tenant_id=? AND state='projecting' AND worker_id=? AND fence_token=? AND lease_expires_at>?").get(outboxId,tenantId,workerId,fenceToken,at) as any
+    if(!row)throw Error('OWNERSHIP_LOST');const attempts=Number(row.attempt_count),blocked=code==='INTEGRITY_FAILURE'||attempts>=maxAttempts,next=blocked?null:new Date(Date.parse(at)+Math.min(60000,1000*2**Math.max(0,attempts-1))).toISOString()
+    const changed=this.db.prepare("UPDATE governed_provenance_projection_status SET state=?,worker_id=NULL,lease_expires_at=NULL,next_retry_at=?,last_failure_code=?,last_error=?,updated_at=? WHERE outbox_id=? AND tenant_id=? AND state='projecting' AND worker_id=? AND fence_token=? AND lease_expires_at>?").run(blocked?'blocked':'pending_projection',next,code,code,at,outboxId,tenantId,workerId,fenceToken,at).changes
+    if(changed!==1)throw Error('OWNERSHIP_LOST');return {state:blocked?'blocked' as const:'pending_projection' as const,nextRetryAt:next}
+  }
+  acknowledgeProjection(tenantId:string,outboxId:string,workerId:string,fenceToken:number){
+    const at=this.now(),row=this.projectionSource(outboxId,tenantId)
+    if(!row||!this.validSource(row))throw Error('EVIDENCE_MISSING');const actual=this.ledger.readVerifiedEvent(tenantId,outboxId),expected=this.eventFor(row,actual.previousEventId)
+    if(!this.ledger.matchesVerifiedEvent(expected))throw Error('EVIDENCE_MISMATCH')
+    this.db.exec('BEGIN IMMEDIATE')
+    try { if(this.testFaults.beforeAcknowledgeCommit)throw Error('TEST_CRASH_BEFORE_ACK')
+      const changed=this.db.prepare("UPDATE governed_provenance_projection_status SET state='verified_projection',acknowledged_at=?,updated_at=? WHERE outbox_id=? AND tenant_id=? AND state='projecting' AND worker_id=? AND fence_token=? AND lease_expires_at>?").run(at,at,outboxId,tenantId,workerId,fenceToken,at).changes
+      if(changed!==1)throw Error('OWNERSHIP_LOST');this.testHooks.afterAcknowledgementStaged?.();this.db.exec('COMMIT');this.testHooks.afterAcknowledgementCommitted?.();if(this.testFaults.afterAcknowledgeCommit)throw Error('TEST_CRASH_AFTER_ACK');return {state:'verified_projection' as const}
+    } catch(error){try{this.db.exec('ROLLBACK')}catch{}throw error}
+  }
+  async project(outboxId:string, authorizer:ProvenanceAuthorizer){
+    const row=this.projectionSource(outboxId)
+    if(!row)throw Error('BLOCKED')
+    const status=this.db.prepare('SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?').get(outboxId) as any
+    if(status?.state==='verified_projection')return {state:'verified_projection' as const}
+    if(!this.validSource(row))throw Error('BLOCKED')
+    this.db.prepare("INSERT INTO governed_provenance_projection_status(outbox_id,tenant_id,state,attempts,last_error,updated_at) VALUES(?,?, 'projecting',1,NULL,?) ON CONFLICT(outbox_id) DO UPDATE SET state='projecting',attempts=attempts+1,last_error=NULL,updated_at=excluded.updated_at").run(outboxId,row.tenant_id,this.now())
+    const previous=this.ledger.verify(String(row.tenant_id));if(!previous.ok){this.block(outboxId,String(row.tenant_id),'BROKEN_CHAIN');throw Error('BROKEN_CHAIN')}
+    if(this.ledger.hasVerifiedEvent(String(row.tenant_id),outboxId))return {state:'projecting' as const,eventId:outboxId}
+    const event=this.eventFor(row,previous.count?this.ledger.headEventId(String(row.tenant_id)):null)
+    try { if(this.testFaults.beforeAppend)throw Error('TEST_CRASH_BEFORE_APPEND');await this.ledger.append(event,authorizer);const verified=this.ledger.verify(event.tenantId);if(!verified.ok)throw Error('BROKEN_CHAIN');if(this.testFaults.afterAppend)throw Error('TEST_CRASH_AFTER_APPEND');return {state:'projecting' as const,eventId:event.id} } catch(error){this.block(outboxId,String(row.tenant_id),error instanceof Error?error.message:'FAILED');throw error}
+  }
+  /** Append under an already claimed lease; provider decision consumers use this path. */
+  async projectClaimed(tenantId:string,outboxId:string,workerId:string,fenceToken:number,authorizer:ProvenanceAuthorizer){
+    const at=this.now(),row=this.projectionSource(outboxId,tenantId)
+    if(!row||!this.validSource(row))throw Error('BLOCKED')
+    const claim=this.db.prepare("SELECT 1 FROM governed_provenance_projection_status WHERE outbox_id=? AND tenant_id=? AND state='projecting' AND worker_id=? AND fence_token=? AND lease_expires_at>?").get(outboxId,tenantId,workerId,fenceToken,at)
+    if(!claim)throw Error('OWNERSHIP_LOST')
+    const integrity=this.ledger.verify(tenantId);if(!integrity.ok)throw Error('BROKEN_CHAIN')
+    if(this.ledger.hasVerifiedEvent(tenantId,outboxId)){
+      const existing=this.ledger.readVerifiedEvent(tenantId,outboxId)
+      if(!this.ledger.matchesVerifiedEvent(this.eventFor(row,existing.previousEventId)))throw Error('EVIDENCE_MISMATCH')
+      return {state:'projecting' as const,eventId:outboxId}
+    }
+    const event=this.eventFor(row,integrity.count?this.ledger.headEventId(tenantId):null)
+    await this.ledger.append(event,authorizer)
+    if(!this.ledger.verify(tenantId).ok)throw Error('BROKEN_CHAIN')
+    return {state:'projecting' as const,eventId:outboxId}
+  }
+  private block(id:string,tenant:string,error:string){this.db.prepare("INSERT INTO governed_provenance_projection_status(outbox_id,tenant_id,state,attempts,last_error,updated_at) VALUES(?,?, 'blocked',1,?,?) ON CONFLICT(outbox_id) DO UPDATE SET state='blocked',last_error=excluded.last_error,updated_at=excluded.updated_at").run(id,tenant,error.slice(0,100),this.now())}
+}

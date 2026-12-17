@@ -1,0 +1,157 @@
+# WhatsMedi™ — FINAL Universal Financial Transactions Structure V4.0
+**Doc ID:** WM-FIN-UNIVERSAL-004 | **Date:** 28 October 2026 | **Status:** Authoritative intended BUSINESS DESIGN, documentation only (Draft PR #19). Not deployed, not a signed merchant agreement, not a legal clearance, not verified bank/PSP integration.
+
+## 0. Final owner decisions, precedence and terms
+1. **Every chargeable WhatsMedi-owned service requires prepaid funding before activation.** Confirm **posted and reconciled receipt in WhatsMedi's designated own bank account** before the amount enters a spendable provider account. A screenshot, promise, UPI initiated, payment gateway authorised/captured or unsettled PA payout is **not eligible**. Some payment methods settle later; service activation is deliberately delayed. Reversals and chargebacks still require liquidity buffer.
+2. **NO routine credit:** No negative wallet balances, overdraft, accounts receivable for deferred provider charges, postpaid API overages, unsecured provider fee receivables, unfunded bookings or automatic free vendor usage. All chargeable operations are authorisation-gated, idempotent and financially bounded.
+3. **No crypto, blockchain, tradable tokens or privately-issued healthcare money.** Provider-specific *WhatsMedi Tokens* (WMT) are only **non-transferable prepaid units for services sold by WhatsMedi itself**. They are not a currency or a way to pay third-party healthcare merchants. Customer bank receipts, financial books, tax invoices, refunds and merchant settlements are **always INR**.
+4. **Transaction fees 5/7/9% stay in INR.** They are **never WMT-denominated or deducted from WMT**. Their eligibility depends on specific category, written provider contract, legal permission, actual service and earning condition; clinical/diagnostic referral-fee percentages blocked by default.
+5. **Provider healthcare service bills** paid by seeker/insurer/employer are separate **merchant money**, collected/settled via actual provider or RBI-regulated bank/PA. WhatsMedi never treats this GMV or PSP escrow as its bank balance/own revenue; do not hold/delay third-party payouts outside approved processor rules.
+6. **Emergency safety, necessary clinician communication, patient records and consumer rights** are never conditional on a prepaid provider wallet. Fail closed for chargeable automation, not for clinical safety.
+
+**Supersedes** contradictions in V1 "INR only (no tokens)" and V2 "5/7/9 transaction fee via WMT" documentation. The correct final structure is **two isolated provider prepaid accounts + a separate medical merchant payment rail**, with financial statements in INR.
+
+## 1. Revenue and charging — all nine engines, without double billing
+
+| Engine | Payer | Advance/payment | Service/recognition |
+|---|---|---|---|
+| 1 Eligible Universal Transaction OS | provider or contracted network | bank-received provider **₹ transaction-fee advance** | signed fee policy for 5% Core, 7% Assisted, 9% Managed, eligible SaaS 3%/2% or custom; calculate/hold in INR prior to chargeable booking and earn only on verified contracted milestone |
+| 2 WhatsMedi One SaaS | provider | upfront real ₹ plan period | plan entitlement, seats/modules/branches; included usage not billed twice |
+| 3 MedCareGPT/AI Agents | provider or sponsor | real ₹ bank-funded **WMT service entitlement** | verified actual provider model usage; metered charge in WMT with INR financial equivalent |
+| 4 WhatsApp/BSP messaging | provider | bank-funded WMT or contracted ₹ allowance | allowed template/message operation under actual recipient consent/window; cost allocation transparent |
+| 5 Payment/finance software | provider or enterprise | prepaid INR or WMT service entitlement if contracted | separately sold invoice/reconciliation software; third-party gateway charges are not automatically platform revenue |
+| 6 Corporate/insurance/employer | enterprise counterparty | upfront ₹ subscription, covered-member period or funded milestones | governed member/workflow access, legal insurer/TPA classification; no employer access to clinical reports |
+| 7 APIs/white-label | business/developer | prepaid ₹ period and/or issuer-only WMT usage pool | API calls, agents and licensed workflows with allowance ceilings |
+| 8 Analytics/implementation | provider/enterprise | prepaid ₹ or phase-funded milestones | actual services/software delivered; no sale of patient-identifiable health data |
+| 9 Seeker/family premium | seeker/sponsor | opt-in upfront ₹, possibly separate own-service units once approved | nonessential premium service; free basic/emergency safety remains |
+
+Every plan clearly discloses included services, third-party PSP/BSP fees, GST, cancellation/refund terms, available balance and price version. No stacking multiple fees for the same underlying included work.
+
+## 2. Universal rate card: proposal, not a legal licence
+
+| Service option | Indicative provider fee | Monthly software fee | Guard |
+|---|---:|---:|---|
+| No provider agreement | 0% | ₹0 | Factual discovery/external handoff only |
+| Eligible Core | 5% | ₹0 | valid contract, service and explicit legal fee clearance |
+| Eligible Assisted | 7% | ₹0 | genuinely additional coordination included in SOW |
+| Eligible Managed | 9% | ₹0 | additional documented fulfilment operations, no emergency paywall |
+| Growth subscribed | 3% | ₹1,499 | rate applies only to independently cleared fee category |
+| Pro subscribed | 2% | ₹3,999 | ditto, SaaS separate |
+| Enterprise/network | negotiated | negotiated | negotiated evidence-based licence / transaction terms |
+| Physician/diagnostic referral and other restricted clinical cases | **0% patient-linked referral fee by default** | genuine independently valuable SaaS/AI/admin fees | Healthcare-regulatory counsel must approve actual category fee method |
+
+Optional Core volume discount on monthly verified eligible GMV: first ₹5 lakh @5%, next ₹20 lakh @4%, above ₹25 lakh @3% on **marginal** bands (no retroactive repricing). Uncontracted revenue and noneligible care excluded.
+
+**Care/legal gate:** NMC Medical Ethics Regulations 2002 §6.4 ban physician fee-splitting/patient procurement/rewards in specified medical and diagnostic referral cases; October 2026 NMC advertising guidance also merits counsel scrutiny. Provider signing a 5% commission document **cannot override law**. Pricing engine defaults 0% for unknown/high-risk categories until legally validated. Even a fixed *per-patient* lead charge may be prohibited in substance.
+
+## 3. Accounts, holders and genuine funds ownership
+
+### A. WhatsMedi bank receipts (real cash)
+Customer advances for **WhatsMedi-owned services** only. Bank verification must be from bank-originated entries and reconciliation, not PSP status alone. Customer reference, tenant, payer identity, bank value date, bank UTR/PSP linkage, amount, GST/accounting, reversal/chargeback flag, source signature/verification. Client cash advances are **not automatically revenue**; unapplied amounts are obligations/contract liabilities as applicable.
+
+### B. Provider INR Platform Fee Advance account (accounting sub-ledger, not transferable money wallet)
+Tracks **bank-cleared INR ₹** dedicated to eligible WhatsMedi service/transaction platform fees:
+- opening, deposits confirmed, available, reserved, earned/debited, released, corrected, refunded
+- no cash withdrawals or transfers to third-party merchants as a payment instrument
+- platform advance cannot pay patient medical bills or unrelated provider balances
+- financial preflight atomic hold **before** chargeable transaction commitment; no unpaid commission receivable
+- once the contract's fee-earning condition and verified evidence are satisfied, convert hold to earned INR charge/invoice (appropriate GST); on cancellation without earned obligation release/refund under lawful terms.
+
+### C. Provider AI & WhatsApp WMT Service Entitlement (nonmoney internal meter)
+A provider buys nontransferable WMT service entitlements **only after ₹ receipt in bank is confirmed**; a working hypothesis is 1 WMT = ₹1 of tax-exclusive issuer services, with fractional units and CA review. Use only for WhatsMedi-owned AI, agent usage, permitted messaging, software APIs and approved workflows, not platform 5/7/9 fee. Vendor model tokens are a distinct low-level usage measure (input/cached/output). WMT reserve before payable operation, consume measured service, release unused reserve; no overdraft or automatic vendor overages; vendor BYO key cannot be charged again as vendor token cost. Financial books record INR advance, earned INR value, taxes and liability.
+
+### D. Healthcare service merchant payment ledger (separate third-party money)
+Seeker/payer pays healthcare provider at licensed PSP/actual merchant. Capture, KYC, provider settlement, split when legal/contracted, refunds, disputes and reconciliation are PSP/provider events **not WhatsMedi bank receipts**. Provider does not become WhatsMedi SaaS subscriber merely by patient booking. No contractual provider fee unless valid transaction-only agreement or authorised contracted network revenue share. Patient must have appropriate provider identity and clinician contact.
+
+### E. Value Ledger and Cash Control Dashboard (not a money movement rail)
+Distinctly report:
+1. GMV: third-party service value; never count as WhatsMedi income.
+2. Bank cash received for WhatsMedi services; not all earned.
+3. Customer advance liabilities and refunds/taxes/chargebacks.
+4. Earned SaaS/AI/message and legally eligible platform fee revenue.
+5. Platform costs: AI vendor, BSP, gateway fees borne by WhatsMedi, human/support, cloud/security, marketing, taxes.
+6. Contribution margin, operating cash flow, real liquidity and cash runway.
+7. Merchant settlement accuracy, failures, and outstanding disputes.
+
+**Credit accounting clarification:** "Zero customer credit" means WhatsMedi does not lend/allow postpaid usage. The business balance sheet **will still contain legitimate accounting liabilities** for unapplied customer prepayments and occasional refunds. Those are not customer loan accounts.
+
+## 4. Actual flow — bank first (provider-facing service)
+
+1. **Provider agrees** to tier, contract/legal-category policy, defined service, amount, additional fees, GST and refund rules (never implied by provider being listed).
+2. **Provider deposits upfront ₹** to WhatsMedi's designated bank/payment collection channel. The PSP may take time to settle; **balance remains PENDING**.
+3. **Bank posted/reconciled**: trusted bank-originated receipt verified and attributed to correct tenant; only then INR fee advance or WMT entitlements become **AVAILABLE**. Reserve chargeback/refund exposure separately; clear entry not always irrevocable.
+4. **Seeker asks on WhatsApp** via public +91 7060 112 112. MedCareGPT checks safety, provider service capability and patient permission; both parties remain separate WhatsApp chats linked by request ID.
+5. **Classify transaction** by provider contract, payment integration grade, exact service, jurisdiction/legal allowance, verified quote and price.
+6. **Preflight financial check**: compute *maximum known contractually payable fee* and reserve available INR advance atomically; reserve WMT maximum for any **separately billable** AI/WhatsApp actions, excluding included plan work. If not funded, block **paid automation/paid booking commitment** and request top-up; free patient navigation, safety and lawful external handoff continue. No negative ledger.
+7. **Provider booking and patient payment**: independent provider actually confirms booking; patient money goes via approved PSP/actual provider and is never treated as WhatsMedi advance. A signed/payment callback shows real capture separately from merchant settlement; no fabricated status.
+8. **Service performed** under licensed professional and category-specific guardrails; verify clinical/operational milestones from authoritative provider evidence.
+9. **Earn the fee** only if contract legally makes it payable on verified milestone; debit previously held INR (with correct tax invoice); consume verified separately billable WMT operations; release surplus holds.
+10. **Reconcile** actual issuer bank cash/advance and revenue against provider service/PSP settlement, tax, refunds, reversals, clinical safety and Health OS/CRM audit.
+
+**Booking may remain PENDING even though WhatsMedi's fees are prefunded**: no prepayment system can make a doctor confirm a time, force provider service fulfilment or eliminate bank/PSP delays. Accuracy beats false success.
+
+## 5. Monetary example — one legally eligible, *nonclinical* service
+
+Provider already prepaid **₹1,000** to fee-advance ledger and separately bought **500 WMT** for its own AI/communications. These are two separately received and reconciled ₹ recharges to WhatsMedi, not patient money.
+
+Seeker requests ₹2,000 eligible wellness service; contracted Core 5% legally approved:
+- reserve **₹100** fee advance. INR provider advance: ₹1,000 total, ₹900 spendable and ₹100 held.
+- separately bill 8 WMT of actual non-bundled AI services only if contract and rate card disclose; AI balance becomes 492 WMT. ₹ equivalents remain in accounts.
+- patient pays ₹2,000 to actual wellness provider (or licensed merchant PSP).
+- provider completes eligible service with evidence → WhatsMedi earns ₹100 from the reserved **INR** fee advance. WMT is **not** used for the 5%.
+- example gateway cost if provider-borne ₹30, charged by PSP from provider's medical-service settlement, makes provider receive **₹1,970** on that healthcare payment. Provider already prepaid its separate ₹100 and AI equivalent ₹8 to WhatsMedi. All-in pre-tax economic provider realisation on this order ≈ ₹2,000 − ₹30 − ₹100 − ₹8 = **₹1,862**. Do **not** deduct ₹100 again from provider's PSP settlement (double charging). The ₹100 is WhatsMedi's gross **earned fee** (not profit). Taxes/refunds/other costs omitted.
+- cancellation before fee-earning event → release ₹100 to spendable advance or lawful refund and apply WMT charges only for actual separately contracted work, not fictitious service completion.
+- if medical referral / lab referral fee is prohibited: 5% stays **₹0**, even if provider preloaded ₹1,000. Legitimate separately contracted SaaS/AI remains billable in accepted framework.
+- if provider is uncontracted: no INR fee reserve or WMT debit may be imposed; seeker keeps external provider navigation; fee owing by provider = 0.
+
+### Fee table at ₹2,000 eligible service
+- Core 5% = ₹100 reserve/earn, **INR**
+- Assisted 7% = ₹140 reserve/earn, **INR**
+- Managed 9% = ₹180 reserve/earn, **INR**
+These are alternative tiers, never additive; no WMT conversion.
+
+## 6. Provider status matrix — all provider ecosystems
+
+| Relationship | Access | WhatsMedi charge |
+|---|---|---|
+| Full SaaS + legally permitted transaction contract | authorised live adapter | prepaid SaaS/AI + eligible INR fee |
+| Transaction-only contract with merchant onboarding | supported verified booking route | prepaid eligible INR fee; optional WMT for agreed AI |
+| Contracted external network | network-certified provider scope | prepaid network/enterprise/technology earnings under signed network terms |
+| Fully unaffiliated provider, no agreement | factual discovery/external contact; real booking only if verified | **₹0 provider fee**; no unconsented debit, provider identity must be disclosed |
+| Government/scheme service | programme-authorised access | institutional approved software contracts only, no hidden entitlement surcharge |
+| Emergency | immediate safety support and trusted escalation | never payment-gate essential emergency help |
+
+All future provider classes join a common registry; unknown category transaction commission defaults off until legal review. Preserve provider-neutral clinical matching.
+
+## 7. Important operating rules / exceptions
+
+- **Cash-first is a rule for WhatsMedi-owned charges**, not a right to hold patient medical fees before care.
+- **No prepayment = no paid transaction commitment**. Patient can still receive necessary safety and informational handoff. Do not misrepresent this as actual care denial.
+- **All-in provider cost quote:** commission/service fee where lawful, processor/bank fees, AI & WhatsApp services (if not included), taxes, actual delivery/dispatch third parties and refund obligations must be shown. Platform 5% ≠ all-in provider 5%.
+- No credit for providers, no "temporarily negative" balance, no grace period, no silent autoload from expected settlement, no cross-provider offset, no manual bank reconciliation override without verified real funds and dual control.
+- Configure per-operation maximum spend, daily/provider/tenant budget caps, service/voice and BSP usage limits, low balance alerts, optional *preauthorised* auto-recharge only after actual bank receipt and within limit.
+- Prevent duplicate webhook, cross-tenant ledger spend, failed UPI screenshot, booking fraud, replay, lost bank settlement, reversed card charges and partial refunds through atomic idempotent financial operations and audit.
+- Customer advances are generally contract liabilities pending performance; keep tax/refund reserves. **Positive cash flow and profit cannot be guaranteed** merely by being prepaid. Plan a real 3–6 month unrestricted operating buffer and actual contribution-positive pricing.
+- Clinical laws: NMC §6.4 and 2026 advertising/lead generation guidance; WhatsApp Meta 2026 policy on regulated healthcare goods, consent/templates, direct clinician communication; RBI PA/issuer-only PPI boundary. Full INR/WMT terms and actual entity structure require qualified Indian legal/CA/PSP review.
+
+## 8. Implementation release gates
+
+**Gate 0 — legal/accounting:** provider fee eligibility per specialty, RBI PSP/PPI classification, merchant partner flow, Indian GST/Ind AS 115 tax and liability treatment, clear provider terms. Owner approvals.
+**Gate 1 — ledger contract and no-credit tests:** 3 rails strictly isolated, all monetary fields integer paise, signed tenant-scoped real bank receipt, no pending settlement activation, no negative amount.
+**Gate 2 — simulated end-to-end across core provider categories:** contracts, 5/7/9 INR reserve/earn/release, WMT hold/use/reverse, provider-pays gateway costs without double-debit, refunds, no contract, clinical commission block, data isolation and safety.
+**Gate 3 — PSP/bank production integration evidence:** actual bank deposited amounts, mapped invoice/provider, merchant settlements via authorised PA, chargeback/reserves and full reconciliation.
+**Gate 4 — single legally permitted live pilot:** real provider contract, top-up cleared, priced workflow delivered, fee legitimately earned, money reconciled; show accurate real service confirmation evidence.
+**Gate 5 — expansion:** all 12 primary provider families, then 40+ classes gradually after their unique clinical and commerce controls pass. Versioned fees/legislation and regular audit; controlled releases only.
+
+**PRODUCTION STATUS:** This is a **specification**, not production. Existing WACRM token counters and PR #19 proposed pricing function are NOT bank-confirmed prepaid billing or a live national payment network.
+
+## Official regulatory/reference starting points (verify with counsel before go-live)
+
+RBI Regulation of Payment Aggregators Directions 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896  
+RBI PPI Directions / closed-loop issuer-only restriction: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12156  
+NMC Medical Ethics Regulations 2002 §6.4: https://oldnmc.nmc.org.in/rules-regulations/code-of-medical-ethics-regulations-2002/  
+NMC public notice for October 6, 2026 ethical advertising guidelines: https://nmc.org.in/whats-new  
+MCA Ind AS 115 Revenue from Contracts with Customers: https://www.mca.gov.in/Ministry/pdf/IndAS115_2020_10112020.pdf  
+Meta WhatsApp Business Messaging Policy September 23, 2026: https://whatsappbusiness.com/policy/
+
+**ONE-LINE CANONICAL RULE:** **Cleared ₹ in WhatsMedi's bank first → fund the correct prepaid account → reserve full allowable charges → execute permitted service → verify and earn real fees → reconcile and protect unused provider advances. No provider credit, no crypto, no double charging and no false healthcare fulfilment.**

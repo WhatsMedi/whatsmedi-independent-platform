@@ -1,0 +1,41 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { fileURLToPath } from 'node:url'
+import { DatabaseSync } from 'node:sqlite'
+import { LocalSessions } from '../../platform-core/identity/local-session.mjs'
+
+test('staff invitations are single-use, tenant-scoped, durable and revoke access immediately', async t => {
+ const dir=mkdtempSync(join(tmpdir(),'wm-staff-')),file=join(dir,'synthetic.sqlite'),db=new DatabaseSync(file),sessions=new LocalSessions(db),password='synthetic-staff-test-password-2026'
+ sessions.provision('staff-tenant-owner',password,[{tenant:'staff-tenant',role:'owner'}]);sessions.provision('other-tenant-owner',password,[{tenant:'other-tenant',role:'owner'}]);sessions.provision('review-tenant-reviewer',password,[{tenant:'review-tenant',role:'reviewer'}]);db.close()
+ const port=33000+Math.floor(Math.random()*8000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url));let child
+ const start=async()=>{child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server failed')})])}
+ const stop=async()=>{if(child?.exitCode===null){child.kill();await once(child,'exit')}}
+ t.after(async()=>{await stop();rmSync(dir,{recursive:true,force:true})})
+ const post=async(path,body={},cookie='',csrf='')=>fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,'content-type':'application/json',cookie,'x-workspace-csrf':csrf},body:JSON.stringify(body)})
+ const login=async(id,secret=password)=>{const r=await post('login',{username:id,password:secret});assert.equal(r.status,200,`${id}: ${await r.text()}`);const cookie=r.headers.get('set-cookie').split(';')[0],context=await (await fetch(base+'/api/context',{headers:{cookie}})).json();return {cookie,csrf:context.csrf}}
+ await start()
+ assert.equal((await post('staff/invite',{branch:'main'})).status,403)
+ const owner=await login('staff-tenant-owner'),other=await login('other-tenant-owner')
+ assert.equal((await post('register',{kind:'organisation',category:'diagnostic',location:'Synthetic City'},owner.cookie,owner.csrf)).status,200)
+ assert.equal((await post('branch/create',{branchId:'main',location:'Synthetic City'},owner.cookie,owner.csrf)).status,200)
+ const invitation=await post('staff/invite',{branch:'main'},owner.cookie,owner.csrf);assert.equal(invitation.status,200);const code=(await invitation.json()).data.code;assert.match(code,/^[a-f0-9]{32}$/)
+ assert.notEqual((await post('staff/invite',{branch:'main'},other.cookie,other.csrf)).status,200)
+ const registration={handle:'nurse-one',password:'synthetic-staff-member-password',invitationCode:code}
+ const [first,second]=await Promise.all([post('register-staff',registration),post('register-staff',registration)]);assert.equal([first.status,second.status].filter(x=>x===200).length,1);assert.equal([first.status,second.status].filter(x=>x===400).length,1)
+ const accepted=first.status===200?await first.json():await second.json(),staffId=accepted.data.accountId
+ assert.notEqual((await post('register-staff',registration)).status,200)
+ const staffLogin=await login(staffId,registration.password),staffContext=await fetch(base+'/api/context',{headers:{cookie:staffLogin.cookie}});assert.equal(staffContext.status,200);assert.equal((await staffContext.json()).role,'staff')
+ const suspend=await post('staff/access',{accountId:staffId,active:false},owner.cookie,owner.csrf);assert.equal(suspend.status,200,await suspend.text())
+ assert.equal((await fetch(base+'/api/context',{headers:{cookie:staffLogin.cookie}})).status,401)
+ assert.notEqual((await post('staff/access',{accountId:staffId,active:true},other.cookie,other.csrf)).status,200)
+ assert.equal((await post('staff/access',{accountId:staffId,active:true},owner.cookie,owner.csrf)).status,200)
+ assert.equal((await fetch(base+'/api/context',{headers:{cookie:staffLogin.cookie}})).status,200)
+ await stop();await start()
+ assert.equal((await fetch(base+'/api/context',{headers:{cookie:staffLogin.cookie}})).status,200)
+ const verify=new DatabaseSync(file);assert.equal(verify.prepare("SELECT count(*) AS n FROM workspace_staff_audit WHERE event LIKE 'staff_%'").get().n>=3,true);assert.equal(verify.prepare("SELECT active FROM workspace_staff_scopes WHERE account_id=?").get(staffId).active,1);verify.close()
+})

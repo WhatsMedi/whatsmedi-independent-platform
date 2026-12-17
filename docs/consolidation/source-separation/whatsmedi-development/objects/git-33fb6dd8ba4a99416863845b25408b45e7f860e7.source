@@ -1,0 +1,65 @@
+/**
+ * WM-GEO-006: deterministic care-gap work-item state machine.
+ * Pure domain logic; no WhatsApp sends, no clinical treatment and no database writes.
+ * Enforce identities, tenant permissions, consent, provenance and role-based approval
+ * before calling these functions. Persistence needs a transactional version check.
+ */
+export type GapActionStatus = "identified" | "under_review" | "approved" |
+  "assigned" | "in_progress" | "resolved" | "rejected" | "cancelled";
+export type GapAction = {
+  id: string;
+  tenantId: string;
+  geoCode: string;
+  category: string;
+  sourceEventIds: readonly string[];
+  ownerId: string | null;
+  status: GapActionStatus;
+  version: number;
+  evidenceReference: string | null;
+  updatedAt: string;
+};
+export type GapActor = {
+  tenantId: string;
+  actorId: string;
+  role: "reviewer" | "coordinator" | "auditor";
+  authenticated: boolean;
+};
+export type TransitionResult = { ok: true; item: GapAction } | { ok: false; error: string };
+const transitions: Record<GapActionStatus, GapActionStatus[]> = {
+  identified: ["under_review", "cancelled"],
+  under_review: ["approved", "rejected", "cancelled"],
+  approved: ["assigned", "cancelled"],
+  assigned: ["in_progress", "cancelled"],
+  in_progress: ["resolved", "cancelled"],
+  resolved: [],
+  rejected: [],
+  cancelled: [],
+};
+export function advanceGapAction(
+  current: GapAction,
+  next: GapActionStatus,
+  actor: GapActor,
+  expectedVersion: number,
+  nowIso: string,
+  evidenceReference?: string,
+): TransitionResult {
+  if (!actor.authenticated || !actor.actorId || actor.tenantId !== current.tenantId) {
+    return { ok: false, error: "unauthorised_actor" };
+  }
+  if (expectedVersion !== current.version) return { ok: false, error: "version_conflict" };
+  if (!transitions[current.status].includes(next)) return { ok: false, error: "invalid_transition" };
+  if (actor.role === "auditor") return { ok: false, error: "read_only_role" };
+  if (next === "approved" && actor.role !== "reviewer") return { ok: false, error: "reviewer_required" };
+  if (next === "resolved" && (!evidenceReference || !evidenceReference.trim())) {
+    return { ok: false, error: "completion_evidence_required" };
+  }
+  if (next === "assigned" && !current.ownerId) return { ok: false, error: "owner_required" };
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(nowIso) || !Number.isFinite(Date.parse(nowIso))) {
+    return { ok: false, error: "invalid_timestamp" };
+  }
+  return { ok: true, item: {
+    ...current, status: next, version: current.version + 1,
+    evidenceReference: next === "resolved" ? evidenceReference!.trim() : current.evidenceReference,
+    updatedAt: nowIso,
+  }};
+}

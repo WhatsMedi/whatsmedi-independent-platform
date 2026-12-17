@@ -1,0 +1,103 @@
+# WHATSMEDI-PRODUCT-FIRST-001 — conversation-first homepage
+
+Date: 30 October 2026. This changes the existing P0-014 homepage in the isolated worktree. It does not deploy, enable a public AI service, or alter the pharmacy-first production alias.
+
+## What changed
+
+The former visible marketing hero is no longer the homepage entry point. The original WhatsMedi logo and shared navigation remain, but the first section is now an original product-oriented surface:
+
+- heading: **“How can I help with your health today?”**;
+- a large labelled public composer, visibly disabled;
+- task choices: Ask WhatsMedi, Understand reports, Find care and Family health;
+- seeker/family and provider entry routes plus an Early Access status link;
+- explicit notice that no public conversation or health-information collection is enabled; and
+- emergency/clinical/payment/booking boundary.
+
+The existing ecosystem, provider, product and Early Access content remains below this entry surface. This is an original WhatsMedi composition, not a copied OpenAI layout or interaction.
+
+## Safety and functionality boundary
+
+The public composer is deliberately a disabled `textarea` with a disabled button. It sends no request, has no form action, no browser storage and no secret. This avoids inventing conversation history, retention, consent, model training, or model invocation controls before their privacy/identity approval. Current [OpenAI Data Controls guidance](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) likewise distinguishes conversation history and data-use settings; WhatsMedi does not represent those controls as implemented.
+
+The only working synthetic conversation composition remains the private, unmounted server adapter from END-PRODUCT-002:
+
+```text
+opaque synthetic session
+→ existing governed durable admission / settled synthetic cost / provenance
+→ existing MedCareGPT structured fixture
+→ existing Health OS synthetic provider acceptance and completion
+→ metadata-only verified synthetic outcome
+```
+
+`test-synthetic-governed-workspace-preview.mjs` passes this path. It remains API-level, synthetic-only and inaccessible from the public homepage until a separately authorized private preview runtime exists.
+
+## Files changed
+
+- `apps/master-website/src/index.html`
+- `apps/master-website/src/conversation-first.css`
+- `apps/master-website/tools/test-website-browser.mjs`
+- `apps/master-website/tools/test-p0-prelaunch.mjs`
+- `WHATSMEDI_PRODUCT_FIRST_001_EVIDENCE.md`
+
+All previous workspace, design-system, product-page, Early Access and adapter files remain preserved.
+
+## Browser evidence
+
+The local website harness ran with Chrome and Playwright supplied only through runtime environment variables. It starts a local `127.0.0.1` static server and blocks all non-local browser requests.
+
+```powershell
+$env:WHATSMEDI_PLAYWRIGHT_PATH='C:\Users\pc\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
+$env:WHATSMEDI_CHROME_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:WHATSMEDI_BROWSER_EVIDENCE='<worktree>\apps\master-website\artifacts\whatsmedi-product-first-001-browser'
+node apps/master-website/tools/test-website-browser.mjs
+```
+
+Exit code: **0**.
+
+The browser test proves:
+
+| Check | Result |
+| --- | --- |
+| new conversation-first heading appears | PASS |
+| public composer is visible and disabled | PASS |
+| four task choices appear | PASS |
+| former `.wm-universal-intro` marketing hero is hidden | PASS |
+| desktop navigation, product pages, status panels and Escape behavior work | PASS |
+| mobile homepage and workspace have no horizontal overflow | PASS |
+| workspace remains disabled and status-labelled | PASS |
+
+Genuine before/after evidence:
+
+- before: `apps/master-website/artifacts/whatsmedi-end-product-003-browser/desktop-home.png`
+- after desktop: `apps/master-website/artifacts/whatsmedi-product-first-001-browser/desktop-home.png`
+- after mobile: `apps/master-website/artifacts/whatsmedi-product-first-001-browser/mobile-home.png`
+
+## Regression validation
+
+All succeeded with exit code 0 in this mission:
+
+```text
+node apps/master-website/tools/test-website-browser.mjs
+node apps/master-website/tools/test-p0-prelaunch.mjs
+node apps/master-website/tools/test-workspace-shell.mjs
+node apps/master-website/tools/test-design-system.mjs
+node apps/master-website/tools/test-four-healthcare-products.mjs
+node apps/master-website/tools/test-synthetic-preview-intake-handler.mjs
+node apps/master-website/tools/test-synthetic-governed-workspace-preview.mjs
+git diff --check
+```
+
+## Status
+
+| Area | Verdict |
+| --- | --- |
+| Conversation-first public product experience | PASS — local desktop/mobile evidence |
+| Public conversation | NO-GO — disabled intentionally |
+| Private governed synthetic conversation contract | PASS — API-level synthetic evidence |
+| Mounted authenticated preview conversation | PARTIAL / unmounted |
+| Public Early Access collection | NO-GO |
+| Production healthcare | NO-GO |
+
+## Remaining launch blockers and next step
+
+Public Early Access still requires founder/legal approval of the four contracts, notice/retention/duplicate policy, appointed non-production CRM tenant and owners, RLS, monitoring, backup/rollback and release ownership. The next smallest product step is not public activation: mount the existing synthetic adapter behind a server-only private-preview flag with authenticated cookie/session, CSRF, fixed origin and rate limits, then run the already-established browser harness with only `.test` fixtures.

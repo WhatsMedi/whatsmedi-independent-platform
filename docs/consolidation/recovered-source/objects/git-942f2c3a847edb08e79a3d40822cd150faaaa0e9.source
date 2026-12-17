@@ -1,0 +1,49 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { fileURLToPath } from 'node:url'
+import { DatabaseSync } from 'node:sqlite'
+import { LocalSessions } from '../../platform-core/identity/local-session.mjs'
+
+test('actual workspace authenticates approval, rejects escalation and preserves sessions across process restart', async t => {
+ const dir=mkdtempSync(join(tmpdir(),'wm-workspace-auth-')),db=new DatabaseSync(join(dir,'synthetic.sqlite')),auth=new LocalSessions(db),password='synthetic-test-password-2026'
+ for(const [id,tenant,role] of [['demo-a-owner','demo-a','owner'],['demo-a-reviewer','demo-a','reviewer'],['demo-b-reviewer','demo-b','reviewer'],['demo-a-partner','demo-a','partner']])auth.provision(id,password,[{tenant,role}])
+ db.close()
+ const port=32000+Math.floor(Math.random()*10000),base=`http://127.0.0.1:${port}`,server=fileURLToPath(new URL('../../apps/provider/local/server.mjs',import.meta.url));let child
+ async function start(){child=spawn(process.execPath,[server],{env:{...process.env,WHATSMEDI_PORT:String(port),WHATSMEDI_SYNTHETIC_DIR:dir,WHATSMEDI_PROCESS_INTERVAL_MS:'0'},stdio:['ignore','pipe','pipe']});await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server failed')})])}
+ async function stop(){if(child&&child.exitCode===null){child.kill();await once(child,'exit')}}
+ t.after(async()=>{await stop();rmSync(dir,{recursive:true,force:true})})
+ async function post(path,body={},cookie='',csrf=''){return fetch(base+'/api/'+path,{method:'POST',headers:{origin:base,'content-type':'application/json',cookie,'x-workspace-csrf':csrf},body:JSON.stringify(body)})}
+ async function login(id){const r=await post('login',{username:id,password});assert.equal(r.status,200);const cookie=r.headers.get('set-cookie').split(';')[0],c=await fetch(base+'/api/context',{headers:{cookie}});assert.equal(c.status,200);return {cookie,csrf:(await c.json()).csrf}}
+ await start()
+ assert.equal((await post('review',{decision:'verified'})).status,403)
+ const owner=await login('demo-a-owner')
+ assert.equal((await post('register',{kind:'organisation',category:'diagnostic',location:'Synthetic City'},owner.cookie,'invalid-csrf')).status,403)
+ assert.equal((await post('register',{kind:'organisation',category:'diagnostic',location:'Synthetic City'},owner.cookie,owner.csrf)).status,200)
+ assert.notEqual((await post('review',{decision:'verified',role:'reviewer'},owner.cookie,owner.csrf)).status,200)
+ assert.notEqual((await post('session',{tenant:'demo-a',role:'reviewer'},owner.cookie,owner.csrf)).status,200)
+ assert.notEqual((await post('session',{tenant:'demo-b',role:'owner'},owner.cookie,owner.csrf)).status,200)
+ const other=await login('demo-b-reviewer')
+ assert.notEqual((await post('review',{decision:'verified',tenant:'demo-a'},other.cookie,other.csrf)).status,200)
+ const partner=await login('demo-a-partner')
+ assert.equal((await post('partner/register',{name:'Synthetic partner'},partner.cookie,partner.csrf)).status,200)
+ for(const [tenant,role] of [['demo-a','reviewer'],['demo-a','admin'],['demo-b','partner']])assert.notEqual((await post('session',{tenant,role},partner.cookie,partner.csrf)).status,200)
+ assert.notEqual((await post('review',{decision:'verified'},partner.cookie,partner.csrf)).status,200)
+ const reviewer=await login('demo-a-reviewer')
+ await stop();await start()
+ const context=await fetch(base+'/api/context',{headers:{cookie:reviewer.cookie}});assert.equal(context.status,200);reviewer.csrf=(await context.json()).csrf
+ const pc=await fetch(base+'/api/context',{headers:{cookie:partner.cookie}});assert.equal(pc.status,200);const pctx=await pc.json();assert.equal(pctx.tenant,'demo-a');assert.equal(pctx.role,'partner');assert.equal((await post('partner/read',{},partner.cookie,pctx.csrf)).status,200);assert.notEqual((await post('session',{tenant:'demo-b',role:'partner'},partner.cookie,pctx.csrf)).status,200)
+ const revokeDb=new DatabaseSync(join(dir,'synthetic.sqlite'));revokeDb.prepare("UPDATE local_grants SET active=0 WHERE account_id='demo-a-partner' AND tenant_id='demo-a' AND role='partner'").run();revokeDb.close()
+ assert.equal((await fetch(base+'/api/context',{headers:{cookie:partner.cookie}})).status,401)
+ assert.equal((await post('partner/read',{},partner.cookie,pctx.csrf)).status,403)
+ assert.equal((await post('review',{decision:'verified'},reviewer.cookie,reviewer.csrf)).status,200)
+ assert.equal((await post('logout',{},reviewer.cookie,reviewer.csrf)).status,200)
+ await stop();await start()
+ assert.equal((await fetch(base+'/api/context',{headers:{cookie:reviewer.cookie}})).status,401)
+ assert.equal((await post('review',{decision:'verified'},reviewer.cookie,reviewer.csrf)).status,403)
+ assert.equal((await fetch(base+'/api/context',{headers:{cookie:partner.cookie}})).status,401)
+})

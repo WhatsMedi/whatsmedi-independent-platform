@@ -1,0 +1,11 @@
+#wmfix-site-nav .wmfix-brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;min-width:0}
+#wmfix-site-nav .wm-official-logo{display:block!important;width:220px!important;max-width:100%!important;height:auto!important;object-fit:contain!important;aspect-ratio:4/1}
+#wmfix-site-nav .wm-logo-dark{display:none!important}
+html[data-theme="dark"] #wmfix-site-nav .wm-logo-dark{display:block!important}
+html[data-theme="dark"] #wmfix-site-nav .wm-logo-light{display:none!important}
+#wmfix-site-nav .wm-official-tagline{font:600 11px/1.4 Inter,Arial,sans-serif;color:#075e54!important;-webkit-text-fill-color:#075e54!important}
+html[data-theme="dark"] #wmfix-site-nav .wm-official-tagline{color:#89efaf!important;-webkit-text-fill-color:#89efaf!important}
+#wm-footer2026 .wf-logo{display:block!important}
+#wm-footer2026 .wf-logo .wm-official-footer{display:block;width:100%!important;max-width:265px!important;height:auto!important;object-fit:contain!important}
+main .wm-official-symbol{display:inline-block;max-width:100%;height:auto;object-fit:contain;vertical-align:middle}
+@media(max-width:530px){#wmfix-site-nav .wm-official-logo{width:210px!important}#wmfix-site-nav .wm-official-tagline{font-size:11px!important}}

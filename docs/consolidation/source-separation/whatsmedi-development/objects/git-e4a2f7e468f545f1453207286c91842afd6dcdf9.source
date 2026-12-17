@@ -1,0 +1,31 @@
+# WhatsMedi final product evidence
+
+## Implemented composition artifacts
+
+- `WHATSMEDI_FINAL_PRODUCT_COMPOSITION.md`: authority map, source ownership, cross-repository boundaries and preview safety.
+- `apps/master-website/contracts/early-access-intake-v1.json`: disabled four-audience compatibility contract.
+- `apps/master-website/tools/test-early-access-contract.mjs`: validates the contract remains disabled and contains no CRM authority claim.
+- P0-014 original product pages and product readiness matrix remain presentation-only and reuse the existing Early Access information route.
+
+## Test evidence — 30 October 2026
+
+| Command | Result | Interpretation |
+| --- | --- | --- |
+| Website static route, provider-draft, P0 and product tests | PASS | all eight static test commands exited 0 |
+| `git diff --check` | PASS | no whitespace error |
+| `npm run typecheck` in `whatsmedi-platform` | PASS | exit 0 |
+| `npm run build` in `whatsmedi-platform` | PASS | exit 0 |
+| `node --test --test-isolation=none testing/integration/crm-handoff.test.mjs testing/integration/e2ebbc-dual-005.test.mjs testing/integration/e2ebbc-dual-007.test.mjs` | PARTIAL / BLOCKED | 26 passed; one concurrency test cannot spawn a child process in this environment (`spawn EPERM`) |
+
+The passing CRM tests cover tenant authorisation, replay safety, restart recovery, immutable provenance, fenced acknowledgement, and outbox behavior. They are synthetic local evidence only. The failed child-process test must be rerun in authorised CI or a local runner that permits child processes.
+
+## Browser evidence
+
+Local static preview on port 4175 rendered all four product pages. Browser DOM checks found the intended heading and zero forms on each desktop product preview; a 390px product preview also rendered the Coming Soon boundary and zero forms. Preview server was stopped after testing. No preview or production deployment occurred.
+
+## Final assessment
+
+- **PASS:** source authority documentation, original branded product information pages, disabled Early Access mappings, static boundaries, synthetic CRM contract evidence.
+- **PARTIAL:** cross-repository composition; repositories remain deliberately separate and no verified CRM tenant exists.
+- **BLOCKED:** multi-process concurrency proof in this runner (`spawn EPERM`).
+- **NO-GO:** public registration, CRM persistence, production preview/deployment, PHI, clinical actions, bookings, payments, OpenAI/Meta/WaPilot/voice activation.

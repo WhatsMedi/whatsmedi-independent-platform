@@ -1,0 +1,9 @@
+# Preservation notice and migration checkpoint
+
+New scaffold path: `C:\Users\pc\Documents\ChatGPT\MAKE IT WHATSMEDI WEBSITE QCLINIC\whatsmedi-platform`.
+
+This path is outside the original source snapshot scope, `C:\Users\pc\WhatsMedi`. A future preservation pass should inventory these 76 new directories and four README documents separately and record their provenance. The previously executed preservation scripts have finished; this notice is the handoff for future preservation work, not confirmation of delivery to a separate running process. Existing archives have not been altered to include this scaffold.
+
+Phase 0B remains incomplete: excluded and unmatched dirty paths, opaque recovery archives, full staged-state reconstruction and sensitive-configuration recovery require review. The prior protected archive and its reports remain the evidence for that phase. Do not treat this scaffold as a backup of existing application code.
+
+Before any source extraction: finish and verify preservation; map each candidate file to its source, Git revision and working-tree state; trace shared-file changes and migration dependencies; review authoritative-domain transitions; and obtain approval for the extraction plan. Sensitive configuration requires a separately authorized protected-backup approach. No production database or external service is touched by this scaffold.

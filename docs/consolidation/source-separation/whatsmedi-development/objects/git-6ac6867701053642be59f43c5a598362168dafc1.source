@@ -1,0 +1,127 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createJourney, transition } from './journey.mjs';
+
+const now = '2026-11-05T14:00:00Z';
+function fixture() {
+  const state = createJourney({journeyId:'j1', tenantId:'t1', personId:'p1', requesterId:'a1'});
+  const context = {
+    now, actor:{id:'a1', tenantId:'t1', active:true, personIds:['p1']},
+    grants:['records','external_ai','coordination','followup'].map(scope => ({
+      actorId:'a1', tenantId:'t1', personId:'p1', scope, active:true,
+      expiresAt:'2026-11-06T14:00:00Z',
+    })),
+    provider:{id:'provider1', verified:true, expiresAt:'2026-11-06T14:00:00Z'},
+  };
+  return {state, context};
+}
+function step(state, context, type, override={}) {
+  const command = {type, eventId:`event_${type}`, evidenceId:`evidence_${type}`,
+    expectedRevision:state.revision,
+    ...(type === 'report_received' ? {reportId:'report1'} : {}),
+    ...(type === 'care_requested' ? {providerId:'provider1',requestId:'request1'} : {}),
+    ...override,
+  };
+  const source = ({extraction_verified:'reviewed_extraction', explanation_ready:'governed_information',
+    care_requested:'requester', cancelled:'requester', provider_confirmed:'provider_receipt',
+    completed:'provider_receipt'})[type] ?? 'verified_workflow';
+  const evidence = {id:command.evidenceId, kind:type, verified:true, source,
+    tenantId:'t1',personId:'p1',journeyId:'j1',reportId:'report1',
+    providerId:'provider1', requestId:'request1',recordedAt:now,
+    safetyPassed:true,sharingApproved:true,
+    ...context.evidenceOverride,
+  };
+  return transition(state, command, {...context, evidence});
+}
+function through(target) {
+  let {state, context} = fixture();
+  for (const type of ['report_received','extraction_verified','explanation_ready',
+    'care_requested','provider_confirmed','completed','followup_recorded']) {
+    state = step(state,context,type);
+    if (type === target) break;
+  }
+  return {state,context};
+}
+test('complete reference journey records seven evidenced transitions', () => {
+  const {state} = through('followup_recorded');
+  assert.equal(state.revision,7);
+  assert.equal(state.status,'followup_recorded');
+});
+test('another tenant cannot access a family member', () => {
+  const {state,context} = fixture(); context.actor.tenantId='other';
+  assert.throws(()=>step(state,context,'report_received'),/ACTOR_DENIED/);
+});
+test('family membership does not imply access to every member', () => {
+  const {state,context} = fixture(); context.actor.personIds=['other'];
+  assert.throws(()=>step(state,context,'report_received'),/PERSON_ACCESS_DENIED/);
+});
+test('record access does not imply external AI processing consent', () => {
+  const {state,context} = through('extraction_verified');
+  context.grants=context.grants.filter(g=>g.scope!=='external_ai');
+  assert.throws(()=>step(state,context,'explanation_ready'),/CONSENT_DENIED/);
+});
+test('expired consent denies progress', () => {
+  const {state,context}=fixture(); context.grants.forEach(g=>g.expiresAt=now);
+  assert.throws(()=>step(state,context,'report_received'),/CONSENT_DENIED/);
+});
+test('unverified or expired provider cannot receive a request', () => {
+  for (const provider of [{id:'provider1',verified:false},
+    {id:'provider1',verified:true,expiresAt:now}]) {
+    const {state,context}=through('explanation_ready'); context.provider=provider;
+    assert.throws(()=>step(state,context,'care_requested'),/PROVIDER_UNVERIFIED/);
+  }
+});
+test('sharing requires explicit approval', () => {
+  const {state,context}=through('explanation_ready');
+  context.evidenceOverride={sharingApproved:false};
+  assert.throws(()=>step(state,context,'care_requested'),/SHARING_APPROVAL_REQUIRED/);
+});
+test('transport acceptance cannot confirm a provider booking', () => {
+  const {state,context}=through('care_requested');
+  context.evidenceOverride={source:'whatsapp_delivered'};
+  assert.throws(()=>step(state,context,'provider_confirmed'),/PROVIDER_RECEIPT_REQUIRED/);
+});
+test('confirmation cannot be counted as completion', () => {
+  const {state,context}=through('provider_confirmed');
+  context.evidenceOverride={kind:'provider_confirmed'};
+  assert.throws(()=>step(state,context,'completed'),/EVIDENCE_DENIED/);
+});
+test('duplicate event returns same state, changed payload is rejected', () => {
+  const {state,context}=through('report_received');
+  assert.equal(step(state,context,'report_received'),state);
+  assert.throws(()=>step(state,context,'report_received',{reportId:'other'}),/IDEMPOTENCY_CONFLICT/);
+});
+test('revocation also blocks replay responses', () => {
+  const {state,context}=through('report_received'); context.grants=[];
+  assert.throws(()=>step(state,context,'report_received'),/CONSENT_DENIED/);
+});
+test('stale revision cannot overwrite concurrent progress', () => {
+  const {state,context}=through('report_received');
+  assert.throws(()=>step(state,context,'extraction_verified',{expectedRevision:0}),/REVISION_CONFLICT/);
+});
+test('wrong person or journey evidence is denied', () => {
+  for (const override of [{personId:'other'},{journeyId:'other'}]) {
+    const {state,context}=fixture(); context.evidenceOverride=override;
+    assert.throws(()=>step(state,context,'report_received'),/EVIDENCE_DENIED/);
+  }
+});
+test('unreviewed extraction and unsafe explanation are denied', () => {
+  const a=through('report_received'); a.context.evidenceOverride={source:'raw_ocr'};
+  assert.throws(()=>step(a.state,a.context,'extraction_verified'),/REVIEW_REQUIRED/);
+  const b=through('extraction_verified'); b.context.evidenceOverride={safetyPassed:false};
+  assert.throws(()=>step(b.state,b.context,'explanation_ready'),/SAFETY_REVIEW_REQUIRED/);
+});
+test('cancellation remains possible after withdrawal', () => {
+  const {state,context}=through('care_requested'); context.grants=[];
+  const cancelled=step(state,context,'cancelled');
+  assert.equal(cancelled.status,'cancelled');
+  assert.throws(()=>step(cancelled,fixture().context,'provider_confirmed'),/INVALID_TRANSITION/);
+});
+test('stale evidence, mismatched request and extra patient text are rejected', () => {
+  const a=fixture(); a.context.evidenceOverride={recordedAt:'2026-11-01T00:00:00Z'};
+  assert.throws(()=>step(a.state,a.context,'report_received'),/STALE_EVIDENCE/);
+  const b=through('care_requested'); b.context.evidenceOverride={requestId:'other'};
+  assert.throws(()=>step(b.state,b.context,'provider_confirmed'),/REQUEST_MISMATCH/);
+  const c=fixture();
+  assert.throws(()=>step(c.state,c.context,'report_received',{patientText:'private'}),/UNEXPECTED_COMMAND_FIELD/);
+});

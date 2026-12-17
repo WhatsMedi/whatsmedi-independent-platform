@@ -1,0 +1,54 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "ref": "404bd6da5dfe38f30cd936a645d0890745650116",
+  "records": [
+    {
+      "path": "src/components/settings/mfa-settings-card.tsx",
+      "blob": "e9f3e0507e3b18838f1b8d59bd807020d2d89f4a",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-e9f3e0507e3b18838f1b8d59bd807020d2d89f4a.source"
+    },
+    {
+      "path": "src/lib/whatsapp/credential-recovery-state.test.ts",
+      "blob": "288d97c2f47c1943aa8f2dddfa2e9ebb9f2f763e",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-288d97c2f47c1943aa8f2dddfa2e9ebb9f2f763e.source"
+    },
+    {
+      "path": "src/lib/whatsapp/credential-recovery-state.ts",
+      "blob": "e178c89d12a1c9a1a9a7c3ec673d44343adb7854",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-e178c89d12a1c9a1a9a7c3ec673d44343adb7854.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/config/recover/route.test.ts",
+      "blob": "225b893355fa2fd48001ad07b6d8aca4bdce7fef",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-225b893355fa2fd48001ad07b6d8aca4bdce7fef.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/config/recover/route.ts",
+      "blob": "c62387f2ec09560c2f79849cec964587f0220c41",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c62387f2ec09560c2f79849cec964587f0220c41.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/config/verify-registration/route.ts",
+      "blob": "f178cb989807f1a57ea856a5db2327693fd14035",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-f178cb989807f1a57ea856a5db2327693fd14035.source"
+    },
+    {
+      "path": "src/lib/auth/assurance.ts",
+      "blob": "874e7ffef4e5e865fc8c3105490bc68fa9f6ef66",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-874e7ffef4e5e865fc8c3105490bc68fa9f6ef66.source"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-error-explain.ts",
+      "blob": "754777abb0bbb4529ffbd77b591af44086c11748",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-754777abb0bbb4529ffbd77b591af44086c11748.source"
+    }
+  ]
+}

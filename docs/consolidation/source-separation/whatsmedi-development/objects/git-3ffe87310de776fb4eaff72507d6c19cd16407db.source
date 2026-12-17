@@ -1,0 +1,84 @@
+# WhatsMedi Founder Approval Pack V1.0 — DRAFT
+
+Status: **draft for founder and legal review; not an approval and not a public privacy notice.**
+
+## Decision requested
+
+Approve, amend, or reject the proposed four-audience Early Access data contract, draft notices, 12-month inactive-lead review proposal, CRM authority choice, preview controls, and named release owner. Until all decisions are recorded, public registration remains disabled.
+
+## Common rules
+
+- Purpose: register interest in WhatsMedi Early Access and, where separately opted in, send product/launch updates.
+- Never request medical records, symptoms, diagnosis, prescriptions, payments, government ID, provider credential documents, or clinical requests.
+- The privacy acknowledgement is required to submit. Marketing consent is optional, unchecked by default, and is not a condition of registration.
+- The server normalizes email (trim/lowercase), scopes idempotency and duplicate detection to audience plus canonical CRM tenant, records the privacy/consent version, and produces an audit correlation ID.
+- A duplicate must return a neutral confirmation, never reveal whether an email belongs to another audience or tenant.
+
+## Proposed schemas
+
+| Audience | Required | Optional | Explicit boundary |
+| --- | --- | --- | --- |
+| Individuals and Families | email; privacy acknowledgement | name; city; interests; marketing consent | no medical/health information |
+| Healthcare Providers | practitioner/organization name; provider category; contact email; city; privacy acknowledgement | contact phone; specialty; marketing consent | interest only; not verification or approval |
+| Organisations and Institutions | organization name; organization type; contact email; city; privacy acknowledgement | contact person; interest; marketing consent | registration is not a service contract |
+| Ecosystem and Technology Partners | partner name; partner type; email; interest; privacy acknowledgement | business contact number; city; marketing consent | interest only; no integration access is created |
+
+## Draft privacy and consent copy — requires legal approval
+
+### Required privacy acknowledgement
+
+> WhatsMedi will use the information in this form to register and manage your Early Access interest, contact you about that interest, and protect the security and integrity of the registration process. We do not ask for medical records, health conditions, prescriptions, payments, or treatment requests in this form. The data controller is **[WhatsMedi legal entity, registered address and privacy contact to be inserted before release]**. We may use service providers that process data only on WhatsMedi’s instructions and with appropriate safeguards. You may request access, correction, deletion, withdrawal of consent, or raise a privacy concern at **[approved privacy contact]**. See the approved Privacy Notice for retention, lawful basis, sharing, international-transfer and complaint details.
+
+Checkbox label: `I have read the Privacy Notice v1.0 and understand how WhatsMedi will use my Early Access registration information.`
+
+### Optional marketing consent
+
+> I would like to receive optional WhatsMedi product and launch updates. I can withdraw this consent at any time using **[approved unsubscribe/withdrawal process]**.
+
+Checkbox label: `Yes, send me optional WhatsMedi updates.` Default: unchecked.
+
+### Retention draft
+
+> Early Access leads will be reviewed after 12 months of inactivity. Retention, deletion, suppression and archival periods will follow the final approved Privacy Notice and applicable law. Withdrawal/objection requests will be acted on through the approved privacy process.
+
+This is a proposal only. Legal must approve the applicable lawful basis, jurisdiction, retention schedule, deletion/suppression handling, processor list, security claims, and rights/complaints process.
+
+## CRM authority decision
+
+No production Early Access CRM tenant is verified.
+
+| Candidate | Appropriate use | Not approved for |
+| --- | --- | --- |
+| WACRM Supabase-backed account/contacts platform | possible canonical CRM only after founder appoints a tenant, data owner, RLS role model, migration, backup/restore owner and legal approval | anonymous public intake today |
+| WACRM provider provision | authenticated provider lifecycle only | four-audience public leads |
+| whatsmedi-platform SQLite CRM handoff outbox | synthetic durability/evidence test fixture | production CRM, applicant storage or real delivery |
+
+Founder must name the canonical WACRM account/tenant and operational owner. The preview handler is deliberately injected with a synthetic durable outbox and has no connection to any live CRM.
+
+## Preview-only implementation acceptance
+
+The reusable foundation is `apps/master-website/server/synthetic-early-access-intake-adapter.mjs` and remains synthetic-only/default-disabled. It provides:
+
+- one common handler and four configuration-driven schemas;
+- server-controlled tenant/actor and injected authorization;
+- origin/CSRF check, trusted-IP rate limiter and method restriction;
+- email normalization; audience-scoped idempotency and conflicting-replay denial;
+- required privacy acknowledgement and separate optional marketing boolean;
+- prohibited sensitive-field denial; metadata-only durable outbox/audit correlation; restart testing;
+- no browser local-storage authority, network delivery, live CRM handoff, public route, or deployment.
+
+Before mounting any Next/Vercel route, approve the privacy texts above, create a non-production CRM tenant, configure server-only secrets, use a distributed rate-limit store, define audit access/retention, and require a server-side trusted-origin/IP strategy. A static Vercel project cannot alone provide durable server-side intake.
+
+## Founder/legal sign-off record
+
+| Decision | Approver | Date/version | Decision/notes |
+| --- | --- | --- | --- |
+| Four schemas/minimum necessary fields |  |  |  |
+| Privacy Notice and acknowledgement |  |  |  |
+| Optional marketing consent |  |  |  |
+| Lawful basis, retention and deletion/suppression |  |  |  |
+| Canonical CRM tenant/data owner/access model |  |  |  |
+| Backup, restore, monitoring and incident owner |  |  |  |
+| Abuse/rate-limit/CSRF policy |  |  |  |
+| Preview release owner |  |  |  |
+| Public production launch owner |  |  |  |

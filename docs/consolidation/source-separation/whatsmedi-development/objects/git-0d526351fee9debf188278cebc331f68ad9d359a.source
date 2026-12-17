@@ -1,0 +1,454 @@
+/* WM_LOCAL_ONLY_SWITCH_V1 */
+(()=>{
+
+const REQUEST_API =
+(function(){
+  if(location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+    if(location.origin!=='http://localhost:3010'){
+      throw new Error('Use http://localhost:3010 for isolated testing');
+    }
+    return 'http://127.0.0.1:3011/api/v1/whatsmedi/pharmacy/requests';
+  }
+  return 'https://whatsmedi-wacrm.vercel.app/api/v1/whatsmedi/pharmacy/requests';
+})();
+
+const RX_API =
+(function(){
+  if(location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+    if(location.origin!=='http://localhost:3010'){
+      throw new Error('Use http://localhost:3010 for isolated testing');
+    }
+    return 'http://127.0.0.1:3011/api/v1/whatsmedi/pharmacy/prescriptions';
+  }
+  return 'https://whatsmedi-wacrm.vercel.app/api/v1/whatsmedi/pharmacy/prescriptions';
+})();
+
+
+const $ = id =>
+document.getElementById(id);
+
+
+const form =
+$('requestForm');
+
+const medicineBlock =
+$('medicineBlock');
+
+const prescriptionBlock =
+$('prescriptionBlock');
+
+const submitBtn =
+$('submitBtn');
+
+const status =
+$('status');
+
+
+function currentType(){
+
+ return document
+   .querySelector('input[name=type]:checked')
+   .value;
+}
+
+
+function syncMode(){
+
+ const rx =
+   currentType() === 'prescription';
+
+ medicineBlock
+   .classList
+   .toggle('hidden',rx);
+
+ prescriptionBlock
+   .classList
+   .toggle('hidden',!rx);
+
+ status.textContent='';
+}
+
+
+document
+.querySelectorAll('input[name=type]')
+.forEach(r=>
+ r.addEventListener(
+   'change',
+   syncMode
+ )
+);
+
+
+const params =
+new URLSearchParams(location.search);
+
+
+if(
+ params.get('mode') ===
+ 'prescription'
+){
+
+ const r =
+ document.querySelector(
+   'input[value=prescription]'
+ );
+
+ if(r) r.checked=true;
+}
+
+
+syncMode();
+
+
+function setError(message){
+
+ status.className='error';
+ status.textContent=message;
+}
+
+
+function makeId(prefix){
+
+ return prefix+'-'+(
+   crypto.randomUUID
+     ? crypto.randomUUID()
+     : Date.now()+
+       '-'+
+       Math.random()
+         .toString(16)
+         .slice(2)
+ );
+}
+
+
+async function uploadPrescriptions(files){
+
+ if(!files.length)
+   throw new Error(
+     'Select a prescription file.'
+   );
+
+ if(files.length > 4)
+   throw new Error(
+     'Maximum 4 prescription files are allowed.'
+   );
+
+
+ const allowed=[
+   'image/jpeg',
+   'image/png',
+   'application/pdf'
+ ];
+
+
+ for(const f of files){
+
+   if(!allowed.includes(f.type))
+     throw new Error(
+       'Only JPG, PNG or PDF files are allowed.'
+     );
+
+   if(
+     f.size <= 0 ||
+     f.size > 6*1024*1024
+   )
+     throw new Error(
+       'Each prescription file must be 6 MB or smaller.'
+     );
+ }
+
+
+ const sessionResponse = await fetch(RX_API.replace(/\/prescriptions$/, '/upload-sessions'), {method:'POST'});
+ const sessionResult = await sessionResponse.json().catch(()=>({}));
+ if(!sessionResponse.ok || sessionResult.ok!==true || !sessionResult.uploadToken){
+   throw new Error('Secure upload session could not be created.');
+ }
+ const uploadSessionId = sessionResult.uploadSessionId;
+ const uploadToken = sessionResult.uploadToken;
+
+ const ids=[];
+
+
+ for(const file of files){
+
+   const fd =
+   new FormData();
+
+   fd.append(
+     'uploadSessionId',
+     uploadSessionId
+   );
+
+   fd.append('uploadToken', uploadToken);
+
+   fd.append(
+     'file',
+     file,
+     file.name
+   );
+
+
+   const response =
+   await fetch(
+     RX_API,
+     {
+       method:'POST',
+       body:fd
+     }
+   );
+
+
+   const result =
+   await response
+     .json()
+     .catch(()=>({}));
+
+
+   if(
+     !response.ok ||
+     result.ok !== true ||
+     !result.documentId
+   ){
+     throw new Error(
+       result.error ||
+       'Prescription upload failed.'
+     );
+   }
+
+
+   ids.push(
+     result.documentId
+   );
+ }
+
+
+ return {documentIds:ids,uploadSessionId,uploadToken};
+}
+
+
+let pendingPrescriptionUpload = null;
+let pendingClientRequestId = makeId('web');
+
+$('prescription')?.addEventListener('change',()=>{pendingPrescriptionUpload=null;});
+
+form.addEventListener(
+'Submit'.toLowerCase(),
+async event => {
+
+ event.preventDefault();
+
+
+ const name =
+ $('name').value.trim();
+
+ const mobile =
+ $('mobile').value.trim();
+
+ const deliveryLocation =
+ $('location').value.trim();
+
+ const type =
+ currentType();
+
+ const medicines =
+ $('medicines').value.trim();
+
+ const consent =
+ $('consent').checked;
+
+
+ if(!/^\d{10}$/.test(mobile)){
+
+   setError(
+     'Enter a valid 10-digit mobile number.'
+   );
+
+   return;
+ }
+
+
+ if(!deliveryLocation){
+
+   setError(
+     'Enter your delivery locality or PIN.'
+   );
+
+   return;
+ }
+
+
+ if(!consent){
+
+   setError(
+     'Please confirm the pharmacist review consent.'
+   );
+
+   return;
+ }
+
+
+ if(
+   type === 'medicine' &&
+   !medicines
+ ){
+
+   setError(
+     'Enter at least one medicine or healthcare item.'
+   );
+
+   return;
+ }
+
+
+ submitBtn.disabled=true;
+
+
+ submitBtn.textContent =
+ type === 'prescription'
+   ? 'Uploading securely...'
+   : 'Submitting...';
+
+
+ status.className='';
+ status.textContent='Please wait...';
+
+
+ try{
+
+   let documentIds=[];
+   let uploadSessionId='';
+   let uploadToken='';
+
+
+   if(
+     type ===
+     'prescription'
+   ){
+
+     if(!pendingPrescriptionUpload){
+       pendingPrescriptionUpload = await uploadPrescriptions(
+         Array.from($('prescription').files || [])
+       );
+     }
+     documentIds = pendingPrescriptionUpload.documentIds;
+     uploadSessionId = pendingPrescriptionUpload.uploadSessionId;
+     uploadToken = pendingPrescriptionUpload.uploadToken;
+   }
+
+
+   submitBtn.textContent =
+   'Creating request...';
+
+
+   const payload={
+
+     name,
+
+     mobile,
+
+     location:
+       deliveryLocation,
+
+     medicineList:
+       type === 'medicine'
+         ? medicines
+         : '',
+
+     uploadSessionId,
+     uploadToken,
+     prescriptionDocumentIds:
+       documentIds,
+
+     requestType:
+       type === 'medicine'
+         ? 'medicine_list'
+         : 'prescription',
+
+     consent:true,
+
+     source:
+       'whatsmedi-home-public-review',
+
+     clientRequestId:
+       pendingClientRequestId
+   };
+
+
+   const response =
+   await fetch(
+     REQUEST_API,
+     {
+       method:'POST',
+
+       headers:{
+         'Content-Type':
+           'application/json'
+       },
+
+       body:
+         JSON.stringify(payload)
+     }
+   );
+
+
+   const result =
+   await response
+     .json()
+     .catch(()=>({}));
+
+
+   if(
+     !response.ok ||
+     result.ok !== true
+   ){
+     throw new Error(
+       result.error ||
+       'Request could not be submitted.'
+     );
+   }
+
+
+   $('requestId')
+     .textContent =
+     result.requestId;
+   pendingPrescriptionUpload = null;
+   pendingClientRequestId = makeId('web');
+
+
+   form
+     .classList
+     .add('hidden');
+
+
+   $('success')
+     .classList
+     .remove('hidden');
+
+
+   try{
+
+     sessionStorage.setItem(
+       'wm_request_id',
+       result.requestId
+     );
+
+   }catch(e){}
+
+ }
+ catch(error){
+
+   setError(
+     error.message ||
+     'Request could not be submitted.'
+   );
+
+
+   submitBtn.disabled=false;
+
+   submitBtn.textContent=
+   'Submit Request';
+ }
+
+});
+
+})();

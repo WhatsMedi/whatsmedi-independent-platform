@@ -1,0 +1,31 @@
+# Local dependencies and compiler output
+node_modules/
+build/
+*.tsbuildinfo
+.git-whatsmedi-active/
+
+# Disposable synthetic SQLite state, browser evidence, and test working directories
+.synthetic-*/
+apps/provider/local/.synthetic-*/
+apps/provider/local/*checkpoint-*.mjs
+testing/evidence/
+testing/.tmp/
+testing/.cache/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.db
+
+# Local configuration and credentials must never enter the active repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Recoverable local archives are retained outside source control
+competitor-cleanup-checkpoint-*.zip
+*.log

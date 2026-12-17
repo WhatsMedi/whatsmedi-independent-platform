@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "a745db7d029b6c3f4ba15fbc8734b48214934a12",
+  "totalTreeEntries": 118,
+  "range": [
+    56,
+    70
+  ],
+  "records": [
+    {
+      "path": "platform-core/communication/src/gateway.ts",
+      "blob": "088ead067cdb206253624e305d7a0fabcabf3948",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-088ead067cdb206253624e305d7a0fabcabf3948.source",
+      "status": "RECOVERED",
+      "length": 7911
+    },
+    {
+      "path": "platform-core/communication/src/mock-wapilot.ts",
+      "blob": "c1f1f9fb2904a445f097393ceb6193575897938c",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c1f1f9fb2904a445f097393ceb6193575897938c.source",
+      "status": "RECOVERED",
+      "length": 1463
+    },
+    {
+      "path": "platform-core/communication/src/sqlite-store.ts",
+      "blob": "32c59428620042c4e363f4b5f6b330a7f4f23fc9",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-32c59428620042c4e363f4b5f6b330a7f4f23fc9.source",
+      "status": "RECOVERED",
+      "length": 6276
+    },
+    {
+      "path": "platform-core/contracts/PROVENANCE.md",
+      "blob": "730f6f104654dbea5981ae255f62de3051113e69",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-730f6f104654dbea5981ae255f62de3051113e69.source",
+      "status": "RECOVERED",
+      "length": 1280
+    },
+    {
+      "path": "platform-core/contracts/src/types.ts",
+      "blob": "c66f203d30ffbbb17ed5f19e8dc45a8d65409fa8",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c66f203d30ffbbb17ed5f19e8dc45a8d65409fa8.source",
+      "status": "RECOVERED",
+      "length": 285
+    },
+    {
+      "path": "platform-core/identity/local-session.mjs",
+      "blob": "985ff477849bfd6971e829c5d394b8c3a7484b29",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-985ff477849bfd6971e829c5d394b8c3a7484b29.source",
+      "status": "RECOVERED",
+      "length": 9717
+    },
+    {
+      "path": "platform-core/identity/src/types.ts",
+      "blob": "d5f194cc50dcbe3ecf2b904060198b3e28773cd4",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-d5f194cc50dcbe3ecf2b904060198b3e28773cd4.source",
+      "status": "RECOVERED",
+      "length": 2366
+    },
+    {
+      "path": "provider-os/inbox/src/action-inbox.ts",
+      "blob": "f2fc11e654abb919918e97d5c4b5f77362b0ed33",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-f2fc11e654abb919918e97d5c4b5f77362b0ed33.source",
+      "status": "RECOVERED",
+      "length": 3844
+    },
+    {
+      "path": "provider-os/registry/src/mode-policy.ts",
+      "blob": "9fa7ec97ec0c44ad4d2d475c24e17b4064276739",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9fa7ec97ec0c44ad4d2d475c24e17b4064276739.source",
+      "status": "RECOVERED",
+      "length": 1134
+    },
+    {
+      "path": "provider-os/registry/src/registry.ts",
+      "blob": "7134b6de20e1d0ba528ed60013e276ce94ca710c",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-7134b6de20e1d0ba528ed60013e276ce94ca710c.source",
+      "status": "RECOVERED",
+      "length": 23853
+    },
+    {
+      "path": "testing/build-control/requirements-traceability.mjs",
+      "blob": "97afb6ddf5e04d989410d3e4be14841a6793d5d0",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-97afb6ddf5e04d989410d3e4be14841a6793d5d0.source",
+      "status": "RECOVERED",
+      "length": 1439
+    },
+    {
+      "path": "testing/build-control/requirements-traceability.test.mjs",
+      "blob": "f2dcdcb72479c787f2124069260c1a2c0c6ab130",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-f2dcdcb72479c787f2124069260c1a2c0c6ab130.source",
+      "status": "RECOVERED",
+      "length": 1021
+    },
+    {
+      "path": "testing/contract/health-os-durable-repository.test.mjs",
+      "blob": "a1f2c75c6338fe2a3d74843b26a93b74466ae1a6",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a1f2c75c6338fe2a3d74843b26a93b74466ae1a6.source",
+      "status": "RECOVERED",
+      "length": 4529
+    },
+    {
+      "path": "testing/integration/booking-workspace.test.mjs",
+      "blob": "9be8637418d261f5e26ab6ce6c36806fd8f22632",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9be8637418d261f5e26ab6ce6c36806fd8f22632.source",
+      "status": "RECOVERED",
+      "length": 5361
+    }
+  ]
+}

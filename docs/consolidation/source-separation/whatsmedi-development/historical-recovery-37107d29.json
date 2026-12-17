@@ -1,0 +1,134 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/src/support.html",
+      "blob": "4c00ea31d07d87e774e39a8a3e4e5a1a333242d9",
+      "size": 1650,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-4c00ea31d07d87e774e39a8a3e4e5a1a333242d9.source"
+    },
+    {
+      "path": "apps/master-website/src/terms.html",
+      "blob": "f68eb54861497b6400b8c2f87b50af83298fa8f0",
+      "size": 1711,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-f68eb54861497b6400b8c2f87b50af83298fa8f0.source"
+    },
+    {
+      "path": "apps/master-website/src/wm-master-home.css",
+      "blob": "8d4f8894132d299e55f59225a8951f4c0f5e18ad",
+      "size": 19798,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-8d4f8894132d299e55f59225a8951f4c0f5e18ad.source"
+    },
+    {
+      "path": "apps/master-website/src/wm-unified.css",
+      "blob": "1e925a6a8cad53baef0d8c40985e050d64d4cfae",
+      "size": 3817,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-1e925a6a8cad53baef0d8c40985e050d64d4cfae.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-all-provider-universal-ai-relay-v2.md",
+      "blob": "c42292849541824bbb0da5998476936d70010c23",
+      "size": 24058,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-c42292849541824bbb0da5998476936d70010c23.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-dual-sided-masked-relay-transaction-v1.md",
+      "blob": "7a264645823bf01a9c870bfb2476c6869680e081",
+      "size": 13447,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-7a264645823bf01a9c870bfb2476c6869680e081.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-national-all-scenarios-master-plan-v1.md",
+      "blob": "7b6186d53fa882299016fe9fdd7d061b1ef0bbbb",
+      "size": 22009,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-7b6186d53fa882299016fe9fdd7d061b1ef0bbbb.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-provider-pays-cost-policy-v1.md",
+      "blob": "1adc79c07b21cdce7930b23177a9061fc48781d0",
+      "size": 6974,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-1adc79c07b21cdce7930b23177a9061fc48781d0.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-provider-pricing-slabs-v1.md",
+      "blob": "753a3110458bb23dd6b5dc5602fdadf23aca8f6a",
+      "size": 14717,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-753a3110458bb23dd6b5dc5602fdadf23aca8f6a.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-universal-provider-revenue-policy-v2.md",
+      "blob": "def18ef8c230ca6d7e0ff29693e52e95792b2111",
+      "size": 12458,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-def18ef8c230ca6d7e0ff29693e52e95792b2111.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-universal-transaction-commercial-addendum-v1.md",
+      "blob": "87e07e5cb283db49fec6ccabdfea47ffdf56b55a",
+      "size": 10619,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-87e07e5cb283db49fec6ccabdfea47ffdf56b55a.source"
+    },
+    {
+      "path": "docs/product/healthcaregpt-universal-whatsapp-service-engine-v1.md",
+      "blob": "a6a061e1121291a0e7205fddc1917484e2ceca67",
+      "size": 17591,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a6a061e1121291a0e7205fddc1917484e2ceca67.source"
+    },
+    {
+      "path": "docs/product/whatsmedi-ai-token-metering-inr-billing-v1.md",
+      "blob": "e85cd9893f16e6cbd0ce804b6a9d7192988d9a2e",
+      "size": 10078,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-e85cd9893f16e6cbd0ce804b6a9d7192988d9a2e.source"
+    }
+  ]
+}

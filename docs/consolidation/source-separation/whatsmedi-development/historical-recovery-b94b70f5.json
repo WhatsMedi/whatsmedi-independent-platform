@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "path": "package-lock.json",
+      "blob": "3f9d92f4f565c267a91754a9c69ff39be1717cc8",
+      "size": 324647,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-3f9d92f4f565c267a91754a9c69ff39be1717cc8.source"
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "7b38590b45c8ea0af7c91fc6072dff9df24fb9f8",
+      "size": 326686,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-7b38590b45c8ea0af7c91fc6072dff9df24fb9f8.source"
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "1305c56732a3858bbcc3968141ee29288ea98b98",
+      "size": 411717,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-1305c56732a3858bbcc3968141ee29288ea98b98.source"
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "ceae18d452aec4770b9bc799d7e33573fbf1e01d",
+      "size": 455644,
+      "ref": "925f24d329d29d5ae3da8c2c107001d4c6e05fbb",
+      "branch": "review/base-universal-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-ceae18d452aec4770b9bc799d7e33573fbf1e01d.source"
+    }
+  ]
+}

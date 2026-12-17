@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "path": "src/lib/commercial/universal-provider-pricing.test.ts",
+      "blob": "554e1468456aa9eaa7e8b747df5e2a1c5337708e",
+      "size": 6597,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-554e1468456aa9eaa7e8b747df5e2a1c5337708e.source"
+    },
+    {
+      "path": "src/lib/commercial/universal-provider-pricing.ts",
+      "blob": "117d84981bb8f2e9538763b02f6b75b7f4533ceb",
+      "size": 9144,
+      "ref": "d2cfb7223459eee804db8bcb083960e44313ca03",
+      "branch": "spec/healthcaregpt-universal-service-engine-20261027",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-117d84981bb8f2e9538763b02f6b75b7f4533ceb.source"
+    },
+    {
+      "path": "src/lib/whatsapp/isolated-inbound-contract.test.ts",
+      "blob": "56a817dd01cda354b664b015fd0654487b123699",
+      "size": 2823,
+      "ref": "cfe4f9773e023fe7154c908c09ce35761db602a4",
+      "branch": "test/whatsmedi-isolated-webhook-contract-20261023",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-56a817dd01cda354b664b015fd0654487b123699.source"
+    },
+    {
+      "path": "apps/master-website/src/404.html",
+      "blob": "c6b86b62e3124144a3fa7ee038ca03d128e22dc3",
+      "size": 2877,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-c6b86b62e3124144a3fa7ee038ca03d128e22dc3.source"
+    },
+    {
+      "path": "apps/master-website/src/about.html",
+      "blob": "efbc4b0d5bac3849bab127468be11e61c5653522",
+      "size": 3752,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-efbc4b0d5bac3849bab127468be11e61c5653522.source"
+    },
+    {
+      "path": "apps/master-website/src/accessibility.html",
+      "blob": "a2986c7a0c47196e6af6ba81f05cc872caf4178a",
+      "size": 3574,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a2986c7a0c47196e6af6ba81f05cc872caf4178a.source"
+    },
+    {
+      "path": "apps/master-website/src/account-deletion.html",
+      "blob": "087c5dbecb15b537cfc010fe1d810376762d30dd",
+      "size": 1542,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-087c5dbecb15b537cfc010fe1d810376762d30dd.source"
+    },
+    {
+      "path": "apps/master-website/src/account.html",
+      "blob": "21c3f744f15b37870dcb1306d8648a7a4fac2c2d",
+      "size": 3143,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-21c3f744f15b37870dcb1306d8648a7a4fac2c2d.source"
+    },
+    {
+      "path": "apps/master-website/src/account/consent.html",
+      "blob": "599b5b6b331aff6996c99a1e04cffbf1cb7f8faf",
+      "size": 3288,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-599b5b6b331aff6996c99a1e04cffbf1cb7f8faf.source"
+    },
+    {
+      "path": "apps/master-website/src/account/family.html",
+      "blob": "066a3c3d6904a1b635fd510f4e0fca8aff7e9c46",
+      "size": 2936,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-066a3c3d6904a1b635fd510f4e0fca8aff7e9c46.source"
+    },
+    {
+      "path": "apps/master-website/src/account/health-context.html",
+      "blob": "0d0933345ebf32cde2365aef94c57d08c1d4bf02",
+      "size": 3059,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-0d0933345ebf32cde2365aef94c57d08c1d4bf02.source"
+    },
+    {
+      "path": "apps/master-website/src/admin/context.html",
+      "blob": "84262076c617ffb40ff1cd4f6a71ffac68500f3f",
+      "size": 3194,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-84262076c617ffb40ff1cd4f6a71ffac68500f3f.source"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "path": "src/lib/flows/whatsmedi-provider-template.ts",
+      "blob": "f04c61b5f5a6b296878696d28b5dbf735e239e8a",
+      "size": 10811,
+      "ref": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-f04c61b5f5a6b296878696d28b5dbf735e239e8a.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/challenge.test.ts",
+      "blob": "5da50b5d734968d32065b9684df7e144f73eb039",
+      "size": 2439,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-5da50b5d734968d32065b9684df7e144f73eb039.source"
+    },
+    {
+      "path": "src/lib/whatsapp/send-message.ts",
+      "blob": "b71d6c0cb63431f0274c2572ca699915307c39e2",
+      "size": 17397,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-b71d6c0cb63431f0274c2572ca699915307c39e2.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/config/recover/route.test.ts",
+      "blob": "87a4856de6072dc64283c6b66c07bfe4950cd06f",
+      "size": 4171,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-87a4856de6072dc64283c6b66c07bfe4950cd06f.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/config/recover/route.ts",
+      "blob": "8a36f86867914cf2a00963cf69cc65f2c4e7142c",
+      "size": 3880,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-8a36f86867914cf2a00963cf69cc65f2c4e7142c.source"
+    },
+    {
+      "path": "src/app/api/v1/integrations/whatsmedi/events/route.ts",
+      "blob": "c20de935ef6eca6bf3fab4c4115cd6848f935f12",
+      "size": 16325,
+      "ref": "66918f53340fbc4c6899e40edf54497bef6e666e",
+      "branch": "fix/frozen-master-pharmacy-cors-20261010",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-c20de935ef6eca6bf3fab4c4115cd6848f935f12.source"
+    },
+    {
+      "path": "src/app/api/v1/whatsmedi/pharmacy/prescriptions/route.ts",
+      "blob": "79b90656b38020da65216f3f2d648ceed5c71200",
+      "size": 5167,
+      "ref": "66918f53340fbc4c6899e40edf54497bef6e666e",
+      "branch": "fix/frozen-master-pharmacy-cors-20261010",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-79b90656b38020da65216f3f2d648ceed5c71200.source"
+    },
+    {
+      "path": "src/app/api/v1/whatsmedi/pharmacy/requests/route.ts",
+      "blob": "73631b234a6e1f4f049fdb3d57edd4abadf34664",
+      "size": 7607,
+      "ref": "66918f53340fbc4c6899e40edf54497bef6e666e",
+      "branch": "fix/frozen-master-pharmacy-cors-20261010",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-73631b234a6e1f4f049fdb3d57edd4abadf34664.source"
+    },
+    {
+      "path": "src/app/api/v1/integrations/whatsmedi/events/route.ts",
+      "blob": "23b3e7818c0069c9a05829467acb34784f03a8f3",
+      "size": 16784,
+      "ref": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "branch": "fix/pharmacy-bridge-fail-closed-20261011",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-23b3e7818c0069c9a05829467acb34784f03a8f3.source"
+    },
+    {
+      "path": "src/app/api/v1/whatsmedi/pharmacy/prescriptions/route.ts",
+      "blob": "e85ff3f096e2b13770b139b2ad4b8249af0756ae",
+      "size": 5943,
+      "ref": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "branch": "fix/pharmacy-bridge-fail-closed-20261011",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-e85ff3f096e2b13770b139b2ad4b8249af0756ae.source"
+    },
+    {
+      "path": "src/app/api/v1/whatsmedi/pharmacy/requests/route.ts",
+      "blob": "5e6ca78ee702b7033bf799c3b422edb1e3ebd969",
+      "size": 8371,
+      "ref": "86d780727d4f652b1c8c08569cb362185f8627e5",
+      "branch": "fix/pharmacy-bridge-fail-closed-20261011",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-5e6ca78ee702b7033bf799c3b422edb1e3ebd969.source"
+    },
+    {
+      "path": "src/app/api/provider/care-episode-demo/route.ts",
+      "blob": "cacb5f3550a575b924eba737655ebb235027e5fb",
+      "size": 14275,
+      "ref": "5fabdb879606825ce79a7e53ab77767b26c413ed",
+      "branch": "review/master-website-source-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-cacb5f3550a575b924eba737655ebb235027e5fb.source"
+    }
+  ]
+}

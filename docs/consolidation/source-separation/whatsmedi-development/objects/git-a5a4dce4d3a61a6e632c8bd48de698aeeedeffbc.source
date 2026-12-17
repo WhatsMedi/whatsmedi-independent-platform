@@ -1,0 +1,93 @@
+# WHATSMEDI-CONVERSATION-FIRST-003 evidence
+
+Date: 2026-10-30
+
+Worktree: whatsmedi-wacrm-p0-014  
+Branch: codex/p0-014-business-model
+
+## Scope and safety boundary
+
+The existing conversation-first public homepage remains a pre-launch information
+experience. Its composer is visibly labelled as unavailable, disabled, and makes
+no network call. The browser-complete interaction below is a separate
+loopback-only test harness enabled only by WHATSMEDI_PRIVATE_SYNTHETIC_PREVIEW=1.
+It is not mounted in a public application route and writes only temporary SQLite
+fixtures, which are removed at test completion.
+
+No OpenAI, Meta, WaPilot, patient data, provider messaging, booking, payment,
+prescribing, or production deployment was used.
+
+## Reused contracts
+
+- apps/master-website/server/synthetic-governed-workspace-preview.mjs
+- whatsmedi-platform governed capability gateway and durable admission ledger
+- durable governed composition and provenance ledger
+- MedCareGPT mock model, Health OS bridge, and synthetic care-request repository
+- local session contract (LocalSessions) for the private fixture identity
+
+The browser session receives only a server-issued opaque cookie and CSRF token.
+Tenant, actor, consent, provider, capability and ledger inputs are resolved
+server-side by the fixture composition. The browser cannot submit prompt text,
+tenant, actor, provider, or capability authority.
+
+## Changed in this pass
+
+- apps/master-website/tools/test-private-workspace-preview-browser.mjs
+  - Repaired the private browser harness.
+  - Uses a fixed, permitted diagnostic fixture only.
+  - Verifies a loopback-origin rejection and missing-session rejection before
+    the positive browser path.
+  - Captures desktop and 390px mobile screenshots after durable synthetic
+    provider completion.
+
+Existing homepage, brand, product pages, Early Access flows, production aliases,
+and deployment settings were not changed in this pass.
+
+## Commands and results
+
+| Command | Result |
+| --- | --- |
+| node apps/master-website/tools/test-design-system.mjs | PASS |
+| node apps/master-website/tools/test-workspace-shell.mjs | PASS |
+| node apps/master-website/tools/test-four-healthcare-products.mjs | PASS |
+| node apps/master-website/tools/test-p0-prelaunch.mjs | PASS |
+| node apps/master-website/tools/test-synthetic-governed-workspace-preview.mjs | PASS |
+| private preview browser harness | PASS |
+| node apps/master-website/tools/test-website-browser.mjs | PASS |
+| npm run typecheck | PASS (exit 0) |
+| npm run build | PARTIAL: compilation completed successfully; the available runner returned before a final exit marker after the TypeScript phase. |
+
+The private browser test first rejects an untrusted Origin (403) and a request
+without a session (403). It then proves:
+
+1. private synthetic sign-in;
+2. fixed command admission through the governed capability gateway;
+3. durable admission/cost settlement;
+4. synthetic provider confirmation through Health OS;
+5. verified synthetic provenance displayed to the browser; and
+6. no 390px horizontal overflow.
+
+## Browser artifacts
+
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-public-shell/desktop-home.png
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-public-shell/mobile-home.png
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-private-preview/private-synthetic-workspace-desktop.png
+- apps/master-website/artifacts/whatsmedi-conversation-first-003-private-preview/private-synthetic-workspace-mobile.png
+
+## Verdict
+
+- Conversation-first public shell: **PASS** as a truthful, disabled pre-launch
+  experience.
+- Private synthetic browser journey: **PASS** for the fixed diagnostic fixture.
+- Vercel preview: **BLOCKED**. The mission requires founder authorization before
+  any separate preview deployment; none was supplied in this pass.
+- Public Early Access and production healthcare: **NO-GO**. Their existing
+  consent/privacy, CRM-authority, founder approval, and deployment gates remain
+  unresolved.
+
+## Next smallest safe mission
+
+Review the locally captured browser evidence with the founder. If authorized,
+prepare, but do not promote, a protected Vercel preview from this exact
+worktree, after confirming deployment protection, project ownership, required
+environment variables, and rollback target.

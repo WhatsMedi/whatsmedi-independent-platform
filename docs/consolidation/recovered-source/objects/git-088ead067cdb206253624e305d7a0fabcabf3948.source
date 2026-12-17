@@ -1,0 +1,78 @@
+import type { MedCareGpt } from '../../../healthcare/medcaregpt/src/medcaregpt.ts'
+import { RetryableNotAccepted, type AuthenticatedEvent, type Meter, type MessagingPolicy, type MessagingProvider, type OutboundMessage, type RoleRouter } from './contracts.ts'
+import { CommunicationStore } from './sqlite-store.ts'
+
+export type GatewayResult = Readonly<{kind:'sent'|'duplicate'|'denied'|'paused'|'handover'|'retryable'|'dead_letter'|'uncertain'|'recorded'; outboundId?:string; text?:string}>
+const valid=(s:unknown):s is string => typeof s==='string' && /^[A-Za-z0-9._:-]{1,128}$/.test(s)
+
+/** The provider authenticator and policy are trusted composition-root capabilities. */
+export class CommunicationGateway {
+  constructor(private readonly provider:MessagingProvider,private readonly policy:MessagingPolicy,private readonly store:CommunicationStore,private readonly agent:MedCareGpt,private readonly router:RoleRouter,private readonly meter:Meter,private readonly newId:()=>string){}
+  private async send(a:AuthenticatedEvent,id:string):Promise<GatewayResult>{
+    const row=this.store.outbound(id), c=a.connection,e=a.event
+    if(!row || row.tenant!==c.tenantId || row.connection!==c.connectionId || row.conversation!==e.conversationId)return {kind:'denied'}
+    if(!await this.policy.allow(c,e,'outbound'))return {kind:'denied'}
+    if(row.state==='accepted'||row.state==='delivered')return {kind:'duplicate',outboundId:id,text:String(row.body)}
+    if(row.state==='failed')return {kind:'dead_letter',outboundId:id}
+    if(row.state==='sending'||row.state==='dead_letter')return {kind:'uncertain',outboundId:id}
+    if(Number(row.attempts)>=3){this.store.attempted(id,'dead_letter');return {kind:'dead_letter',outboundId:id}}
+    const message:OutboundMessage={id,tenantId:String(row.tenant),connectionId:String(row.connection),conversationId:String(row.conversation),correlationId:String(row.correlation),text:String(row.body)}
+    // A crash after send begins is ambiguous; do not blindly resend on restart.
+    if(!this.store.claimSend(id))return {kind:'uncertain',outboundId:id}
+    try { const ack=await this.provider.send(message); if(ack.messageId!==id || ack.status!=='accepted')throw new Error('Invalid acknowledgement'); this.store.attempted(id,'accepted');this.meter.record('sent',1);return {kind:'sent',outboundId:id,text:message.text} }
+    catch(error){const safe=error instanceof RetryableNotAccepted;this.store.attempted(id,safe?'retryable':'dead_letter');this.meter.record('failed',1);return {kind:safe?'retryable':'dead_letter',outboundId:id}}
+  }
+  /** Synthetic follow-up capability: authenticated connection, policy and conversation controls are checked on every attempt. */
+  async sendFollowUp(raw:unknown, id:string, text:string):Promise<GatewayResult>{
+    try {
+      const a=await this.provider.authenticate(raw)
+      if(!a||!valid(id)||!valid(a.connection.tenantId)||!valid(a.connection.connectionId)||!valid(a.event.conversationId)||a.connection.role!=='seeker'||typeof text!=='string'||!text.trim()||text.length>500)return {kind:'denied'}
+      if(!await this.policy.allow(a.connection,a.event,'outbound'))return {kind:'denied'}
+      const state=this.store.conversation(a)
+      if(Number(state.opted_out)===1)return {kind:'denied'}
+      if(Number(state.paused)===1)return {kind:'paused'}
+      const m:OutboundMessage={id,tenantId:a.connection.tenantId,connectionId:a.connection.connectionId,conversationId:a.event.conversationId,correlationId:a.event.eventId,text}
+      if(!this.store.queueFollowUp(m))return {kind:'denied'}
+      return this.send(a,id)
+    } catch {return {kind:'uncertain'}}
+  }
+  async receive(raw:unknown):Promise<GatewayResult>{
+    try {
+      const a=await this.provider.authenticate(raw); if(!a){this.meter.record('denied',1);return {kind:'denied'}}
+      const c=a.connection,e=a.event
+      if(!valid(c.tenantId)||!valid(c.connectionId)||!valid(c.actorId)||!valid(e.eventId)||!valid(e.conversationId)||!['seeker','provider','medimitra','developer'].includes(c.role)||!this.provider.capabilities().includes(e.interaction)|| (e.text!==undefined && (typeof e.text!=='string'||e.text.length>2000))){this.meter.record('denied',1);return {kind:'denied'}}
+      this.meter.record('authenticated',1)
+      this.store.trace(a,'inbound_authenticated',e.interaction)
+      const state=this.store.conversation(a)
+      if(e.interaction==='opt_out'){const claim=this.store.claim(a);if(claim==='conflict'||claim==='uncertain')return {kind:'denied'};this.store.updateConversation(a,'opted_out',1);this.store.updateConversation(a,'paused',1);this.store.finish(a,'done');return {kind:'recorded'}}
+      if(e.interaction==='delivery'){
+        if(!valid(e.correlationId)||!['accepted','delivered','failed'].includes(String(e.delivery)))return {kind:'denied'}
+        const claim=this.store.claim(a);if(claim==='duplicate')return {kind:'duplicate'};if(claim!=='new')return {kind:'denied'}
+        const ok=this.store.delivery(a,e.correlationId,e.delivery!);this.store.finish(a,ok?'done':'denied');return {kind:ok?'recorded':'denied'}
+      }
+      if(!await this.policy.allow(c,e,'inbound') || Number(state.opted_out)===1){this.meter.record('denied',1);return {kind:'denied'}}
+      const claim=this.store.claim(a)
+      if(claim==='conflict')return {kind:'denied'}
+      if(claim==='uncertain')return {kind:'uncertain'}
+      if(claim==='duplicate'){const prior=this.store.previous(a);if(prior?.state==='queued' && typeof prior.outbound_id==='string'){if(Number(state.paused)===1)return {kind:'paused'};return this.send(a,prior.outbound_id)}return {kind:'duplicate'}}
+      if(e.interaction==='handover'){this.store.updateConversation(a,'paused',1);this.store.trace(a,'human_handover','explicit');this.store.finish(a,'done');this.meter.record('handover',1);return {kind:'handover'}}
+      if(e.interaction==='resume'){if(!c.humanOperator){this.store.finish(a,'denied');return {kind:'denied'}}this.store.updateConversation(a,'paused',0);this.store.finish(a,'done');return {kind:'recorded'}}
+      if(Number(state.paused)===1){this.store.finish(a,'paused');return {kind:'paused'}}
+      let text:string, escalated=false
+      if(c.role!=='seeker')text=await this.router.route(c,e)
+      else if(e.interaction==='text'){
+        if(/^\s*(hi|hello|namaste)\s*[!.]*\s*$/i.test(e.text??''))text='Hello. How can we help with a diagnostic service?'
+        else {const response=await this.agent.enquire(c.transport,e.eventId,e.text??'');text=response.text;this.store.trace(a,'agent_decision',response.kind);if(response.proposalId)this.store.updateConversation(a,'proposal_id',response.proposalId);if(response.kind==='escalate'){this.store.updateConversation(a,'paused',1);this.meter.record('handover',1);escalated=true}}
+      } else if(e.interaction==='confirmation'){
+        if(typeof state.proposal_id!=='string'){this.store.finish(a,'denied');return {kind:'denied'}}
+        const response=await this.agent.confirm(c.transport,state.proposal_id);text=response.text;this.store.trace(a,'tool_result',response.kind);if(response.requestId)this.store.updateConversation(a,'request_id',response.requestId)
+      } else if(e.interaction==='status'){
+        if(typeof state.request_id!=='string'){this.store.finish(a,'denied');return {kind:'denied'}}
+        text=(await this.agent.status(c.transport,state.request_id)).text
+      } else {this.store.finish(a,'denied');return {kind:'denied'}}
+      const id=this.newId();if(!valid(id)){this.store.finish(a,'denied');return {kind:'denied'}}
+      const m:OutboundMessage={id,tenantId:c.tenantId,connectionId:c.connectionId,conversationId:e.conversationId,correlationId:e.eventId,text}
+      this.store.queue(a,m);const result=await this.send(a,id);this.store.trace(a,'outbound_result',result.kind);return escalated && result.kind==='sent'?{...result,kind:'handover'}:result
+    } catch {return {kind:'uncertain'}}
+  }
+}

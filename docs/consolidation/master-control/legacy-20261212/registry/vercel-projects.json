@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-12",
+  "team_slug": "drsmhealth-2137",
+  "purpose": "inventory_only",
+  "code_to_deployment_parity": "UNVERIFIED",
+  "production_mutations_authorized": false,
+  "projects": [
+    {
+      "name": "whatsmedi-seeker-test-dec06",
+      "id": "prj_IADvsd3lXA4bBAtkTuKs0KR4mFEJ",
+      "updated_at": "2026-12-06T06:25:42.618Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "medcaregpt-dashboard",
+      "id": "prj_fham4VJEoaICW5bMsrBi4JJfOe9F",
+      "updated_at": "2026-11-19T08:54:54.238Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "C_UI_REFERENCE",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-seeker-ssrs01-html-preview",
+      "id": "prj_aLCS3ZGAW5gpchPojmVDhlJ2safu",
+      "updated_at": "2026-11-16T17:35:25.484Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-healthmap-public",
+      "id": "prj_ATDRocOBH865WKIrchjq0f9CQ6Ze",
+      "updated_at": "2026-11-08T07:41:45.506Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-independent-platform",
+      "id": "prj_Ckfc9dtFt2kTZdfaNIjCIJXcwxmb",
+      "updated_at": "2026-11-07T22:07:30.177Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "B_CODE_CANDIDATE",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-wacrm",
+      "id": "prj_b6i58XwzTS2IiOJdYuDvfHqiqcMb",
+      "updated_at": "2026-11-07T16:36:27.880Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "A_CRM",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-universal-explore-preview",
+      "id": "prj_D6TkbIDmB1SwlU4b0YA51gnUkRjI",
+      "updated_at": "2026-11-03T10:59:44.005Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": ".tmp-solutions-preview-6ca6caa",
+      "id": "prj_viVOI0tg5mPrfeNZ9x0Q0eEWA3KH",
+      "updated_at": "2026-11-01T02:08:00.469Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-conversation-demo-30oct",
+      "id": "prj_bFhFrPqCj2ffBO3YNUCAykm4OBoS",
+      "updated_at": "2026-10-30T18:08:04.967Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-home-public-review",
+      "id": "prj_D7mdDXOyNyr5azjWNmD0koVKN1O6",
+      "updated_at": "2026-10-16T17:32:20.407Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "B_CODE_CANDIDATE",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-hero-refinement-preview",
+      "id": "prj_1iBGAaxIQd9ZrIFmyWW2CCPhCKX6",
+      "updated_at": "2026-10-09T13:56:40.650Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-launch",
+      "id": "prj_vNW1g8ZF22xRzi8wCb8tSa153qeV",
+      "updated_at": "2026-10-08T07:14:23.409Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "B_CODE_CANDIDATE",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-v1",
+      "id": "prj_qCTAqHbrSw94GtFgleevKv3byipL",
+      "updated_at": "2026-09-08T18:28:53.772Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi-digital-twin",
+      "id": "prj_ljCAKnnDqJXU7zB3TyWvaEk2jqmR",
+      "updated_at": "2026-09-05T11:14:25.116Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_global_master_v26_india_funding",
+      "id": "prj_ElkXG4u3ERiEzn6C3ITHXZxW7CD7",
+      "updated_at": "2026-09-03T04:43:00.700Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_global_master_v25_production_fullstack_vercel",
+      "id": "prj_BA9aRIYdgijQKlBS8QnkASdAHg0I",
+      "updated_at": "2026-09-02T21:54:41.757Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_global_master_v24_end_to_end_vercel",
+      "id": "prj_FGfg6rfOa9ds3JY3vK6xjAZrihzi",
+      "updated_at": "2026-09-02T21:46:38.432Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_global_master_v23_max_whatsapp_bot_vercel",
+      "id": "prj_AEjIFN08uZPlgfUv88999vpX33Ct",
+      "updated_at": "2026-09-02T21:42:15.761Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_global_master_v20_fullstack_vercel",
+      "id": "prj_BocXHdlPeaT7ghid6aqEeNl4u5cU",
+      "updated_at": "2026-09-02T21:30:58.166Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_global_master_v19",
+      "id": "prj_PGEthjO89vQPOo6QVy2HaHBjzkFK",
+      "updated_at": "2026-09-02T21:25:54.875Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_global_combined_v18",
+      "id": "prj_tlN9PdpAkGnIvKezGehEbI3K6q3L",
+      "updated_at": "2026-09-02T21:20:24.044Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_v21",
+      "id": "prj_KgKyZM4VJ6wqlmJsw8xhaQeuFtnJ",
+      "updated_at": "2026-09-02T21:18:09.153Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_v13_global_usa-1",
+      "id": "prj_NDgEUuZaUGXrn8sRxuI8z3kyoByZ",
+      "updated_at": "2026-09-02T21:14:04.241Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_v17",
+      "id": "prj_EPtIyibqVn0poLAZrwxTknRV1pq1",
+      "updated_at": "2026-09-02T21:05:00.541Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_v16",
+      "id": "prj_hMWiH7I4hVp5ySzpJxsTH4ZTx5zs",
+      "updated_at": "2026-09-02T21:01:21.551Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_final_master_sitemap_v15",
+      "id": "prj_THmfMvUgVxtmA8lkw3z4UdbppsqR",
+      "updated_at": "2026-09-02T20:57:52.981Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_clean_v14",
+      "id": "prj_rU2zGfneheHVkXDhEUsplP7LFq9O",
+      "updated_at": "2026-09-02T20:28:31.421Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_clean_v13",
+      "id": "prj_szgOjnNI5LWBb7O7UVOJPC6ack1R",
+      "updated_at": "2026-09-02T20:24:53.725Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_clean_v12",
+      "id": "prj_TeQZ4V6maEVgh3lMeIChiyZEIva9",
+      "updated_at": "2026-09-02T20:16:18.523Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_v15_india_best",
+      "id": "prj_zo6tusNtIAfOMmLYDPsrKQu5TY6W",
+      "updated_at": "2026-09-02T20:08:06.587Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_v13_global_usa",
+      "id": "prj_qyFGx2p8wHAt6erTlp2sh8HnBWdU",
+      "updated_at": "2026-09-02T19:58:19.497Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_v11_superclean-1",
+      "id": "prj_xO3bAk9nsT1gltyXJODp2iDS0SsS",
+      "updated_at": "2026-09-02T19:42:22.680Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_clean_v10",
+      "id": "prj_cB2qsa8RAvw76cNaPKM6SrGmbync",
+      "updated_at": "2026-09-02T19:21:10.469Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_vercel_ready_v9",
+      "id": "prj_lRpXo5FOobiYW3eD1N0kt5gLWRqX",
+      "updated_at": "2026-09-02T19:06:26.132Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_final_website_v8",
+      "id": "prj_hFQ8KQ7f8Yv1KGZ20VHJdFcb4YCn",
+      "updated_at": "2026-09-02T18:26:47.995Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    },
+    {
+      "name": "whatsmedi_final_website_v5",
+      "id": "prj_87XUaBGppAZ8bGYbbfllSmYRoak6",
+      "updated_at": "2026-09-02T18:00:42.702Z",
+      "code_sha": null,
+      "source_repo": null,
+      "classification": "LEGACY_OR_REVIEW",
+      "release_verified": false
+    }
+  ]
+}

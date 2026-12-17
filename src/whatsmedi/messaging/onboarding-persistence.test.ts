@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { advanceOnboardingText } from './onboarding-text'
-import { createOnboardingSession, normalizeWhatsAppSender } from './onboarding-state'
+import { createOnboardingSession, normalizeWhatsAppSender, type OnboardingSession } from './onboarding-state'
 let db:PGlite
 const account=randomUUID(),conversation=randomUUID(),contact=randomUUID()
 async function load(message:string,create=false,requestedAccount=account) {
-  return (await db.query<{value:Record<string,any>}>("select whatsmedi_whatsapp_onboarding_read($1,$2,$3,'phone-number-id','919900000001','',$4) value",[requestedAccount,conversation,message,create])).rows[0].value
+  return (await db.query<{value:{version:number;id:string;session:OnboardingSession;duplicate:boolean}}>("select whatsmedi_whatsapp_onboarding_read($1,$2,$3,'phone-number-id','919900000001','',$4) value",[requestedAccount,conversation,message,create])).rows[0].value
 }
 async function inbound(id:string,text:string) {
   await db.query("insert into messages values($1,$2,$3,'customer','text',$4)",[randomUUID(),conversation,id,text])
@@ -34,7 +34,7 @@ beforeAll(async()=>{
 afterAll(async()=>{if(db)await db.close()})
 describe('durable WhatsApp onboarding and outbox',()=>{
   it('persists normal-text seeker intake, reloads each turn and atomically queues one reply per inbound',async()=>{
-    const texts=['Hi','Synthetic Name','English','SEEKER','AGREE','MY CARE','CONFIRM']
+    const texts=['Hi','English','SEEKER','Synthetic Name','AGREE','MY CARE','CONFIRM']
     for(const [index,text]of texts.entries()){
       const message=`inbound-${index}`;await inbound(message,text)
       const stored=await load(message,index===0)

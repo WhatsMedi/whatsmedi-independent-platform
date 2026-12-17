@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "path": "src/whatsmedi/health-ai/clinical-agent-model.local-e2e.test.ts",
+      "blob": "c5b4cedfa1bfca8de8a62194a0ac02fae1c20d1f",
+      "size": 2641,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-c5b4cedfa1bfca8de8a62194a0ac02fae1c20d1f.source"
+    },
+    {
+      "path": "src/lib/healthmap/gap-actions.ts",
+      "blob": "33fb6dd8ba4a99416863845b25408b45e7f860e7",
+      "size": 2647,
+      "ref": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-33fb6dd8ba4a99416863845b25408b45e7f860e7.source"
+    },
+    {
+      "path": "src/whatsmedi/operations/provider-signup.ts",
+      "blob": "f6ce2fd7a91b0d6fac70a5538183ac2fd9fc9113",
+      "size": 2687,
+      "ref": "925f24d329d29d5ae3da8c2c107001d4c6e05fbb",
+      "branch": "review/base-universal-20261016",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-f6ce2fd7a91b0d6fac70a5538183ac2fd9fc9113.source"
+    },
+    {
+      "path": "src/whatsmedi/health-os/next-action.ts",
+      "blob": "457d245cfec838dec0bf81075099c0ecb3c1145f",
+      "size": 2716,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-457d245cfec838dec0bf81075099c0ecb3c1145f.source"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/whatsmedi-crm-appointment-adapter.ts",
+      "blob": "470e3743d28b5e37d15916b21f823c981ee8c588",
+      "size": 2765,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-470e3743d28b5e37d15916b21f823c981ee8c588.source"
+    },
+    {
+      "path": "src/whatsmedi/health-ai/clinical-agent-model.local-e2e.test.ts",
+      "blob": "a94e28e96853ea2dc19d5523231189039739733b",
+      "size": 2791,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a94e28e96853ea2dc19d5523231189039739733b.source"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/provider-type-registry.ts",
+      "blob": "174ca942566691583bc04be95ff75d985ed67f2e",
+      "size": 2822,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-174ca942566691583bc04be95ff75d985ed67f2e.source"
+    },
+    {
+      "path": "src/whatsmedi/health-os/service.ts",
+      "blob": "53cf921a475e889f61a31bf466717753f88146fc",
+      "size": 3186,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-53cf921a475e889f61a31bf466717753f88146fc.source"
+    },
+    {
+      "path": "src/whatsmedi/provider-experience/service.ts",
+      "blob": "b6966121996f89b558994f7b52e93c169e5ac3bd",
+      "size": 3236,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-b6966121996f89b558994f7b52e93c169e5ac3bd.source"
+    },
+    {
+      "path": "src/lib/healthmap/capability-actions.test.ts",
+      "blob": "68a52c6ced4d992486356a82a0e184e8225f37a2",
+      "size": 3373,
+      "ref": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-68a52c6ced4d992486356a82a0e184e8225f37a2.source"
+    },
+    {
+      "path": "src/app/provider/appointments/request-inbox.tsx",
+      "blob": "50146da135cdae5f19141bf30aa931243cf4f0d1",
+      "size": 3745,
+      "ref": "6b3139a98badb94170e335082df9aa170593dce4",
+      "branch": "ci/baseline-v1-pr-checks",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-50146da135cdae5f19141bf30aa931243cf4f0d1.source"
+    },
+    {
+      "path": "src/whatsmedi/medcaregpt/action-orchestrator.test.ts",
+      "blob": "0426952aa7c75cf2ea5469386c7226a62e34dfa5",
+      "size": 3816,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-0426952aa7c75cf2ea5469386c7226a62e34dfa5.source"
+    }
+  ]
+}

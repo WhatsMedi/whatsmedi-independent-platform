@@ -1,0 +1,20 @@
+import type { AuthenticatedEvent, InboundEvent, Interaction, MessagingProvider, OutboundMessage, TrustedConnection } from './contracts.ts'
+import { RetryableNotAccepted } from './contracts.ts'
+
+/** Test-only capability tokens; this does not describe actual WaPilot authentication or APIs. */
+export class MockWaPilot implements MessagingProvider {
+  private readonly issued=new WeakMap<object,AuthenticatedEvent>()
+  readonly sent:OutboundMessage[]=[]
+  failBeforeAcceptance=false
+  private readonly acknowledged=new Map<string,OutboundMessage>()
+  issue(connection:TrustedConnection,event:InboundEvent):object {const token=Object.freeze({synthetic:true});this.issued.set(token,{connection:Object.freeze({...connection}),event:Object.freeze({...event})});return token}
+  async authenticate(raw:unknown){return typeof raw==='object'&&raw!==null?this.issued.get(raw)??null:null}
+  capabilities():readonly Interaction[]{return ['text','confirmation','status','handover','resume','opt_out','delivery']}
+  async send(message:OutboundMessage){
+    if(this.failBeforeAcceptance)throw new RetryableNotAccepted('Synthetic pre-acceptance failure')
+    const prior=this.acknowledged.get(message.id)
+    if(prior && JSON.stringify(prior)!==JSON.stringify(message))throw new Error('Conflicting message ID')
+    if(!prior){this.acknowledged.set(message.id,Object.freeze({...message}));this.sent.push(message)}
+    return {messageId:message.id,status:'accepted' as const}
+  }
+}

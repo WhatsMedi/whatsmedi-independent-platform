@@ -1,0 +1,11 @@
+import { GovernedProvenanceLedger } from '../../build/platform-core/audit/src/governed-provenance.js'
+import { ProvenanceProjectionWorker } from '../../build/platform-core/audit/src/provenance-projection-worker.js'
+
+const path=process.env.WM_PROJECTION_DB, boundary=process.env.WM_PROJECTION_BOUNDARY, now=()=>process.env.WM_PROJECTION_NOW
+if(!path||!boundary||!process.send)process.exit(2)
+const ledger=new GovernedProvenanceLedger(path,now),worker=new ProvenanceProjectionWorker(path,ledger,now),id=process.env.WM_PROJECTION_OUTBOX_ID
+process.send({boundary:`ready:${boundary}`,pid:process.pid})
+if(boundary==='before-claim')process.send({boundary:'before-claim',pid:process.pid})
+if(['after-claim','before-append','after-append'].includes(boundary)){const claim=worker.claimPendingProjection('t',id,'child-worker',1000);process.send({boundary:boundary==='after-claim'?'claim-committed':boundary==='before-append'?'before-append':'claim-committed',pid:process.pid});if(boundary==='after-append'){await worker.project(id,{authorize:async e=>e.tenantId==='t'});process.send({boundary:'append-committed',pid:process.pid})}}
+if(['ack-staged','ack-committed'].includes(boundary)){const claim=worker.claimPendingProjection('t',id,'child-worker',1000);await worker.project(id,{authorize:async e=>e.tenantId==='t'});const pause=name=>{process.send({boundary:name,pid:process.pid});Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0)};if(boundary==='ack-staged')worker.testHooks.afterAcknowledgementStaged=()=>pause('ack-staged');else worker.testHooks.afterAcknowledgementCommitted=()=>pause('ack-committed');worker.acknowledgeProjection('t',id,'child-worker',claim.fenceToken)}
+await new Promise(()=>{})

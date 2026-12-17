@@ -1,0 +1,19 @@
+import { RetryableNotAccepted } from './contracts.ts'
+
+export type MetaOutboundAcknowledgement=Readonly<{messageId:string;wamid:string}>
+export type MetaOutboundClient={send(message:Readonly<{id:string;recipientId:string;body:string}>):Promise<MetaOutboundAcknowledgement>}
+
+/** Default production boundary. It has no endpoint or credentials and is fail-closed. */
+export class DisabledMetaOutboundClient implements MetaOutboundClient {
+ async send():Promise<never>{throw new RetryableNotAccepted('Meta outbound transport is disabled')}
+}
+
+/** Test-only injected transport. The wamid is returned by its acknowledgement, never predicted by the ledger. */
+export class MockMetaOutboundClient implements MetaOutboundClient {
+ constructor(private readonly acknowledgementFor:(id:string)=>string){}
+ async send(message:Readonly<{id:string;recipientId:string;body:string}>):Promise<MetaOutboundAcknowledgement>{
+  const wamid=this.acknowledgementFor(message.id)
+  if(!/^[A-Za-z0-9._:-]{1,160}$/.test(wamid))throw Error('Invalid mock Meta acknowledgement')
+  return {messageId:message.id,wamid}
+ }
+}

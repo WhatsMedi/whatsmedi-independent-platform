@@ -1,0 +1,21 @@
+# Batch 004 — durable Health OS repository and audit contracts
+
+## Scope and provenance
+
+The contracts under `data/repositories/src/` are newly authored Batch 004, synthetic, vendor-neutral TypeScript. They reuse only the canonical Batch 003 `CareRequest` and `CareEvent` entity definitions, and do not copy WACRM database, migration, audit, vendor, or credential code. The preservation and Phase 0B position remain unchanged; see `migration/README.md` and `../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md`.
+
+## Authoritative contract semantics
+
+`CareRequestRepository.withinAuthorizedUnitOfWork` supplies the only write unit. It must use one authoritative transaction boundary and must not resolve a mutation successfully until the database has durably committed every staged mutation. Read-only units may resolve after authorization without a write. The unit requires `authorize()` before protected reads and revalidates tenant, actor, role, requester, action and authoritative decision time.
+
+`commitCreate` commits the request, immutable idempotency record and matching audit event together. `commitTransition` requires the expected current version and commits the next version plus matching audit event together. There is no mutation-only method on the action-facing unit, so an AI/action caller cannot acknowledge a care mutation while bypassing its audit event. `AuditEventRepository` is an internal append-only capability, not an AI capability.
+
+An implementation must serialize authorization/revocation changes with the final authorization decision and protected read/write, enforce tenant and owner predicates in storage, reject a changed idempotency fingerprint, enforce unique audit event IDs, and roll back every staged write for errors, audit failures, timeouts or incomplete units. Recovery must expose only durable commits; an uncertain commit must be reconciled by idempotency/audit lookup rather than replayed blindly.
+
+## Test boundary
+
+`SyntheticDurableCareRepository` is a fault-injection contract fixture. It verifies interface semantics for protected reads, tenant isolation, idempotent retry, version conflict, audit failure, timeout, revocation, rollback and restart snapshots. It uses in-memory maps and **does not prove disk durability, crash safety, database isolation, or production recovery**.
+
+## Required real-storage proof before production
+
+Use a separately approved disposable database implementation to test transaction isolation, forced process termination at commit boundaries, durable audit append-only controls, authorization revocation ordering, timeout/retry reconciliation, backup/restore, and storage-enforced tenant predicates. Do not connect production Supabase or any production data.

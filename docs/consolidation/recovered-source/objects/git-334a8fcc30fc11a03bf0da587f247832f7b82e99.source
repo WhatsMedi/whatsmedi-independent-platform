@@ -1,0 +1,8 @@
+# Architecture and source of truth
+
+Current nonproduction composition: local provider workspace → trusted synthetic actor and consent fixtures → provider registry/catalogue and MedCareGPT mock → governed Action Inbox and canonical Health OS → SQLite care state, idempotency and audit. Mock gateway handles simulated communication and follow-up. Provider tenant and seeker tenant are linked explicitly for supported discovery journeys. Care request is authoritative for care state; quote and pharmacy order evidence are bound to it. See BATCH_008B_VERIFICATION.md and SEEKER_PROVIDER_COVERAGE.md.
+
+Target, not yet delivered: authenticated web/mobile and authorised messaging ingress → validated tenant/actor/consent → assistant with allowlisted tools and human approvals → application services → transactional production storage, durable workflow engine and protected audit. Qdrant, Temporal, real model providers, real WaPilot, production identity and production storage require separately reviewed contracts, security and approvals. Admin tracing must consume authorised, minimised persisted evidence; it cannot infer completion from model output.
+
+The synthetic local SQLite adapter is not production RLS, and mock vendor acknowledgement is not delivery. No secrets or real clinical records belong in the test workspace.
+

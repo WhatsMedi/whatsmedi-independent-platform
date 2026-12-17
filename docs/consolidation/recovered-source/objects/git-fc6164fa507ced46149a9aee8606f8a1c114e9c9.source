@@ -1,0 +1,18 @@
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {gatewayFixture} from './gateway-fixture.mjs'
+const dir=mkdtempSync(join(tmpdir(),'whatsmedi-batch006-demo-')), f=gatewayFixture(join(dir,'care.sqlite'),join(dir,'gateway.sqlite'))
+try {
+  const hi=await f.gateway.receive(f.event('synthetic-hi','text','Hi'))
+  const proposal=await f.gateway.receive(f.event('synthetic-enquiry','text','I need a diagnostic blood test'))
+  const confirmation=await f.gateway.receive(f.event('synthetic-confirm','confirmation'))
+  if(hi.kind!=='sent'||proposal.kind!=='sent'||confirmation.kind!=='sent')throw new Error('Gateway request failed')
+  const requestId=f.store.conversation({connection:f.connection,event:{conversationId:'synthetic-conversation'}}).request_id
+  const accepted=await f.health.accept(f.provider,'seeker-1',requestId,1), completed=await f.health.complete(f.provider,'seeker-1',requestId,2)
+  if(!accepted.ok||!completed.ok)throw new Error('Provider transition failed')
+  const reply=await f.gateway.receive(f.event('synthetic-status','status'))
+  const verified=await f.health.verify({tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'},'seeker-1',requestId)
+  if(reply.kind!=='sent'||verified.request.status!=='completed'||verified.audit.length!==3)throw new Error('Outcome unverified')
+  console.log(JSON.stringify({hi:hi.text,proposal:proposal.text,confirmation:confirmation.text,provider:accepted.request.status,outcome:completed.request.status,audit:verified.audit.map(a=>a.event),gatewayReply:reply.text,messages:f.store.counts(),care:f.care.snapshot()},null,2))
+} finally {f.close();rmSync(dir,{recursive:true,force:true})}

@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { SyntheticGovernedWorkspacePreviewAdapter } from '../server/synthetic-governed-workspace-preview.mjs';
+import { GovernedCapabilityGateway } from '../../../../whatsmedi-platform/build/ai-intelligence/capability-registry/src/governed-capability-gateway.js';
+import { DurableCapabilityAdmissionLedger } from '../../../../whatsmedi-platform/build/ai-intelligence/capability-registry/src/durable-capability-admission-ledger.js';
+import { DurableGovernedComposition } from '../../../../whatsmedi-platform/build/ai-intelligence/capability-registry/src/durable-governed-composition.js';
+import { GovernedProvenanceLedger } from '../../../../whatsmedi-platform/build/platform-core/audit/src/governed-provenance.js';
+import { SqliteCareRequestRepository } from '../../../../whatsmedi-platform/build/data/repositories/src/sqlite-care-request-repository.js';
+import { HealthOsBridge } from '../../../../whatsmedi-platform/build/healthcare/medcaregpt/src/health-os-bridge.js';
+import { MedCareGpt, MockModel } from '../../../../whatsmedi-platform/build/healthcare/medcaregpt/src/medcaregpt.js';
+import { syntheticAuthorization } from '../../../../whatsmedi-platform/testing/integration/synthetic-authorization.mjs';
+
+const now = () => '2026-10-25T12:00:00.000Z';
+const context = (overrides = {}) => ({ tenantId: 'tenant-1', actorId: 'seeker-1', role: 'seeker', subjectId: 'seeker-1', providerKind: 'clinic', purpose: 'service_discovery', consentVersion: 1, consentActive: true, patientPermission: true, providerEligible: true, channelPolicyApproved: true, featureApprovals: new Set(['evaluations']), approvalExpiresAt: '2100-01-01T00:00:00.000Z', ...overrides });
+
+function fixture() {
+  const folder = mkdtempSync(join(tmpdir(), 'wm-workspace-preview-'));
+  const governedPath = join(folder, 'governed.sqlite');
+  const carePath = join(folder, 'care.sqlite');
+  let current = context();
+  const resolver = { resolve: async () => current };
+  const gateway = new GovernedCapabilityGateway(resolver, undefined, now, { admit: async () => true });
+  const admissions = new DurableCapabilityAdmissionLedger(governedPath, now);
+  const provenance = new GovernedProvenanceLedger(governedPath, now);
+  const composition = new DurableGovernedComposition(resolver, gateway, admissions, provenance, now, { authorize: async () => true });
+  const auth = syntheticAuthorization('tenant-1', 'seeker-1', 'provider-1');
+  const care = new SqliteCareRequestRepository(carePath, auth);
+  const health = new HealthOsBridge(care, now);
+  const seeker = { tenantId: 'tenant-1', actorId: 'seeker-1', role: 'seeker', authenticatedUntil: '2026-10-26T00:00:00.000Z' };
+  const provider = { ...seeker, actorId: 'provider-1', role: 'provider' };
+  let ids = 0;
+  const agent = new MedCareGpt({ authenticate: async (token) => token === 'trusted-preview' ? seeker : null }, new MockModel(), { diagnostic: async () => ({ providerId: 'provider-1', serviceCode: 'diagnostic' }) }, health, now, () => `preview-${++ids}`);
+  const governed = {
+    admitReadOnly: async ({ idempotencyKey, correlationId }) => {
+      const result = await composition.run('trusted-preview',
+        { requestId: `request-${idempotencyKey}`, correlationId, idempotencyKey, capability: 'evaluations', action: 'information', modelOutput: { schemaVersion: 'whatsmedi.intent.v1', intent: 'diagnostic' } },
+        { id: `admission-${idempotencyKey}`, tenantId: 'tenant-1', actorId: 'seeker-1', capability: 'evaluations', purpose: 'service_discovery', idempotencyKey, authorizationRef: 'synthetic-auth', correlationId, fingerprint: `fingerprint-${idempotencyKey}`, maxTenantUnits: 10 });
+      return { state: result.state, admissionId: result.admissionId, correlationId };
+    },
+  };
+  const journey = {
+    tenantId: 'tenant-1', actorId: 'seeker-1', sessionExpiresAt: '2026-10-26T00:00:00.000Z',
+    enquire: (text, messageId) => agent.enquire('trusted-preview', messageId, text),
+    confirm: (proposalId) => agent.confirm('trusted-preview', proposalId),
+    accept: (requestId, version) => health.accept(provider, 'seeker-1', requestId, version),
+    complete: (requestId, version) => health.complete(provider, 'seeker-1', requestId, version),
+    status: (requestId) => agent.status('trusted-preview', requestId),
+  };
+  const adapter = new SyntheticGovernedWorkspacePreviewAdapter({ enabled: true, governed, journey, now, newId: () => 'preview-session-1' });
+  return {
+    adapter, admissions, setContext: (value) => { current = value; },
+    close: () => { care.close(); provenance.close(); admissions.close(); rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); },
+  };
+}
+
+{ const disabled = new SyntheticGovernedWorkspacePreviewAdapter({}); assert.deepEqual(disabled.beginSyntheticSeekerSession(), { status: 503, code: 'SYNTHETIC_PREVIEW_DISABLED' }); }
+
+const f = fixture();
+try {
+  const started = f.adapter.beginSyntheticSeekerSession();
+  assert.equal(started.status, 201);
+  assert.equal((await f.adapter.startConversation({ sessionToken: started.sessionToken, command: 'synthetic_diagnostic_request', message: 'untrusted free text', idempotencyKey: 'denied-composer-key' })).status, 400);
+  const initial = await f.adapter.startConversation({ sessionToken: started.sessionToken, command: 'synthetic_diagnostic_request', idempotencyKey: 'synthetic-key-1' });
+  assert.equal(initial.status, 202);
+  assert.equal(initial.conversation.history[0].stage, 'structured_intent_validated');
+  assert.equal(f.admissions.read('tenant-1', 'seeker-1', 'synthetic-key-1').state, 'completed_read_only');
+  assert.equal(f.admissions.usageRecord(f.admissions.read('tenant-1', 'seeker-1', 'synthetic-key-1')).state, 'settled');
+  const completed = await f.adapter.confirmSyntheticProviderWorkflow({ sessionToken: started.sessionToken, idempotencyKey: 'synthetic-confirm-1' });
+  assert.equal(completed.status, 200);
+  assert.equal(completed.outcome.state, 'synthetic_completed');
+  assert.equal(completed.outcome.provenance, 'verified_synthetic');
+  assert.deepEqual((await f.adapter.confirmSyntheticProviderWorkflow({ sessionToken: started.sessionToken, idempotencyKey: 'synthetic-confirm-1' })).code, 'WORKSPACE_REPLAYED');
+  assert.equal((await f.adapter.startConversation({ sessionToken: started.sessionToken, command: 'synthetic_diagnostic_request', idempotencyKey: 'altered-key' })).status, 409);
+  assert.equal((await f.adapter.startConversation({ sessionToken: 'preview-forged-session', command: 'synthetic_diagnostic_request', idempotencyKey: 'forged-key' })).status, 401);
+  assert.equal((await f.adapter.startConversation({ sessionToken: started.sessionToken, command: 'synthetic_diagnostic_request', idempotencyKey: 'wrong-tenant-key', tenantId: 'tenant-other' })).status, 400);
+} finally { f.close(); }
+
+const revoked = fixture();
+try {
+  revoked.setContext(context({ consentActive: false }));
+  const started = revoked.adapter.beginSyntheticSeekerSession();
+  const denied = await revoked.adapter.startConversation({ sessionToken: started.sessionToken, command: 'synthetic_diagnostic_request', idempotencyKey: 'revoked-key' });
+  assert.equal(denied.status, 403);
+  assert.equal(denied.code, 'WORKSPACE_GOVERNANCE_DENIED');
+  assert.equal(revoked.admissions.read('tenant-1', 'seeker-1', 'revoked-key'), null);
+} finally { revoked.close(); }
+
+console.log('synthetic-governed-workspace-preview: platform admission/cost, Health OS provider lifecycle, replay, forged session and revoked-consent checks passed.');

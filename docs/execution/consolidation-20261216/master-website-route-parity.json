@@ -1,0 +1,1109 @@
+{
+  "date": "2026-12-16",
+  "sourceCommit": "71a2990ae143e2c6a495f7c836b219d7330f3a2d",
+  "scope": "File-level route candidates only. Exact/dynamic matches do not prove semantic, auth, regulatory or runtime parity. HTML suffixes are not generally redirected.",
+  "staticHtmlFiles": 167,
+  "nextPageModules": 64,
+  "counts": {
+    "UNMAPPED_REVIEW": 121,
+    "EXACT_ROUTE_FILE": 12,
+    "PREVIEW_REDIRECT": 1,
+    "DYNAMIC_MATCH_REVIEW": 33
+  },
+  "records": [
+    {
+      "source": "apps/master-website/src/404.html",
+      "route": "/404",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/about.html",
+      "route": "/about",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/about"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/accessibility.html",
+      "route": "/accessibility",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account-deletion.html",
+      "route": "/account-deletion",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account.html",
+      "route": "/account",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/addresses.html",
+      "route": "/account/addresses",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/consent.html",
+      "route": "/account/consent",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/family.html",
+      "route": "/account/family",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/health-context.html",
+      "route": "/account/health-context",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/orders.html",
+      "route": "/account/orders",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/payments.html",
+      "route": "/account/payments",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/prescriptions.html",
+      "route": "/account/prescriptions",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/profile.html",
+      "route": "/account/profile",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/refills.html",
+      "route": "/account/refills",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/account/support.html",
+      "route": "/account/support",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/analytics.html",
+      "route": "/admin/analytics",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/audit.html",
+      "route": "/admin/audit",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/campaigns.html",
+      "route": "/admin/campaigns",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/compliance.html",
+      "route": "/admin/compliance",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/context.html",
+      "route": "/admin/context",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/crm.html",
+      "route": "/admin/crm",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/customers.html",
+      "route": "/admin/customers",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/delivery-exceptions.html",
+      "route": "/admin/delivery-exceptions",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/human-escalation.html",
+      "route": "/admin/human-escalation",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/index.html",
+      "route": "/admin",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/login.html",
+      "route": "/admin/login",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/model-evaluation.html",
+      "route": "/admin/model-evaluation",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/orchestration.html",
+      "route": "/admin/orchestration",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/orders.html",
+      "route": "/admin/orders",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/outcomes.html",
+      "route": "/admin/outcomes",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/payments.html",
+      "route": "/admin/payments",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/pharmacies.html",
+      "route": "/admin/pharmacies",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/prescription-audit.html",
+      "route": "/admin/prescription-audit",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/refunds.html",
+      "route": "/admin/refunds",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/roles.html",
+      "route": "/admin/roles",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/safety-incidents.html",
+      "route": "/admin/safety-incidents",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/settings.html",
+      "route": "/admin/settings",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/settlements.html",
+      "route": "/admin/settlements",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/support.html",
+      "route": "/admin/support",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/admin/verification.html",
+      "route": "/admin/verification",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/ask.html",
+      "route": "/ask",
+      "classification": "PREVIEW_REDIRECT",
+      "targets": [
+        "/whatsmedi-ai"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/become-a-partner.html",
+      "route": "/become-a-partner",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/blog.html",
+      "route": "/blog",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/blog/hyperlocal-pharmacy-marketplace.html",
+      "route": "/blog/hyperlocal-pharmacy-marketplace",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/blog/pharmacist-control.html",
+      "route": "/blog/pharmacist-control",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/blog/refill-repeat.html",
+      "route": "/blog/refill-repeat",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/compliance.html",
+      "route": "/compliance",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/contact.html",
+      "route": "/contact",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/cookie-policy.html",
+      "route": "/cookie-policy",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/daily-health.html",
+      "route": "/daily-health",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/developers.html",
+      "route": "/developers",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/directory.html",
+      "route": "/directory",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/disclaimer.html",
+      "route": "/disclaimer",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/districts.html",
+      "route": "/districts",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/family.html",
+      "route": "/family",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/faq.html",
+      "route": "/faq",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/features.html",
+      "route": "/features",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/find-medicine.html",
+      "route": "/find-medicine",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/find-pharmacy.html",
+      "route": "/find-pharmacy",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/for-you.html",
+      "route": "/for-you",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/fsda-guidelines.html",
+      "route": "/fsda-guidelines",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/governance.html",
+      "route": "/governance",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/grievance.html",
+      "route": "/grievance",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/health-check.html",
+      "route": "/health-check",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/help.html",
+      "route": "/help",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/help"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/hospital-pharmacy.html",
+      "route": "/hospital-pharmacy",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/how-it-works.html",
+      "route": "/how-it-works",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/how-it-works"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/index.html",
+      "route": "/",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/join-pharmacy.html",
+      "route": "/join-pharmacy",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/join-pharmacy"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/join.html",
+      "route": "/join",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/local-presence.html",
+      "route": "/local-presence",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/login.html",
+      "route": "/login",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/login"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/logout.html",
+      "route": "/logout",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/longevity.html",
+      "route": "/longevity",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/medimitra.html",
+      "route": "/medimitra",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/medimitra"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/my-pharmacy.html",
+      "route": "/my-pharmacy",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/order.html",
+      "route": "/order",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/outcomes.html",
+      "route": "/outcomes",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/ai-workforce.html",
+      "route": "/partner/ai-workforce",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/analytics.html",
+      "route": "/partner/analytics",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/crm.html",
+      "route": "/partner/crm",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/customers.html",
+      "route": "/partner/customers",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/dashboard.html",
+      "route": "/partner/dashboard",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/delivery.html",
+      "route": "/partner/delivery",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/digital-pharmacy.html",
+      "route": "/partner/digital-pharmacy",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/exceptions.html",
+      "route": "/partner/exceptions",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/fulfilment.html",
+      "route": "/partner/fulfilment",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/index.html",
+      "route": "/partner",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/login.html",
+      "route": "/partner/login",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/network.html",
+      "route": "/partner/network",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/onboarding.html",
+      "route": "/partner/onboarding",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/orders.html",
+      "route": "/partner/orders",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/payments.html",
+      "route": "/partner/payments",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/prescriptions.html",
+      "route": "/partner/prescriptions",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/profile.html",
+      "route": "/partner/profile",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/qr.html",
+      "route": "/partner/qr",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/quotes.html",
+      "route": "/partner/quotes",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/refills.html",
+      "route": "/partner/refills",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/settlements.html",
+      "route": "/partner/settlements",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/support.html",
+      "route": "/partner/support",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/value-ledger.html",
+      "route": "/partner/value-ledger",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/partner/workspace.html",
+      "route": "/partner/workspace",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/pharmacy-ai.html",
+      "route": "/pharmacy-ai",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/pharmacy-marketplace.html",
+      "route": "/pharmacy-marketplace",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/pharmacy-marketplace/pharmacy.html",
+      "route": "/pharmacy-marketplace/pharmacy",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/pharmacy-network.html",
+      "route": "/pharmacy-network",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/pharmacy-one.html",
+      "route": "/pharmacy-one",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/pharmacy-partners.html",
+      "route": "/pharmacy-partners",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/pharmacy.html",
+      "route": "/pharmacy",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/cancelled.html",
+      "route": "/pharmacy/cancelled",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/checkout.html",
+      "route": "/pharmacy/checkout",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/find-order.html",
+      "route": "/pharmacy/find-order",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/medicine-list.html",
+      "route": "/pharmacy/medicine-list",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/order/index.html",
+      "route": "/pharmacy/order",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/orders.html",
+      "route": "/pharmacy/orders",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/payment/failed.html",
+      "route": "/pharmacy/payment/failed",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/payment/success.html",
+      "route": "/pharmacy/payment/success",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/quote-expired.html",
+      "route": "/pharmacy/quote-expired",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/quote.html",
+      "route": "/pharmacy/quote",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/refund-status.html",
+      "route": "/pharmacy/refund-status",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/reorder.html",
+      "route": "/pharmacy/reorder",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/resume.html",
+      "route": "/pharmacy/resume",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/review.html",
+      "route": "/pharmacy/review",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/track.html",
+      "route": "/pharmacy/track",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pharmacy/upload.html",
+      "route": "/pharmacy/upload",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/pharmacy/[[...segments]]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/pricing.html",
+      "route": "/pricing",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/pricing"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/privacy.html",
+      "route": "/privacy",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/provider-resources.html",
+      "route": "/provider-resources",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/providers.html",
+      "route": "/providers",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/providers"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/ambulance.html",
+      "route": "/providers/ambulance",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/clinics.html",
+      "route": "/providers/clinics",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/dentists.html",
+      "route": "/providers/dentists",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/diagnostic-labs.html",
+      "route": "/providers/diagnostic-labs",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/doctors.html",
+      "route": "/providers/doctors",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/homecare.html",
+      "route": "/providers/homecare",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/hospitals.html",
+      "route": "/providers/hospitals",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/imaging-centres.html",
+      "route": "/providers/imaging-centres",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/mental-health.html",
+      "route": "/providers/mental-health",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/nursing.html",
+      "route": "/providers/nursing",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/optical.html",
+      "route": "/providers/optical",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/optometrists.html",
+      "route": "/providers/optometrists",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/pharmacies.html",
+      "route": "/providers/pharmacies",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/physiotherapists.html",
+      "route": "/providers/physiotherapists",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/specialty-care.html",
+      "route": "/providers/specialty-care",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/providers/wellness.html",
+      "route": "/providers/wellness",
+      "classification": "DYNAMIC_MATCH_REVIEW",
+      "targets": [
+        "/providers/[category]"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/readiness-check.html",
+      "route": "/readiness-check",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/refill-for-pharmacies.html",
+      "route": "/refill-for-pharmacies",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/refill.html",
+      "route": "/refill",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/refund-cancellation.html",
+      "route": "/refund-cancellation",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/refund.html",
+      "route": "/refund",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/report.html",
+      "route": "/report",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/resources.html",
+      "route": "/resources",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/resources"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/roadmap.html",
+      "route": "/roadmap",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/saathi.html",
+      "route": "/saathi",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/safety.html",
+      "route": "/safety",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/seekers.html",
+      "route": "/seekers",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/seekers"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/shipping-delivery.html",
+      "route": "/shipping-delivery",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/sitemap.html",
+      "route": "/sitemap",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/solution-detail.html",
+      "route": "/solution-detail",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/solutions.html",
+      "route": "/solutions",
+      "classification": "EXACT_ROUTE_FILE",
+      "targets": [
+        "/solutions"
+      ]
+    },
+    {
+      "source": "apps/master-website/src/stock-tools.html",
+      "route": "/stock-tools",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/support.html",
+      "route": "/support",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/terms.html",
+      "route": "/terms",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/verify-otp.html",
+      "route": "/verify-otp",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/website-demo.html",
+      "route": "/website-demo",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/whatsmedi-ai-demo.html",
+      "route": "/whatsmedi-ai-demo",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    },
+    {
+      "source": "apps/master-website/src/wpn-home.html",
+      "route": "/wpn-home",
+      "classification": "UNMAPPED_REVIEW",
+      "targets": []
+    }
+  ]
+}

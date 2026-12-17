@@ -1,0 +1,66 @@
+import { SqliteCareRequestRepository } from '../../../../data/repositories/src/sqlite-care-request-repository.ts'
+import { RepositoryFailure, type AuthorizedTransactionContext } from '../../../../data/repositories/src/health-os-durable-contract.ts'
+import { ProviderActionInbox, type InboxSessions, type InboxCommand } from '../../../../provider-os/inbox/src/action-inbox.ts'
+
+type Action=InboxCommand['action']
+const validId=(v:unknown):v is string=>typeof v==='string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,80}$/.test(v)
+const actions:readonly string[]=['accept','reject','clarify','appointment','evidence','complete','escalate']
+const time=(s:string)=>/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString()===s
+export interface ProviderModel { suggest(instruction:string):Promise<unknown> }
+/** Deliberately narrow synthetic model: never produces evidence or a completion. */
+export class MockProviderModel implements ProviderModel {
+  async suggest(instruction:string):Promise<unknown>{
+    if(/^accept$/i.test(instruction.trim()))return {action:'accept',value:null}
+    if(/^request clarification$/i.test(instruction.trim()))return {action:'clarify',value:'Please clarify the request.'}
+    return null
+  }
+}
+/** Deterministic administrative assistant. Suggestions are inert; no clinical model or tool authority. */
+export class ProviderAssistant {
+  constructor(private readonly repo:SqliteCareRequestRepository,private readonly inbox:ProviderActionInbox,private readonly sessions:InboxSessions,private readonly catalogue:(token:unknown,provider:string)=>readonly Record<string,unknown>[],private readonly clock:()=>string,private readonly model:ProviderModel=new MockProviderModel()){}
+  private context(token:unknown,requester:string,write=false):AuthorizedTransactionContext{
+    const p=this.sessions.authenticate(token),now=this.clock()
+    if(!p||!validId(p.tenantId)||!validId(p.actorId)||!validId(requester)||!time(now)||!time(p.authenticatedUntil)||p.authenticatedUntil<=now||(write&&p.humanOperator!==true))throw new RepositoryFailure('DENIED')
+    return {tenantId:p.tenantId,actorId:p.actorId,actorRole:'provider',requesterId:requester,action:write?'provider_inbox_action':'provider_inbox_read',decidedAt:now}
+  }
+  async explain(token:unknown,provider:string,requester:string,requestId:string){
+    const view=await this.inbox.read(token,provider,requester,requestId)
+    const catalogue=this.catalogue(token,provider).filter(item=>item.id===view.request.serviceCode)
+    return {requestId:view.request.id,status:view.request.status,serviceCode:view.request.serviceCode,version:view.request.version,catalogue}
+  }
+  async suggest(token:unknown,provider:string,requester:string,requestId:string,id:string,instruction:string,expiresAt:string){
+    if(typeof instruction!=='string'||instruction.length>500)throw new RepositoryFailure('DENIED')
+    // Authorization precedes model access; a model response remains untrusted data.
+    await this.inbox.read(token,provider,requester,requestId)
+    const suggestion=await this.model.suggest(instruction)
+    if(!suggestion||typeof suggestion!=='object'||Array.isArray(suggestion)||!['accept','clarify'].includes(String((suggestion as Record<string,unknown>).action)))throw new RepositoryFailure('DENIED')
+    return this.propose(token,provider,requester,requestId,id,suggestion,expiresAt)
+  }
+  async propose(token:unknown,provider:string,requester:string,requestId:string,id:string,suggestion:unknown,expiresAt:string){
+    if(![provider,requester,requestId,id].every(validId)||!time(expiresAt))throw new RepositoryFailure('DENIED')
+    const now=this.clock();if(!time(now)||expiresAt<=now||Date.parse(expiresAt)-Date.parse(now)>3600000)throw new RepositoryFailure('DENIED')
+    if(!suggestion||typeof suggestion!=='object'||Array.isArray(suggestion))throw new RepositoryFailure('DENIED')
+    const v=suggestion as Record<string,unknown>,action=v.action,value=v.value??null
+    if(typeof action!=='string'||!actions.includes(action))throw new RepositoryFailure('DENIED')
+    const requires=['reject','clarify','appointment','evidence','escalate'].includes(action)
+    if(requires?(typeof value!=='string'||!value.trim()||value.length>500):value!==null)throw new RepositoryFailure('DENIED')
+    const view=await this.inbox.read(token,provider,requester,requestId)
+    return this.repo.assistantProposal(this.context(token,requester,true),provider,id,requestId,JSON.stringify([action,view.request.version,value]),expiresAt)
+  }
+  async read(token:unknown,provider:string,requester:string,id:string){if(![provider,requester,id].every(validId))throw new RepositoryFailure('DENIED');return this.repo.assistantRead(this.context(token,requester),provider,id)}
+  async list(token:unknown,provider:string,requester:string,requestId:string){if(![provider,requester,requestId].every(validId))throw new RepositoryFailure('DENIED');return this.repo.assistantList(this.context(token,requester),provider,requestId)}
+  async approve(token:unknown,provider:string,requester:string,id:string){if(![provider,requester,id].every(validId))throw new RepositoryFailure('DENIED');const r=await this.repo.assistantDecision(this.context(token,requester,true),provider,id,'approve');return {state:r.state}}
+  async revoke(token:unknown,provider:string,requester:string,id:string){if(![provider,requester,id].every(validId))throw new RepositoryFailure('DENIED');const r=await this.repo.assistantDecision(this.context(token,requester,true),provider,id,'revoke');return {state:r.state}}
+  async execute(token:unknown,provider:string,requester:string,id:string){
+    if(![provider,requester,id].every(validId))throw new RepositoryFailure('DENIED')
+    const selected=await this.repo.assistantDecision(this.context(token,requester,true),provider,id,'execute')
+    if(selected.state!=='execute')return {state:selected.state}
+    const proposal=selected.proposal,[action,expectedVersion,value]=JSON.parse(String(proposal.command)) as [Action,number,string|null]
+    try { return await this.inbox.actApproved(token,provider,{requestId:String(proposal.request_id),requesterId:requester,key:`proposal:${id}`,action,expectedVersion,value},id) }
+    catch {return {state:'pending'}}
+  }
+  async reconcile(token:unknown,provider:string,requester:string,id:string,reason:string){
+    if(![provider,requester,id].every(validId)||typeof reason!=='string'||!reason.trim()||reason.length>500)throw new RepositoryFailure('DENIED')
+    return this.repo.assistantReconcile(this.context(token,requester,true),provider,id,reason)
+  }
+}

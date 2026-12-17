@@ -1,0 +1,66 @@
+import { DatabaseSync } from 'node:sqlite'
+import { appendCorrelatedAudit, initializeCorrelatedAudit } from '../../audit/src/correlated-audit.ts'
+
+export type CrmHandoffState='pending'|'retryable'|'sending'|'accepted'|'delivered'|'failed'|'dead_letter'
+export type CrmEventType='create'|'update'|'status'
+export type CrmAcknowledgement=Readonly<{handoffId:string;tenantId:string;state:'accepted'|'delivered'|'failed';ackId:string;occurredAt:string;adapter:'synthetic'}>
+export type CrmHandoffCommand=Readonly<{version:'v1';id:string;tenantId:string;actorId:string;consentRef:string;proposalId:string;transactionId:string;correlationId:string;sourceEventFingerprint:string;eventVersion:number;idempotencyKey:string;eventType:CrmEventType;occurredAt:string;payloadSchemaVersion:'v1';payload:Readonly<{status:string;version:number}>;provenance:Readonly<{source:string;eventId:string}>}>
+export interface CrmHandoffAuthorizer { authorize(command:CrmHandoffCommand):Promise<boolean> }
+export interface SyntheticCrmAdapter { dispatch(command:CrmHandoffCommand):Promise<CrmAcknowledgement> }
+export class RetryableCrmFailure extends Error {}
+const id=(v:unknown)=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(v)
+const iso=(v:unknown)=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))
+function valid(c:CrmHandoffCommand){return c.version==='v1'&&[c.id,c.tenantId,c.actorId,c.consentRef,c.proposalId,c.transactionId,c.correlationId,c.sourceEventFingerprint,c.idempotencyKey,c.provenance.source,c.provenance.eventId].every(id)&&['create','update','status'].includes(c.eventType)&&c.payloadSchemaVersion==='v1'&&Number.isInteger(c.eventVersion)&&c.eventVersion>0&&iso(c.occurredAt)&&typeof c.payload.status==='string'&&c.payload.status.length>0&&c.payload.status.length<=80&&Number.isInteger(c.payload.version)&&c.payload.version>0}
+function fingerprint(c:CrmHandoffCommand){return JSON.stringify([c.version,c.tenantId,c.actorId,c.consentRef,c.proposalId,c.transactionId,c.correlationId,c.sourceEventFingerprint,c.eventVersion,c.idempotencyKey,c.eventType,c.occurredAt,c.payloadSchemaVersion,c.payload.status,c.payload.version,c.provenance.source,c.provenance.eventId])}
+
+/** Local-only v1 projection outbox. It cannot write canonical care or fulfilment state. */
+export class SqliteCrmHandoffOutbox {
+  private readonly db:DatabaseSync
+  constructor(path:string,private readonly now:()=>string){
+    this.db=new DatabaseSync(path);this.db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');initializeCorrelatedAudit(this.db)
+    this.db.exec(`CREATE TABLE IF NOT EXISTS crm_handoff_outbox(
+      id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,actor_id TEXT NOT NULL,consent_ref TEXT NOT NULL,proposal_id TEXT NOT NULL,transaction_id TEXT NOT NULL,correlation_id TEXT NOT NULL,source_event_fingerprint TEXT NOT NULL,event_version INTEGER NOT NULL,idempotency_key TEXT NOT NULL,
+      event_type TEXT NOT NULL CHECK(event_type IN ('create','update','status')),occurred_at TEXT NOT NULL,payload_schema_version TEXT NOT NULL,payload_json TEXT NOT NULL,provenance_json TEXT NOT NULL,fingerprint TEXT NOT NULL,
+      state TEXT NOT NULL CHECK(state IN ('pending','retryable','sending','accepted','delivered','failed','dead_letter')),attempts INTEGER NOT NULL,next_attempt_at TEXT NOT NULL,last_error TEXT,ack_id TEXT,ack_at TEXT,ack_state TEXT,
+      UNIQUE(tenant_id,idempotency_key)
+    ) STRICT;CREATE INDEX IF NOT EXISTS crm_handoff_ready ON crm_handoff_outbox(state,next_attempt_at);`)
+    if(!this.db.prepare('PRAGMA table_info(crm_handoff_outbox)').all().some((c:any)=>c.name==='proposal_id'))this.db.exec("ALTER TABLE crm_handoff_outbox ADD COLUMN proposal_id TEXT NOT NULL DEFAULT 'legacy'")
+    if(!this.db.prepare('PRAGMA table_info(crm_handoff_outbox)').all().some((c:any)=>c.name==='source_event_fingerprint'))this.db.exec("ALTER TABLE crm_handoff_outbox ADD COLUMN source_event_fingerprint TEXT NOT NULL DEFAULT 'legacy'")
+    if(!this.db.prepare('PRAGMA table_info(crm_handoff_outbox)').all().some((c:any)=>c.name==='event_version'))this.db.exec('ALTER TABLE crm_handoff_outbox ADD COLUMN event_version INTEGER NOT NULL DEFAULT 1')
+  }
+  close(){this.db.close()}
+  private command(r:any):CrmHandoffCommand{return Object.freeze({version:'v1',id:String(r.id),tenantId:String(r.tenant_id),actorId:String(r.actor_id),consentRef:String(r.consent_ref),proposalId:String(r.proposal_id),transactionId:String(r.transaction_id),correlationId:String(r.correlation_id),sourceEventFingerprint:String(r.source_event_fingerprint),eventVersion:Number(r.event_version),idempotencyKey:String(r.idempotency_key),eventType:String(r.event_type) as CrmEventType,occurredAt:String(r.occurred_at),payloadSchemaVersion:'v1',payload:JSON.parse(String(r.payload_json)),provenance:JSON.parse(String(r.provenance_json))})}
+  read(idValue:string){const r=this.db.prepare('SELECT * FROM crm_handoff_outbox WHERE id=?').get(idValue);return r?{command:this.command(r),state:String(r.state) as CrmHandoffState,attempts:Number(r.attempts),nextAttemptAt:String(r.next_attempt_at),ackState:r.ack_state===null?null:String(r.ack_state),lastError:r.last_error===null?null:String(r.last_error)}:null}
+  diagnostics(tenantId:string){const rows=this.db.prepare('SELECT state,count(*) AS count FROM crm_handoff_outbox WHERE tenant_id=? GROUP BY state').all(tenantId);return Object.freeze(Object.fromEntries(rows.map((r:any)=>[String(r.state),Number(r.count)]))) as Readonly<Record<string,number>>}
+  async enqueue(command:CrmHandoffCommand,authorizer:CrmHandoffAuthorizer){
+    if(!valid(command)||!await authorizer.authorize(command))throw Error('DENIED')
+    const f=fingerprint(command);this.db.exec('BEGIN IMMEDIATE');try{
+      const prior=this.db.prepare('SELECT id,fingerprint FROM crm_handoff_outbox WHERE tenant_id=? AND idempotency_key=?').get(command.tenantId,command.idempotencyKey)
+      if(prior){if(String(prior.fingerprint)!==f)throw Error('IDEMPOTENCY_CONFLICT');this.db.exec('COMMIT');return this.read(String(prior.id))!}
+      this.db.prepare('INSERT INTO crm_handoff_outbox VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(command.id,command.tenantId,command.actorId,command.consentRef,command.proposalId,command.transactionId,command.correlationId,command.sourceEventFingerprint,command.eventVersion,command.idempotencyKey,command.eventType,command.occurredAt,command.payloadSchemaVersion,JSON.stringify(command.payload),JSON.stringify(command.provenance),f,'pending',0,this.now(),null,null,null,null)
+      appendCorrelatedAudit(this.db,{lifecycleType:'care_request',correlationId:command.correlationId,entityType:'crm_handoff',entityId:command.id,tenantId:command.tenantId,actorId:command.actorId,actorRole:'system',action:'crm_handoff_queued',previousState:null,newState:'pending',relatedEntities:{transaction:command.transactionId,event:command.eventType},sourceSystem:'synthetic_crm_handoff',evidenceReference:command.provenance.eventId})
+      this.db.exec('COMMIT');return this.read(command.id)!
+    }catch(e){this.db.exec('ROLLBACK');throw e}
+  }
+  claim(idValue:string){return this.db.prepare("UPDATE crm_handoff_outbox SET state='sending',attempts=attempts+1 WHERE id=? AND state IN ('pending','retryable') AND next_attempt_at<=?").run(idValue,this.now()).changes===1}
+  due(){return this.db.prepare("SELECT id FROM crm_handoff_outbox WHERE state IN ('pending','retryable') AND next_attempt_at<=? ORDER BY occurred_at").all(this.now()).map((r:any)=>String(r.id))}
+  retry(idValue:string,error:string,baseMs=1000,maxAttempts=3){const r=this.read(idValue);if(!r||r.state!=='sending')return false;const dead=r.attempts>=maxAttempts,next=new Date(Date.parse(this.now())+baseMs*Math.pow(2,Math.max(0,r.attempts-1))).toISOString(),state=dead?'dead_letter':'retryable';return this.db.prepare('UPDATE crm_handoff_outbox SET state=?,next_attempt_at=?,last_error=? WHERE id=? AND state=\'sending\'').run(state,next,error.slice(0,160),idValue).changes===1}
+  acknowledge(ack:CrmAcknowledgement){
+    if(ack.adapter!=='synthetic'||!id(ack.handoffId)||!id(ack.tenantId)||!id(ack.ackId)||!iso(ack.occurredAt))return false
+    const r=this.db.prepare('SELECT state,tenant_id,ack_id,ack_state FROM crm_handoff_outbox WHERE id=?').get(ack.handoffId);if(!r||String(r.tenant_id)!==ack.tenantId)return false
+    if(r.ack_id!==null){
+      if(String(r.ack_id)===ack.ackId&&String(r.ack_state)===ack.state)return true
+      if(String(r.state)!=='accepted'||!['delivered','failed'].includes(ack.state))return false
+      const state=ack.state==='delivered'?'delivered':'failed'
+      return this.db.prepare("UPDATE crm_handoff_outbox SET state=?,ack_id=?,ack_at=?,ack_state=? WHERE id=? AND state='accepted'").run(state,ack.ackId,ack.occurredAt,ack.state,ack.handoffId).changes===1
+    }
+    const allowed:Record<string,string[]>={sending:['accepted','failed'],accepted:['delivered','failed']};if(!allowed[String(r.state)]?.includes(ack.state))return false
+    const state=ack.state==='accepted'?'accepted':ack.state==='delivered'?'delivered':'failed'
+    return this.db.prepare('UPDATE crm_handoff_outbox SET state=?,ack_id=?,ack_at=?,ack_state=? WHERE id=? AND state=? AND ack_id IS NULL').run(state,ack.ackId,ack.occurredAt,ack.state,ack.handoffId,r.state).changes===1
+  }
+  reconcile(idValue:string,current:Readonly<{transactionId:string;status:string;version:number}>){const r=this.read(idValue);if(!r||r.command.transactionId!==current.transactionId||!Number.isInteger(current.version)||current.version<1)return {state:'denied' as const};if(r.command.payload.status===current.status&&r.command.payload.version===current.version)return {state:'matched' as const};return {state:'stale' as const}}
+}
+export class CrmHandoffWorker {
+  constructor(private readonly outbox:SqliteCrmHandoffOutbox,private readonly adapter:SyntheticCrmAdapter){}
+  async run(){for(const idValue of this.outbox.due()){if(!this.outbox.claim(idValue))continue;const row=this.outbox.read(idValue)!;try{const ack=await this.adapter.dispatch(row.command);if(!this.outbox.acknowledge(ack))throw Error('INVALID_ACK')}catch(e){this.outbox.retry(idValue,e instanceof Error?e.message:'UNAVAILABLE')}}}
+}

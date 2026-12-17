@@ -236,7 +236,7 @@ export function Step2SelectAudience({
       toast.error(
         result.error === 'missing_phone_column'
           ? t('selectAudience.errorCsvMissingPhone')
-          : t('selectAudience.errorCsvParse'),
+          : t('selectAudience.csvNoNumbers'),
       );
       // Clear the input so re-picking the same corrected file still
       // fires `change` (the browser suppresses it for an identical value).
@@ -246,6 +246,9 @@ export function Step2SelectAudience({
       return;
     }
 
+    if (result.invalid > 0) {
+      toast.warning(t('selectAudience.csvInvalidPhones', { count: result.invalid }));
+    }
     setPickedCsvName(selected.name);
     onUpdate({ ...audience, csvContacts: result.contacts });
   }

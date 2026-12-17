@@ -1,0 +1,64 @@
+{
+  "records": [
+    {
+      "path": "apps/master-website/tools/build-providerverse.mjs",
+      "blob": "6a0a43122c9dbe9eb4d996217241f17038e94bea",
+      "size": 33169,
+      "ref": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-6a0a43122c9dbe9eb4d996217241f17038e94bea.source"
+    },
+    {
+      "path": "apps/master-website/tools/pharmacy-faq.html",
+      "blob": "a618e13bb1dd871dc74fd9e0527f8a116be299a5",
+      "size": 34093,
+      "ref": "e00f0888c40610222c1c2da517aa01f148a89759",
+      "branch": "codex/canonical-runtime-recovery-20261107",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-a618e13bb1dd871dc74fd9e0527f8a116be299a5.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.test.ts",
+      "blob": "17bff1abf8a91e23687ddc2240040ac0ac93aa3e",
+      "size": 41930,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-17bff1abf8a91e23687ddc2240040ac0ac93aa3e.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "blob": "1565ab7624deac0f2e26541c46ae473165adc14c",
+      "size": 60281,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-1565ab7624deac0f2e26541c46ae473165adc14c.source"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-api.ts",
+      "blob": "505388b545f6e90ca2952ed896020a47bdec3b7a",
+      "size": 41248,
+      "ref": "fa4f65ab9a1115f665dcc01f6249094e40f0b4a7",
+      "branch": "codex/report-to-care-pilot-20261105",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-505388b545f6e90ca2952ed896020a47bdec3b7a.source"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.test.ts",
+      "blob": "24c1ea0c8f6084bbe3a5998fa4fff3bb592d6c02",
+      "size": 35457,
+      "ref": "df79e9d7dfd492d07835e8f78d88bfddc31344ad",
+      "branch": "feat/nkhc-coexistence-launch-diagnostic",
+      "disposition": "PROVENANCE_AND_RECOVERY_PENDING",
+      "status": "RECOVERED",
+      "archivePath": "docs/consolidation/source-separation/whatsmedi-development/objects/git-24c1ea0c8f6084bbe3a5998fa4fff3bb592d6c02.source"
+    }
+  ]
+}

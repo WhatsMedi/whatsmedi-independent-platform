@@ -1,0 +1,103 @@
+# WhatsMedi™ Provider Payment Tokens — Prepaid INR-Based Service Units V2
+**Spec:** WM-PAYTOK-002 • **Date:** 2026-10-28 • **Status:** Proposed, NOT live/settled/legally approved. • **Draft PR:** #19
+
+## Binding user decision (reconciles prior instructions)
+
+Providers should **pay WhatsMedi in a prepaid "WhatsMedi Tokens™" service-unit balance, in the spirit of OpenAI API prepaid usage credits**, and recharge tokens using **real Indian rupees**. There is **no crypto, no blockchain, no digital rupee issuance, no tradable token currency**.
+
+1. Provider deposits real ₹ to purchase service-token entitlement for **services sold by WhatsMedi itself**.
+2. Proposed simple denomination: **1 WhatsMedi Token (WMT) = ₹1 of tax-exclusive eligible WhatsMedi service value**. Fractional quantities permitted. This is a contract/service unit, not sovereign money. Tax and invoicing handled in real INR by an authorised merchant checkout.
+3. Platform fees, AI operations, WhatsApp messaging, eligible workflow/automation and own SaaS services may debit WMT under an accepted rate card and contract. **A WMT debit does not itself prove a provider's healthcare service was delivered or payment collected.**
+4. Actual patient payments, independent clinical-provider settlements, payment-aggregator charges, merchant bank deposits and refunds always remain ordinary INR money through authorised banks and PAs. WMT **cannot be transferred to another provider, withdrawn, traded, redeemed for cash by third parties or used to buy a hospital/doctor/pharmacy service**.
+5. Provider sees **both** token consumption and the ₹ equivalent. All invoices, GST, provider balances and accounting books reflect ₹. Provider recharge proceeds are advance liabilities until revenue earned under applicable accounting rules.
+6. **AI model input/output/cached token counters are fundamentally different** from WMT service tokens. They drive cost estimation/rate card, not a 1:1 mapping. A 1,000-model-token call need not consume 1,000 WMT.
+7. Earlier blanket **'no service credits' / 'INR-only means no tokens of any kind'** is superseded. The prior strict ban on **crypto and external-money-token usage remains fully in force**. This document is authoritative for **internal prepaid provider service-token accounting**, conditional on India payment/tax counsel clearance.
+
+## Commercial application to all nine revenue engines
+
+| Revenue engine | Provider WMT debit? | Rule |
+|---|---|---|
+| Universal Transaction OS / 5%, 7%, 9% | **Yes, if** earned fee is for WhatsMedi's own **lawful, contracted** service | Determine real eligible fulfilled INR base; fee in ₹ first, then convert equivalent to WMT at 1 WMT=₹1. No clinical referral fee by default. |
+| Provider WhatsMedi One™ SaaS | Yes, optional | Monthly period plan may deduct WMT at renewal or run on fixed ₹ invoice; no double charge for included usage. |
+| MedCareGPT / specialised AI | Yes | Meter genuine API input/output/cached, tools, voice; price as WhatsMedi-specific WMT by agreed rate card. |
+| WhatsApp communications | Yes | Charge clearly defined own communication work and permitted provider-specific messaging expenses on agreed WMT schedule. |
+| Financial operations software | Yes | Bill own INR invoice/reconciliation/refund workflow software services using WMT; third-party PA fees remain real INR merchant charges. |
+| Enterprise/insurer/employer | Optional | Enterprise pools subject to lawful issuer-service-only entitlement, tenant separation and contract; main enterprise invoices still in ₹. |
+| APIs / white label | Yes | Per-tool/action/API call token meter. |
+| Provider analytics/managed services | Yes | Itemised own analytics/report/admin jobs; extensive bespoke projects may be separately contracted in ₹. |
+| Seeker premium | Separate consumer service balance only if ever approved | Provider wallet must not silently fund consumer purchases, unless a valid sponsor/enterprise plan contracts WhatsMedi-owned seeker AI services. |
+
+**Do not stack every billing stream on a single transaction:** platform % might already include basic AI, updates and reconciliation. Inclusion/exclusions in each signed tier are mandatory.
+
+## Provider prepaid example
+
+- Provider recharges **₹1,000** → **1,000 WMT** of issuer-owned service entitlement, with tax treatment reviewed.
+- 40 chargeable AI actions @ 2 WMT each → 80 WMT.
+- 20 consented communications @ 0.5 WMT → 10 WMT.
+- 2 custom workflow jobs @ 5 WMT each → 10 WMT.
+- A **separate** ₹2,000 eligible **nonclinical** service completed under a lawfully accepted **5%** platform-fee agreement → **₹100 WhatsMedi service fee / 100 WMT**, only if fee accrued and contract allows provider prepayment debit.
+- Total used: **200 WMT**, remaining **800 WMT**. Actual processor and healthcare service amount still settle in actual ₹.
+- If service is a doctor referral, hospital treatment or diagnostic-specimen referral without legal clearance, the **patient-linked percentage fee is 0 WMT**, regardless of advertised 5% rate. Independent software/AI usage may still be charged if actually provided and validly agreed.
+
+## Provider user experience
+
+Provider WhatsApp ↔ **+91 7060 112 112**:
+- "Recharge ₹2,000" → secure real-INR payment gateway; PSP confirms paid, then credits WMT.
+- "Balance" → "2,000 WMT (₹2,000 available service value), ₹ tax treatment shown separately".
+- "Usage" → per actor, model, agent, conversation, operation, actual model input/output tokens, quoted WMT units and actual ₹ value; itemized invoices.
+- "Set limit" → per-agent/day/month WMT limits, max charge per action; auto-topup **OFF by default**, opt-in capped if available.
+- "Book request" → provider agreement/clinical and payment eligibility checked before accrual.
+- "Top up" notification at explicitly agreed low-balance threshold.
+- No overdraft, no unapproved postpaid credit; essential access to records and emergency safety still provided even if premium processing pauses.
+
+Actual numbers in these responses are examples and require a real price card and payer consent before production.
+
+## Core data contracts and safe posting
+
+`ProviderServiceTokenAccount`: `tenant_id`, `provider_id`, `available_service_units_milli`, `held_service_units_milli`, `rate_card_version`, `tax_policy_version`, `status`.
+
+`TokenLedgerEvent`: immutable id, actor, payer contract ID, source event, service type, WMT units in **integer thousandths**, equivalent **INR paise** based on fixed denomination and rounding policy, status `RECHARGE|HOLD|DEBIT|RELEASE|REVERSAL|CREDIT_NOTE`, idempotency key, payment confirmation, timestamp and tax invoice reference.
+
+`ServiceCostMetadata`: vendor and model identifiers, model input/cached/output counts (never sum cached twice), optional voice/image/tool units, actual vendor charge/FX, margins, client price version and WMT debit.
+
+`TransactionFeeEvent`: actual provider INR service value, independently verified fulfilment, service code, lawful charge approval, valid provider fee agreement, platform fee INR, equivalent WMT, accrual/hold/reversal, excluding taxes and third-party gateway fees.
+
+At wallet reserve/hold, use atomic serializable ledger transactions. A prepaid service operation must not start with insufficient available balance, unless it is a pre-approved no-charge/safety operation. Post verified vendor usage after actual action, consume exact units, release reserve; idempotency & replay protection. On incorrect charges, post compensating reversal; never silently edit financial history. Token ledger and rupee financial reporting must reconcile at all times. Third-party PSP settlement cannot be triggered by mere WMT debit.
+
+**Business rule:** `eligibleFeeINR = legalApproved ? contractedRate * eligibleFulfilledServiceBaseINR : 0`. Then `debitWMT = eligibleFeeINR / ₹1` provided the plan explicitly authorizes fee payment in service units; never infer legal eligibility from WMT balance.
+
+## Legal classification and practical restrictions
+
+RBI's Master Directions on PPIs (updated 2026-09-30) distinguish closed-system instruments usable only to buy goods/services from the issuer from third-party payment systems. This model must be **strictly issuer-owned services only**, nontransferable, noncashable and no outside acceptance. A payment/consumer lawyer must validate classification; not every named 'service token' is exempt by branding alone. If a token becomes transferable, provider-redeemable for third-party care, or withdrawable in ₹, STOP pending a separately authorised regulated payment architecture.
+
+RBI Payment Aggregators Directions 2025 still govern provider marketplace merchant KYC, checkout and splits. No self-run patient payment escrow. Medical ethics and NMC restrictions still apply even when fees are denominated in WMT; **zero default for physician referral / diagnostic specimen / medical-treatment patient-linked commission** pending specialist review. Clear GST/advance-liability/refund/expiry/cancellation terms through CA.
+
+Do not market WMT as cryptocurrency, ROI-bearing asset, investment, actual money, RBI-issued e₹, or "ChatGPT Tokens" owned by OpenAI. It is **WhatsMedi's own prepaid closed-loop service unit**, inspired by API metering, not a claim of affiliation.
+
+## Release acceptance gates
+
+1. ₹1,000 successful PSP recharge gives 1,000 WMT for issuer-owned services; failed UPI/PSP webhook adds zero.
+2. Provider AI action generated 1,500 input and 600 output model tokens; WMT price determined from accepted vendor/model rate card, **not 2,100 WMT** by identity.
+3. Consent/window policy on WhatsApp; only actually performed, contractually approved billable message/workflow events debit WMT.
+4. ₹2,000 eligible nonclinical completed order, 5% legally approved → ₹100 / 100 WMT. 7%→140 WMT, 9%→180 WMT. Only one plan charged.
+5. Doctor, medical referral, imaging, pathology and hospital clinical services: 0 WMT patient-linked referral fee by default; independent permitted software/AI charges are distinct.
+6. No provider agreement, no legal policy, wrong provider, unverified fulfilment, expiry or fake evidence → **no transaction-fee WMT debit**.
+7. Provider money from patient (₹2,000) is neither credited as WMT nor held in WhatsMedi's own wallet.
+8. Refund, dispute, partial cancellation and duplicated callbacks: correct WMT reversal and separate INR processor and tax reconciliation.
+9. Zero balance prevents chargeable AI overrun and uncapped human servicing; does not block emergency guidance, patient records or safety handoff.
+10. Provider BYO OpenAI/Anthropic key: do **not** bill the vendor token cost through WMT again; separately priced WhatsMedi orchestration may be charged if contracted.
+11. Multi-tenant isolation, signed receipts, authenticated PSP events, audit logs and provider-facing ₹ equivalence.
+12. Credits recharged are not earned revenue until service obligations are delivered; report financial statements in rupees.
+
+## Evidence and implementation status
+
+Existing WACRM main has `AiUsage` prompt/completion counters, best-effort `ai_usage_log` and dashboard, **not financial-grade WMT wallet/accounting**. PR #19 contains an unrelated draft provider legal fee calculator and policy documentation; **this document adds specification, not live debit capability**. Next work: extend registry, create atomic WMT balance ledger and payment receipt reconciliation, rate-card and spend caps, sandbox tests and first limited live pilot subject to counsel/CA/PSP signoff.
+
+### References
+- OpenAI API prepaid credits: https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
+- OpenAI API token prices: https://developers.openai.com/api/docs/pricing
+- RBI 2026-09-30 PPI Directions: https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12156
+- RBI 2025 PA Directions: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+- NMC Ethics Regulations §6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+
+**Canonical rule:** Providers purchase a prepaid service-unit balance with actual ₹ and spend WMT for legitimate WhatsMedi-owned billed services. Crypto remains fully prohibited and all patient/provider medical money stays real INR.

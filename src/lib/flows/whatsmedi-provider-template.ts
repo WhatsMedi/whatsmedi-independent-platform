@@ -30,11 +30,11 @@ const buttons = (key: string, text: string, choices: [string, string, string][])
 export function buildWhatsMediProviderTemplate(): FlowTemplate {
   const nodes: FlowTemplateNode[] = [
     node('start', 'start', { next_node_key: 'purpose' }),
-    buttons('purpose', 'Welcome to WhatsMedi ProviderVerse. Healthcare on WhatsApp. How can we help? / Kaise madad karein?', [
+    buttons('purpose', 'Welcome to WhatsMedi ProviderVerse. Healthcare on WhatsApp. How can we help?', [
       ['wm_join', 'Set up my service', 'consent'], ['wm_desk', 'Provider support', 'desk'], ['wm_human', 'Talk to team', 'human'],
     ]),
-    buttons('consent', 'May WhatsMedi use your business setup answers to contact you and prepare your provider application? This does not activate your service or enrol you in marketing. Share business information only. / Kya aap sahmat hain?', [
-      ['wm_consent_yes', 'I agree / Sahmat', 'category_one'], ['wm_consent_no', 'Not now / Abhi nahi', 'declined'], ['wm_consent_help', 'Ask the team', 'human'],
+    buttons('consent', 'May WhatsMedi use your business setup answers to contact you and prepare your provider application? This does not activate your service or enrol you in marketing. Share business information only.', [
+      ['wm_consent_yes', 'I agree', 'category_one'], ['wm_consent_no', 'Not now', 'declined'], ['wm_consent_help', 'Ask the team', 'human'],
     ]),
     message('declined', 'No setup answers have been requested. You can return with JOIN PROVIDER. Your chat remains subject to the existing messaging retention policy.', 'end'),
     node('human', 'handoff', { note: 'WhatsMedi provider support requested. Check account and sender identity before disclosing provider information. No automatic service approval.' }),
@@ -56,7 +56,7 @@ export function buildWhatsMediProviderTemplate(): FlowTemplate {
   for (const [page, types] of [PROVIDER_TYPES.slice(0, 8), PROVIDER_TYPES.slice(8)].entries()) {
     const rows = types.map(type => ({ reply_id: `wm_type_${type}`, title: SERVICE_SETUP[type].title, next_node_key: `${type}_name` }));
     rows.push({ reply_id: page === 0 ? 'wm_more' : 'wm_back', title: page === 0 ? 'More provider types' : 'Previous categories', next_node_key: page === 0 ? 'category_two' : 'category_one' });
-    nodes.push(node(page === 0 ? 'category_one' : 'category_two', 'send_list', { text: 'What type of healthcare service do you provide? / Aapki service ka prakar?', button_label: 'Choose provider type', sections: [{ title: 'Healthcare providers', rows }] }));
+    nodes.push(node(page === 0 ? 'category_one' : 'category_two', 'send_list', { text: 'What type of healthcare service do you provide?', button_label: 'Choose provider type', sections: [{ title: 'Healthcare providers', rows }] }));
   }
   for (const type of PROVIDER_TYPES) {
     const pack = SERVICE_SETUP[type];
@@ -77,3 +77,4 @@ export function buildWhatsMediProviderTemplate(): FlowTemplate {
   }
   return { slug: 'whatsmedi_providerverse', name: 'WhatsMedi ProviderVerse', description: 'One WhatsApp setup conversation for the approved provider categories: consent, tailored questions, review and accountable team handoff. Includes provider support routing. Activation and service execution require the existing governed backend.', icon: 'UserPlus', trigger_type: 'keyword', trigger_config: { keywords: ['join provider', 'provider setup', 'provider support'], match_type: 'exact', case_sensitive: false }, entry_node_id: 'start', nodes };
 }
+

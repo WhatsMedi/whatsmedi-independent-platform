@@ -40,6 +40,14 @@ export function isValidE164(phone: string): boolean {
   return /^\+?[1-9]\d{6,14}$/.test(phone)
 }
 
+// Preserve unchanged webhook numbers when editing unrelated contact fields.
+export function validContactPhone(value: string, previous?: string | null): boolean {
+  const phone = value.trim()
+  if (!phone) return false
+  if (phone === previous?.trim()) return true
+  return /^\+[0-9 ()-]+$/.test(phone) && isValidE164(phone.replace(/[ ()-]/g, ''))
+}
+
 /**
  * Generate plausible phone number variants for retry when Meta's
  * sandbox rejects a number with error #131030 ("not in allowed list").

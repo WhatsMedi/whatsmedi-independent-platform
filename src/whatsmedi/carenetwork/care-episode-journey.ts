@@ -104,6 +104,17 @@ export class CareEpisodeJourney {
     return { episodeId: episode.id, correlationId: episode.correlationId, status: 'prepared', requestIds: [...episode.requests.keys()], writeHealthOS: false };
   }
 
+  /** Read-time check for a seeker-bound synthetic follow-up. No state change. */
+  async assertFollowUpRecipient(actor: unknown, episodeId: string, version: number) {
+    this.requireActor(actor);
+    const episode = await this.authorizeParticipant(actor, episodeId, version);
+    if (actor.accountId !== episode.seeker.accountId || actor.userId !== episode.seeker.userId)
+      throw new CareEpisodeJourneyError('forbidden', 'Original episode seeker required');
+    await this.assertConsent(episode);
+    if (episode.status !== 'COORDINATION_READY')
+      throw new CareEpisodeJourneyError('not_ready', 'Episode is no longer ready');
+  }
+
   allAudit() { return [...this.audit]; }
 
   private async authorizeParticipant(actor: unknown, episodeId: string, version: number) {

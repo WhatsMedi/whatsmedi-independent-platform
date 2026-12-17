@@ -12,3 +12,4 @@ scripts/gate7-redis-multi-process.ps1
 node_modules/
 .env*
 .whatsmedi-private-workspace.json
+original-wacrm/

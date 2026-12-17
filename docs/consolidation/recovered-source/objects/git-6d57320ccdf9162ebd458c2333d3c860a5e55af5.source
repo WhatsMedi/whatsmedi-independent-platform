@@ -1,0 +1,70 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {DatabaseSync} from 'node:sqlite'
+import {SqliteCareRequestRepository} from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import {HealthOsBridge} from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+import {MedCareGpt,MockModel} from '../../build/healthcare/medcaregpt/src/medcaregpt.js'
+import {SqliteMedCareProposalLedger} from '../../build/healthcare/medcaregpt/src/proposal-ledger.js'
+import {GovernedProvenanceLedger} from '../../build/platform-core/audit/src/governed-provenance.js'
+import {ProvenanceProjectionWorker} from '../../build/platform-core/audit/src/provenance-projection-worker.js'
+import {syntheticAuthorization} from './synthetic-authorization.mjs'
+
+function fixture(t){
+ let now='2026-10-25T12:00:00.000Z',sequence=0
+ const dir=mkdtempSync(join(tmpdir(),'wm-medcare-provenance-')),path=join(dir,'synthetic.sqlite'),auth=syntheticAuthorization('tenant-1','seeker-1','provider-1'),repo=new SqliteCareRequestRepository(path,auth),proposalLedger=new SqliteMedCareProposalLedger(path),health=new HealthOsBridge(repo,()=>now)
+ const seeker={tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'},directory={async diagnostic(){return {providerId:'provider-1',serviceCode:'diagnostic'}}},controls={policy:true,policyVersion:'v1',changedFingerprint:false}
+ const resolver={async resolve(principal,proposal){
+  if(!controls.policy||!auth.evidence.consentActive||auth.evidence.revoked||principal.tenantId!==proposal.tenantId||principal.actorId!==proposal.actorId)return null
+  return {version:'v1',consentRef:'consent:tenant-1:seeker-1',consentVersion:'v1',policyId:'medcare_diagnostic_confirmation',policyVersion:controls.policyVersion,proposalId:proposal.id,sourceEventFingerprint:controls.changedFingerprint?'different':proposal.fingerprint,authorizationDecisionRef:`proposal-confirm:${proposal.id}`,correlationId:`care:${proposal.requestId}`}
+ }}
+ const sessions={async authenticate(token){return token==='seeker-token'?seeker:token==='wrong-tenant'?{...seeker,tenantId:'other'}:token==='wrong-seeker'?{...seeker,actorId:'other-seeker'}:null}}
+ const agent=new MedCareGpt(sessions,new MockModel(),directory,health,()=>now,()=>`proposal-${++sequence}`,20,proposalLedger,resolver)
+ t.after(()=>{proposalLedger.close();repo.close();rmSync(dir,{recursive:true,force:true})})
+ return {path,now:()=>now,setNow:v=>now=v,auth,repo,proposalLedger,health,agent,controls,seeker,sessions,directory}
+}
+
+test('authorised MedCareGPT proposal confirmation stages and verifies exact governed provenance',async t=>{
+ const f=fixture(t),proposal=await f.agent.enquire('seeker-token','source-event-1','I need a blood test')
+ assert.equal(proposal.kind,'proposal')
+ const created=await f.agent.confirm('seeker-token',proposal.proposalId)
+ assert.equal(created.kind,'created')
+ const db=new DatabaseSync(f.path),care=db.prepare('SELECT id,tenant_id,requester_id,status,version FROM care_requests WHERE id=?').get(created.requestId),lineage=db.prepare('SELECT tenant_id,actor_id,consent_ref,policy_id,proposal_id,source_fingerprint,correlation_id FROM care_transaction_lineage WHERE request_id=?').get(created.requestId),audit=db.prepare('SELECT audit_event_id,request_id,tenant_id,correlation_id FROM care_audit_lineage WHERE request_id=?').get(created.requestId),outbox=db.prepare('SELECT outbox_id,tenant_id,request_id,audit_event_id,correlation_id,state FROM governed_provenance_outbox WHERE request_id=?').get(created.requestId)
+ assert.ok(care&&lineage&&audit&&outbox);assert.equal(care.tenant_id,'tenant-1');assert.equal(care.requester_id,'seeker-1');assert.equal(care.status,'requested');assert.equal(lineage.proposal_id,proposal.proposalId);assert.equal(lineage.source_fingerprint,f.proposalLedger.read('tenant-1','seeker-1',proposal.proposalId).fingerprint);assert.equal(lineage.correlation_id,`care:${created.requestId}`);assert.equal(audit.request_id,created.requestId);assert.equal(outbox.request_id,created.requestId);assert.equal(outbox.audit_event_id,audit.audit_event_id);assert.equal(outbox.state,'pending_projection');db.close()
+ const ledger=new GovernedProvenanceLedger(f.path,f.now),worker=new ProvenanceProjectionWorker(f.path,ledger,f.now)
+ try {const claim=worker.claimPendingProjection('tenant-1',outbox.outbox_id,'medcare-projection-worker',1000);const projected=await worker.project(outbox.outbox_id,{authorize:async event=>event.tenantId==='tenant-1'&&event.transactionId===created.requestId&&event.sourceEventId===audit.audit_event_id});assert.equal(projected.eventId,outbox.outbox_id);const event=ledger.readVerifiedEvent('tenant-1',outbox.outbox_id);assert.equal(event.transactionId,created.requestId);assert.equal(event.correlationId,lineage.correlation_id);assert.equal(worker.acknowledgeProjection('tenant-1',outbox.outbox_id,'medcare-projection-worker',claim.fenceToken).state,'verified_projection');assert.equal(ledger.verify('tenant-1').ok,true)} finally {worker.close();ledger.close()}
+ const reopenedLedger=new GovernedProvenanceLedger(f.path,f.now),reopenedWorker=new ProvenanceProjectionWorker(f.path,reopenedLedger,f.now),check=new DatabaseSync(f.path)
+ try {const status=check.prepare('SELECT state,acknowledged_at FROM governed_provenance_projection_status WHERE outbox_id=?').get(outbox.outbox_id);assert.equal(status.state,'verified_projection');assert.ok(status.acknowledged_at);assert.equal(reopenedLedger.verify('tenant-1').ok,true);assert.equal(check.prepare('SELECT count(*) AS n FROM care_requests').get().n,1);assert.throws(()=>reopenedWorker.claimPendingProjection('tenant-1',outbox.outbox_id,'other-worker',1000),/CLAIM_UNAVAILABLE/)} finally {check.close();reopenedWorker.close();reopenedLedger.close()}
+})
+
+test('proposal confirmation rejects tenant, consent, policy and source-lineage failures without care mutation',async t=>{
+ const f=fixture(t),proposal=await f.agent.enquire('seeker-token','source-event-2','blood test')
+ assert.equal((await f.agent.confirm('wrong-tenant',proposal.proposalId)).kind,'denied')
+ f.auth.evidence.consentActive=false;assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'denied');f.auth.evidence.consentActive=true
+ f.auth.evidence.revoked=true;assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'denied');f.auth.evidence.revoked=false
+ f.controls.policy=false;assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'denied');f.controls.policy=true
+ f.controls.policyVersion='v0';assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'denied');f.controls.policyVersion='v1'
+ f.controls.changedFingerprint=true;assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'denied');f.controls.changedFingerprint=false
+ assert.equal((await f.agent.confirm('seeker-token','missing-proposal')).kind,'denied');assert.deepEqual(f.repo.snapshot(),{requests:0,idempotency:0,audit:0})
+})
+
+test('durable proposal confirmation without a composition-root resolver fails closed',async t=>{
+ const f=fixture(t),unguarded=new MedCareGpt(f.sessions,new MockModel(),f.directory,f.health,f.now,()=>`unguarded-${Date.now()}`,20,f.proposalLedger)
+ const proposal=await unguarded.enquire('seeker-token','source-event-no-resolver','blood test')
+ assert.equal(proposal.kind,'proposal');assert.equal((await unguarded.confirm('seeker-token',proposal.proposalId)).kind,'denied');assert.deepEqual(f.repo.snapshot(),{requests:0,idempotency:0,audit:0})
+})
+
+test('expired durable proposal is denied before canonical care creation',async t=>{
+ const f=fixture(t),proposal=await f.agent.enquire('seeker-token','source-event-expired','blood test')
+ f.setNow('2026-10-25T12:16:00.000Z')
+ assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'denied')
+ assert.deepEqual(f.repo.snapshot(),{requests:0,idempotency:0,audit:0})
+})
+
+test('proposal replay remains idempotent and an invalid governed write rolls back without provider execution',async t=>{
+ const f=fixture(t),proposal=await f.agent.enquire('seeker-token','source-event-3','blood test')
+ f.repo.faults.outboxFailure=true;assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'denied');assert.deepEqual(f.repo.snapshot(),{requests:0,idempotency:0,audit:0});f.repo.faults.outboxFailure=false
+ const created=await f.agent.confirm('seeker-token',proposal.proposalId);assert.equal(created.kind,'created');assert.equal((await f.agent.confirm('seeker-token',proposal.proposalId)).kind,'created');assert.deepEqual(f.repo.snapshot(),{requests:1,idempotency:1,audit:1});const db=new DatabaseSync(f.path);assert.equal(db.prepare('SELECT status FROM care_requests WHERE id=?').get(created.requestId).status,'requested');assert.equal(db.prepare('SELECT count(*) AS n FROM governed_provenance_outbox WHERE request_id=?').get(created.requestId).n,1);db.close()
+})

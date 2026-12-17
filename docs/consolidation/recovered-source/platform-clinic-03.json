@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "e4f84d6beed973fd342f755520189533dfeaef9f",
+  "totalChangedPaths": 60,
+  "range": [
+    28,
+    42
+  ],
+  "records": [
+    {
+      "path": "platform-core/communication/src/wapilot-signed-adapter.ts",
+      "blob": "1f3e8d98f0d50cc99d8d73f88b2d10be9842704c",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1f3e8d98f0d50cc99d8d73f88b2d10be9842704c.source",
+      "status": "RECOVERED",
+      "length": 2818
+    },
+    {
+      "path": "platform-core/crm/src/laboratory-handoff-composition.ts",
+      "blob": "d5f32a70aeff0fe2a942397cb83a478329036e54",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-d5f32a70aeff0fe2a942397cb83a478329036e54.source",
+      "status": "RECOVERED",
+      "length": 5660
+    },
+    {
+      "path": "platform-core/crm/src/versioned-handoff.ts",
+      "blob": "a1a57c8449794dd336610e37448a7295439ccb47",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a1a57c8449794dd336610e37448a7295439ccb47.source",
+      "status": "RECOVERED",
+      "length": 10250
+    },
+    {
+      "path": "testing/integration/communication-gateway.test.mjs",
+      "blob": "920e48c7513b801c5f593cfaaaf391e29b5b54e1",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-920e48c7513b801c5f593cfaaaf391e29b5b54e1.source",
+      "status": "RECOVERED",
+      "length": 10603
+    },
+    {
+      "path": "testing/integration/crm-handoff.test.mjs",
+      "blob": "83e0bfcca0aa061bbe931e7fbf48acb09cc172cf",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-83e0bfcca0aa061bbe931e7fbf48acb09cc172cf.source",
+      "status": "RECOVERED",
+      "length": 13304
+    },
+    {
+      "path": "testing/integration/cross-tenant-diagnostic.test.mjs",
+      "blob": "430259ff4109836a855590ac5dedb059d16d5aa6",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-430259ff4109836a855590ac5dedb059d16d5aa6.source",
+      "status": "RECOVERED",
+      "length": 21272
+    },
+    {
+      "path": "testing/integration/diagnostic-collection-replacement-contract.test.mjs",
+      "blob": "32900859110bafddeb7c1b40782bbee401c21980",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-32900859110bafddeb7c1b40782bbee401c21980.source",
+      "status": "RECOVERED",
+      "length": 9918
+    },
+    {
+      "path": "testing/integration/diagnostic-specimen-recollection-contract.test.mjs",
+      "blob": "74563aa3eb27d019e1fcbb0f728f9007c8ba84b3",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-74563aa3eb27d019e1fcbb0f728f9007c8ba84b3.source",
+      "status": "RECOVERED",
+      "length": 17289
+    },
+    {
+      "path": "testing/integration/diagnostic-workspace.test.mjs",
+      "blob": "99ae8101e59110ea13ba3f2513afdfe7683e63db",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-99ae8101e59110ea13ba3f2513afdfe7683e63db.source",
+      "status": "RECOVERED",
+      "length": 12221
+    },
+    {
+      "path": "testing/integration/governed-provenance.test.mjs",
+      "blob": "c120321dfb528aa3ca2a698d19c4a53c520d9cc5",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c120321dfb528aa3ca2a698d19c4a53c520d9cc5.source",
+      "status": "RECOVERED",
+      "length": 5698
+    },
+    {
+      "path": "testing/integration/health-os-lineage.test.mjs",
+      "blob": "cb1d0fc28c05b36acc5cc47cfe68376ec6a2f8ff",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-cb1d0fc28c05b36acc5cc47cfe68376ec6a2f8ff.source",
+      "status": "RECOVERED",
+      "length": 6059
+    },
+    {
+      "path": "testing/integration/laboratory-fulfilment-projection.test.mjs",
+      "blob": "85546a97154f1b377139bb3846a7d0e90857cde7",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-85546a97154f1b377139bb3846a7d0e90857cde7.source",
+      "status": "RECOVERED",
+      "length": 29757
+    },
+    {
+      "path": "testing/integration/medcare-confirmation-browser.mjs",
+      "blob": "21af526438ecbe206f0689a6d725a4955d70309f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-21af526438ecbe206f0689a6d725a4955d70309f.source",
+      "status": "RECOVERED",
+      "length": 6017
+    },
+    {
+      "path": "testing/integration/medcare-provenance-projection.test.mjs",
+      "blob": "6d57320ccdf9162ebd458c2333d3c860a5e55af5",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-6d57320ccdf9162ebd458c2333d3c860a5e55af5.source",
+      "status": "RECOVERED",
+      "length": 9086
+    }
+  ]
+}

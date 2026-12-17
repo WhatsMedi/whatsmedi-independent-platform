@@ -1,0 +1,138 @@
+# WhatsMedi™ — Provider Pricing Slabs & Revenue Policy V1.0
+
+**Spec ID:** WM-COM-004  
+**Dated:** 2026-10-28  
+**Status:** Proposed commercial rate card / draft specification in PR #19; **not approved by legal counsel or activated in payment systems**.  
+**Related:** WM-HCGPT-001, WM-E2E-ALL-002, WM-COM-002, WM-COM-003, WM-RELAY-001.
+
+## 1. Commercial decision
+
+The provider should ordinarily bear its own **contracted** WhatsMedi technology, operations, messaging, AI usage and payment processing charges. A seeker ordinarily pays only the healthcare provider's disclosed service price; any premium concierge charge to a seeker is optional and requires separate express acceptance.
+
+**Headline:** 5% is the PROPOSED starting transaction platform fee for **contracted and legally eligible** transaction-only services. It is NOT an enforceable nationwide charge on every clinical provider or every provider's business earnings. No contract = 0 provider revenue, even if the seeker chose the provider using WhatsMedi. Healthcare fee-splitting/referral restrictions mean medical consultations, clinical referrals and diagnostics remain **0% patient-linked commission by default**. Unapproved pharmacy, ambulance, regulated goods, insurance and public-scheme fee structures remain blocked pending specific legal review.
+
+Provider SaaS enrolment and transaction participation are distinct. A non-SaaS provider may voluntarily contract for an individual eligible transaction and do required merchant verification; an unaffiliated provider cannot be forcibly charged or deducted.
+
+## 2. Provider-facing headline tiers (commercial hypotheses, not live prices)
+
+| Plan | Merchant eligibility | Included work | Platform rate | Monthly base |
+|---|---|---|---|---|
+| T0 Independent/uncontracted | Any category | Factual discovery / external handoff | **0%** | ₹0 |
+| T1 Core Transaction | Legally eligible, transaction-only, valid provider/network agreement | AI inquiry, verified quote, consented booking coordination, status updates, revenue evidence | **5%** | ₹0 |
+| T2 Assisted Transaction | Eligible provider contracted for additional active operations | T1 + human scheduling, exceptions, reminders, rebooking coordination | **7%** | ₹0 |
+| T3 Managed Fulfilment | Eligible, non-emergency nonclinical/service logistics, explicit managed operations SOW | T2 + operational staffing/dispatch fulfilment coordination | **9%** | ₹0 |
+| T4 Growth SaaS + transaction | Provider subscribes and separately agrees to lawful transaction model | WhatsMedi One + WACRM + bounded AI; discounted T1 orchestration | **3%** | **₹1,499** |
+| T5 Pro SaaS + transaction | Provider subscribes and separately agrees to lawful transaction model | Advanced MedCareGPT + provider automation + bounded AI | **2%** | **₹3,999** |
+| T6 Enterprise | Contracted, permitted category | API, custom integrations, multi-branch SLAs | **Individually negotiated** | Custom |
+| T7 Clinical/regulated Technology Only | Clinical/diagnostic/hospital/other restricted services | Independent SaaS, AI consumption, back-office and operations software | **0% patient-linked commission by default** | Prepaid SaaS and genuine usage fees |
+| T8 Contracted network route | Actual intermediary authorisation | Fulfilment via signed network/API agreement | **Revenue-share by written agreement only** | Contract-specific |
+
+Do not stack T1/T2/T3 percentages for the same transaction. Higher tier must provide provable, additional service and a separately accepted scope. If an extra human fulfilment subcontractor has fees, explicitly state whether included or extra. In tier T4/T5, subscription is separate from transaction percentage and AI/gateway usage; no surprise or uncapped bills.
+
+**Illustrative VAT/GST note:** Published CBIC GST guidance shows IT services typically 18%; final tax base/SAC, TDS, tax registration and invoice ownership must be checked by a CA. All rate quotes are pre-tax; show the full provider effective expense before acceptance.
+
+## 3. High-volume progressive discount for T1 only
+
+Monthly eligible fulfilled GMV per individually contracted provider (sum of scope-approved service bases across that provider's verified orders, net of refunds, category exclusions and applicable excluded taxes):
+
+- First ₹5,00,000 → **5% on this portion**
+- Next ₹20,00,000 (between ₹5,00,000 and ₹25,00,000) → **4% on this portion**
+- Above ₹25,00,000 → **3% on this portion**
+
+Apply progressively, **not retrospectively to all earlier orders**. If cumulative net GMV ₹30,00,000: ₹25,000 + ₹80,000 + ₹15,000 = ₹1,20,000 (4% blended), excluding other provider-borne charges. Threshold resets each calendar month; disallow splitting merchant identities to manipulate thresholds. T2/T3/T4/T5 use their respective rates unless a mutually signed override sets a different schedule. Large network fees require network contractual agreement; network member enrolment does not imply fee authority.
+
+## 4. Alternative provider-agreed charging bases
+
+**Option A: % of eligible fulfilled service value** — T1/T2/T3/T4/T5, only where permitted, with defined contract, scope, ledger event and processor settlement authorisation. No "lifetime provider earnings" claim.
+
+**Option B: fixed monthly SaaS** — ₹499 Starter, ₹1,499 Growth, ₹3,999 Pro AI as test prices. Software independently valuable, including existing patient communications and operations; no hidden remuneration for referrals.
+
+**Option C: prepaid metered AI & messaging** — cost-recoverable or disclosed markup per tokens, agent action, message, voice minute or document, monthly cap and wallet controls; zero balance pauses chargeable functionality but not essential access/urgent help. Clinical providers may purchase these services independent of referrals.
+
+**Option D: independently contracted implementation** — onboarding, configuration, integrations, migration, provider staff training, enterprise technical support: scoped fixed statement-of-work.
+
+**Option E: custom enterprise/API plan** — prepaid API package, annual software licence, actual usage and reserved capacity.
+
+**Option F: contracted network fee** — paid by marketplace/PA/programme sponsor only if the actual network authorises it and legal classification permits it.
+
+**Option G: contractually agreed fixed genuine operations charge** — for a real specific service independent of individual patient procurement; must be reviewed closely before applying to medical appointments because fixed *per patient/lead* can also be prohibited. The structure and economic substance prevail over label.
+
+**Option H: optional prepaid AI credit pack** — providers who prefer no subscription pay in advance for administrative messaging/AI services, with full price and expiration terms. Does not create provider participation for checkout unless separately authorised.
+
+Providers choose **one primary commercial tier plus transparent metered items**, never blanket stacking. Define each invoice line and who bears the underlying expense. No fees to uncontracted providers.
+
+## 5. Example fee arithmetic, excluding taxes and refunds
+
+On ₹2,000 of legally eligible fulfilled service at full rates:
+- T0 0% = ₹0
+- T1 5% = ₹100
+- T2 7% = ₹140
+- T3 9% = ₹180
+- T4 3% = ₹60 per transaction plus monthly ₹1,499 SaaS
+- T5 2% = ₹40 per transaction plus monthly ₹3,999 SaaS
+
+Assume payment provider charges ₹30 and AI/WhatsApp usage costs ₹12, each contractually borne by provider. For T1, net provider service settlement **before tax** = ₹2,000 - ₹100 - ₹30 - ₹12 = ₹1,858; provider's all-in pre-tax cost is ₹142 (7.1%), not 5%. In addition if platform fee is taxable at 18%, ₹18 tax is payable on ₹100; taxes on separately billed AI services or processor fees may also be applicable. Do not promise the exact final payout without a processor quote and tax calculation.
+
+Payment processor costs are not WhatsMedi platform revenue if charged directly by the processor. Amounts reimbursing AI consumption can be billed platform revenue but the offsetting cost must be shown; ₹100 gross transaction fee does not equal company profit.
+
+## 6. Effective-price transparency and unit economics
+
+Quote before provider opt-in/checkout:
+- commission basis = completed eligible service value excl. disallowed items, separately agreed pre/post discounts;
+- platform rate, min/cap if contracted (do not silently apply a minimum violating quoted %);
+- payment processing fee and payer, AI/WhatsApp allowance and additional billing, taxes;
+- actual estimated provider payout, payout timing, refund terms;
+- SLA, operational work, provider identity and terms version.
+
+Default T1 5% with **no undisclosed minimum**. For tickets too small to cover support and processing, reject uneconomic managed participation, change to an explicitly agreed fixed-price software option (only lawful), or route to external direct payment; never arbitrarily deduct >5% while advertising 5%. Provider pays for gateway and attributable consumption **only after explicitly opting in**. Refunds and partial delivery reverse/recompute earned fees per written, lawful agreement.
+
+Record both order-level and monthly:
+`eligible_GMV`, `quote_total`, `refunds`, `platform_gross_fee`, `IT_GST`, `payment_gateway_borne_by`, `AI_cost`, `WhatsApp_cost`, `human_cost`, `provider_net_settlement`, `platform_net_contribution`, `contract_version`, `legal_approval`, `payment_processor_event`, `service_completion_evidence`.
+
+Do not book platform fee revenue on an enquiry, quotation or pending appointment where plan terms require service completion.
+
+## 7. Rules and category-by-category applicability
+
+| Category | T1–T5 % patient-service fees | Appropriate default |
+|---|---|---|
+| Individual doctors / specialist consultations | **Blocked** patient-acquisition/referral percentage | SaaS, AI/WhatsApp metering and independent administrative services |
+| Hospitals/clinical institutions | **Blocked by default** pending specific counsel/contract analysis | Enterprise AI / hospital workflow software |
+| Diagnostic pathology, imaging referrals | **Blocked** pending specialist clearance | Lab/radiology software and actual operational technology |
+| Regulated prescription pharmacy | **Blocked by default** | Pharmacist-verified legally compliant secure commerce and Pharmacy OS; category-specific review |
+| Nonclinical fitness, yoga, eligible wellness | **Potentially eligible** after applicable contracts and review | Optional 5/7/9% according to actual service |
+| Nonmedical home support and eligible logistics | **Potentially eligible**, distinguish clinical care | Appropriate contracted transactions and operations software |
+| Medical home nursing / physiotherapy | **Default no patient-referral percentage** pending legal review | Practice/agency AI and scheduling SaaS |
+| Ambulance/emergency | **No emergency commission/paywall** | Operator dispatch software contracts |
+| Medical devices/equipment rental | **Product-specific review** | Software, legally cleared transactions |
+| Insurance/TPA | **Regulated; no default service commission** | Authorised member/claim workflow enterprise fees |
+| Public hospitals/schemes | **No unapproved fees** | Direct authorised institutional contract |
+
+The NMC Ethical Advertising Guidelines published 2026-10-06 include restrictions on third-party platforms being paid for procurement of individual patients, and 2002 §6.4 forbids physician referral commission/fee splitting including diagnostic specimens. Rename of fee does not cure legal substance. Any new fee policy must be legal-reviewed and versioned before feature flag activation.
+
+Provider acceptance of terms is necessary but **not sufficient** for a legally prohibited fee. Do not link ranking/referral priority to fee tier, and do not hide provider name or clinician identity to force platform exclusivity.
+
+## 8. Non-subscriber transaction acceptance
+
+For **truly uncontracted** seeker-selected provider, WhatsMedi first checks existing network permissions; if none, it may propose T1/T2/T3 **only where applicable law allows, through a consented outreach channel**. Provider reviews scope and signs agreement + passes processor/merchant checks before any platform payment or fee. Provider refusing terms retains external navigation option; WhatsMedi earns ₹0 from that provider. A provider agreeing to SaaS is not automatically agreeing to per-order fees.
+
+In the seeker-provider dual-sided WhatsApp relay, the two independent WhatsApp chats point to the same ServiceRequest; neither chat substitutes for verified identity, commercial assent, consent, real booking, payment proof or clinical outcome. No unsupported broadcast or cold WhatsApp solicitation. Secure PWA/checkout when medically sensitive/restricted goods commerce or processor requirements dictate.
+
+## 9. Test/launch gates
+
+1. T1/T2/T3 fixed example at ₹2,000: ₹100/₹140/₹180 respectively; only one selected.
+2. 30-lakh monthly progressive T1 GMV yields ₹1.2 lakh; tier transitions, reversals and month reset stable.
+3. Clinical doctor and diagnostic sample referral request → 0% platform take, regardless of provider willingness to pay.
+4. Uncontracted named provider → no provider receivable/settlement and no false booking.
+5. Prepaid provider wallet and tax lines appear before agreement, with provider net payout based on actual processor billing.
+6. Three-way reconciliation: provider settlement + PA costs + WhatsMedi earned fees + taxes/refunds = payer transaction and authorised adjustments.
+7. Fee discounts and tier transitions cannot manipulate care choices, ranked clinical suggestions or safety escalation.
+8. Demonstrate actual legally approved merchant payments and refund reversals in limited pilot only after counsel and authorised payment partner gate.
+
+## 10. Authoritative references
+
+- NMC Ethical Advertising and Public Communication Guidelines, 2026-10-06: https://nmc.org.in/whats-new
+- Medical Council Code of Medical Ethics 2002 §6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+- RBI Payment Aggregator Directions, 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+- CBIC IT services GST guidance: https://cbic-gst.gov.in/hindi/sectoral-faq.html
+
+**LOCK PROPOSED, NOT LIVE:** "5% transaction-only Core for legally eligible contracted services; opt-in 7% assisted / 9% managed; lower 3% / 2% with SaaS or volume incentives; provider-funded eligible variable costs; restricted medical referral commissions stay 0%; no contractual participation means no provider fee."

@@ -1,0 +1,42 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { ProviderRegistry } from '../../build/provider-os/registry/src/registry.js'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { HealthOsBridge } from '../../build/healthcare/medcaregpt/src/health-os-bridge.js'
+import { MedCareGpt, MockModel } from '../../build/healthcare/medcaregpt/src/medcaregpt.js'
+import { syntheticAuthorization } from '../integration/synthetic-authorization.mjs'
+import { ProviderActionInbox } from '../../build/provider-os/inbox/src/action-inbox.js'
+const dir=mkdtempSync(join(tmpdir(),'wm-008-demo-'))
+const principals=new Map([['owner',{tenantId:'tenant-1',actorId:'owner-1',role:'owner'}],['reviewer',{tenantId:'tenant-1',actorId:'reviewer-1',role:'reviewer'}]])
+const registry=new ProviderRegistry(join(dir,'shared.sqlite'),{authenticate:t=>principals.get(t)??null})
+const baseAuth=syntheticAuthorization('tenant-1','seeker-1','provider-1')
+const repo=new SqliteCareRequestRepository(join(dir,'shared.sqlite'),{validate:async c=>c.action.startsWith('provider_inbox_') ? c.tenantId==='tenant-1' && c.actorId==='owner-1' && ['seeker-1','*'].includes(c.requesterId) : baseAuth.validate(c)})
+try {
+ registry.register('owner','provider-1','organisation','diagnostic','Synthetic city')
+ registry.review('reviewer','provider-1','verified')
+ registry.putService('owner','provider-1',{id:'diagnostic',category:'diagnostic',description:'Synthetic diagnostic appointment',price:null,quotation:'Quote on request',available:true,hours:'Mon 09-17',area:'Synthetic city'})
+ registry.publish('owner','provider-1','diagnostic')
+ const now=()=> '2026-10-25T12:00:00.000Z'
+ const seeker={tenantId:'tenant-1',actorId:'seeker-1',role:'seeker',authenticatedUntil:'2026-10-26T00:00:00.000Z'}
+ const inbox=new ProviderActionInbox(repo,{authenticate:t=>t==='provider'?{tenantId:'tenant-1',actorId:'owner-1',authenticatedUntil:'2026-10-26T00:00:00.000Z'}:null},now)
+ const health=new HealthOsBridge(repo,now);let n=0
+ const agent=new MedCareGpt({authenticate:async token=>token==='seeker'?seeker:null},new MockModel(),{diagnostic:async tenant=>registry.diagnostic(tenant)},health,now,()=>`b008-${++n}`)
+ const proposal=await agent.enquire('seeker','message-1','I need a diagnostic appointment')
+ if(proposal.kind!=='proposal')throw Error('proposal failed')
+ const created=await agent.confirm('seeker',proposal.proposalId)
+ if(created.kind!=='created')throw Error('creation failed')
+ const direct=await health.accept({...seeker,actorId:'provider-1',role:'provider'},'seeker-1',created.requestId,1)
+ if(direct.ok)throw Error('Direct provider action must be denied in this composition')
+ const assigned=await inbox.list('provider','provider-1')
+ if(assigned.length!==1||assigned[0].id!==created.requestId)throw Error('assigned request missing')
+ const act=async(action,key,expectedVersion,value)=>inbox.act('provider','provider-1',{requestId:created.requestId,requesterId:'seeker-1',key,action,expectedVersion,value})
+ const accepted=await act('accept','accept-1',1,null)
+ const appointment=await act('appointment','appointment-1',2,'Synthetic appointment: 2026-10-26 10:00')
+ const evidence=await act('evidence','evidence-1',3,'Synthetic fulfilment reference')
+ const completed=await act('complete','complete-1',4,null)
+ if([accepted,appointment,evidence,completed].some(r=>r.state!=='applied'))throw Error('inbox action failed')
+ const verified=await health.verify(seeker,'seeker-1',created.requestId), response=await agent.status('seeker',created.requestId)
+ if(verified.request.status!=='completed'||verified.audit.length!==5||response.kind!=='status')throw Error('verification failed')
+ console.log(JSON.stringify({provider:'synthetically verified',catalogue:'published',proposal:proposal.kind,created:created.kind,directProviderAction:'denied',inbox:assigned.length,accepted:accepted.state,appointment:appointment.state,evidence:evidence.state,completed:verified.request.status,audit:verified.audit.map(a=>a.event)},null,2))
+}finally{registry.close();repo.close();rmSync(dir,{recursive:true,force:true})}

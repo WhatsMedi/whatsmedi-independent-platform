@@ -1,0 +1,132 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+const h = vi.hoisted(() => ({ send: vi.fn() }));
+vi.mock('@/lib/whatsapp/send-message', () => ({
+  sendMessageToConversation: h.send,
+}));
+import { deliverGovernedHealthResult } from './governed-outbound';
+import {
+  emergencyMessage,
+  GOVERNED_HEALTHCARE_REPLIES,
+} from '../health-ai/safety';
+function fixture() {
+  const keys = new Set<string>();
+  const events: Record<string, unknown>[] = [];
+  const rpc = vi.fn(async (_name: string, args: Record<string, unknown>) => {
+    const key =
+      String(args.p_account_id) +
+      ':' +
+      String(args.p_correlation_id) +
+      ':' +
+      String(args.p_stage);
+    const fresh = !keys.has(key);
+    keys.add(key);
+    if (fresh) events.push(args);
+    return { data: fresh, error: null };
+  });
+  const input = {
+    db: { rpc } as never,
+    accountId: 'tenant-a',
+    correlationId: 'synthetic-event',
+    conversationId: 'synthetic-conversation',
+    inbound: 'chest pain',
+    result: {
+      status: 'handed_off' as const,
+      message: emergencyMessage('chest pain'),
+    },
+    signal: new AbortController().signal,
+  };
+  return { input, rpc, events };
+}
+beforeEach(() => {
+  h.send.mockReset();
+  h.send.mockResolvedValue({ whatsappMessageId: 'synthetic-id' });
+});
+describe('P0 governed outbound claims and failure reconciliation', () => {
+  it('does not claim acceptance without a transport reference', async () => {
+    const f=fixture();h.send.mockResolvedValue({whatsappMessageId:''});
+    expect(await deliverGovernedHealthResult(f.input)).toBe('reconciliation_required');
+    expect(f.events.some(e=>e.p_stage==='outbound.accepted')).toBe(false);
+  });
+  it('claims once across simultaneous callers and retries; never invents human acceptance', async () => {
+    const f = fixture();
+    const r = await Promise.all([
+      deliverGovernedHealthResult(f.input),
+      deliverGovernedHealthResult(f.input),
+    ]);
+    expect(r.sort()).toEqual(['accepted', 'duplicate']);
+    expect(h.send).toHaveBeenCalledTimes(1);
+    expect(h.send.mock.calls[0][2].contentText).toBe(
+      emergencyMessage('chest pain')
+    );
+    expect(await deliverGovernedHealthResult(f.input)).toBe('duplicate');
+  });
+  it('keeps claim on ambiguous send failure and never automatically resends', async () => {
+    const f = fixture();
+    h.send.mockRejectedValue(new Error('PHI secret synthetic failure'));
+    expect(await deliverGovernedHealthResult(f.input)).toBe(
+      'reconciliation_required'
+    );
+    expect(await deliverGovernedHealthResult(f.input)).toBe('duplicate');
+    expect(h.send).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(f.events)).not.toMatch(
+      /PHI|secret|chest pain|synthetic-event|synthetic-conversation/
+    );
+  });
+  it('fails closed before send on unavailable durable storage', async () => {
+    const f = fixture();
+    f.rpc.mockResolvedValue({
+      data: null,
+      error: { message: 'private' },
+    } as never);
+    await expect(deliverGovernedHealthResult(f.input)).rejects.toThrow(
+      'health_outcome_unavailable'
+    );
+    expect(h.send).not.toHaveBeenCalled();
+  });
+  it('blocks caller cancellation before scheduling and after asynchronous claim', async () => {
+    const f = fixture(),
+      c = new AbortController();
+    c.abort();
+    f.input.signal = c.signal;
+    expect(await deliverGovernedHealthResult(f.input)).toBe('cancelled');
+    expect(h.send).not.toHaveBeenCalled();
+    const g = fixture(),
+      d = new AbortController();
+    g.input.signal = d.signal;
+    g.rpc.mockImplementation(async () => {
+      d.abort();
+      return { data: true, error: null };
+    });
+    expect(await deliverGovernedHealthResult(g.input)).toBe('cancelled');
+    expect(h.send).not.toHaveBeenCalled();
+  });
+  it('records accepted send even if caller cancels after transport; does not claim retraction', async () => {
+    const f = fixture(),
+      c = new AbortController();
+    f.input.signal = c.signal;
+    h.send.mockImplementation(async () => {
+      c.abort();
+      return { whatsappMessageId: 'synthetic' };
+    });
+    expect(await deliverGovernedHealthResult(f.input)).toBe('accepted');
+    expect(f.events.map((e) => e.p_stage)).toEqual([
+      'outbound.claim',
+      'outbound.accepted',
+    ]);
+  });
+  it.each(['en', 'hi'] as const)(
+    'replaces unsafe model text with trusted %s fallback',
+    async (language) => {
+      const f = fixture();
+      f.input.inbound = language === 'hi' ? 'मुझे मदद चाहिए' : 'help';
+      f.input.result = {
+        status: 'completed',
+        message: 'You have diabetes. Take 50mg. Doctor confirmed.',
+      } as never;
+      await deliverGovernedHealthResult(f.input);
+      expect(h.send.mock.calls[0][2].contentText).toBe(
+        GOVERNED_HEALTHCARE_REPLIES[language].human_review
+      );
+    }
+  );
+});

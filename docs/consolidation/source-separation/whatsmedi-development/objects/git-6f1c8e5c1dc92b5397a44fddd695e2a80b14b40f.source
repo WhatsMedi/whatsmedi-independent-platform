@@ -1,0 +1,78 @@
+# WHATSMEDI-P0-018 — Preview intake evidence
+
+Date: 30 October 2026. No public registration, Vercel deployment, DNS change, real applicant collection, CRM connection, or live OpenAI/Meta/WaPilot/healthcare operation occurred.
+
+## Files changed in this mission
+
+- `WHATSMEDI_FOUNDER_APPROVAL_PACK_V1.md`
+- `apps/master-website/contracts/early-access-intake-v1.json`
+- `apps/master-website/server/synthetic-early-access-intake-adapter.mjs`
+- `apps/master-website/tools/test-early-access-contract.mjs`
+- `apps/master-website/tools/test-synthetic-early-access-vertical-slice.mjs`
+- `apps/master-website/tools/test-synthetic-preview-intake-handler.mjs`
+- `P0_018_PREVIEW_INTAKE_EVIDENCE.md`
+
+Existing P0 positioning, original brand assets, the homepage and the four product pages were not changed by this mission.
+
+## Founder-reviewable contract
+
+`WHATSMEDI_FOUNDER_APPROVAL_PACK_V1.md` contains four proposed minimum-data schemas, required privacy acknowledgement, separate optional/unchecked marketing consent, draft retention wording, a 12-month inactive-lead review proposal, and a sign-off table. It deliberately uses placeholders for legal controller/contact, legal basis, rights, processor and retention detail. It is a draft, not legal or founder approval.
+
+The versioned JSON contract retains `disabled_pending_founder_and_legal_approval` and marks every CRM classification `unapproved`.
+
+## Preview-only implementation foundation
+
+The server-only synthetic adapter now exposes one configuration-driven handler for all four audiences. It requires the injected adapter to be enabled explicitly and synthetic-only; no browser code imports it.
+
+| Control | Evidence |
+| --- | --- |
+| Audience schemas | Individuals/families, providers, organizations/institutions and partners have separately validated required/optional fields |
+| Data minimization | Sensitive health/financial/government/credential fields are denied; payload stores a fixed synthetic status and never email or other form content |
+| Consent | Required privacy acknowledgement plus versioned consent/privacy evidence; marketing boolean is separate and defaults false |
+| Duplicate/replay | normalized email is included only in a hashed fingerprint/consent reference; idempotent identical replay returns the same durable receipt; altered replay conflicts |
+| Server request controls | POST-only, exact preview origin and CSRF token, server-provided trusted-IP key, bounded limiter, server-owned tenant/actor and authorizer |
+| Durability/audit | reusable SQLite CRM-handoff outbox creates a metadata-only command and correlated audit; persisted data survives reopen |
+| Scope | accepts `.test` synthetic emails only; no public route, no real CRM, no outbound delivery, no browser local-storage authority |
+
+This is **not** a mounted Vercel endpoint. The existing project is static and has no verified server runtime, canonical CRM tenant, project environment variables, connector, backup owner, monitoring or rollback procedure for lead data. Mounting an endpoint before those facts are approved would be unsafe.
+
+## Canonical CRM finding
+
+No verified authority changed:
+
+- WACRM/Supabase is a possible future CRM implementation, but the required account/tenant, owner, RLS/access model, migration, backup/restore and retention authority are not appointed.
+- WACRM provider provision remains a separate authenticated provider-lifecycle command and must not accept public Early Access data.
+- The platform SQLite outbox is a durable synthetic evidence mechanism only, not a production CRM.
+
+## Test results
+
+All of the following completed successfully with exit code 0:
+
+- `node apps/master-website/tools/test-early-access-contract.mjs`
+- `node apps/master-website/tools/test-synthetic-early-access-vertical-slice.mjs`
+- `node apps/master-website/tools/test-synthetic-preview-intake-handler.mjs`
+- `node apps/master-website/tools/test-p0-prelaunch.mjs`
+- `node apps/master-website/tools/test-four-healthcare-products.mjs`
+- `git diff --check`
+
+The preview handler test covers one valid synthetic applicant for each audience; missing privacy acknowledgement; wrong tenant; replay/altered replay/concurrent duplicate; sensitive or unknown-field denial; CSRF/origin; rate limiting; metadata-only payload; and restart persistence.
+
+`npm run typecheck` and `npm run build` in this worktree remain **BLOCKED** because the clean WACRM worktree lacks a completed local package CLI-link install. Existing platform build/typecheck evidence is not substituted for this website runtime result. Browser registration testing is **NOT RUN/BLOCKED**: there is deliberately no browser form or deployed endpoint until approvals and a preview server runtime exist.
+
+## Deployment readiness
+
+| Requirement | Status |
+| --- | --- |
+| Git preview/source separation | PASS: verified WACRM Git preview remains separate from pharmacy-first production |
+| HTTPS preview domain | PARTIAL: Vercel preview domain is verified, but no intake runtime is attached |
+| Server secrets | BLOCKED: no approved secret/env set exists |
+| CRM tenant/ownership | BLOCKED |
+| Durable database/backup/rollback | BLOCKED |
+| Monitoring/incident ownership | BLOCKED |
+| Public launch approval | BLOCKED |
+
+## Verdict and next mission
+
+**PASS:** founder-review draft, four standardized contracts, synthetic preview-handler foundation and negative/durability tests. **PARTIAL:** secure route composition; it is intentionally unmounted. **NO-GO:** public Early Access collection or production release.
+
+Next smallest executable mission: record the completed founder/legal sign-off in the approval pack, appoint a non-production WACRM/Supabase CRM tenant and operational owner, then mount the same handler behind a preview-only Next route with the approved distributed rate-limit store, server-only secrets, audit table/migration, backup/restore procedure, monitoring, and browser tests using synthetic applicants.

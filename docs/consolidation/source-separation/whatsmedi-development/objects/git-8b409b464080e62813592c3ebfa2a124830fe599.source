@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const source = (name) => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8');
+const home = source('index.html');
+const earlyAccess = source('early-access.html');
+const shell = source('ecosystem-shell.js');
+
+for (const audience of ['For Seekers', 'For Providers', 'MediMitra', 'Developers']) {
+  assert.ok(home.includes(audience), audience);
+}
+for (const category of ['Individuals &amp; Families', 'Healthcare Providers', 'Organisations &amp; Institutions', 'Ecosystem &amp; Technology Partners']) {
+  assert.ok(home.includes(category), category);
+}
+assert.match(home, /PRE-LAUNCH/i);
+assert.match(home, /does not claim an official partnership with OpenAI or Meta/i);
+assert.match(home, /not active on this pre-launch website/i);
+assert.match(home, /How can I help with your health today\?/i);
+assert.match(home, /id="wm-home-composer"[^>]*disabled/);
+assert.match(home, /Public conversations are not enabled\. No health information is collected here\./);
+assert.ok(home.includes('conversation-first.css'));
+assert.ok(home.includes('whatsmedi-header-light-800x200.png'));
+assert.match(earlyAccess, /REGISTRATION NOT YET OPEN/i);
+assert.match(earlyAccess, /does not collect registrations, medical information, provider credentials, payments or bookings/i);
+assert.doesNotMatch(earlyAccess, /<form\b|fetch\(|localStorage|sessionStorage/i);
+for (const label of ['WhatsMedi AI', 'Products', 'Healthcare Ecosystem', 'Trust & Privacy', 'Early Access']) assert.ok(shell.includes(`['${label}'`), label);
+console.log('p0-prelaunch: homepage hierarchy, brand asset, four categories, unified IA, and disabled-registration boundary passed.');

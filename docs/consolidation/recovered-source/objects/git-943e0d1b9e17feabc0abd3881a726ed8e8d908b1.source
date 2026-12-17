@@ -1,0 +1,36 @@
+# Batch 008A Provider Action Inbox — synthetic verification
+
+**Verdict: PASS for the scoped nonproduction inbox and synthetic composition; production use remains blocked.** The shared-database repository denies direct provider acceptance and completion for a registered Provider OS workspace. Legacy Health OS fixtures without that registry retain their existing behavior; every deployed composition must use and enforce the shared boundary.
+
+## Implementation
+
+- `provider-os/inbox/src/action-inbox.ts`: trusted synthetic session boundary, input validation and inbox methods.
+- `data/repositories/src/health-os-durable-contract.ts` and `data/repositories/src/sqlite-care-request-repository.ts`: inbox action scopes and actions in the existing authorized unit of work. Registry and care tables must use the same disposable SQLite file. There is only one canonical `care_requests` row; appointment and evidence are supplementary details. Versioned events are appended to `care_audit_events` alongside the mutation.
+- `healthcare/health-os/src/care-request.ts`: expands canonical statuses and audit event types for inbox transitions.
+- `healthcare/medcaregpt/src/medcaregpt.ts`: verifies the latest canonical state event while allowing subsequent appointment and evidence audit entries.
+- `testing/integration/provider-action-inbox.test.mjs` and `provider-action-worker.mjs`: isolated synthetic tests, including competing separate-process writers.
+- `testing/synthetic-e2e/provider-registry-journey.mjs`: verified catalogue -> MedCareGPT -> inbox -> Health OS journey; the repository denies direct provider bridge actions for the registered workspace.
+
+This code is newly authored for 008A and reuses the Batch 003 care types and engine, Batch 004/004C transaction and audit repository, Batch 005 bridge, and Batch 008 synthetic provider registry. No source was copied from preserved WACRM. The platform was already untracked in the parent working tree; other untracked materials were not touched.
+
+## Transaction semantics and boundaries
+
+Trusted sessions select tenant and actual staff/owner actor; synthetic repository authorization is checked before protected reads, again at guarded operations and before commit. Registry membership, verification and lifecycle are checked in the same SQLite write transaction. List scope requires an explicit wildcard permission, and each assigned request is separately authorized before full details are returned. Requester consent and session revocation depend on the injected synthetic authorization fixture; it is not production authorization or RLS.
+
+A durable pending action claim precedes processing. A same-key identical replay returns its recorded status; a changed fingerprint conflicts. A pending claim blocks other inbox actions for the request and is not automatically replayed. The canonical row, supplementary data, action result and audit event commit atomically within the care unit of work; audit failures roll back the transition. A failed attempt is retained where the failure status can itself be committed; otherwise the claim stays pending. No operator reconciliation workflow is implemented.
+
+Accept, reject, clarification and escalation modify the canonical request status. Appointment and evidence each append a distinct event and increment its version without introducing a second request status. Completion requires prior explicit appointment and evidence actions. Cancelled, completed, rejected and escalated requests do not admit further provider transitions. The care audit records the actual staff actor, rather than impersonating the provider.
+
+## Verification
+
+- `npm run typecheck`: PASS.
+- `npm run build`: PASS.
+- `npm test`: 233 passed, 0 failed, including six inbox tests. Child-process permission was needed for the existing and new restart/concurrency tests.
+- `node --test --test-isolation=none testing/integration/provider-action-inbox.test.mjs`: PASS (the separately run focused version initially had five tests; the sixth cancellation test is included in the full suite).
+- `node testing/synthetic-e2e/provider-registry-journey.mjs`: PASS: synthetic provider approval and published catalogue; seeker confirmation; inbox assignment; explicit acceptance, appointment confirmation, fulfilment evidence and completion; verified five-event Health OS audit. A direct provider bridge call with otherwise valid synthetic provider authorization was denied by the shared-database repository.
+
+Focused coverage includes duplicate key replay and conflict, wrong tenant, revoked synthetic authorization and staff membership, malformed actions, optimistic conflicts, two independent writers, audit rollback, pending interruption/reopen, clarification, rejection, escalation and cancellation. Process reopen and simulated interruption do not prove physical power-loss durability.
+
+## Remaining work
+
+008B: Provider Assistant proposals, confirmation and durable recovery are not implemented. 008C: real communication/vendor integration remains on hold. More broadly, production identity, per-action staff permissions, transaction-serialized consent revocation, protected healthcare data, retention, encryption, reconciliation UI, monitoring, true clinical workflow validation and production-grade storage authorization require separate design and review. The inbox stores synthetic free-text details and action fingerprints in plaintext. Legacy standalone repositories without a Provider OS registry retain direct bridge behavior and must not be exposed as an inbox bypass in a future composition. No production systems, live data, payment, WaPilot, Meta or external models were used.

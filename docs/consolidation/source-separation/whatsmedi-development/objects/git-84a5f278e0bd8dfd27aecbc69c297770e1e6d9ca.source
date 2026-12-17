@@ -1,0 +1,175 @@
+import { describe, expect, it, vi } from 'vitest';
+import { ClinicalAiOrchestrator } from './orchestrator';
+import { TenantAiService } from '../ai-gateway/tenant-service';
+import { AiGateway } from '../ai-gateway/gateway';
+import { OpenAiAdapter } from '../ai-gateway/providers/openai';
+import { ActionExecutor, ActionRegistry } from '../medcaregpt/action-execution';
+const decision = {
+  intent: 'care_navigation',
+  emergencyEscalation: false,
+  providerLookupRequested: false,
+  needsHumanReview: true,
+};
+function fixture(fetchFn: typeof fetch, timeoutMs = 1000) {
+  const maybeSingle = vi.fn(async () => ({
+    data: {
+      account_id: 'synthetic-account',
+      enabled: true,
+      mode: 'managed',
+      provider: 'openai',
+      model: 'synthetic-model',
+    },
+    error: null,
+  }));
+  const insert = vi.fn(async () => ({ error: null }));
+  const db = {
+    from: vi.fn(() => ({
+      select: () => ({ eq: () => ({ maybeSingle }) }),
+      insert,
+    })),
+  };
+  const consent = { assertGranted: vi.fn(async () => {}) };
+  const gateway = new AiGateway([
+    new OpenAiAdapter({ enabled: true, maxRetries: 2, timeoutMs, fetchFn }),
+  ]);
+  const generate = vi.spyOn(gateway, 'generate');
+  const service = new ClinicalAiOrchestrator(
+    db as never,
+    new TenantAiService(db as never),
+    consent
+  );
+  const input = {
+    request: {
+      accountId: 'synthetic-account',
+      personId: 'synthetic-person',
+      message: 'Please help me navigate care',
+      correlationId: 'synthetic-cancel',
+      signal: new AbortController().signal,
+    },
+    context: { authorized: true, personId: 'synthetic-person', context: {} },
+    gateway,
+    managedKeys: { openai: 'synthetic-key' },
+  };
+  return { service, input, consent, db, generate };
+}
+describe('clinical cancellation from caller through transport and governed actions', () => {
+  it('pre-cancellation prevents consent, serialization, config and transport', async () => {
+    const fetchFn = vi.fn();
+    const f = fixture(fetchFn);
+    const controller = new AbortController();
+    controller.abort();
+    f.input.request.signal = controller.signal;
+    const toJSON = vi.fn();
+    f.input.context.context = { toJSON };
+    const result = await f.service.execute(f.input);
+    expect(result.reason).toBe('ai_request_cancelled');
+    expect(f.consent.assertGranted).not.toHaveBeenCalled();
+    expect(f.db.from).not.toHaveBeenCalled();
+    expect(toJSON).not.toHaveBeenCalled();
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+  it('denied inference consent prevents lazy health-context serialization and any transport', async () => {
+    const fetchFn = vi.fn();
+    const f = fixture(fetchFn);
+    f.consent.assertGranted.mockRejectedValue(
+      new Error('external_ai_processing_consent_required')
+    );
+    const toJSON = vi.fn(() => {
+      throw Error('Protected context serialized');
+    });
+    f.input.context.context = { toJSON };
+    const result = await f.service.execute(f.input);
+    expect(result.reason).toBe('external_ai_processing_consent_required');
+    expect(toJSON).not.toHaveBeenCalled();
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+  it('forwards the caller signal, aborts in flight without retries and blocks subsequent actions', async () => {
+    let started!: () => void;
+    const ready = new Promise<void>((r) => {
+      started = r;
+    });
+    const fetchFn = vi.fn(
+      (_u: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          started();
+          init?.signal?.addEventListener(
+            'abort',
+            () => reject(new DOMException('Aborted', 'AbortError')),
+            { once: true }
+          );
+        })
+    );
+    const f = fixture(fetchFn);
+    const controller = new AbortController();
+    f.input.request.signal = controller.signal;
+    const pending = f.service.execute(f.input);
+    await ready;
+    controller.abort();
+    const result = await pending;
+    expect(result.reason).toBe('ai_request_cancelled');
+    expect(result.ai).toBeNull();
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(f.generate.mock.calls[0][0].signal).toBe(controller.signal);
+    const handler = { execute: vi.fn() };
+    const registry = new ActionRegistry();
+    registry.register({
+      definition: {
+        actionId: 'synthetic',
+        capability: 'appointment.create',
+        risk: 'moderate',
+        requiresConsent: true,
+        requiresConfirmation: true,
+        humanReviewRequired: false,
+      },
+      handler,
+    });
+    const action = await new ActionExecutor(registry).execute({
+      actionId: 'synthetic',
+      capability: 'appointment.create',
+      accountId: 'synthetic-account',
+      personId: 'synthetic-person',
+      correlationId: 'synthetic',
+      idempotencyKey: 'synthetic',
+      input: {},
+      consentGranted: true,
+      userConfirmed: true,
+      signal: controller.signal,
+    });
+    expect(action.status).toBe('rejected');
+    expect(handler.execute).not.toHaveBeenCalled();
+  });
+  it('timeout fails closed without retries or a subsequent action', async () => {
+    const fetchFn = vi.fn(
+      (_u: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_r, reject) =>
+          init?.signal?.addEventListener(
+            'abort',
+            () => reject(new DOMException('Aborted', 'AbortError')),
+            { once: true }
+          )
+        )
+    );
+    const f = fixture(fetchFn, 1);
+    const action = vi.fn();
+    const result = await f.service.execute(f.input);
+    if (result.status === 'completed') action();
+    expect(result.status).toBe('failed');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(action).not.toHaveBeenCalled();
+  });
+  it('rejects cancellation even when a transport ignores it and returns late success', async () => {
+    const controller = new AbortController();
+    const fetchFn = vi.fn(async () => {
+      controller.abort();
+      return Response.json({
+        status: 'completed',
+        output_text: JSON.stringify(decision),
+      });
+    });
+    const f = fixture(fetchFn);
+    f.input.request.signal = controller.signal;
+    const result = await f.service.execute(f.input);
+    expect(result.reason).toBe('ai_request_cancelled');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+});

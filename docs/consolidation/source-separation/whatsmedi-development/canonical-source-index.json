@@ -1,0 +1,86 @@
+{
+  "canonicalRef": "2940ca5eaa098de82f7bd8023b69308afe009fc6",
+  "originalRef": "80c3f9a1aecdaf21b98311f230fdaaaec7d85f7d",
+  "totalTracked": 3453,
+  "excludedConsolidationEvidence": 986,
+  "nonArchiveTracked": 2467,
+  "counts": {
+    "POST_BASELINE_CANDIDATE": 1965,
+    "UPSTREAM_UNCHANGED": 422,
+    "UPSTREAM_MODIFIED": 80
+  },
+  "groups": {
+    "root-and-other": {
+      "POST_BASELINE_CANDIDATE": 12,
+      "UPSTREAM_UNCHANGED": 11,
+      "UPSTREAM_MODIFIED": 15
+    },
+    "engineering-control": {
+      "UPSTREAM_UNCHANGED": 9,
+      "UPSTREAM_MODIFIED": 2,
+      "POST_BASELINE_CANDIDATE": 33
+    },
+    "apps": {
+      "POST_BASELINE_CANDIDATE": 320
+    },
+    "documentation": {
+      "POST_BASELINE_CANDIDATE": 742,
+      "UPSTREAM_MODIFIED": 1,
+      "UPSTREAM_UNCHANGED": 4
+    },
+    "mcp-server": {
+      "UPSTREAM_UNCHANGED": 14,
+      "UPSTREAM_MODIFIED": 1
+    },
+    "public-assets": {
+      "POST_BASELINE_CANDIDATE": 38,
+      "UPSTREAM_UNCHANGED": 7
+    },
+    "application-routes": {
+      "UPSTREAM_MODIFIED": 34,
+      "UPSTREAM_UNCHANGED": 53,
+      "POST_BASELINE_CANDIDATE": 156
+    },
+    "ui-components": {
+      "UPSTREAM_UNCHANGED": 106,
+      "UPSTREAM_MODIFIED": 5,
+      "POST_BASELINE_CANDIDATE": 17
+    },
+    "other-source": {
+      "UPSTREAM_UNCHANGED": 14,
+      "UPSTREAM_MODIFIED": 3,
+      "POST_BASELINE_CANDIDATE": 1
+    },
+    "shared-libraries": {
+      "UPSTREAM_UNCHANGED": 162,
+      "UPSTREAM_MODIFIED": 17,
+      "POST_BASELINE_CANDIDATE": 30
+    },
+    "whatsmedi-domain": {
+      "POST_BASELINE_CANDIDATE": 512
+    },
+    "database-backend": {
+      "POST_BASELINE_CANDIDATE": 104,
+      "UPSTREAM_MODIFIED": 2,
+      "UPSTREAM_UNCHANGED": 42
+    }
+  },
+  "missingOriginalPaths": [
+    {
+      "path": "mcp-server/.env.example",
+      "blob": "9c96a35f5876122c1706d968a4407e8d77ef8ddf",
+      "status": "NOT_AT_ORIGINAL_ACTIVE_PATH"
+    }
+  ],
+  "indexFiles": [
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-01.json",
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-02.json",
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-03.json",
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-04.json",
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-05.json",
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-06.json",
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-07.json",
+    "docs/consolidation/source-separation/whatsmedi-development/canonical-source-index-08.json"
+  ],
+  "note": "Path/blob comparison establishes source-version differences, not intellectual property authorship. No live imports moved. Non-archive tracked files include configs, tests, docs and assets, not all executable application code."
+}

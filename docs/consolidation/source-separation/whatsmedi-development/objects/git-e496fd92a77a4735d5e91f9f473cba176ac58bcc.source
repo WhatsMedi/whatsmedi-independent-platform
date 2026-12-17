@@ -1,0 +1,127 @@
+'use client';
+import { useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
+import { PROVIDER_COMPOSITIONS } from '@/whatsmedi/provider-experience/composer';
+
+export function ProviderOnboarding() {
+  const router = useRouter();
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  async function verify(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    const values = new FormData(event.currentTarget),
+      phone = String(values.get('phone')),
+      token = String(values.get('token') ?? '');
+    try {
+      const auth = createClient().auth;
+      const result = token
+        ? await auth.verifyOtp({ phone, token, type: 'phone_change' })
+        : await auth.updateUser({ phone });
+      if (result.error) throw result.error;
+      setStatus(
+        token
+          ? 'Mobile verified. You can activate your clinic.'
+          : 'Verification code requested. Enter the code you receive.'
+      );
+    } catch (error) {
+      setStatus(
+        error instanceof Error ? error.message : 'Verification unavailable'
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function provision(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    const payload = Object.fromEntries(new FormData(event.currentTarget));
+    try {
+      const response = await fetch('/api/provider/provision', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Idempotency-Key': `clinic-${crypto.randomUUID()}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      if (!response.ok)
+        throw new Error(result.error?.message ?? 'Activation failed');
+      setStatus('Digital Clinic activated.');
+      router.refresh();
+    } catch (error) {
+      setStatus(
+        error instanceof Error ? error.message : 'Activation unavailable'
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="space-y-6 rounded-2xl border bg-white p-6 text-slate-900">
+      <h2 className="text-xl font-semibold">Activate your Digital Clinic</h2>
+      <p>
+        Verify your mobile, then start your 15-day trial with CRM and CareDesk.
+      </p>
+      <form onSubmit={verify} className="grid gap-3 sm:grid-cols-3">
+        <label>
+          Mobile number
+          <input
+            className="block w-full rounded border p-2"
+            name="phone"
+            type="tel"
+            placeholder="+91…"
+            required
+          />
+        </label>
+        <label>
+          Verification code
+          <input
+            className="block w-full rounded border p-2"
+            name="token"
+            autoComplete="one-time-code"
+          />
+        </label>
+        <button
+          disabled={busy}
+          className="self-end rounded bg-slate-900 p-2 text-white"
+        >
+          Request code / verify
+        </button>
+      </form>
+      <form onSubmit={provision} className="grid gap-3 sm:grid-cols-2">
+        {[
+          ['displayName', 'Your name'],
+          ['organisationName', 'Organisation name'],
+          ['clinicName', 'Clinic name'],
+        ].map(([name, label]) => (
+          <label key={name}>
+            {label}
+            <input
+              name={name}
+              className="block w-full rounded border p-2"
+              required
+            />
+          </label>
+        ))}
+        <label>
+          Provider type
+          <select
+            className="block w-full rounded border p-2"
+            name="providerType"
+          >
+            {Object.keys(PROVIDER_COMPOSITIONS).map((type) => (
+              <option key={type}>{type}</option>
+            ))}
+          </select>
+        </label>
+        <button disabled={busy} className="rounded bg-teal-700 p-3 text-white">
+          Activate Digital Clinic
+        </button>
+      </form>
+      <p role="status">{status}</p>
+    </section>
+  );
+}

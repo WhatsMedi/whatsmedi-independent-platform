@@ -1,0 +1,5621 @@
+{
+  "scope": "Founder/assistant project candidates only; provenance pending; metadata only.",
+  "counts": {
+    "deployments": 13,
+    "complete": 10,
+    "entries": 852,
+    "uniqueBlobs": 312
+  },
+  "records": [
+    {
+      "id": "dpl_EsyYrDiwJhNecfvxXPAMEzFnXVDn",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-3200jlp7e-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T10:18:29.517Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 43,
+        "returnedFiles": 43,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "1c352aeec49a2e8a2918316ecafa190029f6598c"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "523009b24ab7283e8950a3b7a1752405c459e1cf"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "be4149684b1467e195c477282107a1de04c626c6"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "2e2d0714620dd7fa0299d000fdc68d70d6cb3e9c"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "ab6870da5f5340b3db76271c0310ce63dfabb5a6"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "cdf748952a477d54b35f96282496a64750d5117a"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "cb897df9cc1e16a8e4ba1b501504fba576a04612"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/up-counter-qr.html",
+          "uid": "d9daeb4efa0480e96a3d423bb57707ee710449d6"
+        },
+        {
+          "path": "src/up-drug-licence.html",
+          "uid": "d9d0ccb3035e7c39e69efb6c2cdced34eb5987d9"
+        },
+        {
+          "path": "src/up-inspection-readiness.html",
+          "uid": "799f7c8bc76d1b3d30c187933500c34316acd14c"
+        },
+        {
+          "path": "src/up-licensed-premises.html",
+          "uid": "8ce8cf66b2630b6f373713b4dca685d8f0bfe66f"
+        },
+        {
+          "path": "src/up-pharmacy-rule-faq.html",
+          "uid": "7bd039fec999ec9543c701e49a3537558649bb22"
+        },
+        {
+          "path": "src/up-pharmacy-website.html",
+          "uid": "1d550322cdb2e97b1420ea56e04a4d8dcaded96c"
+        },
+        {
+          "path": "src/up-readiness-checklist.csv",
+          "uid": "2cdc93a55657bfc5fe2495932317fdccb7fb3f9f"
+        },
+        {
+          "path": "src/up-registered-pharmacist.html",
+          "uid": "fffe995ed9daa81868770f7fce277597e801ac99"
+        },
+        {
+          "path": "src/up-weekly-stock.html",
+          "uid": "08e99769fbed3b21f22d18d70922adc0f88cfad2"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "a9552ce104ee3ef86eaef06714c880d06ff34c48"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "be8996ef24973d821009d7e029d6e4225e1df5e4"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "838bef35d79be8f5066774f730d18b01d791e3e2"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_8ixTZfboE4Kj3czajynfxXXme3h9",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-dwcdyrp40-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:39:40.044Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 34,
+        "returnedFiles": 34,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/about.html",
+          "uid": "4759d07c17ff359e9b160dd3f2d359f10d6aab84"
+        },
+        {
+          "path": "src/become-a-partner.html",
+          "uid": "5c1b078befcfb269388c0ae6ca6accccae02d313"
+        },
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "c93cb5bbf6720b1bc5800cac89f3f2b262cce8d5"
+        },
+        {
+          "path": "src/directory.html",
+          "uid": "f68a885977488b0d5d87bf5df4da889a12e1a9bb"
+        },
+        {
+          "path": "src/districts.html",
+          "uid": "32470191aa5b352db698e443f3ebcffdddba80eb"
+        },
+        {
+          "path": "src/features.html",
+          "uid": "c9f6797a121ff56eb4e7136bdfcf80a4d3fb7841"
+        },
+        {
+          "path": "src/find-medicine.html",
+          "uid": "4e5826338329cdbb1c6cfc2339846aed591affac"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "847205a773ff4f1eee7df7c290963de7671ec1bd"
+        },
+        {
+          "path": "src/fsda-guidelines.html",
+          "uid": "cc78d72b9b8d4c23bdc685e286fe1f3ae100c4c3"
+        },
+        {
+          "path": "src/help.html",
+          "uid": "d33196fa368c1562fc1cbaee82b6925b68e6ea20"
+        },
+        {
+          "path": "src/hospital-pharmacy.html",
+          "uid": "98ed836e97aecd215eddd450d84a988914621b67"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "523009b24ab7283e8950a3b7a1752405c459e1cf"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "be4149684b1467e195c477282107a1de04c626c6"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "2e2d0714620dd7fa0299d000fdc68d70d6cb3e9c"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-one.html",
+          "uid": "ab6870da5f5340b3db76271c0310ce63dfabb5a6"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7b1f61bcc14edc132b8344ab519aedd3fcb524b9"
+        },
+        {
+          "path": "src/pricing.html",
+          "uid": "56469627a518af5884147a2caf92c9fa7774786c"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "449ba5ff9101014b74b1987fb902fd74501598e5"
+        },
+        {
+          "path": "src/readiness-check.html",
+          "uid": "68da54e9138d103c1f5b329d870d3fa6e03dd95b"
+        },
+        {
+          "path": "src/refund.html",
+          "uid": "aeea89e678b8447b5241cf00e3e9466419f52984"
+        },
+        {
+          "path": "src/resources.html",
+          "uid": "4f72a3f0327f97c6708e172fcebbdc27b83f3f2c"
+        },
+        {
+          "path": "src/sitemap.html",
+          "uid": "8f0dfb13211823e895e210abf1e34ee8ec99eb33"
+        },
+        {
+          "path": "src/stock-tools.html",
+          "uid": "9fb6e57b98a727c81ecbe02bffff61206d06a61f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "2ee2008faed6dce16f88b94b6e3ef9d01305a051"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "a9552ce104ee3ef86eaef06714c880d06ff34c48"
+        },
+        {
+          "path": "src/website-demo.html",
+          "uid": "be8996ef24973d821009d7e029d6e4225e1df5e4"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wpn-public-tools.js",
+          "uid": "838bef35d79be8f5066774f730d18b01d791e3e2"
+        },
+        {
+          "path": "src/wpn-stock-import.mjs",
+          "uid": "b174f1d749bf506ad72611301e167495a4272d44"
+        },
+        {
+          "path": "src/wpn-stock-template.csv",
+          "uid": "9bde711594dfd0570858ff2b6aa11fff29757f21"
+        }
+      ]
+    },
+    {
+      "id": "dpl_H62gzHKzwqm1my3EQ4xeWn9ctKbR",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-kte98vda3-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:23:42.714Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 13,
+        "returnedFiles": 13,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Android_Launcher_512.png",
+          "uid": "744acc71d6c13580c7e10af32a7cbc13b66cc78d"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Pharmacy_Network_Horizontal.png",
+          "uid": "e7b220153b6720603fea07521fcb979403b692c3"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Primary_Horizontal_Logo.png",
+          "uid": "e38ca39622478346b59a2d2963653551fedbfb11"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "25c86e1bd55f6f9049efa3230d5fa4e30e4aa7de"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "ad17f7312f1ca92c60394f2ac08de4920dd9e755"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "07a24b4c56b8374be0613cd4a022d53d137a9007"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "70349cff9e51190f641a0479b8fe0768b1f145de"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "49e32eb32065712bb8289d58b9a6b80183b22dec"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "21c7a099b3aace53bc6a80361030b01f82d08b45"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        }
+      ]
+    },
+    {
+      "id": "dpl_EE9XbxmWeSShxm1DtKUf7ubqAbkD",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-lp581dlj1-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:17:31.706Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 12,
+        "returnedFiles": 12,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Android_Launcher_512.png",
+          "uid": "744acc71d6c13580c7e10af32a7cbc13b66cc78d"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Primary_Horizontal_Logo.png",
+          "uid": "e38ca39622478346b59a2d2963653551fedbfb11"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "09a8ab66d5c1283b105c05b50660e798283e0845"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "b3f50c193b8dbc702ea38cf47118df4ee3566134"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "e05cac72059086fdb1d8779193d31385d61b8e43"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "22429f67832e76264ac94f4049f8afe6a2e33d85"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "519766bdf7cec9c652b44c4263ff76443ef19a4e"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "21c7a099b3aace53bc6a80361030b01f82d08b45"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        }
+      ]
+    },
+    {
+      "id": "dpl_689afVwjYscwXaejakiXD1BiRWdL",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-p3vj1haiw-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T04:10:26.937Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 10,
+        "returnedFiles": 10,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/brand/v1.3/Ask_WhatsMedi_Chat_Avatar_256.png",
+          "uid": "7284914f15ede64bdd8b5f5cfa4260ab81db1e61"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Android_Launcher_512.png",
+          "uid": "744acc71d6c13580c7e10af32a7cbc13b66cc78d"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Icon_Only.png",
+          "uid": "32f32c29e4aeb6d892b8205def323fb0fd9c180a"
+        },
+        {
+          "path": "src/brand/v1.3/WhatsMedi_Primary_Horizontal_Logo.png",
+          "uid": "e38ca39622478346b59a2d2963653551fedbfb11"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "8cb177605f4087df7af33fbf1cba462efbbab481"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "949dbce4f43f58087b3e33a999ea62dba37d5efb"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "1c266119ecb010a79432bc3233d2955ca26b6b74"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "53fa20e012d9bc1f78a2558d51493b792aeaf311"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        }
+      ]
+    },
+    {
+      "id": "dpl_DrV5wCBPYC7qa2gcxGzFoxXxkvLR",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-q88ujqzlg-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T03:59:23.203Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 7,
+        "returnedFiles": 7,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/brand/whatsmedi-v13-icon.svg",
+          "uid": "77d6c07e6dce7f2fafce1967a553a9e1718d54a7"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "45a3d2444f33c9b3a5505806cbf25c29bd588c3e"
+        },
+        {
+          "path": "src/pharmacy-brand-v13.css",
+          "uid": "c0aaa8b0a5a34c3125dde7fd4af32fd27aa2b30c"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "7bd90b731a0992db7568c23cfb64858be8d6a355"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "53fa20e012d9bc1f78a2558d51493b792aeaf311"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        }
+      ]
+    },
+    {
+      "id": "dpl_6q12UdKdJ79UxBZCfefbfhLL4hBM",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-l049iqmgk-drsmhealth-2137.vercel.app",
+      "created": "2026-12-13T03:37:03.084Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 16,
+        "returnedFiles": 16,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/brand/whatsmedi-header-light-800x200.png",
+          "uid": "bb582f0ee75a03cdf544d5b2a8fa26e9e47bbef9"
+        },
+        {
+          "path": "src/ecosystem-shell.css",
+          "uid": "7e958e23a6c38426c080a5df71deca8b3123c035"
+        },
+        {
+          "path": "src/ecosystem-shell.js",
+          "uid": "46f72c90f99ab09cd5ed27b68fca11d0dd1c8af2"
+        },
+        {
+          "path": "src/favicon.svg",
+          "uid": "34de8c6be56bb652bfa8546c6b555221ab79a621"
+        },
+        {
+          "path": "src/home-final.css",
+          "uid": "48253a47b10e973059136cc288de86e972cd7de2"
+        },
+        {
+          "path": "src/home-hardening.css",
+          "uid": "d7fafabd620ffaf31c948b62aa7e62a2eb4622a8"
+        },
+        {
+          "path": "src/join-pharmacy.html",
+          "uid": "e5bd5d43628ed8dc44e036879bb4eb1bebf43bc8"
+        },
+        {
+          "path": "src/partner-growth.css",
+          "uid": "84a6e41d6c5777012dedaf9e5b90173d05d52b53"
+        },
+        {
+          "path": "src/pharmacy-join-handoff.js",
+          "uid": "188f492ed6da007a36c42a30d3c50fdfd7bde1f7"
+        },
+        {
+          "path": "src/pharmacy-partners-final.css",
+          "uid": "987678e683eb737ba8779ab397f648d02b6b6b4a"
+        },
+        {
+          "path": "src/pharmacy-partners-final.js",
+          "uid": "1cf5f9bb9caf94207c830f833609545e45ea01b2"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "cf762bf05af730145a2fdb67d3d5027905d88d98"
+        },
+        {
+          "path": "src/site.webmanifest",
+          "uid": "db9ef77d422ec472f5b2afac6baa32b97c8f0b27"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "53fa20e012d9bc1f78a2558d51493b792aeaf311"
+        },
+        {
+          "path": "src/wm-deployment-config.js",
+          "uid": "02dcb2a8e6c16a95a77b079924c14eb809941172"
+        },
+        {
+          "path": "src/wm-v4-pharmacy-additions.css",
+          "uid": "c889f607f524de5bd5cd64495dff6e9d85aeebe1"
+        }
+      ]
+    },
+    {
+      "id": "dpl_CKpMAPqBchSW9xkkHRu2QtzR5MU9",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-d9ivsund4-drsmhealth-2137.vercel.app",
+      "created": "2026-10-30T18:35:17.244Z",
+      "state": "READY",
+      "target": null,
+      "context": {
+        "totalFiles": 1984,
+        "returnedFiles": 483,
+        "truncated": true,
+        "omittedFiles": 1501,
+        "selection": "shallowest-first",
+        "incompleteDirectories": [
+          {
+            "path": "src/apps/master-website/src",
+            "omittedFiles": 133
+          },
+          {
+            "path": "src/docs/gates/gate-2/evidence-20260926",
+            "omittedFiles": 119
+          },
+          {
+            "path": "src/docs/gates/gate-4/hosted-execution",
+            "omittedFiles": 63
+          },
+          {
+            "path": "src/docs/gates/gate-3/hosted-certification-20260927",
+            "omittedFiles": 60
+          },
+          {
+            "path": "src/docs/gates/gate-4/next-closure-20261003",
+            "omittedFiles": 60
+          },
+          {
+            "path": "src/src/lib/whatsapp",
+            "omittedFiles": 44
+          },
+          {
+            "path": "src/docs/gates/gate-1/evidence-20260926",
+            "omittedFiles": 36
+          },
+          {
+            "path": "src/docs/gates/gate-4/reconciliation-20261003",
+            "omittedFiles": 36
+          },
+          {
+            "path": "src/docs/gates/gate-7",
+            "omittedFiles": 36
+          },
+          {
+            "path": "src/docs/gates/gate-1/pharmacy/evidence/continuation-20261007",
+            "omittedFiles": 34
+          },
+          {
+            "path": "src/src/whatsmedi/agent-runtime",
+            "omittedFiles": 34
+          },
+          {
+            "path": "src/src/whatsmedi/medcaregpt",
+            "omittedFiles": 33
+          },
+          {
+            "path": "src/apps/master-website/src/brand",
+            "omittedFiles": 29
+          },
+          {
+            "path": "src/apps/master-website/src/admin",
+            "omittedFiles": 25
+          },
+          {
+            "path": "src/apps/master-website/src/partner",
+            "omittedFiles": 24
+          },
+          {
+            "path": "src/docs/gates/gate-5",
+            "omittedFiles": 23
+          },
+          {
+            "path": "src/docs/gates/gate-4",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/components/settings",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/components/ui",
+            "omittedFiles": 20
+          },
+          {
+            "path": "src/src/lib/ai",
+            "omittedFiles": 20
+          }
+        ],
+        "guidance": "Only 483 of 1984 files are listed. Do not conclude that a file is missing from the deployment because it is absent here; incompleteDirectories shows where files were left out."
+      },
+      "files": [
+        {
+          "path": "src/.editorconfig",
+          "uid": "bb66bd384904673856dd6570da28ef27486005e9"
+        },
+        {
+          "path": "src/.env.local.example",
+          "uid": "e2a55d79dffbf616cb8a2892d950472f847a4729"
+        },
+        {
+          "path": "src/.gitattributes",
+          "uid": "e2805752c2d32bd6bef283a7cfda94052d72f992"
+        },
+        {
+          "path": "src/.github/CODEOWNERS",
+          "uid": "c890366cc0215cd7692b0e2e77f7020da7e26f75"
+        },
+        {
+          "path": "src/.github/CODE_OF_CONDUCT.md",
+          "uid": "d9838f4662fcc535b0a7c01695b526b0da7c5ddc"
+        },
+        {
+          "path": "src/.github/ISSUE_TEMPLATE/bug_report.yml",
+          "uid": "38dca452dbf06a4bfe319bc0923374f7b4ef73ce"
+        },
+        {
+          "path": "src/.github/ISSUE_TEMPLATE/config.yml",
+          "uid": "aa3d5d292da495f9608d4f3504f775e06eb792f2"
+        },
+        {
+          "path": "src/.github/ISSUE_TEMPLATE/feature_request.yml",
+          "uid": "65cb628c592f639cb2783e28a4e76ac3073448ee"
+        },
+        {
+          "path": "src/.github/SECURITY.md",
+          "uid": "e760a41b6d867d66d576e76764ee5ff3558ad90a"
+        },
+        {
+          "path": "src/.github/assets/hostinger-deploy.png",
+          "uid": "68ca4501782e32b8271e3ee6a4cc28d3406e67bd"
+        },
+        {
+          "path": "src/.github/dependabot.yml",
+          "uid": "dd95b61a3ceb8f6e4a9d076406ae773efd848fec"
+        },
+        {
+          "path": "src/.github/pull_request_template.md",
+          "uid": "b68fdd9b2a49a16ebabd297cc9fa6b6c0ad1fa01"
+        },
+        {
+          "path": "src/.github/workflows/ci.yml",
+          "uid": "d060396ee289a3b4c96576fa0197e1764a4ae870"
+        },
+        {
+          "path": "src/.github/workflows/migrations.yml",
+          "uid": "1f98e770ec3c57dc2b703553df11ec3639e2eb1c"
+        },
+        {
+          "path": "src/.github/workflows/provider-acceptance.yml",
+          "uid": "7053204f68bce70419cf76475083745234979b3c"
+        },
+        {
+          "path": "src/.prettierignore",
+          "uid": "261c3c8f6a6ddfb4e36df13d8d7229217aabce10"
+        },
+        {
+          "path": "src/.prettierrc",
+          "uid": "a743502c2feaecfbb506725f277560f370285857"
+        },
+        {
+          "path": "src/AGENTS.md",
+          "uid": "f288bae677b250d8a7de6c263e8583132c90fa05"
+        },
+        {
+          "path": "src/CHANGELOG.md",
+          "uid": "6e4fe897016a3f5bb0f9006d9bd984526180cb8d"
+        },
+        {
+          "path": "src/CLAUDE.md",
+          "uid": "76e488855346db319fc11455bd8dc6879e2e51aa"
+        },
+        {
+          "path": "src/CONTRIBUTING.md",
+          "uid": "c27b06d60bcafd37b5d46edf5542d56cf5f11935"
+        },
+        {
+          "path": "src/Dockerfile",
+          "uid": "f8803237330c6fb269a4f8b8c21f40e11cde9988"
+        },
+        {
+          "path": "src/LICENSE",
+          "uid": "7386ad802744315f6e23e4eb21b8a2b59dcf3795"
+        },
+        {
+          "path": "src/README.md",
+          "uid": "2943d49db9a20f937b9513440b4d1b63e6593c78"
+        },
+        {
+          "path": "src/apps/master-website/Start-WhatsMedi-Live.ps1",
+          "uid": "0613afa945d1dde67a9ddd4665e4fc836cb73fec"
+        },
+        {
+          "path": "src/apps/master-website/Start-WhatsMedi.ps1",
+          "uid": "55dee994c7eb35eae69cfa88e519f8600af8011c"
+        },
+        {
+          "path": "src/apps/master-website/WHATSMEDI-RESTORE-AND-HEADER-REPORT-2026-10-15.md",
+          "uid": "159589a5dcb9bc41d12d5c612adc1aba26fbf494"
+        },
+        {
+          "path": "src/apps/master-website/src/.vercelignore",
+          "uid": "e65922691de289cf656c7d752b140daaede3f173"
+        },
+        {
+          "path": "src/apps/master-website/src/404.html",
+          "uid": "2938466034b4d49546528e04d00244db192df864"
+        },
+        {
+          "path": "src/apps/master-website/src/about.html",
+          "uid": "d769ba75d8f7ad454e5ed4c9d4261ab1b88025e7"
+        },
+        {
+          "path": "src/apps/master-website/tools/README-WhatsMedi-Route-Fix.txt",
+          "uid": "aaef5dd9521402b8b3096706c8e55f4570b739ea"
+        },
+        {
+          "path": "src/apps/master-website/tools/build-ecosystem.mjs",
+          "uid": "582eec519fab9713b2ae8d9b840623ea7774df1f"
+        },
+        {
+          "path": "src/apps/master-website/tools/build-providerverse.mjs",
+          "uid": "76a1a20ebf6788ebea1cbc3e9baea448c9a6add2"
+        },
+        {
+          "path": "src/apps/master-website/tools/check-providerverse.py",
+          "uid": "fe5fb82e89eee66a32144b0a3b866f4ee7a18a06"
+        },
+        {
+          "path": "src/components.json",
+          "uid": "85b8b26d719b315f911791110c53b794d3f30b54"
+        },
+        {
+          "path": "src/docker-compose.yml",
+          "uid": "3c0de22e11eac1cb9c51dfda7e25218abd3fd0bf"
+        },
+        {
+          "path": "src/docs/M5-SECURITY-ACCEPTANCE-PREPARATION-2026-10-16.md",
+          "uid": "cd623be2e83b69ae953919a317f5fb616da7428d"
+        },
+        {
+          "path": "src/docs/WHATSMEDI-CONSOLIDATION-BASELINE-V1-2026-10-16.md",
+          "uid": "2458decd2eb66044f24fea261282cb2059b31c17"
+        },
+        {
+          "path": "src/docs/docker.md",
+          "uid": "1efe17d680dce58a3aea1d7b4548a7d2ddb2321b"
+        },
+        {
+          "path": "src/docs/execution/README.md",
+          "uid": "846888c29e79ed2ffcc20b74e78326c991b3cf64"
+        },
+        {
+          "path": "src/docs/execution/affected-third-tests.log",
+          "uid": "9d3570a84db2c05f3c1747a854cf1321a9e10617"
+        },
+        {
+          "path": "src/docs/execution/assembly-manifest.json",
+          "uid": "b681d97c48f12400499a10e511aa979d3a4acdc7"
+        },
+        {
+          "path": "src/docs/execution/bridge-final-ownership-tests.log",
+          "uid": "f5ef9b92c68b66782f270377bbaab4cf349be6b2"
+        },
+        {
+          "path": "src/docs/execution/bridge-lint.log",
+          "uid": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        },
+        {
+          "path": "src/docs/execution/current-source-lint.log",
+          "uid": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        },
+        {
+          "path": "src/docs/execution/execution-harness-lint.log",
+          "uid": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        },
+        {
+          "path": "src/docs/execution/bridge-route-tests.log",
+          "uid": "75d6de98f103984873928456ce69536eb5656bbc"
+        },
+        {
+          "path": "src/docs/execution/bridge-schema-corrected-tests.log",
+          "uid": "40344fbc7b24a174479554839a217ce1feef9daa"
+        },
+        {
+          "path": "src/docs/execution/candidate-typecheck.log",
+          "uid": "b151590b5be1817edcd891c14a0502449d1340da"
+        },
+        {
+          "path": "src/docs/execution/current-typecheck.log",
+          "uid": "b151590b5be1817edcd891c14a0502449d1340da"
+        },
+        {
+          "path": "src/docs/execution/configured-origin-fixture-attempt1.log",
+          "uid": "949bb060a9b55741252d4e500cf7e9521ff24872"
+        },
+        {
+          "path": "src/docs/execution/copied-evidence-secret-pattern-scan.json",
+          "uid": "1837a81ca85a86011c33b62feb93f2464c89722a"
+        },
+        {
+          "path": "src/docs/execution/copied-historical-fixture-preservation.json",
+          "uid": "4cd14a55526d2d41be1efb80925b02414d8815ac"
+        },
+        {
+          "path": "src/docs/execution/current-format-check.log",
+          "uid": "df1fd3cdc5cb2d1a562ddfc7f5c43576e2fbbac0"
+        },
+        {
+          "path": "src/docs/execution/current-local-capacity-recovery.json",
+          "uid": "063b758d0e5334c2303df6967c370321d2bc7d61"
+        },
+        {
+          "path": "src/docs/execution/dependency-audit-final.json",
+          "uid": "c1c24d9cb94fb74181a7e5ed739236ef20145e8a"
+        },
+        {
+          "path": "src/docs/execution/dependency-audit-patched.json",
+          "uid": "68930546cfc00277524d8d98ac98f2b0e2fc0e06"
+        },
+        {
+          "path": "src/docs/execution/dependency-audit.json",
+          "uid": "be4db06658c63fa0bcf98f2c280c17fd9545999d"
+        },
+        {
+          "path": "src/docs/execution/dependency-install.log",
+          "uid": "caa90edab3aa3fabc59f854fb86955c016e89aa0"
+        },
+        {
+          "path": "src/docs/execution/dependency-safe-fix.log",
+          "uid": "6cb4cb3cfaba30e28d800d57d479cb8d17e4b95e"
+        },
+        {
+          "path": "src/docs/execution/dependency-security-patch.log",
+          "uid": "38f14e49a1bb6ea02561b72449d3eb726848ed43"
+        },
+        {
+          "path": "src/docs/execution/diagnostic-style-commit.log",
+          "uid": "ec872742b659a17044379e66ec6f967fea616620"
+        },
+        {
+          "path": "src/docs/execution/execution-harness-lint-attempt1.log",
+          "uid": "e4e4d28ac70af34c4feefe5530de050958750725"
+        },
+        {
+          "path": "src/docs/execution/execution-journal.json",
+          "uid": "a84282abc29336101854bb482dc9c069bf8d481b"
+        },
+        {
+          "path": "src/docs/execution/final-full-dependency-audit.json",
+          "uid": "c0b06e4ae59a7cb753e79b150a8daa38fc944c92"
+        },
+        {
+          "path": "src/docs/execution/final-local-migration-replay.log",
+          "uid": "77d5b10afd0a3ecc11f337ebf01d5fb0aba9596e"
+        },
+        {
+          "path": "src/docs/execution/local-current-migration-replay.log",
+          "uid": "77d5b10afd0a3ecc11f337ebf01d5fb0aba9596e"
+        },
+        {
+          "path": "src/docs/execution/local-final-migration-replay.log",
+          "uid": "77d5b10afd0a3ecc11f337ebf01d5fb0aba9596e"
+        },
+        {
+          "path": "src/docs/execution/local-full-migration-replay.log",
+          "uid": "77d5b10afd0a3ecc11f337ebf01d5fb0aba9596e"
+        },
+        {
+          "path": "src/docs/execution/final-production-mode-build.log",
+          "uid": "ef039950bbf39f66fd0e6847bd0ec2f76efb0dae"
+        },
+        {
+          "path": "src/docs/execution/final-selected-tests.log",
+          "uid": "066d9910cdd22f14a532eb3c1b7748306f495329"
+        },
+        {
+          "path": "src/docs/execution/final-source-test-binding.json",
+          "uid": "76b909df7c1c8e80f0aa7af4c0eeddbf442f276c"
+        },
+        {
+          "path": "src/docs/execution/fixture-input-commit.log",
+          "uid": "26d79645d40cdee9e1461e8a6a224aec3d7873fe"
+        },
+        {
+          "path": "src/docs/execution/full-repository-lint-attempt1.log",
+          "uid": "f0fc7b763f436be79d8969c7ea50f8ceb95ceb73"
+        },
+        {
+          "path": "src/docs/execution/full-repository-lint.log",
+          "uid": "272a31bbc389d6febbcc8146648289d564635397"
+        },
+        {
+          "path": "src/docs/execution/gate6-credential-scan-final.log",
+          "uid": "0142fa7943185258d74f01f05b02954cb202d7c0"
+        },
+        {
+          "path": "src/docs/execution/gate6-credential-scan-post-stage.log",
+          "uid": "133437caf99e6a35a5e0639cef7cbd2aeef1625f"
+        },
+        {
+          "path": "src/docs/execution/harness-diagnostics-commit.log",
+          "uid": "dfc9ed3641014673aeb499264770bc7bbde7067d"
+        },
+        {
+          "path": "src/docs/execution/lint-action-id-regression-attempt1.log",
+          "uid": "0b1ee5fc2334a903413b0900f752f1d0a5c513b6"
+        },
+        {
+          "path": "src/docs/execution/lint-action-id-typecheck-attempt1.log",
+          "uid": "7b007e614bb24800b0e16c481ffea44417ee05bf"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt1.json",
+          "uid": "3177b374285390022aed172ae55ddb5f62046b77"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt1.log",
+          "uid": "bac8c32b11f30e634d8110d2f828ddb2031ca20f"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt2.json",
+          "uid": "e0326f33c894e43aca4c82eca760c8d77b6fd917"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt2.log",
+          "uid": "181662decd8c5def246a3a0d4a235528ab7ac012"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt3.json",
+          "uid": "b0f5cfcca31f557d01aded34db73059abe4f208d"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt3.log",
+          "uid": "eabeed136d3981895fd405071e8f64e8fe01ca4f"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt4.json",
+          "uid": "0aacbf1c8cef0642a30976681aef2e58ccc51ce0"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt4.log",
+          "uid": "5a4887c018b0b18d38b3f3cf55ba2d5d9b9b85c4"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt5.json",
+          "uid": "d50e342a3b923538da4a290266701a3953c55bcc"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt5.log",
+          "uid": "12e2c6625a45c80e2117ec1ebf9d55d9fbbbd7a1"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt6.json",
+          "uid": "6c8514e13efc93fcde71e83a072e2a5865916ce0"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt6.log",
+          "uid": "de98cf8a992c0ed08140e39d94b48f05ec807593"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt7.json",
+          "uid": "34662ef4beaab2b3841f67c0a9d5192ddfa79fe0"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt7.log",
+          "uid": "37b3f5772d910202b759daf7a9adc64785799aad"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt8.json",
+          "uid": "7b1a30d3db3a528701b1a554dd8b9abadd4d6abc"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-attempt8.log",
+          "uid": "dab507a984224051059f3c765a87222aaf63735e"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-recovery.json",
+          "uid": "3d17cc70a4f19df6c0e3e06a298add64eff0725a"
+        },
+        {
+          "path": "src/docs/execution/local-real-auth-browser-recovery.log",
+          "uid": "1f435e461113b2e70be8cf5a137dfc6bc9c412e0"
+        },
+        {
+          "path": "src/docs/execution/local-redis-start.log",
+          "uid": "fdbe537cc06937b30f204cb60ccb075ef3052aa2"
+        },
+        {
+          "path": "src/docs/execution/local-reset-tooling-help.txt",
+          "uid": "e7be6d4bb896b715d58103131d36bafe08846c10"
+        },
+        {
+          "path": "src/docs/execution/local-stack-tooling-help.txt",
+          "uid": "6916a6ac2b69ca897c560e751052e6b188df3a76"
+        },
+        {
+          "path": "src/docs/execution/offline-current-regression.log",
+          "uid": "a8134da23b7d8c266152d398303da849494a4c84"
+        },
+        {
+          "path": "src/docs/execution/offline-final-regression.log",
+          "uid": "12950c5a6955e799c8590cee8e3461fa0f4359d1"
+        },
+        {
+          "path": "src/docs/execution/offline-regression.log",
+          "uid": "dc39cf4777c0639066f114c41198e634e9f61133"
+        },
+        {
+          "path": "src/docs/execution/production-mode-build-before-native-fixes.log",
+          "uid": "b600a980a8494f055213458ebee804d742404d42"
+        },
+        {
+          "path": "src/docs/execution/production-mode-build-installed.log",
+          "uid": "e97dbd1f3a50c7d1574761d38bd41add25007a6f"
+        },
+        {
+          "path": "src/docs/execution/production-mode-build.log",
+          "uid": "494eef946c9f47e40843590b54c82260be9f4e79"
+        },
+        {
+          "path": "src/docs/execution/production-readonly-health.json",
+          "uid": "b8108f738badfd30ace466f8f48addb7d121ca59"
+        },
+        {
+          "path": "src/docs/execution/production-readonly-metadata.json",
+          "uid": "23186f1cf61271ad93815bd0579ebf5b533d8839"
+        },
+        {
+          "path": "src/docs/execution/provider-directory-lint-attempt1.log",
+          "uid": "efabdb2f9a114473be6b04f8d279bdbfc190e8b3"
+        },
+        {
+          "path": "src/docs/execution/runtime-dependency-audit.json",
+          "uid": "8e24a093204b6c7a27baf6152a9ad467fca27299"
+        },
+        {
+          "path": "src/docs/execution/source-followup-commit.log",
+          "uid": "a0749870a92b8145226a0ad25e8d29e5d1c39cbb"
+        },
+        {
+          "path": "src/docs/execution/tooling-dependency-separation.log",
+          "uid": "9d3f231fadf9aeba0be96dc3ce2f1a93fba95052"
+        },
+        {
+          "path": "src/docs/execution/tracked-credential-marker-review.json",
+          "uid": "ae6185245395e2a4990e5ea16b263fb5d46c54d0"
+        },
+        {
+          "path": "src/docs/execution/universal-approved-tests.log",
+          "uid": "41d78276e4655d32a214e5354b0fe456e3807a08"
+        },
+        {
+          "path": "src/docs/execution/universal-current-lock-tests.log",
+          "uid": "ca302561ad390270151ef37e20cb82c625dd5d82"
+        },
+        {
+          "path": "src/docs/execution/universal-final-tests.log",
+          "uid": "55715f717dcc887baaf4619a8adc3a9c2bfd7fd6"
+        },
+        {
+          "path": "src/docs/execution/universal-first-tests.log",
+          "uid": "3c55f020657c363578e3fa284de3c623cfce2b5e"
+        },
+        {
+          "path": "src/docs/execution/universal-second-tests.log",
+          "uid": "d24fae2f88f5a96f2e25b1196ffa66c10ae27846"
+        },
+        {
+          "path": "src/docs/gates/gate-1/00-GATE-1-ACCEPTANCE.md",
+          "uid": "f0a93c55023fba1683c11e0f4424d3213b1e5d7b"
+        },
+        {
+          "path": "src/docs/gates/gate-1/00-GATE-1-IDENTITY.md",
+          "uid": "e88c8f44841a4474e23428b4affdc1e6a65ac766"
+        },
+        {
+          "path": "src/docs/gates/pharmacy-programme/APPROVAL-QUEUE.md",
+          "uid": "70bb0d7ed0b1a36699bdb513a39ea3b6987dcb61"
+        },
+        {
+          "path": "src/docs/gates/pharmacy-programme/REPORT.md",
+          "uid": "50b7dbf3f2afdd2a5b7f937326e1683c2d621584"
+        },
+        {
+          "path": "src/docs/gates/gate-2/GATE-2-FINAL-CLOSURE-REPORT.md",
+          "uid": "7fab1e0abe10656a6263c2220ffc7a20a8ab01d0"
+        },
+        {
+          "path": "src/docs/gates/gate-2/WHATSMEDI-ONE-ARCHITECTURE.md",
+          "uid": "5ef8636720bb7ae8be87d3f29cb8f52fc2859938"
+        },
+        {
+          "path": "src/docs/gates/gate-4/typecheck.log",
+          "uid": "b151590b5be1817edcd891c14a0502449d1340da"
+        },
+        {
+          "path": "src/docs/gates/gate-5/typecheck.log",
+          "uid": "b151590b5be1817edcd891c14a0502449d1340da"
+        },
+        {
+          "path": "src/docs/gates/gate-5/focused-attempt1.log",
+          "uid": "94cf5f7131f5702e40046b6c567f18e666755bb7"
+        },
+        {
+          "path": "src/docs/gates/gate-5/CONTRACTS.md",
+          "uid": "ebeae10abab917d439665c21da2b600d3685f0f7"
+        },
+        {
+          "path": "src/docs/gates/README.md",
+          "uid": "537cff765ffe7aeae390393ef06ae9e74b31fecd"
+        },
+        {
+          "path": "src/docs/gates/gate-6/ACCEPTANCE.md",
+          "uid": "5a93d3d6d17985f8256caf65cff936b59864f98f"
+        },
+        {
+          "path": "src/docs/gates/gate-6/CONTRACTS.md",
+          "uid": "792086848d712c562ea275259c1e1948c7915090"
+        },
+        {
+          "path": "src/docs/gates/gate-6/EXECUTION-20261004.md",
+          "uid": "50933f53e7b8c8e6c5fd0bfaac4e4f45b2a1405a"
+        },
+        {
+          "path": "src/docs/gates/gate-6/PROGRESS.json",
+          "uid": "3ef421e9292420bb1899b55e3dc32275fd9c0524"
+        },
+        {
+          "path": "src/docs/gates/gate-7/ACCEPTANCE.md",
+          "uid": "69f2a65e935fda59281c0470130e33224f39813c"
+        },
+        {
+          "path": "src/docs/gates/gate-7/FORENSIC-AUDIT-20261006.md",
+          "uid": "80cbe8139a561be73ccad56868b1d887ba156e3e"
+        },
+        {
+          "path": "src/docs/gates/gate-7/GATE-7-CLOSURE-MATRIX.md",
+          "uid": "74d001ba99d7fd850a3f36d8fdee178d97d9b9fa"
+        },
+        {
+          "path": "src/docs/gates/gate-7/GATE-7-FINAL-EVIDENCE-20261006.md",
+          "uid": "85e9f5380aee1d6b6586a9481e409a37e6c24e10"
+        },
+        {
+          "path": "src/docs/gates/gate-8/GATE-8-GOLDEN-LOOP.md",
+          "uid": "6933e2d464d6745d294f32905a1c171015798792"
+        },
+        {
+          "path": "src/docs/gates/gate-8/GATE-8-PHARMACY-PILOT.md",
+          "uid": "0cb2b2b660d30aaf7aa480065f07dd47e946487f"
+        },
+        {
+          "path": "src/docs/gates/gate-8/GATE-8-PILOT-FIX-SCALE.md",
+          "uid": "b86cf3ff1df998c69d13033f804429caf7bf1cdf"
+        },
+        {
+          "path": "src/docs/gates/gate-8/GATE-8-READINESS-MATRIX.md",
+          "uid": "3500bcb6efd427fc225bd97cc36fffa12c8b530d"
+        },
+        {
+          "path": "src/docs/mcp.md",
+          "uid": "1cfeed804fc6326dc607de504f9b6312a37b87eb"
+        },
+        {
+          "path": "src/docs/multi-waba.md",
+          "uid": "92725f81eeffff7e1c231f561e4143496154c73f"
+        },
+        {
+          "path": "src/docs/providerverse/FINAL-UNIFIED-SCOPE.md",
+          "uid": "dd15e6c0feecc65af202e2265ed76e47a8aaa72d"
+        },
+        {
+          "path": "src/docs/providerverse/IMPLEMENTATION-2026-10-22.md",
+          "uid": "9469728781031784efcccd63c0a6e85aa1ba4af5"
+        },
+        {
+          "path": "src/docs/providerverse/LIVE-READINESS-2026-10-22.md",
+          "uid": "f9ba9b09bb1eddc4cbe8e3a798de6b4b5ae315ce"
+        },
+        {
+          "path": "src/docs/providerverse/OPERATING-ACCEPTANCE.md",
+          "uid": "db15642d6e352dd7b13374608ec606b55e4d2b47"
+        },
+        {
+          "path": "src/docs/providerverse/WHATSAPP-PROVIDER-JOURNEY.md",
+          "uid": "d434f29c097bb622955c1ba14bc546d67b41f59e"
+        },
+        {
+          "path": "src/docs/public-api.md",
+          "uid": "29400532d8179193c285b92e29ee40b5a4de1612"
+        },
+        {
+          "path": "src/docs/whatsapp-connection-troubleshooting.md",
+          "uid": "0580b080e4da9e7c05c56cbea081a05763627c01"
+        },
+        {
+          "path": "src/e2ebbc-011-build-verified.err.log",
+          "uid": "77ca60fffb586d1800863cd23f5c8ed56e8fded1"
+        },
+        {
+          "path": "src/e2ebbc-011-build.err.log",
+          "uid": "77ca60fffb586d1800863cd23f5c8ed56e8fded1"
+        },
+        {
+          "path": "src/e2ebbc-011-build-verified.out.log",
+          "uid": "a89728dd8ba6225cb54096ecb069757bd5345164"
+        },
+        {
+          "path": "src/e2ebbc-011-build.exit",
+          "uid": "eff33c54516bca3d426493bc7ef4b87c3f2e8601"
+        },
+        {
+          "path": "src/e2ebbc-011-build.out.log",
+          "uid": "002dd3c89bd82203ede789ca953b419ad22df9f8"
+        },
+        {
+          "path": "src/eslint.config.mjs",
+          "uid": "0aace36919cbe419f0ea8e8fa61029f253ab0080"
+        },
+        {
+          "path": "src/instrumentation.ts",
+          "uid": "753374dd07573f008999f6e9cf49c4fd1c391dce"
+        },
+        {
+          "path": "src/mcp-server/.env.example",
+          "uid": "73582fb6f326c072ec29c7f9f8d334e377317d68"
+        },
+        {
+          "path": "src/mcp-server/README.md",
+          "uid": "93adde85055de6355810d254078d2bc134da40bd"
+        },
+        {
+          "path": "src/mcp-server/glama.json",
+          "uid": "39e0389d3a614a7be2f2cae0e0bfda08fbdd400c"
+        },
+        {
+          "path": "src/mcp-server/package-lock.json",
+          "uid": "8cdc6ef78769ee46e6d5a7104c842d887c362a9c"
+        },
+        {
+          "path": "src/mcp-server/package.json",
+          "uid": "2c11b120d49b7e983b70c682e37669333a5223bc"
+        },
+        {
+          "path": "src/mcp-server/server.json",
+          "uid": "fca8ade104e1a50fc322227a4c74009ffc7a31cb"
+        },
+        {
+          "path": "src/mcp-server/src/client.ts",
+          "uid": "e3c731b709a20128ba95c60682d7b5ce95db01ee"
+        },
+        {
+          "path": "src/mcp-server/src/config.ts",
+          "uid": "05a635ecf7da64afd662ca4d0c1e7470bd8895fe"
+        },
+        {
+          "path": "src/mcp-server/src/index.ts",
+          "uid": "e77abf1aa507468562f6e95fa981e19b42bf06a8"
+        },
+        {
+          "path": "src/mcp-server/src/tools/broadcast.ts",
+          "uid": "6ff627f7991d1c4ee822c9641eb3ecc554b0d035"
+        },
+        {
+          "path": "src/mcp-server/src/tools/index.ts",
+          "uid": "8c6d90ff65228f05da3c11a57749a36280fe310f"
+        },
+        {
+          "path": "src/mcp-server/src/tools/read.ts",
+          "uid": "c8f21d8c0ed83a0e139db3b63cfd1b71f2a98248"
+        },
+        {
+          "path": "src/mcp-server/src/tools/shared.ts",
+          "uid": "854678040f4ee68c600478641b57ed4d119d6e8d"
+        },
+        {
+          "path": "src/mcp-server/tsconfig.json",
+          "uid": "3e3403a30e00e25589091bf673d5cc0854eb3958"
+        },
+        {
+          "path": "src/messages/en.json",
+          "uid": "38c2aff19ccb890ff6b059faa78d7acea30e2472"
+        },
+        {
+          "path": "src/messages/es.json",
+          "uid": "3379a1341e5943210c5843e2718d07d89fd93076"
+        },
+        {
+          "path": "src/messages/ko.json",
+          "uid": "1173934414faeeea2fced1ebabde33ec2484192e"
+        },
+        {
+          "path": "src/messages/pt.json",
+          "uid": "42e6ec9427ec84b3203de98bed6e38a344f6b476"
+        },
+        {
+          "path": "src/next-env.d.ts",
+          "uid": "d3fc80b7fae627e01dce199d12132aa4fc32d773"
+        },
+        {
+          "path": "src/next.config.ts",
+          "uid": "57f1437114edf071add22a119a46f9f8e59d0fc4"
+        },
+        {
+          "path": "src/package-lock.json",
+          "uid": "8a35897a0e06f5f77f97193e5ab54595f072d136"
+        },
+        {
+          "path": "src/package.json",
+          "uid": "e6ab8aaa944d416497d00849c876e4beed1cadc2"
+        },
+        {
+          "path": "src/postcss.config.mjs",
+          "uid": "ccb8b6288e0fe829534eb4c452a48bc27bbcdf01"
+        },
+        {
+          "path": "src/public/file.svg",
+          "uid": "fb380eeffe87d50b597383664c02982964d0d28c"
+        },
+        {
+          "path": "src/public/globe.svg",
+          "uid": "2eba23b01a46733bb8423e6d38ebf5f7e95abec5"
+        },
+        {
+          "path": "src/public/inbox-doodle.svg",
+          "uid": "02a15c715dc81d3cb1607c17405c74d9b87c18fd"
+        },
+        {
+          "path": "src/public/next.svg",
+          "uid": "3f3e95622612b989c5bd6a03299a308c6f3c7e6b"
+        },
+        {
+          "path": "src/public/opus/encoderWorker.min.js",
+          "uid": "0e2eebddbdbab5ac3fd2be59103c9c884bbe7c82"
+        },
+        {
+          "path": "src/public/vercel.svg",
+          "uid": "cebb8852d58c8886be3e9051a26957f42bb82f1a"
+        },
+        {
+          "path": "src/public/window.svg",
+          "uid": "54c48e0daa6caa317fe1b4c419007fd93e948db9"
+        },
+        {
+          "path": "src/scripts/execution/inspect-secret-markers.mjs",
+          "uid": "7206cf7f0e0a7c578e841ff6117f79f765f57a81"
+        },
+        {
+          "path": "src/scripts/execution/local-real-proof.mjs",
+          "uid": "7289f105219cbcb521bcde529c9eb768a559b1b8"
+        },
+        {
+          "path": "src/scripts/gate7-encryption-production-audit.mjs",
+          "uid": "ed1f7246ea1cbc59ca26588931186d6eb9ecb4da"
+        },
+        {
+          "path": "src/scripts/gate7-redis-multi-process.mjs",
+          "uid": "2844645feb1ff618c0b08c93d6aadba3c1581c7b"
+        },
+        {
+          "path": "src/scripts/gate7-reencrypt-encryption.mjs",
+          "uid": "3c9ba01f47aa246f3c8bd39bcd0b27eeebc0c72f"
+        },
+        {
+          "path": "src/scripts/gate7/README.md",
+          "uid": "a3f58f3ca0eca96466899c915fe5fbbf61eed61d"
+        },
+        {
+          "path": "src/scripts/gate7/freeze-manifests.mjs",
+          "uid": "edfc1e585411179f9cb0cd35e5c16291b51c06fc"
+        },
+        {
+          "path": "src/scripts/gate7/local-b2b-proof.mjs",
+          "uid": "5fe557b0585169e2f978efcff148c586e8736a1c"
+        },
+        {
+          "path": "src/scripts/gate7/rehearse-known-units.ps1",
+          "uid": "a5e9834da7bff5bcaed98f7ee191f61daefe8dd3"
+        },
+        {
+          "path": "src/src/app/(auth)/layout.tsx",
+          "uid": "37d51362b43a88b93427b5705a0c1e93699d93ea"
+        },
+        {
+          "path": "src/src/app/build-control/gate-overview.tsx",
+          "uid": "dd49eebb123b2082c209c6a2e42263dd58b87228"
+        },
+        {
+          "path": "src/src/app/build-control/page.tsx",
+          "uid": "de49ee9e58a01ad6af11f3b243a765b104b0fd33"
+        },
+        {
+          "path": "src/src/app/globals.css",
+          "uid": "829014f9d9fcfb0c645c47b033480693c2677442"
+        },
+        {
+          "path": "src/src/app/icon.tsx",
+          "uid": "deff4748788e217bb92fb7a4642f098f1cd8df2b"
+        },
+        {
+          "path": "src/src/app/join/layout.tsx",
+          "uid": "9b82bfca432bdeafd7f952fb14832d3e88de5b37"
+        },
+        {
+          "path": "src/src/app/layout.tsx",
+          "uid": "a32b67897afa9b5164d43f3e8a860451d2327ee9"
+        },
+        {
+          "path": "src/src/app/page.tsx",
+          "uid": "fa4ba13a9ff7c33b636963884a4549f1ec8018d4"
+        },
+        {
+          "path": "src/src/app/provider/care-episode-demo.tsx",
+          "uid": "a077606ef96373e20cc7adc61491c86bfd280d05"
+        },
+        {
+          "path": "src/src/app/provider/carecircle-manager.tsx",
+          "uid": "fa50220a7477f2aae8509a0ce43557175923c005"
+        },
+        {
+          "path": "src/src/components/agents/ai-playground.tsx",
+          "uid": "5f0549a15483be8e65680004e716360ad390edc2"
+        },
+        {
+          "path": "src/src/components/agents/ai-usage.tsx",
+          "uid": "fc551b86d83dddfe927b0d0250d516108b626f6d"
+        },
+        {
+          "path": "src/src/components/auth/require-role.tsx",
+          "uid": "8f232b3c581d25ee2e76fbbe39918cba338641df"
+        },
+        {
+          "path": "src/src/components/automations/automation-builder.tsx",
+          "uid": "4218561c65bcea0d695d6b0338839c90759f3f61"
+        },
+        {
+          "path": "src/src/components/broadcasts/step1-choose-template.tsx",
+          "uid": "dff7bd91945ec27d76a09dd5ef6731dd6d67c9e1"
+        },
+        {
+          "path": "src/src/components/broadcasts/step2-select-audience.tsx",
+          "uid": "9849a9a2d1e4b3ce4f791b32e695a49182a555cb"
+        },
+        {
+          "path": "src/src/components/broadcasts/step3-personalize.tsx",
+          "uid": "44deb0adde1cc46bf3e31660ab1bf2802a00052b"
+        },
+        {
+          "path": "src/src/components/broadcasts/step4-schedule-send.tsx",
+          "uid": "272e7e9b061c00c24edd683e38cc945260f6c358"
+        },
+        {
+          "path": "src/src/components/contacts/contact-detail-view.tsx",
+          "uid": "2b1aea3336404cd68b2709e66f56f3d6b5091eff"
+        },
+        {
+          "path": "src/src/components/contacts/contact-form.tsx",
+          "uid": "003944fb00e9f56e5f49f2c8403d5596b6021fec"
+        },
+        {
+          "path": "src/src/components/contacts/custom-fields-manager.tsx",
+          "uid": "e4fee1445599d6c420f18cd299f5a31806a95fdf"
+        },
+        {
+          "path": "src/src/components/contacts/import-modal.tsx",
+          "uid": "e4035919fe1752a0c0181e862e01d123d207f793"
+        },
+        {
+          "path": "src/src/components/dashboard/activity-feed.tsx",
+          "uid": "dfbc68399bb4345b86c3bfdafd5bdbfe17e76fa9"
+        },
+        {
+          "path": "src/src/components/dashboard/conversations-chart.tsx",
+          "uid": "9d5b436b94af92e0a24e1e085ae0d29077aea5e8"
+        },
+        {
+          "path": "src/src/components/dashboard/empty-state.tsx",
+          "uid": "9e2af85e9509e98c88e2d34e5d32afcee29f5d6b"
+        },
+        {
+          "path": "src/src/components/dashboard/metric-card.tsx",
+          "uid": "7c5e5b4fb123e9a64571a4598a8fbffcf2506a94"
+        },
+        {
+          "path": "src/src/components/flows/flow-builder.tsx",
+          "uid": "cfca27893b25709c0559f21917aa36d3e074139e"
+        },
+        {
+          "path": "src/src/components/flows/flow-canvas.tsx",
+          "uid": "ea2db0413f84eee154e0bc14fa5ee835e7018325"
+        },
+        {
+          "path": "src/src/components/flows/flow-editor-shell.tsx",
+          "uid": "a5deee6ecdf6bb4d62405c14782b755ab8a46a28"
+        },
+        {
+          "path": "src/src/components/flows/flow-editor-state.test.ts",
+          "uid": "57bca4c8fba894fb28ea6cb60ce6764378cd20c6"
+        },
+        {
+          "path": "src/src/components/inbox/ai-thread-banner.tsx",
+          "uid": "096ce876648ce8e5274352cc9c9c4bb1202d602e"
+        },
+        {
+          "path": "src/src/components/inbox/contact-sidebar.tsx",
+          "uid": "8bcd0a7cda085e0cf502ecd1e0da4d62058b9cc8"
+        },
+        {
+          "path": "src/src/components/inbox/conversation-list.tsx",
+          "uid": "d70701fb0700abcd54cf16f949f04de2257681ad"
+        },
+        {
+          "path": "src/src/components/inbox/media-lightbox.tsx",
+          "uid": "be426d77ab5be75488440cc5a374d19fe91a075f"
+        },
+        {
+          "path": "src/src/components/interactive/interactive-builder.tsx",
+          "uid": "f42f52e9f592ea2722a17114eda7d68635a79cea"
+        },
+        {
+          "path": "src/src/components/interactive/interactive-preview.tsx",
+          "uid": "a470e54a1fe66bf96cd0fee6cf228a07cc2ee39a"
+        },
+        {
+          "path": "src/src/components/layout/account-access-alert.tsx",
+          "uid": "1e05f74afbab98590364bd22ab78b8fa522d01b9"
+        },
+        {
+          "path": "src/src/components/layout/header.tsx",
+          "uid": "aab2b3a9c84d02395cbcb6cc047a0b2a6b19cbe3"
+        },
+        {
+          "path": "src/src/components/layout/mode-toggle.tsx",
+          "uid": "111dc5bfc8fe7221210dab6b2895690350a2445b"
+        },
+        {
+          "path": "src/src/components/layout/sidebar.tsx",
+          "uid": "a93d6c5555bea5a82dd1b2fc0312a6b2e1fe90ef"
+        },
+        {
+          "path": "src/src/components/notifications/browser-notifications-listener.tsx",
+          "uid": "2933a3adfe3b80ed3284002bc82cd2acdc4368c4"
+        },
+        {
+          "path": "src/src/components/pharmacy/digital-growth-partner.test.tsx",
+          "uid": "a5aec59e43da7500c69fa6b05c0b17df4ae79660"
+        },
+        {
+          "path": "src/src/components/pharmacy/digital-growth-partner.tsx",
+          "uid": "cd4f885288a0ac13e2d494a6079745d866f290c9"
+        },
+        {
+          "path": "src/src/components/pharmacy/pharmacy-request-inbox.tsx",
+          "uid": "7f65d0c53859ccae871d841026b339aeb0ed5549"
+        },
+        {
+          "path": "src/src/components/pharmacy/provider-credential-review-queue.tsx",
+          "uid": "7e48b81c9fec5772d9ff743ef26c95fcfc90736e"
+        },
+        {
+          "path": "src/src/components/pipelines/deal-card.tsx",
+          "uid": "c7aa134b8e07b20078de90671aaa7ed1c494e1e5"
+        },
+        {
+          "path": "src/src/components/pipelines/deal-form.tsx",
+          "uid": "fb2d7e47f0c0e0be5493b3999fc6382c5143df9b"
+        },
+        {
+          "path": "src/src/components/pipelines/pipeline-analytics.tsx",
+          "uid": "13887d7f3b419dcebb610d90d9b9a4df1c925ed8"
+        },
+        {
+          "path": "src/src/components/pipelines/pipeline-board.tsx",
+          "uid": "5c21c78a73cd05bf8f9b94585ca814796651a293"
+        },
+        {
+          "path": "src/src/components/presence/presence-dot.tsx",
+          "uid": "e43a9e47024e33c0dcadf6bc205ead22dfc9996b"
+        },
+        {
+          "path": "src/src/components/presence/presence-heartbeat.tsx",
+          "uid": "6b16343b9507e185d8e4180941d8ab185e264594"
+        },
+        {
+          "path": "src/src/components/settings/ai-config.tsx",
+          "uid": "e30c870e11bf4623969419239102289ab433850a"
+        },
+        {
+          "path": "src/src/components/settings/ai-knowledge.tsx",
+          "uid": "e155b2914070b2136a49e2973d55ff34b25f9bbf"
+        },
+        {
+          "path": "src/src/components/settings/api-keys-settings.tsx",
+          "uid": "8fca4cd711842b8ba028c874146f68a0a3e6f5e7"
+        },
+        {
+          "path": "src/src/components/settings/appearance-panel.tsx",
+          "uid": "d790ac4561175359bc7df3aff629ffed37e37e0c"
+        },
+        {
+          "path": "src/src/components/themed-toaster.tsx",
+          "uid": "f43ad5812161fa2d6581d997f432cab781bb669f"
+        },
+        {
+          "path": "src/src/components/tremor/bar-chart.tsx",
+          "uid": "8768f858b4ebea080fd105556e2151b7cc8a0777"
+        },
+        {
+          "path": "src/src/components/tremor/chart-colors.ts",
+          "uid": "d98151f21e8be104fb4619b904f2db91d0532523"
+        },
+        {
+          "path": "src/src/components/tremor/get-y-axis-domain.ts",
+          "uid": "3083c6bb5dd78b6bff742e19ba59e2f574eee518"
+        },
+        {
+          "path": "src/src/components/tremor/use-on-window-resize.ts",
+          "uid": "e18a3e1a7e4ce14ca013db9adfce5bed05301a4c"
+        },
+        {
+          "path": "src/src/components/ui/accordion.tsx",
+          "uid": "6a54b4bd3e6827716fae10ff5e29d278d20ae6f5"
+        },
+        {
+          "path": "src/src/components/ui/alert.tsx",
+          "uid": "5fd8fc04d68d68a5be969fed5ed2061c0797df11"
+        },
+        {
+          "path": "src/src/components/ui/avatar.tsx",
+          "uid": "8da9aa2dca6a7475e0f005d1f131f57a87c72f73"
+        },
+        {
+          "path": "src/src/components/ui/badge.tsx",
+          "uid": "86232cf2358f15e069d879adbf714eef19513437"
+        },
+        {
+          "path": "src/src/hooks/use-auth.tsx",
+          "uid": "3f388b22864458324f76393730f112be11b1999a"
+        },
+        {
+          "path": "src/src/hooks/use-broadcast-sending.ts",
+          "uid": "71c0e473e03ac471c6f22ae6a78e39485bbc2cad"
+        },
+        {
+          "path": "src/src/hooks/use-browser-notifications.ts",
+          "uid": "fc0f023b85854bcb251fe086fb1865a80bb3148d"
+        },
+        {
+          "path": "src/src/hooks/use-can.ts",
+          "uid": "f460d35c1de8aa8935a6daa85ef73b7a9a3b9429"
+        },
+        {
+          "path": "src/src/hooks/use-media-blob-url.ts",
+          "uid": "2aaf9e42dff6b76608c4fe77808615150b1151d9"
+        },
+        {
+          "path": "src/src/hooks/use-presence.ts",
+          "uid": "bd4d4ea3f39efda982f2e6d12b654b88c4a1dc18"
+        },
+        {
+          "path": "src/src/hooks/use-realtime.ts",
+          "uid": "bd648e8ca11aa654b35bb9a69857157cb57be2c4"
+        },
+        {
+          "path": "src/src/hooks/use-theme.tsx",
+          "uid": "13a8c29b50dfd879ae10d2d16cebb36d3697b136"
+        },
+        {
+          "path": "src/src/hooks/use-total-unread.ts",
+          "uid": "be275466eb1e73dbd501cb1656d2df01430e2112"
+        },
+        {
+          "path": "src/src/hooks/use-unread-notifications.ts",
+          "uid": "7afe17d5b324cd5ad6bf4b3b4a4b95e281a7643f"
+        },
+        {
+          "path": "src/src/i18n/icu-safety.test.ts",
+          "uid": "e4f83281f88d612c18cb3ea0c2f3b135babf53a4"
+        },
+        {
+          "path": "src/src/i18n/messages.test.ts",
+          "uid": "47263898b33c987f51bb1a79dd661ed962232345"
+        },
+        {
+          "path": "src/src/i18n/request.ts",
+          "uid": "8e6bad60256fdedc72581ce1ece97069a7b2dc58"
+        },
+        {
+          "path": "src/src/lib/account/members.ts",
+          "uid": "90dbf56163a9dc70693d5db2cef1373e28f5fd79"
+        },
+        {
+          "path": "src/src/lib/ai/admin-client.ts",
+          "uid": "bdd458f4bb8c0dff593fed430f23eb84ea85ee21"
+        },
+        {
+          "path": "src/src/lib/ai/auto-reply.test.ts",
+          "uid": "7b89c479abc0d9962002ac95fac615e40b065946"
+        },
+        {
+          "path": "src/src/lib/ai/auto-reply.ts",
+          "uid": "97a2d1331bebcaf36da772e9849c2148824cf8cd"
+        },
+        {
+          "path": "src/src/lib/ai/chunk.test.ts",
+          "uid": "960aba4876603f2f4429a4428abb5a33a179a3dc"
+        },
+        {
+          "path": "src/src/lib/api-keys/keys.test.ts",
+          "uid": "180e1a4df8853aff4fe044bb84c18d89c7c32fca"
+        },
+        {
+          "path": "src/src/lib/api-keys/keys.ts",
+          "uid": "a3b3d094047de889d29882496e41e2331ad5d93b"
+        },
+        {
+          "path": "src/src/lib/api-keys/scopes.test.ts",
+          "uid": "bf41dc3d9128de4c8a190201d00e189b44e2083e"
+        },
+        {
+          "path": "src/src/lib/api-keys/scopes.ts",
+          "uid": "268cff5bd82cc7e543f8f2e54b58dc476ed4214f"
+        },
+        {
+          "path": "src/src/lib/auth/account.test.ts",
+          "uid": "3c8746e40d7943e2cd56d0817cd1c6534e165d8a"
+        },
+        {
+          "path": "src/src/lib/auth/account.ts",
+          "uid": "ccadb89a0c9f1764c5b4d10dbe38e28f5e749c97"
+        },
+        {
+          "path": "src/src/lib/auth/api-context.test.ts",
+          "uid": "2fdb2144e3046553f07165bcd1319dde8f0353e5"
+        },
+        {
+          "path": "src/src/lib/auth/api-context.ts",
+          "uid": "03998ca181d0e102a184dfe4984e0ccf0e7878bf"
+        },
+        {
+          "path": "src/src/lib/automations/admin-client.ts",
+          "uid": "61efcdfe10729dfeaca53f4e4c48bdc9014fa9ca"
+        },
+        {
+          "path": "src/src/lib/automations/builder-tree.test.ts",
+          "uid": "9711bd6c53a640809c2f1437f74cb44a0a19092e"
+        },
+        {
+          "path": "src/src/lib/automations/builder-tree.ts",
+          "uid": "b9646935723edb811f35ed5aca123a76089167ad"
+        },
+        {
+          "path": "src/src/lib/automations/engine.test.ts",
+          "uid": "c94b5d4e2a3f9c010c7453895c85c73f3df63853"
+        },
+        {
+          "path": "src/src/lib/broadcast-csv.test.ts",
+          "uid": "44f1fcb44da07cf3a586759fe7950982f7922b8a"
+        },
+        {
+          "path": "src/src/lib/broadcast-csv.ts",
+          "uid": "aef9ce7b2be61f6f13b5b55de0593b4fccb034ce"
+        },
+        {
+          "path": "src/src/lib/broadcast-retry.test.ts",
+          "uid": "cf52807188f569ff9c2b2bfb21beef403e54e401"
+        },
+        {
+          "path": "src/src/lib/broadcast-retry.ts",
+          "uid": "ba56bf15e91ae73590481d2064bb2a322bd6b7ab"
+        },
+        {
+          "path": "src/src/lib/broadcast-status.test.ts",
+          "uid": "8591e67cc9188897ec2781a09772240b0684eccb"
+        },
+        {
+          "path": "src/src/lib/broadcast-status.ts",
+          "uid": "94382a3886e32c944d8eb9dcbf600599a73a54d7"
+        },
+        {
+          "path": "src/src/lib/contacts/dedupe.test.ts",
+          "uid": "ca40158be42a0999c0057f45b8e03b761ec4beb3"
+        },
+        {
+          "path": "src/src/lib/contacts/dedupe.ts",
+          "uid": "2248a5a1b47a88a02de5382d9a5885d302c02838"
+        },
+        {
+          "path": "src/src/lib/contacts/parse-contact-csv.test.ts",
+          "uid": "b994d32cb2f3e79d7a6189d34efeff4af1e045c3"
+        },
+        {
+          "path": "src/src/lib/contacts/parse-contact-csv.ts",
+          "uid": "34fdd37e4dc0179a73ec7bbadabd84e5bd22940d"
+        },
+        {
+          "path": "src/src/lib/conversations/reopen.test.ts",
+          "uid": "98f06cb1a7ea1692f5aabc30455fb304336c2591"
+        },
+        {
+          "path": "src/src/lib/conversations/reopen.ts",
+          "uid": "96d05409b0b8bd35604a3d62af8588467aaae5fa"
+        },
+        {
+          "path": "src/src/lib/currency.test.ts",
+          "uid": "ae24db8d26c993985c3b3893b1e087ee7495426d"
+        },
+        {
+          "path": "src/src/lib/currency.ts",
+          "uid": "7d90e3f4846d1e5aa8f36f62b078442670c4f0e7"
+        },
+        {
+          "path": "src/src/lib/dashboard/date-utils.test.ts",
+          "uid": "de724b448d788168196c5908eb747f5abfacd06a"
+        },
+        {
+          "path": "src/src/lib/dashboard/date-utils.ts",
+          "uid": "aab53d3acae0dc18651a54fb9576022b5dd9f2e6"
+        },
+        {
+          "path": "src/src/lib/dashboard/queries.ts",
+          "uid": "59b22b007d7c5a9a4413644e98978d5ca6f0b5b8"
+        },
+        {
+          "path": "src/src/lib/dashboard/types.ts",
+          "uid": "ac0b5a9ca48ba42de1875e9b7974d3d57072d284"
+        },
+        {
+          "path": "src/src/lib/deployment-config.test.ts",
+          "uid": "f4c72de99b9b88a9ecd3fd24875bd1c49d063ba9"
+        },
+        {
+          "path": "src/src/lib/flows/admin-client.ts",
+          "uid": "eda15e9eeb0a3d2b3dd8ab79b1473bf1fb0fe421"
+        },
+        {
+          "path": "src/src/lib/flows/dispatch.test.ts",
+          "uid": "4afa83c362e94f3d98b63d366f1e1ad085947e7a"
+        },
+        {
+          "path": "src/src/lib/flows/edges.test.ts",
+          "uid": "e505d19fa7595065e5d0bc3a41a9eeb86781d556"
+        },
+        {
+          "path": "src/src/lib/flows/edges.ts",
+          "uid": "74408aae64cc4ec807c3d51e2f0f61249ce5c22b"
+        },
+        {
+          "path": "src/src/lib/inbox/conversations.test.ts",
+          "uid": "78402d2d6ee2be10bb27b3905c36cc8aeead67fe"
+        },
+        {
+          "path": "src/src/lib/inbox/conversations.ts",
+          "uid": "ca6bfc68606a8a84ce1574038d7dc27646507cba"
+        },
+        {
+          "path": "src/src/lib/integrations/pharmacy-intake-status.test.ts",
+          "uid": "790d6683501195557e5b6e1453a49cccddcd1e97"
+        },
+        {
+          "path": "src/src/lib/integrations/pharmacy-intake-status.ts",
+          "uid": "2fc8858a12cf0cfdcd1f284e3fb4c3dccb16a91e"
+        },
+        {
+          "path": "src/src/lib/integrations/prescription-file-signature.test.ts",
+          "uid": "1280ecd2c8bcd4245224e246ac9dabff53acb977"
+        },
+        {
+          "path": "src/src/lib/integrations/prescription-file-signature.ts",
+          "uid": "458d72076784c9110f4e68114015f7618edd7297"
+        },
+        {
+          "path": "src/src/lib/media/blob-cache.test.ts",
+          "uid": "d1b74b79cbef55d1ff66b839d688ce910e6d1cb0"
+        },
+        {
+          "path": "src/src/lib/media/blob-cache.ts",
+          "uid": "bafc2e66ab8a59a37fa29a1e9828369314cf975f"
+        },
+        {
+          "path": "src/src/lib/media/download.ts",
+          "uid": "cea97694aab6e97dbc1a222e918b7c2f69d92e3f"
+        },
+        {
+          "path": "src/src/lib/media/filename.test.ts",
+          "uid": "9ca52383ec525b7dd08ca7ad9d6888ae82b5114c"
+        },
+        {
+          "path": "src/src/lib/notifications/browser-notify.test.ts",
+          "uid": "b65d02054dfddca1b84fa63c5039047f415a0493"
+        },
+        {
+          "path": "src/src/lib/notifications/browser-notify.ts",
+          "uid": "008238f520ef2cd31f237f04722ee6c6dd375f3c"
+        },
+        {
+          "path": "src/src/lib/presence.test.ts",
+          "uid": "1c244c770186cd44cf72d3c15cbe947bc13714e3"
+        },
+        {
+          "path": "src/src/lib/presence.ts",
+          "uid": "4cc31ecd48d42b8e365707610953a6b5e15a23eb"
+        },
+        {
+          "path": "src/src/lib/rate-limit.test.ts",
+          "uid": "21ca352dd612264ab247fb0508dcb836dab33a87"
+        },
+        {
+          "path": "src/src/lib/rate-limit.ts",
+          "uid": "a12d1cbb66d0f525e2373a2c25bd2abe16a10417"
+        },
+        {
+          "path": "src/src/lib/runtime-config.test.ts",
+          "uid": "4d9a03595f459d99224b760fe212b26b64570310"
+        },
+        {
+          "path": "src/src/lib/runtime-config.ts",
+          "uid": "4ed5c51cbb5db1d15f5b91a42e9bf3881e7ac3b4"
+        },
+        {
+          "path": "src/src/lib/storage/upload-media.test.ts",
+          "uid": "b03ca39c382fceb137dd4a78802bb8bacda60832"
+        },
+        {
+          "path": "src/src/lib/storage/upload-media.ts",
+          "uid": "d8b67e887e79a471b6468361464001fe196efe67"
+        },
+        {
+          "path": "src/src/lib/supabase/client.ts",
+          "uid": "e2d4c9efd1c02e5388fe8c5b1a175f21b0d7bc24"
+        },
+        {
+          "path": "src/src/lib/supabase/server.ts",
+          "uid": "e14f178096166c9233df7abb8124e08276594756"
+        },
+        {
+          "path": "src/src/lib/template-status.ts",
+          "uid": "d9452c8f3c7be5bd8df244fae9ddee3a51f2c4af"
+        },
+        {
+          "path": "src/src/lib/themes.ts",
+          "uid": "276c16b5ff61be7edd0a270d241d434cdd772656"
+        },
+        {
+          "path": "src/src/lib/utils.ts",
+          "uid": "9fa901a0e17d477494bafed3c8c97c4224e40c9b"
+        },
+        {
+          "path": "src/src/lib/webhooks/deliver.test.ts",
+          "uid": "2f4ce64a35726028b2e5ed28dd655d83f99d5ef9"
+        },
+        {
+          "path": "src/src/lib/webhooks/deliver.ts",
+          "uid": "d3732a907dd609cd6a8084bf0bb1571d27463e28"
+        },
+        {
+          "path": "src/src/lib/webhooks/endpoints.test.ts",
+          "uid": "daf92274ad587be6653e8f341c27623f015a39ce"
+        },
+        {
+          "path": "src/src/lib/webhooks/endpoints.ts",
+          "uid": "7e3fa592e401babd7a95639a8c0d802e39cbafa4"
+        },
+        {
+          "path": "src/src/lib/whatsapp/broadcast-core.test.ts",
+          "uid": "e12275f299cec00cf21ddc5b255a05a77f695263"
+        },
+        {
+          "path": "src/src/lib/whatsapp/broadcast-core.ts",
+          "uid": "2cdeea97ac5b4fb5e52d2eed71a869db22116afd"
+        },
+        {
+          "path": "src/src/lib/whatsapp/broadcast-resume.test.ts",
+          "uid": "fd54ca283ffb28d93ee72262404ab00425651545"
+        },
+        {
+          "path": "src/src/lib/whatsapp/broadcast-resume.ts",
+          "uid": "875c57dd4573694ad45f897cece82bb62c18c302"
+        },
+        {
+          "path": "src/src/middleware.test.ts",
+          "uid": "bfe8c53275173fc7d2190a014e577521a4db0a7b"
+        },
+        {
+          "path": "src/src/middleware.ts",
+          "uid": "6d9579bc5b15b7156f303930e8ee1120d6680cf7"
+        },
+        {
+          "path": "src/src/styles/shadcn-tailwind.css",
+          "uid": "7f3c6096d8f953c7cc26d2a3cecf1e9172aae04a"
+        },
+        {
+          "path": "src/src/types/index.ts",
+          "uid": "28a8192f1110e241fe903957e0a3726e1cc2dcb8"
+        },
+        {
+          "path": "src/src/types/opus-recorder.d.ts",
+          "uid": "73e3d5a63b86c48af853ecbc253d89b4c31a6a39"
+        },
+        {
+          "path": "src/src/whatsmedi/action-engine/audit.test.ts",
+          "uid": "7a7f818a594b256c971cd49455e6b9cd078390dd"
+        },
+        {
+          "path": "src/src/whatsmedi/action-engine/audit.ts",
+          "uid": "de0589968146eb6e60a033137ab2b24572d1a92f"
+        },
+        {
+          "path": "src/src/whatsmedi/action-engine/engine.test.ts",
+          "uid": "17c584cca965eac3466af8170cd16def9df98743"
+        },
+        {
+          "path": "src/src/whatsmedi/action-engine/engine.ts",
+          "uid": "fa13e878b640e145d80ea3c7be86d6519e66cf14"
+        },
+        {
+          "path": "src/src/whatsmedi/agent-runtime/audit.test.ts",
+          "uid": "6dead0ba99b7b733075f79ce9c4de730d10f1a4c"
+        },
+        {
+          "path": "src/src/whatsmedi/agent-runtime/audit.ts",
+          "uid": "c96fa69b004f0e19c939cbdd3a6886e0e2d15e42"
+        },
+        {
+          "path": "src/src/whatsmedi/agent-runtime/capability-gate.test.ts",
+          "uid": "67f5dde9e7c00e25b0cebe3437d331cad0681987"
+        },
+        {
+          "path": "src/src/whatsmedi/ai-gateway/gateway.ts",
+          "uid": "a546e7dfce17c780ae6ad63e633b25c4e8375580"
+        },
+        {
+          "path": "src/src/whatsmedi/ai-gateway/index.ts",
+          "uid": "10cc576c15e6baa22d03b51ce1579fbd34d42daa"
+        },
+        {
+          "path": "src/src/whatsmedi/build-control/evidence.ts",
+          "uid": "b422a2f7949863e0a734a51f94af8f3fcc76182f"
+        },
+        {
+          "path": "src/src/whatsmedi/build-control/gate1-evidence-hashes.json",
+          "uid": "a59afbc72c3c4b2a544036fcb8fd3f7733c9b620"
+        },
+        {
+          "path": "src/src/whatsmedi/build-control/gate3-closure.test.ts",
+          "uid": "6aa4250543fc019ebe91d2f5043e101325cf91bc"
+        },
+        {
+          "path": "src/src/whatsmedi/build-control/gate3-closure.ts",
+          "uid": "cc82c64c9844d953300c50c40b5b023203b1970e"
+        },
+        {
+          "path": "src/src/whatsmedi/carenetwork/care-episode-journey.test.ts",
+          "uid": "cea05d43af21cbac276ac5d1fc47694a85d6b26d"
+        },
+        {
+          "path": "src/src/whatsmedi/carenetwork/care-episode-journey.ts",
+          "uid": "888f3da14d3767b1697f3e9bde9439d571709372"
+        },
+        {
+          "path": "src/src/whatsmedi/carenetwork/closed-loop-recovery.test.ts",
+          "uid": "6c308fa9f1857242588b769ce594926a7423230c"
+        },
+        {
+          "path": "src/src/whatsmedi/carenetwork/closed-loop-recovery.ts",
+          "uid": "408f55d1fdf39980247ac4051a40e2121ea97df5"
+        },
+        {
+          "path": "src/src/whatsmedi/crm/appointment-transaction.ts",
+          "uid": "6b439ac3710fb1a7abe91d7d0e7f436b25fa7a6c"
+        },
+        {
+          "path": "src/src/whatsmedi/crm/crm-e2e.test.ts",
+          "uid": "e372f34e9f77e3d112e3aec60dc0c18aa82e5986"
+        },
+        {
+          "path": "src/src/whatsmedi/health-ai/clinical-agent-model.local-e2e.test.ts",
+          "uid": "a7256342030fd851841e4e86bad7ae97ae0da1cd"
+        },
+        {
+          "path": "src/src/whatsmedi/health-ai/clinical-agent-model.ts",
+          "uid": "7c244af57165b411ac7c5c39e8778b7244d0de0f"
+        },
+        {
+          "path": "src/src/whatsmedi/health-ai/health-information-ai-executor.ts",
+          "uid": "032f36668a53de13765e5eb246eee9b6331f3921"
+        },
+        {
+          "path": "src/src/whatsmedi/health-ai/orchestrator.local-e2e.test.ts",
+          "uid": "0eba2d11f271a05168f913705e5d6bb675c71560"
+        },
+        {
+          "path": "src/src/whatsmedi/health-context/access-policy.test.ts",
+          "uid": "fd2faacf3bee270ca2b4bcaf5135e3e4e28e5f27"
+        },
+        {
+          "path": "src/src/whatsmedi/health-context/access-policy.ts",
+          "uid": "880d9ea175ffef9f9e424b861e06a9e5c6d20912"
+        },
+        {
+          "path": "src/src/whatsmedi/health-context/authorization-policy.test.ts",
+          "uid": "d4f23eff3fa009374818590bea5e39e80558a94b"
+        },
+        {
+          "path": "src/src/whatsmedi/health-context/authorization-policy.ts",
+          "uid": "559c2f26afdea4a0d1a9deea09fb2b5fabc1dd5f"
+        },
+        {
+          "path": "src/src/whatsmedi/health-os/health-os.test.ts",
+          "uid": "77eb132f27bf57afb9e9f10a370848d0196f85af"
+        },
+        {
+          "path": "src/src/whatsmedi/health-os/next-action.ts",
+          "uid": "a4a5587e0a7e330f335c1b6815cd874cb78e0b50"
+        },
+        {
+          "path": "src/src/whatsmedi/health-os/order.ts",
+          "uid": "a24b9d96a572c6cc84265965bb9d36745452d795"
+        },
+        {
+          "path": "src/src/whatsmedi/health-os/patient360.ts",
+          "uid": "3cfe9beb0093ebacc2990ff45c866e36397c0075"
+        },
+        {
+          "path": "src/src/whatsmedi/identity/repository.ts",
+          "uid": "b6f7f9640842b81ee0506d21fc94b72e72c62c7c"
+        },
+        {
+          "path": "src/src/whatsmedi/identity/service.test.ts",
+          "uid": "08439180bbde8238e6d02fb122e499667b183fe7"
+        },
+        {
+          "path": "src/src/whatsmedi/identity/service.ts",
+          "uid": "f47bfb0e8f308c71c455c5fc5455985bb857832d"
+        },
+        {
+          "path": "src/src/whatsmedi/identity/supabase-repository.test.ts",
+          "uid": "9ea3f6ad17a93dc1cfdcb74ff9831ecac07da340"
+        },
+        {
+          "path": "src/src/whatsmedi/marketplace/service.ts",
+          "uid": "ed9fd6249e5630e99a1e655386728b1658c945d0"
+        },
+        {
+          "path": "src/src/whatsmedi/medcaregpt/action-catalog.test.ts",
+          "uid": "3d867779cff466b3a352cab3b162e19ad787a0f6"
+        },
+        {
+          "path": "src/src/whatsmedi/medcaregpt/action-catalog.ts",
+          "uid": "68193296cb4935e1935f6ac3ff842da1c7c2c595"
+        },
+        {
+          "path": "src/src/whatsmedi/medcaregpt/action-execution.test.ts",
+          "uid": "b9e58524d238dab74bc71b8ab6bde53d8ea99a44"
+        },
+        {
+          "path": "src/src/whatsmedi/medcaregpt/action-execution.ts",
+          "uid": "df0a750b3ea140408f234549c1bc86f72efde837"
+        },
+        {
+          "path": "src/src/whatsmedi/operations/account-authorization.test.ts",
+          "uid": "923285ce4715245df1b17c9c652846276a692ba4"
+        },
+        {
+          "path": "src/src/whatsmedi/operations/account-authorization.ts",
+          "uid": "151b0b7d765c74730dcbcd0b02533a4ea08ccf91"
+        },
+        {
+          "path": "src/src/whatsmedi/operations/all-provider-activation.test.ts",
+          "uid": "f492d9f471d96bac4fce322bf353181f8cb9233b"
+        },
+        {
+          "path": "src/src/whatsmedi/pharmacy-bridge/authority.test.ts",
+          "uid": "9984707c215bac95938a2238d961f69630190279"
+        },
+        {
+          "path": "src/src/whatsmedi/pharmacy-bridge/authority.ts",
+          "uid": "d88582ac110d9a936acce495d3d8ae4ca5efe2b0"
+        },
+        {
+          "path": "src/src/whatsmedi/pharmacy-bridge/database.test.ts",
+          "uid": "2872f976cc3b225c4f207e385ba78bcdfb517f48"
+        },
+        {
+          "path": "src/src/whatsmedi/pharmacy/digital-growth-service.test.ts",
+          "uid": "b894297169f31fbfe45852182c6cd9dff5223e94"
+        },
+        {
+          "path": "src/src/whatsmedi/pharmacy/digital-growth-service.ts",
+          "uid": "3e2841503d90f2cacecae6209bf16449e4a06eed"
+        },
+        {
+          "path": "src/src/whatsmedi/pharmacy/directory.ts",
+          "uid": "eb7f41da5efc62acd8a822d0966dcabb29697d13"
+        },
+        {
+          "path": "src/src/whatsmedi/provider-experience/b2b-synthetic-e2e.test.ts",
+          "uid": "ffcf2e654669918d66d7c9955a9c8b0530f23062"
+        },
+        {
+          "path": "src/src/whatsmedi/provider-experience/composer.ts",
+          "uid": "56e9309ffec6635c3fd7deb812a5016e08d9db70"
+        },
+        {
+          "path": "src/src/whatsmedi/provider-experience/experience.test.ts",
+          "uid": "c0dccf2a3bd0c82e437578f3b50d297a784156c5"
+        },
+        {
+          "path": "src/src/whatsmedi/types.ts",
+          "uid": "31bbc414c3211913a5ef2b5c137f86d59c9fec2a"
+        },
+        {
+          "path": "src/supabase/ci/verify-bridge.sql",
+          "uid": "403ba690904f64331741839297f6b0571491891e"
+        },
+        {
+          "path": "src/supabase/ci/verify-schema.sql",
+          "uid": "db11b48bdefc24ce6ba892d693757e89c12a276e"
+        },
+        {
+          "path": "src/supabase/config.toml",
+          "uid": "dbbde037fd00c3ac8d1a20270e328d24fc17e2ea"
+        },
+        {
+          "path": "src/supabase/migrations/001_initial_schema.sql",
+          "uid": "5c1cccb77d70e774a03ff7023c09f63d7c1407ae"
+        },
+        {
+          "path": "src/supabase/migrations/002_pipelines_enhancements.sql",
+          "uid": "6983bcc4cda74190b7b20189068abcf53879344f"
+        },
+        {
+          "path": "src/supabase/migrations/003_broadcast_recipient_wamid.sql",
+          "uid": "a6e3fc77f0208c53a22fa9370e28c038cb173428"
+        },
+        {
+          "path": "src/supabase/migrations/004_contact_delete_set_null.sql",
+          "uid": "2aa82e9c230fbe1cd432548485adde35cecfb793"
+        },
+        {
+          "path": "src/supabase/migrations/005_broadcast_counts_incremental.sql",
+          "uid": "b5c320af929d1ae6546aae0e98afa1c33682c7e8"
+        },
+        {
+          "path": "src/supabase/migrations/006_automations.sql",
+          "uid": "bcf3920e2ce765bfdd187f6fce45f99aeec3f189"
+        },
+        {
+          "path": "src/supabase/migrations/007_automations_increment_counter.sql",
+          "uid": "b5e1db3c2961925baf293529f088951c3f14b77e"
+        },
+        {
+          "path": "src/supabase/migrations/008_profile_avatars_storage.sql",
+          "uid": "e7e8e51a0dcad23b927a74fb698776df61e8fe6a"
+        },
+        {
+          "path": "src/supabase/migrations/009_message_actions.sql",
+          "uid": "bbacfb23eed5e6596c1effe343df623d7e40d3b6"
+        },
+        {
+          "path": "src/supabase/migrations/010_flows.sql",
+          "uid": "55a73022f9765163b9f76f5dec35edf11dbefe55"
+        },
+        {
+          "path": "src/supabase/migrations/011_profile_beta_features.sql",
+          "uid": "0bef2ae3f2d7b4cb51173aaad6a1255263991e76"
+        },
+        {
+          "path": "src/supabase/migrations/012_flows_increment_counter.sql",
+          "uid": "596b353af4df8589d3d7c9f4b515d357c9f63a2f"
+        },
+        {
+          "path": "src/supabase/migrations/013_whatsapp_config_phone_number_id_unique.sql",
+          "uid": "89d8f4f738b74d5f29dcf648b74f40db9c9c3171"
+        },
+        {
+          "path": "src/supabase/migrations/014_message_templates_meta_integration.sql",
+          "uid": "df0404519b5c2d49595832094200253c456c0992"
+        },
+        {
+          "path": "src/supabase/migrations/015_whatsapp_config_registration.sql",
+          "uid": "dd83135f688b7a5b7aa6604c1b79cf954eb70c4c"
+        },
+        {
+          "path": "src/supabase/migrations/016_flow_media.sql",
+          "uid": "ba55583b39d2dd49066a1486b9b452d7f6d3e854"
+        },
+        {
+          "path": "src/supabase/migrations/017_account_sharing.sql",
+          "uid": "294fb59ae6c163d84eaed2096d229c34141ac1d5"
+        },
+        {
+          "path": "src/supabase/migrations/018_account_member_rpcs.sql",
+          "uid": "a6ec3e08daa84a3d7c480edf53a1c966223a7f7a"
+        },
+        {
+          "path": "src/supabase/migrations/019_invitation_rpcs.sql",
+          "uid": "9969df134025b614581a27c70b39b96c14eb149f"
+        },
+        {
+          "path": "src/supabase/migrations/020_account_sharing_followups.sql",
+          "uid": "8a7d9b98e527a7fed59326a59f50c0e3386febb2"
+        },
+        {
+          "path": "src/supabase/migrations/021_account_default_currency.sql",
+          "uid": "1f72fe50c7e21cf01c4458c465f9b7371fb24771"
+        },
+        {
+          "path": "src/supabase/migrations/022_contact_phone_dedup.sql",
+          "uid": "68678dc74f350c14dfe6b568f42772cc8eeacde0"
+        },
+        {
+          "path": "src/supabase/migrations/023_chat_media.sql",
+          "uid": "7a8d8a61b44040407eb7858b3dfa790371b5c85e"
+        },
+        {
+          "path": "src/supabase/migrations/024_member_presence.sql",
+          "uid": "eba39f03c05cd138148472ba26255e7ec64c0504"
+        },
+        {
+          "path": "src/supabase/migrations/025_filter_contacts_by_tags.sql",
+          "uid": "73a97d64c337c074d66e4df58eb027fa542f343b"
+        },
+        {
+          "path": "src/supabase/migrations/026_api_keys.sql",
+          "uid": "1c7fe013c4ea9643b50a27a181a523f8240b1067"
+        },
+        {
+          "path": "src/supabase/migrations/027_notifications.sql",
+          "uid": "44bd1cfcf8c0d5f3e8298932b4d964bc57fbb5f8"
+        },
+        {
+          "path": "src/supabase/migrations/028_webhook_endpoints.sql",
+          "uid": "de28b19532ca3d4c167c4518a5c2b6bfbc3600e0"
+        },
+        {
+          "path": "src/supabase/migrations/029_ai_reply.sql",
+          "uid": "352d0336bb378abce7810edc84d9a0a9cbe53e71"
+        },
+        {
+          "path": "src/supabase/migrations/030_ai_knowledge.sql",
+          "uid": "945a44621627c647c2403a1ec1d0caebeae7b2d7"
+        },
+        {
+          "path": "src/supabase/migrations/031_ai_reply_slot_grant.sql",
+          "uid": "baa17b6a90c9ea00e21b00806dc6fbf824ab36e5"
+        },
+        {
+          "path": "src/supabase/migrations/032_fix_ai_knowledge_membership.sql",
+          "uid": "af455678b3639aa8403d1a643f083d07487e2e2c"
+        },
+        {
+          "path": "src/supabase/migrations/033_ai_reply_polish.sql",
+          "uid": "c869a9070358471508c24369775a0f81e81c8a67"
+        },
+        {
+          "path": "src/supabase/migrations/034_fix_profiles_update_rls.sql",
+          "uid": "590aa16d8f41c11df0561a2585d01aedfc623445"
+        },
+        {
+          "path": "src/supabase/migrations/035_interactive_messages.sql",
+          "uid": "c60d7024f4b55f002f4cc35b9a008bef86f96fdd"
+        },
+        {
+          "path": "src/supabase/migrations/036_conversation_contact_dedup.sql",
+          "uid": "5ea80f2a9e8d94301a3ebd008cf0f891687832a4"
+        },
+        {
+          "path": "src/supabase/migrations/037_webhook_broadcast_reliability.sql",
+          "uid": "812f3e21b07e23a440f95cfe426b9a2800443967"
+        },
+        {
+          "path": "src/supabase/migrations/038_broadcast_resume.sql",
+          "uid": "3ad83c800021b627927bbacd3a560e3b84666fc4"
+        },
+        {
+          "path": "src/supabase/migrations/039_inbound_media_mirror.sql",
+          "uid": "4024907218689732dac83ba4c6dc75f9e1a75ad3"
+        },
+        {
+          "path": "src/supabase/migrations/040_contact_business_scoped_user_id.sql",
+          "uid": "ab47d992aa55574f0a541b99522c14b89d48fa17"
+        },
+        {
+          "path": "src/supabase/migrations/041_fix_broadcast_contact_id_ambiguity.sql",
+          "uid": "16a633357a99e282e1e98cde47f990a10062b6d6"
+        },
+        {
+          "path": "src/supabase/migrations/042_message_failure_reason.sql",
+          "uid": "ad01ef7d87607a72b3a28db3af03308a11a06542"
+        },
+        {
+          "path": "src/supabase/migrations/043_whatsmedi_identity.sql",
+          "uid": "41b2c647441f60aaac636fd7f39d950677cabb5b"
+        },
+        {
+          "path": "src/supabase/migrations/044_whatsmedi_identity_resolution.sql",
+          "uid": "397a43104f005b909418882d425f280a9fba1db5"
+        },
+        {
+          "path": "src/supabase/migrations/045_whatsmedi_healthos_core.sql",
+          "uid": "80de48687f912de3457da7a7880638b075161602"
+        },
+        {
+          "path": "src/supabase/migrations/046_whatsmedi_person_account_membership.sql",
+          "uid": "78dad865a2355d05edfd2cfe004cb1b14f061f58"
+        },
+        {
+          "path": "src/supabase/migrations/047_whatsmedi_person_authorization.sql",
+          "uid": "2d8a061ebe959eb234fb0b33ac3af8dd74b70089"
+        },
+        {
+          "path": "src/supabase/migrations/048_whatsmedi_crm_actions.sql",
+          "uid": "eb693b4140c7ed303acdc92c02dada0711fe293e"
+        },
+        {
+          "path": "src/supabase/migrations/20260921170237_whatsmedi_ai_tenant_data.sql",
+          "uid": "861c1c2e3645b1b1d75c08a374ed54e2106acdca"
+        },
+        {
+          "path": "src/supabase/migrations/20260924231049_whatsmedi_gate2_transactions.sql",
+          "uid": "5c54f20c26063f175476ee4df2cd11fd30a3b103"
+        },
+        {
+          "path": "src/supabase/migrations/20260926090000_whatsmedi_action_execution.sql",
+          "uid": "856ad99cc7d288fa4b61cd965cfe494e7cadd5d6"
+        },
+        {
+          "path": "src/supabase/migrations/20260926120000_whatsmedi_operational_spines.sql",
+          "uid": "99a34377b3f50df402deb8ba88f08e6e0388298d"
+        },
+        {
+          "path": "src/supabase/migrations/20260926121000_whatsmedi_one_value_foundation.sql",
+          "uid": "0e0d019ad1179c6a62732a954621b77224202196"
+        },
+        {
+          "path": "src/supabase/migrations/20260926122000_whatsmedi_crm_authorized_transactions.sql",
+          "uid": "05c38030cb983b6df2f6dc018e5dfd56170c089c"
+        },
+        {
+          "path": "src/supabase/migrations/20260926123000_whatsmedi_signed_provider_handoff.sql",
+          "uid": "088a612ac7f74abf848591366b2c3e371800443d"
+        },
+        {
+          "path": "src/supabase/migrations/20260926140000_whatsmedi_journey_attribution.sql",
+          "uid": "07a090a5d636729307539feb1796a6385b311d15"
+        },
+        {
+          "path": "src/supabase/migrations/20260927090000_whatsmedi_health_os_transactions.sql",
+          "uid": "13041fc6b074baa3a34bbf685fe6a59197dc0b11"
+        },
+        {
+          "path": "src/supabase/migrations/20260927110000_whatsmedi_gate4_operational_execution.sql",
+          "uid": "825bea4ae2ce3486fd434aae038780b328fe5dd0"
+        },
+        {
+          "path": "src/supabase/migrations/20261003120000_whatsmedi_gate5_supply.sql",
+          "uid": "cacd54d1129387b60dc016044cda8c058572f81f"
+        },
+        {
+          "path": "src/supabase/migrations/20261006120000_whatsmedi_b2b_table_privileges.sql",
+          "uid": "3f933991d37a23ef81b172c08f148466c0b0c38f"
+        },
+        {
+          "path": "src/supabase/migrations/20261011044515_whatsmedi_bridge_authority_outbox.sql",
+          "uid": "0102051913ac85e376b361887b897c29ab62807d"
+        },
+        {
+          "path": "src/supabase/migrations/20261015130000_whatsmedi_universal_provider_activation.sql",
+          "uid": "63c5ed877ed2577179bbaa910ce92fd08178d74a"
+        },
+        {
+          "path": "src/supabase/migrations/20261015133000_whatsmedi_provider_credential_review.sql",
+          "uid": "0d096e24700647ee206a1ee66b214a0748b8b563"
+        },
+        {
+          "path": "src/supabase/migrations/20261015151500_whatsmedi_carecircle_m1.sql",
+          "uid": "3258b845a7b2ddb01773fa5ed97da40fe05ddb58"
+        },
+        {
+          "path": "src/supabase/migrations/20261015160000_whatsmedi_provider_security_lifecycle_corrections.sql",
+          "uid": "210c8d88165eae775aa23da2b37f5ba1742878ed"
+        },
+        {
+          "path": "src/supabase/migrations/20261016120000_whatsmedi_governed_whatsapp_command_principals.sql",
+          "uid": "0c57c4f4a2d84109d8e2da9135af0110219b4502"
+        },
+        {
+          "path": "src/supabase/migrations/20261016140219_pharmacy_transaction_actions.sql",
+          "uid": "890751ac60a24c589609c1cbf677746d09856fae"
+        },
+        {
+          "path": "src/tsconfig.json",
+          "uid": "19c9a7fa3280a226b41ddc4a310ddf2a5d0bb71b"
+        },
+        {
+          "path": "src/tsconfig.tsbuildinfo",
+          "uid": "959b859752366991295ef3fba22b812d6590b67f"
+        },
+        {
+          "path": "src/vitest.b2b-isolated.config.ts",
+          "uid": "863d9d7e7147a98ac162881a468df2227a109c8d"
+        },
+        {
+          "path": "src/vitest.config.ts",
+          "uid": "74ddd49cea24bf91bfbcc99a6ef52c77f9d79ba8"
+        },
+        {
+          "path": "src/vitest.gate7-safe.config.ts",
+          "uid": "b921fe8a9be62ab17057fd77bd2e899c47830489"
+        },
+        {
+          "path": "src/vitest.provider-acceptance.config.ts",
+          "uid": "3f5a3a7513c9d5ec81aa0afd967cc4426e1fc6f9"
+        },
+        {
+          "path": "src/vitest.universal-local.config.ts",
+          "uid": "5bf7a3594474262bd523253865f735c2781c6479"
+        },
+        {
+          "path": "src/vitest.universal-offline.config.ts",
+          "uid": "c8e5300ca8a7da4359cb3f58aa6709dabe6f78c8"
+        }
+      ]
+    },
+    {
+      "id": "dpl_G41K6Z8Uf79d8Y3wHtyRzfNW6YFo",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-dv01owc5b-drsmhealth-2137.vercel.app",
+      "created": "2026-10-30T18:02:20.856Z",
+      "state": "ERROR",
+      "target": null,
+      "status": "BLOCKED",
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='{\"error\":{\"message\":\"Vercel API request failed (404: not_found). File tree not found\",\"recovery\":\"Check the API message, "
+    },
+    {
+      "id": "dpl_2PzhCvW18FEtF49XabJLzEpkxszY",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-ocqh432sl-drsmhealth-2137.vercel.app",
+      "created": "2026-10-21T23:45:49.038Z",
+      "state": "READY",
+      "target": null,
+      "status": "BLOCKED",
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='{\"error\":{\"message\":\"Vercel API request failed (404: not_found). File tree not found\",\"recovery\":\"Check the API message, "
+    },
+    {
+      "id": "dpl_F31kHGM5k4v4obTkqBY3yAuHoKem",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-1ph2kpqvm-drsmhealth-2137.vercel.app",
+      "created": "2026-10-16T17:32:16.605Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 239,
+        "returnedFiles": 239,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/.vercelignore",
+          "uid": "0b736e1bf0b0feeaacdc5df81082ec010b8238c1"
+        },
+        {
+          "path": "src/.well-known/security.txt",
+          "uid": "ceb0c2c83cfeccee2b26eb381fe233658b045223"
+        },
+        {
+          "path": "src/404.html",
+          "uid": "02ca10cec0099b32b5ddfb0c95fa0eb00f917cd7"
+        },
+        {
+          "path": "src/about.html",
+          "uid": "22c814b1d4053bbac154574275a2bd369974f5f8"
+        },
+        {
+          "path": "src/accessibility.html",
+          "uid": "8979cca60161067e50e2f7ae3eefa7aaf6666200"
+        },
+        {
+          "path": "src/accessibility.js",
+          "uid": "a660556b04f5c0901535dd578867720fc470cdf6"
+        },
+        {
+          "path": "src/account-deletion.html",
+          "uid": "ca3a7ca95625c48239d1dbf097457a770411028a"
+        },
+        {
+          "path": "src/account.html",
+          "uid": "3e071dd13df48e84c1a42fddf58abcf5a07f9733"
+        },
+        {
+          "path": "src/account/addresses.html",
+          "uid": "22aee639ebb4efbf037466359846df7afbb71d06"
+        },
+        {
+          "path": "src/account/consent.html",
+          "uid": "a9d3d30019fe558279a8720da45eb5428acae2f1"
+        },
+        {
+          "path": "src/account/family.html",
+          "uid": "750e6e2e6cb6528328ddbeb724c24924398d4cf2"
+        },
+        {
+          "path": "src/account/health-context.html",
+          "uid": "b97754e834672a53524f1b6f8a369fe8992a6375"
+        },
+        {
+          "path": "src/account/orders.html",
+          "uid": "6fde7fce2aa5a8662fd9505ae06cc87ff48ee3da"
+        },
+        {
+          "path": "src/account/payments.html",
+          "uid": "47558c15a5cdc451d7d040915cca31e51531a92c"
+        },
+        {
+          "path": "src/account/prescriptions.html",
+          "uid": "e88bdb5888f6eae828a392a4ef58498635a6c812"
+        },
+        {
+          "path": "src/account/profile.html",
+          "uid": "a5c2304d70b3a392733309b71239ba9e62fec861"
+        },
+        {
+          "path": "src/account/refills.html",
+          "uid": "58576856df9f6c8e3bd2869c9391448c400c7e45"
+        },
+        {
+          "path": "src/account/support.html",
+          "uid": "15862bb243dcc5c820e064b76596354f43df75a2"
+        },
+        {
+          "path": "src/admin/analytics.html",
+          "uid": "3b2b9dad45e5759bbbd41922990e76e59c05ed35"
+        },
+        {
+          "path": "src/admin/audit.html",
+          "uid": "2c80c9a7bdb8eeaebef04e88bb5a01b689b9df91"
+        },
+        {
+          "path": "src/admin/campaigns.html",
+          "uid": "5f19526bb619ebff3f370f6cf85aca6611371301"
+        },
+        {
+          "path": "src/admin/compliance.html",
+          "uid": "eb90b035aed288835dee708f5c46f163dc35e686"
+        },
+        {
+          "path": "src/admin/context.html",
+          "uid": "e34143e7916edf7c61ca3b53e2a432d0f5bef829"
+        },
+        {
+          "path": "src/admin/crm.html",
+          "uid": "deb15a421ddf7d2d01a311d251bfe08461cf158d"
+        },
+        {
+          "path": "src/admin/customers.html",
+          "uid": "eeec7c7666c9bda241dcf486bbd542977f9b5b1e"
+        },
+        {
+          "path": "src/admin/delivery-exceptions.html",
+          "uid": "ee58825f40cc6d6d014d2640b3d7dea1b6d0f6e1"
+        },
+        {
+          "path": "src/admin/human-escalation.html",
+          "uid": "e0c526522b94246bd071396157dabb4a05341be4"
+        },
+        {
+          "path": "src/admin/index.html",
+          "uid": "2a0db2523798331e44423ec89ea892d110b81917"
+        },
+        {
+          "path": "src/admin/login.html",
+          "uid": "5527526a75a80bd314c0b2b8bae5e37dfc081e09"
+        },
+        {
+          "path": "src/admin/model-evaluation.html",
+          "uid": "9e5ba1df33a7900ae157de0dea54a651c69b2342"
+        },
+        {
+          "path": "src/admin/orchestration.html",
+          "uid": "e16eead1381dafe5f06e6e19189affe6419a4f0b"
+        },
+        {
+          "path": "src/admin/orders.html",
+          "uid": "d8b98a26e9fbf3b6cace74d67953394c66e72a7a"
+        },
+        {
+          "path": "src/admin/outcomes.html",
+          "uid": "3e98b48ae9e785fbad5c8cef16eb76ba243a014a"
+        },
+        {
+          "path": "src/admin/payments.html",
+          "uid": "86df82f1158347630483409073380c6b90a22037"
+        },
+        {
+          "path": "src/admin/pharmacies.html",
+          "uid": "ba4ca46b60293ca4b9270a1942c037c80554d8b2"
+        },
+        {
+          "path": "src/admin/prescription-audit.html",
+          "uid": "4d91be30a190bbdcb0ba813e50589f678fd461c1"
+        },
+        {
+          "path": "src/admin/refunds.html",
+          "uid": "8ddfd9f2c43b0b10fc47a7cf04159185e7dca921"
+        },
+        {
+          "path": "src/admin/roles.html",
+          "uid": "2e4c2c7b1816f16e44ab89a9b34d24b1de514ea4"
+        },
+        {
+          "path": "src/admin/safety-incidents.html",
+          "uid": "f9bb3e0f61a1482ab2676d2b31e20177b91262f7"
+        },
+        {
+          "path": "src/admin/settings.html",
+          "uid": "c356e6391c43b0d21acc17b83753b7e17d56b40b"
+        },
+        {
+          "path": "src/admin/settlements.html",
+          "uid": "0e224cd3b0ca5a65f2977ae015aace2e94c4c1d3"
+        },
+        {
+          "path": "src/admin/support.html",
+          "uid": "e394bb41033ff01901874c779c6136aa1d6ce7ac"
+        },
+        {
+          "path": "src/admin/verification.html",
+          "uid": "536f3a41c60fe3b62998b2a36f0e79d668352c13"
+        },
+        {
+          "path": "src/app.css",
+          "uid": "43d60cba3c4cd1f3044f3c2ef23cf86fbf5cf63d"
+        },
+        {
+          "path": "src/app.js",
+          "uid": "3d7aca5b7644732f900a715906c4af0c38d674c6"
+        },
+        {
+          "path": "src/ask.html",
+          "uid": "52a673cbc0657186e6d11b3d6032b807425e2b37"
+        },
+        {
+          "path": "src/blog.html",
+          "uid": "c8f281fcdd721ab6c0f16a7b12686cfc736e8e0a"
+        },
+        {
+          "path": "src/blog/hyperlocal-pharmacy-marketplace.html",
+          "uid": "0ff35549c641a63366dfe5fbb2d8593a4d14f81d"
+        },
+        {
+          "path": "src/blog/pharmacist-control.html",
+          "uid": "8d8d64c671e5e7f1e942cbc99e4d80bd70d6bf33"
+        },
+        {
+          "path": "src/blog/refill-repeat.html",
+          "uid": "f701645df0d761b235b5975007af21131b6f6d75"
+        },
+        {
+          "path": "src/brand-law.css",
+          "uid": "e8ef1af4a8ecb1df9a1b5e77f74ce37a173420c1"
+        },
+        {
+          "path": "src/brand.css",
+          "uid": "1ffd380961f02b79bb3567a195b8ec9ecfa1bb8f"
+        },
+        {
+          "path": "src/brand.js",
+          "uid": "1fcde415fa938353d01bb526d2e3c20d7429d485"
+        },
+        {
+          "path": "src/brand/apple-touch-icon-180x180.png",
+          "uid": "440b31e7a9883ed49185c6a96b64d69fba54aa46"
+        },
+        {
+          "path": "src/brand/favicon-16x16.png",
+          "uid": "d223209c489e2ffefc75be548bb44976d9a8ccbe"
+        },
+        {
+          "path": "src/brand/favicon-32x32.png",
+          "uid": "bda20112ebdd413d60e88b42c893266cbdbc4af4"
+        },
+        {
+          "path": "src/brand/favicon-48x48.png",
+          "uid": "df860aa6de24537778c60bdff7f67f678b6719e1"
+        },
+        {
+          "path": "src/brand/favicon-64x64.png",
+          "uid": "616ac50180860075f9974ccfffcfae7ffcfc4b16"
+        },
+        {
+          "path": "src/brand/favicon.ico",
+          "uid": "a871b510645c72cbae1513940a264682779f9e10"
+        },
+        {
+          "path": "src/brand/icon-192x192.png",
+          "uid": "8cdcd2ec2489491a2221e52ae1f894b276a0bec6"
+        },
+        {
+          "path": "src/brand/icon-512x512.png",
+          "uid": "a5125487d0b0c41e1832143535e82bd556541a75"
+        },
+        {
+          "path": "src/brand/icon-dark-navy-512x512.png",
+          "uid": "cbabc5d5bbcf763cb88bf5af98ee4cad103c014b"
+        },
+        {
+          "path": "src/brand/icon-maskable-192x192.png",
+          "uid": "246c37f3f2c42813fef25737e0cfe72eafa89160"
+        },
+        {
+          "path": "src/brand/icon-maskable-512x512.png",
+          "uid": "a1cfa4e11d22a4ffc91e899dd524cc07b8672c4f"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-dark-mode-2x.png",
+          "uid": "d58f882a3ce018289af0b9e61c07566477142659"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-dark-mode-transparent.png",
+          "uid": "0d598519558ab3427a0dcbc2c7700b3fba74da3e"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-original-proportions-transparent.png",
+          "uid": "329d61612be3a39119b4c09c3a1eac4ae93daa8f"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-transparent-2x.png",
+          "uid": "13c3448a512c8fa8daf363da879e7773bd50281a"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-dark-1600x280.png",
+          "uid": "9eda42e718a7856bb201966183c29a26e011042e"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-dark-800x140.png",
+          "uid": "fe55e1139cf5d6d621f0ee76e982e639c8ce890c"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-light-1600x280.png",
+          "uid": "148f44750a06be334b43f1f782134b37b040d812"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-light-800x140.png",
+          "uid": "04edde007db36e388631db06bab984e7ef1a0d2d"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-dark-1600x400.png",
+          "uid": "4cfc5d66c9223f65c6f8469143fa6c1e83a91f0a"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-dark-800x200.png",
+          "uid": "129583fcbfea4d840b796b108fd20a14d7199bda"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-light-1600x400.png",
+          "uid": "c952942548922678f79f6f8efe13b30f6a38486b"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-light-800x200.png",
+          "uid": "bb582f0ee75a03cdf544d5b2a8fa26e9e47bbef9"
+        },
+        {
+          "path": "src/brand/whatsmedi-infinity-symbol-transparent-original.png",
+          "uid": "c3fa59e8c66f9ed50b5d64863b7b705762828763"
+        },
+        {
+          "path": "src/brand/whatsmedi-open-graph-1200x630.jpg",
+          "uid": "1d305dba5c3fda73b2185ff22f22da98b7f815ac"
+        },
+        {
+          "path": "src/brand/whatsmedi-open-graph-dark-1200x630.jpg",
+          "uid": "f2f62877ddf78a89b92017f94be335966de9a90f"
+        },
+        {
+          "path": "src/brand/whatsmedi-symbol-square-transparent-1024.png",
+          "uid": "8aaba3f757eaeaa1cf6d784c54b8217a21aec1d0"
+        },
+        {
+          "path": "src/brand/whatsmedi-symbol-square-transparent-512.png",
+          "uid": "27b62ba1c99c1ccd4ed7898c0408a25824dc149e"
+        },
+        {
+          "path": "src/brand/whatsmedi-wordmark-transparent.png",
+          "uid": "7551e226c785bb06337778ff6084fd4f36e02dfa"
+        },
+        {
+          "path": "src/canonical-shell.css",
+          "uid": "48d550c99e17b0c5a2ddc2bde427b4ecf7a40d50"
+        },
+        {
+          "path": "src/canonical-shell.js",
+          "uid": "bb6c84d22adf1cf0e9bf69fc933672ce9d9ad652"
+        },
+        {
+          "path": "src/compliance.html",
+          "uid": "1d5f1f3148545e4530dd7674ce80b37d625d8c3b"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "870b39db230e6f21f3be8d9baaeb062edb9238e5"
+        },
+        {
+          "path": "src/cookie-policy.html",
+          "uid": "e68145986485a04c9c80173288ab67dfe56e0f44"
+        },
+        {
+          "path": "src/daily-health.html",
+          "uid": "c7f9ff39ac20596d6bf41f884e2e749c969e029a"
+        },
+        {
+          "path": "src/disclaimer.html",
+          "uid": "c6331205f9384df8663b3d52aad4cea988143223"
+        },
+        {
+          "path": "src/family.html",
+          "uid": "cf6fab39134b7f0f274aa66e1e65e3777c12f1f0"
+        },
+        {
+          "path": "src/faq.html",
+          "uid": "7897084f8da1ff94a59d7d4d0f65ff0835ab5ccd"
+        },
+        {
+          "path": "src/favicon.svg",
+          "uid": "34de8c6be56bb652bfa8546c6b555221ab79a621"
+        },
+        {
+          "path": "src/final.css",
+          "uid": "869c0574c30796d86d11a5a52cceeb1c785e772d"
+        },
+        {
+          "path": "src/find-pharmacy-final.css",
+          "uid": "efed04fc78c7518ecf6836b0791b7fe0f39abd4c"
+        },
+        {
+          "path": "src/find-pharmacy-final.js",
+          "uid": "b6fcd30ff19bd48f48fd0618acf0c9e67665d10a"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "0ccfade49403ced7a295bee20c845afaf0bfa973"
+        },
+        {
+          "path": "src/fonts/NotoSansDevanagari-OFL.txt",
+          "uid": "e01e37c5573edf5f4b756cc4eef77e85beddbf74"
+        },
+        {
+          "path": "src/fonts/NotoSansDevanagari.ttf",
+          "uid": "747c9e28e81473c47bcb4ab2fab7978f7c8e459c"
+        },
+        {
+          "path": "src/fonts/OFL.txt",
+          "uid": "525d837a484cdc20696e1afea410d34c971432bf"
+        },
+        {
+          "path": "src/fonts/Poppins-Bold.ttf",
+          "uid": "45e4d582cbb4dab2bbad3f624fad9ae567c66547"
+        },
+        {
+          "path": "src/fonts/Poppins-Medium.ttf",
+          "uid": "e837165aedb031ea74872c5983a3217d1c190a1a"
+        },
+        {
+          "path": "src/fonts/Poppins-Regular.ttf",
+          "uid": "86a425be5a919d86729b85b2bc1d07da5ce413d4"
+        },
+        {
+          "path": "src/fonts/Poppins-SemiBold.ttf",
+          "uid": "622ca6ccbe2f22c5611dffa016b745bd26be154c"
+        },
+        {
+          "path": "src/fonts/source-manifest.json",
+          "uid": "202f4dd29f3f50fa39ed1cc6300f65e917d9aa7d"
+        },
+        {
+          "path": "src/for-you-final.css",
+          "uid": "24861945d225824b27ee6aedb8e0da882ce4845c"
+        },
+        {
+          "path": "src/for-you-final.js",
+          "uid": "91855f88f75726a0a7272fe7610af82b6eb4a487"
+        },
+        {
+          "path": "src/for-you.html",
+          "uid": "02ec0b93e4536dcc21ed33e3f59c2727e2afae21"
+        },
+        {
+          "path": "src/function.css",
+          "uid": "1deed74bceb701e34bc9ce0e2bca9ed3f57415b9"
+        },
+        {
+          "path": "src/governance.html",
+          "uid": "e92aac43c5d2ad97feeb3435ddbba6d216d85939"
+        },
+        {
+          "path": "src/grievance.html",
+          "uid": "b000b59035d2b72357b5a547b6d5eb1b3bd8651f"
+        },
+        {
+          "path": "src/growth.css",
+          "uid": "0c0a3dd664cd7b16d35c8d2e8dbfd9beb95ca04d"
+        },
+        {
+          "path": "src/health-check.html",
+          "uid": "b7ebaff5be0c4df8ca052190f62a85dc8193e80d"
+        },
+        {
+          "path": "src/home-final.css",
+          "uid": "48253a47b10e973059136cc288de86e972cd7de2"
+        },
+        {
+          "path": "src/home-hardening.css",
+          "uid": "d7fafabd620ffaf31c948b62aa7e62a2eb4622a8"
+        },
+        {
+          "path": "src/home-hardening.js",
+          "uid": "777c679308018782bcfd12743560be6588bed4b6"
+        },
+        {
+          "path": "src/home-master.css",
+          "uid": "94701f14e1b28197dc7f7408184094b363681fe5"
+        },
+        {
+          "path": "src/how-it-works-final.css",
+          "uid": "b81db42cba2e046f804d9b349a13e84d77db202d"
+        },
+        {
+          "path": "src/how-it-works-final.js",
+          "uid": "04a2be43c5f29112f9c1e0582f0204940291a6aa"
+        },
+        {
+          "path": "src/how-it-works.html",
+          "uid": "7746bf25c33b0a1de84a4c5b09d1fc01a7405749"
+        },
+        {
+          "path": "src/i18n-dictionary.js",
+          "uid": "ffeb39adcca67be6edf2965d53e303ad2ec42696"
+        },
+        {
+          "path": "src/i18n.css",
+          "uid": "55e740cc67e42fd13b0233546fec5e5ba96b192f"
+        },
+        {
+          "path": "src/i18n.js",
+          "uid": "e2d3feb2549dcc8787cf5a0ad162662438d0615c"
+        },
+        {
+          "path": "src/identity.css",
+          "uid": "1e22a32ae59d73814b5d4809c4c67c3b4a42350f"
+        },
+        {
+          "path": "src/identity.js",
+          "uid": "28e6bb24bf21d42ff1bb881ad23448d95f1ff4e3"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "2567aee5c85bb6b0a4f51dd0b872595d36d41f19"
+        },
+        {
+          "path": "src/join.html",
+          "uid": "c59b6819cdead7f9d14956f42d9b9dfa206443e9"
+        },
+        {
+          "path": "src/local-presence.html",
+          "uid": "04838f134e50da59796751eafdf3a5c220d0c076"
+        },
+        {
+          "path": "src/login.html",
+          "uid": "24127eb4ad47071cefb1e8a48146f1506c77a56c"
+        },
+        {
+          "path": "src/logout.html",
+          "uid": "40cbede8b6bfc6c8d6183ee80fe07cf3d127c896"
+        },
+        {
+          "path": "src/longevity.html",
+          "uid": "146d4763a34b38ea2eca7ac5822eca824d8c0d54"
+        },
+        {
+          "path": "src/marketplace-final.css",
+          "uid": "ee356720da38a0ae555173472ea0cf4ad518ce9d"
+        },
+        {
+          "path": "src/marketplace-final.js",
+          "uid": "7d5c07feeac12abcac4e5f3a26b35909fb6ad95e"
+        },
+        {
+          "path": "src/my-pharmacy.html",
+          "uid": "5f1e9ac8776917711a303cc53bd7efe04e2cf0a9"
+        },
+        {
+          "path": "src/navigation-config.js",
+          "uid": "1cdd4932815ddeb8a685c197376dc05040b008e7"
+        },
+        {
+          "path": "src/navigation.css",
+          "uid": "220deb37ebd769e5e44b394325136cd124347006"
+        },
+        {
+          "path": "src/navmerge.css",
+          "uid": "199e43bd17827d6fbe920f8658da6b4b6de86e7e"
+        },
+        {
+          "path": "src/order-live.js",
+          "uid": "04e8480a089572c76508d1856c0fde596c5f7aa7"
+        },
+        {
+          "path": "src/order.html",
+          "uid": "d1d969172e12ab9b0c2be5bb15eeb26ece6fbb88"
+        },
+        {
+          "path": "src/order.js",
+          "uid": "8df246d1f0d607461f4414dce2f02dc960798b23"
+        },
+        {
+          "path": "src/outcomes.html",
+          "uid": "8674c0751201111c7d49040a1068bb1b9635cff0"
+        },
+        {
+          "path": "src/page-growth.css",
+          "uid": "f2e5b520f27ccca7c2e24feadcb1b8b0372e19a4"
+        },
+        {
+          "path": "src/partner-growth.css",
+          "uid": "84a6e41d6c5777012dedaf9e5b90173d05d52b53"
+        },
+        {
+          "path": "src/partner/ai-workforce.html",
+          "uid": "5223c2ece2d1e2bf7ff9147313e5d7aaddc66f80"
+        },
+        {
+          "path": "src/partner/analytics.html",
+          "uid": "fbdf6d4887d376f7daec56bca01f2f714de12fd5"
+        },
+        {
+          "path": "src/partner/crm.html",
+          "uid": "62f08c7a631604397ddee7b7ae36792ebd49034e"
+        },
+        {
+          "path": "src/partner/customers.html",
+          "uid": "a3baf90d4f87cc4aa2b55a1de142a26188bbd5ce"
+        },
+        {
+          "path": "src/partner/dashboard.html",
+          "uid": "5161434a27f8ec00395376e684cd8e3d134f7873"
+        },
+        {
+          "path": "src/partner/index.html",
+          "uid": "5161434a27f8ec00395376e684cd8e3d134f7873"
+        },
+        {
+          "path": "src/partner/delivery.html",
+          "uid": "412ed6e8e7ca98f3e34ec78752b309987e6f7f91"
+        },
+        {
+          "path": "src/partner/digital-pharmacy.html",
+          "uid": "fe6659a5eb8011e347e03485b920f9eac44905a5"
+        },
+        {
+          "path": "src/partner/exceptions.html",
+          "uid": "569554f1a8a536921c399cc39d420c9a75c779a7"
+        },
+        {
+          "path": "src/partner/fulfilment.html",
+          "uid": "c041a64d4fe515a783cff069d19d620e2446c22c"
+        },
+        {
+          "path": "src/partner/login.html",
+          "uid": "0429e881e00daedff6bf389cfc5514707b5d8501"
+        },
+        {
+          "path": "src/partner/network.html",
+          "uid": "9a473e2186ee5c9b835a960b4592fa460de2644a"
+        },
+        {
+          "path": "src/partner/onboarding.html",
+          "uid": "b118308030dbda28b5e3839995d5e2dcfe20896f"
+        },
+        {
+          "path": "src/partner/orders.html",
+          "uid": "78bd98abd8547fdcc67fae776c11a3e6bbc866c1"
+        },
+        {
+          "path": "src/partner/payments.html",
+          "uid": "9b36bbfb5324acd7aa9a2ef8bc032dcd8306aa97"
+        },
+        {
+          "path": "src/partner/prescriptions.html",
+          "uid": "c864b7f726813b141e11aa6287d72f37c4ae64dd"
+        },
+        {
+          "path": "src/partner/profile.html",
+          "uid": "fa7a022b8fc233016c228595b84e11c5c74d15c4"
+        },
+        {
+          "path": "src/partner/qr.html",
+          "uid": "fb77f015d03b0e826ec8a2747c9166de8984a22c"
+        },
+        {
+          "path": "src/partner/quotes.html",
+          "uid": "515c3da5e291c52de97769effe0187877f7653a2"
+        },
+        {
+          "path": "src/partner/refills.html",
+          "uid": "6f492c651075d1f7274b256796351460b56e3285"
+        },
+        {
+          "path": "src/partner/settlements.html",
+          "uid": "a2171ee254391abfc1e72093e771d4448ad194c9"
+        },
+        {
+          "path": "src/partner/support.html",
+          "uid": "128fbb5cec147d1ace10469ee3205a7f82bfd31c"
+        },
+        {
+          "path": "src/partner/value-ledger.html",
+          "uid": "a323e3675eee59b9ce856a5165c659005aa6365a"
+        },
+        {
+          "path": "src/partner/workspace.html",
+          "uid": "8388948b09e1db3e5892087bc45a8a6cb3eaa86f"
+        },
+        {
+          "path": "src/pharmacy-ai.html",
+          "uid": "6ed20b4f4cfadf02b05fe2fcb6656c7bb747bf41"
+        },
+        {
+          "path": "src/pharmacy-final.css",
+          "uid": "3b2d9f49b767750b121413cba8d70a85f0cb302e"
+        },
+        {
+          "path": "src/pharmacy-final.js",
+          "uid": "3a3511c9669ada662b192097bb50b61f6e7bb712"
+        },
+        {
+          "path": "src/pharmacy-marketplace.html",
+          "uid": "325a2d9c6f299dc7f8043f2100b3dae1de914f83"
+        },
+        {
+          "path": "src/pharmacy-marketplace/pharmacy.html",
+          "uid": "f899cac0b5a339eb8fc23f93a4c7ee86ff658d71"
+        },
+        {
+          "path": "src/pharmacy-network.html",
+          "uid": "3d53809316201219cb2ee5f1b9324253601521fd"
+        },
+        {
+          "path": "src/pharmacy-order-final.css",
+          "uid": "edab0e5ebe2e193cf32c04a13f491080c96814cf"
+        },
+        {
+          "path": "src/pharmacy-order-final.js",
+          "uid": "52e85e907a1eb842d9e5008cb7a5a7f93efc761f"
+        },
+        {
+          "path": "src/pharmacy-partners-final.css",
+          "uid": "987678e683eb737ba8779ab397f648d02b6b6b4a"
+        },
+        {
+          "path": "src/pharmacy-partners-final.js",
+          "uid": "9a5341d0275bef19273f1501e10039c5b2821c3f"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "5e28cbd5e9c38c76ace3df00b656bf904d435d19"
+        },
+        {
+          "path": "src/pharmacy-upload-final.css",
+          "uid": "5c7c1fc89a3047a266f6a75891367549ff39cdd6"
+        },
+        {
+          "path": "src/pharmacy-upload-final.js",
+          "uid": "9a902aa82687559a350cdd81fff1578526388cfb"
+        },
+        {
+          "path": "src/pharmacy.html",
+          "uid": "95a3b1fc14ae080336cdd63d8beda63af57ea4c0"
+        },
+        {
+          "path": "src/pharmacy/cancelled.html",
+          "uid": "117217a88d14579bb86685230e6ac2ca5613ac6b"
+        },
+        {
+          "path": "src/pharmacy/checkout.html",
+          "uid": "dcc045c24771f1595d2ff3c7477bbc9e7885c3c4"
+        },
+        {
+          "path": "src/pharmacy/find-order.html",
+          "uid": "5eda4cd7862f9421c57085f014249f7384a8e859"
+        },
+        {
+          "path": "src/pharmacy/medicine-list.html",
+          "uid": "df5455897ed4621a80092f395c41c82a61edaf28"
+        },
+        {
+          "path": "src/pharmacy/order/index.html",
+          "uid": "5670a5f835e07dfef8fe90cc3fb3609e82fd23ed"
+        },
+        {
+          "path": "src/pharmacy/orders.html",
+          "uid": "aab83522821da8229d84b8a70d4522f5d6e76bff"
+        },
+        {
+          "path": "src/pharmacy/payment/failed.html",
+          "uid": "abcea75ccd8b45c04c426e41964c3d884f7cf20a"
+        },
+        {
+          "path": "src/pharmacy/payment/success.html",
+          "uid": "7981b72c9f0280633dc5668a9d220012b91b439b"
+        },
+        {
+          "path": "src/pharmacy/quote-expired.html",
+          "uid": "cc5f55db9548dc7b97018554268c52411f21b867"
+        },
+        {
+          "path": "src/pharmacy/quote.html",
+          "uid": "c0303abcc01e2befe6f3e12345fda084067f1115"
+        },
+        {
+          "path": "src/pharmacy/refund-status.html",
+          "uid": "168154a303aa8fe5eaa74a5bc60c94674c5594d4"
+        },
+        {
+          "path": "src/pharmacy/reorder.html",
+          "uid": "c11c34b660618f3ec90718a0c5e9aa0ed1fc1163"
+        },
+        {
+          "path": "src/pharmacy/resume.html",
+          "uid": "c13776f84e531fabbabe251b690e56442f426dca"
+        },
+        {
+          "path": "src/pharmacy/review.html",
+          "uid": "09899ca4f914634a012537ba3a75f3646f828f04"
+        },
+        {
+          "path": "src/pharmacy/track.html",
+          "uid": "a2dc957469bac2bfd0afb2ad201d31e1781f2ec3"
+        },
+        {
+          "path": "src/pharmacy/upload.html",
+          "uid": "d40258a48ca785fe42936432e2a453fcc70a6776"
+        },
+        {
+          "path": "src/phase1.css",
+          "uid": "bf2fd67fe6c087253aee2a5964a7f368a3c19077"
+        },
+        {
+          "path": "src/phase1.js",
+          "uid": "535678ff6722a4262d1631f5e40a5742a7cc3800"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "ebb6d60db94cedd60888ebbe03c8a2b5dd6b2271"
+        },
+        {
+          "path": "src/quality.css",
+          "uid": "29bba4fe14a01fe53d8e566fbfdba2222fd38e78"
+        },
+        {
+          "path": "src/refill-final.css",
+          "uid": "15e07176dd6e64d3a0eb3f4377da3caeaaaaadcd"
+        },
+        {
+          "path": "src/refill-final.js",
+          "uid": "ad1c1c84bc918d516ce2981b307857b45f21d926"
+        },
+        {
+          "path": "src/refill-for-pharmacies.html",
+          "uid": "1fead6b02e375a2346ec3953cebbfad659103f6a"
+        },
+        {
+          "path": "src/refill.html",
+          "uid": "680158e0dfc69f66bd1b4acdae15cb52c5c82be8"
+        },
+        {
+          "path": "src/refund-cancellation.html",
+          "uid": "c4b1170d786e76f77032e4d5b2cfd9a60f55ab45"
+        },
+        {
+          "path": "src/report.html",
+          "uid": "64f5e9fb74255c49cfb37f0a240b08c77c161524"
+        },
+        {
+          "path": "src/roadmap.html",
+          "uid": "02b758168810bedd51a24c5597647a9dc664bb0f"
+        },
+        {
+          "path": "src/robots.txt",
+          "uid": "13c8f4f0c66854089bcbcfce30a41581a149b2dd"
+        },
+        {
+          "path": "src/saathi.html",
+          "uid": "39a195c9659f6354b3070c81104c38c79210cd68"
+        },
+        {
+          "path": "src/safety-final.css",
+          "uid": "9d1dc10d3c67bace27093dc8388b39347be96fcb"
+        },
+        {
+          "path": "src/safety-final.js",
+          "uid": "5f6e0e3216ece83e88192ee556146857f1465c04"
+        },
+        {
+          "path": "src/safety.html",
+          "uid": "c457c61938e8711aaca46bc0d483955802be7e8f"
+        },
+        {
+          "path": "src/script.js",
+          "uid": "85fc0906190d395f688a62c89eaf95fbe5c46eb4"
+        },
+        {
+          "path": "src/seekers.html",
+          "uid": "8b629bd63e961b223adc6b3baa8933585e29a6db"
+        },
+        {
+          "path": "src/shipping-delivery.html",
+          "uid": "d4f6a4d50f3b244096ba64cdb906a5f0027834c0"
+        },
+        {
+          "path": "src/site-enhance.js",
+          "uid": "9dabde08775ea1a78fd3b9ddc257f621abd07f75"
+        },
+        {
+          "path": "src/site-shell.css",
+          "uid": "e8302f5faf05de2909a176e3ffaf6f0700207492"
+        },
+        {
+          "path": "src/site-shell.js",
+          "uid": "73ff3cf5ec534becec6c9cf1449cfefc94e5258b"
+        },
+        {
+          "path": "src/site.webmanifest",
+          "uid": "db9ef77d422ec472f5b2afac6baa32b97c8f0b27"
+        },
+        {
+          "path": "src/sitemap.xml",
+          "uid": "79e9e0792f14295bdb2bcc85f6636f93097158fc"
+        },
+        {
+          "path": "src/style.css",
+          "uid": "08404630d2983f9c3a1f9260c05521bc5a1e5ed6"
+        },
+        {
+          "path": "src/support.html",
+          "uid": "e9bdb37c44d1229b30f0eb8654f8e6e0ba696d7f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "e4e68cf9d33dd768c2c3af8443063c2859643e3b"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "d4f3e310600cd468c1dcee59cff046db302c4603"
+        },
+        {
+          "path": "src/verify-otp.html",
+          "uid": "a3f1345c83e085d6de7da8ffc1512a8456016515"
+        },
+        {
+          "path": "src/visual-system.css",
+          "uid": "55448f14fffecd373c7ae7e4045475476841bd6f"
+        },
+        {
+          "path": "src/visual-system.js",
+          "uid": "e30d6e200257489bdf46395d4330a677a0b1344c"
+        },
+        {
+          "path": "src/whatsapp-qr.svg",
+          "uid": "5934e38c430af4b99eb61db43106c34085078b60"
+        },
+        {
+          "path": "src/wm-brand-registry.js",
+          "uid": "d3eadc6e4c898420ff7b2c5cd854157c279c2b90"
+        },
+        {
+          "path": "src/wm-global-shell.js",
+          "uid": "64928c481fe178d310afc55600b1ec7c6b31d049"
+        },
+        {
+          "path": "src/wm-i18n-catalog.js",
+          "uid": "2d1623caf7aa7da1dc25b9a760e851d43e765d0f"
+        },
+        {
+          "path": "src/wm-i18n-review-manifest.json",
+          "uid": "4e77a588d5fcaaead5a1423b3c79c6f9bd66522e"
+        },
+        {
+          "path": "src/wm-i18n.js",
+          "uid": "f682b3bbeefb1a6cfe0312117dbeb5e5e4b51886"
+        },
+        {
+          "path": "src/wm-master-home.css",
+          "uid": "cf4dc8e2982185d86f80e135304a6b336c62c336"
+        },
+        {
+          "path": "src/wm-master-home.js",
+          "uid": "266b305474a8a25caae4b1045ac815e8915b3201"
+        },
+        {
+          "path": "src/wm-runtime-config.js",
+          "uid": "a6d9687c5da8a659e848d285dfadd002bec71a33"
+        },
+        {
+          "path": "src/wm-unified.css",
+          "uid": "bf5b4057559a33d5fa3d20e29621c5e95fbcb03d"
+        },
+        {
+          "path": "src/wm-v4-pharmacy-additions.css",
+          "uid": "c889f607f524de5bd5cd64495dff6e9d85aeebe1"
+        },
+        {
+          "path": "src/wm-v4-pharmacy-additions.js",
+          "uid": "fd0858df22aa75ba98bcb60f65c85864a0aa3e48"
+        }
+      ]
+    },
+    {
+      "id": "dpl_ahv3ASgPVtyqLxy5rgUSq6V16oAP",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-308y9j8h6-drsmhealth-2137.vercel.app",
+      "created": "2026-10-16T17:28:33.670Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 239,
+        "returnedFiles": 239,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/.vercelignore",
+          "uid": "0b736e1bf0b0feeaacdc5df81082ec010b8238c1"
+        },
+        {
+          "path": "src/.well-known/security.txt",
+          "uid": "ceb0c2c83cfeccee2b26eb381fe233658b045223"
+        },
+        {
+          "path": "src/404.html",
+          "uid": "02ca10cec0099b32b5ddfb0c95fa0eb00f917cd7"
+        },
+        {
+          "path": "src/about.html",
+          "uid": "22c814b1d4053bbac154574275a2bd369974f5f8"
+        },
+        {
+          "path": "src/accessibility.html",
+          "uid": "8979cca60161067e50e2f7ae3eefa7aaf6666200"
+        },
+        {
+          "path": "src/accessibility.js",
+          "uid": "a660556b04f5c0901535dd578867720fc470cdf6"
+        },
+        {
+          "path": "src/account-deletion.html",
+          "uid": "ca3a7ca95625c48239d1dbf097457a770411028a"
+        },
+        {
+          "path": "src/account.html",
+          "uid": "3e071dd13df48e84c1a42fddf58abcf5a07f9733"
+        },
+        {
+          "path": "src/account/addresses.html",
+          "uid": "22aee639ebb4efbf037466359846df7afbb71d06"
+        },
+        {
+          "path": "src/account/consent.html",
+          "uid": "a9d3d30019fe558279a8720da45eb5428acae2f1"
+        },
+        {
+          "path": "src/account/family.html",
+          "uid": "750e6e2e6cb6528328ddbeb724c24924398d4cf2"
+        },
+        {
+          "path": "src/account/health-context.html",
+          "uid": "b97754e834672a53524f1b6f8a369fe8992a6375"
+        },
+        {
+          "path": "src/account/orders.html",
+          "uid": "6fde7fce2aa5a8662fd9505ae06cc87ff48ee3da"
+        },
+        {
+          "path": "src/account/payments.html",
+          "uid": "47558c15a5cdc451d7d040915cca31e51531a92c"
+        },
+        {
+          "path": "src/account/prescriptions.html",
+          "uid": "e88bdb5888f6eae828a392a4ef58498635a6c812"
+        },
+        {
+          "path": "src/account/profile.html",
+          "uid": "a5c2304d70b3a392733309b71239ba9e62fec861"
+        },
+        {
+          "path": "src/account/refills.html",
+          "uid": "58576856df9f6c8e3bd2869c9391448c400c7e45"
+        },
+        {
+          "path": "src/account/support.html",
+          "uid": "15862bb243dcc5c820e064b76596354f43df75a2"
+        },
+        {
+          "path": "src/admin/analytics.html",
+          "uid": "3b2b9dad45e5759bbbd41922990e76e59c05ed35"
+        },
+        {
+          "path": "src/admin/audit.html",
+          "uid": "2c80c9a7bdb8eeaebef04e88bb5a01b689b9df91"
+        },
+        {
+          "path": "src/admin/campaigns.html",
+          "uid": "5f19526bb619ebff3f370f6cf85aca6611371301"
+        },
+        {
+          "path": "src/admin/compliance.html",
+          "uid": "eb90b035aed288835dee708f5c46f163dc35e686"
+        },
+        {
+          "path": "src/admin/context.html",
+          "uid": "e34143e7916edf7c61ca3b53e2a432d0f5bef829"
+        },
+        {
+          "path": "src/admin/crm.html",
+          "uid": "deb15a421ddf7d2d01a311d251bfe08461cf158d"
+        },
+        {
+          "path": "src/admin/customers.html",
+          "uid": "eeec7c7666c9bda241dcf486bbd542977f9b5b1e"
+        },
+        {
+          "path": "src/admin/delivery-exceptions.html",
+          "uid": "ee58825f40cc6d6d014d2640b3d7dea1b6d0f6e1"
+        },
+        {
+          "path": "src/admin/human-escalation.html",
+          "uid": "e0c526522b94246bd071396157dabb4a05341be4"
+        },
+        {
+          "path": "src/admin/index.html",
+          "uid": "2a0db2523798331e44423ec89ea892d110b81917"
+        },
+        {
+          "path": "src/admin/login.html",
+          "uid": "5527526a75a80bd314c0b2b8bae5e37dfc081e09"
+        },
+        {
+          "path": "src/admin/model-evaluation.html",
+          "uid": "9e5ba1df33a7900ae157de0dea54a651c69b2342"
+        },
+        {
+          "path": "src/admin/orchestration.html",
+          "uid": "e16eead1381dafe5f06e6e19189affe6419a4f0b"
+        },
+        {
+          "path": "src/admin/orders.html",
+          "uid": "d8b98a26e9fbf3b6cace74d67953394c66e72a7a"
+        },
+        {
+          "path": "src/admin/outcomes.html",
+          "uid": "3e98b48ae9e785fbad5c8cef16eb76ba243a014a"
+        },
+        {
+          "path": "src/admin/payments.html",
+          "uid": "86df82f1158347630483409073380c6b90a22037"
+        },
+        {
+          "path": "src/admin/pharmacies.html",
+          "uid": "ba4ca46b60293ca4b9270a1942c037c80554d8b2"
+        },
+        {
+          "path": "src/admin/prescription-audit.html",
+          "uid": "4d91be30a190bbdcb0ba813e50589f678fd461c1"
+        },
+        {
+          "path": "src/admin/refunds.html",
+          "uid": "8ddfd9f2c43b0b10fc47a7cf04159185e7dca921"
+        },
+        {
+          "path": "src/admin/roles.html",
+          "uid": "2e4c2c7b1816f16e44ab89a9b34d24b1de514ea4"
+        },
+        {
+          "path": "src/admin/safety-incidents.html",
+          "uid": "f9bb3e0f61a1482ab2676d2b31e20177b91262f7"
+        },
+        {
+          "path": "src/admin/settings.html",
+          "uid": "c356e6391c43b0d21acc17b83753b7e17d56b40b"
+        },
+        {
+          "path": "src/admin/settlements.html",
+          "uid": "0e224cd3b0ca5a65f2977ae015aace2e94c4c1d3"
+        },
+        {
+          "path": "src/admin/support.html",
+          "uid": "e394bb41033ff01901874c779c6136aa1d6ce7ac"
+        },
+        {
+          "path": "src/admin/verification.html",
+          "uid": "536f3a41c60fe3b62998b2a36f0e79d668352c13"
+        },
+        {
+          "path": "src/app.css",
+          "uid": "43d60cba3c4cd1f3044f3c2ef23cf86fbf5cf63d"
+        },
+        {
+          "path": "src/app.js",
+          "uid": "3d7aca5b7644732f900a715906c4af0c38d674c6"
+        },
+        {
+          "path": "src/ask.html",
+          "uid": "52a673cbc0657186e6d11b3d6032b807425e2b37"
+        },
+        {
+          "path": "src/blog.html",
+          "uid": "c8f281fcdd721ab6c0f16a7b12686cfc736e8e0a"
+        },
+        {
+          "path": "src/blog/hyperlocal-pharmacy-marketplace.html",
+          "uid": "0ff35549c641a63366dfe5fbb2d8593a4d14f81d"
+        },
+        {
+          "path": "src/blog/pharmacist-control.html",
+          "uid": "8d8d64c671e5e7f1e942cbc99e4d80bd70d6bf33"
+        },
+        {
+          "path": "src/blog/refill-repeat.html",
+          "uid": "f701645df0d761b235b5975007af21131b6f6d75"
+        },
+        {
+          "path": "src/brand-law.css",
+          "uid": "e8ef1af4a8ecb1df9a1b5e77f74ce37a173420c1"
+        },
+        {
+          "path": "src/brand.css",
+          "uid": "1ffd380961f02b79bb3567a195b8ec9ecfa1bb8f"
+        },
+        {
+          "path": "src/brand.js",
+          "uid": "1fcde415fa938353d01bb526d2e3c20d7429d485"
+        },
+        {
+          "path": "src/brand/apple-touch-icon-180x180.png",
+          "uid": "440b31e7a9883ed49185c6a96b64d69fba54aa46"
+        },
+        {
+          "path": "src/brand/favicon-16x16.png",
+          "uid": "d223209c489e2ffefc75be548bb44976d9a8ccbe"
+        },
+        {
+          "path": "src/brand/favicon-32x32.png",
+          "uid": "bda20112ebdd413d60e88b42c893266cbdbc4af4"
+        },
+        {
+          "path": "src/brand/favicon-48x48.png",
+          "uid": "df860aa6de24537778c60bdff7f67f678b6719e1"
+        },
+        {
+          "path": "src/brand/favicon-64x64.png",
+          "uid": "616ac50180860075f9974ccfffcfae7ffcfc4b16"
+        },
+        {
+          "path": "src/brand/favicon.ico",
+          "uid": "a871b510645c72cbae1513940a264682779f9e10"
+        },
+        {
+          "path": "src/brand/icon-192x192.png",
+          "uid": "8cdcd2ec2489491a2221e52ae1f894b276a0bec6"
+        },
+        {
+          "path": "src/brand/icon-512x512.png",
+          "uid": "a5125487d0b0c41e1832143535e82bd556541a75"
+        },
+        {
+          "path": "src/brand/icon-dark-navy-512x512.png",
+          "uid": "cbabc5d5bbcf763cb88bf5af98ee4cad103c014b"
+        },
+        {
+          "path": "src/brand/icon-maskable-192x192.png",
+          "uid": "246c37f3f2c42813fef25737e0cfe72eafa89160"
+        },
+        {
+          "path": "src/brand/icon-maskable-512x512.png",
+          "uid": "a1cfa4e11d22a4ffc91e899dd524cc07b8672c4f"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-dark-mode-2x.png",
+          "uid": "d58f882a3ce018289af0b9e61c07566477142659"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-dark-mode-transparent.png",
+          "uid": "0d598519558ab3427a0dcbc2c7700b3fba74da3e"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-original-proportions-transparent.png",
+          "uid": "329d61612be3a39119b4c09c3a1eac4ae93daa8f"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-transparent-2x.png",
+          "uid": "13c3448a512c8fa8daf363da879e7773bd50281a"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-dark-1600x280.png",
+          "uid": "9eda42e718a7856bb201966183c29a26e011042e"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-dark-800x140.png",
+          "uid": "fe55e1139cf5d6d621f0ee76e982e639c8ce890c"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-light-1600x280.png",
+          "uid": "148f44750a06be334b43f1f782134b37b040d812"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-light-800x140.png",
+          "uid": "04edde007db36e388631db06bab984e7ef1a0d2d"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-dark-1600x400.png",
+          "uid": "4cfc5d66c9223f65c6f8469143fa6c1e83a91f0a"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-dark-800x200.png",
+          "uid": "129583fcbfea4d840b796b108fd20a14d7199bda"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-light-1600x400.png",
+          "uid": "c952942548922678f79f6f8efe13b30f6a38486b"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-light-800x200.png",
+          "uid": "bb582f0ee75a03cdf544d5b2a8fa26e9e47bbef9"
+        },
+        {
+          "path": "src/brand/whatsmedi-infinity-symbol-transparent-original.png",
+          "uid": "c3fa59e8c66f9ed50b5d64863b7b705762828763"
+        },
+        {
+          "path": "src/brand/whatsmedi-open-graph-1200x630.jpg",
+          "uid": "1d305dba5c3fda73b2185ff22f22da98b7f815ac"
+        },
+        {
+          "path": "src/brand/whatsmedi-open-graph-dark-1200x630.jpg",
+          "uid": "f2f62877ddf78a89b92017f94be335966de9a90f"
+        },
+        {
+          "path": "src/brand/whatsmedi-symbol-square-transparent-1024.png",
+          "uid": "8aaba3f757eaeaa1cf6d784c54b8217a21aec1d0"
+        },
+        {
+          "path": "src/brand/whatsmedi-symbol-square-transparent-512.png",
+          "uid": "27b62ba1c99c1ccd4ed7898c0408a25824dc149e"
+        },
+        {
+          "path": "src/brand/whatsmedi-wordmark-transparent.png",
+          "uid": "7551e226c785bb06337778ff6084fd4f36e02dfa"
+        },
+        {
+          "path": "src/canonical-shell.css",
+          "uid": "48d550c99e17b0c5a2ddc2bde427b4ecf7a40d50"
+        },
+        {
+          "path": "src/canonical-shell.js",
+          "uid": "bb6c84d22adf1cf0e9bf69fc933672ce9d9ad652"
+        },
+        {
+          "path": "src/compliance.html",
+          "uid": "1d5f1f3148545e4530dd7674ce80b37d625d8c3b"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "870b39db230e6f21f3be8d9baaeb062edb9238e5"
+        },
+        {
+          "path": "src/cookie-policy.html",
+          "uid": "e68145986485a04c9c80173288ab67dfe56e0f44"
+        },
+        {
+          "path": "src/daily-health.html",
+          "uid": "c7f9ff39ac20596d6bf41f884e2e749c969e029a"
+        },
+        {
+          "path": "src/disclaimer.html",
+          "uid": "c6331205f9384df8663b3d52aad4cea988143223"
+        },
+        {
+          "path": "src/family.html",
+          "uid": "cf6fab39134b7f0f274aa66e1e65e3777c12f1f0"
+        },
+        {
+          "path": "src/faq.html",
+          "uid": "7897084f8da1ff94a59d7d4d0f65ff0835ab5ccd"
+        },
+        {
+          "path": "src/favicon.svg",
+          "uid": "34de8c6be56bb652bfa8546c6b555221ab79a621"
+        },
+        {
+          "path": "src/final.css",
+          "uid": "869c0574c30796d86d11a5a52cceeb1c785e772d"
+        },
+        {
+          "path": "src/find-pharmacy-final.css",
+          "uid": "efed04fc78c7518ecf6836b0791b7fe0f39abd4c"
+        },
+        {
+          "path": "src/find-pharmacy-final.js",
+          "uid": "b6fcd30ff19bd48f48fd0618acf0c9e67665d10a"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "0ccfade49403ced7a295bee20c845afaf0bfa973"
+        },
+        {
+          "path": "src/fonts/NotoSansDevanagari-OFL.txt",
+          "uid": "e01e37c5573edf5f4b756cc4eef77e85beddbf74"
+        },
+        {
+          "path": "src/fonts/NotoSansDevanagari.ttf",
+          "uid": "747c9e28e81473c47bcb4ab2fab7978f7c8e459c"
+        },
+        {
+          "path": "src/fonts/OFL.txt",
+          "uid": "525d837a484cdc20696e1afea410d34c971432bf"
+        },
+        {
+          "path": "src/fonts/Poppins-Bold.ttf",
+          "uid": "45e4d582cbb4dab2bbad3f624fad9ae567c66547"
+        },
+        {
+          "path": "src/fonts/Poppins-Medium.ttf",
+          "uid": "e837165aedb031ea74872c5983a3217d1c190a1a"
+        },
+        {
+          "path": "src/fonts/Poppins-Regular.ttf",
+          "uid": "86a425be5a919d86729b85b2bc1d07da5ce413d4"
+        },
+        {
+          "path": "src/fonts/Poppins-SemiBold.ttf",
+          "uid": "622ca6ccbe2f22c5611dffa016b745bd26be154c"
+        },
+        {
+          "path": "src/fonts/source-manifest.json",
+          "uid": "202f4dd29f3f50fa39ed1cc6300f65e917d9aa7d"
+        },
+        {
+          "path": "src/for-you-final.css",
+          "uid": "24861945d225824b27ee6aedb8e0da882ce4845c"
+        },
+        {
+          "path": "src/for-you-final.js",
+          "uid": "91855f88f75726a0a7272fe7610af82b6eb4a487"
+        },
+        {
+          "path": "src/for-you.html",
+          "uid": "02ec0b93e4536dcc21ed33e3f59c2727e2afae21"
+        },
+        {
+          "path": "src/function.css",
+          "uid": "1deed74bceb701e34bc9ce0e2bca9ed3f57415b9"
+        },
+        {
+          "path": "src/governance.html",
+          "uid": "e92aac43c5d2ad97feeb3435ddbba6d216d85939"
+        },
+        {
+          "path": "src/grievance.html",
+          "uid": "b000b59035d2b72357b5a547b6d5eb1b3bd8651f"
+        },
+        {
+          "path": "src/growth.css",
+          "uid": "0c0a3dd664cd7b16d35c8d2e8dbfd9beb95ca04d"
+        },
+        {
+          "path": "src/health-check.html",
+          "uid": "b7ebaff5be0c4df8ca052190f62a85dc8193e80d"
+        },
+        {
+          "path": "src/home-final.css",
+          "uid": "48253a47b10e973059136cc288de86e972cd7de2"
+        },
+        {
+          "path": "src/home-hardening.css",
+          "uid": "d7fafabd620ffaf31c948b62aa7e62a2eb4622a8"
+        },
+        {
+          "path": "src/home-hardening.js",
+          "uid": "777c679308018782bcfd12743560be6588bed4b6"
+        },
+        {
+          "path": "src/home-master.css",
+          "uid": "94701f14e1b28197dc7f7408184094b363681fe5"
+        },
+        {
+          "path": "src/how-it-works-final.css",
+          "uid": "b81db42cba2e046f804d9b349a13e84d77db202d"
+        },
+        {
+          "path": "src/how-it-works-final.js",
+          "uid": "04a2be43c5f29112f9c1e0582f0204940291a6aa"
+        },
+        {
+          "path": "src/how-it-works.html",
+          "uid": "7746bf25c33b0a1de84a4c5b09d1fc01a7405749"
+        },
+        {
+          "path": "src/i18n-dictionary.js",
+          "uid": "ffeb39adcca67be6edf2965d53e303ad2ec42696"
+        },
+        {
+          "path": "src/i18n.css",
+          "uid": "55e740cc67e42fd13b0233546fec5e5ba96b192f"
+        },
+        {
+          "path": "src/i18n.js",
+          "uid": "e2d3feb2549dcc8787cf5a0ad162662438d0615c"
+        },
+        {
+          "path": "src/identity.css",
+          "uid": "1e22a32ae59d73814b5d4809c4c67c3b4a42350f"
+        },
+        {
+          "path": "src/identity.js",
+          "uid": "28e6bb24bf21d42ff1bb881ad23448d95f1ff4e3"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "2567aee5c85bb6b0a4f51dd0b872595d36d41f19"
+        },
+        {
+          "path": "src/join.html",
+          "uid": "c59b6819cdead7f9d14956f42d9b9dfa206443e9"
+        },
+        {
+          "path": "src/local-presence.html",
+          "uid": "04838f134e50da59796751eafdf3a5c220d0c076"
+        },
+        {
+          "path": "src/login.html",
+          "uid": "24127eb4ad47071cefb1e8a48146f1506c77a56c"
+        },
+        {
+          "path": "src/logout.html",
+          "uid": "40cbede8b6bfc6c8d6183ee80fe07cf3d127c896"
+        },
+        {
+          "path": "src/longevity.html",
+          "uid": "146d4763a34b38ea2eca7ac5822eca824d8c0d54"
+        },
+        {
+          "path": "src/marketplace-final.css",
+          "uid": "ee356720da38a0ae555173472ea0cf4ad518ce9d"
+        },
+        {
+          "path": "src/marketplace-final.js",
+          "uid": "7d5c07feeac12abcac4e5f3a26b35909fb6ad95e"
+        },
+        {
+          "path": "src/my-pharmacy.html",
+          "uid": "5f1e9ac8776917711a303cc53bd7efe04e2cf0a9"
+        },
+        {
+          "path": "src/navigation-config.js",
+          "uid": "1cdd4932815ddeb8a685c197376dc05040b008e7"
+        },
+        {
+          "path": "src/navigation.css",
+          "uid": "220deb37ebd769e5e44b394325136cd124347006"
+        },
+        {
+          "path": "src/navmerge.css",
+          "uid": "199e43bd17827d6fbe920f8658da6b4b6de86e7e"
+        },
+        {
+          "path": "src/order-live.js",
+          "uid": "04e8480a089572c76508d1856c0fde596c5f7aa7"
+        },
+        {
+          "path": "src/order.html",
+          "uid": "d1d969172e12ab9b0c2be5bb15eeb26ece6fbb88"
+        },
+        {
+          "path": "src/order.js",
+          "uid": "8df246d1f0d607461f4414dce2f02dc960798b23"
+        },
+        {
+          "path": "src/outcomes.html",
+          "uid": "8674c0751201111c7d49040a1068bb1b9635cff0"
+        },
+        {
+          "path": "src/page-growth.css",
+          "uid": "f2e5b520f27ccca7c2e24feadcb1b8b0372e19a4"
+        },
+        {
+          "path": "src/partner-growth.css",
+          "uid": "84a6e41d6c5777012dedaf9e5b90173d05d52b53"
+        },
+        {
+          "path": "src/partner/ai-workforce.html",
+          "uid": "5223c2ece2d1e2bf7ff9147313e5d7aaddc66f80"
+        },
+        {
+          "path": "src/partner/analytics.html",
+          "uid": "fbdf6d4887d376f7daec56bca01f2f714de12fd5"
+        },
+        {
+          "path": "src/partner/crm.html",
+          "uid": "62f08c7a631604397ddee7b7ae36792ebd49034e"
+        },
+        {
+          "path": "src/partner/customers.html",
+          "uid": "a3baf90d4f87cc4aa2b55a1de142a26188bbd5ce"
+        },
+        {
+          "path": "src/partner/dashboard.html",
+          "uid": "5161434a27f8ec00395376e684cd8e3d134f7873"
+        },
+        {
+          "path": "src/partner/index.html",
+          "uid": "5161434a27f8ec00395376e684cd8e3d134f7873"
+        },
+        {
+          "path": "src/partner/delivery.html",
+          "uid": "412ed6e8e7ca98f3e34ec78752b309987e6f7f91"
+        },
+        {
+          "path": "src/partner/digital-pharmacy.html",
+          "uid": "fe6659a5eb8011e347e03485b920f9eac44905a5"
+        },
+        {
+          "path": "src/partner/exceptions.html",
+          "uid": "569554f1a8a536921c399cc39d420c9a75c779a7"
+        },
+        {
+          "path": "src/partner/fulfilment.html",
+          "uid": "c041a64d4fe515a783cff069d19d620e2446c22c"
+        },
+        {
+          "path": "src/partner/login.html",
+          "uid": "0429e881e00daedff6bf389cfc5514707b5d8501"
+        },
+        {
+          "path": "src/partner/network.html",
+          "uid": "9a473e2186ee5c9b835a960b4592fa460de2644a"
+        },
+        {
+          "path": "src/partner/onboarding.html",
+          "uid": "b118308030dbda28b5e3839995d5e2dcfe20896f"
+        },
+        {
+          "path": "src/partner/orders.html",
+          "uid": "78bd98abd8547fdcc67fae776c11a3e6bbc866c1"
+        },
+        {
+          "path": "src/partner/payments.html",
+          "uid": "9b36bbfb5324acd7aa9a2ef8bc032dcd8306aa97"
+        },
+        {
+          "path": "src/partner/prescriptions.html",
+          "uid": "c864b7f726813b141e11aa6287d72f37c4ae64dd"
+        },
+        {
+          "path": "src/partner/profile.html",
+          "uid": "fa7a022b8fc233016c228595b84e11c5c74d15c4"
+        },
+        {
+          "path": "src/partner/qr.html",
+          "uid": "fb77f015d03b0e826ec8a2747c9166de8984a22c"
+        },
+        {
+          "path": "src/partner/quotes.html",
+          "uid": "515c3da5e291c52de97769effe0187877f7653a2"
+        },
+        {
+          "path": "src/partner/refills.html",
+          "uid": "6f492c651075d1f7274b256796351460b56e3285"
+        },
+        {
+          "path": "src/partner/settlements.html",
+          "uid": "a2171ee254391abfc1e72093e771d4448ad194c9"
+        },
+        {
+          "path": "src/partner/support.html",
+          "uid": "128fbb5cec147d1ace10469ee3205a7f82bfd31c"
+        },
+        {
+          "path": "src/partner/value-ledger.html",
+          "uid": "a323e3675eee59b9ce856a5165c659005aa6365a"
+        },
+        {
+          "path": "src/partner/workspace.html",
+          "uid": "8388948b09e1db3e5892087bc45a8a6cb3eaa86f"
+        },
+        {
+          "path": "src/pharmacy-ai.html",
+          "uid": "6ed20b4f4cfadf02b05fe2fcb6656c7bb747bf41"
+        },
+        {
+          "path": "src/pharmacy-final.css",
+          "uid": "3b2d9f49b767750b121413cba8d70a85f0cb302e"
+        },
+        {
+          "path": "src/pharmacy-final.js",
+          "uid": "3a3511c9669ada662b192097bb50b61f6e7bb712"
+        },
+        {
+          "path": "src/pharmacy-marketplace.html",
+          "uid": "325a2d9c6f299dc7f8043f2100b3dae1de914f83"
+        },
+        {
+          "path": "src/pharmacy-marketplace/pharmacy.html",
+          "uid": "f899cac0b5a339eb8fc23f93a4c7ee86ff658d71"
+        },
+        {
+          "path": "src/pharmacy-network.html",
+          "uid": "3d53809316201219cb2ee5f1b9324253601521fd"
+        },
+        {
+          "path": "src/pharmacy-order-final.css",
+          "uid": "edab0e5ebe2e193cf32c04a13f491080c96814cf"
+        },
+        {
+          "path": "src/pharmacy-order-final.js",
+          "uid": "52e85e907a1eb842d9e5008cb7a5a7f93efc761f"
+        },
+        {
+          "path": "src/pharmacy-partners-final.css",
+          "uid": "987678e683eb737ba8779ab397f648d02b6b6b4a"
+        },
+        {
+          "path": "src/pharmacy-partners-final.js",
+          "uid": "9a5341d0275bef19273f1501e10039c5b2821c3f"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "5e28cbd5e9c38c76ace3df00b656bf904d435d19"
+        },
+        {
+          "path": "src/pharmacy-upload-final.css",
+          "uid": "5c7c1fc89a3047a266f6a75891367549ff39cdd6"
+        },
+        {
+          "path": "src/pharmacy-upload-final.js",
+          "uid": "9a902aa82687559a350cdd81fff1578526388cfb"
+        },
+        {
+          "path": "src/pharmacy.html",
+          "uid": "95a3b1fc14ae080336cdd63d8beda63af57ea4c0"
+        },
+        {
+          "path": "src/pharmacy/cancelled.html",
+          "uid": "117217a88d14579bb86685230e6ac2ca5613ac6b"
+        },
+        {
+          "path": "src/pharmacy/checkout.html",
+          "uid": "dcc045c24771f1595d2ff3c7477bbc9e7885c3c4"
+        },
+        {
+          "path": "src/pharmacy/find-order.html",
+          "uid": "5eda4cd7862f9421c57085f014249f7384a8e859"
+        },
+        {
+          "path": "src/pharmacy/medicine-list.html",
+          "uid": "df5455897ed4621a80092f395c41c82a61edaf28"
+        },
+        {
+          "path": "src/pharmacy/order/index.html",
+          "uid": "5670a5f835e07dfef8fe90cc3fb3609e82fd23ed"
+        },
+        {
+          "path": "src/pharmacy/orders.html",
+          "uid": "aab83522821da8229d84b8a70d4522f5d6e76bff"
+        },
+        {
+          "path": "src/pharmacy/payment/failed.html",
+          "uid": "abcea75ccd8b45c04c426e41964c3d884f7cf20a"
+        },
+        {
+          "path": "src/pharmacy/payment/success.html",
+          "uid": "7981b72c9f0280633dc5668a9d220012b91b439b"
+        },
+        {
+          "path": "src/pharmacy/quote-expired.html",
+          "uid": "cc5f55db9548dc7b97018554268c52411f21b867"
+        },
+        {
+          "path": "src/pharmacy/quote.html",
+          "uid": "c0303abcc01e2befe6f3e12345fda084067f1115"
+        },
+        {
+          "path": "src/pharmacy/refund-status.html",
+          "uid": "168154a303aa8fe5eaa74a5bc60c94674c5594d4"
+        },
+        {
+          "path": "src/pharmacy/reorder.html",
+          "uid": "c11c34b660618f3ec90718a0c5e9aa0ed1fc1163"
+        },
+        {
+          "path": "src/pharmacy/resume.html",
+          "uid": "c13776f84e531fabbabe251b690e56442f426dca"
+        },
+        {
+          "path": "src/pharmacy/review.html",
+          "uid": "09899ca4f914634a012537ba3a75f3646f828f04"
+        },
+        {
+          "path": "src/pharmacy/track.html",
+          "uid": "a2dc957469bac2bfd0afb2ad201d31e1781f2ec3"
+        },
+        {
+          "path": "src/pharmacy/upload.html",
+          "uid": "d40258a48ca785fe42936432e2a453fcc70a6776"
+        },
+        {
+          "path": "src/phase1.css",
+          "uid": "bf2fd67fe6c087253aee2a5964a7f368a3c19077"
+        },
+        {
+          "path": "src/phase1.js",
+          "uid": "535678ff6722a4262d1631f5e40a5742a7cc3800"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "ebb6d60db94cedd60888ebbe03c8a2b5dd6b2271"
+        },
+        {
+          "path": "src/quality.css",
+          "uid": "29bba4fe14a01fe53d8e566fbfdba2222fd38e78"
+        },
+        {
+          "path": "src/refill-final.css",
+          "uid": "15e07176dd6e64d3a0eb3f4377da3caeaaaaadcd"
+        },
+        {
+          "path": "src/refill-final.js",
+          "uid": "ad1c1c84bc918d516ce2981b307857b45f21d926"
+        },
+        {
+          "path": "src/refill-for-pharmacies.html",
+          "uid": "1fead6b02e375a2346ec3953cebbfad659103f6a"
+        },
+        {
+          "path": "src/refill.html",
+          "uid": "680158e0dfc69f66bd1b4acdae15cb52c5c82be8"
+        },
+        {
+          "path": "src/refund-cancellation.html",
+          "uid": "c4b1170d786e76f77032e4d5b2cfd9a60f55ab45"
+        },
+        {
+          "path": "src/report.html",
+          "uid": "64f5e9fb74255c49cfb37f0a240b08c77c161524"
+        },
+        {
+          "path": "src/roadmap.html",
+          "uid": "02b758168810bedd51a24c5597647a9dc664bb0f"
+        },
+        {
+          "path": "src/robots.txt",
+          "uid": "13c8f4f0c66854089bcbcfce30a41581a149b2dd"
+        },
+        {
+          "path": "src/saathi.html",
+          "uid": "39a195c9659f6354b3070c81104c38c79210cd68"
+        },
+        {
+          "path": "src/safety-final.css",
+          "uid": "9d1dc10d3c67bace27093dc8388b39347be96fcb"
+        },
+        {
+          "path": "src/safety-final.js",
+          "uid": "5f6e0e3216ece83e88192ee556146857f1465c04"
+        },
+        {
+          "path": "src/safety.html",
+          "uid": "c457c61938e8711aaca46bc0d483955802be7e8f"
+        },
+        {
+          "path": "src/script.js",
+          "uid": "85fc0906190d395f688a62c89eaf95fbe5c46eb4"
+        },
+        {
+          "path": "src/seekers.html",
+          "uid": "8b629bd63e961b223adc6b3baa8933585e29a6db"
+        },
+        {
+          "path": "src/shipping-delivery.html",
+          "uid": "d4f6a4d50f3b244096ba64cdb906a5f0027834c0"
+        },
+        {
+          "path": "src/site-enhance.js",
+          "uid": "9dabde08775ea1a78fd3b9ddc257f621abd07f75"
+        },
+        {
+          "path": "src/site-shell.css",
+          "uid": "e8302f5faf05de2909a176e3ffaf6f0700207492"
+        },
+        {
+          "path": "src/site-shell.js",
+          "uid": "73ff3cf5ec534becec6c9cf1449cfefc94e5258b"
+        },
+        {
+          "path": "src/site.webmanifest",
+          "uid": "db9ef77d422ec472f5b2afac6baa32b97c8f0b27"
+        },
+        {
+          "path": "src/sitemap.xml",
+          "uid": "79e9e0792f14295bdb2bcc85f6636f93097158fc"
+        },
+        {
+          "path": "src/style.css",
+          "uid": "08404630d2983f9c3a1f9260c05521bc5a1e5ed6"
+        },
+        {
+          "path": "src/support.html",
+          "uid": "e9bdb37c44d1229b30f0eb8654f8e6e0ba696d7f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "e4e68cf9d33dd768c2c3af8443063c2859643e3b"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "d4f3e310600cd468c1dcee59cff046db302c4603"
+        },
+        {
+          "path": "src/verify-otp.html",
+          "uid": "a3f1345c83e085d6de7da8ffc1512a8456016515"
+        },
+        {
+          "path": "src/visual-system.css",
+          "uid": "55448f14fffecd373c7ae7e4045475476841bd6f"
+        },
+        {
+          "path": "src/visual-system.js",
+          "uid": "e30d6e200257489bdf46395d4330a677a0b1344c"
+        },
+        {
+          "path": "src/whatsapp-qr.svg",
+          "uid": "5934e38c430af4b99eb61db43106c34085078b60"
+        },
+        {
+          "path": "src/wm-brand-registry.js",
+          "uid": "d3eadc6e4c898420ff7b2c5cd854157c279c2b90"
+        },
+        {
+          "path": "src/wm-global-shell.js",
+          "uid": "64928c481fe178d310afc55600b1ec7c6b31d049"
+        },
+        {
+          "path": "src/wm-i18n-catalog.js",
+          "uid": "2d1623caf7aa7da1dc25b9a760e851d43e765d0f"
+        },
+        {
+          "path": "src/wm-i18n-review-manifest.json",
+          "uid": "4e77a588d5fcaaead5a1423b3c79c6f9bd66522e"
+        },
+        {
+          "path": "src/wm-i18n.js",
+          "uid": "f682b3bbeefb1a6cfe0312117dbeb5e5e4b51886"
+        },
+        {
+          "path": "src/wm-master-home.css",
+          "uid": "cf4dc8e2982185d86f80e135304a6b336c62c336"
+        },
+        {
+          "path": "src/wm-master-home.js",
+          "uid": "266b305474a8a25caae4b1045ac815e8915b3201"
+        },
+        {
+          "path": "src/wm-runtime-config.js",
+          "uid": "a6d9687c5da8a659e848d285dfadd002bec71a33"
+        },
+        {
+          "path": "src/wm-unified.css",
+          "uid": "336fd3502e0e44e7d206c4ea89ac504bfb6c0660"
+        },
+        {
+          "path": "src/wm-v4-pharmacy-additions.css",
+          "uid": "c889f607f524de5bd5cd64495dff6e9d85aeebe1"
+        },
+        {
+          "path": "src/wm-v4-pharmacy-additions.js",
+          "uid": "fd0858df22aa75ba98bcb60f65c85864a0aa3e48"
+        }
+      ]
+    },
+    {
+      "id": "dpl_Ah7YCPcQYjZKwKCFweZ22RFVyaUN",
+      "project": "whatsmedi-home-public-review",
+      "url": "whatsmedi-home-public-review-avk10ooo0-drsmhealth-2137.vercel.app",
+      "created": "2026-10-16T17:12:52.722Z",
+      "state": "READY",
+      "target": "production",
+      "context": {
+        "totalFiles": 239,
+        "returnedFiles": 239,
+        "truncated": false
+      },
+      "files": [
+        {
+          "path": "src/.vercelignore",
+          "uid": "0b736e1bf0b0feeaacdc5df81082ec010b8238c1"
+        },
+        {
+          "path": "src/.well-known/security.txt",
+          "uid": "ceb0c2c83cfeccee2b26eb381fe233658b045223"
+        },
+        {
+          "path": "src/404.html",
+          "uid": "02ca10cec0099b32b5ddfb0c95fa0eb00f917cd7"
+        },
+        {
+          "path": "src/about.html",
+          "uid": "22c814b1d4053bbac154574275a2bd369974f5f8"
+        },
+        {
+          "path": "src/accessibility.html",
+          "uid": "8979cca60161067e50e2f7ae3eefa7aaf6666200"
+        },
+        {
+          "path": "src/accessibility.js",
+          "uid": "a660556b04f5c0901535dd578867720fc470cdf6"
+        },
+        {
+          "path": "src/account-deletion.html",
+          "uid": "ca3a7ca95625c48239d1dbf097457a770411028a"
+        },
+        {
+          "path": "src/account.html",
+          "uid": "3e071dd13df48e84c1a42fddf58abcf5a07f9733"
+        },
+        {
+          "path": "src/account/addresses.html",
+          "uid": "22aee639ebb4efbf037466359846df7afbb71d06"
+        },
+        {
+          "path": "src/account/consent.html",
+          "uid": "a9d3d30019fe558279a8720da45eb5428acae2f1"
+        },
+        {
+          "path": "src/account/family.html",
+          "uid": "750e6e2e6cb6528328ddbeb724c24924398d4cf2"
+        },
+        {
+          "path": "src/account/health-context.html",
+          "uid": "b97754e834672a53524f1b6f8a369fe8992a6375"
+        },
+        {
+          "path": "src/account/orders.html",
+          "uid": "6fde7fce2aa5a8662fd9505ae06cc87ff48ee3da"
+        },
+        {
+          "path": "src/account/payments.html",
+          "uid": "47558c15a5cdc451d7d040915cca31e51531a92c"
+        },
+        {
+          "path": "src/account/prescriptions.html",
+          "uid": "e88bdb5888f6eae828a392a4ef58498635a6c812"
+        },
+        {
+          "path": "src/account/profile.html",
+          "uid": "a5c2304d70b3a392733309b71239ba9e62fec861"
+        },
+        {
+          "path": "src/account/refills.html",
+          "uid": "58576856df9f6c8e3bd2869c9391448c400c7e45"
+        },
+        {
+          "path": "src/account/support.html",
+          "uid": "15862bb243dcc5c820e064b76596354f43df75a2"
+        },
+        {
+          "path": "src/admin/analytics.html",
+          "uid": "3b2b9dad45e5759bbbd41922990e76e59c05ed35"
+        },
+        {
+          "path": "src/admin/audit.html",
+          "uid": "2c80c9a7bdb8eeaebef04e88bb5a01b689b9df91"
+        },
+        {
+          "path": "src/admin/campaigns.html",
+          "uid": "5f19526bb619ebff3f370f6cf85aca6611371301"
+        },
+        {
+          "path": "src/admin/compliance.html",
+          "uid": "eb90b035aed288835dee708f5c46f163dc35e686"
+        },
+        {
+          "path": "src/admin/context.html",
+          "uid": "e34143e7916edf7c61ca3b53e2a432d0f5bef829"
+        },
+        {
+          "path": "src/admin/crm.html",
+          "uid": "deb15a421ddf7d2d01a311d251bfe08461cf158d"
+        },
+        {
+          "path": "src/admin/customers.html",
+          "uid": "eeec7c7666c9bda241dcf486bbd542977f9b5b1e"
+        },
+        {
+          "path": "src/admin/delivery-exceptions.html",
+          "uid": "ee58825f40cc6d6d014d2640b3d7dea1b6d0f6e1"
+        },
+        {
+          "path": "src/admin/human-escalation.html",
+          "uid": "e0c526522b94246bd071396157dabb4a05341be4"
+        },
+        {
+          "path": "src/admin/index.html",
+          "uid": "2a0db2523798331e44423ec89ea892d110b81917"
+        },
+        {
+          "path": "src/admin/login.html",
+          "uid": "5527526a75a80bd314c0b2b8bae5e37dfc081e09"
+        },
+        {
+          "path": "src/admin/model-evaluation.html",
+          "uid": "9e5ba1df33a7900ae157de0dea54a651c69b2342"
+        },
+        {
+          "path": "src/admin/orchestration.html",
+          "uid": "e16eead1381dafe5f06e6e19189affe6419a4f0b"
+        },
+        {
+          "path": "src/admin/orders.html",
+          "uid": "d8b98a26e9fbf3b6cace74d67953394c66e72a7a"
+        },
+        {
+          "path": "src/admin/outcomes.html",
+          "uid": "3e98b48ae9e785fbad5c8cef16eb76ba243a014a"
+        },
+        {
+          "path": "src/admin/payments.html",
+          "uid": "86df82f1158347630483409073380c6b90a22037"
+        },
+        {
+          "path": "src/admin/pharmacies.html",
+          "uid": "ba4ca46b60293ca4b9270a1942c037c80554d8b2"
+        },
+        {
+          "path": "src/admin/prescription-audit.html",
+          "uid": "4d91be30a190bbdcb0ba813e50589f678fd461c1"
+        },
+        {
+          "path": "src/admin/refunds.html",
+          "uid": "8ddfd9f2c43b0b10fc47a7cf04159185e7dca921"
+        },
+        {
+          "path": "src/admin/roles.html",
+          "uid": "2e4c2c7b1816f16e44ab89a9b34d24b1de514ea4"
+        },
+        {
+          "path": "src/admin/safety-incidents.html",
+          "uid": "f9bb3e0f61a1482ab2676d2b31e20177b91262f7"
+        },
+        {
+          "path": "src/admin/settings.html",
+          "uid": "c356e6391c43b0d21acc17b83753b7e17d56b40b"
+        },
+        {
+          "path": "src/admin/settlements.html",
+          "uid": "0e224cd3b0ca5a65f2977ae015aace2e94c4c1d3"
+        },
+        {
+          "path": "src/admin/support.html",
+          "uid": "e394bb41033ff01901874c779c6136aa1d6ce7ac"
+        },
+        {
+          "path": "src/admin/verification.html",
+          "uid": "536f3a41c60fe3b62998b2a36f0e79d668352c13"
+        },
+        {
+          "path": "src/app.css",
+          "uid": "43d60cba3c4cd1f3044f3c2ef23cf86fbf5cf63d"
+        },
+        {
+          "path": "src/app.js",
+          "uid": "3d7aca5b7644732f900a715906c4af0c38d674c6"
+        },
+        {
+          "path": "src/ask.html",
+          "uid": "52a673cbc0657186e6d11b3d6032b807425e2b37"
+        },
+        {
+          "path": "src/blog.html",
+          "uid": "c8f281fcdd721ab6c0f16a7b12686cfc736e8e0a"
+        },
+        {
+          "path": "src/blog/hyperlocal-pharmacy-marketplace.html",
+          "uid": "0ff35549c641a63366dfe5fbb2d8593a4d14f81d"
+        },
+        {
+          "path": "src/blog/pharmacist-control.html",
+          "uid": "8d8d64c671e5e7f1e942cbc99e4d80bd70d6bf33"
+        },
+        {
+          "path": "src/blog/refill-repeat.html",
+          "uid": "f701645df0d761b235b5975007af21131b6f6d75"
+        },
+        {
+          "path": "src/brand-law.css",
+          "uid": "e8ef1af4a8ecb1df9a1b5e77f74ce37a173420c1"
+        },
+        {
+          "path": "src/brand.css",
+          "uid": "1ffd380961f02b79bb3567a195b8ec9ecfa1bb8f"
+        },
+        {
+          "path": "src/brand.js",
+          "uid": "1fcde415fa938353d01bb526d2e3c20d7429d485"
+        },
+        {
+          "path": "src/brand/apple-touch-icon-180x180.png",
+          "uid": "440b31e7a9883ed49185c6a96b64d69fba54aa46"
+        },
+        {
+          "path": "src/brand/favicon-16x16.png",
+          "uid": "d223209c489e2ffefc75be548bb44976d9a8ccbe"
+        },
+        {
+          "path": "src/brand/favicon-32x32.png",
+          "uid": "bda20112ebdd413d60e88b42c893266cbdbc4af4"
+        },
+        {
+          "path": "src/brand/favicon-48x48.png",
+          "uid": "df860aa6de24537778c60bdff7f67f678b6719e1"
+        },
+        {
+          "path": "src/brand/favicon-64x64.png",
+          "uid": "616ac50180860075f9974ccfffcfae7ffcfc4b16"
+        },
+        {
+          "path": "src/brand/favicon.ico",
+          "uid": "a871b510645c72cbae1513940a264682779f9e10"
+        },
+        {
+          "path": "src/brand/icon-192x192.png",
+          "uid": "8cdcd2ec2489491a2221e52ae1f894b276a0bec6"
+        },
+        {
+          "path": "src/brand/icon-512x512.png",
+          "uid": "a5125487d0b0c41e1832143535e82bd556541a75"
+        },
+        {
+          "path": "src/brand/icon-dark-navy-512x512.png",
+          "uid": "cbabc5d5bbcf763cb88bf5af98ee4cad103c014b"
+        },
+        {
+          "path": "src/brand/icon-maskable-192x192.png",
+          "uid": "246c37f3f2c42813fef25737e0cfe72eafa89160"
+        },
+        {
+          "path": "src/brand/icon-maskable-512x512.png",
+          "uid": "a1cfa4e11d22a4ffc91e899dd524cc07b8672c4f"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-dark-mode-2x.png",
+          "uid": "d58f882a3ce018289af0b9e61c07566477142659"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-dark-mode-transparent.png",
+          "uid": "0d598519558ab3427a0dcbc2c7700b3fba74da3e"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-original-proportions-transparent.png",
+          "uid": "329d61612be3a39119b4c09c3a1eac4ae93daa8f"
+        },
+        {
+          "path": "src/brand/whatsmedi-full-transparent-2x.png",
+          "uid": "13c3448a512c8fa8daf363da879e7773bd50281a"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-dark-1600x280.png",
+          "uid": "9eda42e718a7856bb201966183c29a26e011042e"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-dark-800x140.png",
+          "uid": "fe55e1139cf5d6d621f0ee76e982e639c8ce890c"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-light-1600x280.png",
+          "uid": "148f44750a06be334b43f1f782134b37b040d812"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-compact-light-800x140.png",
+          "uid": "04edde007db36e388631db06bab984e7ef1a0d2d"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-dark-1600x400.png",
+          "uid": "4cfc5d66c9223f65c6f8469143fa6c1e83a91f0a"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-dark-800x200.png",
+          "uid": "129583fcbfea4d840b796b108fd20a14d7199bda"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-light-1600x400.png",
+          "uid": "c952942548922678f79f6f8efe13b30f6a38486b"
+        },
+        {
+          "path": "src/brand/whatsmedi-header-light-800x200.png",
+          "uid": "bb582f0ee75a03cdf544d5b2a8fa26e9e47bbef9"
+        },
+        {
+          "path": "src/brand/whatsmedi-infinity-symbol-transparent-original.png",
+          "uid": "c3fa59e8c66f9ed50b5d64863b7b705762828763"
+        },
+        {
+          "path": "src/brand/whatsmedi-open-graph-1200x630.jpg",
+          "uid": "1d305dba5c3fda73b2185ff22f22da98b7f815ac"
+        },
+        {
+          "path": "src/brand/whatsmedi-open-graph-dark-1200x630.jpg",
+          "uid": "f2f62877ddf78a89b92017f94be335966de9a90f"
+        },
+        {
+          "path": "src/brand/whatsmedi-symbol-square-transparent-1024.png",
+          "uid": "8aaba3f757eaeaa1cf6d784c54b8217a21aec1d0"
+        },
+        {
+          "path": "src/brand/whatsmedi-symbol-square-transparent-512.png",
+          "uid": "27b62ba1c99c1ccd4ed7898c0408a25824dc149e"
+        },
+        {
+          "path": "src/brand/whatsmedi-wordmark-transparent.png",
+          "uid": "7551e226c785bb06337778ff6084fd4f36e02dfa"
+        },
+        {
+          "path": "src/canonical-shell.css",
+          "uid": "48d550c99e17b0c5a2ddc2bde427b4ecf7a40d50"
+        },
+        {
+          "path": "src/canonical-shell.js",
+          "uid": "bb6c84d22adf1cf0e9bf69fc933672ce9d9ad652"
+        },
+        {
+          "path": "src/compliance.html",
+          "uid": "1d5f1f3148545e4530dd7674ce80b37d625d8c3b"
+        },
+        {
+          "path": "src/contact.html",
+          "uid": "870b39db230e6f21f3be8d9baaeb062edb9238e5"
+        },
+        {
+          "path": "src/cookie-policy.html",
+          "uid": "e68145986485a04c9c80173288ab67dfe56e0f44"
+        },
+        {
+          "path": "src/daily-health.html",
+          "uid": "c7f9ff39ac20596d6bf41f884e2e749c969e029a"
+        },
+        {
+          "path": "src/disclaimer.html",
+          "uid": "c6331205f9384df8663b3d52aad4cea988143223"
+        },
+        {
+          "path": "src/family.html",
+          "uid": "cf6fab39134b7f0f274aa66e1e65e3777c12f1f0"
+        },
+        {
+          "path": "src/faq.html",
+          "uid": "7897084f8da1ff94a59d7d4d0f65ff0835ab5ccd"
+        },
+        {
+          "path": "src/favicon.svg",
+          "uid": "34de8c6be56bb652bfa8546c6b555221ab79a621"
+        },
+        {
+          "path": "src/final.css",
+          "uid": "869c0574c30796d86d11a5a52cceeb1c785e772d"
+        },
+        {
+          "path": "src/find-pharmacy-final.css",
+          "uid": "efed04fc78c7518ecf6836b0791b7fe0f39abd4c"
+        },
+        {
+          "path": "src/find-pharmacy-final.js",
+          "uid": "b6fcd30ff19bd48f48fd0618acf0c9e67665d10a"
+        },
+        {
+          "path": "src/find-pharmacy.html",
+          "uid": "0ccfade49403ced7a295bee20c845afaf0bfa973"
+        },
+        {
+          "path": "src/fonts/NotoSansDevanagari-OFL.txt",
+          "uid": "e01e37c5573edf5f4b756cc4eef77e85beddbf74"
+        },
+        {
+          "path": "src/fonts/NotoSansDevanagari.ttf",
+          "uid": "747c9e28e81473c47bcb4ab2fab7978f7c8e459c"
+        },
+        {
+          "path": "src/fonts/OFL.txt",
+          "uid": "525d837a484cdc20696e1afea410d34c971432bf"
+        },
+        {
+          "path": "src/fonts/Poppins-Bold.ttf",
+          "uid": "45e4d582cbb4dab2bbad3f624fad9ae567c66547"
+        },
+        {
+          "path": "src/fonts/Poppins-Medium.ttf",
+          "uid": "e837165aedb031ea74872c5983a3217d1c190a1a"
+        },
+        {
+          "path": "src/fonts/Poppins-Regular.ttf",
+          "uid": "86a425be5a919d86729b85b2bc1d07da5ce413d4"
+        },
+        {
+          "path": "src/fonts/Poppins-SemiBold.ttf",
+          "uid": "622ca6ccbe2f22c5611dffa016b745bd26be154c"
+        },
+        {
+          "path": "src/fonts/source-manifest.json",
+          "uid": "202f4dd29f3f50fa39ed1cc6300f65e917d9aa7d"
+        },
+        {
+          "path": "src/for-you-final.css",
+          "uid": "24861945d225824b27ee6aedb8e0da882ce4845c"
+        },
+        {
+          "path": "src/for-you-final.js",
+          "uid": "91855f88f75726a0a7272fe7610af82b6eb4a487"
+        },
+        {
+          "path": "src/for-you.html",
+          "uid": "02ec0b93e4536dcc21ed33e3f59c2727e2afae21"
+        },
+        {
+          "path": "src/function.css",
+          "uid": "1deed74bceb701e34bc9ce0e2bca9ed3f57415b9"
+        },
+        {
+          "path": "src/governance.html",
+          "uid": "e92aac43c5d2ad97feeb3435ddbba6d216d85939"
+        },
+        {
+          "path": "src/grievance.html",
+          "uid": "b000b59035d2b72357b5a547b6d5eb1b3bd8651f"
+        },
+        {
+          "path": "src/growth.css",
+          "uid": "0c0a3dd664cd7b16d35c8d2e8dbfd9beb95ca04d"
+        },
+        {
+          "path": "src/health-check.html",
+          "uid": "b7ebaff5be0c4df8ca052190f62a85dc8193e80d"
+        },
+        {
+          "path": "src/home-final.css",
+          "uid": "48253a47b10e973059136cc288de86e972cd7de2"
+        },
+        {
+          "path": "src/home-hardening.css",
+          "uid": "d7fafabd620ffaf31c948b62aa7e62a2eb4622a8"
+        },
+        {
+          "path": "src/home-hardening.js",
+          "uid": "777c679308018782bcfd12743560be6588bed4b6"
+        },
+        {
+          "path": "src/home-master.css",
+          "uid": "94701f14e1b28197dc7f7408184094b363681fe5"
+        },
+        {
+          "path": "src/how-it-works-final.css",
+          "uid": "b81db42cba2e046f804d9b349a13e84d77db202d"
+        },
+        {
+          "path": "src/how-it-works-final.js",
+          "uid": "04a2be43c5f29112f9c1e0582f0204940291a6aa"
+        },
+        {
+          "path": "src/how-it-works.html",
+          "uid": "7746bf25c33b0a1de84a4c5b09d1fc01a7405749"
+        },
+        {
+          "path": "src/i18n-dictionary.js",
+          "uid": "ffeb39adcca67be6edf2965d53e303ad2ec42696"
+        },
+        {
+          "path": "src/i18n.css",
+          "uid": "55e740cc67e42fd13b0233546fec5e5ba96b192f"
+        },
+        {
+          "path": "src/i18n.js",
+          "uid": "e2d3feb2549dcc8787cf5a0ad162662438d0615c"
+        },
+        {
+          "path": "src/identity.css",
+          "uid": "1e22a32ae59d73814b5d4809c4c67c3b4a42350f"
+        },
+        {
+          "path": "src/identity.js",
+          "uid": "28e6bb24bf21d42ff1bb881ad23448d95f1ff4e3"
+        },
+        {
+          "path": "src/index.html",
+          "uid": "2567aee5c85bb6b0a4f51dd0b872595d36d41f19"
+        },
+        {
+          "path": "src/join.html",
+          "uid": "c59b6819cdead7f9d14956f42d9b9dfa206443e9"
+        },
+        {
+          "path": "src/local-presence.html",
+          "uid": "04838f134e50da59796751eafdf3a5c220d0c076"
+        },
+        {
+          "path": "src/login.html",
+          "uid": "24127eb4ad47071cefb1e8a48146f1506c77a56c"
+        },
+        {
+          "path": "src/logout.html",
+          "uid": "40cbede8b6bfc6c8d6183ee80fe07cf3d127c896"
+        },
+        {
+          "path": "src/longevity.html",
+          "uid": "146d4763a34b38ea2eca7ac5822eca824d8c0d54"
+        },
+        {
+          "path": "src/marketplace-final.css",
+          "uid": "ee356720da38a0ae555173472ea0cf4ad518ce9d"
+        },
+        {
+          "path": "src/marketplace-final.js",
+          "uid": "7d5c07feeac12abcac4e5f3a26b35909fb6ad95e"
+        },
+        {
+          "path": "src/my-pharmacy.html",
+          "uid": "5f1e9ac8776917711a303cc53bd7efe04e2cf0a9"
+        },
+        {
+          "path": "src/navigation-config.js",
+          "uid": "1cdd4932815ddeb8a685c197376dc05040b008e7"
+        },
+        {
+          "path": "src/navigation.css",
+          "uid": "220deb37ebd769e5e44b394325136cd124347006"
+        },
+        {
+          "path": "src/navmerge.css",
+          "uid": "199e43bd17827d6fbe920f8658da6b4b6de86e7e"
+        },
+        {
+          "path": "src/order-live.js",
+          "uid": "04e8480a089572c76508d1856c0fde596c5f7aa7"
+        },
+        {
+          "path": "src/order.html",
+          "uid": "d1d969172e12ab9b0c2be5bb15eeb26ece6fbb88"
+        },
+        {
+          "path": "src/order.js",
+          "uid": "8df246d1f0d607461f4414dce2f02dc960798b23"
+        },
+        {
+          "path": "src/outcomes.html",
+          "uid": "8674c0751201111c7d49040a1068bb1b9635cff0"
+        },
+        {
+          "path": "src/page-growth.css",
+          "uid": "f2e5b520f27ccca7c2e24feadcb1b8b0372e19a4"
+        },
+        {
+          "path": "src/partner-growth.css",
+          "uid": "84a6e41d6c5777012dedaf9e5b90173d05d52b53"
+        },
+        {
+          "path": "src/partner/ai-workforce.html",
+          "uid": "5223c2ece2d1e2bf7ff9147313e5d7aaddc66f80"
+        },
+        {
+          "path": "src/partner/analytics.html",
+          "uid": "fbdf6d4887d376f7daec56bca01f2f714de12fd5"
+        },
+        {
+          "path": "src/partner/crm.html",
+          "uid": "62f08c7a631604397ddee7b7ae36792ebd49034e"
+        },
+        {
+          "path": "src/partner/customers.html",
+          "uid": "a3baf90d4f87cc4aa2b55a1de142a26188bbd5ce"
+        },
+        {
+          "path": "src/partner/dashboard.html",
+          "uid": "5161434a27f8ec00395376e684cd8e3d134f7873"
+        },
+        {
+          "path": "src/partner/index.html",
+          "uid": "5161434a27f8ec00395376e684cd8e3d134f7873"
+        },
+        {
+          "path": "src/partner/delivery.html",
+          "uid": "412ed6e8e7ca98f3e34ec78752b309987e6f7f91"
+        },
+        {
+          "path": "src/partner/digital-pharmacy.html",
+          "uid": "fe6659a5eb8011e347e03485b920f9eac44905a5"
+        },
+        {
+          "path": "src/partner/exceptions.html",
+          "uid": "569554f1a8a536921c399cc39d420c9a75c779a7"
+        },
+        {
+          "path": "src/partner/fulfilment.html",
+          "uid": "c041a64d4fe515a783cff069d19d620e2446c22c"
+        },
+        {
+          "path": "src/partner/login.html",
+          "uid": "0429e881e00daedff6bf389cfc5514707b5d8501"
+        },
+        {
+          "path": "src/partner/network.html",
+          "uid": "9a473e2186ee5c9b835a960b4592fa460de2644a"
+        },
+        {
+          "path": "src/partner/onboarding.html",
+          "uid": "b118308030dbda28b5e3839995d5e2dcfe20896f"
+        },
+        {
+          "path": "src/partner/orders.html",
+          "uid": "78bd98abd8547fdcc67fae776c11a3e6bbc866c1"
+        },
+        {
+          "path": "src/partner/payments.html",
+          "uid": "9b36bbfb5324acd7aa9a2ef8bc032dcd8306aa97"
+        },
+        {
+          "path": "src/partner/prescriptions.html",
+          "uid": "c864b7f726813b141e11aa6287d72f37c4ae64dd"
+        },
+        {
+          "path": "src/partner/profile.html",
+          "uid": "fa7a022b8fc233016c228595b84e11c5c74d15c4"
+        },
+        {
+          "path": "src/partner/qr.html",
+          "uid": "fb77f015d03b0e826ec8a2747c9166de8984a22c"
+        },
+        {
+          "path": "src/partner/quotes.html",
+          "uid": "515c3da5e291c52de97769effe0187877f7653a2"
+        },
+        {
+          "path": "src/partner/refills.html",
+          "uid": "6f492c651075d1f7274b256796351460b56e3285"
+        },
+        {
+          "path": "src/partner/settlements.html",
+          "uid": "a2171ee254391abfc1e72093e771d4448ad194c9"
+        },
+        {
+          "path": "src/partner/support.html",
+          "uid": "128fbb5cec147d1ace10469ee3205a7f82bfd31c"
+        },
+        {
+          "path": "src/partner/value-ledger.html",
+          "uid": "a323e3675eee59b9ce856a5165c659005aa6365a"
+        },
+        {
+          "path": "src/partner/workspace.html",
+          "uid": "8388948b09e1db3e5892087bc45a8a6cb3eaa86f"
+        },
+        {
+          "path": "src/pharmacy-ai.html",
+          "uid": "6ed20b4f4cfadf02b05fe2fcb6656c7bb747bf41"
+        },
+        {
+          "path": "src/pharmacy-final.css",
+          "uid": "3b2d9f49b767750b121413cba8d70a85f0cb302e"
+        },
+        {
+          "path": "src/pharmacy-final.js",
+          "uid": "3a3511c9669ada662b192097bb50b61f6e7bb712"
+        },
+        {
+          "path": "src/pharmacy-marketplace.html",
+          "uid": "325a2d9c6f299dc7f8043f2100b3dae1de914f83"
+        },
+        {
+          "path": "src/pharmacy-marketplace/pharmacy.html",
+          "uid": "f899cac0b5a339eb8fc23f93a4c7ee86ff658d71"
+        },
+        {
+          "path": "src/pharmacy-network.html",
+          "uid": "3d53809316201219cb2ee5f1b9324253601521fd"
+        },
+        {
+          "path": "src/pharmacy-order-final.css",
+          "uid": "edab0e5ebe2e193cf32c04a13f491080c96814cf"
+        },
+        {
+          "path": "src/pharmacy-order-final.js",
+          "uid": "52e85e907a1eb842d9e5008cb7a5a7f93efc761f"
+        },
+        {
+          "path": "src/pharmacy-partners-final.css",
+          "uid": "987678e683eb737ba8779ab397f648d02b6b6b4a"
+        },
+        {
+          "path": "src/pharmacy-partners-final.js",
+          "uid": "9a5341d0275bef19273f1501e10039c5b2821c3f"
+        },
+        {
+          "path": "src/pharmacy-partners.html",
+          "uid": "5e28cbd5e9c38c76ace3df00b656bf904d435d19"
+        },
+        {
+          "path": "src/pharmacy-upload-final.css",
+          "uid": "5c7c1fc89a3047a266f6a75891367549ff39cdd6"
+        },
+        {
+          "path": "src/pharmacy-upload-final.js",
+          "uid": "9a902aa82687559a350cdd81fff1578526388cfb"
+        },
+        {
+          "path": "src/pharmacy.html",
+          "uid": "95a3b1fc14ae080336cdd63d8beda63af57ea4c0"
+        },
+        {
+          "path": "src/pharmacy/cancelled.html",
+          "uid": "117217a88d14579bb86685230e6ac2ca5613ac6b"
+        },
+        {
+          "path": "src/pharmacy/checkout.html",
+          "uid": "dcc045c24771f1595d2ff3c7477bbc9e7885c3c4"
+        },
+        {
+          "path": "src/pharmacy/find-order.html",
+          "uid": "5eda4cd7862f9421c57085f014249f7384a8e859"
+        },
+        {
+          "path": "src/pharmacy/medicine-list.html",
+          "uid": "df5455897ed4621a80092f395c41c82a61edaf28"
+        },
+        {
+          "path": "src/pharmacy/order/index.html",
+          "uid": "5670a5f835e07dfef8fe90cc3fb3609e82fd23ed"
+        },
+        {
+          "path": "src/pharmacy/orders.html",
+          "uid": "aab83522821da8229d84b8a70d4522f5d6e76bff"
+        },
+        {
+          "path": "src/pharmacy/payment/failed.html",
+          "uid": "abcea75ccd8b45c04c426e41964c3d884f7cf20a"
+        },
+        {
+          "path": "src/pharmacy/payment/success.html",
+          "uid": "7981b72c9f0280633dc5668a9d220012b91b439b"
+        },
+        {
+          "path": "src/pharmacy/quote-expired.html",
+          "uid": "cc5f55db9548dc7b97018554268c52411f21b867"
+        },
+        {
+          "path": "src/pharmacy/quote.html",
+          "uid": "c0303abcc01e2befe6f3e12345fda084067f1115"
+        },
+        {
+          "path": "src/pharmacy/refund-status.html",
+          "uid": "168154a303aa8fe5eaa74a5bc60c94674c5594d4"
+        },
+        {
+          "path": "src/pharmacy/reorder.html",
+          "uid": "c11c34b660618f3ec90718a0c5e9aa0ed1fc1163"
+        },
+        {
+          "path": "src/pharmacy/resume.html",
+          "uid": "c13776f84e531fabbabe251b690e56442f426dca"
+        },
+        {
+          "path": "src/pharmacy/review.html",
+          "uid": "09899ca4f914634a012537ba3a75f3646f828f04"
+        },
+        {
+          "path": "src/pharmacy/track.html",
+          "uid": "a2dc957469bac2bfd0afb2ad201d31e1781f2ec3"
+        },
+        {
+          "path": "src/pharmacy/upload.html",
+          "uid": "d40258a48ca785fe42936432e2a453fcc70a6776"
+        },
+        {
+          "path": "src/phase1.css",
+          "uid": "bf2fd67fe6c087253aee2a5964a7f368a3c19077"
+        },
+        {
+          "path": "src/phase1.js",
+          "uid": "535678ff6722a4262d1631f5e40a5742a7cc3800"
+        },
+        {
+          "path": "src/privacy.html",
+          "uid": "ebb6d60db94cedd60888ebbe03c8a2b5dd6b2271"
+        },
+        {
+          "path": "src/quality.css",
+          "uid": "29bba4fe14a01fe53d8e566fbfdba2222fd38e78"
+        },
+        {
+          "path": "src/refill-final.css",
+          "uid": "15e07176dd6e64d3a0eb3f4377da3caeaaaaadcd"
+        },
+        {
+          "path": "src/refill-final.js",
+          "uid": "ad1c1c84bc918d516ce2981b307857b45f21d926"
+        },
+        {
+          "path": "src/refill-for-pharmacies.html",
+          "uid": "1fead6b02e375a2346ec3953cebbfad659103f6a"
+        },
+        {
+          "path": "src/refill.html",
+          "uid": "680158e0dfc69f66bd1b4acdae15cb52c5c82be8"
+        },
+        {
+          "path": "src/refund-cancellation.html",
+          "uid": "c4b1170d786e76f77032e4d5b2cfd9a60f55ab45"
+        },
+        {
+          "path": "src/report.html",
+          "uid": "64f5e9fb74255c49cfb37f0a240b08c77c161524"
+        },
+        {
+          "path": "src/roadmap.html",
+          "uid": "02b758168810bedd51a24c5597647a9dc664bb0f"
+        },
+        {
+          "path": "src/robots.txt",
+          "uid": "13c8f4f0c66854089bcbcfce30a41581a149b2dd"
+        },
+        {
+          "path": "src/saathi.html",
+          "uid": "39a195c9659f6354b3070c81104c38c79210cd68"
+        },
+        {
+          "path": "src/safety-final.css",
+          "uid": "9d1dc10d3c67bace27093dc8388b39347be96fcb"
+        },
+        {
+          "path": "src/safety-final.js",
+          "uid": "5f6e0e3216ece83e88192ee556146857f1465c04"
+        },
+        {
+          "path": "src/safety.html",
+          "uid": "c457c61938e8711aaca46bc0d483955802be7e8f"
+        },
+        {
+          "path": "src/script.js",
+          "uid": "85fc0906190d395f688a62c89eaf95fbe5c46eb4"
+        },
+        {
+          "path": "src/seekers.html",
+          "uid": "8b629bd63e961b223adc6b3baa8933585e29a6db"
+        },
+        {
+          "path": "src/shipping-delivery.html",
+          "uid": "d4f6a4d50f3b244096ba64cdb906a5f0027834c0"
+        },
+        {
+          "path": "src/site-enhance.js",
+          "uid": "9dabde08775ea1a78fd3b9ddc257f621abd07f75"
+        },
+        {
+          "path": "src/site-shell.css",
+          "uid": "e8302f5faf05de2909a176e3ffaf6f0700207492"
+        },
+        {
+          "path": "src/site-shell.js",
+          "uid": "73ff3cf5ec534becec6c9cf1449cfefc94e5258b"
+        },
+        {
+          "path": "src/site.webmanifest",
+          "uid": "db9ef77d422ec472f5b2afac6baa32b97c8f0b27"
+        },
+        {
+          "path": "src/sitemap.xml",
+          "uid": "79e9e0792f14295bdb2bcc85f6636f93097158fc"
+        },
+        {
+          "path": "src/style.css",
+          "uid": "08404630d2983f9c3a1f9260c05521bc5a1e5ed6"
+        },
+        {
+          "path": "src/support.html",
+          "uid": "e9bdb37c44d1229b30f0eb8654f8e6e0ba696d7f"
+        },
+        {
+          "path": "src/terms.html",
+          "uid": "e4e68cf9d33dd768c2c3af8443063c2859643e3b"
+        },
+        {
+          "path": "src/vercel.json",
+          "uid": "d4f3e310600cd468c1dcee59cff046db302c4603"
+        },
+        {
+          "path": "src/verify-otp.html",
+          "uid": "a3f1345c83e085d6de7da8ffc1512a8456016515"
+        },
+        {
+          "path": "src/visual-system.css",
+          "uid": "55448f14fffecd373c7ae7e4045475476841bd6f"
+        },
+        {
+          "path": "src/visual-system.js",
+          "uid": "e30d6e200257489bdf46395d4330a677a0b1344c"
+        },
+        {
+          "path": "src/whatsapp-qr.svg",
+          "uid": "5934e38c430af4b99eb61db43106c34085078b60"
+        },
+        {
+          "path": "src/wm-brand-registry.js",
+          "uid": "d3eadc6e4c898420ff7b2c5cd854157c279c2b90"
+        },
+        {
+          "path": "src/wm-global-shell.js",
+          "uid": "64928c481fe178d310afc55600b1ec7c6b31d049"
+        },
+        {
+          "path": "src/wm-i18n-catalog.js",
+          "uid": "2d1623caf7aa7da1dc25b9a760e851d43e765d0f"
+        },
+        {
+          "path": "src/wm-i18n-review-manifest.json",
+          "uid": "4e77a588d5fcaaead5a1423b3c79c6f9bd66522e"
+        },
+        {
+          "path": "src/wm-i18n.js",
+          "uid": "f682b3bbeefb1a6cfe0312117dbeb5e5e4b51886"
+        },
+        {
+          "path": "src/wm-master-home.css",
+          "uid": "cf4dc8e2982185d86f80e135304a6b336c62c336"
+        },
+        {
+          "path": "src/wm-master-home.js",
+          "uid": "266b305474a8a25caae4b1045ac815e8915b3201"
+        },
+        {
+          "path": "src/wm-runtime-config.js",
+          "uid": "a6d9687c5da8a659e848d285dfadd002bec71a33"
+        },
+        {
+          "path": "src/wm-unified.css",
+          "uid": "5294f8c6449b08cd1a2f4ad56f24a1f9474f010b"
+        },
+        {
+          "path": "src/wm-v4-pharmacy-additions.css",
+          "uid": "c889f607f524de5bd5cd64495dff6e9d85aeebe1"
+        },
+        {
+          "path": "src/wm-v4-pharmacy-additions.js",
+          "uid": "fd0858df22aa75ba98bcb60f65c85864a0aa3e48"
+        }
+      ]
+    }
+  ]
+}

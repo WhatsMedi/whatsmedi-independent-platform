@@ -1,0 +1,130 @@
+{
+  "scope": "Previously built in-house preview candidates only. Inert content-addressed archive; no deployment or runtime activation. Source ownership subject to confirmation. No vendor/WACRM files. Hash validated before copying. No claims of complete backup.",
+  "recovered": [
+    {
+      "path": "docs/consolidation/recovered-source/objects/b9b4a8e4b3835892217216416637cefa449bf696.source",
+      "uid": "b9b4a8e4b3835892217216416637cefa449bf696",
+      "id": "dpl_LbefGt45JeywXXvQg65ccsEuNgYo",
+      "project": "whatsmedi-pharmacy-brand",
+      "bytes": 357,
+      "gitBlob": "79940dd1c25e853464047f71a43b3981ea613c16"
+    },
+    {
+      "path": "docs/consolidation/recovered-source/objects/9a680eb730b75d8d28755b09fb1e867192044eda.source",
+      "uid": "9a680eb730b75d8d28755b09fb1e867192044eda",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "bytes": 452,
+      "gitBlob": "40969aeb4c011a2c0e043357b3b27f58ab5ecc4b"
+    },
+    {
+      "path": "docs/consolidation/recovered-source/objects/43de1eba60e049e9f8af93659f696a960664d381.source",
+      "uid": "43de1eba60e049e9f8af93659f696a960664d381",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "bytes": 910,
+      "gitBlob": "86a9e8c1bbd01b1e379996db66b9bcfeb6b519ee"
+    },
+    {
+      "path": "docs/consolidation/recovered-source/objects/4569dfa0fc01a8123cbd802f556b5837bac4a6df.source",
+      "uid": "4569dfa0fc01a8123cbd802f556b5837bac4a6df",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "bytes": 242,
+      "gitBlob": "78c0e05d2b00a8e971fca21460e5b6a5552bb2cb"
+    },
+    {
+      "path": "docs/consolidation/recovered-source/objects/0a8b260dc11d66c12a9a27035ca038b2e060a33d.source",
+      "uid": "0a8b260dc11d66c12a9a27035ca038b2e060a33d",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "bytes": 382,
+      "gitBlob": "888d6c663ff916a134c4c1627c2454010f71c759"
+    },
+    {
+      "path": "docs/consolidation/recovered-source/objects/69314641e958a1b5f4a1bf8b5ce3c68dd404104e.source",
+      "uid": "69314641e958a1b5f4a1bf8b5ce3c68dd404104e",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "bytes": 483,
+      "gitBlob": "5f35412463f5c8e96e36dda4008c267c4a7c96ce"
+    }
+  ],
+  "report": [
+    {
+      "path": "src/vercel.json",
+      "uid": "b9b4a8e4b3835892217216416637cefa449bf696",
+      "id": "dpl_LbefGt45JeywXXvQg65ccsEuNgYo",
+      "project": "whatsmedi-pharmacy-brand",
+      "status": "VERIFIED_RETRIEVED",
+      "bytes": 357,
+      "gitBlob": "79940dd1c25e853464047f71a43b3981ea613c16"
+    },
+    {
+      "path": "src/package.json",
+      "uid": "9a680eb730b75d8d28755b09fb1e867192044eda",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "status": "VERIFIED_RETRIEVED",
+      "bytes": 452,
+      "gitBlob": "40969aeb4c011a2c0e043357b3b27f58ab5ecc4b"
+    },
+    {
+      "path": "src/scripts/prepare-sites-build.mjs",
+      "uid": "43de1eba60e049e9f8af93659f696a960664d381",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "status": "VERIFIED_RETRIEVED",
+      "bytes": 910,
+      "gitBlob": "86a9e8c1bbd01b1e379996db66b9bcfeb6b519ee"
+    },
+    {
+      "path": "src/src/main.jsx",
+      "uid": "4569dfa0fc01a8123cbd802f556b5837bac4a6df",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "status": "VERIFIED_RETRIEVED",
+      "bytes": 242,
+      "gitBlob": "78c0e05d2b00a8e971fca21460e5b6a5552bb2cb"
+    },
+    {
+      "path": "src/vite.config.mjs",
+      "uid": "0a8b260dc11d66c12a9a27035ca038b2e060a33d",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "status": "VERIFIED_RETRIEVED",
+      "bytes": 382,
+      "gitBlob": "888d6c663ff916a134c4c1627c2454010f71c759"
+    },
+    {
+      "path": "src/worker/index.js",
+      "uid": "69314641e958a1b5f4a1bf8b5ce3c68dd404104e",
+      "id": "dpl_Aszk77VDFhLmwKcqmvi9oeswbFkL",
+      "project": "medcaregpt-dashboard",
+      "status": "VERIFIED_RETRIEVED",
+      "bytes": 483,
+      "gitBlob": "5f35412463f5c8e96e36dda4008c267c4a7c96ce"
+    },
+    {
+      "path": "src/canonical-healthmap-patch.cjs",
+      "uid": "c619663c699e4ad1cca1bfb394549d2b378bd28f",
+      "id": "dpl_DLCxfh2YaJWo96SqaEnmU1awZHSf",
+      "project": "whatsmedi-healthmap-public",
+      "status": "TRUNCATED"
+    },
+    {
+      "path": "src/canonical-ia-patch.cjs",
+      "uid": "9811609db3b4a33a6550de9e59dfadc49ef34e21",
+      "id": "dpl_DLCxfh2YaJWo96SqaEnmU1awZHSf",
+      "project": "whatsmedi-healthmap-public",
+      "status": "TRUNCATED"
+    },
+    {
+      "path": "src/canonical-site-patch.cjs",
+      "uid": "9810bbc96b6fb30ca1e97e12afb222d84c57610c",
+      "id": "dpl_DLCxfh2YaJWo96SqaEnmU1awZHSf",
+      "project": "whatsmedi-healthmap-public",
+      "status": "TRUNCATED"
+    }
+  ]
+}

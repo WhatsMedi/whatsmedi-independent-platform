@@ -1,0 +1,109 @@
+{
+  "repository": "WhatsMedi/whatsmedi-platform",
+  "ref": "e4f84d6beed973fd342f755520189533dfeaef9f",
+  "totalChangedPaths": 60,
+  "range": [
+    42,
+    56
+  ],
+  "records": [
+    {
+      "path": "testing/integration/medcaregpt.test.mjs",
+      "blob": "548555d5671ff93d46f7aac2b63c6ebb02965810",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-548555d5671ff93d46f7aac2b63c6ebb02965810.source",
+      "status": "RECOVERED",
+      "length": 12117
+    },
+    {
+      "path": "testing/integration/meta-identity-store.test.mjs",
+      "blob": "f0d6ef2f8a89329dda1a1bf0d9930639bd5db37b",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-f0d6ef2f8a89329dda1a1bf0d9930639bd5db37b.source",
+      "status": "RECOVERED",
+      "length": 1383
+    },
+    {
+      "path": "testing/integration/meta-outbound-store.test.mjs",
+      "blob": "dc51fcea7b744ed1e4a807a0c7a2266e7d2da3c0",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-dc51fcea7b744ed1e4a807a0c7a2266e7d2da3c0.source",
+      "status": "RECOVERED",
+      "length": 1849
+    },
+    {
+      "path": "testing/integration/meta-transport-e2e.test.mjs",
+      "blob": "5b45885b60eb38c8371f5f957d378e64697e7b20",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-5b45885b60eb38c8371f5f957d378e64697e7b20.source",
+      "status": "RECOVERED",
+      "length": 8193
+    },
+    {
+      "path": "testing/integration/meta-webhook-adapter.test.mjs",
+      "blob": "26cfc0598a1b1ffc288332769d7ac8ad7240f2dc",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-26cfc0598a1b1ffc288332769d7ac8ad7240f2dc.source",
+      "status": "RECOVERED",
+      "length": 4465
+    },
+    {
+      "path": "testing/integration/model-adapter.test.mjs",
+      "blob": "404322fde324a5768bae3a6f03f6db930427ab68",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-404322fde324a5768bae3a6f03f6db930427ab68.source",
+      "status": "RECOVERED",
+      "length": 4310
+    },
+    {
+      "path": "testing/integration/operational-recovery.test.mjs",
+      "blob": "171b326b75b95e9f4db98d87513ccd4a3e07792a",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-171b326b75b95e9f4db98d87513ccd4a3e07792a.source",
+      "status": "RECOVERED",
+      "length": 2608
+    },
+    {
+      "path": "testing/integration/professional-assignment-contract.test.mjs",
+      "blob": "a70646444e5e12ac93c09ce93a21887568b19e5a",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a70646444e5e12ac93c09ce93a21887568b19e5a.source",
+      "status": "RECOVERED",
+      "length": 15619
+    },
+    {
+      "path": "testing/integration/projection-crash-controller.test.mjs",
+      "blob": "1e73f0d71f8ac58f286c9bac03bebaffdd422950",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-1e73f0d71f8ac58f286c9bac03bebaffdd422950.source",
+      "status": "RECOVERED",
+      "length": 7693
+    },
+    {
+      "path": "testing/integration/projection-crash-worker.mjs",
+      "blob": "493908c53f3f951ab9fd5b928aabcfbcacafc803",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-493908c53f3f951ab9fd5b928aabcfbcacafc803.source",
+      "status": "RECOVERED",
+      "length": 1705
+    },
+    {
+      "path": "testing/integration/provenance-projection-claims.test.mjs",
+      "blob": "9893ae894c15f623aebe31e23b59687eb9ecba34",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9893ae894c15f623aebe31e23b59687eb9ecba34.source",
+      "status": "RECOVERED",
+      "length": 12043
+    },
+    {
+      "path": "testing/integration/provider-activation-browser.mjs",
+      "blob": "bc9ac7357b375b97d3bf93d6eb175bcc875b0d13",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-bc9ac7357b375b97d3bf93d6eb175bcc875b0d13.source",
+      "status": "RECOVERED",
+      "length": 76504
+    },
+    {
+      "path": "testing/integration/provider-approval-lineage-migration.test.mjs",
+      "blob": "46ffa60906f507a517ac86394d088b86608988fc",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-46ffa60906f507a517ac86394d088b86608988fc.source",
+      "status": "RECOVERED",
+      "length": 1599
+    },
+    {
+      "path": "testing/integration/provider-approval-policy.test.mjs",
+      "blob": "a6b5b18cf726b5c01863e8954fc661365130e29e",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-a6b5b18cf726b5c01863e8954fc661365130e29e.source",
+      "status": "RECOVERED",
+      "length": 553
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { toast } from 'sonner';
+
+type TotpFactor = { id: string; status?: string };
+export function MfaSettingsCard() {
+  const [factor, setFactor] = useState<TotpFactor | null>(null);
+  const [enrollingId, setEnrollingId] = useState<string | null>(null);
+  const [pendingFactor, setPendingFactor] = useState<TotpFactor | null>(null);
+  const [secret, setSecret] = useState('');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [aal, setAal] = useState('unknown');
+  const supabase = createClient();
+
+  async function refresh() {
+    const [factors, assurance] = await Promise.all([
+      supabase.auth.mfa.listFactors(),
+      supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+    ]);
+    if (factors.error) { toast.error(factors.error.message); return; }
+    const verified = factors.data?.totp?.find((f) => f.status === 'verified');
+    setFactor(verified ? { id: verified.id, status: verified.status } : null);
+    const pending = factors.data?.all?.find((f) => f.factor_type === 'totp' && f.status === 'unverified');
+    setPendingFactor(pending ? { id: pending.id, status: pending.status } : null);
+    setAal(assurance.data?.currentLevel ?? 'unknown');
+  }
+  useEffect(() => { void refresh(); }, []);
+
+  async function enroll() {
+    setBusy(true);
+    try {
+      const result = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'WACRM Administrator' });
+      if (result.error || !result.data) throw new Error(result.error?.message || 'Could not enroll authenticator');
+      setEnrollingId(result.data.id);
+      setPendingFactor({ id: result.data.id, status: 'unverified' });
+      setSecret(result.data.totp?.secret ?? '');
+      toast.message('Add this secret to your authenticator, then verify its 6-digit code.');
+    } catch (error) { toast.error(error instanceof Error ? error.message : 'MFA enrollment failed'); }
+    finally { setBusy(false); }
+  }
+  async function cancelPending() {
+    if (!pendingFactor || pendingFactor.status !== 'unverified' || factor) return;
+    if (!window.confirm('Cancel the incomplete authenticator setup and create a new one?')) return;
+    setBusy(true);
+    try {
+      const result = await supabase.auth.mfa.unenroll({ factorId: pendingFactor.id });
+      if (result.error) throw result.error;
+      setEnrollingId(null); setSecret(''); setCode(''); setPendingFactor(null);
+      await refresh();
+      toast.success('Incomplete authenticator setup cancelled. Start a new setup.');
+    } catch (error) { toast.error(error instanceof Error ? error.message : 'Could not cancel incomplete setup'); }
+    finally { setBusy(false); }
+  }
+  async function verify() {
+    const id = enrollingId || factor?.id;
+    if (!id || !/^\d{6}$/.test(code)) { toast.error('Enter the 6-digit authenticator code'); return; }
+    setBusy(true);
+    try {
+      const result = await supabase.auth.mfa.challengeAndVerify({ factorId: id, code });
+      if (result.error) throw result.error;
+      setCode(''); setSecret(''); setEnrollingId(null); setPendingFactor(null);
+      await refresh();
+      toast.success('Authenticator verified. You can return to WhatsApp credential recovery.');
+    } catch (error) { toast.error(error instanceof Error ? error.message : 'MFA verification failed'); }
+    finally { setBusy(false); }
+  }
+  return (
+    <div className="rounded-lg border p-4 space-y-3">
+      <h3 className="font-semibold">Administrator two-factor authentication</h3>
+      <p className="text-sm text-muted-foreground">
+        WhatsApp credential recovery requires a verified authenticator session (AAL2).
+        Current session: {aal}. This is separate from the WhatsApp phone-number PIN.
+      </p>
+      {pendingFactor && !factor && !enrollingId && <p className="text-sm">An incomplete authenticator enrollment already exists. Cancel it before starting again.</p>}
+      {pendingFactor && !factor && <Button type="button" variant="outline" disabled={busy} onClick={() => void cancelPending()}>Cancel incomplete setup</Button>}
+      {!factor && !enrollingId && !pendingFactor && <Button type="button" disabled={busy} onClick={() => void enroll()}>Set up authenticator</Button>}
+      {enrollingId && <div className="space-y-2">
+        <p className="text-sm">Add this setup key to an authenticator app. Keep it private; do not send screenshots of the key.</p>
+        <code className="block break-all select-all rounded bg-muted p-2" aria-label="Authenticator setup secret">{secret}</code>
+      </div>}
+      {(factor || enrollingId) && <div className="flex flex-wrap items-center gap-2">
+        <Input type="text" inputMode="numeric" autoComplete="one-time-code" placeholder="6-digit authenticator code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} maxLength={6} className="max-w-64" />
+        <Button type="button" disabled={busy || code.length !== 6} onClick={() => void verify()}>Verify authenticator</Button>
+      </div>}
+      {factor && <p className="text-sm">Authenticator enrolled. Verify a fresh code whenever the recovery flow requires AAL2.</p>}
+    </div>
+  );
+}

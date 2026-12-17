@@ -1,0 +1,23 @@
+/** Synthetic, vendor-independent communication boundary. No vendor schema is implied. */
+export type Role = 'seeker' | 'provider' | 'medimitra' | 'developer'
+export type Interaction = 'text' | 'confirmation' | 'status' | 'handover' | 'resume' | 'opt_out' | 'delivery'
+export type DeliveryStatus = 'accepted' | 'delivered' | 'failed'
+export interface TrustedConnection { readonly connectionId:string; readonly tenantId:string; readonly actorId:string; readonly role:Role; readonly humanOperator:boolean; readonly transport:unknown }
+export interface InboundEvent { readonly eventId:string; readonly conversationId:string; readonly interaction:Interaction; readonly text?:string; readonly correlationId?:string; readonly delivery?:DeliveryStatus }
+export interface AuthenticatedEvent { readonly connection:TrustedConnection; readonly event:InboundEvent }
+export interface OutboundMessage { readonly id:string; readonly tenantId:string; readonly connectionId:string; readonly conversationId:string; readonly correlationId:string; readonly text:string }
+/** Persisted authorisation snapshot for a canonical completed request's mock follow-up. */
+export interface FollowupAuthorizationBinding {
+  readonly requestId:string; readonly source:string; readonly actorId:string;
+  readonly providerTenant:string; readonly provider:string; readonly recipient:string;
+  readonly purpose:'completed_diagnostic_followup'|'completed_pharmacy_followup'|'legacy_completed_service_followup';
+  readonly channel:'mock'; readonly consentVersion:number; readonly recipientVersion:number;
+  readonly expiresAt:string; readonly conversation:string;
+}
+export interface Acknowledgement { readonly messageId:string; readonly status:'accepted' }
+export interface MessagingProvider { authenticate(raw:unknown):Promise<AuthenticatedEvent|null>; capabilities():readonly Interaction[]; send(message:OutboundMessage):Promise<Acknowledgement> }
+export interface MessagingPolicy { allow(connection:TrustedConnection, event:InboundEvent, phase:'inbound'|'outbound'):Promise<boolean> }
+export interface RoleRouter { route(connection:TrustedConnection, event:InboundEvent):Promise<string> }
+export interface Meter { record(event:'authenticated'|'denied'|'handover'|'sent'|'failed', units:number):void }
+/** Provider may mark only a confirmed non-acceptance as safe to retry. */
+export class RetryableNotAccepted extends Error {}

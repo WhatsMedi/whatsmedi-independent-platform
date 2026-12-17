@@ -1,0 +1,323 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { fileURLToPath } from 'node:url'
+import { DatabaseSync } from 'node:sqlite'
+import { provisionWorkspace, loginWorkspace } from './workspace-auth-fixture.mjs'
+import { GovernedProvenanceLedger } from '../../build/platform-core/audit/src/governed-provenance.js'
+import { ProvenanceProjectionWorker } from '../../build/platform-core/audit/src/provenance-projection-worker.js'
+
+test('F03.3-01: authenticated Laboratory booking through CRM verified projection', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'wm-complete-lifecycle-'))
+  const port = 50000 + Math.floor(Math.random() * 7000)
+  const base = `http://127.0.0.1:${port}`
+  const server = fileURLToPath(new URL('../../apps/provider/local/server.mjs', import.meta.url))
+  let child, cookie, csrf
+  provisionWorkspace(dir)
+  t.after(async () => { if (child?.exitCode === null) { child.kill(); await once(child, 'exit') }; rmSync(dir, { recursive: true, force: true }) })
+  child = spawn(process.execPath, [server], { env: { ...process.env, NODE_ENV: 'test', WHATSMEDI_TEST_LAB_CRM_COMPOSITION: '1', WHATSMEDI_PORT: String(port), WHATSMEDI_SYNTHETIC_DIR: dir, WHATSMEDI_PROCESS_INTERVAL_MS: '0' }, stdio: ['ignore', 'pipe', 'pipe'] })
+  await Promise.race([once(child.stdout, 'data'), once(child, 'exit').then(() => { throw Error('server failed') })])
+  const role = async (tenant, account) => { ({ cookie, csrf } = await loginWorkspace(base, tenant, account)) }
+  const call = async (path, body = {}) => { const response = await fetch(`${base}/api/${path}`, { method: 'POST', headers: { origin: base, cookie, 'content-type': 'application/json', 'x-workspace-csrf': csrf }, body: JSON.stringify(body) }); const payload = await response.json(); assert.equal(response.status, 200, JSON.stringify(payload)); return payload.data }
+  const request = async (path, body = {}) => {
+    const response = await fetch(`${base}/api/${path}`, { method: 'POST', headers: { origin: base, cookie, 'content-type': 'application/json', 'x-workspace-csrf': csrf }, body: JSON.stringify(body) })
+    return { response, payload: await response.json() }
+  }
+  const loginStaff = async accountId => {
+    const response = await fetch(`${base}/api/login`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ username: accountId, password: 'synthetic-fixture-password-2026' }) })
+    assert.equal(response.status, 200)
+    cookie = response.headers.get('set-cookie').split(';')[0]
+    const context = await fetch(`${base}/api/context`, { headers: { cookie } })
+    assert.equal(context.status, 200)
+    csrf = (await context.json()).csrf
+  }
+
+  await role('demo-a', 'owner')
+  await call('register', { kind: 'organisation', category: 'diagnostic', location: 'Synthetic City' })
+  await role('demo-a', 'reviewer'); await call('review', { decision: 'verified' })
+  await role('demo-a', 'owner')
+  await call('catalogue/save', { description: 'Synthetic diagnostic', price: '', quotation: 'Quote', hours: 'Weekdays', area: '123456', available: true })
+  await call('catalogue/discovery-evidence', { areas: ['123456'], modes: ['booking'] }); await call('catalogue/publish')
+  const slot = await call('catalogue/slot', { startsAt: new Date(Date.now() + 3_600_000).toISOString() })
+  await call('diagnostic/staff', { role: 'collector', active: true }); await call('diagnostic/staff', { role: 'lab', active: true }); await call('commercial/recharge', { key: 'plan', wallet: 'plan', amount: 180 }); await call('commercial/activate', { key: 'activation', plan: 'complete' }); await call('commercial/recharge', { key: 'wallet', wallet: 'usage', amount: 20 })
+  await role('demo-a', 'seeker'); await call('seeker/consent', { grant: true })
+  const query = { location: '123456', category: 'diagnostic', mode: 'booking' }
+  const [provider] = await call('seeker/discover', query)
+  const booking = await call('seeker/select', { ...query, providerTenant: 'demo-a', providerId: provider.providerId, serviceCode: provider.serviceCode, slotId: slot.id, shareConsent: true, operationKey: 'f033-lifecycle-book' })
+  const requestId = booking.requestId
+  await role('demo-a', 'owner'); await call('inbox/act', { requestId, action: 'accept', operationKey: 'f033-accept' }); await call('inbox/act', { requestId, action: 'appointment', value: slot.id, operationKey: 'f033-slot' }); await call('diagnostic/action', { requestId, action: 'assign', operationKey: 'f033-assign' })
+  await role('demo-a', 'collector')
+  for (const action of ['accept_collection', 'arrive', 'verify_patient', 'collect']) await call('diagnostic/action', { requestId, action, operationKey: `f033-${action}` })
+
+  const path = join(dir, 'synthetic.sqlite'), db = new DatabaseSync(path)
+  const source = db.prepare(`SELECT o.outbox_id,o.tenant_id,o.request_id,o.fulfilment_id,o.correlation_id,l.source_event_id,l.actor_id,l.policy_ref,a.event_type
+    FROM laboratory_fulfilment_provenance_outbox o JOIN laboratory_fulfilment_lineage l ON l.tenant_id=o.tenant_id AND l.fulfilment_id=o.fulfilment_id
+    JOIN care_audit_events a ON a.event_id=l.source_event_id WHERE o.request_id=? AND l.milestone='sample_collected'`).get(requestId)
+  assert.deepEqual({ tenant: source.tenant_id, request: source.request_id, actor: source.actor_id, policy: source.policy_ref, audit: source.event_type }, { tenant: 'demo-a', request: requestId, actor: 'demo-a-collector', policy: 'diagnostic_custody_collection_authority:1', audit: 'diagnostic_collected' })
+  assert.equal(db.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(requestId).stage, 'collected')
+  assert.equal(db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE type='table' AND name='crm_handoff_outbox'").get().n, 0)
+  db.close()
+
+  const crm = await call('diagnostic/test-compose-crm', { requestId })
+  assert.equal(crm.requestId, requestId); assert.equal(crm.sourceEventId, source.source_event_id)
+  const duplicate = await call('diagnostic/test-compose-crm', { requestId }); assert.equal(duplicate.handoffId, crm.handoffId)
+  const composed = new DatabaseSync(path)
+  const handoff = composed.prepare('SELECT tenant_id,transaction_id,correlation_id,state,source_event_fingerprint FROM crm_handoff_outbox WHERE id=?').get(crm.handoffId)
+  assert.deepEqual({ tenant: handoff.tenant_id, request: handoff.transaction_id, correlation: handoff.correlation_id, state: handoff.state }, { tenant: 'demo-a', request: requestId, correlation: `care:${requestId}`, state: 'pending' })
+  assert.match(handoff.source_event_fingerprint, /^sha256:[a-f0-9]{64}$/)
+  assert.equal(composed.prepare('SELECT count(*) AS n FROM crm_handoff_outbox').get().n, 1)
+  assert.equal(composed.prepare("SELECT count(*) AS n FROM crm_handoff_outbox WHERE tenant_id='demo-b'").get().n, 0)
+  assert.equal(composed.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(requestId).stage, 'collected')
+  composed.close()
+
+  const now = () => new Date().toISOString(), ledger = new GovernedProvenanceLedger(path, now), worker = new ProvenanceProjectionWorker(path, ledger, now)
+  try {
+    const claim = worker.claimPendingProjection('demo-a', crm.handoffId, 'f033-lifecycle-worker', 30_000)
+    await worker.projectClaimed('demo-a', crm.handoffId, 'f033-lifecycle-worker', claim.fenceToken, { authorize: async event => event.tenantId === 'demo-a' && event.transactionId === requestId })
+    assert.equal(worker.acknowledgeProjection('demo-a', crm.handoffId, 'f033-lifecycle-worker', claim.fenceToken).state, 'verified_projection')
+    const event = ledger.readVerifiedEvent('demo-a', crm.handoffId)
+    assert.equal(event.sourceEventId, source.source_event_id); assert.equal(event.action, 'crm_handoff_staged'); assert.equal(ledger.verify('demo-a').ok, true)
+  } finally { worker.close(); ledger.close() }
+  const verified = new DatabaseSync(path)
+  assert.equal(verified.prepare("SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?").get(crm.handoffId).state, 'verified_projection')
+  assert.equal(verified.prepare("SELECT count(*) AS n FROM governed_provenance_events WHERE tenant_id='demo-a'").get().n, 1)
+  assert.equal(verified.prepare("SELECT count(*) AS n FROM governed_provenance_events WHERE tenant_id='demo-b'").get().n, 0)
+  verified.close()
+
+  await t.test('F03.3-02A integrated Laboratory fulfilment from collected specimen', async () => {
+    await role('demo-a', 'collector')
+    for (const action of ['label', 'package', 'handoff']) await call('diagnostic/action', { requestId, action, operationKey: `f033-${action}` })
+    await role('demo-a', 'lab')
+    assert.equal((await call('diagnostic/action', { requestId, action: 'receive', operationKey: 'f033-receive' })).stage, 'received')
+
+    const projectMilestone = async (milestone, expectedAction) => {
+      const evidence = new DatabaseSync(path)
+      const row = evidence.prepare(`SELECT o.outbox_id,o.tenant_id,o.request_id,o.fulfilment_id,o.correlation_id,l.source_event_id,l.actor_id,l.policy_ref,l.previous_milestone,l.milestone
+        FROM laboratory_fulfilment_provenance_outbox o JOIN laboratory_fulfilment_lineage l ON l.tenant_id=o.tenant_id AND l.fulfilment_id=o.fulfilment_id
+        WHERE o.request_id=? AND l.milestone=?`).get(requestId, milestone)
+      assert.equal(row.tenant_id, 'demo-a'); assert.equal(row.request_id, requestId); assert.ok(row.source_event_id); assert.ok(row.correlation_id)
+      evidence.close()
+      const milestoneLedger = new GovernedProvenanceLedger(path, now), milestoneWorker = new ProvenanceProjectionWorker(path, milestoneLedger, now)
+      try {
+        const claim = milestoneWorker.claimPendingProjection('demo-a', row.outbox_id, `f033-${milestone}-worker`, 30_000)
+        await milestoneWorker.projectClaimed('demo-a', row.outbox_id, `f033-${milestone}-worker`, claim.fenceToken, { authorize: async event => event.tenantId === 'demo-a' && event.transactionId === row.fulfilment_id })
+        assert.equal(milestoneWorker.acknowledgeProjection('demo-a', row.outbox_id, `f033-${milestone}-worker`, claim.fenceToken).state, 'verified_projection')
+        assert.equal(milestoneLedger.readVerifiedEvent('demo-a', row.outbox_id).action, expectedAction)
+        assert.equal(milestoneLedger.verify('demo-a').ok, true)
+      } finally { milestoneWorker.close(); milestoneLedger.close() }
+      return row
+    }
+
+    const received = await projectMilestone('specimen_received', 'laboratory_specimen_received')
+    assert.equal(received.previous_milestone, 'in_transit')
+    assert.equal((await call('diagnostic/action', { requestId, action: 'accept_specimen', operationKey: 'f033-accept-specimen' })).stage, 'specimen_accepted')
+    assert.equal((await call('diagnostic/action', { requestId, action: 'process', operationKey: 'f033-process' })).stage, 'processing_completed')
+    assert.equal((await call('diagnostic/action', { requestId, action: 'process', operationKey: 'f033-process' })).stage, 'processing_completed')
+    const processed = await projectMilestone('processing_completed', 'laboratory_processing_completed')
+    assert.equal(processed.previous_milestone, 'specimen_accepted')
+    assert.equal((await call('diagnostic/action', { requestId, action: 'quality_review', operationKey: 'f033-quality-review' })).stage, 'quality_reviewed')
+    const reviewed = await projectMilestone('quality_reviewed', 'laboratory_quality_reviewed')
+    assert.equal(reviewed.previous_milestone, 'processing_completed')
+    const final = new DatabaseSync(path)
+    assert.equal(final.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(requestId).stage, 'quality_reviewed')
+    assert.equal(final.prepare('SELECT count(*) AS n FROM laboratory_fulfilment_provenance_outbox WHERE request_id=?').get(requestId).n, 4)
+    assert.equal(final.prepare("SELECT count(*) AS n FROM governed_provenance_projection_status WHERE state='verified_projection'").get().n, 4)
+    assert.equal(final.prepare("SELECT count(*) AS n FROM governed_provenance_events WHERE tenant_id='demo-b'").get().n, 0)
+    assert.equal(final.prepare('SELECT state FROM crm_handoff_outbox WHERE id=?').get(crm.handoffId).state, 'pending')
+    final.close()
+  })
+
+  await t.test('F03.3-02B release and F03.3-02C independent seeker outcome preserve governed lifecycle boundaries', async () => {
+    // A quality-reviewed ordinary specimen cannot borrow the recollection-only
+    // release authority, even with a current seeker report grant.
+    await role('demo-a', 'seeker')
+    await call('seeker/report-consent', { requestId, grant: true })
+    await role('demo-a', 'lab')
+    const ordinaryRelease = await request('diagnostic/action', { requestId, action: 'release', operationKey: 'f033-ordinary-release-denied' })
+    assert.equal(ordinaryRelease.response.status, 400)
+    assert.equal(ordinaryRelease.payload.error, 'CONFLICT')
+    const ordinary = new DatabaseSync(path)
+    assert.equal(ordinary.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(requestId).stage, 'quality_reviewed')
+    assert.equal(ordinary.prepare("SELECT count(*) AS n FROM laboratory_fulfilment_lineage WHERE request_id=? AND milestone='report_released'").get(requestId).n, 0)
+    ordinary.close()
+
+    // The established release contract is a second collector episode on a
+    // separate, rejected specimen request; it is not a reclassification of
+    // the normal F03.3 request above.
+    await role('demo-a', 'owner')
+    await call('branch/create', { branchId: 'main', location: 'Synthetic City' })
+    const recollectionSlot = await call('catalogue/slot', { startsAt: new Date(Date.now() + 7_200_000).toISOString() })
+    const invitation = await call('staff/invite', { branch: 'main' })
+    const registration = await fetch(`${base}/api/register-staff`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ handle: 'f033-recollector', password: 'synthetic-fixture-password-2026', invitationCode: invitation.code }) })
+    const registered = await registration.json()
+    assert.equal(registration.status, 200, JSON.stringify(registered))
+    const recollectorId = registered.data.accountId
+    await call('diagnostic/collector-authority', { accountId: recollectorId, branch: 'main', active: true })
+
+    await role('demo-a', 'seeker')
+    const recollectionBooking = await call('seeker/select', { ...query, providerTenant: 'demo-a', providerId: provider.providerId, serviceCode: provider.serviceCode, slotId: recollectionSlot.id, shareConsent: true, operationKey: 'f033-recollection-book' })
+    const recollectionRequestId = recollectionBooking.requestId
+    await role('demo-a', 'owner')
+    await call('inbox/act', { requestId: recollectionRequestId, action: 'accept', operationKey: 'f033-recollection-accept' })
+    await call('inbox/act', { requestId: recollectionRequestId, action: 'appointment', value: recollectionSlot.id, operationKey: 'f033-recollection-slot' })
+    await call('diagnostic/action', { requestId: recollectionRequestId, action: 'assign', operationKey: 'f033-recollection-assign' })
+    await role('demo-a', 'collector')
+    for (const action of ['accept_collection', 'arrive', 'verify_patient', 'collect', 'label', 'package', 'handoff']) await call('diagnostic/action', { requestId: recollectionRequestId, action, operationKey: `f033-recollection-initial-${action}` })
+    await role('demo-a', 'lab')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'receive', operationKey: 'f033-recollection-receive' })).stage, 'received')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'reject_specimen', reason: 'insufficient_sample', operationKey: 'f033-recollection-reject' })).stage, 'specimen_rejected')
+
+    await role('demo-a', 'owner')
+    assert.equal((await call('diagnostic/recollect', { requestId: recollectionRequestId, operationKey: 'f033-recollect', branch: 'main', collector: recollectorId })).stage, 'recollection_assigned')
+    await loginStaff(recollectorId)
+    for (const action of ['accept_collection', 'arrive', 'verify_patient', 'collect', 'label', 'package', 'handoff']) await call('diagnostic/action', { requestId: recollectionRequestId, action, operationKey: `f033-recollection-${action}` })
+    await role('demo-a', 'lab')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'receive', operationKey: 'f033-recollection-receive-2' })).stage, 'received')
+    const releaseSnapshot = () => {
+      const evidence = new DatabaseSync(path)
+      const snapshot = {
+        stage: evidence.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(recollectionRequestId).stage,
+        audits: evidence.prepare("SELECT count(*) AS n FROM care_audit_events WHERE request_id=? AND event_type='diagnostic_report_released'").get(recollectionRequestId).n,
+        lineage: evidence.prepare("SELECT count(*) AS n FROM laboratory_fulfilment_lineage WHERE request_id=? AND milestone='report_released'").get(recollectionRequestId).n,
+        outbox: evidence.prepare("SELECT count(*) AS n FROM laboratory_fulfilment_provenance_outbox WHERE request_id=? AND fulfilment_id IN (SELECT fulfilment_id FROM laboratory_fulfilment_lineage WHERE request_id=? AND milestone='report_released')").get(recollectionRequestId, recollectionRequestId).n,
+        crm: evidence.prepare("SELECT count(*) AS n FROM crm_handoff_outbox WHERE tenant_id='demo-a'").get().n
+      }
+      evidence.close()
+      return snapshot
+    }
+    const beforeQualityReview = releaseSnapshot()
+    const staleRelease = await request('diagnostic/action', { requestId: recollectionRequestId, action: 'release', operationKey: 'f033-recollection-before-review' })
+    assert.equal(staleRelease.response.status, 400)
+    assert.equal(staleRelease.payload.error, 'CONFLICT')
+    assert.deepEqual(releaseSnapshot(), beforeQualityReview)
+    await role('demo-a', 'seeker')
+    await call('seeker/report-consent', { requestId: recollectionRequestId, grant: true })
+    await role('demo-a', 'lab')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'accept_specimen', operationKey: 'f033-recollection-accept-specimen' })).stage, 'specimen_accepted')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'process', operationKey: 'f033-recollection-process' })).stage, 'processing_completed')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'quality_review', operationKey: 'f033-recollection-quality-review' })).stage, 'quality_reviewed')
+    await role('demo-a', 'seeker')
+    await call('seeker/report-consent', { requestId: recollectionRequestId, grant: false })
+    await role('demo-a', 'lab')
+    const beforeMissingGrant = releaseSnapshot()
+    const missingGrant = await request('diagnostic/action', { requestId: recollectionRequestId, action: 'release', operationKey: 'f033-recollection-missing-grant' })
+    assert.equal(missingGrant.response.status, 400)
+    assert.equal(missingGrant.payload.error, 'DENIED')
+    assert.deepEqual(releaseSnapshot(), beforeMissingGrant)
+    await role('demo-a', 'seeker')
+    await call('seeker/report-consent', { requestId: recollectionRequestId, grant: true })
+    const beforeActorDenials = releaseSnapshot()
+    await role('demo-a', 'collector')
+    const collectorRelease = await request('diagnostic/action', { requestId: recollectionRequestId, action: 'release', operationKey: 'f033-recollection-collector-denied' })
+    assert.equal(collectorRelease.response.status, 400)
+    assert.equal(collectorRelease.payload.error, 'DENIED')
+    assert.deepEqual(releaseSnapshot(), beforeActorDenials)
+    await role('demo-b', 'lab')
+    const crossTenantRelease = await request('diagnostic/action', { requestId: recollectionRequestId, action: 'release', operationKey: 'f033-recollection-cross-tenant-denied' })
+    assert.equal(crossTenantRelease.response.status, 400)
+    assert.ok(['DENIED', 'CONFLICT'].includes(crossTenantRelease.payload.error))
+    assert.deepEqual(releaseSnapshot(), beforeActorDenials)
+    await role('demo-a', 'lab')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'release', operationKey: 'f033-recollection-release' })).stage, 'report_released')
+    assert.equal((await call('diagnostic/action', { requestId: recollectionRequestId, action: 'release', operationKey: 'f033-recollection-release' })).stage, 'report_released')
+    const afterExactReplay = releaseSnapshot()
+    const conflictingReplay = await request('diagnostic/action', { requestId: recollectionRequestId, action: 'release', operationKey: 'f033-recollection-release-conflict' })
+    assert.equal(conflictingReplay.response.status, 400)
+    assert.equal(conflictingReplay.payload.error, 'CONFLICT')
+    assert.deepEqual(releaseSnapshot(), afterExactReplay)
+
+    const releaseRead = new DatabaseSync(path)
+    const release = releaseRead.prepare(`SELECT o.outbox_id,o.tenant_id,o.request_id,o.fulfilment_id,o.correlation_id,l.milestone,l.previous_milestone,l.actor_id,l.policy_ref,a.event_type
+      FROM laboratory_fulfilment_provenance_outbox o JOIN laboratory_fulfilment_lineage l ON l.tenant_id=o.tenant_id AND l.fulfilment_id=o.fulfilment_id
+      JOIN care_audit_events a ON a.event_id=l.source_event_id WHERE o.request_id=? AND l.milestone='report_released'`).get(recollectionRequestId)
+    const episode = releaseRead.prepare('SELECT rejected_specimen_ref,collector,assigned_by FROM diagnostic_recollection_episodes WHERE request_id=?').get(recollectionRequestId)
+    assert.deepEqual({ tenant: release.tenant_id, request: release.request_id, milestone: release.milestone, previous: release.previous_milestone, actor: release.actor_id, policy: release.policy_ref, audit: release.event_type }, { tenant: 'demo-a', request: recollectionRequestId, milestone: 'report_released', previous: 'quality_reviewed', actor: 'demo-a-lab', policy: 'diagnostic_laboratory_recollection_report_release_authority:1', audit: 'diagnostic_report_released' })
+    assert.equal(episode.collector, recollectorId)
+    assert.equal(episode.assigned_by, 'demo-a-owner')
+    assert.equal(releaseRead.prepare("SELECT count(*) AS n FROM laboratory_fulfilment_provenance_outbox WHERE request_id=? AND fulfilment_id=?").get(recollectionRequestId, release.fulfilment_id).n, 1)
+    assert.equal(releaseRead.prepare("SELECT count(*) AS n FROM governed_provenance_events WHERE tenant_id='demo-b'").get().n, 0)
+    releaseRead.close()
+
+    const releaseLedger = new GovernedProvenanceLedger(path, now), releaseWorker = new ProvenanceProjectionWorker(path, releaseLedger, now)
+    try {
+      const claim = releaseWorker.claimPendingProjection('demo-a', release.outbox_id, 'f033-recollection-release-worker', 30_000)
+      await releaseWorker.projectClaimed('demo-a', release.outbox_id, 'f033-recollection-release-worker', claim.fenceToken, { authorize: async event => event.tenantId === 'demo-a' && event.transactionId === release.fulfilment_id })
+      assert.equal(releaseWorker.acknowledgeProjection('demo-a', release.outbox_id, 'f033-recollection-release-worker', claim.fenceToken).state, 'verified_projection')
+      assert.equal(releaseLedger.readVerifiedEvent('demo-a', release.outbox_id).action, 'laboratory_recollection_report_released')
+      assert.equal(releaseLedger.verify('demo-a').ok, true)
+    } finally { releaseWorker.close(); releaseLedger.close() }
+
+    await role('demo-a', 'owner')
+    await call('inbox/act', { requestId: recollectionRequestId, action: 'evidence', value: 'Synthetic recollection report released', operationKey: 'f033-recollection-release-evidence' })
+    assert.equal((await call('inbox/act', { requestId: recollectionRequestId, action: 'complete', operationKey: 'f033-recollection-release-complete' })).state, 'applied')
+    const outcomeSnapshot = () => {
+      const evidence = new DatabaseSync(path)
+      const snapshot = {
+        outcomeAudit: evidence.prepare("SELECT count(*) AS n FROM care_audit_events WHERE request_id=? AND event_type IN ('seeker_outcome_confirmed','seeker_outcome_disputed')").get(recollectionRequestId).n,
+        lineage: evidence.prepare('SELECT count(*) AS n FROM seeker_confirmation_lineage WHERE request_id=?').get(recollectionRequestId).n,
+        outbox: evidence.prepare('SELECT count(*) AS n FROM seeker_confirmation_provenance_outbox WHERE request_id=?').get(recollectionRequestId).n,
+        acknowledgements: evidence.prepare("SELECT count(*) AS n FROM governed_provenance_projection_status WHERE outbox_id IN (SELECT outbox_id FROM seeker_confirmation_provenance_outbox WHERE request_id=?)").get(recollectionRequestId).n,
+        requestStatus: evidence.prepare('SELECT status FROM care_requests WHERE id=?').get(recollectionRequestId).status,
+        diagnosticStage: evidence.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(recollectionRequestId).stage,
+        crm: evidence.prepare("SELECT count(*) AS n FROM crm_handoff_outbox WHERE tenant_id='demo-a'").get().n
+      }
+      evidence.close()
+      return snapshot
+    }
+    const beforeOutcome = outcomeSnapshot()
+    const unauthenticated = await fetch(`${base}/api/seeker/outcome-decision`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ requestId: recollectionRequestId, decision: 'confirm' }) })
+    assert.notEqual(unauthenticated.status, 200)
+    assert.deepEqual(outcomeSnapshot(), beforeOutcome)
+    await role('demo-b', 'seeker')
+    const wrongTenant = await request('seeker/outcome-decision', { requestId: recollectionRequestId, decision: 'confirm' })
+    assert.equal(wrongTenant.response.status, 400)
+    assert.deepEqual(outcomeSnapshot(), beforeOutcome)
+    await role('demo-a', 'owner')
+    const providerConfirmation = await request('seeker/outcome-decision', { requestId: recollectionRequestId, decision: 'confirm' })
+    assert.notEqual(providerConfirmation.response.status, 200)
+    assert.deepEqual(outcomeSnapshot(), beforeOutcome)
+    await role('demo-a', 'seeker')
+    const ineligible = await request('seeker/outcome-decision', { requestId, decision: 'confirm' })
+    assert.equal(ineligible.response.status, 400)
+    assert.equal(ineligible.payload.error, 'CONFLICT')
+    assert.deepEqual(outcomeSnapshot(), beforeOutcome)
+    assert.equal((await call('seeker/outcome-decision', { requestId: recollectionRequestId, decision: 'confirm' })).decision, 'confirm')
+    assert.equal((await call('seeker/outcome-decision', { requestId: recollectionRequestId, decision: 'confirm' })).decision, 'confirm')
+    const afterOutcome = outcomeSnapshot()
+    assert.deepEqual({ outcomeAudit: afterOutcome.outcomeAudit, lineage: afterOutcome.lineage, outbox: afterOutcome.outbox, requestStatus: afterOutcome.requestStatus, diagnosticStage: afterOutcome.diagnosticStage, crm: afterOutcome.crm }, { outcomeAudit: 1, lineage: 1, outbox: 1, requestStatus: 'completed', diagnosticStage: 'report_released', crm: 1 })
+    const conflictingOutcome = await request('seeker/outcome-decision', { requestId: recollectionRequestId, decision: 'dispute' })
+    assert.equal(conflictingOutcome.response.status, 400)
+    assert.equal(conflictingOutcome.payload.error, 'CONFLICT')
+    assert.deepEqual(outcomeSnapshot(), afterOutcome)
+
+    const outcomeRead = new DatabaseSync(path)
+    let outcome
+    try {
+      outcome = outcomeRead.prepare(`SELECT o.outbox_id,o.tenant_id,o.request_id,o.confirmation_id,o.correlation_id,l.source_event_id,l.seeker_actor_id,l.authority_ref
+        FROM seeker_confirmation_provenance_outbox o JOIN seeker_confirmation_lineage l ON l.tenant_id=o.tenant_id AND l.confirmation_id=o.confirmation_id
+        WHERE o.request_id=?`).get(recollectionRequestId)
+      assert.deepEqual({ tenant: outcome.tenant_id, request: outcome.request_id, actor: outcome.seeker_actor_id, authority: outcome.authority_ref }, { tenant: 'demo-a', request: recollectionRequestId, actor: 'demo-a-seeker', authority: 'diagnostic_report_grant:1' })
+    } finally { outcomeRead.close() }
+    const outcomeLedger = new GovernedProvenanceLedger(path, now), outcomeWorker = new ProvenanceProjectionWorker(path, outcomeLedger, now)
+    try {
+      const claim = outcomeWorker.claimPendingProjection('demo-a', outcome.outbox_id, 'f033-seeker-outcome-worker', 30_000)
+      await outcomeWorker.projectClaimed('demo-a', outcome.outbox_id, 'f033-seeker-outcome-worker', claim.fenceToken, { authorize: async event => event.tenantId === 'demo-a' && event.transactionId === outcome.confirmation_id })
+      assert.equal(outcomeWorker.acknowledgeProjection('demo-a', outcome.outbox_id, 'f033-seeker-outcome-worker', claim.fenceToken).state, 'verified_projection')
+      assert.equal(outcomeLedger.readVerifiedEvent('demo-a', outcome.outbox_id).action, 'seeker_service_outcome_confirmed')
+      assert.equal(outcomeLedger.verify('demo-a').ok, true)
+    } finally { outcomeWorker.close(); outcomeLedger.close() }
+
+    const final = new DatabaseSync(path)
+    assert.equal(final.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(recollectionRequestId).stage, 'report_released')
+    assert.equal(final.prepare("SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?").get(release.outbox_id).state, 'verified_projection')
+    assert.equal(final.prepare("SELECT state FROM governed_provenance_projection_status WHERE outbox_id=?").get(outcome.outbox_id).state, 'verified_projection')
+    assert.equal(final.prepare('SELECT stage FROM diagnostic_journey WHERE request_id=?').get(requestId).stage, 'quality_reviewed')
+    assert.equal(final.prepare("SELECT count(*) AS n FROM crm_handoff_outbox WHERE tenant_id='demo-a'").get().n, 1)
+    assert.equal(final.prepare("SELECT count(*) AS n FROM crm_handoff_outbox WHERE tenant_id='demo-b'").get().n, 0)
+    final.close()
+  })
+})

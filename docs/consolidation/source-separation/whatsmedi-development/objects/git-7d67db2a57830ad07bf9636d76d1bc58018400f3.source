@@ -1,0 +1,65 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { outcomeCorrelation } from '../agent-runtime/durable-outcome';
+export interface AiReservation {
+  id: string;
+  maxOutputTokens: number;
+}
+export interface AiBudgetAuthority {
+  reserve(input: {
+    accountId: string;
+    correlationId: string;
+    model: string;
+    inputBytes: number;
+  }): Promise<AiReservation>;
+  finish(
+    accountId: string,
+    id: string,
+    status: 'completed' | 'uncertain' | 'not_sent'
+  ): Promise<void>;
+}
+/** Cross-worker limits are atomic in PostgreSQL. Missing/unapplied RPC always fails closed. */
+export class SupabaseAiBudgetAuthority implements AiBudgetAuthority {
+  constructor(private readonly db: SupabaseClient) {}
+  async reserve(input: {
+    accountId: string;
+    correlationId: string;
+    model: string;
+    inputBytes: number;
+  }): Promise<AiReservation> {
+    if (
+      !Number.isSafeInteger(input.inputBytes) ||
+      input.inputBytes < 1 ||
+      input.inputBytes > 64_000
+    )
+      throw new Error('ai_request_limit');
+    const { data, error } = await this.db.rpc('reserve_whatsmedi_ai_request', {
+      p_account_id: input.accountId,
+      p_correlation_id: outcomeCorrelation(input.correlationId),
+      p_model: input.model,
+      p_input_bytes: input.inputBytes,
+    });
+    if (
+      error ||
+      !data ||
+      typeof data.id !== 'string' ||
+      !Number.isInteger(data.maxOutputTokens) ||
+      data.maxOutputTokens < 1 ||
+      data.maxOutputTokens > 2048
+    )
+      throw new Error('ai_budget_unavailable_or_exceeded');
+    return { id: data.id, maxOutputTokens: data.maxOutputTokens };
+  }
+  async finish(
+    accountId: string,
+    id: string,
+    status: 'completed' | 'uncertain' | 'not_sent'
+  ): Promise<void> {
+    const { data, error } = await this.db.rpc('finish_whatsmedi_ai_request', {
+      p_account_id: accountId,
+      p_id: id,
+      p_status: status,
+    });
+    if (error || data !== true)
+      throw new Error('ai_budget_reconciliation_required');
+  }
+}

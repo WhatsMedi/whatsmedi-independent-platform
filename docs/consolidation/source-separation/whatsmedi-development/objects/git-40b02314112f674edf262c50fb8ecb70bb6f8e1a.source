@@ -1,0 +1,54 @@
+[
+  {
+    "path": "supabase/recovered-preview/20261107/20261107104306_release_gates_e2e_control_plane.sql",
+    "sha256": "e8025d1fe197ed029e22881c2e1c5cd0b05ca7bc8bb63d6e0885372209633174"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107104618_provider_whatsapp_onboarding_service_delivery_spine.sql",
+    "sha256": "5eafedd3a01991b5b8ce01ff842b5f3e5ebc54237627c1b4408c00038e036b02"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107104641_provider_whatsapp_lifecycle_event_projection.sql",
+    "sha256": "3d35e524b02164b46827507c9cc982cfaebadbbbd2d048e333fc4bbadbb19eff"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107104701_provider_whatsapp_transport_contract.sql",
+    "sha256": "1b63eab16837368b0d580249374bb18862d40d6044f9e1feeba9440dee51f7b0"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107105106_qclinic_provider_queue_reception_integration_v2.sql",
+    "sha256": "3689718c9c57440b8544705638bc1ea1aa77f13e120fbb0ebefef349678d381a"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107105202_qclinic_practice_mode_whatsapp_integration_v2.sql",
+    "sha256": "d9805bb85187dd92030acc7c60f3085b213dfcac1638c17618245e4d3192c5b6"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107105230_provider_whatsapp_request_trigger_ambiguity_fix.sql",
+    "sha256": "64b05683a31213578102149acf574631008df48b4c784a118ec5b4748ebabde8"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107105601_medcaregpt_september_to_final_consolidation.sql",
+    "sha256": "2a665a04d5b87c61eae83b80237599758525456e5db818c6aaa6bbe211ef099d"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107105956_healthos_september_to_final_e2e_consolidation.sql",
+    "sha256": "ce5b22efe24b06f694181bd54d6542fbd481a318a3981deec5a228186ddefba3"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107110017_healthos_access_guard_reconciliation.sql",
+    "sha256": "b585df7b99afbd644d9e98965781ed8a4c9844e98359fab532c11ce517558b49"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107110047_healthmap_supply_freshness_fix.sql",
+    "sha256": "6dbda78314ef054ba2026e3c2a0bd71c1f293434ed36500f48feeb2243d4b1fc"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107113657_release_gate_integrity_and_regression_invalidation.sql",
+    "sha256": "18b2fd687b4f9ed13274be1e254f158736542ac898f584ecbb32cc3f4c3ee396"
+  },
+  {
+    "path": "supabase/recovered-preview/20261107/20261107113857_provider_whatsapp_outbox_lease_fencing_and_receipts.sql",
+    "sha256": "aeb1673dc77624a60fe8d2ef91e7618ee32d6cb238129e30db74f4ff9276ffa2"
+  }
+]

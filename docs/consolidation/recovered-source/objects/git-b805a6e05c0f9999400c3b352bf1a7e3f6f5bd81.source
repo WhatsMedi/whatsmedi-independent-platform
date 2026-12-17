@@ -1,0 +1,9 @@
+// Nonproduction fixture: evidence is held by the trusted composition root.
+export function syntheticAuthorization(tenantId, requesterId, providerId) {
+  const evidence = { identityActive: true, membershipActive: true, consentActive: true, revoked: false, expiresAt: '2026-10-26T00:00:00.000Z' }
+  return { evidence, async validate(c) {
+    const seeker = c.actorRole === 'seeker' && c.actorId === requesterId && ['create_care_request','cancel_care_request'].includes(c.action)
+    const provider = c.actorRole === 'provider' && c.actorId === providerId && ['accept_care_request','complete_care_request'].includes(c.action)
+    return evidence.identityActive && evidence.membershipActive && evidence.consentActive && !evidence.revoked && c.tenantId === tenantId && c.requesterId === requesterId && (seeker || provider) && c.decidedAt < evidence.expiresAt
+  } }
+}

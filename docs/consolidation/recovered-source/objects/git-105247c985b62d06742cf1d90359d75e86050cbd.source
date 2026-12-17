@@ -1,0 +1,19 @@
+# WhatsMedi Service Assurance pilot
+
+Run with the platform’s Node 24 runtime from the repository root.
+
+```sh
+node --test testing/synthetic-e2e/service-assurance.test.mjs
+```
+
+The projection reads one authorized tenant’s diagnostics milestones from Health OS. It detects missed provider response deadlines, tracks provider-confirmed recovery and separately counts verified fulfilment. A repeated gap yields a proposed product issue for human review. The output contains a decision and the active case queue alongside reporting-window counts. It is safe to replay duplicate or reordered events.
+
+The reporting interval is open at the beginning and closed at the cutoff. Timestamps use UTC. Use the exact IST reporting boundaries converted to UTC. Provider confirmation exactly at the deadline is on time. Acceptance after the deadline recovers the provider-response gap, while later fulfilment is its own milestone. A cancellation or rejection after the deadline can end the gap without a recovery.
+
+## Integration contract
+
+- The authorized adapter must scope events to one tenant and verified diagnostics workflows. Supply the booking origin, applicable milestone history, and open backlog at the cutoff. The existing Health OS audit shape can be projected directly to event, requestId, tenantId and at. Raw messages and actor IDs are unnecessary.
+- For a production feed, the adapter must establish the provider acceptance and fulfilment evidence behind the imported milestones before claiming verified coverage. Synthetic Health OS data must use synthetic coverage. A watermark represents complete coverage through the specified timestamp. If the adapter cannot prove coverage, pass null. Missing or inconsistent evidence suppresses metrics and surfaces the evidence gap.
+- Inject the policy’s response window and recurrence threshold. The tests use 20 minutes and two cases, solely as synthetic examples.
+- A scheduler or worker can render the returned report directly. The optional OpenAI Responses API narrator receives aggregate counts and policy messages, using a caller-configured model and secret, and returns fallback control to its caller on API failure. Keep structured counts as the source of truth and review generated narrative before publishing.
+- This slice is read-only. Production event ingestion, persisted assignment and acknowledgement, permissions, CEO report delivery, and outbound recovery require a platform-owned adapter. The existing ChatGPT brief remains independently scheduled.

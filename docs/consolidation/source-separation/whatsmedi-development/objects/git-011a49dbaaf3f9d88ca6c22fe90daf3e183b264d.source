@@ -1,0 +1,102 @@
+// Additive Preview gateway over existing canonical RPCs, not a second backend.
+const PREVIEW_URL='https://kcwfjvyjpypysxqznqnc.supabase.co';
+const ORIGIN='https://whatsmedi-independent-platform-8nrnjeglt-drsmhealth-2137.vercel.app';
+const COMMANDS=new Set(['HOME','DASHBOARD','INBOX','QUEUE','PATIENTS','APPOINTMENTS','FOLLOWUPS','SERVICES','ANALYTICS','STAFF']);
+const ACTIONS=new Set(['ACCEPT','REJECT','REQUEST_CLARIFICATION','UPDATE_STATUS','COMPLETE']);
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function boundedJson(req){
+  if(!req.headers.get('content-type')?.toLowerCase().startsWith('application/json'))throw Error('INPUT');
+  const reader=req.body?.getReader();if(!reader)throw Error('INPUT');
+  let length=0;const chunks=[];
+  try{for(;;){const {done,value}=await reader.read();if(done)break;
+    length+=value.byteLength;if(length>4096)throw Error('INPUT');chunks.push(value);}}
+  finally{await reader.cancel().catch(()=>{});}
+  const bytes=new Uint8Array(length);let offset=0;
+  for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
+  const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  if(!body||typeof body!=='object'||Array.isArray(body))throw Error('INPUT');
+  return body;
+}
+export function createHandler({env,fetchImpl=fetch}){
+  return async(req)=>{
+    const origin=req.headers.get('origin');
+    const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
+      ...(origin===ORIGIN?{'Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin'}:{})};
+    const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers});
+    if(origin && origin!==ORIGIN)return reply(403,{error:'ORIGIN_DENIED'});
+    if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,
+      'Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,content-type'}});
+    const serverKey=env('SUPABASE_SERVICE_ROLE_KEY');
+    if(env('SUPABASE_URL')!==PREVIEW_URL||!serverKey)return reply(503,{error:'PREVIEW_RUNTIME_UNAVAILABLE'});
+    const baseHeaders={apikey:serverKey,Authorization:`Bearer ${serverKey}`,'Content-Type':'application/json'};
+    const rpc=async(name,args)=>{
+      const r=await fetchImpl(`${PREVIEW_URL}/rest/v1/rpc/${name}`,{method:'POST',redirect:'error',
+        signal:AbortSignal.timeout(15000),headers:baseHeaders,body:JSON.stringify(args)});
+      if(!r.ok){
+        let code;try{code=(await r.json()).code;}catch{}
+        const error=new Error('RPC');error.httpStatus=code==='42501'?403:code==='23505'?409:code==='22023'?400:503;
+        throw error;
+      }return r.json();
+    };
+    const path=new URL(req.url).pathname.split('/').filter(Boolean).at(-1);
+    try{
+      if(req.method==='GET'&&path==='health'){
+        // Gateway JWT validation remains enabled. Return operational states only, never gate evidence.
+        const snap=await rpc('whatsmedi_release_gate_snapshot',{p_environment:'preview'});
+        return reply(200,{status:'runtime_ready',launchReady:snap.launchReady,
+          gateSetComplete:snap.gateSetComplete,firstBlockingGate:snap.firstBlockingGate?.gateCode??null,
+          gates:snap.gates.map(g=>({gate:g.gateCode,status:g.status}))});
+      }
+      if(req.method!=='POST'||!['provider-command','provider-action'].includes(path))return reply(404,{error:'NOT_FOUND'});
+      const authorization=req.headers.get('authorization');
+      if(!authorization?.startsWith('Bearer '))return reply(401,{error:'AUTHENTICATION_REQUIRED'});
+      // Verify the session with Auth; never trust decoded JWT claims or caller-supplied actor/account.
+      const auth=await fetchImpl(`${PREVIEW_URL}/auth/v1/user`,{headers:{apikey:serverKey,Authorization:authorization},
+        redirect:'error',signal:AbortSignal.timeout(10000)});
+      if(!auth.ok)return reply(401,{error:'AUTHENTICATION_REQUIRED'});
+      const user=await auth.json();
+      if(!UUID.test(user.id??'')||user.is_anonymous===true||user.banned_until&&Date.parse(user.banned_until)>Date.now())
+        return reply(401,{error:'AUTHENTICATION_REQUIRED'});
+      let body;try{body=await boundedJson(req);}catch{return reply(400,{error:'INVALID_REQUEST'});}
+      const isAction=path==='provider-action';
+      const allowed=isAction?['providerId','requestId','action','expectedVersion','idempotencyKey','evidenceReference','payload']:['providerId','command'];
+      if(Object.keys(body).some(k=>!allowed.includes(k))||!UUID.test(body.providerId??''))
+        return reply(400,{error:'INVALID_REQUEST'});
+      if(isAction){
+        if(!UUID.test(body.requestId??'')||!ACTIONS.has(body.action)||!Number.isInteger(body.expectedVersion)||body.expectedVersion<1
+          ||typeof body.idempotencyKey!=='string'||!body.idempotencyKey.trim()||body.idempotencyKey.length>128
+          ||typeof body.evidenceReference!=='string'||!body.evidenceReference.trim()||body.evidenceReference.length>2048
+          ||body.payload!==undefined&&(!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload)))
+          return reply(400,{error:'INVALID_REQUEST'});
+      }else if(typeof body.command!=='string'||!COMMANDS.has(body.command))return reply(400,{error:'INVALID_REQUEST'});
+      const query=new URLSearchParams({select:'id,account_id,user_id',id:`eq.${body.providerId}`,
+        user_id:`eq.${user.id}`,active:'eq.true',limit:'2'});
+      const result=await fetchImpl(`${PREVIEW_URL}/rest/v1/whatsmedi_providers?${query}`,{
+        headers:baseHeaders,redirect:'error',signal:AbortSignal.timeout(10000)});
+      if(!result.ok)return reply(503,{error:'RUNTIME_UNAVAILABLE'});
+      const providers=await result.json();
+      if(!Array.isArray(providers)||providers.length!==1||providers[0].user_id!==user.id)
+        return reply(403,{error:'PROVIDER_AUTHORIZATION_DENIED'});
+      const provider=providers[0];
+      if(isAction){
+        const q=new URLSearchParams({select:'id',id:`eq.${body.requestId}`,
+          provider_id:`eq.${provider.id}`,provider_account_id:`eq.${provider.account_id}`,limit:'2'});
+        const owned=await fetchImpl(`${PREVIEW_URL}/rest/v1/whatsmedi_provider_requests?${q}`,{
+          headers:baseHeaders,redirect:'error',signal:AbortSignal.timeout(10000)});
+        if(!owned.ok)return reply(503,{error:'RUNTIME_UNAVAILABLE'});
+        const requests=await owned.json();
+        if(!Array.isArray(requests)||requests.length!==1)return reply(403,{error:'PROVIDER_AUTHORIZATION_DENIED'});
+        const data=await rpc('whatsmedi_provider_request_action',{
+          p_account:provider.account_id,p_actor:user.id,p_request:body.requestId,
+          p_key:body.idempotencyKey,p_version:body.expectedVersion,p_action:body.action,
+          p_evidence:body.evidenceReference,p_payload:body.payload??{}});
+        return reply(200,{data});
+      }
+      // The canonical RPC checks supply_owner and the provider workspace's permission boundary again.
+      const data=await rpc('whatsmedi_provider_whatsapp_command',{
+        p_account:provider.account_id,p_actor:user.id,p_provider:provider.id,p_command:body.command});
+      return reply(200,{data});
+    }catch(error){return reply(error.httpStatus??503,{error:error.httpStatus===403?'PROVIDER_AUTHORIZATION_DENIED':
+      error.httpStatus===409?'STALE_OR_CONFLICTING_COMMAND':error.httpStatus===400?'INVALID_ACTION':'RUNTIME_UNAVAILABLE'});}
+  };
+}

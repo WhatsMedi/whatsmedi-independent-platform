@@ -1,0 +1,74 @@
+# Proposed ownership and dependencies
+
+This map is a target design, not a statement that functionality has been implemented or deployed. It draws on the existing four-ecosystem integration and ownership maps and the Phase 0B inventory; each proposed mapping still requires source-level provenance and dependency review.
+
+## Four ecosystems
+
+| Ecosystem | Experience and capability ownership | Shared services consumed |
+| --- | --- | --- |
+| Seekers | `apps/seeker`; care journeys in `healthcare/` | Identity, consent, cases, provider registry, gateway and governed AI |
+| ProviderVerse / WAProvider | `apps/provider`, `provider-os/` and specialty packs | Shared identity, consent, care cases, audit and communications |
+| MediMitra / WAHealthPreneur | `apps/medimitra`, `medimitra/` | Shared identity, provider references, attribution, audit and the future ledger |
+| Developers | `apps/developer`, `developer-platform/` | Shared access policy, versioned contracts, audit and future sandbox |
+
+The Master Website belongs to `apps/master-website/` and may present all four ecosystems. Experiences do not create independent authoritative copies of shared records.
+
+## Fifteen groups
+
+| Group | Intended capability owner |
+| --- | --- |
+| `apps/` | Master Website and seeker, provider, partner and developer experiences. |
+| `platform-core/` | Shared contracts, identity, tenant access, consent, audit and governed action execution. |
+| `healthcare/` | Healthcare cases, Health OS and context, Health Orbit, WhatsMedi Next, CareNetwork, CareCircle, marketplace and specialty packs. |
+| `provider-os/` | Provider registry, activation, credential review and provider experience. |
+| `ai-intelligence/` | Agent runtime, AI gateway, health AI and MedCareGPT. |
+| `medimitra/` | Partner network, WAHealthPreneur and attribution. |
+| `communications/` | Vendor-neutral gateway contracts and communication policy. |
+| `integrations/` | Separate WACRM and WaPilot adapters and future vendor-neutral ports. |
+| `qr-distribution/` | Proposed QR-to-Care and Health Points distribution capabilities. |
+| `data/` | Storage contracts, repositories, migration assets, projections and the future financial ledger. |
+| `developer-platform/` | Developer-facing API contracts and a future isolated sandbox. |
+| `testing/` | Contract, unit, integration, synthetic end-to-end and build-control checks. |
+| `infrastructure/` | Future deployment, observability and security configuration. |
+| `documentation/` | Ownership, architecture and evidence. |
+| `migration/` | Provenance, source inventory and preservation coordination. |
+
+## One authoritative model per domain
+
+| Domain | Proposed target owner | Boundary |
+| --- | --- | --- |
+| Person, account and tenant identity | `platform-core/identity/`, with access rules in `platform-core/tenancy-access/` | Consumers use scoped references and authorized projections. |
+| Provider, organization and operating unit | `provider-os/registry/` | Activation and credential services reference the registry; specialty packs do not own competing provider records. |
+| Purpose-specific consent and revocation | `platform-core/consent/` | Health context, communications and AI request authorization against the same consent authority. |
+| Healthcare case and lifecycle | `healthcare/cases/` | Health OS, provider workflows and care networks use the same case reference and governed transitions. |
+| Financial ledger | `data/financial-ledger/` | Proposed append-only authoritative entries; partner, specialty and reporting views consume authorized projections. |
+
+These are intended future ownership boundaries. Existing documents describe WACRM and Health OS as current owners for parts of these domains and the commercial ledger as future work. No authority is transferred by creating folders. Later work must identify current source of truth, reconciliation, migration order and a reviewed cutover for each domain.
+
+## Existing module candidates
+
+These are ownership hypotheses, not instructions to copy whole directories. Preserve shared-file changes and review dependencies before any extraction.
+
+| Identified source or capability | Proposed owner or review boundary |
+| --- | --- |
+| `src/whatsmedi/action-engine` | `platform-core/action-engine/`; policies and audit share core contracts. |
+| `agent-runtime`, `ai-gateway`, `health-ai`, `medcaregpt` | Corresponding `ai-intelligence/` folders; actions still require core authorization. |
+| `identity`, shared `types.ts` | `platform-core/identity/` and `platform-core/contracts/`, after mapping current WACRM identity dependencies. |
+| `health-context`, `health-os` | Corresponding `healthcare/` folders, using the single identity, consent and case models. |
+| `crm` and shared WACRM contact, auth, webhook and middleware changes | Map individually between `integrations/adapters/wacrm/`, core contracts and healthcare cases; they cannot safely be treated as one isolated module. |
+| `operations` | Review individual provider activation, care, consent and communications responsibilities before assigning them to their owning groups. |
+| `provider-experience` and Provider Activation Engine | `provider-os/experience/`, `activation/`, `registry/` and `credentials/`, according to each responsibility. |
+| `pharmacy`; clinic, diagnostics and specialty implementations | `healthcare/specialty-packs/` with shared foundations; verify what actually exists. |
+| `carenetwork`, `marketplace`, CareCircle | Corresponding `healthcare/` capabilities; confirm implementation and dependency boundaries. |
+| `build-control`, existing tests and contracts | `testing/build-control/` and the relevant test or contract owner. |
+| Public website, assets and ecosystem pages | `apps/master-website/` and the relevant experience, after provenance and asset review. |
+| Migrations, Supabase repositories and deployment files | `data/`, adapter or `infrastructure/` boundaries after ordered dependency and environment review; no migration is authorized here. |
+| Health Orbit, WhatsMedi Next, QR-to-Care and Health Points | Named target folders; source ownership and implementation must be traced. Their presence here does not establish existing functionality. |
+
+## Dependency rules
+
+Experiences and specialty packs consume shared domain contracts. Healthcare and provider services call core identity, access, consent and audit; data repositories implement owner-defined ports. AI agents request governed actions and do not own parallel care, provider or ledger records. Communications policy calls the same access and consent authorities; vendor adapters depend on gateway contracts and do not define domain policy. Infrastructure and developer APIs compose these boundaries without making vendors domain owners.
+
+Specialty packs register workflows, forms and capabilities against shared identity, provider, case, consent and ledger interfaces. They may have specialty-specific data and rules, but should not duplicate an entire SaaS application. Agents reuse the runtime, safety policy and shared services instead of inventing separate identity or case systems.
+
+Evidence: `C:\Users\pc\WhatsMedi\whatsmedi-home-public-review-recovered\FOUR_ECOSYSTEM_INTEGRATION_MATRIX.md`, `SYSTEM_OWNERSHIP_MAP.md`, and `C:\Users\pc\WhatsMedi\wacrm\docs\WHATSMEDI-UNIVERSAL-ARCHITECTURE-AS-BUILT.md`. These documents describe a mix of planned and local/synthetic boundaries, not proof of live capabilities.

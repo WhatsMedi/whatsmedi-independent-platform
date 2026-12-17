@@ -1,0 +1,83 @@
+# WhatsMedi™ Universal Transaction Interface — Transaction-First Commercial Addendum (WM-COM-002)
+
+**Date:** 2026-10-27  
+**Status:** Proposed product and payment architecture; requires legal, processor, provider and clinical approval. No live charges or integrations authorised.
+
+## Commercial objective
+
+Make WhatsMedi the conversational *interface* for healthcare transactions across India irrespective of whether the chosen provider subscribes to WhatsMedi One. Seekers retain freedom to choose qualified providers. Earn a **contractually agreed share of eligible transactions fulfilled through an authorised WhatsMedi transaction rail** rather than a percentage of a provider's unrelated earnings. Do not claim omnipresent booking access, exclusivity, or the right to collect unsolicited commissions.
+
+### Three statuses; never conflate them
+
+- `FULL_SAAS_PARTNER`: verified provider, subscribed to WhatsMedi One, transaction agreement optional/explicit.
+- `TRANSACTION_ENABLED_NON_SUBSCRIBER`: no SaaS account; directly or through a legally authorised intermediary has accepted a **specific transaction participation agreement** and required identity/merchant due diligence, payout and fee terms. This is *transaction onboarding*, not zero onboarding.
+- `UNAFFILIATED`: selected by seeker; may appear as a verified or labelled public listing, but no permission to represent a live booking, collect payment on its behalf, split settlement, or charge it any percentage. Offer legitimate external contact/handoff or optional separately disclosed seeker-paid assistance; keep service request open until externally verified.
+
+`UHI_NETWORK_REACHABLE` is an orthogonal network capability flag, not a claim that WhatsMedi is UHI accredited or that network fee rights exist. A UHI-connected or contracted aggregator partner can provide access only within its actual technical, eligibility and revenue-sharing agreement.
+
+### One chat-led, multiple payment paths
+
+Seeker message (public WhatsApp +91 7060 112 112, where policy permits) → MedCareGPT safety/intent → Provider Discovery → candidate inclusion with source/credential evidence → selected provider → provider capability/status → provider-direct / authorised intermediary / platform checkout → explicit quote, fee disclosure and approval → reserved/confirmed by provider → service fulfillment → verified event → authorised fee accounting → report/follow-up.
+
+WhatsApp is the primary conversational entry point, not universally the place for every regulated checkout. Use an authenticated secure WhatsMedi web/PWA checkout for categories Meta disallows and for sensitive documents. Do not falsely describe an off-WhatsApp checkout as native WhatsApp payment.
+
+#### Path A: transaction-enabled direct provider (processor-approved)
+1. Verify business identity, licence/credentials where relevant, payout identity, authenticated provider consent to scoped service + transaction terms, rate, tax handling, cancellation/refunds, and policy.
+2. Create linked merchant/payment account with authorised payment aggregator (PA), completing its applicable KYC and underwriting. There is no default permission to settle to an unknown provider.
+3. Obtain fresh structured quote and real provider acceptance. Attach provider booking/order ID and evidence.
+4. Provider/patient explicitly approves all fees; patient pays via compliant checkout; PA settles lawful provider share and the separately earned platform technology charge per processor-approved allocation or invoices WhatsMedi's provider client separately.
+5. Booking confirmations, fulfilment, refunds, chargebacks, disputes and reconciliation update a canonical ledger, with proportional fee reversals when required by contract/law.
+6. No automatic payment capture or splitting merely because the agent found a listing.
+
+#### Path B: partner network / UHI / third-party marketplace
+- Verify access and authorised reseller/distribution terms, payer, invoice owner and rate ownership.
+- Call network API for real price, slot, confirmation and cancellation. Do not claim a commission unless a separately executed agreement actually allocates one to WhatsMedi.
+- Do not use the provider's presence on UHI as implied commercial consent to WhatsMedi.
+- Clearly attribute fulfilment responsibility and network/provider source.
+
+#### Path C: fully unaffiliated provider, no contractual route
+- User may still ask questions, locate provider, receive a contact link, or request a human-assisted booking.
+- If no authorisation, **do not collect the provider's fee**, create payment splits, send purported provider invoices, deduct income or book without a verifiable acknowledgement.
+- WhatsMedi's provider-derived revenue is ₹0; optional patient-paid concierge/enterprise sponsorship remains possible where properly disclosed and fulfilled. Avoid steering seeker away solely because no commission is available.
+- Preserve patient choice and never fabricate a successful transaction.
+
+## Price/revenue rules
+
+`TransactionGross` = agreed gross price for eligible delivered service shown to seeker (not unrelated lifetime provider turnover). `RefundedAmount` = verified refund or reversed amount. `EligibleTransactionBase` excludes taxes/pass-through items and any legally excluded clinical components, as specified by contract and counsel. `ProviderFee` = approved rate × eligible net fulfilled base, or fixed genuine technology/service charge if percentage is not legally suitable. Rates vary by provider, category and jurisdiction and must not be invented by an LLM.
+
+**Hypothesis only:** On a ₹2,000 *legally eligible and contractually agreed* order with a 3% transaction-processing rate, platform gross fee = ₹60; provider share = ₹1,940 before payment processor charges, taxes and other permitted adjustments. If processor costs hypothetically ₹30, contribution before AI, support, reversals and taxes is only ₹30 if paid by WhatsMedi. These are modelling figures, not recommended across clinical categories and not current prices.
+
+**Medical ethics risk:** NMC/IMC 2002 Rule 6.4 bars physicians from fee splitting and commissions for patient procurement, including diagnostic specimens; application to a particular platform/provider contract requires healthcare legal advice. Do not implement percentage-of-medical-treatment or diagnostic-referral take rates automatically. Set `rate=0` by default for these categories until legal approval. Genuine fixed SaaS/technology services should be independently priced and evidenced, not disguises for prohibited referral fees.
+
+**Other verticals:** Pharmacies require applicable drug laws, prescription pharmacist control, Meta messaging/commerce separation; permitted nonclinical wellness/home services may be candidates for variable take-rates after product-specific legal review; emergencies must never be gated by payment or influenced by commissions.
+
+## Technical components
+
+1. `ProviderRegistry`: `provider_id`, `source`, `verified_scope`, `tenant_id?`, `commercial_status`, `transactability`, `external_network_ids`, `category_legal_status`, `licence_evidence`, `last_verified_at`. Separate public directory identity from verified merchant identity.
+2. `LightTransactionOnboarding`: provider challenge/response, capacity/representation verification, fee agreement version and digital acceptance, payout identity, required KYC/merchant onboarding, processor decision, validity/withdrawal.
+3. `TransactionOrchestrator`: source of quote, serviceability, inventory/slot, provider confirmation, idempotent reserve/confirm/cancel, client authorisation, reconciliation.
+4. `PaymentRail`: processor-approved linked account; never WhatsMedi's own unlicensed escrow; pass-through settlement rules, webhook signature verification, refund/chargeback flows and separate tax invoices.
+5. `RevenuePolicyEngine`: jurisdiction/category/provider contract/expiry/service type/rate cap, fee proof, gross-to-net allocation, zero-fee fallback and fee-reversal events; kill switches and audit.
+6. `WhatsMedi Value Ledger`: `request_id`, service value `GMV` (not WhatsMedi revenue), eligible fee base, fee type, signed provider agreement, platform earned fee, payment expenses, taxes, refunds, AI/WhatsApp spend, net contribution margin and verification evidence.
+7. `SeekerNeutralityPolicy`: show matched providers on quality, availability, geography and user preference; sponsored placements clearly disclosed if ever offered; no hidden commission-driven clinical ranking.
+
+## Non-negotiable compliance references
+
+- RBI September 15, 2025 PA Master Direction, 10(a), 13(f): PA only aggregates for merchants with contracts; marketplace may not accept payments for sellers not onboarded to the marketplace. https://www.fidcindia.org.in/wp-content/uploads/2025/09/RBI-PAYMENT-AGGREGATORS-DIRECTIONS-15-09-25.pdf
+- NMC current 2002 ethics regulation (6.4.1–6.4.2): https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+- WhatsApp Business Messaging Policy updated Sept 23 2026: https://whatsappbusiness.com/policy/
+- NHA UHI launch June 29 2026 (interoperability ≠ commercial rights): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2278987
+- Razorpay Route (example of processor-managed linked-account split payments, not integration approval): https://razorpay.com/route/
+
+## Acceptance gates (nonproduction until passed)
+
+- Unknown unaffiliated provider can be discovered, **cannot** receive platform-generated payment collection or incur a provider fee.
+- Explicit permission + verified commercial agreement + processor KYC required before provider checkout/split.
+- Fee policy returns zero for medical/referral categories by default pending competent legal review.
+- Quoted price, booking status and payout must come from provider/processor evidence, not AI text.
+- Simulate ₹2,000 order at approved 3%: ₹60 platform gross fee; simulate full/partial refunds, dispute, duplicate callback and failed settlement.
+- Validate all twelve provider-category permissions and every WhatsApp-regulated goods exclusion independently.
+- Cross-tenant authorisation, patient consent, red flags, payment/reconciliation, audit and kill switch tests pass.
+- Run one real controlled pilot before offering nationwide transactional promises.
+
+**Core product rule:** *Any seeker can ask about any provider; only an authorised contractual transaction permits provider-funded platform revenue*. Keep independent-provider access broad, but commercial participation voluntary, permissioned and auditable.

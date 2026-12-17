@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest'
+import { intakeAcknowledgement, validatePharmacyIntake } from './pharmacy-intake'
+
+const valid = {
+  fullName: 'Sample Patient',
+  mobile: '+919876543210',
+  locality: 'Greater Noida West',
+  medicineRequest: 'Sample medicine enquiry (synthetic test data)',
+  consent: true,
+}
+describe('request-only pharmacy intake contract', () => {
+  it('accepts a valid synthetic request', () => {
+    expect(validatePharmacyIntake(valid).ok).toBe(true)
+  })
+  it('rejects missing consent', () => {
+    expect(validatePharmacyIntake({ ...valid, consent: false })).toEqual({
+      ok: false, errors: ['consent_required'],
+    })
+  })
+  it('rejects malformed numbers', () => {
+    expect(validatePharmacyIntake({ ...valid, mobile: '12345' }).ok).toBe(false)
+  })
+  it('rejects oversized medicine request', () => {
+    expect(validatePharmacyIntake({ ...valid, medicineRequest: 'x'.repeat(2001) }).ok).toBe(false)
+  })
+  it('rejects null and arrays', () => {
+    expect(validatePharmacyIntake(null).ok).toBe(false)
+    expect(validatePharmacyIntake([]).ok).toBe(false)
+  })
+  it('returns only a request reference, never medicine text', () => {
+    const response = intakeAcknowledgement('WM_TEST_12345678')
+    expect(response.status).toBe('request_received')
+    expect(JSON.stringify(response)).not.toContain(valid.medicineRequest)
+    expect(JSON.stringify(response)).not.toContain(valid.mobile)
+  })
+  it('rejects unsafe acknowledgement identifiers', () => {
+    expect(() => intakeAcknowledgement('<script>')).toThrow('invalid_request_id')
+  })
+})

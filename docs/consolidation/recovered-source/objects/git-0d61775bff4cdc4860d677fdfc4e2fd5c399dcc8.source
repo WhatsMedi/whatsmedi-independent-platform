@@ -1,0 +1,5 @@
+# WhatsMedi — Historical control repository
+
+**Active engineering and governance have moved to [WhatsMedi's single canonical engineering register](https://github.com/WhatsMedi/whatsmedi-independent-platform/blob/consolidation/canonical-integration-20261215/docs/consolidation/CANONICAL.md).**
+
+Do not start new development or maintain parallel active registers here. The previous README and 13 associated files were copied to the canonical repository and independently verified by Git blob hash. This repository remains retained for original commit history and unreviewed legacy branch content. It is not deleted or archived yet. Parag/7pixs source is excluded from consolidation.

@@ -1,0 +1,29 @@
+// Synthetic partner controls, using the existing session and request helpers.
+async function loadPartner(){
+ const role=state.role
+ $('partner-panel').hidden=!['partner','reviewer'].includes(role)
+ $('partner-owner').hidden=role!=='owner'
+ if(role==='owner'){
+  const invitation=await api('partner/owner');$('partner-owner-status').textContent=invitation?`Invitation ${invitation.code}: ${invitation.state}; assistance ${invitation.contribution_state||'not submitted'}`:'No accepted invitation.'
+  if(invitation)$('partner-confirm').elements.code.value=invitation.code
+  return
+ }
+ if(!['partner','reviewer'].includes(role))return
+ const result=await api('partner/read');$('partner-status').textContent=result.account?`${result.account.name} · ${result.account.status}`:'No partner registration in this workspace.'
+ $('partner-register').hidden=role!=='partner'||!!result.account;$('partner-review').hidden=role!=='reviewer'||result.account?.status!=='pending';$('partner-invite').hidden=role!=='partner'||result.account?.status!=='verified';$('partner-contribution').hidden=role!=='partner'||result.account?.status!=='verified';$('partner-award').hidden=role!=='reviewer'
+ $('partner-performance').textContent=`Invitations: ${result.invites.length} · accepted: ${result.invites.filter(i=>i.state==='claimed').length} · verified providers: ${result.invites.filter(i=>i.provider_verification==='verified').length} · active paid plans: ${result.invites.filter(i=>i.paid_active).length} · eligible earnings: ${result.earnings.reduce((sum,e)=>sum+e.units,0)} illustrative units`
+ const list=$('partner-list');clearNode(list)
+ for(const i of result.invites){const row=item(i.target_tenant,`${i.code} · ${i.state} · provider ${i.provider_verification||'not registered'} · paid plan ${i.paid_active?'active':'inactive'} · assistance ${i.contribution_state||'not submitted'} · eligible ${i.units||0} units`,role==='partner'?'Show referral link and QR':null,role==='partner'?async()=>{const r=await api('partner/link',{code:i.code});$('partner-link').textContent=r.link;$('partner-qr').src=r.qr;$('partner-qr').hidden=false;$('partner-contribution').elements.code.value=i.code}:null);list.append(row)}
+ const log=$('partner-ledger');clearNode(log);for(const e of result.earnings){const line=document.createElement('div');line.textContent=`${e.units} illustrative units · ${e.contract} · ${e.code} · ${e.at}`;log.append(line)}
+ const audit=$('partner-audit');clearNode(audit);for(const e of result.audit){const line=document.createElement('div');line.textContent=`${e.event} · ${e.actor} · ${e.code} · ${e.at}`;audit.append(line)}
+}
+submit('partner-register',async d=>{await api('partner/register',d);await loadPartner();notice('Partner registration submitted for independent review.')})
+submit('partner-review',async(d,e)=>{await api('partner/review',{decision:e.submitter.value});await loadPartner();notice('Synthetic partner review recorded.')})
+submit('partner-invite',async d=>{const r=await api('partner/invite',d);$('partner-link').textContent=r.link;$('partner-qr').src=r.qr;$('partner-qr').hidden=false;$('partner-contribution').elements.code.value=r.code;await loadPartner();notice('Synthetic invitation created. No message was sent.')})
+submit('partner-claim',async d=>{await api('partner/claim',d);await loadPartner();notice('Invitation accepted for this provider workspace.')})
+submit('partner-contribution',async d=>{await api('partner/contribute',d);await loadPartner();notice('Assistance submitted for provider confirmation.')})
+submit('partner-confirm',async d=>{await api('partner/confirm',d);await loadPartner();notice('Provider confirmed the assistance.')})
+submit('partner-award',async d=>{const r=await api('partner/award',d);await loadPartner();notice(`Synthetic contribution ${r.state}.`)})
+
+const invitationFromLink=new URLSearchParams(location.search).get('invite');if(invitationFromLink)$('partner-claim').elements.code.value=invitationFromLink
+context().catch(e=>notice(e.message,true))

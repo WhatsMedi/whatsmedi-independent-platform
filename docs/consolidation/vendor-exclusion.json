@@ -1,0 +1,36 @@
+{
+  "policy": "Consolidate four authorized in-house repositories into one. Parag/7pixs exclusions override all consolidation permissions; WACRM source is included following the owner's latest instruction.",
+  "excludedRepositories": [
+    "WhatsMedi/WhatsMediGPT-7pixs",
+    "WhatsMedi/WhatsMediGPT-API-7pixs",
+    "WhatsMedi/WhatsMediGPT-AI-API-7pixs",
+    "WhatsMedi/WhatsMediGPT-APP-7pixs"
+  ],
+  "excludedInfrastructure": [
+    "pharma.whatsmedi.com",
+    "Parag/7pixs managed Contabo servers, databases, credentials, deployment projects and backups"
+  ],
+  "deniedOperations": [
+    "read vendor source for consolidation",
+    "copy",
+    "import",
+    "merge",
+    "edit",
+    "deploy",
+    "delete",
+    "archive",
+    "transfer",
+    "change DNS",
+    "change credentials",
+    "change access"
+  ],
+  "unknownProvenance": "HOLD. No source import or retirement until independently established as founder/assistant work.",
+  "allowedScope": "Verified in-house source and authorized WACRM source (including applicable upstream licensed code and attribution), Git history, reviewed deployment snapshots and governance evidence. Vendor-owned or ambiguous material remains excluded or held.",
+  "note": "The four Parag/7pixs repositories and vendor assets are permanently excluded. WACRM repository source is included; no live CRM database, patient records, credentials, webhooks, deployment or DNS changes are authorized by source consolidation. Keep MIT attribution. No blind overwrite or destructive cleanup.",
+  "allowedRepositories": [
+    "WhatsMedi/whatsmedi-independent-platform",
+    "WhatsMedi/whatsmedi-platform",
+    "WhatsMedi/whatsmedi",
+    "WhatsMediHQ/wacrm"
+  ]
+}

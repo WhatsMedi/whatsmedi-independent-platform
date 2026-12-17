@@ -1,0 +1,53 @@
+{
+  "scope": "Founder/assistant source candidates; preserved inert, not active code. Explicit source provenance and semantic reconciliation remain required.",
+  "records": [
+    {
+      "path": "ai-intelligence/agent-runtime/service-assurance.md",
+      "ref": "19e66e60617d62a9fbedc689f1068ab3660ea5d5",
+      "sourceRepository": "WhatsMedi/whatsmedi-platform",
+      "blob": "105247c985b62d06742cf1d90359d75e86050cbd",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-105247c985b62d06742cf1d90359d75e86050cbd.source",
+      "bytes": 2510
+    },
+    {
+      "path": "ai-intelligence/agent-runtime/service-assurance.ts",
+      "ref": "19e66e60617d62a9fbedc689f1068ab3660ea5d5",
+      "sourceRepository": "WhatsMedi/whatsmedi-platform",
+      "blob": "c00ed2cbb81423e2a4be31034f2891640359d4d5",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c00ed2cbb81423e2a4be31034f2891640359d4d5.source",
+      "bytes": 9088
+    },
+    {
+      "path": "testing/synthetic-e2e/service-assurance.test.mjs",
+      "ref": "19e66e60617d62a9fbedc689f1068ab3660ea5d5",
+      "sourceRepository": "WhatsMedi/whatsmedi-platform",
+      "blob": "f419835734e0647383dcb82d84748426781381bf",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-f419835734e0647383dcb82d84748426781381bf.source",
+      "bytes": 6426
+    },
+    {
+      "path": "ai-intelligence/foundry-prototype/evidence-gate.mjs",
+      "ref": "fd68af824e0ff2517b04253dbc11857a1e501bcf",
+      "sourceRepository": "WhatsMedi/whatsmedi-platform",
+      "blob": "9858f5754a7874ddc700297a2a10b8cdfe4e1c0f",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-9858f5754a7874ddc700297a2a10b8cdfe4e1c0f.source",
+      "bytes": 2390
+    },
+    {
+      "path": "documentation/mission-own-ai-2030.md",
+      "ref": "fd68af824e0ff2517b04253dbc11857a1e501bcf",
+      "sourceRepository": "WhatsMedi/whatsmedi-platform",
+      "blob": "c7a5347ffbaff805fe3d450af77b9ec67b5ca3d4",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-c7a5347ffbaff805fe3d450af77b9ec67b5ca3d4.source",
+      "bytes": 4670
+    },
+    {
+      "path": "testing/unit/whie-foundry-evidence-gate.test.mjs",
+      "ref": "fd68af824e0ff2517b04253dbc11857a1e501bcf",
+      "sourceRepository": "WhatsMedi/whatsmedi-platform",
+      "blob": "263083d96a1f6794ae8299613f9298b76734f5e1",
+      "archivePath": "docs/consolidation/recovered-source/objects/git-263083d96a1f6794ae8299613f9298b76734f5e1.source",
+      "bytes": 2354
+    }
+  ]
+}

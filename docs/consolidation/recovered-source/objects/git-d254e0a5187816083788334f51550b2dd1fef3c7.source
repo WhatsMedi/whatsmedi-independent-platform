@@ -1,0 +1,43 @@
+# Batch 005 synthetic MedCareGPT verification
+
+**Verdict: PASS for the scoped synthetic demonstration and tests; not production readiness.**
+
+## Implementation and provenance
+
+- `healthcare/medcaregpt/src/medcaregpt.ts`: deterministic mock classifier, trusted session and service-directory ports, bounded model/directory calls, inert proposals, separate confirmation, and verified status responses.
+- `healthcare/medcaregpt/src/health-os-bridge.ts`: adapts the existing Batch 003 domain engine to the Batch 004/004C authorized SQLite unit of work. The trusted composition root holds the bridge; the model receives neither the repository nor audit append capability.
+- `data/repositories/src/sqlite-care-request-repository.ts`: adds an authorized audit read with tenant/requester predicates and a join to the owned request; writes and schemas are unchanged.
+- `testing/integration/medcaregpt.test.mjs`: synthetic agent/security/failure integration tests.
+- `testing/synthetic-e2e/medcaregpt-journey.mjs`: complete isolated demonstration.
+- `documentation/BATCH_005_VERIFICATION.md`: this report.
+
+The Batch 003 care-request types and state machine, Batch 004 repository contracts, Batch 004C SQLite adapter and synthetic authorization fixture are reused. The Batch 001 identity type and its provenance are described in `migration/provenance/BATCH_001_PROVENANCE.md`; the preserved WACRM MIT notice is at `documentation/third-party-notices/WACRM-LICENSE.txt`. The Batch 003 service is newly authored, as recorded in `healthcare/health-os/PROVENANCE.md`.
+
+The following WACRM files were inspected read-only and their current bytes matched their independently preserved snapshot: `src/whatsmedi/medcaregpt/types.ts`, `src/whatsmedi/ai-gateway/providers/mock.ts`, `src/whatsmedi/agent-runtime/seeker-synthetic-care-bridge.ts`, `src/whatsmedi/action-engine/engine.ts`, and `src/whatsmedi/health-ai/safety.ts`. The original project carries the preserved MIT notice. The agent bridge imports operational database, account authorization, marketplace and care-coordination modules; the action engine depends on its policy, registry and idempotency stack, while the mock provider and MedCareGPT types depend on their gateway/runtime contracts. Their full sensitivity and transitive compatibility were not established, so no Batch 005 source was copied from these modules. No original WACRM runtime dependency is used.
+
+## Boundary and tests
+
+The model only returns a classification; a model-produced object or tool instruction is not executable. A deterministic safety check runs independently. A trusted synthetic session supplies actor/tenant, a trusted synthetic directory supplies provider/service, and a separately invoked confirmation binds the proposal to that actor and tenant. The bridge authorizes the transaction before any owned record access; the SQLite adapter rechecks revocable evidence at its decision points. The domain engine controls transitions; SQLite commits each transition with its mandatory audit event and only returns after COMMIT. Status responses require a scoped request and matching versioned audit history. Read verification currently uses the synthetic create-action authorization scope, not a separately modeled production read permission.
+
+From the platform root:
+
+| Command | Result |
+| --- | --- |
+| `npm run typecheck` | PASS, exit 0 |
+| `npm run build` | PASS, exit 0 |
+| `npm test` | PASS, exit 0; 218 tests, 0 failures or skips |
+| `npm run demo` | PASS, exit 0; existing Batch 003 journey |
+| `node --test --test-isolation=none testing/integration/medcaregpt.test.mjs` | PASS, exit 0; 10 agent tests |
+| `node testing/synthetic-e2e/medcaregpt-journey.mjs` | PASS, exit 0 |
+
+The first sandboxed full-suite run had three existing worker tests fail with `spawn EPERM`; rerunning with local child-process permission passed all tests, including SQLite restart and forced-termination tests. The agent tests cover English, Hindi, Hinglish, malicious model output and prompt injection examples, emergency escalation, spoofed and cross-tenant sessions, missing/revoked/expired evidence, retries, provider unavailability and timeout, wrong provider, invalid transition, audit failure, simulated failure, and an actual SQLite COMMIT failure caused by a deferred foreign-key violation. Failed commit produced no request, idempotency record, audit record, or success acknowledgement. The timeout tests cover model and directory calls. Provider rejection is represented only as unavailability in this prototype; no durable rejection workflow is implemented.
+
+## Demonstration evidence
+
+The standalone demo uses a newly created disposable local SQLite database and synthetic fixtures. It produced a confirmed diagnostic request, separate provider acceptance, completion, three ordered audit events (`care_request_created`, `care_request_accepted`, `care_request_completed`), and the verified response `Service completed. Follow-up: synthetic_follow_up_pending.` The database contained one request, one idempotency record and three audit events; `integrity_check` returned `ok`. The demo cleans its own temporary database. Source imports resolve to the local platform build and Node built-ins, with no original WACRM, external service or network dependency.
+
+## Remaining limitations
+
+The session, consent, provider directory and authorization evidence are synthetic. The keyword safety classifier is deliberately narrow, is not a clinical safety system, and cannot reliably detect all emergencies, languages, unsafe advice or prompt injections. Escalation produces a human-help instruction; no actual handover channel exists. Proposals, message deduplication and the model budget are process-local; they do not survive restart. The timeout does not cancel a stalled adapter. Provider availability is synthetic and no appointment booking, rejection workflow, clinical decision, payment, or real provider notification is implied. SQLite application predicates are not production RLS, and production authentication, separately scoped read permission, durable tamper-resistant auditing, transaction-time revocation, data protection, retention and operational controls require independent design and testing. Process termination tests do not prove physical power-loss durability. No live model or service has been tested or authorized.
+
+Phase 0B source-preservation exceptions remain separately tracked in `../whatsmedi-phase0b-status-addendum-20261025/PHASE0B_REMAINING_RISKS.md`; they were not re-audited or changed here.

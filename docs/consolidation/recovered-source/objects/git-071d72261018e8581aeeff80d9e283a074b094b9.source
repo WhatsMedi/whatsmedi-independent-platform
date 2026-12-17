@@ -1,0 +1,26 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const load = (relative) => JSON.parse(readFileSync(join(process.cwd(), relative), 'utf8'));
+const github = load('registry/github-repositories.json');
+const vercel = load('registry/vercel-projects.json');
+const fail = (message) => { console.error('REGISTRY BLOCKED:', message); process.exitCode = 1; };
+const unique = (items) => new Set(items).size === items.length;
+
+if (github.central_repo !== 'WhatsMedi/whatsmedi') fail('Central repository owner mismatch');
+if (github.control_account?.connected_email !== 'whatsmedi@gmail.com') fail('Account owner mismatch');
+if (github.repositories.length !== 8) fail('Expected 8 connected repository records; recensus required');
+if (vercel.projects.length !== 36) fail('Expected 36 Vercel project records; recensus required');
+if (!unique(github.repositories.map(r => r.full_name))) fail('Duplicate Git repository name');
+if (!unique(vercel.projects.map(p => p.id)) || !unique(vercel.projects.map(p => p.name))) fail('Duplicate Vercel ID or project name');
+if (vercel.team_slug !== 'drsmhealth-2137') fail('Vercel team mismatch');
+for (const r of github.repositories) {
+  if (!/^[-\w.]+\/[-\w.]+$/.test(r.full_name) || !r.default_branch) fail('Invalid Git repository identity: ' + r.full_name);
+}
+for (const p of vercel.projects) {
+  if (!p.id.startsWith('prj_') || !p.name || p.release_verified !== false) fail('Unverified Vercel release incorrectly promoted: ' + p.name);
+}
+if (vercel.production_mutations_authorized !== false) fail('Production write guard unexpectedly enabled');
+if (process.exitCode) process.exit(process.exitCode);
+console.log('REGISTRY STRUCTURAL PASS: 8 Git repositories; 36 Vercel projects; no production-release claims.');
+console.log('NOTE: Structural pass is NOT deployment parity, security certification or Pharmacy Gate 8.');

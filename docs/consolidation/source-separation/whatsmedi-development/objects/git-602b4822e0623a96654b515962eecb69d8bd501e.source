@@ -1,0 +1,128 @@
+/**
+ * Offline reference contract, NOT an API, authorizer, report interpreter or sender.
+ * Actor/grant/provider/evidence data must be resolved by trusted server adapters.
+ * Integration requires atomic persisted revision + idempotency + outbox writes.
+ */
+const allowed = {
+  created: ['report_received', 'cancelled'],
+  report_received: ['extraction_verified', 'cancelled'],
+  extraction_verified: ['explanation_ready', 'cancelled'],
+  explanation_ready: ['care_requested', 'cancelled'],
+  care_requested: ['provider_confirmed', 'unresolved', 'cancelled'],
+  provider_confirmed: ['completed', 'unresolved', 'cancelled'],
+  completed: ['followup_recorded'],
+  unresolved: [],
+  cancelled: [],
+  followup_recorded: [],
+};
+const scopes = {
+  report_received: 'records', extraction_verified: 'records',
+  explanation_ready: 'external_ai', care_requested: 'coordination',
+  provider_confirmed: 'coordination', completed: 'coordination',
+  unresolved: 'coordination', followup_recorded: 'followup',
+};
+function requireValue(condition, code) {
+  if (!condition) throw new Error(code);
+}
+function id(value) {
+  return typeof value === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(value);
+}
+function time(value) {
+  const parsed = typeof value === 'string' ? Date.parse(value) : NaN;
+  requireValue(Number.isFinite(parsed), 'INVALID_TIME');
+  return parsed;
+}
+export function createJourney({ journeyId, tenantId, personId, requesterId }) {
+  requireValue([journeyId, tenantId, personId, requesterId].every(id), 'INVALID_ID');
+  return {
+    journeyId, tenantId, personId, requesterId, status: 'created', revision: 0,
+    reportId: null, providerId: null, requestId: null, events: [],
+  };
+}
+
+export function transition(state, command, context) {
+  const now = time(context.now);
+  const { actor } = context;
+  requireValue(actor?.active === true && actor.tenantId === state.tenantId,
+    'ACTOR_DENIED');
+  requireValue(actor.personIds?.includes(state.personId), 'PERSON_ACCESS_DENIED');
+  requireValue(id(actor.id), 'INVALID_ACTOR');
+  requireValue(id(command.eventId) && id(command.evidenceId), 'INVALID_EVIDENCE');
+  requireValue(Object.keys(command).every(key =>
+    ['eventId', 'evidenceId', 'type', 'expectedRevision', 'reportId', 'providerId', 'requestId'].includes(key)),
+  'UNEXPECTED_COMMAND_FIELD');
+  const scope = scopes[command.type];
+  // Cancellation remains available after processing consent is withdrawn.
+  if (scope) {
+    requireValue(context.grants?.some(grant =>
+      grant.tenantId === state.tenantId && grant.personId === state.personId &&
+      grant.actorId === actor.id && grant.scope === scope && grant.active === true &&
+      typeof grant.expiresAt === 'string' && Date.parse(grant.expiresAt) > now),
+    'CONSENT_DENIED');
+  }
+  const signature = JSON.stringify([
+    command.type, command.evidenceId, command.reportId ?? null,
+    command.providerId ?? null, command.requestId ?? null,
+  ]);
+  const prior = state.events.find(event => event.eventId === command.eventId);
+  if (prior) {
+    requireValue(prior.signature === signature && prior.actorId === actor.id,
+      'IDEMPOTENCY_CONFLICT');
+    return state;
+  }
+  requireValue(command.expectedRevision === state.revision, 'REVISION_CONFLICT');
+  requireValue(allowed[state.status]?.includes(command.type), 'INVALID_TRANSITION');
+  const evidence = context.evidence;
+  requireValue(evidence?.id === command.evidenceId && evidence.verified === true &&
+    evidence.kind === command.type && evidence.tenantId === state.tenantId &&
+    evidence.personId === state.personId && evidence.journeyId === state.journeyId,
+  'EVIDENCE_DENIED');
+  const evidenceTime = time(evidence.recordedAt);
+  requireValue(evidenceTime <= now && now - evidenceTime <= 86400000,
+    'STALE_EVIDENCE');
+  requireValue(!state.events.length ||
+    evidenceTime >= time(state.events.at(-1).recordedAt), 'OUT_OF_ORDER_EVIDENCE');
+  if (command.type === 'cancelled' || command.type === 'care_requested') {
+    requireValue(actor.id === state.requesterId && evidence.source === 'requester',
+      'REQUESTER_REQUIRED');
+  }
+  if (command.type === 'report_received') {
+    requireValue(id(command.reportId) && evidence.reportId === command.reportId,
+      'REPORT_REQUIRED');
+  }
+  if (['extraction_verified', 'explanation_ready'].includes(command.type)) {
+    requireValue(evidence.reportId === state.reportId, 'REPORT_MISMATCH');
+  }
+  if (command.type === 'extraction_verified') {
+    requireValue(evidence.source === 'reviewed_extraction', 'REVIEW_REQUIRED');
+  }
+  if (command.type === 'explanation_ready') {
+    requireValue(evidence.source === 'governed_information' &&
+      evidence.safetyPassed === true, 'SAFETY_REVIEW_REQUIRED');
+  }
+  if (command.type === 'care_requested') {
+    requireValue(id(command.providerId) && id(command.requestId) &&
+      evidence.providerId === command.providerId && evidence.requestId === command.requestId &&
+      evidence.sharingApproved === true, 'SHARING_APPROVAL_REQUIRED');
+    requireValue(context.provider?.id === command.providerId &&
+      context.provider.verified === true &&
+      Date.parse(context.provider.expiresAt) > now, 'PROVIDER_UNVERIFIED');
+  }
+  if (['provider_confirmed', 'completed', 'unresolved', 'followup_recorded'].includes(command.type)) {
+    requireValue(evidence.requestId === state.requestId &&
+      evidence.providerId === state.providerId, 'REQUEST_MISMATCH');
+  }
+  if (['provider_confirmed', 'completed'].includes(command.type)) {
+    requireValue(evidence.source === 'provider_receipt', 'PROVIDER_RECEIPT_REQUIRED');
+  }
+  return {
+    ...state, status: command.type, revision: state.revision + 1,
+    reportId: command.type === 'report_received' ? command.reportId : state.reportId,
+    providerId: command.type === 'care_requested' ? command.providerId : state.providerId,
+    requestId: command.type === 'care_requested' ? command.requestId : state.requestId,
+    events: [...state.events, {
+      eventId: command.eventId, evidenceId: command.evidenceId, type: command.type,
+      actorId: actor.id, recordedAt: evidence.recordedAt, signature,
+    }],
+  };
+}

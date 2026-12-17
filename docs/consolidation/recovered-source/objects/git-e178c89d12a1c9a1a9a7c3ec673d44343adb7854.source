@@ -1,0 +1,5 @@
+export type RegistrationProbe = { live: boolean; checks: Record<string, boolean | null>; message?: string; errors?: string[]; last_registration_error?: string | null; registered_at?: string | null; subscribed_apps_at?: string | null };
+
+export function tokenDecryptionRecoveryMessage(probe: RegistrationProbe): string | null {
+  return probe.checks.token_decryptable === false ? (probe.message ?? 'Stored credentials cannot be decrypted. Re-enter both credentials to recover them.') : null;
+}

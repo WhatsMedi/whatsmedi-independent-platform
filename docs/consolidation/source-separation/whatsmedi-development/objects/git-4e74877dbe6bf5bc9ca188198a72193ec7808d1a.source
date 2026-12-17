@@ -1,0 +1,81 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import {
+  isAccountAuthorization,
+  type AccountAuthorization,
+} from '../operations/account-authorization';
+import { OperationalError } from '../operations/service';
+
+export type ProviderState =
+  'reserved' | 'accepted' | 'rejected' | 'cancelled' | 'failed' | 'completed';
+export interface ProviderRequest {
+  requestId: string;
+  state: ProviderState;
+  version: number;
+  reservationExpiresAt: string;
+  reservationExpired: boolean;
+  correlationId: string;
+  serviceId: string;
+  startsAt: string;
+  endsAt: string;
+  timezone: string;
+}
+export async function supplyRpc<T>(
+  db: SupabaseClient,
+  actor: AccountAuthorization,
+  name: string,
+  input: Record<string, unknown>
+): Promise<T> {
+  if (!isAccountAuthorization(actor))
+    throw new OperationalError(
+      'Current account authorization required',
+      '42501'
+    );
+  const { data, error } = await db.rpc(name, {
+    ...input,
+    p_account: actor.accountId,
+    p_actor: actor.userId,
+  });
+  if (error) throw new OperationalError(error.message, error.code);
+  return data as T;
+}
+export function manageSupply(
+  db: SupabaseClient,
+  actor: AccountAuthorization,
+  key: string,
+  operation: string,
+  input: Record<string, unknown>
+) {
+  return supplyRpc(db, actor, 'whatsmedi_supply_manage', {
+    p_key: key,
+    p_operation: operation,
+    p_input: input,
+  });
+}
+export function providerInbox(
+  db: SupabaseClient,
+  actor: AccountAuthorization,
+  providerId: string
+) {
+  return supplyRpc<ProviderRequest[]>(db, actor, 'whatsmedi_provider_inbox', {
+    p_provider: providerId,
+  });
+}
+export function providerDecision(
+  db: SupabaseClient,
+  actor: AccountAuthorization,
+  input: {
+    requestId: string;
+    key: string;
+    version: number;
+    state: ProviderState;
+    evidence: string;
+  }
+) {
+  return supplyRpc(db, actor, 'whatsmedi_provider_decide', {
+    p_request: input.requestId,
+    p_key: input.key,
+    p_version: input.version,
+    p_state: input.state,
+    p_evidence: input.evidence,
+  });
+}

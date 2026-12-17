@@ -36,5 +36,9 @@
 <url><loc>https://whatsmedi-home-public-review.vercel.app/solution-detail</loc></url>
 <url><loc>https://whatsmedi-home-public-review.vercel.app/medimitra</loc></url>
 <url><loc>https://whatsmedi-home-public-review.vercel.app/developers</loc></url>
+  <url><loc>https://whatsmedi-launch.vercel.app/providers/optical</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://whatsmedi-launch.vercel.app/providers/optometrists</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://whatsmedi-launch.vercel.app/providers/specialty-care</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://whatsmedi-launch.vercel.app/providers/wellness</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
 

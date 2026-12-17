@@ -1,0 +1,195 @@
+# BBCE2E delivery register
+
+Status values describe evidence, not production readiness. `TESTED` means local synthetic evidence only; external contracts, credentials, clinical use and production operation require separate approval.
+
+## BBCE2E-F03.2C-01D — Authenticated Laboratory-to-CRM composition bridge (COMPLETE, local synthetic scope)
+
+The isolated Laboratory fixture now invokes the existing composer through a server-process-only test hook, enabled solely by `WHATSMEDI_TEST_LAB_CRM_COMPOSITION=1`. An authenticated collector supplies only the canonical request ID; the server derives its session actor, tenant and matching persisted `sample_collected` fulfilment outbox before calling the composer. The test reconciles the resulting CRM handoff through exact evidence, tenant-chain verification, fenced acknowledgement and fresh SQLite reads. The hook cannot dispatch CRM, accepts no authority/fingerprint payload fields, and is unavailable in normal server configuration.
+
+## BBCE2E-F03.2C-02 — Consent-authorised follow-up provenance (PARTIAL, local synthetic scheduling scope)
+
+The existing owner-authorised follow-up scheduling transaction now records a metadata-only consent-versioned lineage and `pending_projection` outbox together with the scheduled local intent, its follow-up event and correlated audit. It rechecks the completed request, provider, request-scoped follow-up grant and current workspace consent before commit. The common worker projects only the committed scheduling evidence as `consent_authorised_followup_scheduled`; it cannot schedule or dispatch communication. A forced outbox insertion failure rolls every schedule write back. The source-specific altered-envelope and broken-chain acknowledgement cases remain to be added; this covers local synthetic scheduling, not delivery or external messaging.
+
+## BBCE2E-F03.2C-01C — Server-authorised Laboratory-to-CRM composition (COMPLETE, local synthetic scope)
+
+`LaboratoryCrmHandoffComposer` accepts only a tenant, authenticated Laboratory actor and persisted fulfilment-outbox identity. It reloads the canonical Diagnostic request, source audit, immutable fulfilment lineage, verified provider, active staff role, canonical care lineage and current discovery-processing grant from SQLite before deriving a deterministic CRM v1 handoff. Browser/client fields cannot supply consent, policy, correlation or source fingerprints. The persisted Laboratory policy reference is retained as the processing-authority reference; no patient, specimen or report content is sent to the CRM outbox. The composition is replay-safe and remains separate from synthetic CRM delivery.
+
+Focused authenticated local evidence: the actual `sample_collected` action produced one CRM handoff with the same tenant, request and source audit event, then the existing worker created one exact-envelope, tenant-chain-verified, fenced `verified_projection`; fresh SQLite instances retained both handoff and acknowledgement. The same fixture denies wrong tenant/actor, inactive staff and revoked discovery authority, and rejects changed authoritative-source replay with `IDEMPOTENCY_CONFLICT`. Full local regression: 95 pass / 0 fail, exit 0. This is not external CRM delivery and does not cover non-Laboratory or unauthorised source events.
+
+## BBCE2E-000 — source-of-truth / Gate A audit — VERIFIED
+
+- Repository: `https://github.com/WhatsMedi/whatsmedi-platform.git`; branch: `codex/conversational-clinic-discovery`; checkpoint: `bb946a66c4eb56eb957b420c6ae6784524cccaf0`.
+- Remote branch and `refs/pull/1/head` both resolved to that checkpoint on 28 October 2026. The remote PR merge ref was `f916bf716182dc85345db19428888f8ac4a7bef2`; no hosted-CI pass is inferred from this.
+- Local evidence: focused Meta contracts, typecheck/build, full regression and authenticated Chrome harness. Evidence files: `testing/integration/meta-transport-e2e.test.mjs`, `testing/integration/provider-activation-browser.mjs`, `CONTINUATION_STATUS.md`.
+
+## Delivery checklist (39 items)
+
+Each item lists `Existing/reuse; remaining; dependencies; acceptance/evidence; status; blocker / next action`.
+
+### Gate A — code integrity
+
+1. **BBCE2E-A01 Source identity** — Git branch, remote and PR refs; retain remote checks; Git access; `git ls-remote`; **VERIFIED**; rerun before every release checkpoint.
+2. **BBCE2E-A02 Clean checkpoint** — Git status and non-force workflow; preserve user work; filesystem/Git permissions; clean status; **VERIFIED**; commit only reviewed changes.
+3. **BBCE2E-A03 Local quality gate** — TypeScript build and Node tests; retain test command stability; Node runtime; `npm run typecheck`, `npm run build`, `npm test`; **TESTED**; hosted CI evidence unavailable.
+4. **BBCE2E-A04 Browser acceptance** — authenticated local Playwright/Chrome harness; retain full all-category run; bundled Playwright/Chrome; browser log/screenshots; **TESTED**; retain an uninterrupted all-category log.
+5. **BBCE2E-A05 Correlated audit** — SQLite correlated care/follow-up audit; external immutable audit store; authorised audit reads/restart tests; **TESTED**; production retention, export and tamper-evidence design.
+
+### Gate B — WhatsApp transport
+
+6. **BBCE2E-B01 Signed inbound** — `MetaWebhookAdapter` and `/api/meta/inbound`; production webhook registration; HMAC fixture contracts; **TESTED**; vendor endpoint/secret approval.
+7. **BBCE2E-B02 Account tenancy** — fixed synthetic account resolver; reviewed account provisioning; wrong-account denial; **TESTED**; real account ownership evidence.
+8. **BBCE2E-B03 Sender association** — durable phone/BSUID association with expiry/revocation; verified real identity-binding process; association contracts; **TESTED**; no production identity proof.
+9. **BBCE2E-B04 Inbound replay and policy** — gateway inbox/idempotency/consent gates; vendor replay operational policy; replay/opt-out tests; **TESTED**; production rate limiting/observability.
+10. **BBCE2E-B05 Message eligibility** — request-bound purpose/channel/version follow-up binding; approved template and conversation-window policy; revoked/expired consent tests; **TESTED**; vendor-approved template inventory.
+11. **BBCE2E-B06 Disabled sender boundary** — `DisabledMetaOutboundClient`, injected mock only; approved live client implementation; no-live default test; **TESTED**; founder approval and client review.
+12. **BBCE2E-B07 Vendor acknowledgement** — mock `wamid` accepted only from client acknowledgement; authentic API contract; correlation test; **TESTED**; no live acknowledgement evidence.
+13. **BBCE2E-B08 Signed delivery callback** — HMAC status parser and recipient/account correlation; production callback ingress; forged/wrong-recipient/out-of-order tests; **TESTED**; vendor contract verification.
+14. **BBCE2E-B09 Retry/failure/recovery** — gateway claims, bounded attempts and reconciliation; vendor retry/error taxonomy; restart/failure tests; **TESTED**; operational runbook and alerts.
+
+### Gate C — MedCareGPT and governed agents
+
+15. **BBCE2E-C01 Identity and consent gate** — LocalSessions, grants and purpose consent; production identity/consent service; tenant/revocation tests; **TESTED**; production IAM and privacy approval.
+16. **BBCE2E-C02 MedCareGPT classification** — closed-intent MockModel and live-gated adapter; clinical evaluation; injection/emergency/unknown tests; **TESTED**; approved model and safety evaluation.
+17. **BBCE2E-C03 Agent router** — gateway routes controlled discovery only; specialised-agent registry; routing/denial tests; **CODE COMPLETE**; no multi-specialty production agent contracts.
+18. **BBCE2E-C04 Safety/policy enforcement** — server-side policy, handover and opt-out; clinical policy ownership; denial tests; **TESTED**; clinical governance sign-off.
+19. **BBCE2E-C05 Authorised action executor** — Provider Assistant proposal → owner approval → inbox execution; independent action authority; proposal/revocation/restart tests; **TESTED**; production human-role governance.
+20. **BBCE2E-C06 CRM/Health OS handoff** — `SqliteMedCareProposalLedger` durably binds the MedCareGPT proposal to tenant, seeker, source-event fingerprint, canonical request and provider/service before confirmation. `HealthOsBridge` remains the only creator of the care request, and the separate Provider Assistant still requires human approval before execution; external CRM integration; restart/replay/care-audit/provider-approval contracts; **TESTED**; production CRM adapter and governance approval are absent.
+
+### Gate D — provider journeys
+
+21. **BBCE2E-D01 Laboratory onboarding/discovery** — registry, credential review, catalogue/slot; verified provider onboarding; diagnostic workspace/browser tests; **TESTED**; real credential authority.
+22. **BBCE2E-D02 Laboratory booking/acceptance** — canonical selection, consent, provider acceptance; real scheduling and payment rules; tenant/idempotency tests; **TESTED**; production scheduling/payment approval.
+23. **BBCE2E-D03 Laboratory fulfilment** — collector custody, lab receipt/report reference; real lab/LIS and chain-of-custody integrations; diagnostic contracts; **TESTED**; no clinical result or live specimen handling.
+24. **BBCE2E-D04 Independent outcome confirmation** — seeker confirm/dispute audit; real dispute operations; outcome tests; **TESTED**; operator escalation policy.
+25. **BBCE2E-D05 Follow-up delivery** — consent-bound mock follow-up and Meta ledger; authorised live messaging; signed transport E2E; **TESTED**; Gate B blockers.
+26. **BBCE2E-D06 Laboratory exceptions** — cancellation, missed collection, rejection/recollection; provider operational SOPs; exception/restart tests; **TESTED**; real fulfilment escalation.
+27. **BBCE2E-D07 Clinic reuse** — visit workflow and browser Clinic path; clinical scheduling/records policy; browser visit evidence; **TESTED**; clinical pilot approval.
+28. **BBCE2E-D08 Homecare reuse** — homecare no-show/replacement controls; workforce/visit verification; homecare tests; **TESTED**; real workforce and safety controls.
+
+### Gate E — commercial engine
+
+29. **BBCE2E-E01 Plans and wallets** — synthetic prepaid plan/usage ledger; INR payment provider; balance/entitlement tests; **TESTED**; no real payment gateway.
+30. **BBCE2E-E02 Metering and invoices** — synthetic reservations/settlement; compliant invoice/tax system; reconciliation tests; **CODE COMPLETE**; INR invoicing and tax rules.
+31. **BBCE2E-E03 Refunds and suspension** — synthetic release/suspension boundaries; payment disputes/refunds; negative-balance tests; **CODE COMPLETE**; regulated financial workflow.
+32. **BBCE2E-E04 Healthcare commercial policy** — no referral/clinical commission claim; formal legal policy; policy review; **BLOCKED**; legal/compliance owner approval.
+
+### Gate F — Health OS / HealthMap
+
+33. **BBCE2E-F01 Consent-authorised event ingest** — canonical care/audit records; production event pipeline; authorised read tests; **CODE COMPLETE**; external event governance.
+34. **BBCE2E-F02 HealthMap derivation** — no implemented automatic HealthMap projection found; implement from authorised canonical events; schema/privacy design; **NOT STARTED**; approved HealthMap requirements.
+35. **BBCE2E-F03 Provenance/correction/deduplication** — governed metadata-only v1 ledger, correction events, SHA-256 canonical hash chain, replay/restore verification and retention review/hold decisions; canonical Health OS/Provider/CRM emitters are not yet wired to supply the required consent/policy/proposal lineage; focused standalone integrity contracts; **PARTIAL**; one authorised transaction-bound provenance projection, independent anchoring, legal retention periods and production lifecycle design.
+36. **BBCE2E-F04 Privacy-safe aggregation** — no aggregation service; implement only after privacy review; anonymisation/access tests; **NOT STARTED**; privacy and data-governance approval.
+
+### Gate G/H — production and pilot
+
+37. **BBCE2E-G01 Production reliability/security** — synthetic checkpoint/manifest/isolated-restore verifier and metadata-only signals/incident states; protected independent anchor, real backup store, monitoring/alerting, deployment/rollback; focused recovery contracts; **PARTIAL**; production architecture, credentials and operations.
+38. **BBCE2E-G02 Privacy/clinical operations** — local nonclinical fixtures and guarded reports; DPIA, retention, incident and clinical SOPs; independent review; **BLOCKED**; legal/clinical approvals.
+39. **BBCE2E-H01 Approved pilot** — no pilot implementation; approved providers, users, consent and measured operations; real-world evidence; **BLOCKED**; explicit founder, clinical, legal and provider approvals.
+
+## BBCE2E-002 — versioned CRM handoff — TESTED
+
+`platform-core/crm/src/versioned-handoff.ts` defines the local `v1` CRM projection envelope for `create`, `update` and `status`. It includes tenant, authorised actor, consent reference, MedCareGPT proposal ID, canonical transaction/correlation identifiers, source-event fingerprint, event version, idempotency key, payload schema version and provenance. The durable outbox is tenant-authorised, retry/backoff bounded, restart-safe and dead-letters terminal adapter failures. Its acknowledgements must be explicitly marked `synthetic`; no external endpoint exists. Handoff acknowledgements never write canonical care, inbox or fulfilment state; diagnostics expose only tenant-scoped state counts.
+
+## BBCE2E-F03.2B-04 — Laboratory quality-review provenance (COMPLETE for `quality_reviewed`, local synthetic scope)
+
+The existing separate `quality_review` action is authorised for active Laboratory staff only after `processing_completed`. It now requires prior persisted governed processing lineage and atomically stages `quality_reviewed` audit, metadata-only lineage and a pending outbox. The common worker emits `laboratory_quality_reviewed` only after exact-envelope and tenant-chain validation. The ordinary report-release action is deliberately not projected here: its existing non-recollection lifecycle permits direct receipt-based release, while quality-gated release belongs to the separate recollection contract and requires dedicated authority evidence. No clinical interpretation, results or report contents are exposed.
+
+## BBCE2E-F03.2B-05 — Recollection report-release provenance (COMPLETE for the quality-reviewed recollection path, local synthetic scope)
+
+The existing recollection-only `release` action now requires its persisted `quality_reviewed` lineage when that is the predecessor state, an active `lab` role and a current server-owned report grant. Its release audit, metadata-only `report_released` lineage and pending fulfilment outbox commit in the same authorised SQLite unit; an outbox trigger rolls the transition back to `quality_reviewed`. The worker emits `laboratory_recollection_report_released` using a bounded deterministic release correlation, then applies its existing exact-envelope, tenant-chain and fenced acknowledgement checks. The ordinary receipt-based release path remains unchanged and unprojected. No report content or clinical result enters provenance metadata.
+
+## BBCE2E-F03.2B-06 — Independent seeker confirmation provenance (COMPLETE for released recollection service outcome, local synthetic scope)
+
+The existing authenticated `seeker/outcome-decision` confirmation now requires the correctly bound seeker, completed Diagnostic request, released report and current report grant. Its canonical outcome audit, metadata-only confirmation lineage and pending outbox commit atomically. The shared worker emits `seeker_service_outcome_confirmed` only from persisted records and fences its acknowledgement. Revoked grants, non-seeker callers, conflicting replay and an injected outbox failure leave no confirmation audit, lineage or outbox record.
+
+## BBCE2E-F03.2C-01B — CRM handoff provenance adapter security (COMPLETE, local synthetic scope)
+
+Persisted CRM v1 handoffs can be projected as `crm_handoff_staged` evidence without treating synthetic adapter acknowledgement as external delivery. The adapter is tenant-bound, exact-envelope verified, fenced and restart-safe. CRM-specific altered evidence, broken chain, stale-worker and conflicting replay tests pass. An authenticated Laboratory-to-CRM handoff composition boundary remains unimplemented.
+
+## BBCE2E-F03.2B-03 — Laboratory processing provenance (COMPLETE for `processing_completed`, local synthetic scope)
+
+The existing Laboratory `process` action is now governed only after the durable `specimen_accepted` state and a persisted explicit custody-backed `specimen_received` lineage record. Its active `lab` actor and verified provider checks run in the existing authorised SQLite transaction before canonical processing audit, immutable metadata-only processing lineage and pending outbox commit together. The common worker reconstructs only this authoritative source, validates exact content and tenant chain, then records the fenced acknowledgement as `laboratory_processing_completed`. No specimen content, clinical result or interpretation is present in the envelope.
+
+## BBCE2E-F03.2B-02 — Laboratory receipt provenance (COMPLETE for `specimen_received`, local synthetic scope)
+
+The same authorised `diagnosticAction(..., 'receive')` transaction now stages `specimen_received` only when the prior durable journey state is `in_transit`. It requires the existing active Laboratory staff role and verified diagnostic provider, then writes its canonical audit, immutable metadata-only receipt lineage and pending outbox atomically. The existing direct `collected → received` legacy compatibility route is intentionally unprojected: it lacks the required explicit custody handoff and no predecessor is invented. The common fenced worker emits `laboratory_specimen_received` only after exact persisted-envelope and tenant-chain checks.
+
+## BBCE2E-F03.2B-01 — Laboratory fulfilment provenance (COMPLETE for `sample_collected`, local synthetic scope)
+
+The existing `diagnosticAction(..., 'collect')` authorised SQLite unit of work now stages one custody milestone atomically with its canonical care transition and `diagnostic_collected` audit event. The metadata-only `laboratory_fulfilment_lineage` and `laboratory_fulfilment_provenance_outbox` records bind the provider tenant, canonical request, authorised assigned collector, prior stage, deterministic fulfilment ID, correlation, audit source ID, server timestamp and the server-owned `diagnostic_custody_collection_authority:1` processing-authority reference. No specimen contents, patient details, result values or report references are projected.
+
+`ProvenanceProjectionWorker` consumes this source with its existing exclusive claim, fencing, exact-envelope, tenant-chain, retry and acknowledgement controls. The authenticated local API test and Chrome bridge both project the actual browser/API-created collection outbox to one durable `verified_projection`; projection remains evidence-only and cannot advance fulfilment. This checkpoint covers only `sample_collected`; assignment, receipt, processing, report release, seeker confirmation, CRM and follow-up writers remain separately unprojected.
+
+## Current dependency-ready next task
+
+## BBCE2E-F03.1A — direct Laboratory selection provenance bridge (COMPLETE, bounded scope)
+
+The authenticated browser harness now captures the actual server-generated Laboratory booking ID and, only when `WHATSMEDI_LAB_PROVENANCE_BRIDGE=1`, stops the disposable local server and reopens the same file-backed fixture. It reconciles that one browser-created request across canonical care, correlated audit, immutable lineage, append-only provenance outbox, governed ledger and the fenced projection acknowledgement. The existing worker claims the persisted outbox record, appends its deterministic metadata-only event, verifies the tenant chain and exact canonical envelope, then acknowledges through the existing worker/lease/fence conditional transition. Fresh worker and ledger instances confirm the durable `verified_projection` status without changing the care record.
+
+Evidence: dedicated Clinic-plus-Laboratory browser/API harness exit 0; focused lineage/claim/retry/crash suite 11/11; typecheck and build exit 0; full synthetic regression 326/326, exit 0 (44.600 seconds). This acceptance covers only the authenticated direct `/seeker/select` Laboratory writer. The MedCareGPT proposal-confirmation writer, Provider Assistant actions, fulfilment, CRM handoff and follow-up emitters remain unprojected and must not be represented as governed provenance coverage. The local SHA-256 chain is not independently protected tamper resistance.
+
+## BBCE2E-F03.1B — MedCareGPT proposal confirmation (COMPLETE for authenticated integration; browser route intentionally unavailable)
+
+`MedCareGpt.confirm` now requires a composition-root `ProposalConfirmationLineageResolver` for every durable-proposal creation path. The local server installs it from trusted identity, durable proposal, active consent and active `medcare_diagnostic_confirmation` v1 policy records. It rejects an absent resolver, absent or stale policy, tenant/seeker/proposal mismatch, changed source fingerprint or invalid canonical correlation before `HealthOsBridge` begins its transaction. The existing atomic canonical care/audit/lineage/outbox write and projection worker then provide the durable path; proposal confirmation remains separate from Provider Assistant approval and cannot execute provider work.
+
+Focused proof: 4/4 proposal-governance tests cover valid creation/reconciliation/restart, missing composition resolver, tenant/seeker/consent/policy/source-lineage denial, replay and atomic outbox rollback with no provider execution. The local browser `/seeker/confirm` route remains deliberately denied because its gateway is discovery-only. No browser proposal-confirmation journey is claimed or enabled. Provider Assistant, fulfilment, CRM handoff and follow-up emitters remain unprojected.
+
+## BBCE2E-F03.1B.3 — explicit authenticated proposal confirmation (synthetic local)
+
+The local seeker form may now create only an inert diagnostic proposal; it does not create care. A separate CSRF-protected authenticated action, `/api/seeker/proposal-confirm`, accepts exactly `{ proposalId, intent: 'confirm' }` and reuses the durable proposal ledger, composition-root resolver and canonical Health OS/provenance pipeline. Proposals expire after the local synthetic 15-minute confirmation window; expired proposals fail before a care write. `/seeker/confirm` and gateway inbound remain discovery-only and denied for booking confirmation. Provider execution still requires the existing human approval path.
+
+## BBCE2E-F03.2A-01B — Provider Assistant approval staging (COMPLETE, projection not yet integrated)
+
+`SqliteCareRequestRepository.assistantDecision(..., 'approve')` now resolves only the registered server-owned `provider_assistant_human_approval:1` policy and, inside its existing authorised SQLite unit of work, writes the proposal approval, `assistant_events` audit, immutable `provider_approval_lineage`, and a tenant-scoped `provider_approval_provenance_outbox` row in `pending_projection`. Provider approvals are not care requests, so the new constrained outbox does not fabricate a care request or reuse the care-only outbox. A staging failure rolls the transaction back; approval does not execute provider work.
+
+Focused file-backed SQLite evidence: Provider Assistant and approval-policy tests passed **9/9**, including restart persistence and forced outbox staging failure with proposal state retained as `proposed` and no approved audit, lineage or outbox row. Typecheck and build passed; the full local synthetic regression passed **83/83** (exit 0). This is not governed-ledger projection or provider-execution provenance.
+
+## BBCE2E-F03.2A-01C — Provider approval → governed provenance (COMPLETE, bounded scope)
+
+The existing projection worker now recognises the constrained provider-approval outbox as a second persisted source, while retaining the same SQLite claim/lease/fence status table and governed ledger. Its deterministic event uses the approval decision—not a care request—as transaction identity; `assistant_events.seq` is the source-event identity; and its digest covers the complete metadata-only approval envelope. The server-owned approval policy is carried as the processing-authority reference required by the legacy v1 ledger field, not as fabricated seeker consent. Exact evidence matching, tenant-chain verification, idempotent append, fenced acknowledgement and SQLite restart recovery apply unchanged. Projection cannot execute the inbox action.
+
+Evidence: focused Provider Assistant/projection/claim suites **15/15**, typecheck and build exit 0, full regression **102/102** exit 0, and authenticated local Chrome route acceptance emitted `PROVIDER APPROVAL PROVENANCE BRIDGE: PASS` and `PROVIDER APPROVAL PROVENANCE E2E: PASS`. This covers one synthetic human approval only; provider execution, fulfilment, CRM and follow-up event writers remain unprojected.
+
+## BBCE2E-F03.2A-02 — Provider execution provenance (COMPLETE, local synthetic scope)
+
+One human-approved Provider Assistant execution now stages its distinct execution lineage and pending outbox in the existing local inbox-action transaction, then projects through the existing worker and fenced acknowledgement. A test-only `EXECUTION_OUTBOX_ROLLED_BACK` diagnostic permits one retry only after the controlled pre-commit local rollback; generic/unknown failures remain reconciliation-required. Focused suites passed 17/17; build, typecheck, full regression and authenticated Chrome execution bridge passed. Fulfilment, CRM and follow-up writers remain unprojected.
+
+## BBCE2E-F03.0 — canonical transaction lineage boundary (PARTIAL)
+
+**F03.1A.1A claim layer — TESTED:** `governed_provenance_projection_status` has additive migration fields for worker ID, lease, monotonically increasing fence token, attempts/retry metadata and acknowledgement timestamps. `BEGIN IMMEDIATE` claims and conditional renew/release reject stale owners. This is not acknowledgement fencing or complete F03.1A acceptance.
+
+**F03.1A.1B acknowledgement security — TESTED:** exact metadata-only canonical evidence and a verified tenant hash chain are prerequisites to the only `verified_projection` transition, which is worker/lease/fence guarded. Local focused evidence only; recovery, retries and full integration remain pending.
+
+**F03.1A.1C-T01 retries — TESTED:** fenced transient failures, eligibility gating, exhaustion, immediate integrity blocking and true SQLite reopen persistence are focused-tested. Crash-boundary reconciliation and full integration remain pending.
+
+**F03.1A.1C-T02A CRASH-01/02 — TESTED:** real forked-child `SIGKILL` tests verify recovery before claim and after durable claim. Later append/ack crash boundaries remain pending.
+
+**F03.1A.1C-T02B CRASH-03/04 — TESTED:** forked-child `SIGKILL` tests verify recovery before ledger append and after exact evidence append, without duplicate ledger evidence. Acknowledgement crash points remain pending.
+
+**F03.1A.1C-T02C CRASH-05/06 — TESTED:** explicit acknowledgement transaction tests distinguish rollback before commit from persistence after commit under real child `SIGKILL`. Full integration remains pending.
+
+The canonical care repository accepts an immutable, optional `v1` lineage envelope. It writes the canonical tenant, actor, role and server decision time with metadata-only consent/policy versions, proposal reference, source-event fingerprint, authorisation decision and canonical correlation to `care_transaction_lineage`, links the same audit event in `care_audit_lineage`, and inserts a replay-safe `governed_provenance_outbox` item in `pending_projection`, inside the existing canonical SQLite transaction. Invalid lineage or any audit/outbox write failure rolls back request, audit and outbox together. The local `/seeker/select` writer derives this envelope from its authenticated session, active workspace consent and current discovery selection; missing lineage remains explicitly legacy/unverified and is never invented or backfilled.
+
+This is a storage prerequisite only, not F03.1: local application emitters have not yet resolved and required every consent, policy, proposal and decision reference from their server-authoritative services, and no canonical-to-provenance projection has been added.
+
+**BBCE2E-F03 integration:** add one authorised transaction-bound projection from canonical Health OS/correlated audit to the governed provenance ledger, carrying server-resolved consent/policy/proposal references. It must fail closed without inventing missing lineage or modifying care state.
+
+## BBCE2E-F03.2C-02A — Follow-up security and Laboratory-to-CRM test-route isolation (COMPLETE, local synthetic scope)
+
+R01–R06 pass against isolated local servers. The Laboratory-to-CRM composition route requires both `NODE_ENV=test` and `WHATSMEDI_TEST_LAB_CRM_COMPOSITION=1`; production mode, an absent flag, unauthenticated callers, cross-tenant callers, non-authoritative actors and deactivated collectors are denied before staging a handoff. An authorised collector can submit only the persisted request ID; the server reloads its source event, authority and tenant binding, stages one idempotent CRM handoff and the existing worker durably records exact-evidence `verified_projection`. Follow-up same-ID altered-envelope and broken-chain cases reject with `EVIDENCE_MISMATCH`, then `BROKEN_CHAIN`/`INTEGRITY_FAILURE`, respectively. CRM handoffs remain pending local outbox records: no external CRM dispatch or production readiness is claimed. Final local evidence: Laboratory route suite 3/3, CRM suite 8/8, follow-up suite 1/1, typecheck/build exit 0, full synthetic regression 70/70 exit 0. Hosted CI was not independently verified.
+
+## BBCE2E-F03.3-01 — First integrated synthetic lifecycle slice (COMPLETE, F03.3 remains PARTIAL)
+
+`whatsmedi-complete-healthcare-lifecycle.test.mjs` proves one real local-server sequence: authenticated seeker consent and direct Laboratory booking, owner acceptance/assignment, authorised `sample_collected`, authenticated test-only CRM composition, idempotent handoff retry, governed ledger projection and fenced `verified_projection`. It reconciles the same request, source audit ID, correlation and tenant through the CRM handoff. The isolated route accepts only the request ID and server-resolves authority; the CRM outbox remains pending and does not dispatch. Final evidence: lifecycle 1/1, Laboratory 3/3, CRM 8/8, typecheck/build and full regression 67/67 all exit 0. Receipt/processing/release, independent seeker outcome, follow-up, MedCareGPT and Provider Assistant remain separately proven but not joined to this vertical slice; see `F03.3_LIFECYCLE_MATRIX.md`.
+
+## BBCE2E-F03.3-02A — Connected Laboratory fulfilment (COMPLETE through quality review; F03.3 remains PARTIAL)
+
+The same authenticated Laboratory request from F03.3-01 now proceeds through authorised collector custody handoff, active-Laboratory receipt, specimen acceptance, processing and quality review. The integrated subtest projects the persisted `specimen_received`, `processing_completed` and `quality_reviewed` sources through the existing worker with unique claims, exact envelopes, tenant-chain verification and fenced durable acknowledgement. A retry of processing with the same operation key remains one transition. Final evidence: lifecycle 2/2, Laboratory 3/3, CRM 8/8, typecheck/build and full regression 68/68 all exit 0. The test deliberately stops at `quality_reviewed`: only the separate recollection-specific release workflow has an established report-release authority, so ordinary release is neither invoked nor claimed.
+
+## BBCE2E-F03.3-02B — Recollection-specific report release integration (COMPLETE, local synthetic scope; F03.3 remains PARTIAL)
+
+The lifecycle harness retains the normal F03.3 request at `quality_reviewed` and proves its release is denied even after a current report grant. It then creates a separate legitimate booking whose initial specimen is rejected, obtains an owner-created recollection episode for a distinct active collector, repeats custody/receipt/acceptance/processing/quality review, and grants report access through the authenticated seeker route. The active Laboratory actor releases the report only after these persisted preconditions. The release audit, `report_released` lineage and one fulfilment outbox reconcile to `laboratory_recollection_report_released` through the existing exact-envelope, tenant-chain and fenced `verified_projection` worker path; an identical retry remains idempotent. The lifecycle also denies missing/revoked grant, stale pre-review state, collector-only and cross-tenant actors, and a conflicting post-release replay without changing canonical, CRM, audit or provenance state. Final local evidence: lifecycle 3/3, recollection contract 1/1, Laboratory-to-CRM 3/3, CRM 8/8, typecheck/build and synthetic regression 92/92 all exit 0. No CRM dispatch, messaging dispatch, Tenant B record or ordinary-request release is created. Independent seeker outcome and consent-authorised follow-up remain separate integration slices.
+
+## BBCE2E-F03.3-02C — Independent seeker outcome confirmation (COMPLETE, local synthetic scope; F03.3 remains PARTIAL)
+
+The same released recollection request is completed by the owner through the existing evidence/complete actions, then independently confirmed only by its authenticated, correctly bound seeker through `seeker/outcome-decision`. The confirmation creates one `seeker_outcome_confirmed` audit event, `seeker_confirmation_lineage` with `diagnostic_report_grant:1`, and pending confirmation outbox. The worker produces the separate `seeker_service_outcome_confirmed` ledger event and fenced durable `verified_projection`. Unauthenticated, Tenant B, provider, ineligible-normal-request and conflicting dispute replay attempts leave outcome/audit/lineage/outbox/CRM state unchanged; exact confirmation replay is idempotent. The confirmation does not modify report contents or `report_released`. Final local evidence: lifecycle 3/3, recollection 1/1, Laboratory 3/3, CRM 8/8, typecheck/build and synthetic regression 69/69 all exit 0. Consent-authorised follow-up remains a separate slice with no real delivery.

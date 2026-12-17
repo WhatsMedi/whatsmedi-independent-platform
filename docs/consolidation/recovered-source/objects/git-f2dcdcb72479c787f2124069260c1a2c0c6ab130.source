@@ -1,0 +1,16 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { validateTraceability } from './requirements-traceability.mjs'
+
+const register = readFileSync(new URL('../../REQUIREMENTS_TRACEABILITY.md', import.meta.url), 'utf8')
+test('SRS register contains all 65 uniquely identified requirements', () => {
+  assert.deepEqual(validateTraceability(register), [])
+})
+test('register rejects missing, duplicate, invalid and incomplete entries', () => {
+  const line = register.split('\n').find(x => x.startsWith('| WM-001 |'))
+  assert.match(validateTraceability(register.replace(line, '')).join(), /missing WM-001/)
+  assert.match(validateTraceability(register + '\n' + line).join(), /duplicate WM-001/)
+  assert.match(validateTraceability(register.replace(line, line.replace('PARTIAL', 'PASS'))).join(), /invalid status WM-001/)
+  assert.match(validateTraceability(register.replace(line, line.replace('Web AI Chat Application', ''))).join(), /incomplete WM-001/)
+})

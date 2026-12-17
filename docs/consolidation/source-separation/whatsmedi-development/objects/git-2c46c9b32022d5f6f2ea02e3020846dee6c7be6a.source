@@ -1,0 +1,54 @@
+# P0-014 positioning evidence
+
+## Baseline and isolation
+
+- Baseline: `0a021385b9e99f7e817a4e86c5cf22876b34532b`.
+- Worktree: `whatsmedi-wacrm-p0-014` on branch `codex/p0-014-business-model`.
+- No Vercel, DNS, production deployment, API credential, CRM, or form submission changed.
+
+## Business-model mismatch matrix
+
+| Baseline finding | P0 correction | Boundary retained |
+| --- | --- | --- |
+| Universal website did not clearly make seekers and providers primary | Homepage primary calls-to-action are now seekers/families and healthcare providers | `/for-you` and `/providers` stay intact |
+| Journey described a generic operating loop | Homepage now states `Ask → Understand → Discover → Connect → Book → Act → Stay Connected` as a platform vision | Booking is explicitly not active in pre-launch |
+| Four presentation routes could be mistaken for four registrations | `/early-access` names four separate pre-launch categories | No registration form, CRM call, browser storage, or network call is introduced |
+| Ecosystem claims lacked an explicit partnership boundary | OpenAI and Meta roles are described as potential intelligence/reach inputs | No official-partnership claim or live integration claim |
+| Shared shell used older audience labels | `ecosystem-shell.js` now exposes For Seekers, For Providers, and Early Access | Existing route destinations are preserved |
+
+## Brand preservation
+
+- Existing logo retained: `apps/master-website/src/brand/whatsmedi-header-light-800x200.png`.
+- Existing infinity asset retained: `apps/master-website/src/brand/whatsmedi-infinity-symbol-transparent-original.png`.
+- Existing `providerverse`, `ecosystem`, `wm-unified`, and homepage styles remain loaded.
+- `p0-prelaunch.css` is scoped to the new pre-launch status/category components.
+
+## Four Early Access mappings
+
+| Category | Existing presentation relationship | Safe mapping |
+| --- | --- | --- |
+| Individuals and Families | `/for-you` | `/early-access#individuals`, information only |
+| Healthcare Providers | `/providers` | `/early-access#providers`, information only |
+| Organisations and Institutions | no equivalent public registration route | `/early-access#organisations`, information only |
+| Ecosystem and Technology Partners | `/medimitra`, `/developers` | `/early-access#partners`, information only |
+
+## Validation
+
+```text
+test-universal-website.mjs              exit 0
+test-wm-runtime-config.mjs              exit 0
+test-public-provider-onboarding.mjs     exit 0
+test-public-seeker-handoff.mjs          exit 0
+test-provider-draft-resume.mjs          exit 0
+test-p0-prelaunch.mjs                   exit 0
+early-access-static-boundary            exit 0
+git diff --check                        exit 0
+```
+
+Browser preview was served locally from `apps/master-website/src` on port 4174. Desktop and 390px mobile rendering showed the revised homepage. DOM verification showed the Early Access page contains `REGISTRATION NOT YET OPEN` and has zero `<form>` elements. Browser screenshots were captured during the preview session; they are not production screenshots.
+
+## Verdict
+
+**PASS** for isolated static positioning, navigation, brand retention, and disabled registration boundary.
+
+**NO-GO** for production and public Early Access registration. Required before preview deployment or form activation: founder approval, Vercel preview configuration, approved four-category data/consent/retention terms, canonical CRM tenant mapping, duplicate/idempotency behavior, and browser/API acceptance against that server implementation.

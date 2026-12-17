@@ -1,0 +1,67 @@
+# WhatsMedi Universal Eight Gates — Authoritative Evidence Ledger (Initial Verification)
+
+Date: 2026-10-11
+Decision type: INDEPENDENT EVIDENCE ASSESSMENT, NOT HISTORICAL GATE RE-CLOSURE
+State: OPEN / INCOMPLETE
+Owner: Universal Eight-Gate Programme
+Master: docs/governance/UNIVERSAL-EIGHT-GATE-MASTER.md
+
+## Evidence hierarchy
+1. A signed universal closure decision tied to exact source SHA, deployment ID, test logs, reviewer, exceptions and hashes is authoritative.
+2. Source files, archived test logs and deployed artifacts are supporting evidence; their mere existence is not a PASS.
+3. Stakeholder-specific Pharmacy closure is not universal closure.
+4. Earlier programme declarations are retained as historical claims, not silently overwritten.
+5. UNVERIFIED means insufficient accessible proof; it does not mean the capability is absent.
+
+## Gate-by-gate adjudication
+
+| Gate | Historical programme claim | Accessible evidence | Independent verdict | Evidence required to change verdict |
+|---|---|---|---|---|
+| G1 Architecture and Contracts | CLOSED | 00-GATE-1-ACCEPTANCE.md in archived collection; checklist unchecked; older regression and audit files listed | UNVERIFIED | Final checked acceptance and independently signed architecture/contracts closure, contract tests, exact SHA |
+| G2 CRM and Patient Journeys | CLOSED | Sept 26 GATE-2-FINAL-CLOSURE-REPORT.md reports NOT CLOSED; newer authoritative universal decision absent | UNVERIFIED / CONFLICT | Later dated closure decision, real persisted end-to-end CRM journey, tenant/provider authorization, SHA/test/deployment mapping |
+| G3 Health OS and Health Orbit | CLOSED | Gate3 closure code/test filenames in inventory; Pharmacy G3 document is stakeholder-only | UNVERIFIED | Universal Health OS longitudinal state, consent and tenant isolation tests, closure package and reviewer |
+| G4 MedCareGPT / Next / AI Workforce / Governed Action | CLOSED | Gate4 E2E test filenames in inventory; Pharmacy G4 document is stakeholder-only | UNVERIFIED | Verified AI-to-governed-action trace, human approvals, adverse/negative tests, independent signoff |
+| G5 CareNetwork / Commerce / Fulfilment | CLOSED | Supply migration and Gate5 test filenames in inventory; Pharmacy G5 document stakeholder-only | UNVERIFIED | Real provider identity, provider-side independent action, state/outcome and transactions, verified universal contracts |
+| G6 Security / Privacy / Clinical Safety | CLOSED | Gate6 tests named in inventory; Pharmacy G6 document stakeholder-only | UNVERIFIED | Universal tenant isolation, threat/privacy/clinical controls, RLS, audit, red-team and independent security acceptance |
+| G7 Production / Reliability / Scale | CLOSED | Oct 6 G7 closure matrix and production smoke/deployment JSON examined in evidence report | CONDITIONAL HISTORICAL CLOSURE; CURRENT RELEASE UNVERIFIED | Resolve production source provenance; independently prove backup restore; exact candidate build and hosted tests |
+| G8 Controlled Real-User Pilot | IN PROGRESS | Oct 6 synthetic golden loop, 0 verified real-world completed loops | OPEN | Approved real-user pilot with genuine provider actions, outcome, audit and signed closure |
+
+## Provenance and release boundaries
+
+- Archived evidence ZIP: WhatsMedi-Universal-Gates-20261011-091723.zip, 15/15 collected files matched manifest SHA-256; verifies integrity only.
+- Historical G7 source candidate: 471c76f0161c5d0afc83811c7f1a61c59baac2e0, not resolvable as GitHub comparison base during previous audit.
+- Historical Railway deployment ID: 335b3996-01d5-4dce-88b1-d3c1468ca4f2.
+- Historical image digest: sha256:4dad79b155dabc1654e47f0fe16de52df5b5eb1c3bb3caa401edbe782fa1434e.
+- G7 waiver: production backup recoverability not proven; 60/60 migration parity claimed, read-only smoke only.
+- G8: synthetic loop passed; 0 verified real-world loops.
+- GitHub compare verified 2026-10-11: main -> medcaregpt-platform-20260922 ahead 47/behind 0; medcaregpt-platform-20260922 -> integration/universal-platform-20261011 ahead 2/behind 0, only planning docs; integration/whatsmedi-transaction-bridge -> fix/pharmacy-bridge-fail-closed-20261011 ahead 11/behind 0 with 9 changed files; main -> governance/universal-eight-gates-20261011 ahead 2/behind 0.
+- No combined universal integration candidate, exact-SHA CI run, deployed parity or real-user certification has been verified.
+- Remediation branch includes prescription upload grant primitive but no verified grant issuer/customer ownership end-to-end; tests committed but not executed in this assessment.
+
+## Required source documents for authoritative G1-G6 closure
+
+For each gate, collect: (a) last dated UNIVERSAL closure decision (not pharmacy); (b) approved checklist; (c) commit SHA and branch; (d) exact commands, test logs and results; (e) deployed environment and artifact; (f) reviewer and explicit PASS/CONDITIONAL/FAIL; (g) waivers, expiry, owner; (h) linked defects; (i) signed evidence hashes.
+
+Specifically seek newer G2 decision superseding Sept 26 report, and complete universal G3–G6 packages.
+
+## Verification against all eight gates: current release candidate
+
+| Check | Current verdict |
+|---|---|
+| Governance model and ownership boundaries documented | DOCUMENTED, governance branch not merged |
+| Unified WACRM + MedCareGPT + Health OS + transaction bridge in one candidate | NOT VERIFIED |
+| G1–G6 historical signed closure evidence | NOT VERIFIED |
+| Exact candidate typecheck, tests, migrations and hosted E2E | NOT RUN / NOT VERIFIED |
+| Tenant isolation, provider self-service onboarding, consent, clinical safeguards | NOT VERIFIED ON UNIFIED CANDIDATE |
+| G7 deployment SHA and backup restore | NOT VERIFIED |
+| G8 actual controlled real-user outcome | OPEN, ZERO VERIFIED |
+| Stakeholder Pharmacy acceptance / release approval | SEPARATE, NOT CERTIFIED BY THIS LEDGER |
+
+## Execution order and stop rules
+1. Collect authoritative universal G1–G6 decisions and classify each against its exact source SHA.
+2. Resolve G7 historical source archive and deployed image identity.
+3. Review and integrate branches by PR into a single non-production candidate, preserving universal/vertical separation.
+4. Run typecheck, unit/integration tests, migrations, tenant isolation, onboarding, governed action, security and hosted E2E on exact candidate.
+5. Independently adjudicate each universal gate, then each stakeholder track.
+6. Approve G8 pilot only after prerequisites and operational authorization.
+7. Never merge to main, deploy production or mark gates PASS based only on this ledger.

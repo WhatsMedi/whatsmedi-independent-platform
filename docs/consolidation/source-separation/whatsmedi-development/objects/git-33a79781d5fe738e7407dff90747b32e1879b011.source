@@ -1,0 +1,138 @@
+> **SUPERSEDED — 2026-10-28. DO NOT IMPLEMENT.** User has selected entirely **INR-based pricing, payments, invoices and settlement with no crypto, blockchain, service-credit/token money, e₹ or money certificates**. Authoritative replacement: [WhatsMedi Universal INR-Only Revenue Architecture V1](whatsmedi-inr-only-universal-revenue-architecture-v1.md). This document is preserved for historical comparison only.
+
+# WhatsMedi™ MoneyLock / INR-Bound Cryptographic Transaction Proof V1
+
+**Product ID:** WM-MONEY-001  
+**Date:** 2026-10-28 • **PR:** #19 • **Status:** Draft design only. No production funds, payment collection, holds, cryptographic tokens or split settlements have been activated.
+
+## User decision to implement
+
+The user wants **real monetary value in Indian rupees**, verifiably attached to each booking, service milestone, fulfilment and payment, **without private cryptocurrency**. Prior "cryptographic tokens are for verification, not money" wording was inadequate to the desired product.
+
+**Precise technical interpretation:**
+- Each signed **WhatsMedi INR Transaction Proof** refers to **real ₹/INR** with an auditable payment processor or bank transaction identifier.
+- The receipt/token is **not itself transferable legal tender**, bank deposit, prepaid payment instrument, escrow claim, fiat-backed coin, or money minted by WhatsMedi. Crypto signatures make claims verifiable; they cannot independently create funds.
+- The **money itself moves** only using a bank, RBI-authorised payment aggregator/PSP, or an e₹ participating authorised wallet. This distinction is mandatory to avoid deceptively portraying receipts as money or creating an unlicensed payment business.
+- A genuinely currency-like **monetary token** (i.e., a bearer claim equivalent to sovereign digital money) should mean **RBI-issued e₹** through approved partner channels, not private WhatsMedi issuance. RBI's e₹ programme is in pilot and programmable features/case availability depend on participating banks and RBI approvals; do not claim e₹ smart-contract atomic release is available across all merchants today.
+- Marketing name "WhatsMedi MoneyLock™" is acceptable **only for orders where a processor actually offers an approved reservation/hold/delayed-settlement feature**. Otherwise label "Payment Verified", "Settlement Pending" or "Provider Paid" accurately. No fake escrow or promise that funds are held until delivery.
+
+## Three independent but correlated proof tokens
+
+**A. BookingProof (money-denominated obligation):** Reference `booking_id`, `service_request_id`, `seeker_pseudonym`, `merchant_provider_id`, `contract_version`, `approved_quote_id`, `quote_amount_paise`, `currency=INR`, `expires_at`. Status `QUOTE_APPROVED` or `PROVIDER_CONFIRMED`. **₹2000 quoted does NOT imply ₹2000 paid**.
+
+**B. PaymentProof (real funds evidence):** `payment_id`, `payment_processor`, `merchant_id`, `amount_paise`, `currency=INR`, `processor_status` (authorised/captured/settlement pending/settled/refunded), `processor_event_id`, `processor_signature_verified`, `as_of`, `proof_version`. Issued **only after authenticated server-side processor verification**. An AI statement, screenshot, copied UPI reference or user-entered amount alone is NOT funds confirmation. One payment may cover multiple authorised child orders, each separately allocated to identified merchants.
+
+**C. CompletionProof (care delivered evidence):** `service_request_id`, `provider_signed_completion_ref`, `category_specific_milestone`, `verified_at`, `exception_or_dispute_state`, `amount_fulfilled_paise`, `service_report_reference_hash` if permissible. Issued only after category-appropriate evidence (physician encounter signoff, validated lab sample/report event, dispensing, nursing visit, medical equipment receipt, ambulance dispatch/handover, etc.). Patient acknowledgement may support, but should not always be the sole truth source.
+
+All proof payloads have version, kid/key ID, iss/aud, issued_at/not_before/expiry, nonce, payload digest, purpose, and cryptographic signature (e.g. asymmetric Ed25519 or approved equivalent); keys are managed by secret/KMS/HSM policy with rotations, revocation, audit, and narrow permissions. Keep medical record contents and patient identifying clinical data **out of token payloads**. Reconcile proofs against immutable event log and signed processor events. Tokens are not bearer authorisations to payout; ownership and actor checks are required separately. No dependence on public blockchain.
+
+## Real-money settlement scenario: ₹2,000
+
+For an **eligible, legally approved, provider-contracted, already onboarded merchant** and a separately approved processor split:
+- Quote: ₹2,000.
+- Seeker authorises and pays ₹2,000 through authorised checkout in INR.
+- PA confirms `captured INR 200000 paise` by authenticated webhook/API and issues source evidence (not WhatsMedi confirmation alone).
+- BookingProof and PaymentProof are linked; there is a *real* payment record.
+- Provider completes service and supplies category-specific evidence; CompletionProof linked.
+- If the contracted 5% platform fee is **legally permissible for this nonclinical service**, ₹100 is allocated as WhatsMedi platform revenue; indicative provider share ₹1,900 **before fees/tax**. PSP/merchant terms dictate actual split and settlement dates.
+- Actual processor charges, GST, provider-specific AI/message charges are itemised and assigned by explicit prior agreement; they cannot disappear or be relabelled as profit.
+- If clinical/diagnostic/physician-referral fees are disallowed, **5% patient-linked fee = ₹0**, even if the transaction has valid money and completion proofs. Separate legitimate provider SaaS/AI administrative services may be invoiced under an independent contract.
+- Cancel/refund/partial service/dispute triggers `PaymentAdjustmentProof`, `FeeReversal`, `RefundReconciliation` and corrective audit; never rewrite prior proof as if money had never moved.
+
+**Critical settlement nuance:** A signed completion proof can instruct a provider integration to *request* release/transfer, but release actually occurs only if the PSP supports that payment method, merchant agreement and permitted payout timeline. PA escrow and merchant settlement are regulated; never store patient medical service funds in WhatsMedi's ordinary wallet or casually delay legally due payouts. Approved processors may offer scheduled/on-hold transfers under their own controls and merchant terms.
+
+## Dual-sided WhatsApp journey, all provider classes
+
+Seeker's private WhatsApp → WhatsMedi +91 7060 112 112 ↔ MedCareGPT / consent ↔ Provider's private WhatsApp to same WhatsMedi identity. A single service/episode reference binds the two chats, each receiving only role-permitted information. A provider's name and license remain available; urgent direct clinical contact cannot be impeded. WhatsApp service rules and consent apply independently to each recipient.
+
+Seeker may receive:
+"Order WM-1001 • Service ₹2,000 • Provider XYZ • BOOKING CONFIRMED" (only with real provider acknowledgement).
+"₹2,000 payment VERIFIED by [PA] • Payment Reference • CAPTURED" (only after authenticated PA proof).
+"Service COMPLETED, verified • Invoice and follow-up" (only after actual evidence).
+"Provider payout ₹___ SETTLED" only after a PSP settlement event; provider does not receive artificial funds via WhatsMedi tokens.
+
+Provider gets private request, agreement, amount, real payment status, required work, completion acknowledgement, settlement details and fee statement. If provider has no valid contract / marketplace KYC, WhatsMedi cannot collect/split on behalf of that merchant or charge a provider percentage.
+
+## Category-specific completion attestations
+
+| Class | Verifiable completion examples | Restrictions |
+|---|---|---|
+| Doctors/clinic | Verified appointment/consultation event, clinician sign-off | No automated diagnosis/prescription; referral commissions blocked by default |
+| Hospitals/surgery | Admission/encounter/procedure/discharge evidence | Clinician judgement, consent, reimbursement and refund stages differ |
+| Laboratories/imaging | specimen chain-of-custody, radiologist/lab-authorised report | Diagnostic referral fee blocked by default |
+| Pharmacy | Pharmacist verified dispense/delivery, lawful Rx workflow | Controlled medicine/legal restriction, WhatsApp commerce separation |
+| Ambulance | Accepted dispatch, arrival and handover evidence | Emergency access cannot depend on payment |
+| Home nursing/rehab | staff credentials, verified visit, qualified signoff | Professional service vs nonclinical support differentiated |
+| Equipment/wellness | verified delivery/rental/class/session milestone | Lawful % fee may be reviewed |
+| Payers/claims | eligibility/preauthorisation/claim adjudication status | Not a patient clinical bill settlement or insurance guarantee |
+| Public programmes | government authorised scheme/service record | No unauthorised programme surcharge |
+
+One multi-provider episode issues **separate proofs per distinct legal merchant and service order**, not one universal artificial coin. Existing transaction IDs and legal contracts remain the source of truth.
+
+## Proposed data contracts
+
+```ts
+type INR = { currency: "INR"; minor_units: number }; // safe integer paise
+type MoneyStatus =
+  | "NOT_PAID" | "AUTHORISED" | "CAPTURED"
+  | "SETTLEMENT_PENDING" | "SETTLED"
+  | "PARTIALLY_REFUNDED" | "REFUNDED" | "DISPUTED";
+type ProofType =
+  | "BOOKING_QUOTE"
+  | "PROVIDER_CONFIRMATION"
+  | "PA_PAYMENT_EVENT"
+  | "SERVICE_COMPLETION"
+  | "SETTLEMENT_EVENT"
+  | "REFUND_ADJUSTMENT";
+type MoneyBoundProof = {
+  proof_id: string; proof_type: ProofType; version: string;
+  service_request_id: string; provider_id: string;
+  amount: INR; provider_contract_id?: string;
+  source_event_id: string; source_of_truth: string;
+  recorded_at: string; expires_at?: string; event_hash: string;
+  signer_key_id: string; signature: string;
+};
+```
+
+Avoid claiming the structure itself has a monetary value. The `amount` field is a **verified claim/reference against actual bank/PSP money**, not new privately issued rupees.
+
+## Payments, invoices and credit systems must stay distinct
+
+1. **Provider's healthcare/service money**: real INR settled by an authorised PA/bank/e₹ partner to actual merchant.
+2. **WhatsMedi platform fees**: genuine lawfully earned INR invoiced/collected under provider/network agreement; 5/7/9% only for actually eligible approved categories.
+3. **WhatsMedi Credits™**: optional closed-loop prepaid entitlement for WhatsMedi's *own AI/SaaS/WhatsApp operations* only; cannot be used as money accepted by unaffiliated doctors/pharmacies.
+4. **Cryptographic proof tokens**: security and transaction traceability holding a real rupee amount **as a reference**, never separately tradable or redeemable.
+5. **Optional future RBI e₹**: if seeking currency-native programmable money, integrate RBI-issued e₹ through approved participating banks/PSPs after capability approval, with real e₹ settlement/evidence. No issuance of `WhatsMedi Coin`.
+
+## Nonnegotiable product acceptance tests
+
+- ₹2000 booking quote but no PA payment → token shows amount quoted only, **never PAID**.
+- User posts fake UPI screenshot → reject without authenticated PA/bank evidence.
+- Authentic ₹2000 payment webhook (signed, correct merchant, order/amount/currency, idempotency) → PaymentProof status CAPTURED, **not SETTLED**.
+- Actual provider completion and independent evidence → CompletionProof, but does not automatically confer lawful right to a platform fee.
+- Attempt fee at 5% for doctor referral/diagnostic specimen category → zero/denied until appropriate legal approval; no circumvention by tokenisation.
+- Unknown merchant/no agreement → no split, no provider receivable, no false settlement.
+- Duplicate/replayed messages/webhooks, wrong tenancy, mismatched amount/provider → block.
+- Same seeker multi-provider episode → isolated proofs per order, independent payer/merchant and refunds.
+- Refund/dispute/partial fulfilment → append adjustment and recalculate fee/settlement; never delete history.
+- Consent withdrawal, wrong-patient identification, emergency request and message template/window expiry → safe escalation and policy-compatible communications.
+- Wallet credit exhaustion → do not bar emergency support or release of records.
+- Simulated cryptographic proof cannot be promoted to evidence of live banking/PA funds. End-to-end production certification only after live processor integration and independent reconciliation.
+
+## Execution stages
+
+P0: verify actual WaPilot public-number permission, WACRM/HealthOS and universal request ID, regulated category billing, payment provider/merchant status; collect legal opinion for platform money flow and fee category.
+P1: schema, signed-proof issuer/verifier, replay prevention, verified event ledger, expiry/revocation, provider/seeker role views, synthetic evidence fixtures and negative tests.
+P2: PA sandbox integration with one authorised, eligible provider; real-looking sandbox payments must be unmistakably marked TEST.
+P3: with written PA, processor merchant KYC and legal approval, test small real INR checkout; verify refund, dispute, settlement dates, signed proof and fee reconciliation.
+P4: expand to 12 provider families and 40 subclasses progressively; start with contract-compliant flow for each class and separate clinical completion checks.
+P5: optional bank-backed e₹ integration only where partner supports the exact commercial needs, pilot acceptance and permissible fund-flow requirements.
+
+## Public-source guidance (verify version before implementation)
+
+- RBI 2025 Payment Aggregator Directions: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+- RBI e₹ FAQ updated 2026-10-01: https://www.rbi.org.in/scripts/FAQView.aspx?Id=169
+- Razorpay Route linked accounts and settlement holds: https://razorpay.com/route/
+- RBI card tokenisation: https://www.rbi.org.in/Scripts/FS_FAQs.aspx?fn=9 (card token replaces card details, *not money*)
+
+**LOCK PROPOSED:** WhatsMedi monetary events are represented in INR (paise) and cryptographically verified with real financial proof from a licensed provider. **No privately issued money**, no cryptocurrency, no imaginary escrow, no speculative token, no generalised right to percentage income from noncontracted/clinical providers.

@@ -1,0 +1,88 @@
+import type { PersonId } from '../../../platform-core/identity/src/types.ts'
+
+/** Canonical Batch 003 synthetic care-request contract. No patient data belongs here. */
+export type CareRequestStatus = 'requested' | 'accepted' | 'completed' | 'cancelled' | 'rejected' | 'clarification_required' | 'escalated'
+export type CareActorRole = 'seeker' | 'provider'
+export type PharmacyCareEvent = 'pharmacy_order_placed'|'pharmacy_order_confirmed'|'pharmacy_order_ready'|'pharmacy_order_dispatched'|'pharmacy_order_delivered'|'pharmacy_order_handed_over'|'pharmacy_receipt_confirmed'|'pharmacy_order_cancelled'|'pharmacy_order_rejected'|'pharmacy_order_failed'
+export interface CareRequest {
+  readonly id: string
+  readonly tenantId: string
+  readonly requesterId: PersonId
+  readonly serviceCode: string
+  readonly providerId: string
+  readonly status: CareRequestStatus
+  readonly version: number
+  readonly createdAt: string
+  readonly updatedAt: string
+  readonly completionCode: string | null
+  /** Synthetic post-completion marker; it is not a clinical instruction. */
+  readonly followUpState: 'not_applicable' | 'synthetic_follow_up_pending'
+}
+export interface CareEvent {
+  readonly event: 'care_request_created' | 'care_request_accepted' | 'care_request_completed' | 'care_request_cancelled' | 'care_request_rejected' | 'care_request_clarification_requested' | 'care_request_escalated' | 'appointment_confirmed' | 'visit_checked_in' | 'visit_attended' | 'visit_no_show' | 'visit_cancelled' | 'visit_provider_completed' | 'homecare_replacement_assigned' | 'fulfilment_evidence_recorded' | 'quote_issued' | 'quote_accepted' | 'quote_declined' | 'diagnostic_assigned' | 'diagnostic_collected' | 'diagnostic_missed' | 'diagnostic_failed' | 'diagnostic_received' | 'diagnostic_report_unavailable' | 'diagnostic_report_released' | 'imaging_preparation_acknowledged' | 'imaging_arrived' | 'imaging_scan_completed' | 'imaging_report_released' | 'cancellation_resolution_requested' | 'seeker_outcome_confirmed' | 'seeker_outcome_disputed' | PharmacyCareEvent
+  readonly requestId: string
+  readonly tenantId: string
+  readonly actorId: string
+  readonly at: string
+}
+export interface TrustedCarePrincipal {
+  readonly tenantId: string; readonly actorId: string; readonly role: CareActorRole; readonly authenticatedUntil: string
+}
+export interface CareAuthenticator { authenticate(transport: unknown): Promise<unknown> }
+export interface CareWriteTransaction {
+  activeMembership(tenantId: string, actorId: string, role: CareActorRole): Promise<unknown>
+  activeConsent(tenantId: string, requesterId: string, actorId: string, action: string): Promise<unknown>
+  getOwned(tenantId: string, requestId: string): Promise<unknown>
+  findByIdempotency(tenantId: string, requesterId: string, key: string): Promise<unknown>
+  create(request: CareRequest, idempotencyKey: string): Promise<unknown>
+  compareAndSet(next: CareRequest, expectedVersion: number): Promise<unknown>
+  appendAudit(event: CareEvent): Promise<unknown>
+}
+export interface CareRepository { withWriteTransaction<T>(work: (tx: CareWriteTransaction) => Promise<T>): Promise<T> }
+export interface CareClock { now(): string }
+export type CareResult = Readonly<{ ok: true; request: CareRequest }> | Readonly<{ ok: false; code: 'UNAUTHENTICATED' | 'DENIED' | 'NOT_FOUND' | 'CONFLICT' | 'INVALID_STATE' | 'UNAVAILABLE' }>
+
+const denied: CareResult = Object.freeze({ ok: false, code: 'DENIED' })
+const unavailable: CareResult = Object.freeze({ ok: false, code: 'UNAVAILABLE' })
+const unauthenticated: CareResult = Object.freeze({ ok: false, code: 'UNAUTHENTICATED' })
+const validId = (v: unknown): v is string => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(v)
+const timestamp = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v) && new Date(v).toISOString() === v
+function own(v: unknown, key: string): unknown { return typeof v === 'object' && v !== null && !Array.isArray(v) && Object.prototype.hasOwnProperty.call(v, key) ? Object.getOwnPropertyDescriptor(v, key)?.value : undefined }
+function principal(v: unknown, now: string): TrustedCarePrincipal | null {
+  const tenantId = own(v, 'tenantId'), actorId = own(v, 'actorId'), role = own(v, 'role'), until = own(v, 'authenticatedUntil')
+  return validId(tenantId) && validId(actorId) && (role === 'seeker' || role === 'provider') && timestamp(until) && until > now ? Object.freeze({ tenantId, actorId, role, authenticatedUntil: until }) : null
+}
+function active(v: unknown, fields: Record<string, string>, now: string): boolean {
+  return Object.entries(fields).every(([k, value]) => own(v, k) === value) && own(v, 'status') === 'active' && own(v, 'withdrawnAt') === null && own(v, 'revokedAt') === null && typeof own(v, 'expiresAt') === 'string' && (own(v, 'expiresAt') as string) > now
+}
+function copyRequest(v: unknown, tenantId: string, requestId: string): CareRequest | null {
+  const requesterId = own(v, 'requesterId'), serviceCode = own(v, 'serviceCode'), providerId = own(v, 'providerId'), status = own(v, 'status'), version = own(v, 'version'), createdAt = own(v, 'createdAt'), updatedAt = own(v, 'updatedAt'), completionCode = own(v, 'completionCode'), followUpState = own(v, 'followUpState')
+  if (own(v, 'tenantId') !== tenantId || own(v, 'id') !== requestId || !validId(requesterId) || !validId(serviceCode) || !validId(providerId) || !['requested', 'accepted', 'completed', 'cancelled', 'rejected', 'clarification_required', 'escalated'].includes(status as string) || !Number.isSafeInteger(version) || (completionCode !== null && !validId(completionCode)) || (followUpState !== 'not_applicable' && followUpState !== 'synthetic_follow_up_pending') || !timestamp(createdAt) || !timestamp(updatedAt)) return null
+  return Object.freeze({ id: requestId, tenantId, requesterId: requesterId as PersonId, serviceCode, providerId, status: status as CareRequestStatus, version: version as number, createdAt, updatedAt, completionCode: completionCode as string | null, followUpState })
+}
+
+/** Separately authorizes every write; repository envelopes are revalidated before use. */
+export class HealthOsCareRequests {
+  private readonly auth: CareAuthenticator
+  private readonly repo: CareRepository
+  private readonly clock: CareClock
+  constructor(auth: CareAuthenticator, repo: CareRepository, clock: CareClock) { this.auth = auth; this.repo = repo; this.clock = clock }
+  private async actor(transport: unknown): Promise<TrustedCarePrincipal | null> { const now = this.clock.now(); return timestamp(now) ? principal(await this.auth.authenticate(transport), now) : null }
+  private event(event: CareEvent['event'], r: CareRequest, actorId: string, at: string): CareEvent { return Object.freeze({ event, requestId: r.id, tenantId: r.tenantId, actorId, at }) }
+  async create(transport: unknown, input: unknown): Promise<CareResult> {
+    try { const p = await this.actor(transport); if (!p) return unauthenticated; const tenantId=own(input,'tenantId'), requesterId=own(input,'requesterId'), serviceCode=own(input,'serviceCode'), providerId=own(input,'providerId'), id=own(input,'id'), key=own(input,'idempotencyKey'), now=this.clock.now()
+      if (!validId(tenantId)||!validId(requesterId)||!validId(serviceCode)||!validId(providerId)||!validId(id)||!validId(key)||p.tenantId!==tenantId||p.role!=='seeker'||p.actorId!==requesterId||!timestamp(now)) return denied
+      return await this.repo.withWriteTransaction(async tx => { if (!active(await tx.activeMembership(tenantId,p.actorId,'seeker'),{tenantId,actorId:p.actorId,role:'seeker'},now) || !active(await tx.activeConsent(tenantId,requesterId,p.actorId,'create_care_request'),{tenantId,requesterId,actorId:p.actorId,action:'create_care_request'},now)) return denied
+        const prior=await tx.findByIdempotency(tenantId,requesterId,key); if (prior!==null) { const found=copyRequest(prior,tenantId,id); return found && found.requesterId===requesterId && found.serviceCode===serviceCode && found.providerId===providerId ? {ok:true,request:found} : {ok:false,code:'CONFLICT'} }
+        const r=Object.freeze({id,tenantId,requesterId:requesterId as PersonId,serviceCode,providerId,status:'requested' as const,version:1,createdAt:now,updatedAt:now,completionCode:null,followUpState:'not_applicable' as const}); if (await tx.create(r,key)!==true) return Object.freeze({ok:false as const,code:'CONFLICT' as const}); if (await tx.appendAudit(this.event('care_request_created',r,p.actorId,now))!==true) return unavailable; return Object.freeze({ok:true,request:r}) })
+    } catch { return unavailable }
+  }
+  private async transition(transport: unknown, input: unknown, event: CareEvent['event'], action: string, from: CareRequestStatus, to: CareRequestStatus): Promise<CareResult> {
+    try { const p=await this.actor(transport); if (!p) return unauthenticated; const tenantId=own(input,'tenantId'), id=own(input,'id'), expected=own(input,'expectedVersion'), completionCode=own(input,'completionCode'), now=this.clock.now(); if(!validId(tenantId)||!validId(id)||!Number.isSafeInteger(expected)||!timestamp(now)||p.tenantId!==tenantId) return denied
+      return await this.repo.withWriteTransaction(async tx => { const raw=await tx.getOwned(tenantId,id); const r=copyRequest(raw,tenantId,id); if(!r) return {ok:false,code:'NOT_FOUND'}; const isProvider=p.role==='provider'&&p.actorId===r.providerId, isOwner=p.role==='seeker'&&p.actorId===r.requesterId; if((event==='care_request_cancelled'?!isOwner:!isProvider)||!active(await tx.activeMembership(tenantId,p.actorId,p.role),{tenantId,actorId:p.actorId,role:p.role},now)||!active(await tx.activeConsent(tenantId,r.requesterId,p.actorId,action),{tenantId,requesterId:r.requesterId,actorId:p.actorId,action},now)) return denied; if(r.version!==expected) return {ok:false,code:'CONFLICT'}; if(r.status!==from) return {ok:false,code:'INVALID_STATE'}; if(to==='completed'&&!validId(completionCode)) return denied; const next=Object.freeze({...r,status:to,version:r.version+1,updatedAt:now,completionCode:to==='completed'?completionCode as string:null,followUpState:to==='completed'?'synthetic_follow_up_pending' as const:r.followUpState}); if(await tx.compareAndSet(next,expected)!==true) return {ok:false,code:'CONFLICT'}; if(await tx.appendAudit(this.event(event,next,p.actorId,now))!==true) return unavailable; return {ok:true,request:next} })
+    } catch { return unavailable }
+  }
+  accept(t: unknown, i: unknown) { return this.transition(t,i,'care_request_accepted','accept_care_request','requested','accepted') }
+  complete(t: unknown, i: unknown) { return this.transition(t,i,'care_request_completed','complete_care_request','accepted','completed') }
+  cancel(t: unknown, i: unknown) { return this.transition(t,i,'care_request_cancelled','cancel_care_request','requested','cancelled') }
+}

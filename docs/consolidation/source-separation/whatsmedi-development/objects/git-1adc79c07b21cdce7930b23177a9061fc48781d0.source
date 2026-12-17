@@ -1,0 +1,58 @@
+# Provider-Pays Cost Allocation — WhatsMedi Transaction OS Addendum
+
+**Spec ID:** WM-COM-003. **Date:** 2026-10-27. **Status:** Proposed commercial policy for review, no payment activation. **Parent:** PR #19.
+
+## Decision
+
+For any transaction legally eligible for a percentage platform fee, **the contracted provider / contractual network should bear the authorised platform fee and the transaction's allocated variable processing and communication expenses**. The seeker normally pays only the agreed provider service price, unless an explicitly authorised and disclosed additional service charge is chosen. **WhatsMedi should not subsidise a provider's payment processing or provider-specific AI/WhatsApp consumption by default.**
+
+A merchant is not bound simply because WhatsMedi sent it business. Do not charge, invoice, deduct, debit, collect provider payments or represent fee consent absent a verified written/electronic agreement or an intermediary's actual contractual authority. Do not force providers to accept WhatsMedi for seekers to receive neutral discovery.
+
+## Correct accounting example — eligibility assumed, not clinical approval
+
+Hypothetical service order: ₹2,000. Contracted WhatsMedi platform fee 3% = ₹60. Processor charge allocated to provider ₹30. AI/messaging attributable charge ₹12. **Total provider-borne charges ₹102 (5.1%)**. **Provider net payout ₹1,898**, before applicable taxes, extra payment-method fees, refunds, provider-side costs or other contractual adjustments. WhatsMedi platform-fee revenue = ₹60. If ₹12 is separately collected for AI usage and ₹12 is consumed, it adds zero illustrative contribution; ₹30 belongs to the authorised processor, not WhatsMedi. Fixed cloud, security, compliance, human support, acquisition and dispute costs remain WhatsMedi responsibilities (financed from its fees), so it is false to describe ₹60 as net company profit.
+
+Reconcile money movement explicitly:
+- Seeker payment: ₹2,000 to authorised checkout / verified merchant arrangement.
+- Provider settlement: ₹1,898 after all expressly agreed and processor-permitted deductions in the example.
+- Platform fee: ₹60 earned only on a qualifying outcome, under an authorised agreement.
+- Processing: ₹30 charged to provider directly when processor supports it, otherwise WhatsMedi invoices/recovers under agreed terms.
+- AI/messaging: ₹12 recovered from provider prepaid usage wallet or itemised invoice; avoid margin claims until actual cost measured.
+- Do not use unlicensed escrow or assume a payment-gateway API will automatically net all deductions. Validate payment processor pricing and allocation mechanics.
+
+The provider's true effective cost must always be displayed as `effective_provider_cost_pct = (platform_fee + allocated_processing + attributable_messaging_ai + other_known_charges)/transaction_value`, not misrepresented as the headline platform rate.
+
+## What the provider agrees to
+
+Digital consent/contract must specify provider identity, authorised transaction scope, fee type/rate/basis, usage charges and caps, underlying payment rail costs, GST/tax treatment, confirmation event, fee accrual event, reconciliation, refunds/chargebacks, cancellations, claims, limits and dispute process. Payment processor must complete merchant KYC/linked-account onboarding, and licensed healthcare service credentials must be checked.
+
+Prepaid wallet for AI/WhatsApp/automation: provider recharges first; only chargeable services consume balance; notify low balance; no silent credit or overages; essential record access remains; do not interrupt emergency safety guidance. No undisclosed AI token cost multipliers.
+
+## Non-enrolled provider scenarios
+
+**Transaction-only non-subscriber:** Can be charged if it accepts a specific commercial agreement and required merchant onboarding, without subscribing to WhatsMedi SaaS.
+
+**Contracted network provider:** A network can pay WhatsMedi if the network's contract gives it that obligation; do not assume it can bind every downstream provider to a revenue split.
+
+**Unrelated independent provider:** Provider pays WhatsMedi ₹0 when there is no contract. The seeker may still use free discovery or opt into a separately priced assistance service. Never manufacture receivables or falsely report collection.
+
+**Direct UPI/cash at provider:** No unilateral deduction. Collect separate agreed permissible fee only if payment and completion are verified.
+
+**Failed/no-show/refunded booking:** Follow explicit, fair refund/fee accrual policy. Do not declare revenue on unverified or cancelled services.
+
+## Healthcare-law override
+
+The 2002 Indian Medical Council ethics regulations section 6.4 restrict physician referral commissions/fee-splitting and diagnostic specimen procuring arrangements. **The ₹2,000 diagnostic example is economic arithmetic only, not an approved 3% laboratory commission.** Default commission rate **0% for medical consultations, physician referrals, diagnostic referrals and other uncleared clinical categories** pending healthcare-specific counsel signoff. Do not re-label an unlawful referral fee as 'tech fee'. For these providers, sell actual distinct SaaS, appointment-operations, messaging and automation services on independent, fairly valued terms.
+
+Regulated prescription pharmacy, insurance/TPA, ambulance dispatch, public entitlements and restricted Meta WhatsApp commerce each require their own approvals/guardrails.
+
+## Implementation and acceptance requirements
+
+1. Add config toggles per provider/category: `provider_bears_platform_fee`, `provider_bears_gateway_cost`, `provider_bears_ai_messaging_usage`, all explicitly contracted; never infer.
+2. Cost Ledger tracks `service_gmv`, platform-rate/legal eligibility, fee accrual, processor itemisation (payment gateway + split/transfer + taxes), AI inference, WhatsApp templates/conversations, human labour, refunds/disputes, acquired-client costs, provider settlement and genuine contribution margin.
+3. Quote page: seeker-visible provider price, provider-visible *all-in* effective cost and net settlement, tax explanations, agreement version and consent evidence.
+4. Processor adapters implement linked merchant/KYC, authorised transfers, payout ledger, signature/replay protection, partial refunds, chargeback reversals.
+5. Automated tests: ₹2,000 @ 3% + ₹30 + ₹12 = provider ₹1,898; platform ₹60, provider cost 5.1%; 0% commission clinical default; unaffiliated provider creates ₹0 provider payable; zero-balance wallet halts chargeable AI but not essential support.
+6. Release only after negotiated provider acceptance, independent counsel approval where appropriate and real payment-rail validation.
+
+**References:** RBI Payment Aggregator Directions 2025 §10; NMC Medical Ethics Regulations 2002 §6.4; Razorpay Route linked-account transfer + gateway fee disclosures. This remains a proposed business model, not a completed implementation.

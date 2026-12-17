@@ -1,0 +1,3528 @@
+{
+  "repository": "WhatsMediHQ/wacrm",
+  "upstream": "ArnasDon/wacrm",
+  "ref": "80c3f9a1aecdaf21b98311f230fdaaaec7d85f7d",
+  "upstreamTree": "bc4150ba35265f016750a676d0ee26a3e8b633d2",
+  "records": [
+    {
+      "path": ".dockerignore",
+      "blob": "55914934e79ae2890223c5542e74033dadd34eb9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.dockerignore.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".editorconfig",
+      "blob": "d23bfb68b9aaf0421523a59c7f1b226434b95fd1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.editorconfig.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".env.local.example",
+      "blob": "9529cedf1af069bdf52999dfa6f55febb9f20814",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.env.local.example.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "blob": "70fec44dc7cc420077a7a22c6aed6aa8c0ffc012",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/CODEOWNERS.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/CODE_OF_CONDUCT.md",
+      "blob": "4c5c5ae45e824e768382baf43ddbab13ebf6a5e1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/CODE_OF_CONDUCT.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "blob": "0f9aa7254fa74146c91d87fb28b51ebf504144a7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/ISSUE_TEMPLATE/bug_report.yml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "blob": "4a24efa2a7bbc872a4366ab11f533fec9f59dc85",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/ISSUE_TEMPLATE/config.yml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "blob": "cdc64136eca8b9c18226b219b3342270f10b22fe",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/ISSUE_TEMPLATE/feature_request.yml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/SECURITY.md",
+      "blob": "548d6201ad45a1c4b56b35325f5fa750040b2470",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/SECURITY.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/assets/hostinger-deploy.png",
+      "blob": "94d88ed6fbf413daa2966b1bdf617c4d11f9bfa3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/assets/hostinger-deploy.png.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "blob": "6416ee531489b9ad3c689bfce742cb46cda75fe1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/dependabot.yml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "blob": "cade9b2bb7f1e04d9392a5cb550a36ea2f91d8e1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/pull_request_template.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob": "a1601041c2696e23751f7de1c0837fd0f15c3cfb",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/workflows/ci.yml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".github/workflows/migrations.yml",
+      "blob": "2875f4c5a51cba4d7ec64118d0916397ae754f72",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.github/workflows/migrations.yml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".gitignore",
+      "blob": "7f57002d22a4ab5615f6abdd8f1671e54a24ab31",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.gitignore.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".prettierignore",
+      "blob": "e8f95e309ccbbda842d371235e91c8b9bb135b52",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.prettierignore.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": ".prettierrc",
+      "blob": "c03564e1cf843c67a9c1c5390db5f58e565d3950",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/.prettierrc.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "8bd0e39085d5260e7f8faffcad2fdc45e10aef33",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/AGENTS.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "blob": "15cb025cbd07c9df5d026651aad2cc3f24b5341e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/CHANGELOG.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "CLAUDE.md",
+      "blob": "43c994c2d3617f947bcb5adf1933e21dabe46bb5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/CLAUDE.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "blob": "690fd8312c5d17d96ab350d52f9371efdc138403",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/CONTRIBUTING.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "Dockerfile",
+      "blob": "e32bbea3f66c4e5387ddfd8fdf44bcac2ca16685",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/Dockerfile.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "58da02aaced40f2d0c15bef448b07227e2199705",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/LICENSE.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "README.md",
+      "blob": "69be3d2777ea2d79024959989028f53fd2beaa44",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/README.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "components.json",
+      "blob": "8d886db5756307e013bc8ae97c05220fb7b6ab7a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/components.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "docker-compose.yml",
+      "blob": "3df1e2e7d47f9fd113ddd14f1e93ee9c8e94a30e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/docker-compose.yml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "docs/docker.md",
+      "blob": "7d0bb7814059d7c06eb49e53c3454eecef583e64",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/docs/docker.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "docs/mcp.md",
+      "blob": "640d4101ea56c80cc182e75ca585282a97cf6eab",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/docs/mcp.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "docs/multi-waba.md",
+      "blob": "9dcfe01857f83994dd621cb2c886b9842bc17c6f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/docs/multi-waba.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "docs/public-api.md",
+      "blob": "1d2b890aa5d37a750067a0def1cd8665638ba2ff",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/docs/public-api.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "docs/whatsapp-connection-troubleshooting.md",
+      "blob": "8a357f223f3ef2529ff2d4cf769659d9cde83fe7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/docs/whatsapp-connection-troubleshooting.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "blob": "5b9d5aab82faf4afbedd43161fdbfe106085439a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/eslint.config.mjs.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/.env.example",
+      "blob": "9c96a35f5876122c1706d968a4407e8d77ef8ddf",
+      "mode": "100644",
+      "status": "SENSITIVE_CONFIG_HOLD"
+    },
+    {
+      "path": "mcp-server/.gitignore",
+      "blob": "e537e12c6a7c54988e38aef1ff56c54966af5db3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/.gitignore.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/README.md",
+      "blob": "9f05749a1e7d87262c5052c64db9ecfb81c99864",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/README.md.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/glama.json",
+      "blob": "d6044d73d28d4ef1ec5cea4b3ae7bc6c8a8714f9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/glama.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/package-lock.json",
+      "blob": "d52aee99d19e16671c571ad187885412ce866eda",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/package-lock.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/package.json",
+      "blob": "61d66088f48a4fec38406f3b981cd51f6ca63c1f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/package.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/server.json",
+      "blob": "ac9776b200ef825dbbf6de6b29d3db79cff4fba8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/server.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/client.ts",
+      "blob": "269f49ab0d049bb547405fc5fe0f9cc9bec27f90",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/client.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/config.ts",
+      "blob": "7aed0023abc75924f3bef47e5f77292ac944bb2c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/config.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/index.ts",
+      "blob": "ae8f6007f9e2b631fe1979d4a9e06e13c00387b5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/index.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/tools/broadcast.ts",
+      "blob": "8be5da14c9a649f7ab5436449a01d128e2ee09a6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/tools/broadcast.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/tools/index.ts",
+      "blob": "4c5026e1118487a4ba4369d93b48c303612beaee",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/tools/index.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/tools/read.ts",
+      "blob": "4b7ee11478e1f2ccb30dfda7c6139c708e279c68",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/tools/read.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/tools/shared.ts",
+      "blob": "b66407dd5c0a2b8fe229a1276f883ee17571c134",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/tools/shared.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/src/tools/write.ts",
+      "blob": "272e22646d6bd7d3e05c98c294795b4308da1ff2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/src/tools/write.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "mcp-server/tsconfig.json",
+      "blob": "aef3e691a4bf2702248622c13c4c58a5baf4cf21",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/mcp-server/tsconfig.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "messages/en.json",
+      "blob": "deb4bde0b3a576ffdb1e3fa7de1aa762d163840a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/messages/en.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "messages/es.json",
+      "blob": "ca6c35040babd101a651481370e5cf3118bde980",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/messages/es.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "messages/ko.json",
+      "blob": "586d0a7f3dc82c216aa7fae2cb00e4d2d1fed027",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/messages/ko.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "messages/pt.json",
+      "blob": "ce47a3071be1a503dca513e010c7df0db65d54a3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/messages/pt.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "next.config.ts",
+      "blob": "ffd005ca78878731e131c57b0003e9325430de9d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/next.config.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "21fc2874ce7cc12b17d299de01fd2a1e5419638e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/package-lock.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "package.json",
+      "blob": "19859b7e80a84107dc306053ca7799da5f9577c3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/package.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "blob": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/postcss.config.mjs.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "public/file.svg",
+      "blob": "004145cddf3f9db91b57b9cb596683c8eb420862",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/public/file.svg.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "public/globe.svg",
+      "blob": "567f17b0d7c7fb662c16d4357dd74830caf2dccb",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/public/globe.svg.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "public/inbox-doodle.svg",
+      "blob": "977f4f68fd48c2894b96923928f50966050df2a9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/public/inbox-doodle.svg.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "public/next.svg",
+      "blob": "5174b28c565c285e3e312ec5178be64fbeca8398",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/public/next.svg.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "public/opus/encoderWorker.min.js",
+      "blob": "e53ae1671876f60291e1975c72d49181ae154c48",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/public/opus/encoderWorker.min.js.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "public/vercel.svg",
+      "blob": "77053960334e2e34dc584dea8019925c3b4ccca9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/public/vercel.svg.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "public/window.svg",
+      "blob": "b2b2a44f6ebc70c450043c05a002e7a93ba5d651",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/public/window.svg.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(auth)/forgot-password/page.tsx",
+      "blob": "94b97711642383a8e8d2b3562913c731c9c7dcb8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(auth)/forgot-password/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(auth)/layout.tsx",
+      "blob": "63fe3c17b70b9e293ab004396f95fa77b250b0c8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(auth)/layout.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(auth)/login/page.tsx",
+      "blob": "abef3c2d390eeb73a73b51df4dc4a041fa693322",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(auth)/login/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(auth)/signup/page.tsx",
+      "blob": "cfa7c0bc15842e1fb902f0b054a03a893036bdf2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(auth)/signup/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/agents/page.tsx",
+      "blob": "0a79b432304f5611fd20154d1a4288764bbe27c3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/agents/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/automations/[id]/edit/page.tsx",
+      "blob": "eefda5db03a7fc588b3f2c145bcec6c400ffe4ae",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/automations/[id]/edit/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/automations/[id]/logs/page.tsx",
+      "blob": "8d8aac375ab1aefb85072ab42448a67b2e2d4932",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/automations/[id]/logs/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/automations/new/page.tsx",
+      "blob": "55d5c9043958e758a8f5210b04e0bf0f3fb9cd93",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/automations/new/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/automations/page.tsx",
+      "blob": "91c4a48b6d2d5510d66d9817d6fe3233c7819a09",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/automations/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/broadcasts/[id]/page.tsx",
+      "blob": "c01cc16eca5f4defd360e1dc545aedbf5398504c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/broadcasts/[id]/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/broadcasts/new/page.tsx",
+      "blob": "50d1af218f6994fe2877ee91e49bb720d0c07f26",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/broadcasts/new/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/broadcasts/page.tsx",
+      "blob": "9b18cf98c3d3c6c67526b5261548405cc8103f8b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/broadcasts/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/contacts/page.tsx",
+      "blob": "fecf974204f1ccc8f859b3c6ae35b2969eed881f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/contacts/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/dashboard-shell.tsx",
+      "blob": "164e4b0047d440b88a2f80752020bca4fb5d6767",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/dashboard-shell.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/dashboard/page.tsx",
+      "blob": "5b8caa4450295c8cf4a54de8d6464199a45cef87",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/dashboard/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/flows/[id]/page.tsx",
+      "blob": "917fc82512768764af292d3b94228a20e0563b75",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/flows/[id]/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/flows/[id]/runs/page.tsx",
+      "blob": "9847828a1c025728c95e35b988c423ea9b6ea70d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/flows/[id]/runs/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/flows/page.tsx",
+      "blob": "0753f5a70726c4e8285a5f462b7ea459be7cf1c4",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/flows/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/inbox/page.tsx",
+      "blob": "f73a7e2ba323d879075d034044389c7f8e92c02b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/inbox/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/layout.tsx",
+      "blob": "f6d516cada2dbb7b36b1d10f3208911aed4b5aab",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/layout.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/notifications/page.tsx",
+      "blob": "00fba8df8a1c2706f194966f964f41c1aced9332",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/notifications/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/pipelines/page.tsx",
+      "blob": "fff6f98d68618f41c6a5e8a19451a191cfa6631a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/pipelines/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/(dashboard)/settings/page.tsx",
+      "blob": "a423383172575b4b46d40195638b255b2060e1a5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/(dashboard)/settings/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/api-keys/[id]/route.ts",
+      "blob": "92065dd4d366b8ab567492ea65931d8200ea0bd7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/api-keys/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/api-keys/route.ts",
+      "blob": "015faebaf5685cd9268b495283b4e1a20db561e0",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/api-keys/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/invitations/[id]/route.ts",
+      "blob": "117acae077c77d75acd573a8ee6600ded155f2f6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/invitations/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/invitations/route.ts",
+      "blob": "6fc6e0538d33588d4e16983b321e298180094c54",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/invitations/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/members/[userId]/route.ts",
+      "blob": "253123e732d612b8f9b60be4792f15b44e169478",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/members/[userId]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/members/route.ts",
+      "blob": "f7eb1ebcc28c0200a398f852c97af8e4de6281f7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/members/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/route.ts",
+      "blob": "2f4cf81bb65ee0a4d49a9acfcd629da21bc0bcb2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/account/transfer-ownership/route.ts",
+      "blob": "c84b839c189b56a8f91d9055670eef71102f05e9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/account/transfer-ownership/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/autoreply/[conversationId]/route.ts",
+      "blob": "aaa69fbb27a4879768639441ba6b7f8f71645a12",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/autoreply/[conversationId]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/config/route.ts",
+      "blob": "08025dffbe1beb37cdbe9823637e2d4ebb50904e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/config/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/draft/route.ts",
+      "blob": "0f359953f7d735ff4bab33e08eeb9cdfd1848c8c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/draft/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/knowledge/[id]/route.ts",
+      "blob": "6b7d151e1928779f1e0c3bae71a0257601a1a630",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/knowledge/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/knowledge/reindex/route.ts",
+      "blob": "875ddf8b113512e6757e08fca73313750b704c07",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/knowledge/reindex/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/knowledge/route.ts",
+      "blob": "8cede6b6b80b973fe9ad9337c8990e4cbf6dfd7c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/knowledge/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/playground/route.ts",
+      "blob": "12ff0db0ef77eaeeb07b8abd194af4e1791bd498",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/playground/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/test/route.ts",
+      "blob": "8fa1f5f014dc75e4d9792de6f81ad7cc09555bb2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/test/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/ai/usage/route.ts",
+      "blob": "cc5973a1c68ed0d617380d42be5c5b87447ba858",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/ai/usage/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/automations/[id]/duplicate/route.ts",
+      "blob": "401951b62521d8f1a311d2f6088dd496aa062101",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/automations/[id]/duplicate/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/automations/[id]/route.ts",
+      "blob": "6f3c53ceceacf9a897da4491e6a76ccde67f07a7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/automations/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/automations/cron/route.ts",
+      "blob": "5424d9022bf8f1c558f848c5ba427c0b6a298f3e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/automations/cron/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/automations/engine/route.ts",
+      "blob": "1590de4c7819a5b8da2906be2cd436b1486d8019",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/automations/engine/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/automations/route.ts",
+      "blob": "7c211471ffcb408acf1bc240b1d2be73bf163daa",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/automations/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/contacts/[id]/tags/route.test.ts",
+      "blob": "d76aef2e729d5a5aca064fac949c55aba467b2c2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/contacts/[id]/tags/route.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/contacts/[id]/tags/route.ts",
+      "blob": "d2f1bcc97982ac53430a4328b8484aa086ee2a40",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/contacts/[id]/tags/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/flows/[id]/activate/route.ts",
+      "blob": "263addf2595f5fbf592f9cf84522929d402d9574",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/flows/[id]/activate/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/flows/[id]/route.ts",
+      "blob": "52e3b6fc8c722ceaab4a452a878bf2ad5a3a4e68",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/flows/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/flows/[id]/runs/route.ts",
+      "blob": "daa39461854c1dc911602b61016bf3651981ba11",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/flows/[id]/runs/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/flows/cron/route.ts",
+      "blob": "01cf2b2f921ac71bbbb7a754600868ae9894aab5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/flows/cron/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/flows/route.ts",
+      "blob": "9fdac0d8f7a7f87cf7abbf161215df8a55df03bd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/flows/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/flows/templates/route.ts",
+      "blob": "a5dec8f0bb79e26c854828d90ea3f1f8c23c4a5e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/flows/templates/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/invitations/[token]/peek/route.ts",
+      "blob": "ef25a4f0452f3902e1e3f64184ad39162257296b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/invitations/[token]/peek/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/invitations/[token]/redeem/route.ts",
+      "blob": "538e6fe9a6f4ff43d7c036f0c3f60b23de6d9ded",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/invitations/[token]/redeem/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/quick-replies/[id]/route.ts",
+      "blob": "d29258f1ca19e360302ddd8b06490fad8a338c0a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/quick-replies/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/quick-replies/route.ts",
+      "blob": "1e7b697c13306456bc71630c9c43f314e86c0168",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/quick-replies/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/broadcasts/[id]/route.ts",
+      "blob": "aeb712583575d86f2539c333b9de0b3275e1a766",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/broadcasts/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/broadcasts/route.ts",
+      "blob": "eaeb632f829ed33aac1ca044b600120f98043d10",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/broadcasts/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/contacts/[id]/route.ts",
+      "blob": "58f1fd0ff26a9679804208b188a6218f9f8270d7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/contacts/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/contacts/route.ts",
+      "blob": "e3d048a6a7049dadfa8e2f2f3f945492d9af4d91",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/contacts/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/conversations/[id]/messages/route.ts",
+      "blob": "5b29121650fd2560eb45478a656842d6768fe625",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/conversations/[id]/messages/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/conversations/[id]/route.ts",
+      "blob": "cf50746a2d81d0316aa3a893b1d445e4faf458cf",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/conversations/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/conversations/route.ts",
+      "blob": "56146ca60a8a57a5cf7ca79ffe70accc44c6f56c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/conversations/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/me/route.ts",
+      "blob": "4c1aff18ae505a3f9f7511ce0c3d7e073c041b44",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/me/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/messages/route.ts",
+      "blob": "380d45f1ec71bb57e254be6ea3e9f818774d45dc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/messages/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/webhooks/[id]/route.ts",
+      "blob": "30c495184552bbcaf9f9868ec7676722a6f9d1f4",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/webhooks/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/v1/webhooks/route.ts",
+      "blob": "cd4e71b237a3002db4e7cd8750fc1bbe89102c87",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/v1/webhooks/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/broadcast/[id]/resume/route.ts",
+      "blob": "71f0eb46ac0040203fb2e73f57057838b8848394",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/broadcast/[id]/resume/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/broadcast/route.ts",
+      "blob": "83348421c832085889d2877edb6f2622e2e8d2f3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/broadcast/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/config/route.ts",
+      "blob": "2590ac18c3428c7727f2e5159f6af744d751a450",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/config/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/config/verify-registration/route.ts",
+      "blob": "3dea7210aa2d9821a27bbbdd718f6d5c46676c84",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/config/verify-registration/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/media/[mediaId]/route.ts",
+      "blob": "b4b9cf5dad5471b0b06642e8c86542432efa42bc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/media/[mediaId]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/react/route.ts",
+      "blob": "4972cd047e08e40fdb4b0ff1b1b4757c0a28f8aa",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/react/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/send/route.test.ts",
+      "blob": "4f729c881ea9be26ad86aaaabbee86b20aadbc30",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/send/route.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/send/route.ts",
+      "blob": "4c3928dc29047a3e0e809432320adff6b164d4bc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/send/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/templates/[id]/route.ts",
+      "blob": "1a6c4de2902e5467fa8a647b81269248cc19be52",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/templates/[id]/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/templates/submit/route.ts",
+      "blob": "9ef98a1358b4e6f88a255e3956356fbb609c516a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/templates/submit/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/templates/sync/route.ts",
+      "blob": "9df0d4e93db318e23c2293e4cb2fb59d59f76023",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/templates/sync/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.test.ts",
+      "blob": "6d60272892cdc7e128d57ca481e8f6ce580d4bf5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/webhook/route.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/api/whatsapp/webhook/route.ts",
+      "blob": "0b8c66a01ec5fd51b6713ef56fe26dd3e96e7e45",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/api/whatsapp/webhook/route.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/globals.css",
+      "blob": "ee8f58dac7ffe2040d3ff233ae9cedf41c8b8be3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/globals.css.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/icon.tsx",
+      "blob": "a56784d0812cdd724f67c57e60627642fd3106db",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/icon.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/join/[token]/page.tsx",
+      "blob": "bc8a3386d560c44c174f0526cc84fd9cef1ce773",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/join/[token]/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/join/layout.tsx",
+      "blob": "2c463ae65deba5f52168c851abc46b1186dc7806",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/join/layout.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "blob": "4a8c05a344b377bad2c720adcf0b836fbc46cdb5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/layout.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "blob": "7073c0739ee51b68d13712a06fca46db50d54203",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/app/page.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/agents/ai-playground.tsx",
+      "blob": "26cf290186a2d4e3693af9f879292548d6c0513a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/agents/ai-playground.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/agents/ai-usage.tsx",
+      "blob": "e96e1754a8fe5ccf0fcefbfb98a9d22cf1f65b17",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/agents/ai-usage.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/auth/require-role.tsx",
+      "blob": "300748e8d34398715ebf42ec3e659f372c5cee86",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/auth/require-role.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/automations/automation-builder.tsx",
+      "blob": "e96008a8672a3214eb2003e098a31f6a0b533a4c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/automations/automation-builder.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/broadcasts/step1-choose-template.tsx",
+      "blob": "5831b379d51e2cf955736f7f8031fe0573d0d9bb",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/broadcasts/step1-choose-template.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/broadcasts/step2-select-audience.tsx",
+      "blob": "74548d3513978c25d84bdd994cee8bedc81f0575",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/broadcasts/step2-select-audience.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/broadcasts/step3-personalize.tsx",
+      "blob": "6814060216ab26df4ecee514883a8a85a3316450",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/broadcasts/step3-personalize.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/broadcasts/step4-schedule-send.tsx",
+      "blob": "6da6e55e08596a5f41383ee12a2866d246a99ce6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/broadcasts/step4-schedule-send.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/contacts/contact-detail-view.tsx",
+      "blob": "af42d0834d770d05b299fde095e970bc1b0eb424",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/contacts/contact-detail-view.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/contacts/contact-form.tsx",
+      "blob": "8b6f373373463c50fa4d96b761c52996ebff8fb5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/contacts/contact-form.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/contacts/custom-fields-manager.tsx",
+      "blob": "df5973738807c672d7a2dd3c5d0219f77c187ca9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/contacts/custom-fields-manager.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/contacts/import-modal.tsx",
+      "blob": "c08acdf9d4b1b0374bb2175d523085c3f7c99427",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/contacts/import-modal.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/activity-feed.tsx",
+      "blob": "a5b39e743ec294110e693727958df441348ceb3c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/activity-feed.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/conversations-chart.tsx",
+      "blob": "277df8acfc1e3b792728d333ee7b3d1c01c3390d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/conversations-chart.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/empty-state.tsx",
+      "blob": "58d974de9ac44049c0b93592fd3e5d757231f566",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/empty-state.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/metric-card.tsx",
+      "blob": "50b1a5d6c6feb7b206bf50a1f6c958d7f6a45d3f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/metric-card.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/pipeline-donut.tsx",
+      "blob": "b4fc801e969337f55418bbaf1f18aa5c0ab9e5e1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/pipeline-donut.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/quick-actions.tsx",
+      "blob": "3636e0076a4530d05d3ea66d1d51d7aa999a17ff",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/quick-actions.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/response-time-chart.tsx",
+      "blob": "a7d2a4c7db17915cc3fc5116787b73e6af176e09",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/response-time-chart.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/dashboard/skeleton.tsx",
+      "blob": "2532ce4fd09105db5bd1f8e55b83954f1b402e80",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/dashboard/skeleton.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/flow-builder.tsx",
+      "blob": "e1a5b815fdc5f242563dc7940c2050aaa166d7a5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/flow-builder.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/flow-canvas.tsx",
+      "blob": "0c213ceab44f0a86c9c3a0d62d59837cdf077b7b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/flow-canvas.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/flow-editor-shell.tsx",
+      "blob": "ec82ba510244e192953192d664012fc643fe4c4c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/flow-editor-shell.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/flow-editor-state.test.ts",
+      "blob": "45b204eedf0bbb9461ee6bade95af7893e5b1d09",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/flow-editor-state.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/flow-editor-state.tsx",
+      "blob": "88edc4f5382b99f7b8fe0ec62e25781fb1347149",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/flow-editor-state.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/forms/fields.tsx",
+      "blob": "f43294c13cb201d3766e5ac549d7fc25db506223",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/forms/fields.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/forms/node-config-form.tsx",
+      "blob": "229b3061bd844b593fe9f9e06926259a4a79c9d8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/forms/node-config-form.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/header.tsx",
+      "blob": "bca719bbaf373ade07b374549e728180848ce83d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/header.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/shared.test.ts",
+      "blob": "39aa49270e52d8b2323fd465286cfb0118d9e870",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/shared.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/shared.tsx",
+      "blob": "352b0a7c81449e0fb7733e5b67c254f634bf3ef1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/shared.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/flows/validation-panel.tsx",
+      "blob": "f10c8f1580ecc52068d1c5635db49888c8628108",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/flows/validation-panel.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/ai-thread-banner.tsx",
+      "blob": "9436115c897a6907277a0f8b9085e9873715b3cf",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/ai-thread-banner.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/contact-sidebar.tsx",
+      "blob": "042d78777cc24c3f4727084d75905f778c26ff1b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/contact-sidebar.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/conversation-list.tsx",
+      "blob": "8706e8032ae0423863c2c4b44f6c845197261aff",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/conversation-list.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/media-lightbox.tsx",
+      "blob": "c15e7e68d3e8094a4a665432af52afeedc3df7a2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/media-lightbox.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/message-actions.tsx",
+      "blob": "240d03b3521d7f3ca38d5cf5de0e05b51c9ae5e7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/message-actions.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/message-bubble.tsx",
+      "blob": "f8d126bbf441e74b6448f46469bbbcb50a6d7962",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/message-bubble.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/message-composer.tsx",
+      "blob": "54e35fa2dc32d7cd0354d274a7f5c2412fdb165e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/message-composer.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/message-media.tsx",
+      "blob": "6c3b51de378aae39bf74f933637c1fd37a6bb266",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/message-media.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/message-reactions.tsx",
+      "blob": "5e68605fd64bd946617264b3f23afa3b99da40c0",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/message-reactions.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/message-thread.tsx",
+      "blob": "f65cd493c9fb264f4d0763fbb909e5813a615cf7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/message-thread.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/quick-reply-picker.tsx",
+      "blob": "499858179133e48058ef99a8de5876e410b8fe54",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/quick-reply-picker.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/reply-quote.tsx",
+      "blob": "20dd195ed0a478cd1e3d256c14abae3a4312d51e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/reply-quote.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/inbox/template-picker.tsx",
+      "blob": "4715763b054ad9a559b0c05c573128f3c8643692",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/inbox/template-picker.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/interactive/interactive-builder.tsx",
+      "blob": "efff8c25c8729acd7cb198964de4d39f6e01d8e4",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/interactive/interactive-builder.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/interactive/interactive-preview.tsx",
+      "blob": "ea5e1ccacd77c1e7aa82e187b994263824d7ff63",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/interactive/interactive-preview.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/layout/account-access-alert.tsx",
+      "blob": "e179303eac223b6c9b7afe3bf66c8932ccc9e4d8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/layout/account-access-alert.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/layout/header.tsx",
+      "blob": "18ac0b161fd1843df620f33a9de2bc674c58db40",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/layout/header.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/layout/mode-toggle.tsx",
+      "blob": "acf7bfc569745ca41fae6054c205ce84618aa5e9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/layout/mode-toggle.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/layout/sidebar.tsx",
+      "blob": "22fa8207820837a23746e9f3706cf233b2b0e138",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/layout/sidebar.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/notifications/browser-notifications-listener.tsx",
+      "blob": "fc3a8e21ce3521d402beec2892f62d1ed7caf2d2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/notifications/browser-notifications-listener.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/pipelines/deal-card.tsx",
+      "blob": "1dd833530cba6c5c623b6f0396b49f755258a90e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/pipelines/deal-card.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/pipelines/deal-form.tsx",
+      "blob": "c0c25a00f4f57b93b105a11524198a1a760ce6ef",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/pipelines/deal-form.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/pipelines/pipeline-analytics.tsx",
+      "blob": "8fa90fd47f545887ccd378dcd6b7cec5ebd0783f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/pipelines/pipeline-analytics.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/pipelines/pipeline-board.tsx",
+      "blob": "06ffdb0187f0751008a04b24cbd3525368b8c269",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/pipelines/pipeline-board.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/pipelines/pipeline-settings.tsx",
+      "blob": "48ce1d013f92b14f4de85a3429e6e9592f318d98",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/pipelines/pipeline-settings.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/presence/presence-dot.tsx",
+      "blob": "b95f841a6841acf70f971d1d29c2e6d0a23e8298",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/presence/presence-dot.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/presence/presence-heartbeat.tsx",
+      "blob": "0461402de3c9a86c8b189cef8ec82bd77ce51935",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/presence/presence-heartbeat.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/ai-config.tsx",
+      "blob": "602809093586fc07b54d541eeaa573a017e3ff48",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/ai-config.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/ai-knowledge.tsx",
+      "blob": "120fd69639f991cac402d2ffee1bc9bf02542540",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/ai-knowledge.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/api-keys-settings.tsx",
+      "blob": "22812af04662fd36c31655bf08a212b7d2ce5bee",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/api-keys-settings.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/appearance-panel.tsx",
+      "blob": "a009eb8b9a01702ff6da7ed35963453a962fa318",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/appearance-panel.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/browser-notifications-card.tsx",
+      "blob": "8d4b112c543697e444a0c2d007ed6c0bda3828c4",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/browser-notifications-card.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/custom-fields-settings.tsx",
+      "blob": "c78c677a510eaa4187911c7c67910f9d15b55875",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/custom-fields-settings.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/deals-settings.tsx",
+      "blob": "f85a92a986743b039ed8cf2cc4584e555449ecfb",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/deals-settings.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/fields-and-tags-panel.tsx",
+      "blob": "cf482a39dbbd57e5567eb6f3debc2183b0d51d5c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/fields-and-tags-panel.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/invite-member-dialog.tsx",
+      "blob": "03b5c8ed0650bfb88eafbe4e136f2ba9209c194c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/invite-member-dialog.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/members-tab.tsx",
+      "blob": "d515e799fb3bd1a2a36dd627fc17661563e11b29",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/members-tab.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/password-form.tsx",
+      "blob": "311255510454b42ed07169bb545377fe146c35d0",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/password-form.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/profile-form.tsx",
+      "blob": "79d11e9b84fbaa93b54b46ed70d96904edd55884",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/profile-form.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/quick-replies-manager.tsx",
+      "blob": "4a34f0857e588bb18dd31d4d0d9598eb020d590d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/quick-replies-manager.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/role-meta.ts",
+      "blob": "e6b5c248cf2b5d640b99028f3395fdb27c2db351",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/role-meta.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/security-panel.tsx",
+      "blob": "d3477a647dad514c46d1d0af1800fd1820006aba",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/security-panel.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/sessions-card.tsx",
+      "blob": "ebc6d5cdace19fc2383f50bd1baf1f2ee07a3c28",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/sessions-card.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/settings-chip.tsx",
+      "blob": "78276983a1d833207861762a203d39db3a236719",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/settings-chip.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/settings-overview.tsx",
+      "blob": "24183ca4ed43831a21feacc9724776047f0a0c5e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/settings-overview.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/settings-panel-head.tsx",
+      "blob": "3c3deb9563f3223c414552b3aedf0b1324d57e6a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/settings-panel-head.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/settings-rail.tsx",
+      "blob": "87cf7f688b4ea48c04a6947f2e31b9474c6e1c93",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/settings-rail.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/settings-sections.ts",
+      "blob": "8b9a352043603752b62c58f1bca71d3ae1a7b027",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/settings-sections.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/tag-manager.tsx",
+      "blob": "fdcb7d6b20819c1a2d52d5bd1042bac7c0e47761",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/tag-manager.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/template-manager.tsx",
+      "blob": "a3e73816492ddbee7e17a2a1abb5d981c111ef34",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/template-manager.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/settings/whatsapp-config.tsx",
+      "blob": "ecce5e7bc638560b5df171d4ab1dc0d13ba2a66a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/settings/whatsapp-config.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/themed-toaster.tsx",
+      "blob": "bd73f3010737f0ce42f49193b493d838336ab837",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/themed-toaster.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/tremor/bar-chart.tsx",
+      "blob": "63ac1d6871394c0318bec11ffe8a78d8650cb335",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/tremor/bar-chart.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/tremor/chart-colors.ts",
+      "blob": "3abe0629c1c530e299364801519d053a0e1b41be",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/tremor/chart-colors.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/tremor/get-y-axis-domain.ts",
+      "blob": "b95424ee66c872e2f108c28ec314ebe5e861766f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/tremor/get-y-axis-domain.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/tremor/use-on-window-resize.ts",
+      "blob": "81d90195c548e64eb951570177ae247fc67009ac",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/tremor/use-on-window-resize.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "blob": "597ef3cb91c3a0d2d8ab516428c421347b7e86f1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/accordion.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/alert.tsx",
+      "blob": "2a176c75accdf3bf6d0da0ab80a540ca5de1c454",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/alert.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/avatar.tsx",
+      "blob": "e4fed865cf75e3f46d920d554204faa7b6639200",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/avatar.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "blob": "b20959dd775e40754a5f66940c62ee4f7feaef36",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/badge.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "blob": "09df753676cbb937c76c080deaea440a4345a28f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/button.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "blob": "40cac5f98d7f50f860277e034cab8b6544d66695",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/card.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "blob": "c369fb81fd2b56ddaa918b8ccd67700091dac403",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/checkbox.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "blob": "e34f1761e9d6e100d9df18f878ec106ff5260ce2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/dialog.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu-group-label.test.tsx",
+      "blob": "998c366b2d9fbe10ff0679cc84a9a3f5fed59b80",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/dropdown-menu-group-label.test.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "blob": "9d5ebbd2cef2e9693740f4981d479a28ac2af6fc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/dropdown-menu.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/gated-button.tsx",
+      "blob": "d856e6b1894fb2428434a51096de1a7e0dec692d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/gated-button.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "blob": "7d21babba91655ac1cd6a5ea630eb2ec18d2b52b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/input.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "blob": "74da65c33b49c2921947376aa11634a403c833fd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/label.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/popover.tsx",
+      "blob": "4dc28c308f644c3f25355e766670e40b2bef5830",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/popover.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/radio-group.tsx",
+      "blob": "3172cf3a81d33db25285f57472dc417d74634be7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/radio-group.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "blob": "84c1e9fbb05bc2af79ed1ba447d38a419815fcab",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/scroll-area.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "blob": "e8021f5f283d43afc66e003a97231c1255864a4c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/select.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/separator.tsx",
+      "blob": "6e1369e43cce8be3da7ef04940b79dd276245290",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/separator.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/sheet.tsx",
+      "blob": "a6b48b4786c17197a4b0f1d80e44079a45126d19",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/sheet.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "blob": "986d00a2614ccd67f3121517843651c0a79745d7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/switch.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/table.tsx",
+      "blob": "abeaced4b2efac98bf5c50ec2c3791bbc88bc0bd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/table.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "blob": "8ee8054f3f7347bbacdb7399024d64f34d676836",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/tabs.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "blob": "04d27f7d17584cd77ba7d6f2377f5be6779f1270",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/textarea.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "blob": "69e8a822c0e10629683093292a1b3b5de14ccb08",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/components/ui/tooltip.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-auth.tsx",
+      "blob": "31fb0d6154ba4c11a48ea15273534a487bf1e10d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-auth.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-broadcast-sending.ts",
+      "blob": "f6a92e3b08e80b486431bf636195cb172523873e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-broadcast-sending.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-browser-notifications.ts",
+      "blob": "3652e0a40b5479377addb7ba06c3ae8899b23e54",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-browser-notifications.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-can.ts",
+      "blob": "d13fd15100db3999810f39e35fb512560606997b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-can.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-media-blob-url.ts",
+      "blob": "24fc659261a05d1b6f68aefbad2325d549c3317b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-media-blob-url.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-presence.ts",
+      "blob": "4d6c8b0365c9612691c837412dd1cf5bb63d1815",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-presence.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-realtime.ts",
+      "blob": "c123d423cdf10c2a92d68ad47e5f169e3f065a8d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-realtime.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-theme.tsx",
+      "blob": "ce172329de221e8112b0a041f0fa26ac6c908a33",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-theme.tsx.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-total-unread.ts",
+      "blob": "ff30ec875dc4b6f4c400f26bdf28cd275ba94008",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-total-unread.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/hooks/use-unread-notifications.ts",
+      "blob": "c3ca86ebe8b796c15bd8a6a1f7697ce53117ae4a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/hooks/use-unread-notifications.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/i18n/icu-safety.test.ts",
+      "blob": "b8309b68bfab62712ec19d25921870dd21ffdc2c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/i18n/icu-safety.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/i18n/messages.test.ts",
+      "blob": "bdc8a2ec5ea99c1d5371b8a4f374886a10b9c4ca",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/i18n/messages.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/i18n/request.ts",
+      "blob": "20a9318db58be5ab76cf3511ca171e365cd51b02",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/i18n/request.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/account/members.ts",
+      "blob": "fc5eefb0ea6b034f36b4f3127a347109ae3e1518",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/account/members.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/admin-client.ts",
+      "blob": "56afb5ccde27986bd4be13e5a217e216e91d2551",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/admin-client.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/auto-reply.test.ts",
+      "blob": "6b28ea57eee2899581c7ca5348062fb5bb2a4a79",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/auto-reply.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/auto-reply.ts",
+      "blob": "bcb4ccbf4d9952c187fbd6956fc40ee515de5bfd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/auto-reply.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/chunk.test.ts",
+      "blob": "354561723f06ad676e3d8a9b49367fc7e0adabc5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/chunk.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/chunk.ts",
+      "blob": "a64fe9e35627c881f09fa17862304de09bf8ff5f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/chunk.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/config.test.ts",
+      "blob": "a694c097226de4db258cf2b8bba1db60baf4fbb1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/config.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/config.ts",
+      "blob": "49cd6a2de60a084b0232a9ba17e6faf10dd2e684",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/config.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/context.test.ts",
+      "blob": "4b7b3541620c88207064d5f9d754d812d78f709b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/context.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/context.ts",
+      "blob": "f24a65003888ddcad7410d3e63dc1aeb1d734656",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/context.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/defaults.ts",
+      "blob": "a212a2539884aee030633106416d2eb1498440a2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/defaults.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/embeddings.test.ts",
+      "blob": "68af4601110ea7a356665f052b6cc00a853b0dfb",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/embeddings.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/embeddings.ts",
+      "blob": "75aa96a01535f2217627a92caa5982b1c3fa2c0b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/embeddings.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/generate.test.ts",
+      "blob": "3b6a4522919d5f697b842bf790a7c4c7cf7e9fe4",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/generate.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/generate.ts",
+      "blob": "31315b22641ba1cf070d437a945ba836c4629fa8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/generate.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/handoff.test.ts",
+      "blob": "e7881d51affa7eb30b6082b55639eaac6ecda42d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/handoff.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/handoff.ts",
+      "blob": "b8055c3f506aa73e1c870dad1800e493e140e8e2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/handoff.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/knowledge.test.ts",
+      "blob": "c01fd539eae07eaecb691be0d718786125549263",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/knowledge.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/knowledge.ts",
+      "blob": "3a3842c33c37f68bfe2d07788ca7d7c0840cafea",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/knowledge.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/providers/anthropic.ts",
+      "blob": "b2bb4697f41beb0f260932deba4d91a7c5a430ff",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/providers/anthropic.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/providers/openai.ts",
+      "blob": "9f63246f08e4b28e0f736ce371140bd16ba44e4e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/providers/openai.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/providers/shared.ts",
+      "blob": "d685fbb7de206d124fa898139178762d5178aa48",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/providers/shared.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/query.test.ts",
+      "blob": "226c1b45cdc8869e8ebdc005dbc782e4697e39ff",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/query.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/query.ts",
+      "blob": "b13e721cee3a028aa3efbe109109e062cf24195c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/query.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/types.ts",
+      "blob": "ac0eebf7bac3b64c00050ebb1f30fdae3953c89e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/types.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/usage.test.ts",
+      "blob": "51ac08831cbbe265ef5f38ffea758ba3c10aaa77",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/usage.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/usage.ts",
+      "blob": "72991ddf089e6cce5d19eaa76f3037a486fcd5f9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/usage.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/ai/validate.ts",
+      "blob": "4c96ed2594a4767269d2939c5c821ab7c9199321",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/ai/validate.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api-keys/keys.test.ts",
+      "blob": "2efe01e8bd22c8e9633c26fff7d9f2fdb6927e96",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api-keys/keys.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api-keys/keys.ts",
+      "blob": "fa75a13b32ca1b363950369b5c6cd3515940e745",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api-keys/keys.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api-keys/scopes.test.ts",
+      "blob": "d05d2a3ddfb23748b50526a8dd9f4698c92c4552",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api-keys/scopes.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api-keys/scopes.ts",
+      "blob": "62c12576eba2c031328a02c1de83e236a345ba3d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api-keys/scopes.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api-keys/store.ts",
+      "blob": "0cf7439eab6e1b3fd935c854fe10986be8e07ccc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api-keys/store.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api/v1/contacts.test.ts",
+      "blob": "ac513c69450a1beea1f389b09356d9f15c855291",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api/v1/contacts.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api/v1/contacts.ts",
+      "blob": "c8b3fe3dd35748ef462ad35988634f0600890f11",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api/v1/contacts.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api/v1/conversations.test.ts",
+      "blob": "8136dcab66050f8378b88e62e0bc8d275c540566",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api/v1/conversations.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api/v1/conversations.ts",
+      "blob": "f361051627740e1900129afa8fbf5a5a09eb4b0a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api/v1/conversations.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api/v1/pagination.test.ts",
+      "blob": "118eaf0e7f3d1714de27d5a08a922ff7680b3506",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api/v1/pagination.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api/v1/pagination.ts",
+      "blob": "65ded12e580f0709c6998818666da9b8e86a40ba",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api/v1/pagination.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/api/v1/respond.ts",
+      "blob": "ac19c2bb25f011a57249d206770cefe7d218f5d7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/api/v1/respond.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/account.test.ts",
+      "blob": "29f7aa8408325c3ec618dfbce3a4db3f33d9f960",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/account.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/account.ts",
+      "blob": "5fba21afdb368033f182014bcee026dd5f41a929",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/account.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/api-context.test.ts",
+      "blob": "64f00f8c40a385eb854ee1a1eb35c4b9e8b7251e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/api-context.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/api-context.ts",
+      "blob": "a8c5ba27ea6f7c1830f57f864bd0a791937daa2c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/api-context.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/invitations.test.ts",
+      "blob": "ea794a40057c0b45fdeca24df675ccc725f2eacc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/invitations.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/invitations.ts",
+      "blob": "848e9d07f457163cc30483dcbcc5a205fafd6510",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/invitations.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/roles.test.ts",
+      "blob": "775c10eca4dc5e20fa0eb65506abb3538a2caabd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/roles.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/auth/roles.ts",
+      "blob": "9880ef844400176cd8a1da0ea5e0f1d32c807156",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/auth/roles.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/admin-client.ts",
+      "blob": "173373c9734fb96d6d84205d8c68f00a9e465417",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/admin-client.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/builder-tree.test.ts",
+      "blob": "52db539cf04d7fe1eb00db34a8e681a5cbd07893",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/builder-tree.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/builder-tree.ts",
+      "blob": "3a4a925d0e052779bb624169ca1e2c886bffae60",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/builder-tree.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/engine.test.ts",
+      "blob": "a303a4af4ed9086371e7b8b41283f09dac4a1a3d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/engine.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/engine.ts",
+      "blob": "ad1cc3137572252ca467627d5be5f071506d2587",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/engine.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/meta-send.ts",
+      "blob": "54b8db60cd02c153306d4496783235ebd0fdf107",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/meta-send.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/steps-tree.ts",
+      "blob": "e012ffd2c56d51a0dbba0d122b36b17f40893ad7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/steps-tree.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/templates.ts",
+      "blob": "5a4d260761f03b9e5548356285882cef2f700d5c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/templates.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/trigger-meta.ts",
+      "blob": "4ab18f3fae60f90743698b7acfd42c92052b8f7c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/trigger-meta.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/validate.test.ts",
+      "blob": "d91156af9dd254561c7c88fd7f9580bf231406a3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/validate.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/automations/validate.ts",
+      "blob": "72c4de798814ef26fbccb90af3f64da8f284ba09",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/automations/validate.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/broadcast-csv.test.ts",
+      "blob": "ec43aa3afaef1d24aa3950d40b87d157d85a53bd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/broadcast-csv.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/broadcast-csv.ts",
+      "blob": "64d6d5f1901a73537dfcd848389cd62f0e179657",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/broadcast-csv.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/broadcast-retry.test.ts",
+      "blob": "bf51f8ca08061ec9b07f27e51d874fe128442623",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/broadcast-retry.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/broadcast-retry.ts",
+      "blob": "d68e14959b22adeadaf95541d0a31e91c5b699d6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/broadcast-retry.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/broadcast-status.test.ts",
+      "blob": "52d1b54d6fc9882d0d059a6cc958744dd009a176",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/broadcast-status.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/broadcast-status.ts",
+      "blob": "22cae03acd0d4f55116a0e8ff8cc4a186d6e2c67",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/broadcast-status.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/dedupe.test.ts",
+      "blob": "7a92aabe8c10551ef508785e0e061a3e6fa07521",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/dedupe.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/dedupe.ts",
+      "blob": "158428b5b646a6ee3bda703957c888ff057ec0a2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/dedupe.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/parse-contact-csv.test.ts",
+      "blob": "42f5bd46180703a20ee0754006b5b8f9ab2fc489",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/parse-contact-csv.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/parse-contact-csv.ts",
+      "blob": "3e523f91a84241d6de7efb0a00be9e214b54ae0c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/parse-contact-csv.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/resolve-import-tags.ts",
+      "blob": "618cc6035deb050c91a0cc353eff9c31286048cc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/resolve-import-tags.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/tag-api.ts",
+      "blob": "b746ee60e05b59b93e121dc7dafd38381230ac3f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/tag-api.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/tag-chain.ts",
+      "blob": "18015b97ff90ded463e404298ddc871090a7daa6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/tag-chain.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/tag-events.test.ts",
+      "blob": "e14d27d5c8205043c7b22d6960a25dc23e0d92f8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/tag-events.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/tag-events.ts",
+      "blob": "2180808b6718725f40339f3dfa136925f4f4186b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/tag-events.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/tag-write.test.ts",
+      "blob": "2ebcdb3248dd51b30a36b49de6843c841a6ae6c5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/tag-write.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/contacts/tag-write.ts",
+      "blob": "46c88130812781e20d9d1375e9ec3a9fcc22567a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/contacts/tag-write.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/conversations/reopen.test.ts",
+      "blob": "3e7290d08940f08bb782b06adf30ee31b59c2116",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/conversations/reopen.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/conversations/reopen.ts",
+      "blob": "2aab0221606c3511f13183f0cc2b45c417ddcfdf",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/conversations/reopen.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/currency.test.ts",
+      "blob": "3071fc705ac4c6204befd3469c25c4f99123bb7f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/currency.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/currency.ts",
+      "blob": "471bd3f964cc6a4b00f5a4a8f814c1ec02656771",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/currency.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/dashboard/date-utils.test.ts",
+      "blob": "262135f014a408529de2082653d335a685a8147c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/dashboard/date-utils.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/dashboard/date-utils.ts",
+      "blob": "10dce41ecc9990cd13352d7eb093be100273feb6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/dashboard/date-utils.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/dashboard/queries.ts",
+      "blob": "ac03a2d9b8df0e271cf254ccb9d28485ff64c0a6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/dashboard/queries.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/dashboard/types.ts",
+      "blob": "790d6e89a9cd9071c703aad47e9dd2e98df0f95e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/dashboard/types.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/admin-client.ts",
+      "blob": "a5e39b6faf434fcf5ea274425674a6e3259c0da2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/admin-client.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/dispatch.test.ts",
+      "blob": "1743309e89d0399e2f8a52860462f63ccb87d40b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/dispatch.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/edges.test.ts",
+      "blob": "eb059d5818170e36fa1fbb89d3096ff8d50bdead",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/edges.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/edges.ts",
+      "blob": "e904d9d7e4ccb918c644dd9771fa0d1db7d50fcd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/edges.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/engine.test.ts",
+      "blob": "7803fcf9ac29e9aafab513c4e2793a22143a8ba2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/engine.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/engine.ts",
+      "blob": "dd45a683954052b0a89fbbeae4ad852a7347edb8",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/engine.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/fallback.test.ts",
+      "blob": "0f05a039d6223ee3e9e1e6ed255a89a7d697e94b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/fallback.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/fallback.ts",
+      "blob": "edf35d1a729f6d58720f836f9b2403981d3ac5f1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/fallback.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/layout.test.ts",
+      "blob": "dce1eaf454afd71dce7e031c19f0226d5c98dfc5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/layout.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/layout.ts",
+      "blob": "71c02f3da12325444f7891f6c05a8516b303eac4",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/layout.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/meta-send.ts",
+      "blob": "92959a2cef292da2aa23b1fc0e5e0cbc5d63a264",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/meta-send.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/templates.ts",
+      "blob": "d3d22897110dade14dfe4c8e95634cc8d15614e1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/templates.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/types.ts",
+      "blob": "b5a89496184cbda4da66e0d9b3d93cbe7d2a345f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/types.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/validate.test.ts",
+      "blob": "8acd082d0ab90c7c252578f8ae22a55c7129c1b2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/validate.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/flows/validate.ts",
+      "blob": "aac7d111ad3e5e8a8314c78074ba05a881c94aba",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/flows/validate.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/inbox/conversations.test.ts",
+      "blob": "7f769704234b955d25fd0814109a1db9d44cb0f7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/inbox/conversations.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/inbox/conversations.ts",
+      "blob": "b185cb130e0e4183d5ec77ab5e8c7d68553496b9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/inbox/conversations.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/media/blob-cache.test.ts",
+      "blob": "6de97bf526df49a3deeb5276fd2d3345b95f94e6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/media/blob-cache.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/media/blob-cache.ts",
+      "blob": "18a762928c78e4aaeb1f3f0be26ccc9c44a0d36b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/media/blob-cache.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/media/download.ts",
+      "blob": "0f98d3dec5be7522ff7d2db68a377e5211ded608",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/media/download.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/media/filename.test.ts",
+      "blob": "fde65da2b33384edbfb913fcfe97759085e1cba4",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/media/filename.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/media/filename.ts",
+      "blob": "1e8d69e8731ae733bc5bb9551ab7e71b2ccaccaa",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/media/filename.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/media/gallery.test.ts",
+      "blob": "8e06f6ebe4a590cb07d45fac620d1b7b8188ba58",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/media/gallery.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/media/gallery.ts",
+      "blob": "27a4965df4827e95571ce127e638ab79782977b2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/media/gallery.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/notifications/browser-notify.test.ts",
+      "blob": "bf9c13e7582b66febbf578563cd80de262fc0526",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/notifications/browser-notify.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/notifications/browser-notify.ts",
+      "blob": "dacf8c016467cdaf68417f3b0a1eb204b207f214",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/notifications/browser-notify.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/presence.test.ts",
+      "blob": "2eb979deaa53725be6ac8fb985ea8636d89725d5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/presence.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/presence.ts",
+      "blob": "925cf85b71eb098c70e6cc151cf3d3e642a1be52",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/presence.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/rate-limit.test.ts",
+      "blob": "3831ecfb1d0a88605cf93e15d221ecafefca84fd",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/rate-limit.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/rate-limit.ts",
+      "blob": "3da8afb39fa5f32837db77b94a51bd49fbdccaf5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/rate-limit.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/storage/upload-media.test.ts",
+      "blob": "883c433864b011c15c607f0591aa51f5c2f00966",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/storage/upload-media.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/storage/upload-media.ts",
+      "blob": "6c7f49ca43aa22fdd7d5e55754b16bd54fe04065",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/storage/upload-media.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/supabase/client.ts",
+      "blob": "f381eb76a5066491547863bb3326dc7edb3970fc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/supabase/client.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/supabase/server.ts",
+      "blob": "f52850d1ea4c110162c10e3bbd685c9f4b502e0c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/supabase/server.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/template-status.ts",
+      "blob": "c3a1b7e9a40ffab01399c3a2fbea0f7e54af6672",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/template-status.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/themes.ts",
+      "blob": "52926939c617a9939464931d82196d44c6b24563",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/themes.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "blob": "bd0c391ddd1088e9067844c48835bf4abcd61783",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/utils.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/deliver.test.ts",
+      "blob": "50cb72bd05e9c39ed0d63558a3c4af7545e0a20b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/deliver.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/deliver.ts",
+      "blob": "e60c7221e33e04e7d99b9c32c824f084c612ef38",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/deliver.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/endpoints.test.ts",
+      "blob": "851f441886fc846100e07ae8c236c0982f0a7448",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/endpoints.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/endpoints.ts",
+      "blob": "a1dbd52fc178b46f65552ab9e33801647d37a17c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/endpoints.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/events.test.ts",
+      "blob": "e497eca1c160286958211305fce3aca724737eff",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/events.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/events.ts",
+      "blob": "f2108b96076b33f698ef010d08e26f66fc348d55",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/events.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/sign.test.ts",
+      "blob": "fe28e0f762090e21d5949f4d2380d12c97e9a12e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/sign.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/sign.ts",
+      "blob": "4d5ad06ee4e9d5c8e9ac3b60ed07c997981e256a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/sign.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/ssrf.test.ts",
+      "blob": "ea429f98dd04ff6afe52ed9eb2df98f8693ea899",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/ssrf.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/webhooks/ssrf.ts",
+      "blob": "c4bad5d2a1069ad2ab7c7f0b549adaaea961a863",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/webhooks/ssrf.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/broadcast-core.test.ts",
+      "blob": "f1d173bc3db0ef5b84c89fe4101917af6bca6918",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/broadcast-core.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/broadcast-core.ts",
+      "blob": "62b4363a8baeed976675bf90ec4cd7d1d78da5ce",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/broadcast-core.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/broadcast-resume.test.ts",
+      "blob": "11a7dc72854cec4168b4c0b589e809ff1a13e657",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/broadcast-resume.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/broadcast-resume.ts",
+      "blob": "30049eddb3c1a301cd643fc504ce0903f996428a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/broadcast-resume.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/encryption.test.ts",
+      "blob": "7319b054391db9fb3a43585ef7f55b8dc0bad83f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/encryption.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/encryption.ts",
+      "blob": "27a6a7317f3fd2236efed716ea7c03433108ba2e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/encryption.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/interactive.test.ts",
+      "blob": "f2fe9359e6fc97d4cee2e6a09d4a67a59ad4e602",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/interactive.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/interactive.ts",
+      "blob": "4246c46eba68985eedd63614719ac555d3839aaf",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/interactive.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/media-header-types.ts",
+      "blob": "7fa7437b073c359c110c0c17afffe54c89110b96",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/media-header-types.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-api.media.test.ts",
+      "blob": "72bf0878ad8d47abc8696f473e7596dd3bc06ae1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-api.media.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-api.recipient.test.ts",
+      "blob": "abd38a7a24675c8a28150f2bed4eb43f57735527",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-api.recipient.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-api.resumable.test.ts",
+      "blob": "81729a99375cd6a408d24f66bced7eb00f9a5ad3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-api.resumable.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-api.test.ts",
+      "blob": "62e365657ca35637d97aba504db898eda382fb66",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-api.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-api.ts",
+      "blob": "121c6069b1b7f561d31b9f740f2b54aa26d8f018",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-api.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-api.typing.test.ts",
+      "blob": "46b96acd1a165ed70147fa85dcc720f4126f4d6b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-api.typing.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-error-explain.test.ts",
+      "blob": "a3b7e25d53cb9f29b4509af58137115435f9ed1e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-error-explain.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/meta-error-explain.ts",
+      "blob": "754777abb0bbb4529ffbd77b591af44086c11748",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/meta-error-explain.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/mirror-inbound-media.test.ts",
+      "blob": "80037771d1ff957c46c05be916db6650a75eb00b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/mirror-inbound-media.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/mirror-inbound-media.ts",
+      "blob": "868a7833e439241732615e2699a9549c5e4d9690",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/mirror-inbound-media.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/phone-utils.test.ts",
+      "blob": "9d3a2923d0349c304fcfb6e838a88f12f2b61a09",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/phone-utils.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/phone-utils.ts",
+      "blob": "2e5da2472c0b2f2b1111682a64b9d5c2190d5203",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/phone-utils.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/registration.test.ts",
+      "blob": "bb69a55292126c7c90a7d280303f7f9607cc8296",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/registration.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/resolve-conversation.test.ts",
+      "blob": "86b94d9b1caabaf05d8da119f9ecad56e7c2bdc3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/resolve-conversation.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/resolve-conversation.ts",
+      "blob": "d4b6f8188a1bfbb32ea59f9815d996d0d7f71f91",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/resolve-conversation.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/send-message.test.ts",
+      "blob": "d91223ce32c0fc91754a41272534d09c0224eb32",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/send-message.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/send-message.ts",
+      "blob": "684c35b038ada06d89357df56281cda1e8db405d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/send-message.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-body.test.ts",
+      "blob": "add560949f6705a885c504ea936e12c3420469b2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-body.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-body.ts",
+      "blob": "f50453467a6da160950412c9d12e1db372ced08f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-body.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-components.test.ts",
+      "blob": "363f19f6f184821acf52b929fcf4a7a98bbd3d95",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-components.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-components.ts",
+      "blob": "79d012cd13c723d4f8281acc5cd6cf491be2f39b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-components.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-header-handle.test.ts",
+      "blob": "1be0fe9b250017bcfb94c8026c4aedc524c3b26e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-header-handle.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-header-handle.ts",
+      "blob": "4f0c71323a4d66d9ce2dc999bf220346b3cc46d9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-header-handle.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-lifecycle.test.ts",
+      "blob": "bb06a6f18aa70528f5ffcbf64e6643ca7e7dd069",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-lifecycle.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-row-guard.ts",
+      "blob": "0a82a61b3ef8d72b3efeb55f2dde169668b0795a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-row-guard.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-send-builder.test.ts",
+      "blob": "625f77e0ea4ffde542f4eaaa211fcec99dc8b2e1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-send-builder.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-send-builder.ts",
+      "blob": "8e72237f67d88672d603ec2242283e088c7a6aa3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-send-builder.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-status-normalize.test.ts",
+      "blob": "0eaee7b8fcb07989519758b115b265af71defe0e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-status-normalize.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-status-normalize.ts",
+      "blob": "655a447b006b2b2ffe87aac4391c3906a01991a2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-status-normalize.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-validators.test.ts",
+      "blob": "0bccca3d71c95100a3762e4fece66696dfdb5f96",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-validators.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-validators.ts",
+      "blob": "4b938a536bfb4539024e33b9289156e7ae6525f1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-validators.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-webhook.test.ts",
+      "blob": "46726047b84f8436d5ce421171ff7ffea5b3deab",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-webhook.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/template-webhook.ts",
+      "blob": "3a6bddd940300c42ff824e226fe33901fac82d2e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/template-webhook.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/wa-identity.test.ts",
+      "blob": "ff47b6682c9f9b3c96592b644ec86f19b126ba28",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/wa-identity.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/wa-identity.ts",
+      "blob": "419a94bc72b234bf1384f9d7e1ba60528a5331a7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/wa-identity.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/waba-pairing.test.ts",
+      "blob": "dcf8b6cb8e3f7532ddf0f1ec982cbf7fe10a9a1d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/waba-pairing.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/waba-pairing.ts",
+      "blob": "7077c6d5c4723df7e0a721911c9efdfaa3dbeb3c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/waba-pairing.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/webhook-signature.test.ts",
+      "blob": "7810aec71f64fd53605cee377d3a7d8460adb64c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/webhook-signature.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/lib/whatsapp/webhook-signature.ts",
+      "blob": "19ffaf1f16dc39cec032fa383804fac079eee1aa",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/lib/whatsapp/webhook-signature.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/middleware.test.ts",
+      "blob": "9c1a2e40fd4badcc795313148d067e4f70f86ed1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/middleware.test.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/middleware.ts",
+      "blob": "2f48469d6dcccd178926da1339f0660c0bc21b95",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/middleware.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/types/index.ts",
+      "blob": "7000144f61a30ad318790b0515536a78574f1517",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/types/index.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "src/types/opus-recorder.d.ts",
+      "blob": "45f272c144e8915a9d614521f9abeffaf2031830",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/src/types/opus-recorder.d.ts.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/ci/verify-schema.sql",
+      "blob": "27bb1b343da91ba8be08558ebf138f8b28dc0d1b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/ci/verify-schema.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/config.toml",
+      "blob": "9f66337d3750ea4eb602b225b9c0b774bac5c97e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/config.toml.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/001_initial_schema.sql",
+      "blob": "835782a5c9e85a8d56d37756a3605e8cf46f6c9e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/001_initial_schema.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/002_pipelines_enhancements.sql",
+      "blob": "0d3146aac5048602ade5ea28278672e567eb25d3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/002_pipelines_enhancements.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/003_broadcast_recipient_wamid.sql",
+      "blob": "9bd09180413bd6410a079365363dce85326f3796",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/003_broadcast_recipient_wamid.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/004_contact_delete_set_null.sql",
+      "blob": "f326d12445a84b62aa75b2d87078c5b2be55019d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/004_contact_delete_set_null.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/005_broadcast_counts_incremental.sql",
+      "blob": "9ea90a5df5df91d7a87b5dc682cdf30439a2e7da",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/005_broadcast_counts_incremental.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/006_automations.sql",
+      "blob": "a15940fe657be46d69f74993f90a745b4d7bca9e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/006_automations.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/007_automations_increment_counter.sql",
+      "blob": "9126cb0d9a4d7e86bb5a156a9fa9bcf7dbd6a3b2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/007_automations_increment_counter.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/008_profile_avatars_storage.sql",
+      "blob": "9fe02fcd42f54089efcfce37fd028d9a8a64ab4f",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/008_profile_avatars_storage.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/009_message_actions.sql",
+      "blob": "323c59b4bfd776c2f8a08f76920b0c939ddbb2df",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/009_message_actions.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/010_flows.sql",
+      "blob": "bd9a82a318e3fda0e29ea1f69747cc21cccfeba7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/010_flows.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/011_profile_beta_features.sql",
+      "blob": "b81df9185db41f5e7da0c76221ae4a3504e0de0d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/011_profile_beta_features.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/012_flows_increment_counter.sql",
+      "blob": "25eb4cfd5a5072f34183f738d30e0b9f7792d4f3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/012_flows_increment_counter.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/013_whatsapp_config_phone_number_id_unique.sql",
+      "blob": "abfddd0e44a3a991bb998d80fca8552ec390b982",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/013_whatsapp_config_phone_number_id_unique.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/014_message_templates_meta_integration.sql",
+      "blob": "d183cad94d7b6e89ddface2b456604fc9fc130d5",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/014_message_templates_meta_integration.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/015_whatsapp_config_registration.sql",
+      "blob": "12cc610c8d3be9c1617db39aa4fe8cea5e191cc1",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/015_whatsapp_config_registration.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/016_flow_media.sql",
+      "blob": "3aefe39ff838ce7222ce4a56b0cf7eaa8e9484d6",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/016_flow_media.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/017_account_sharing.sql",
+      "blob": "fae7cf37e56c44a9bbf224cf0add7ee4db65b9a7",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/017_account_sharing.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/018_account_member_rpcs.sql",
+      "blob": "98403021d15d3fc1be554ed63885f85731e21884",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/018_account_member_rpcs.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/019_invitation_rpcs.sql",
+      "blob": "9e093b6c1969595a6844c16e3bd1b72c76100be9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/019_invitation_rpcs.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/020_account_sharing_followups.sql",
+      "blob": "e74348cf938bd211d7d06fb95f7ed5317758205d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/020_account_sharing_followups.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/021_account_default_currency.sql",
+      "blob": "025695bd079d5079250d7703f06ecd2a1cedfd86",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/021_account_default_currency.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/022_contact_phone_dedup.sql",
+      "blob": "524fe92234b5acab16f159e0318474d0e4e5dbae",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/022_contact_phone_dedup.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/023_chat_media.sql",
+      "blob": "95cfd81ae4d862364163bd09427201ce0b260c72",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/023_chat_media.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/024_member_presence.sql",
+      "blob": "78fa61f2a6ee917b5af73471240cb196cb3c624e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/024_member_presence.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/025_filter_contacts_by_tags.sql",
+      "blob": "0ec0208b2bcb6a7fe865e892561a73c160dcae30",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/025_filter_contacts_by_tags.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/026_api_keys.sql",
+      "blob": "81395f3876160ed95e5c67cebd4da54ea67fec89",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/026_api_keys.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/027_notifications.sql",
+      "blob": "475f33d064fd984668b891e34efc516dca64bdb2",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/027_notifications.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/028_webhook_endpoints.sql",
+      "blob": "dccb6e04b2f7f226c8ec707d58c1da8997887e53",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/028_webhook_endpoints.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/029_ai_reply.sql",
+      "blob": "9fef702d19a17523599544e6c30eea63ba6a384b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/029_ai_reply.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/030_ai_knowledge.sql",
+      "blob": "4b88a244e98ef296112f15ab169b9789af40ceb3",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/030_ai_knowledge.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/031_ai_reply_slot_grant.sql",
+      "blob": "42fea6ea745f02373b76e3157e9d4bed47328ccc",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/031_ai_reply_slot_grant.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/032_fix_ai_knowledge_membership.sql",
+      "blob": "f23c185c4e9e338d97d3cbda45e78a610f06dd6b",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/032_fix_ai_knowledge_membership.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/033_ai_reply_polish.sql",
+      "blob": "1ba7a429fb94202ab7f1e7fb894069977616ef2d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/033_ai_reply_polish.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/034_fix_profiles_update_rls.sql",
+      "blob": "50bd634c1eedc9433be350ec1f51d65bb38b529e",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/034_fix_profiles_update_rls.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/035_interactive_messages.sql",
+      "blob": "7dcfbd7d1a56adb9ec9744893678f07696cbb9f9",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/035_interactive_messages.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/036_conversation_contact_dedup.sql",
+      "blob": "a59451e2df241eccb3c1bb736181aab1cb241e5d",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/036_conversation_contact_dedup.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/037_webhook_broadcast_reliability.sql",
+      "blob": "89a6192303506a38c294733263c96668d33a6e6c",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/037_webhook_broadcast_reliability.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/038_broadcast_resume.sql",
+      "blob": "57832d864ca349b7c614eb9128c4ba2e248e3012",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/038_broadcast_resume.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/039_inbound_media_mirror.sql",
+      "blob": "5238f0ce3d33c96b8f7350bc008d5b50c9c89621",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/039_inbound_media_mirror.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/040_contact_business_scoped_user_id.sql",
+      "blob": "72040cf0587284f9b5ee656f1b2a6f492e4cdc74",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/040_contact_business_scoped_user_id.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/041_fix_broadcast_contact_id_ambiguity.sql",
+      "blob": "e77250ae5c43033d3a134cb452cb854c897a30bb",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/041_fix_broadcast_contact_id_ambiguity.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "supabase/migrations/042_message_failure_reason.sql",
+      "blob": "3e50da53642d311c07a7bb040772b32b3949fc3a",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/supabase/migrations/042_message_failure_reason.sql.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "tsconfig.json",
+      "blob": "cf9c65d3e0676a0169374d827f7abb97497789ef",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/tsconfig.json.source",
+      "status": "PRESERVED"
+    },
+    {
+      "path": "vitest.config.ts",
+      "blob": "563a78e95e4af6fd9fe716186036afc9d163a835",
+      "mode": "100644",
+      "archivePath": "docs/consolidation/source-separation/wacrm-original/files/vitest.config.ts.source",
+      "status": "PRESERVED"
+    }
+  ]
+}

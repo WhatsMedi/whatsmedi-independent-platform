@@ -1,0 +1,51 @@
+# WhatsMedi independent platform scaffold
+
+This is an empty, proposed structure for future WhatsMedi development. It contains no application source, packages, database, vendor connection or executable implementation. Folder names describe intended ownership, not verified production capabilities.
+
+The scaffold is outside `C:\Users\pc\WhatsMedi`, the root covered by the existing preservation pass. The original WACRM checkouts, public website and backups remain in place. Phase 0B preservation is incomplete; do not extract source or restore WACRM until its remaining coverage and sensitive-asset decisions are resolved and reviewed.
+
+- [Ownership and dependency map](documentation/README.md)
+- [Proposed Universal Communication Gateway](communications/README.md)
+- [Preservation notice and migration checkpoint](migration/README.md)
+
+## Creation register
+
+Created under this root: the following 76 directories and four README documents. All other directories are empty at creation.
+
+```text
+apps/
+  master-website/  seeker/  provider/  medimitra/  developer/
+platform-core/
+  contracts/  identity/  tenancy-access/  consent/  audit/  action-engine/
+healthcare/
+  cases/  health-os/  health-context/  health-orbit/  whatsmedi-next/
+  carenetwork/  carecircle/  marketplace/
+  specialty-packs/
+    shared/  pharmacy/  diagnostics/  clinic/
+provider-os/
+  registry/  activation/  credentials/  experience/
+ai-intelligence/
+  agent-runtime/  ai-gateway/  health-ai/  medcaregpt/
+medimitra/
+  partner-network/  wahealthpreneur/  attribution/
+communications/
+  contracts/  policy/
+integrations/
+  adapters/
+    wacrm/  wapilot/  vendor-agnostic/
+qr-distribution/
+  qr-to-care/  health-points/
+data/
+  contracts/  migrations/  repositories/  financial-ledger/  projections/
+developer-platform/
+  api-contracts/  sandbox/
+testing/
+  contracts/  unit/  integration/  synthetic-e2e/  build-control/
+infrastructure/
+  deployment/  observability/  security/
+documentation/
+migration/
+  provenance/  inventory/  preservation/
+```
+
+Documents: `README.md`, `documentation/README.md`, `communications/README.md`, and `migration/README.md`.

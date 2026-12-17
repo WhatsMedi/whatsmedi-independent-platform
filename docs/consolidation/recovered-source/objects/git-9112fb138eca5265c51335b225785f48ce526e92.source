@@ -1,0 +1,35 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { DatabaseSync } from 'node:sqlite'
+import { mkdtempSync,rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { ProviderRegistry } from '../../build/provider-os/registry/src/registry.js'
+import { SqliteCareRequestRepository } from '../../build/data/repositories/src/sqlite-care-request-repository.js'
+import { ProviderActionInbox } from '../../build/provider-os/inbox/src/action-inbox.js'
+
+test('cross-tenant selection rechecks evidence atomically, binds consent and creates one enquiry',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'wm-selection-')),path=join(dir,'fixture.sqlite'),at=new Date().toISOString()
+ const principals=new Map([['owner',{tenantId:'provider-tenant',actorId:'owner',role:'owner',authenticatedUntil:'9999-12-31T23:59:59.999Z'}],['reviewer',{tenantId:'provider-tenant',actorId:'reviewer',role:'reviewer'}]])
+ const auth={authenticate:t=>principals.get(t)??null},registry=new ProviderRegistry(path,auth),repo=new SqliteCareRequestRepository(path,{validate:async()=>true}),db=new DatabaseSync(path)
+ try{
+  registry.register('owner','clinic','organisation','diagnostic','Synthetic City')
+  registry.putService('owner','clinic',{id:'test',category:'diagnostic',description:'Synthetic diagnostic',price:1,quotation:null,available:true,hours:'Provider reported',area:'123456'})
+  registry.review('reviewer','clinic','verified');registry.publish('owner','clinic','test');registry.setDiscoveryEvidence('owner','clinic','test',{areas:['123456'],modes:['enquiry'],observedAt:at})
+  const c={tenantId:'provider-tenant',actorId:'source-seeker',actorRole:'seeker',requesterId:'source-seeker',action:'create_care_request',decidedAt:at},input={id:'request-1',key:'key-1',sourceTenant:'source',provider:'clinic',service:'test',category:'diagnostic',location:'123456',mode:'enquiry'}
+  registry.register('owner','transport','organisation','ambulance','Synthetic City');registry.putService('owner','transport',{id:'transport',category:'ambulance',description:'Synthetic transport',price:1,quotation:null,available:true,hours:'Provider reported',area:'123456'});registry.review('reviewer','transport','verified');registry.publish('owner','transport','transport');registry.setDiscoveryEvidence('owner','transport','transport',{areas:['123456'],modes:['booking'],observedAt:at});db.prepare('INSERT INTO discovery_grants VALUES(?,?,?,?,?,?,0)').run('source','source-seeker','provider-tenant','transport','service_booking','9999-12-31T23:59:59.999Z');db.prepare('INSERT INTO service_slots VALUES(?,?,?,?,?,?,?)').run('transport-slot','provider-tenant','transport','transport','9999-12-31T23:59:59.999Z','available',null)
+  await assert.rejects(repo.createDiscoveredRequest(c,{...input,id:'transport-request',key:'transport-key',provider:'transport',service:'transport',category:'ambulance',mode:'booking',slotId:'transport-slot'}));assert.equal(db.prepare('SELECT state FROM service_slots WHERE id=?').get('transport-slot').state,'available')
+  await assert.rejects(repo.createDiscoveredRequest(c,input))
+  db.prepare('INSERT INTO discovery_grants VALUES(?,?,?,?,?,?,0)').run('source','source-seeker','provider-tenant','clinic','service_enquiry','9999-12-31T23:59:59.999Z')
+  await assert.rejects(repo.createDiscoveredRequest(c,{...input,location:'654321'}));await assert.rejects(repo.createDiscoveredRequest(c,{...input,mode:'booking'}));await assert.rejects(repo.createDiscoveredRequest({...c,tenantId:'wrong'},input))
+  await assert.rejects(repo.createDiscoveredRequest({...c,decidedAt:new Date(Date.parse(at)+90000000).toISOString()},{...input,id:'stale',key:'stale'}))
+  db.prepare('UPDATE discovery_grants SET revoked=1').run();await assert.rejects(repo.createDiscoveredRequest(c,input));db.prepare('UPDATE discovery_grants SET revoked=0').run()
+  repo.faults.auditFailure=true;await assert.rejects(repo.createDiscoveredRequest(c,input));repo.faults.auditFailure=false;assert.equal(repo.snapshot().requests,0)
+  const created=await repo.createDiscoveredRequest(c,input);assert.equal(created.status,'requested');assert.equal((await repo.createDiscoveredRequest(c,{...input,id:'request-2'})).id,'request-1');assert.equal(repo.snapshot().requests,1)
+  await assert.rejects(repo.createDiscoveredRequest(c,{...input,provider:'changed'}))
+  const inbox=new ProviderActionInbox(repo,auth,()=>at);assert.equal((await inbox.list('owner','clinic')).length,1)
+  await assert.rejects(inbox.act('owner','clinic',{requestId:created.id,requesterId:'source-seeker',key:'appointment',action:'appointment',expectedVersion:1,value:'tomorrow'}))
+  assert.equal((await inbox.act('owner','clinic',{requestId:created.id,requesterId:'source-seeker',key:'accept',action:'accept',expectedVersion:1})).state,'applied')
+  registry.lifecycle('reviewer','clinic','suspended');await assert.rejects(repo.createDiscoveredRequest(c,{...input,id:'request-3',key:'new'}))
+ }finally{db.close();repo.close();registry.close();rmSync(dir,{recursive:true,force:true})}
+})

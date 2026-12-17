@@ -1,0 +1,103 @@
+# WhatsMedi™ ChatGPT-Style AI Token Metering and ₹ Billing
+**Spec WM-AI-BILL-001 | 2026-10-28 | Status: Proposed, NOT live provider charging. Draft PR #19.**
+
+## Precise interpretation
+The user wants **ChatGPT/OpenAI-like AI token usage metering** for WhatsMedi's MedCareGPT and specialised provider agents, *not* monetary tokenisation.
+
+**Mandatory permanent product rule:** Model input/output/cached/reasoning token counters are **usage quantities only**. Every provider-facing quote, prepaid advance, debit, invoice, payment, refund, balance and settlement is denominated in **Indian rupees (₹)**, stored as integer paise. No crypto, blockchain, WhatsMedi coins, e₹ initiative, tradeable token, transferable credits or token currency.
+
+## Existing WACRM functionality verified (main branch snapshot)
+- `src/lib/ai/types.ts` defines `AiUsage { promptTokens, completionTokens, totalTokens }`.
+- `src/lib/ai/providers/openai.ts` reads Chat Completions `usage.prompt_tokens, completion_tokens, total_tokens`.
+- `src/lib/ai/providers/anthropic.ts` reads Anthropic input/output counts.
+- `src/lib/ai/usage.ts` logs token counts to `ai_usage_log` best-effort; failures swallowed to protect conversational UX.
+- `src/app/api/ai/usage/route.ts` provides admin token-usage summaries.
+- **Important**: These features are usage/visibility for bring-your-own-key accounts, **not production provider billing**. They do not yet record cached-input detail, auditable prepaid rupee deductions, FX rate or third-party cost reconciliation. Do not treat `ai_usage_log` as a financial source-of-truth or claim live billing is complete.
+
+## Universal usage event contract
+
+```ts
+interface ModelUsageEvent {
+  eventId: string;               // dedupe/immutable provider source event
+  tenantId: string; accountId: string; actorId: string;
+  agentId: string; conversationId?: string; serviceRequestId?: string;
+  vendor: "openai" | "anthropic" | string;
+  model: string; apiMode: string; modelVersion?: string;
+  pricingVersion: string; providerRequestId: string;
+  inputTokens: number;
+  cachedInputTokens: number;     // included within inputTokens, NOT additive
+  outputTokens: number;          // includes reasoning tokens where API says so
+  outputReasoningTokens?: number; // included in output, not additive
+  extraToolCalls?: Array<{ toolCode: string; units: number; quotedInrPaise: number }>;
+  mode: "WHATS_MEDI_KEY" | "CUSTOMER_BYO_KEY";
+  externalUsageVerified: boolean; eventTimestamp: string;
+}
+```
+
+Vendor- or endpoint-specific fields vary; normalise **from actual provider API usage metadata**, not estimated tokenizer counts. OpenAI Responses uses `input_tokens`, `input_tokens_details.cached_tokens`, `output_tokens` and `output_tokens_details.reasoning_tokens` (reasoning is a subset of output). Chat Completions uses `prompt_tokens`, `prompt_tokens_details.cached_tokens` if returned, `completion_tokens` and `completion_tokens_details.reasoning_tokens` if returned. Model/endpoint differences require adapters and tests. Anthropic has its own input/output, cache read/write and tool metering. Unknown cached breakdown → **do not guess** cached usage and invoice from invented data; use verified available base rates or delay billing per policy.
+
+## Cost-to-charge formula (money remains ₹)
+
+`uncachedInput = inputTokens - cachedInputTokens` (reject negative/inconsistent counts).
+
+Vendor **cost in INR** for a specified model/processing tier and pricing version is determined from:
+`uncachedInput × inputRate + cachedInput × cachedRate + outputTokens × outputRate`, rates expressed in rupees **per million tokens**, divided by 1,000,000. Add separately vendor-billed cache writes, tools, retrieval, voice, images or hosting if not included. Convert foreign-currency vendor spend using documented FX source, timestamp and any processor/currency fees. Do **not** count reasoning tokens twice as output plus reasoning; output contains reasoning when provider reports it that way.
+
+Provider **charge in INR** is calculated from a signed/accepted WhatsMedi INR rate card, which can include a permitted disclosed platform margin/handling component and clearly stated allowances. Vendor cost is not automatically equal to provider charge. Models/vendors/prices change: rate-card versions, validity windows and permitted updates are mandatory.
+
+Round at an auditable billing aggregation boundary (account/invoice or transaction) rather than charging a minimum paise on every micro-call, which would overbill small calls. No double billing where SaaS plan includes allowance.
+
+### Hypothetical arithmetic only
+Assume input 2,000 tokens, of which cached input 500, output 600; pretend provider rate card is ₹200 per 1M uncached input, ₹20 per 1M cached input and ₹800 per 1M output. Calculation:
+- 1,500 × ₹200 / 1,000,000 = ₹0.30
+- 500 × ₹20 / 1,000,000 = ₹0.01
+- 600 × ₹800 / 1,000,000 = ₹0.48
+- **Total ₹0.79**, before separately charged tools, taxes and other agreed fees.
+
+These are **demonstration rates**, not current OpenAI prices, contracted WhatsMedi tariffs or actual vendor invoice amounts.
+
+## INR prepaid workflow (NOT token wallet)
+1. Provider deposits ₹1,000 for **WhatsMedi-owned** services after a valid contract and invoice/tax accounting.
+2. Admin controls tier/model, daily/monthly spend cap, max budget per agent action, human approval threshold and provider allowed tools.
+3. Authorisation reserves a conservative maximum ₹ allowance before a potentially chargeable action; reject/require top-up if insufficient, but emergency/human escalation and essential records must remain available.
+4. AI action completes; verified vendor usage payload enters append-only usage log with tenant and source ID.
+5. Pricing service calculates exact ₹ usage from signed rate card; posts one idempotent ledger debit and releases unused reserved budget.
+6. Provider sees **input, cached input, output, model, agent, service, INR charge, applicable taxes and remaining INR advance**.
+7. Reconcile usage ledgers with vendor invoices, real Meta/BSP messaging charges, API tool costs and approved FX statements. Partial/failure/refund events update via reversal, never destroy audit.
+
+**Accounting:** ₹ advance received ≠ revenue earned. Earned software revenue, cost of inference, tax, refunds and unapplied advance liability remain separate.
+
+## Special case: customer brings its own API key
+The existing WACRM design explicitly supports **BYO OpenAI/Anthropic credentials**. When the customer pays the AI vendor **directly** using its own key, **WhatsMedi must not invoice that customer for the vendor's tokens again**. WhatsMedi may charge a separate legitimate, transparently priced software orchestration, workflow or support fee under a contract. Usage still measured for display/cost awareness, but marked `CUSTOMER_BYO_KEY` and never included in provider API-cost pass-through.
+
+## Provider and business policy integration
+- Apply same AI metering to seeker AI, provider AI, admin operations, hospital/lab/pharmacy/homecare/dentist/etc agents; payer is decided by legal plan/contract.
+- A provider percentage 5/7/9% is **not** a model-token bill. It is a separate, restricted transaction pricing rule, based only on actual eligible, contractually agreed completed service value; clinical and diagnostic referral commissions default to zero. Do not double-charge included agent operations.
+- Avoid "unlimited" plans unless truly loss-capped by service fair-use thresholds and vendor spend caps.
+- Route AI tasks to suitable cost-effective models subject to healthcare safety and capability validation; cheap routing must never bypass qualified review or policy.
+- Do not use token charges to monetize patient medical data or advertise a crypto product.
+
+## Secure billing tech acceptance
+- Provider usage events are vendor-verified, append-only, idempotent, account/tenant/agent scoped and timestamped.
+- Input + cached not double counted; reasoning output not added twice.
+- Correct zero cost if no usage evidence or a fully free included allowance; no invented values or "zero cost" when vendor charged but missing metadata—mark reconciliation pending.
+- Financial debits are atomic, authorised and reversible. **Best-effort `ai_usage_log` currently cannot be the billing ledger**.
+- Model-switch and rate-card versioning do not retroactively alter already earned invoice lines.
+- BYO key bills 0 rupees for vendor tokens; optional separate WACRM/MedCareGPT software fee remains possible.
+- Dispute/cancellation/failed tool execution is reconciled against actual vendor-billed usage and previously disclosed terms.
+- WhatsApp and payment gateway real INR costs are billed separately only as agreed and if not included in plan.
+- No provider transfer or external merchant payout of prepaid rupee balance; use authorised payment aggregator for clinical service bills.
+- No public customer pricing or payment collection until CA/GST, regulatory, model terms, security, and real financial ledger gates pass.
+
+## Immediate implementation path
+P0 inventory WACRM `AiUsage` adapters and existing `ai_usage_log`; preserve existing read-only dashboard.
+P1 normalise detailed usage schema for both vendors, plus vendor request IDs, processing mode, versioned rate card and unit tests.
+P2 append-only usage billing ledger with provider ₹ prepaid allowance, reservation/deduction/refund and correct BYO key exclusions.
+P3 provider-facing all-in ₹ usage statement + per-agent limits and webhook reconciliation.
+P4 sandbox tests across all 12 provider families and simulated failures; then real billing pilot under explicit signed agreement.
+
+**Official OpenAI docs:**
+- Usage/token categories: https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens
+- API model price and modality rates: https://developers.openai.com/api/docs/pricing
+
+**FINAL:** "ChatGPT-like token metering; actual money only in INR." This document complements, and does not override, `whatsmedi-inr-only-universal-revenue-architecture-v1.md`.

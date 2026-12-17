@@ -1,0 +1,132 @@
+> **SUPERSEDED — 2026-10-28. DO NOT IMPLEMENT.** User has selected entirely **INR-based pricing, payments, invoices and settlement with no crypto, blockchain, service-credit/token money, e₹ or money certificates**. Authoritative replacement: [WhatsMedi Universal INR-Only Revenue Architecture V1](whatsmedi-inr-only-universal-revenue-architecture-v1.md). This document is preserved for historical comparison only.
+
+# WhatsMedi™ Tokenized Revenue OS — Closed-Loop Service Credits & Metered Billing V1
+**Date:** 2026-10-28 • **Status:** Proposed product specification in draft PR #19. No token/credit issuance, funds transfer or live charging is implemented.
+
+## Decision in one sentence
+
+Tokenize **usage measurement and prepayment for WhatsMedi's own services** using non-transferable **WhatsMedi Credits™**, while preserving **Indian-rupee invoices and RBI-compliant provider payment settlement** for actual healthcare services, and legal/category-specific authorization of any transaction-based WhatsMedi fee. **No tradable crypto, no revenue-sharing/security token, no healthcare payment coin.**
+
+"Token" can mean three materially different things:
+1. **AI model tokens:** input/output/cached model usage measured by vendor; different models and modalities have different actual rupee unit costs.
+2. **WhatsMedi Service Credits:** internal closed-loop prepaid service entitlement, e.g. proposed **1 credit = ₹1 of tax-exclusive eligible WhatsMedi services**; nontransferable, nontradeable, not cash-out money and not accepted by third-party providers. Display INR side-by-side; GST/invoice timing validated by accountant.
+3. **Transaction/authentication tokens:** short-lived opaque request/confirmation/authorisation IDs and signed events, with **no monetary value**. Never turn these into investments or crypto-assets.
+
+"Tokenize revenues" does not mean tokenising patient healthcare receipts, ownership in future income, physician referral fees, or a new wallet usable at unaffiliated pharmacies/clinics.
+
+## Legal perimeter and key risks
+
+- RBI **Prepaid Payment Instruments Directions updated 2026-09-30**, §2.1: **closed system** solely for issuer's own goods/services is not classified as a payment system needing RBI approval; **not redeemable/settleable for third-party goods or services**. Any expansion into provider payments, payouts, cash redemption, transferability or third-party acceptance radically changes regulatory treatment and needs RBI/PSP counsel approval. Confirm whether the specific subscription/usage rights meet closed-loop character.
+- RBI Payment Aggregators Directions 2025: checkout, provider-specific payments, linked merchant contracts/KYC, payout split, settlement and refunds must stay under licensed/authorised processor/merchant rails. Internal credits do not circumvent these rules.
+- India's virtual digital asset framework can create materially different taxation/reporting on tradeable crypto tokens. Avoid blockchain or investment/revenue-bearing tokens. The Income Tax Department notes exclusions for qualifying gift cards, loyalty points and subscription entitlements under notified conditions, but no blanket exemption for any token labelled a credit.
+- NMC ethical restrictions: token-based take rate on doctors/diagnostic referrals is not made lawful by calling fees "tokens". Default 0% patient-linked commission in restricted clinical categories; independent agreed software billing is separate and must be genuinely valuable.
+- Consumer rights/GST accounting: recharges may represent customer advances/contract liabilities until service delivery under applicable accounting rules; unused service balance ≠ immediate earned revenue. GST tax point, invoicing, bonus credits, refunds, expiry, breakage, cancellations, credit-note treatment, and displayed price require CA + counsel review. Do not assume expiry = booked income, or that calling a product a voucher determines tax liability.
+- Patient health information must not be tokenised into saleable assets; no trading/transfer of medical records; provenance events/HealthMap remain consent-aware.
+- Never let wallet exhaustion block emergency instructions, legally required support, already-purchased clinical records or statutory rights.
+
+## Nine revenue engines — correct form of tokenisation
+
+| Engine | Eligible WhatsMedi services to meter/debit | Keep INR/contracts separate | Credit suitability |
+|---|---|---|---|
+| 1 Universal Transaction OS | Approved WhatsMedi-owned scheduling/coordination work, per-workflow technology service; eligible **contracted and lawful** platform fee may be invoiced/reconciled in INR, and provider can separately pay such WhatsMedi fee with closed-loop credits only if counsel and contract approve | Third-party healthcare bill, provider settlement, medical referral commission, tax | **Partial**; rate % and earned fee first calculated in INR, never invented by AI |
+| 2 WhatsMedi One SaaS | Seat, branch, module, period service allowance and approved metered overages | Monthly plan/subscription obligations and GST invoices tracked in INR | **Yes for usage allowance**, base subscription usually direct INR recurring charge |
+| 3 MedCareGPT and agents | Model input/output/cached token measured cost, agent execution, calls, speech/voice minutes, scribe, doc analysis, retrieval, external API tools | Vendor/model invoices paid in real currency, model-specific COGS | **High**; normalized service credits, do not sell 1 LLM token = 1 credit |
+| 4 WhatsApp & communications | Verified template/service message event, reminder, conversation routing, approved notifications, voice routing where supported | Meta/BSP bill reconciliation, actual provider opt-in, per-recipient policy and taxes | **High** for WhatsMedi-billed communications |
+| 5 Payment & financial ops | WhatsMedi's own billing SaaS, reconciliation jobs, invoice generation, disputes backoffice action | Gateway charges, funds movement, third-party provider fees, funds held for merchants | **Partial**; never use credits as inter-merchant money |
+| 6 Enterprise & payers | per authorised member/month allowance, covered agent actions, incremental API, admin service events | Annual enterprise, employer, insurer, payer, government contract settlement and scope in INR | **Partial** for contracted usage overages |
+| 7 APIs and white label | model-agent calls, tenant-licensed API requests, provider integrations, developer jobs, managed agent evaluations | minimum commitments, OEM licensing, custom royalties in INR | **High** for usage, partial for licence |
+| 8 Provider intelligence/managed services | Value Ledger reports, optional operational analytics, workflow jobs, training modules | Custom implementation, staff projects, dedicated managed support in INR | **Partial** |
+| 9 Seeker/family premium | Premium AI quota, nonclinical concierge time blocks, added family support and personal record features | Optional subscription, legally separate user entitlements, any clinical provider service bills | **Partial**; do not combine with provider credits or pay hospitals using credits |
+
+Every future revenue line must declare `service_owner = WHATSMEDI | THIRD_PARTY`, `commercial_basis`, `payer`, `currency`, `rate_card_version`, `clinical_legal_fee_policy`, `credit_eligible`, `tax_code`, `cost_source`, `refund_policy`, `evidence`. **Default unreviewed code is not credit-eligible**.
+
+## Simple launch wallet configuration
+
+**Wallet A — SaaS Plan Ledger:** paid monthly/annual plan, start/end of term, included monthly credit allowance, service entitlements, explicitly described renewal, carryover/expiry and any cancellation rights. Keep plan entitlement separate from monetary recharge.
+
+**Wallet B — WhatsMedi Provider Service Credits:** provider prepays available credits for WhatsMedi-owned *billable* usage. Decimal quantity/money backed by integer paise, no cash withdrawal, transfer, external merchant payments or provider payouts; service consumption recorded atomically with exact source event and agreed pricing version. No negative credit balance or postpaid overages by default. Low balance notifications and capped auto-top-up only with explicit approval.
+
+**Ledger C — Transaction GMV / Fee / Settlement:** records provider medical service amount, authorised payment provider, payment source and actual merchant settlement; stores separately WhatsMedi earned contractual fees (only where permitted) and taxes; refunds/reversals; value tracked in INR. A platform-owned fee may be payable through credits *only* after category approval, fee agreement and accounting review, but **no part of the provider's healthcare charge may be transferred with credits**.
+
+**Ledger D — Rewards (future only):** separate non-cash promotional credit permissions/expiration and provider-funded campaigns; do not use patient rewards to incentivize medically unnecessary procedures or steer patient referrals. Consider later, after operational proof.
+
+Credit identity must be provider-specific and tenant-isolated. A provider's recharge cannot offset another provider's negative account. If enterprise sponsors member usage, allocate through governed enterprise contract and sub-accounts, never unapproved clinical-data sharing.
+
+## Example with transparent accounting
+
+Illustration only. Provider prepaid purchases **1,000 credits for ₹1,000 of eligible WhatsMedi services** (excluding tax handling):
+- 25 agent actions at 4 credits: 100 credits
+- 200 applicable communication operations at 0.5 credits: 100 credits
+- 10 documents at 5 credits: 50 credits
+- 15 orchestration workflow operations at 2 credits: 30 credits
+- **Total consumption: 280 credits**; unused entitlement = **720 credits**, not income earned from providing those remaining services.
+- If actual cost of providing 280 credits of service is hypothetically ₹110, illustrative gross contribution from used services = ₹170 before other overhead, statutory taxes, refunds and contract adjustments.
+- If a **separate** eligible nonclinical transaction was ₹2,000 under an accepted 5% contract, the platform fee is ₹100 **in rupees**. Book this as a separate invoice/fee ledger only after the contractual earning milestone. It is not automatically waived or collectible by any token balance.
+- If the chosen service is a doctor referral or lab diagnostic referral, this patient-linked 5% fee defaults to **₹0**, with independently priced SaaS/AI/administrative services only where lawfully permitted.
+
+**Economic truth:** Cash received from recharge is not the same as earned revenue. Patient GMV is not platform revenue. Pass-through Meta/processor costs are not platform profit.
+
+## Backend interfaces
+
+```
+Account {
+ account_id; actor_type; tenant_id; country; base_currency="INR";
+}
+ProviderCreditWallet {
+ wallet_id; tenant_id; available_paise; reserved_paise;
+ total_topup_paise; total_consumed_paise; credit_policy_version; status;
+}
+CreditLedgerEvent {
+ event_id; wallet_id; request_id?; source_tool_event_id;
+ type: "TOPUP" | "RESERVE" | "CONSUME" | "RELEASE" | "CREDIT_ADJUSTMENT" | "REFUND";
+ amount_paise; posted_at; idempotency_key; service_code;
+ price_version; rate_currency; invoice_reference?; evidence_ref;
+}
+ServiceRateCard {
+ service_code; unit_name; unit_price_paise; pricing_version;
+ vendor_cost_basis; mark_up_rule; included_plan_tier; active_from; active_until;
+ statutory_tax_code; legal_policy_ref; reserve_policy;
+}
+ProviderHealthcareTransaction {
+ service_request_id; provider_id; contract_id; category; legal_approval_id;
+ patient_service_price_paise; processor_payment_reference;
+ verified_service_state; eligible_platform_fee_paise;
+ platform_fee_invoice_id?; provider_settlement_paise; refund_dispute_state;
+}
+```
+
+Security: balance is updated through serializable/atomic ledger posting; signed inbound tool events; idempotency keyed on actual event/request/recipient; reservation TTL; consumption cannot exceed available balance; tamper-evident audit; scoped tenant access; reconcile bank+processor receipts to top-ups, vendor invoices to usage, and contract/invoice to fee earnings. A nominal "token count" must never be trusted as proof of paid vendor expenses or clinical service delivery.
+
+## Revenue pricing principles
+
+- **One simple customer-facing value:** 1 WhatsMedi Credit = ₹1 of eligible WhatsMedi-owned tax-exclusive services. Fractions permitted so sub-rupee WhatsApp expenses can be billed transparently.
+- **Internal meters are not equal**: OpenAI input/cached/output tokens, voice minutes, external API calls and BSP message fees have different cost curves. Rate per service must derive from audited vendor cost plus sufficient support, fraud, payment and cloud margin.
+- Recommended minimum gross contribution target is a **hypothesis** and varies by vertical; validate unit-level COGS. No unlimited AI, excessive provider labour or opaque service-unit packs.
+- Periodic rates/version updates apply prospectively under accepted terms; no silent retroactive increase; no deduction for failed/unverified actions where contract says completion is required.
+- Provider may inspect every `WM Credit` debit and map it back to a real service operation and invoice; no hidden markups or spontaneous deductions.
+- Prepaid amount is not earned until the relevant obligations are satisfied under accounting policy; perform tax and liabilities reconciliation.
+- Credits must not be described as loans, fiat-backed transferable tokens, securities, crypto rewards, tradable assets or payment rails.
+
+## Phased implementation and acceptance
+
+**P0 (policy & audit):** confirm PPI classification from payment counsel; CA confirms GST/accounting; reconcile PR #19 pricing engine/legal gates; do not touch production Meta or patient payment systems.
+
+**P1 (contract test):** pure metering rules and pricing version; separate SaaS plan entitlement vs WhatsMedi credit wallet vs GMV/fee/settlement ledgers, signed idempotency and zero balance safety.
+
+**P2 (sandbox pilot):** 10 provider mock accounts, seeded noncash fixtures; all nine revenue sources classification and billing tests; failed callback, replay, duplicate, partial refund, negative balance, expired plan, wallet stop, clinical referral commission blocked.
+
+**P3 (first live billing):** user-approved provider top-up for WACRM/AI/WhatsApp issuer-owned services with actual invoice and first audited production usage receipt, with processor and tax approval. Count provider renewal and lifetime value vs COGS.
+
+**P4 (enterprise and fee reconciliation):** contract-specific usage credit allocations and separately managed authorised transaction fee ledger; provider clinical merchant payments stay on approved third-party checkout rails. Expand category plug-ins only after legal/operational gates.
+
+**P5 (continuous):** audit rates/model upgrades/Meta fee changes, provider credits, refunds, GST, privacy, stale contracts and COGS monthly with safe migration and rollback.
+
+## References
+
+- RBI 2026-09-30 Master Directions on Prepaid Payment Instruments: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12156
+- RBI Regulation of Payment Aggregators Directions 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896
+- CBDT exclusions/VDA guidance: https://www.incometaxindia.gov.in/w/section-2-62
+- CBIC GST treatment of vouchers and taxable ancillary services circular 243/37/2024-GST: https://cbic-gst.gov.in/
+- NMC Medical Ethics Code 2002 §6.4: https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002
+
+**Canonical architectural decision:** **tokenize WhatsMedi's own billable *usage*, not the provider's clinical service funds or ownership of WhatsMedi's future revenue.** The 9 revenue engines remain independently invoiced and legally scoped, but share one auditable usage metering and credit ledger.

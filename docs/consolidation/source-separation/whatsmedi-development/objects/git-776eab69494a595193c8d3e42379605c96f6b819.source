@@ -1,0 +1,315 @@
+import { describe, expect, it, vi } from 'vitest';
+import { OpenAiAdapter, OpenAiRequestError } from './openai';
+import { readOpenAiRuntimeConfig } from './openai-runtime';
+import { HEALTHCARE_NAVIGATION_OUTPUT } from '../../health-ai/structured-output';
+
+const request = {
+  accountId: 'synthetic-account',
+  provider: 'openai' as const,
+  mode: 'managed' as const,
+  model: 'gpt-6-luna',
+  system: 'Do not diagnose, prescribe, or claim provider confirmation.',
+  message: 'I want to find a general physician for a routine health check-up.',
+  correlationId: 'synthetic-correlation',
+};
+
+describe('OpenAiAdapter Responses contract', () => {
+  it('does not call transport for an already cancelled request', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const fetchFn = vi.fn();
+    await expect(
+      new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+        { ...request, signal: controller.signal },
+        'synthetic-key'
+      )
+    ).rejects.toThrow('cancelled or timed out');
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it('accepts a complete navigation object from the raw HTTP response', async () => {
+    const structured = {
+      intent: 'care_navigation',
+      emergencyEscalation: false,
+      providerLookupRequested: false,
+      needsHumanReview: true,
+    };
+    const fetchFn = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            status: 'completed',
+            output: [
+              {
+                type: 'message',
+                content: [
+                  { type: 'output_text', text: JSON.stringify(structured) },
+                ],
+              },
+            ],
+          }),
+          { status: 200 }
+        )
+    );
+    await expect(
+      new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+        { ...request, structuredOutput: HEALTHCARE_NAVIGATION_OUTPUT },
+        'synthetic-key'
+      )
+    ).resolves.toMatchObject({ structured });
+  });
+  it('keeps real mode explicitly opt-in with configurable documented model and bounded limits', () => {
+    expect(readOpenAiRuntimeConfig({ NODE_ENV: 'test' })).toMatchObject({
+      enabled: false,
+      model: 'gpt-6.1-sol',
+    });
+    expect(
+      readOpenAiRuntimeConfig({
+        NODE_ENV: 'test',
+        WHATSMEDI_OPENAI_REAL_API_ENABLED: '1',
+      }).enabled
+    ).toBe(false);
+    expect(
+      readOpenAiRuntimeConfig({
+        NODE_ENV: 'test',
+        WHATSMEDI_OPENAI_MODEL: 'operator-authorized-model',
+        WHATSMEDI_OPENAI_TIMEOUT_MS: '999999',
+        WHATSMEDI_OPENAI_MAX_RETRIES: '999',
+      })
+    ).toMatchObject({
+      model: 'operator-authorized-model',
+      timeoutMs: 30000,
+      maxRetries: 2,
+    });
+  });
+
+  it('reads raw Responses message output and sends store:false', async () => {
+    const fetchFn = vi.fn<typeof fetch>(
+      async () =>
+        new Response(
+          JSON.stringify({
+            status: 'completed',
+            output: [
+              {
+                type: 'message',
+                content: [
+                  { type: 'output_text', text: 'Provider review is required.' },
+                ],
+              },
+            ],
+          }),
+          { status: 200 }
+        )
+    );
+    const result = await new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+      request,
+      'synthetic-key'
+    );
+    expect(result.text).toBe('Provider review is required.');
+    expect(JSON.parse(String(fetchFn.mock.calls[0]?.[1]?.body))).toMatchObject({
+      store: false,
+    });
+  });
+
+  it('rejects missing, wrong-type, unsafe enum and undeclared structured fields', async () => {
+    const valid = {
+      intent: 'care_navigation',
+      emergencyEscalation: false,
+      providerLookupRequested: false,
+      needsHumanReview: true,
+    };
+    for (const value of [
+      { intent: valid.intent },
+      { ...valid, needsHumanReview: 'yes' },
+      { ...valid, intent: 'diagnosis' },
+      { ...valid, emergencyEscalation: true },
+      { ...valid, bookingConfirmed: true },
+    ]) {
+      const fetchFn = vi.fn(
+        async () =>
+          new Response(JSON.stringify({ output_text: JSON.stringify(value) }), {
+            status: 200,
+          })
+      );
+      await expect(
+        new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+          { ...request, structuredOutput: HEALTHCARE_NAVIGATION_OUTPUT },
+          'synthetic-key'
+        )
+      ).rejects.toThrow('structured response is invalid');
+    }
+  });
+
+  it('rejects incomplete responses and precludes success on refusals', async () => {
+    for (const response of [
+      { status: 'incomplete', output_text: 'partial' },
+      {
+        status: 'completed',
+        output: [
+          {
+            type: 'message',
+            content: [{ type: 'refusal', refusal: 'Cannot answer' }],
+          },
+        ],
+      },
+    ]) {
+      const fetchFn = vi.fn(
+        async () => new Response(JSON.stringify(response), { status: 200 })
+      );
+      await expect(
+        new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+          request,
+          'synthetic-key'
+        )
+      ).rejects.toThrow();
+    }
+  });
+  it('is disabled by default and never calls the network', async () => {
+    const fetchFn = vi.fn();
+    await expect(
+      new OpenAiAdapter({ fetchFn }).generate(request, 'synthetic-key')
+    ).rejects.toThrow('disabled');
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it('uses the Responses contract, validates output text, and records token-compatible usage', async () => {
+    const fetchFn = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            output_text:
+              'I can help you search for a general physician. Provider confirmation is still required.',
+            usage: { input_tokens: 11, output_tokens: 13, total_tokens: 24 },
+          }),
+          { status: 200 }
+        )
+    );
+    const result = await new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+      request,
+      'synthetic-key'
+    );
+    expect(fetchFn).toHaveBeenCalledWith(
+      'https://api.openai.com/v1/responses',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({
+          Authorization: 'Bearer synthetic-key',
+        }),
+      })
+    );
+    expect(result).toMatchObject({
+      provider: 'openai',
+      correlationId: 'synthetic-correlation',
+      usage: { totalTokens: 24 },
+      structured: null,
+    });
+  });
+
+  it('requires the declared JSON-schema response when structured output is requested', async () => {
+    const fetchFn = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            output_text: JSON.stringify({ reply: 'Safe navigation response.' }),
+          }),
+          { status: 200 }
+        )
+    );
+    const result = await new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+      {
+        ...request,
+        structuredOutput: {
+          name: 'healthcare_navigation_response',
+          schema: { type: 'object' },
+        },
+      },
+      'synthetic-key'
+    );
+    expect(result).toMatchObject({
+      text: 'Safe navigation response.',
+      structured: { reply: 'Safe navigation response.' },
+    });
+    const calls = (
+      fetchFn as unknown as {
+        mock: { calls: Array<[RequestInfo | URL, RequestInit]> };
+      }
+    ).mock.calls;
+    expect(calls[0]).toBeDefined();
+    const body = JSON.parse(String(calls[0]![1].body));
+    expect(body.text.format).toMatchObject({
+      type: 'json_schema',
+      name: 'healthcare_navigation_response',
+      strict: true,
+    });
+  });
+
+  it('does not retry authentication, retries rate limits once, and fails closed for malformed output', async () => {
+    const unauthorized = vi.fn(async () => new Response(null, { status: 401 }));
+    await expect(
+      new OpenAiAdapter({
+        enabled: true,
+        maxRetries: 2,
+        fetchFn: unauthorized,
+      }).generate(request, 'synthetic-key')
+    ).rejects.toMatchObject({
+      status: 401,
+      retryable: false,
+    } satisfies Partial<OpenAiRequestError>);
+    expect(unauthorized).toHaveBeenCalledTimes(1);
+    const rateLimited = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 429 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ output_text: 'Safe information only.' }),
+          { status: 200 }
+        )
+      );
+    await expect(
+      new OpenAiAdapter({
+        enabled: true,
+        maxRetries: 1,
+        fetchFn: rateLimited,
+      }).generate(request, 'synthetic-key')
+    ).resolves.toMatchObject({ text: 'Safe information only.' });
+    expect(rateLimited).toHaveBeenCalledTimes(2);
+    await expect(
+      new OpenAiAdapter({
+        enabled: true,
+        fetchFn: vi.fn(
+          async () =>
+            new Response(JSON.stringify({ output_text: '' }), { status: 200 })
+        ),
+      }).generate(request, 'synthetic-key')
+    ).rejects.toThrow('schema is invalid');
+  });
+
+  it('cancels a timed-out request without retrying it', async () => {
+    const hangingFetch = vi.fn(
+      (_url: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) =>
+          init?.signal?.addEventListener(
+            'abort',
+            () => reject(new DOMException('Aborted', 'AbortError')),
+            { once: true }
+          )
+        )
+    );
+    await expect(
+      new OpenAiAdapter({
+        enabled: true,
+        timeoutMs: 1,
+        maxRetries: 1,
+        fetchFn: hangingFetch,
+      }).generate(request, 'synthetic-key')
+    ).rejects.toThrow('cancelled or timed out');
+    expect(hangingFetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('P1 refusal fail-closed boundary', () => {
+  it('rejects a completed response containing both refusal and output text', async () => {
+    const fetchFn = vi.fn(async () => new Response(JSON.stringify({ status: 'completed', output: [{ type: 'message', content: [{ type: 'refusal', refusal: 'Cannot assist' }, { type: 'output_text', text: 'This must not be returned.' }] }] }), { status: 200 }));
+    await expect(new OpenAiAdapter({ enabled: true, fetchFn }).generate(request, 'synthetic-key')).rejects.toThrow('refus');
+  });
+});

@@ -1,0 +1,103 @@
+import type { AgentExecutionContext, AgentExecutor } from './types';
+import type { AgentModel } from './model';
+import {
+  detectHealthcareIntent,
+  emergencyMessage,
+  validateHealthcareReply,
+  humanReviewMessage,
+} from '../health-ai/safety';
+
+export class HealthInformationAgentExecutor implements AgentExecutor {
+  private readonly now: () => string;
+
+  constructor(
+    private readonly model: AgentModel,
+    now: () => string = () => new Date().toISOString()
+  ) {
+    this.now = now;
+  }
+
+  async execute(context: AgentExecutionContext) {
+    const healthContext = context.healthContext;
+
+    const intent = detectHealthcareIntent(context.request.message);
+    if (intent === 'emergency') {
+      return {
+        status: 'handed_off' as const,
+        message: emergencyMessage(context.request.message),
+        correlationId: context.request.correlationId,
+        agentId: context.agent.id,
+        startedAt: context.startedAt,
+        completedAt: this.now(),
+        actions: [
+          {
+            capability: 'human.handoff' as const,
+            status: 'blocked' as const,
+            referenceId: null,
+            message:
+              'Emergency escalation requires local emergency services and human follow-up.',
+          },
+        ],
+      };
+    }
+
+    if (!healthContext) {
+      return {
+        status: 'blocked' as const,
+        message:
+          'Health context is required for health information explanation',
+        correlationId: context.request.correlationId,
+        agentId: context.agent.id,
+        startedAt: context.startedAt,
+        completedAt: this.now(),
+        actions: [],
+      };
+    }
+
+    context.request.signal?.throwIfAborted();
+    const systemPrompt = () => [
+      'You are WhatsMedi Health Information Agent.',
+      'Explain health information clearly and conservatively.',
+      'Use only the health context supplied to you.',
+      'Do not invent clinical facts.',
+      'Do not diagnose or prescribe.',
+      'If the available information is insufficient, say so clearly.',
+      'Preserve uncertainty and verification status.',
+      'The user should understand what the information means and what is still unknown.',
+      '',
+      'Authorized health context:',
+      JSON.stringify(healthContext),
+    ].join('\n');
+
+    const response = await this.model.generate({
+      systemPrompt,
+      userMessage: context.request.message,
+      signal: context.request.signal,
+    });
+
+    context.request.signal?.throwIfAborted();
+    const safe = validateHealthcareReply(response.text);
+    if (!safe.ok) {
+      return {
+        status: 'blocked' as const,
+        message:
+          humanReviewMessage(context.request.message),
+        correlationId: context.request.correlationId,
+        agentId: context.agent.id,
+        startedAt: context.startedAt,
+        completedAt: this.now(),
+        actions: [],
+      };
+    }
+
+    return {
+      status: 'completed' as const,
+      message: response.text,
+      correlationId: context.request.correlationId,
+      agentId: context.agent.id,
+      startedAt: context.startedAt,
+      completedAt: this.now(),
+      actions: [],
+    };
+  }
+}

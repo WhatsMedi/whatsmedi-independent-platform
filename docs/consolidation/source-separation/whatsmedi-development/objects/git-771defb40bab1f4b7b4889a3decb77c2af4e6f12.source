@@ -1,0 +1,116 @@
+# WHATSMEDI-END-PRODUCT-003 — browser and workspace evidence
+
+Date: 30 October 2026. All browser activity was local to `127.0.0.1`, used synthetic fixtures, and routed no external request. No production deployment, live OpenAI/Meta/WaPilot call, PHI, booking, payment, prescription, or clinical action occurred.
+
+## Browser environment
+
+| Item | Verified local value |
+| --- | --- |
+| Playwright module | `C:\Users\pc\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright` |
+| Chrome executable | `C:\Program Files\Google\Chrome\Application\chrome.exe` |
+| Website harness | `apps/master-website/tools/test-website-browser.mjs` |
+| Website screenshot output | `apps/master-website/artifacts/whatsmedi-end-product-003-browser/` |
+| Existing governed provider harness | `whatsmedi-platform/testing/integration/provider-activation-browser.mjs` |
+| Provider screenshot output | `whatsmedi-platform/artifacts/whatsmedi-end-product-003-platform-browser/` |
+
+No application dependency or hard-coded browser path was added. The paths are supplied at test execution only through `WHATSMEDI_PLAYWRIGHT_PATH` and `WHATSMEDI_CHROME_PATH`.
+
+## Genuine browser results
+
+### Canonical website shell
+
+The new harness starts an in-process local static server that resolves the existing canonical source, with extensionless route compatibility. It blocks every browser request whose origin is not the local server. It passed with exit code 0:
+
+```powershell
+$env:WHATSMEDI_PLAYWRIGHT_PATH='C:\Users\pc\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
+$env:WHATSMEDI_CHROME_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:WHATSMEDI_BROWSER_EVIDENCE='<worktree>\apps\master-website\artifacts\whatsmedi-end-product-003-browser'
+node apps/master-website/tools/test-website-browser.mjs
+```
+
+Observed checks:
+
+| Interaction | Result |
+| --- | --- |
+| Desktop homepage renders original hero and skip link | PASS |
+| Products menu opens and responds to Escape | PASS |
+| Desktop Health, Clinical Copilot, WhatsMedi One and Healthcare AI Platform pages render | PASS |
+| Each product page displays the pre-launch availability boundary | PASS |
+| Workspace composer is disabled | PASS |
+| Workspace has exactly three visible truthful status cards | PASS |
+| No unexpected enabled workspace action control | PASS |
+| Mobile workspace (390px) has no horizontal overflow | PASS |
+
+Generated screenshots:
+
+- `desktop-home.png`
+- `desktop-health.png`
+- `desktop-clinical-copilot.png`
+- `desktop-whatsmedi-one.png`
+- `desktop-healthcare-ai-platform.png`
+- `desktop-workspace.png`
+- `mobile-workspace.png`
+
+### Existing governed synthetic provider lifecycle
+
+The existing DUAL browser harness was rerun with the same verified local browser paths. It passed with exit code 0:
+
+```powershell
+$env:WHATSMEDI_VISIT_CATEGORIES='clinic'
+$env:WHATSMEDI_LAB_PROVENANCE_BRIDGE='1'
+$env:WHATSMEDI_LAB_RECOLLECTION_RELEASE_PROVENANCE_BRIDGE='1'
+node testing/integration/provider-activation-browser.mjs
+```
+
+The actual output records `VISIT clinic: PASS`, `LAB PROVENANCE BRIDGE: PASS`, and final PASS for synthetic provider activation, authorized staff action, revocation/restart, diagnostic fulfilment, provider visits and mock follow-up. Its screenshots include seeker request, provider activation, provider outcome audit, seeker outcome and staff revocation/restart states.
+
+## UI-to-backend evidence
+
+`apps/master-website/server/synthetic-governed-workspace-preview.mjs` remains a **server-only, unmounted** adapter. Its cross-repository test imports the compiled existing platform contracts and passed:
+
+```text
+node apps/master-website/tools/test-synthetic-governed-workspace-preview.mjs
+```
+
+It proves one opaque synthetic session, strict structured-intent fixture, durable governed admission, settled synthetic cost record, existing Health OS provider acceptance/completion, provenance-labelled outcome, replay prevention, forged-session denial, injected-tenant-field denial and revoked-consent denial.
+
+This is API-level composition evidence, not website browser integration. It is intentionally not routed from `/workspace`; therefore the public browser still truthfully shows disabled controls.
+
+## UX defects found and fixed
+
+| Finding | Fix / result |
+| --- | --- |
+| Browser proof was absent for the canonical static shell | added local-only reusable browser harness and captured desktop/mobile screenshots |
+| Shared workspace navigation rendered as unstyled disclosure controls | added the existing `ecosystem-shell.css` dependency to `workspace.html`; regenerated screenshot confirms styled navigation |
+| Product state could be mistaken for enabled service | shared pre-launch availability panel tested on all four pages |
+| Workspace state needed a visible status distinction | existing status cards and disabled controls verified in browser |
+| Mobile layout needed runtime validation | 390px overflow assertion passed |
+
+## Remaining blockers
+
+- A founder-approved private preview server, server-side identity/session/CSRF/origin/rate-limit middleware, owners and synthetic database lifecycle are required before mounting the workspace adapter.
+- WACRM `npm run typecheck` remains BLOCKED in the current command runner because it does not finish within its approximate 30-second cap. Platform typecheck/build passed in this mission.
+- A mounted website-to-adapter browser flow, browser-visible admission/cost/provenance panel, loading/error UI for actual backend outage, assistive-technology audit and performance measurement are not implemented.
+- Public Early Access remains NO-GO: founder/legal approval of fields/privacy/retention plus an appointed non-production CRM tenant, RLS, monitoring, backup/rollback and release owners are still required.
+
+## Exact files changed
+
+- `apps/master-website/tools/test-website-browser.mjs`
+- `apps/master-website/src/workspace.html`
+- `apps/master-website/tools/test-workspace-shell.mjs`
+- `WHATSMEDI_END_PRODUCT_003_BROWSER_EVIDENCE.md`
+
+The earlier END-PRODUCT-002 adapter and its test remain present and were reused. Generated local-only evidence is retained under the two artifact folders listed above.
+
+## Verdict
+
+| Area | Verdict |
+| --- | --- |
+| Canonical website desktop/mobile browser UX | PASS — local static shell only |
+| Existing governed platform browser lifecycle | PASS — local synthetic provider application |
+| Workspace adapter security/composition | PASS — API-level synthetic contract |
+| Mounted website-to-backend workspace | PARTIAL / unmounted by design |
+| Public Early Access | NO-GO |
+| Clinical/provider/live AI production | NO-GO |
+
+The next smallest safe mission is an authorized private preview mount of the existing adapter, not a public deployment: add server-only session, CSRF, fixed origin and rate-limit middleware; run the existing browser harness through the mount with `.test` fixtures; show only metadata-safe admission/provenance state; and retain disabled public routes.

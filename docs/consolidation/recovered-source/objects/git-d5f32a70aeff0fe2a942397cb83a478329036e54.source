@@ -1,0 +1,65 @@
+import { createHash } from 'node:crypto'
+import { DatabaseSync } from 'node:sqlite'
+import { SqliteCrmHandoffOutbox, type CrmHandoffCommand } from './versioned-handoff.js'
+
+export type LaboratoryCrmHandoffRequest = Readonly<{ tenantId:string; laboratoryOutboxId:string; actorId:string }>
+export type LaboratoryCrmHandoffResult = Readonly<{ handoffId:string; sourceEventId:string; requestId:string; fulfilmentId:string; idempotencyKey:string }>
+
+const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex')
+
+/**
+ * Server-side composition only.  The caller can name a persisted Laboratory
+ * outbox record, but every authority and provenance field is reloaded from the
+ * canonical SQLite records before the CRM v1 command is enqueued.
+ */
+export class LaboratoryCrmHandoffComposer {
+  private readonly db:DatabaseSync
+  private readonly outbox:SqliteCrmHandoffOutbox
+
+  constructor(path:string, private readonly now:()=>string) {
+    this.db=new DatabaseSync(path)
+    this.db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;')
+    this.outbox=new SqliteCrmHandoffOutbox(path,now)
+  }
+
+  close(){this.outbox.close();this.db.close()}
+
+  async compose(input:LaboratoryCrmHandoffRequest):Promise<LaboratoryCrmHandoffResult> {
+    const row:any=this.db.prepare(`SELECT
+      o.outbox_id,o.tenant_id,o.provider_id,o.request_id,o.fulfilment_id,o.correlation_id AS fulfilment_correlation_id,o.created_at,
+      l.milestone,l.actor_id AS source_actor_id,l.authorised_role,l.policy_ref,l.source_event_id,l.previous_milestone,l.event_version,l.server_timestamp,
+      a.event_type,a.occurred_at AS source_occurred_at,a.request_version,
+      r.requester_id,r.service_code,r.status AS request_status,
+      p.verification,p.lifecycle,
+      EXISTS(SELECT 1 FROM diagnostic_staff_roles d JOIN staff s ON s.tenant=d.tenant AND s.provider=d.provider AND s.actor=d.actor
+        WHERE d.tenant=o.tenant_id AND d.provider=o.provider_id AND d.actor=l.actor_id AND d.role=l.authorised_role AND d.active=1 AND s.active=1) AS active_source_actor,
+      EXISTS(SELECT 1 FROM care_transaction_lineage ctl WHERE ctl.request_id=o.request_id AND ctl.tenant_id=o.tenant_id) AS canonical_lineage,
+      EXISTS(SELECT 1 FROM discovery_requests d JOIN discovery_grants g ON g.source_tenant=d.source_tenant AND g.requester=r.requester_id AND g.target_tenant=d.target_tenant AND g.provider=d.provider AND g.purpose='service_'||d.mode
+        WHERE d.request_id=o.request_id AND d.target_tenant=o.tenant_id AND d.provider=o.provider_id AND g.revoked=0 AND g.expires_at>?) AS active_processing_authority
+      FROM laboratory_fulfilment_provenance_outbox o
+      JOIN laboratory_fulfilment_lineage l ON l.tenant_id=o.tenant_id AND l.fulfilment_id=o.fulfilment_id
+      JOIN care_audit_events a ON a.event_id=l.source_event_id AND a.tenant_id=o.tenant_id AND a.request_id=o.request_id
+      JOIN care_requests r ON r.id=o.request_id AND r.tenant_id=o.tenant_id
+      JOIN providers p ON p.tenant=o.tenant_id AND p.id=o.provider_id
+      WHERE o.outbox_id=? AND o.tenant_id=?`).get(this.now(),input.laboratoryOutboxId,input.tenantId)
+    if(!row||String(row.source_actor_id)!==input.actorId||String(row.service_code)!=='diagnostic'||String(row.request_status)!=='accepted'||String(row.verification)!=='verified'||String(row.lifecycle)!=='active'||Number(row.active_source_actor)!==1||Number(row.canonical_lineage)!==1||Number(row.active_processing_authority)!==1)throw Error('DENIED')
+
+    const source=[row.tenant_id,row.provider_id,row.request_id,row.fulfilment_id,row.fulfilment_correlation_id,row.milestone,row.source_actor_id,row.authorised_role,row.policy_ref,row.source_event_id,row.event_type,row.request_version,row.previous_milestone??'',row.event_version,row.server_timestamp]
+    const sourceFingerprint=`sha256:${digest(source)}`
+    const stable=`${row.tenant_id}:${row.fulfilment_id}:${row.source_event_id}:${row.event_version}`
+    const suffix=digest(stable).slice(0,40)
+    const command:CrmHandoffCommand=Object.freeze({
+      version:'v1',id:`crm-laboratory:${suffix}`,tenantId:String(row.tenant_id),actorId:String(row.source_actor_id),
+      // This is the persisted Laboratory processing-authority reference, not
+      // browser-provided consent.  The active discovery grant is checked above.
+      consentRef:String(row.policy_ref),proposalId:`laboratory-fulfilment:${suffix}`,
+      transactionId:String(row.request_id),correlationId:`care:${row.request_id}`,
+      sourceEventFingerprint:sourceFingerprint,eventVersion:Number(row.event_version),idempotencyKey:`crm-laboratory:${suffix}`,
+      eventType:'status',occurredAt:String(row.server_timestamp),payloadSchemaVersion:'v1',
+      payload:Object.freeze({status:String(row.milestone),version:Number(row.request_version)}),
+      provenance:Object.freeze({source:'laboratory_fulfilment',eventId:String(row.source_event_id)})
+    })
+    const persisted=await this.outbox.enqueue(command,{authorize:async candidate=>candidate.id===command.id&&candidate.tenantId===command.tenantId&&candidate.actorId===command.actorId&&candidate.consentRef===command.consentRef&&candidate.transactionId===command.transactionId&&candidate.correlationId===command.correlationId&&candidate.sourceEventFingerprint===command.sourceEventFingerprint&&candidate.idempotencyKey===command.idempotencyKey&&candidate.provenance.eventId===command.provenance.eventId})
+    return Object.freeze({handoffId:persisted.command.id,sourceEventId:command.provenance.eventId,requestId:command.transactionId,fulfilmentId:String(row.fulfilment_id),idempotencyKey:command.idempotencyKey})
+  }
+}

@@ -1,0 +1,32 @@
+# WhatsMedi four healthcare products — functional readiness
+
+## Reference-category mapping
+
+The four OpenAI public pages were reviewed on 30 October 2026 for high-level category and journey patterns only. No third-party copy, logo, page assets, implementation, availability claim, API access, or affiliation is reused.
+
+| WhatsMedi product | Intended audience | Original WhatsMedi journey | Reusable local contract | Current readiness |
+| --- | --- | --- | --- | --- |
+| WhatsMedi Health | seekers and families | ask → prepare → discover → connect | Health OS, consent, provider discovery | proposed; no record connection or live AI |
+| WhatsMedi Clinical Copilot | verified clinicians | define purpose → evidence/draft → clinician review → permitted action | MedCareGPT structured intent, capability gateway, provenance | proposed; no clinical execution or PHI |
+| WhatsMedi One | providers and organisations | verify → configure pack → receive permitted request → provider-owned outcome | provider packs, CRM handoff, Health OS, audit | proposed; no live workspace or activation |
+| WhatsMedi Healthcare AI Platform | developers and integrations | scope use case → policy check → allowlisted tool → evidence review | capability registry, MCP contract, usage/admission/provenance | proposed; no API/MCP access or live transport |
+
+## Intentional differences and restrictions
+
+- WhatsMedi does not claim to be, contain, or embed ChatGPT Health, ChatGPT for Clinicians, ChatGPT for Healthcare, or OpenAI API for Healthcare.
+- WhatsMedi does not claim an official OpenAI or Meta partnership.
+- Every product page uses original WhatsMedi branding and copy and is marked Coming Soon or pre-launch.
+- The calls to action map only to the existing disabled Early Access information categories; no form, CRM event, browser storage, network request, or health-data intake is added.
+
+## Routes
+
+| Product | Route | Early Access mapping |
+| --- | --- | --- |
+| WhatsMedi Health | `/health` | `/early-access#individuals` |
+| WhatsMedi Clinical Copilot | `/clinical-copilot` | `/early-access#providers` |
+| WhatsMedi One | `/whatsmedi-one` | `/early-access#providers`, `/early-access#organisations` |
+| WhatsMedi Healthcare AI Platform | `/healthcare-ai-platform` | `/early-access#partners` |
+
+## Release assessment
+
+Static product pages and disabled CTAs can be previewed. Production deployment, real registration, clinical use, record processing, API access, OpenAI/Meta/WaPilot activation, bookings and payments remain **NO-GO** pending separately approved legal, privacy, CRM, tenant, policy and deployment gates.

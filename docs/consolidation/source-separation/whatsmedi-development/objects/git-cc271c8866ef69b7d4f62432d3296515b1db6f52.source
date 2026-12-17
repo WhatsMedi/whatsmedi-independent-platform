@@ -1,0 +1,147 @@
+import { describe, expect, it, vi } from 'vitest';
+import { OpenAiAdapter } from './providers/openai';
+import { TenantAiService } from './tenant-service';
+const base = {
+  accountId: 'synthetic-account',
+  provider: 'openai' as const,
+  mode: 'managed' as const,
+  model: 'synthetic',
+  message: 'hello',
+  correlationId: 'synthetic',
+};
+describe('P0 inference request cap, deadline and reservation failure handling', () => {
+  it('writes the server output cap and does not retry billable requests after transient error', async () => {
+    const fetchFn = vi.fn(
+      async (_url: RequestInfo | URL, _init?: RequestInit) =>
+        new Response('', { status: 500 })
+    );
+    await expect(
+      new OpenAiAdapter({ enabled: true, fetchFn, maxRetries: 2 }).generate(
+        { ...base, maxOutputTokens: 256, singleAttempt: true },
+        'synthetic'
+      )
+    ).rejects.toThrow('HTTP 500');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchFn.mock.calls[0][1]!.body as string)).toMatchObject({
+      max_output_tokens: 256,
+      store: false,
+    });
+  });
+  it.each([0, NaN, Infinity, 2049, 1.5])(
+    'rejects invalid cap %s before any transport',
+    async (maxOutputTokens) => {
+      const fetchFn = vi.fn();
+      await expect(
+        new OpenAiAdapter({ enabled: true, fetchFn }).generate(
+          { ...base, maxOutputTokens },
+          'synthetic'
+        )
+      ).rejects.toThrow('token limit');
+      expect(fetchFn).not.toHaveBeenCalled();
+    }
+  );
+  it('enforces timeout when transport ignores abort forever', async () => {
+    const fetchFn = vi.fn(() => new Promise<Response>(() => {}));
+    await expect(
+      new OpenAiAdapter({
+        enabled: true,
+        fetchFn,
+        timeoutMs: 5,
+        maxRetries: 2,
+      }).generate({ ...base, singleAttempt: true }, 'synthetic')
+    ).rejects.toThrow('timed out');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+  function service() {
+    const writes: unknown[] = [];
+    const db = {
+      from: () => ({
+        select: () => ({
+          eq: () => ({
+            maybeSingle: async () => ({
+              data: {
+                account_id: base.accountId,
+                enabled: true,
+                provider: 'openai',
+                mode: 'managed',
+                model: base.model,
+              },
+              error: null,
+            }),
+          }),
+        }),
+        insert: async (v: unknown) => {
+          writes.push(v);
+          return { error: null };
+        },
+      }),
+    };
+    const reserve = vi.fn(async () => ({
+        id: 'reservation',
+        maxOutputTokens: 512,
+      })),
+      finish = vi.fn(async () => {}),
+      generate = vi.fn(async () => ({
+        text: '',
+        structured: null,
+        provider: 'openai' as const,
+        model: 'synthetic',
+        usage: null,
+        correlationId: 'synthetic',
+      }));
+    return {
+      engine: new TenantAiService(db as never, { reserve, finish }),
+      reserve,
+      finish,
+      generate,
+      writes,
+      input: {
+        ...base,
+        gateway: { generate } as never,
+        managedKeys: { openai: 'synthetic' },
+      },
+    };
+  }
+  it('cannot call inference without a reservation', async () => {
+    const f = service();
+    f.reserve.mockRejectedValue(Error('budget exhausted'));
+    await expect(f.engine.execute(f.input)).rejects.toThrow('budget exhausted');
+    expect(f.generate).not.toHaveBeenCalled();
+  });
+  it('releases only proven not-sent requests when consent changes before transport', async () => {
+    const f = service();
+    await expect(
+      f.engine.execute({
+        ...f.input,
+        beforeSend: async () => {
+          throw Error('consent denied');
+        },
+      })
+    ).rejects.toThrow('consent denied');
+    expect(f.finish).toHaveBeenCalledWith(
+      base.accountId,
+      'reservation',
+      'not_sent'
+    );
+    expect(f.generate).not.toHaveBeenCalled();
+  });
+  it('retains charges on transport failure and stores no free-form error text', async () => {
+    const f = service();
+    f.generate.mockRejectedValue(Error('SECRET health condition'));
+    await expect(f.engine.execute(f.input)).rejects.toThrow();
+    expect(f.finish).toHaveBeenCalledWith(
+      base.accountId,
+      'reservation',
+      'uncertain'
+    );
+    expect(JSON.stringify(f.writes)).not.toMatch(/SECRET|health condition/);
+  });
+  it('fails closed on settlement failure after a billable call', async () => {
+    const f = service();
+    f.finish.mockRejectedValue(Error('database unavailable'));
+    await expect(f.engine.execute(f.input)).rejects.toThrow(
+      'database unavailable'
+    );
+    expect(f.generate).toHaveBeenCalledTimes(1);
+  });
+});
