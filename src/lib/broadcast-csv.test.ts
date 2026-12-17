@@ -11,6 +11,7 @@ describe('parseBroadcastCsv', () => {
 
     expect(result).toEqual({
       ok: true,
+      invalid: 0,
       duplicates: 0,
       contacts: [
         { phone: '+15551230000', name: 'Ada' },
@@ -23,6 +24,7 @@ describe('parseBroadcastCsv', () => {
     const result = parseBroadcastCsv(`phone\n+15551230000`);
     expect(result).toEqual({
       ok: true,
+      invalid: 0,
       duplicates: 0,
       contacts: [{ phone: '+15551230000' }],
     });
@@ -35,6 +37,7 @@ describe('parseBroadcastCsv', () => {
     );
     expect(result).toEqual({
       ok: true,
+      invalid: 0,
       duplicates: 0,
       contacts: [{ phone: '+15551230000', name: 'Ada' }],
     });
@@ -44,6 +47,7 @@ describe('parseBroadcastCsv', () => {
     const result = parseBroadcastCsv(`name,phone\nAda,+15551230000`);
     expect(result).toEqual({
       ok: true,
+      invalid: 0,
       duplicates: 0,
       contacts: [{ phone: '+15551230000', name: 'Ada' }],
     });
@@ -57,14 +61,22 @@ describe('parseBroadcastCsv', () => {
     const result = parseBroadcastCsv(
       `phone,name
 +1 (555) 123-0000,Ada
-15551230000,Ada Again`
++15551230000,Ada Again`
     );
 
     expect(result).toEqual({
       ok: true,
+      invalid: 0,
       duplicates: 1,
       contacts: [{ phone: '+1 (555) 123-0000', name: 'Ada' }],
     });
+  });
+
+  it('counts invalid rows separately and keeps the first valid spelling', () => {
+    expect(parseBroadcastCsv('phone,name\n12025550100,A\n+12025550100,B\n+1 202 555 0100,C\n,D')).toEqual({
+      ok: true, invalid: 2, duplicates: 1, contacts: [{ phone: '+12025550100', name: 'B' }],
+    });
+    expect(parseBroadcastCsv('phone\n12025550100')).toEqual({ ok: false, error: 'no_valid_rows' });
   });
 
   it('reports a missing phone header distinctly from an empty file', () => {
@@ -92,6 +104,7 @@ describe('parseBroadcastCsv', () => {
     );
     expect(result).toEqual({
       ok: true,
+      invalid: 0,
       duplicates: 0,
       contacts: [
         { phone: '+15551230000', name: 'Ada' },

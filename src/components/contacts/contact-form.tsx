@@ -25,6 +25,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, AlertTriangle } from 'lucide-react';
+import { validContactPhone } from '@/lib/whatsapp/phone-utils';
 import { useTranslations } from 'next-intl';
 
 interface ContactFormProps {
@@ -127,6 +128,10 @@ export function ContactForm({
 
     if (!phone.trim()) {
       toast.error(t('phoneRequired'));
+      return;
+    }
+    if (!validContactPhone(phone, isEdit ? contact?.phone : null)) {
+      toast.error(t('phoneNeedsCountryCode'));
       return;
     }
 

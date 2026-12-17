@@ -1,3 +1,4 @@
+import { assertConversationInAccount } from '@/lib/whatsapp/conversation-scope'
 import type {
   Automation,
   AutomationLogStepResult,
@@ -88,6 +89,15 @@ export async function runAutomationsForTrigger(input: DispatchInput): Promise<vo
       }
       if (!owned) {
         console.warn('[automations] contact not in account, refusing dispatch', input.contactId)
+        return
+      }
+    }
+
+    if (input.context?.conversation_id != null) {
+      try {
+        await assertConversationInAccount(db, input.context.conversation_id, input.accountId)
+      } catch {
+        console.warn('[automations] conversation ownership could not be confirmed')
         return
       }
     }

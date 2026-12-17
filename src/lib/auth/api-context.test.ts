@@ -86,6 +86,20 @@ describe("requireApiKey", () => {
     );
   });
 
+  it("rejects a key on its next request after revocation", async () => {
+    let revoked = false;
+    findActiveKeyByHash.mockImplementation(async () =>
+      revoked ? null : row({ scopes: ["messages:send"] }),
+    );
+    await requireApiKey(reqWith(`Bearer ${KEY}`), "messages:send");
+    revoked = true;
+    await expectApiError(
+      requireApiKey(reqWith(`Bearer ${KEY}`), "messages:send"),
+      "unauthorized",
+      401,
+    );
+  });
+
   it("returns a context for a valid key with no scope required", async () => {
     findActiveKeyByHash.mockResolvedValue(row());
     const ctx = await requireApiKey(reqWith(`Bearer ${KEY}`));
