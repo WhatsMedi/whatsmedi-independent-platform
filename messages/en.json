@@ -391,6 +391,7 @@
       "dupSimilar": "A contact with a very similar number already exists.",
       "loadingTags": "Loading tags...",
       "noTagsAvailable": "No tags available. Create tags in Settings.",
+      "phoneNeedsCountryCode": "Enter the number starting with + and the country code.",
       "phoneRequired": "Phone number is required"
     },
     "detailView": {
@@ -442,6 +443,7 @@
       "sendTemplateBtn": "Send template",
       "saveChangesBtn": "Save Changes",
       "saveCustomFieldsBtn": "Save Custom Fields",
+      "phoneNeedsCountryCode": "Enter the number starting with + and the country code.",
       "toastPhoneRequired": "Phone number is required",
       "toastUpdateFailed": "Failed to update contact",
       "toastUpdated": "Contact updated",
@@ -774,6 +776,8 @@
         "csvContactsFound": "{count} valid contact(s) found in CSV.",
         "errorLoadTags": "Failed to load tags",
         "errorLoadFields": "Failed to load custom fields",
+        "csvNoNumbers": "No valid numbers. Start each number with + and the country code.",
+        "csvInvalidPhones": "Skipped {count} invalid rows.",
         "errorCsvParse": "Could not parse CSV file.",
         "errorCsvMissingPhone": "CSV must have a 'phone' column.",
         "audienceSummary": "Audience Summary",

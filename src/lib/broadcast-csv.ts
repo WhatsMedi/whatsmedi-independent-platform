@@ -10,7 +10,7 @@
  * De-duplication happens HERE, on the normalized number, because the
  * downstream contact upsert inserts against a UNIQUE index on
  * (account_id, phone_normalized) (migration 022). Two spellings of the
- * same number in one file ("+1 555-0100" and "15550100") would
+ * same number in one file ("+1 555-0100" and "+15550100") would
  * otherwise reach that index as separate inserts and fail the whole
  * broadcast with a constraint error.
  *
@@ -19,6 +19,7 @@
  * logic has to live outside the component to be testable.
  */
 
+import { validContactPhone } from '@/lib/whatsapp/phone-utils';
 import { dedupeByPhone } from '@/lib/contacts/dedupe';
 import { parseContactCsv } from '@/lib/contacts/parse-contact-csv';
 
@@ -38,8 +39,9 @@ export type ParseBroadcastCsvResult =
   | {
       ok: true;
       contacts: BroadcastCsvContact[];
-      /** Rows dropped as same-number repeats (or as blank numbers). */
+      /** Rows dropped as same-number repeats. */
       duplicates: number;
+      invalid: number;
     }
   | { ok: false; error: BroadcastCsvError };
 
@@ -48,7 +50,9 @@ export function parseBroadcastCsv(text: string): ParseBroadcastCsvResult {
 
   if (!hasPhoneColumn) return { ok: false, error: 'missing_phone_column' };
 
-  const { unique, duplicates } = dedupeByPhone(rows);
+  // Filter before deduplication so a malformed row cannot displace a valid one.
+  const valid = rows.filter(row => validContactPhone(row.phone));
+  const { unique, duplicates } = dedupeByPhone(valid);
   if (unique.length === 0) return { ok: false, error: 'no_valid_rows' };
 
   return {
@@ -59,5 +63,6 @@ export function parseBroadcastCsv(text: string): ParseBroadcastCsvResult {
       name ? { phone, name } : { phone }
     ),
     duplicates,
+    invalid: rows.length - valid.length,
   };
 }

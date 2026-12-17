@@ -2,11 +2,26 @@ import { describe, expect, it } from "vitest";
 import {
   isRecipientNotAllowedError,
   isValidE164,
+  validContactPhone,
   normalizePhone,
   phoneVariants,
   phonesMatch,
   sanitizePhoneForMeta,
 } from "./phone-utils";
+
+describe("validContactPhone", () => {
+  it("accepts international input with display separators", () => {
+    expect(validContactPhone(" +1 (202) 555-0100 ")).toBe(true);
+  });
+  it.each(["", "2025550100", "+0123456789", "+123", "+12025550100 ext 2", "++12025550100", "+1234567890123456"])("rejects %s", value => {
+    expect(validContactPhone(value)).toBe(false);
+  });
+  it("allows an unchanged imported number only", () => {
+    expect(validContactPhone("12025550100", "12025550100")).toBe(true);
+    expect(validContactPhone("12025550101", "12025550100")).toBe(false);
+    expect(validContactPhone("", "")).toBe(false);
+  });
+});
 
 describe("sanitizePhoneForMeta", () => {
   it("strips +, spaces, and dashes leaving only digits", () => {
