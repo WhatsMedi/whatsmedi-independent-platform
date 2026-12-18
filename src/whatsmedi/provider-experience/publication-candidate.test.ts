@@ -62,6 +62,17 @@ describe('private publication SQL candidate (disposable database)', () => {
       expect(active.rows[0].public_listing_enabled).toBe(false);
     } finally {await pg.exec('reset role');}
   },30000);
+  it('persists bounded profile details and rejects arbitrary keys in the candidate SQL',async()=>{
+    await pg.query("update public.whatsmedi_providers set verification_expires_at=now()+interval '1 day' where id=$1",[provider]);
+    await pg.exec('set role service_role');
+    try {
+      const call=(details:unknown)=>pg.query("select public.whatsmedi_prepare_provider_publication($1::uuid,$2::uuid,$3::uuid,'save',3,'Demo Clinic',$4::jsonb)",[account,owner,provider,JSON.stringify(details)]);
+      await expect(call({patient:'private'})).rejects.toThrow(/invalid publication details/i);
+      await call({services:'General OPD',fees:'₹500'});
+      const saved=await pg.query<{details:unknown;revision:number;state:string}>('select details,revision,state from public.whatsmedi_provider_publication_drafts');
+      expect(saved.rows[0]).toEqual({details:{services:'General OPD',fees:'₹500'},revision:4,state:'draft'});
+    } finally {await pg.exec('reset role');}
+  });
   it('denies direct client table reads and command execution',async()=>{
     for(const role of ['anon','authenticated']){
       await pg.exec('set role '+role);

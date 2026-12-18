@@ -2,6 +2,20 @@
 -- Private publication preparation. Does not modify activation constraints,
 -- expose a public route, set public_listing_enabled, or enable regulated services.
 begin;
+create function public.whatsmedi_valid_publication_details(p_details jsonb)
+returns boolean language plpgsql immutable security invoker set search_path=pg_catalog,pg_temp as $
+declare entry record; value_text text;
+begin
+  if p_details is null or jsonb_typeof(p_details)<>'object' then return false; end if;
+  for entry in select key,value from jsonb_each(p_details) loop
+    if entry.key not in ('speciality','qualifications','registration','services','hours','fees','practiceAddress','accessibility') or jsonb_typeof(entry.value)<>'string' then return false; end if;
+    value_text:=entry.value #>> '{}';
+    if char_length(value_text) not between 1 and 160 or value_text<>btrim(value_text) or value_text~'[[:cntrl:]<>]' or position(chr(8232) in value_text)>0 or position(chr(8233) in value_text)>0 then return false; end if;
+  end loop;
+  return true;
+end $;
+revoke all on function public.whatsmedi_valid_publication_details(jsonb) from public,anon,authenticated;
+grant execute on function public.whatsmedi_valid_publication_details(jsonb) to service_role;
 create table public.whatsmedi_provider_publication_drafts (
   account_id uuid not null,
   provider_id uuid not null,
@@ -10,6 +24,7 @@ create table public.whatsmedi_provider_publication_drafts (
   display_name text not null check (char_length(display_name) between 2 and 120
     and display_name = btrim(display_name) and display_name !~ '[[:cntrl:]<>]'),
   provider_type text not null check (provider_type in ('DOCTOR','CLINIC','HOSPITAL')),
+  details jsonb not null default '{}'::jsonb check (public.whatsmedi_valid_publication_details(details)),
   revision integer not null check (revision > 0),
   state text not null check (state in ('draft','consented','approved','withdrawn')),
   consent_revision integer,
@@ -33,7 +48,7 @@ grant select,insert,update on public.whatsmedi_provider_publication_drafts to se
 -- never accept these authority identifiers from a client request body.
 create function public.whatsmedi_prepare_provider_publication(
   p_account uuid,p_actor uuid,p_provider uuid,p_action text,p_expected_revision integer,
-  p_display_name text default null
+  p_display_name text default null,p_details jsonb default null
 ) returns jsonb language plpgsql security invoker set search_path=pg_catalog,pg_temp as $$
 declare
   owner_id uuid;
@@ -49,7 +64,7 @@ begin
   if p_action is null or p_action not in ('save','consent','approve','withdraw') or p_expected_revision is null or p_expected_revision<0 then
     raise exception 'Unsupported publication command' using errcode='22023';
   end if;
-  if p_action <> 'save' and p_display_name is not null then
+  if p_action <> 'save' and (p_display_name is not null or p_details is not null) then
     raise exception 'Unexpected publication fields' using errcode='22023';
   end if;
   select account_role::text into actor_role from public.profiles where account_id=p_account and user_id=p_actor;
@@ -78,14 +93,15 @@ begin
     if p_display_name is null or char_length(p_display_name) not between 2 and 120 or p_display_name<>btrim(p_display_name) or p_display_name~'[[:cntrl:]<>]' then
       raise exception 'Invalid display name' using errcode='22023';
     end if;
+    if not public.whatsmedi_valid_publication_details(coalesce(p_details,'{}'::jsonb)) then raise exception 'Invalid publication details' using errcode='22023'; end if;
     -- Every edit requires fresh consent and approval, even if text matches.
     if has_draft then
-      update public.whatsmedi_provider_publication_drafts set display_name=p_display_name,provider_type=profile_type,
+      update public.whatsmedi_provider_publication_drafts set display_name=p_display_name,provider_type=profile_type,details=coalesce(p_details,'{}'::jsonb),
         revision=revision+1,state='draft',consent_revision=null,approved_revision=null,reviewer_id=null,updated_at=clock_timestamp()
         where account_id=p_account and provider_id=p_provider returning * into d;
     else
-      insert into public.whatsmedi_provider_publication_drafts(account_id,provider_id,display_name,provider_type,revision,state)
-        values(p_account,p_provider,p_display_name,profile_type,1,'draft') returning * into d;
+      insert into public.whatsmedi_provider_publication_drafts(account_id,provider_id,display_name,provider_type,details,revision,state)
+        values(p_account,p_provider,p_display_name,profile_type,coalesce(p_details,'{}'::jsonb),1,'draft') returning * into d;
     end if;
   else
     if not has_draft then raise exception 'Publication draft required' using errcode='22023'; end if;
@@ -108,6 +124,6 @@ begin
       jsonb_build_object('actorId',p_actor,'providerId',p_provider,'revision',d.revision,'state',d.state,'publicListingEnabled',false));
   return jsonb_build_object('revision',d.revision,'state',d.state,'publicListingEnabled',false);
 end $$;
-revoke all on function public.whatsmedi_prepare_provider_publication(uuid,uuid,uuid,text,integer,text) from public,anon,authenticated;
-grant execute on function public.whatsmedi_prepare_provider_publication(uuid,uuid,uuid,text,integer,text) to service_role;
+revoke all on function public.whatsmedi_prepare_provider_publication(uuid,uuid,uuid,text,integer,text,jsonb) from public,anon,authenticated;
+grant execute on function public.whatsmedi_prepare_provider_publication(uuid,uuid,uuid,text,integer,text,jsonb) to service_role;
 commit;

@@ -5,6 +5,8 @@ import { OperationalError } from '@/whatsmedi/operations/service';
 import { boundedBody } from '@/whatsmedi/pharmacy/request-body';
 import { approvedPublicFields } from '@/whatsmedi/provider-experience/public-presence-policy';
 
+import { validateProfileDetails } from '@/whatsmedi/provider-experience/profile-detail-contract';
+
 export const runtime = 'nodejs';
 const headers = { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -67,13 +69,15 @@ export async function GET(request: Request) {
     if (owned.error || !owned.data || typeof owned.data.user_id !== 'string' || !uuid.test(owned.data.user_id)) throw forbidden('Provider unavailable in this account');
     const mode = owned.data.user_id === authorization.userId ? 'owner' : 'reviewer';
     const result = await db.from('whatsmedi_provider_publication_drafts')
-      .select('revision,state,display_name,provider_type')
+      .select('revision,state,display_name,provider_type,details')
       .eq('account_id',authorization.accountId).eq('provider_id',providerId).maybeSingle();
     if (result.error) throw new OperationalError('Publication storage unavailable','P0001');
     if (!result.data) return Response.json({data:{revision:0,state:'not_started',mode,publicListingEnabled:false}}, {headers});
     const fields = approvedPublicFields({displayName:result.data.display_name,providerType:result.data.provider_type});
     if (!fields) throw new OperationalError('Publication draft unavailable','P0001');
-    return Response.json({data:{...draftState(result.data,true),mode,fields}}, {headers});
+    const details = validateProfileDetails(result.data.details ?? {});
+    if (!details) throw new OperationalError('Publication draft unavailable','P0001');
+    return Response.json({data:{...draftState(result.data,true),mode,fields,...(Object.keys(details).length ? {details} : {})}}, {headers});
   } catch (error) { return failure(error); }
 }
 
@@ -87,7 +91,7 @@ export async function POST(request: Request) {
     const input: unknown = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedBody(request,4096)));
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw badRequest('Publication command required');
     const body = input as Record<string,unknown>;
-    if (Object.keys(body).some(key => !['providerId','action','expectedRevision','displayName'].includes(key)))
+    if (Object.keys(body).some(key => !['providerId','action','expectedRevision','displayName','details'].includes(key)))
       throw badRequest('Unexpected publication command fields');
     const providerId = providerResource(body.providerId);
     const action = body.action;
@@ -98,9 +102,12 @@ export async function POST(request: Request) {
       throw badRequest('Invalid publication revision');
     if (action === 'save' ? !approvedPublicFields({displayName:body.displayName,providerType:'DOCTOR'}) : 'displayName' in body)
       throw badRequest('Invalid publication fields');
+    const details = 'details' in body ? validateProfileDetails(body.details) : undefined;
+    if (details === null || (action !== 'save' && details !== undefined)) throw badRequest('Invalid publication details');
     const result = await db.rpc('whatsmedi_prepare_provider_publication',{
       p_account:authorization.accountId,p_actor:authorization.userId,p_provider:providerId,
       p_action:action,p_expected_revision:revision,p_display_name:action === 'save' ? body.displayName : null,
+      ...(details === undefined ? {} : {p_details:details}),
     });
     if (result.error) throw new OperationalError(result.error.message,result.error.code ?? 'P0001');
     const data = draftState(result.data);
