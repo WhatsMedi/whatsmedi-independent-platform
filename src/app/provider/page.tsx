@@ -8,8 +8,10 @@ import { composeDashboard } from '@/whatsmedi/provider-experience/composer';
 import { ProviderDashboard } from './dashboard-view';
 import { ProviderOnboarding } from './onboarding';
 import { ProviderCredentialManager } from './credential-manager';
+import { PublicationEditor } from './publication-editor';
 import { CareCircleManager } from './carecircle-manager';
 import { CareEpisodeDemo } from './care-episode-demo';
+import { MmcKydGuidance } from '@/whatsmedi/provider-experience/mmc-kyd-guidance-view';
 import { OperationalError } from '@/whatsmedi/operations/service';
 import { publicProviderEntryFromValues } from '@/whatsmedi/provider-experience/public-provider-entry';
 export default async function ProviderPage({
@@ -46,7 +48,9 @@ export default async function ProviderPage({
         {context ? (
           <>
             <ProviderDashboard context={context} dashboard={composeDashboard(context, ledger)} />
-            <ProviderCredentialManager />
+            <ProviderCredentialManager organisationName={context.organisationName} />
+            <MmcKydGuidance providerType={context.providerType} />
+            {process.env.NODE_ENV !== 'production' && process.env.WHATSMEDI_ENABLE_PUBLICATION_CANDIDATE === 'true' && context.providerId && ['owner','admin'].includes(authorization.role) && ['DOCTOR','CLINIC','HOSPITAL'].includes(context.providerType) ? <PublicationEditor key={context.providerId} providerId={context.providerId} organisationName={context.organisationName} /> : null}
             {context.providerType === 'PHARMACY' && context.providerId && authorization.role === 'owner' ? (
               <section className="rounded-2xl border bg-white p-6" aria-label="Pharmacy digital readiness">
                 <h2 className="text-xl font-semibold">WhatsMedi Pharmacy One™</h2>

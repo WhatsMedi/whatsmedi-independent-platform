@@ -1,0 +1,40 @@
+name: Smart OPD canonical ACL (review only)
+on:
+  pull_request:
+    branches: [consolidation/canonical-integration-20261215]
+    paths:
+      - 'docs/providerverse/reception-*.sql'
+      - 'docs/providerverse/queue-safety-candidate.sql'
+      - 'docs/providerverse/owner-queue-canonical-probe.sql'
+      - 'docs/providerverse/owner-queue-positive-canonical-probe.sql'
+      - 'docs/providerverse/beta-db-preflight*'
+      - 'docs/providerverse/run-canonical-reception-preflight.sh'
+      - '.github/workflows/smart-opd-canonical-acl.yml'
+permissions:
+  contents: read
+jobs:
+  canonical-acl:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/provider-connect-sprint01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Validate catalog report gate
+        run: node --test docs/providerverse/beta-db-preflight-runner.test.mjs
+      - name: Install existing pinned Supabase CLI version
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/whatsmedi-cli" --ignore-scripts --no-audit --no-fund supabase@2.113.0
+          echo "$RUNNER_TEMP/whatsmedi-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          test "$("$RUNNER_TEMP/whatsmedi-cli/node_modules/.bin/supabase" --version)" = "2.113.0"
+      - name: Start disposable Postgres
+        run: supabase db start
+      - name: Replay canonical migrations
+        run: supabase db reset --local --no-seed
+      - name: Verify canonical schema
+        run: supabase db query --local --file supabase/ci/verify-schema.sql
+      - name: Install review candidates locally and evaluate permissions
+        run: bash docs/providerverse/run-canonical-reception-preflight.sh
