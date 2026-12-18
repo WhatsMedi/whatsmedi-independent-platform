@@ -1,0 +1,5 @@
+# Atomic reception candidate — development only
+
+Three routines use the same-transaction reception authority check. The pure HTTP boundary and RPC adapter are not registered as a Next.js route. The new fixture executes the real candidate SQL via PGlite, using synthetic dependency tables, synthetic consent/outbox functions, synthetic session and explicit fixture ACLs. It is not full migration or live Data API evidence.
+
+Release blockers: verify canonical dependency EXECUTE and table privileges for SECURITY INVOKER (the existing consent helper is intentionally not broadly executable), independently review lock ordering with old owner-only writers and read locks, validate concurrent revocation and duplicate commands, implement a bounded queue pagination and cancellation cleanup policy, add live rate limiting, session and provider service scope, and preserve all current activation gates. Do not widen existing grants simply to pass the fixture. Provider outbox is not seeker delivery. No hosted changes.
