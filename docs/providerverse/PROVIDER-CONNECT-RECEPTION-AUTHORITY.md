@@ -1,0 +1,5 @@
+# Reception authorization candidate
+
+This review-only SQL adds a provider-owner controlled, provider/service-scoped grant with at most 24 hours validity. An agent must have an explicit front_desk staff role and a valid, non-revoked grant. Clinical start/complete actions are denied to delegated reception staff. The table and both functions deny anon/authenticated access. The fixture exercises real candidate SQL, with synthetic dependency tables and explicit service-role ACLs. Full canonical ACL verification, migration compatibility, independent concurrent revocation tests and durable command idempotency are still required.
+
+Important: current_user in a SECURITY INVOKER helper is not the service_role when called inside an existing SECURITY DEFINER queue routine. Do not wire this helper into those routines without reconciling the effective-role boundary. Authorize and execute in the same transaction, never perform a separate authorization RPC followed by a privileged write. No new queue or clinical access, API endpoints, deployed migration or production changes are made here.
