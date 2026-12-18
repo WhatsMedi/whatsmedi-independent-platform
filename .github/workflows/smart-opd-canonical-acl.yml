@@ -6,6 +6,7 @@ on:
       - 'docs/providerverse/reception-*.sql'
       - 'docs/providerverse/queue-safety-candidate.sql'
       - 'docs/providerverse/owner-queue-canonical-probe.sql'
+      - 'docs/providerverse/owner-queue-positive-canonical-probe.sql'
       - 'docs/providerverse/beta-db-preflight*'
       - 'docs/providerverse/run-canonical-reception-preflight.sh'
       - '.github/workflows/smart-opd-canonical-acl.yml'

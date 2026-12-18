@@ -8,6 +8,7 @@ query() { docker exec -i "$name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d 
 # No canonical grant changes. Candidate DDL only on the fresh runner DB.
 query < docs/providerverse/queue-safety-candidate.sql
 query < docs/providerverse/owner-queue-canonical-probe.sql
+query < docs/providerverse/owner-queue-positive-canonical-probe.sql
 echo 'Owner queue negative runtime probe passed; delegated permission gate follows.'
 query < docs/providerverse/reception-authority-candidate.sql
 query < docs/providerverse/reception-atomic-candidate.sql
