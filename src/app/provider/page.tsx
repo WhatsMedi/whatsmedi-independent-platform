@@ -47,7 +47,7 @@ export default async function ProviderPage({
         {context ? (
           <>
             <ProviderDashboard context={context} dashboard={composeDashboard(context, ledger)} />
-            <ProviderCredentialManager />
+            <ProviderCredentialManager organisationName={context.organisationName} />
             <MmcKydGuidance providerType={context.providerType} />
             {context.providerType === 'PHARMACY' && context.providerId && authorization.role === 'owner' ? (
               <section className="rounded-2xl border bg-white p-6" aria-label="Pharmacy digital readiness">

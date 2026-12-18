@@ -2,15 +2,16 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { PROVIDER_TYPE_REGISTRY, type ProviderType } from '@/whatsmedi/provider-experience/provider-type-registry';
+import { DigitalPresencePreview } from '@/whatsmedi/provider-experience/digital-presence-preview';
 
 type DocumentRecord = { id: string; credential_type: string; status: string; submitted_at: string; reviewed_at: string | null; reviewer_reason: string | null };
-type Activation = { provider_type: ProviderType; lifecycle_state: string; public_listing_enabled: boolean; regulated_services_enabled: boolean; documents: DocumentRecord[] };
+type Activation = { provider_type: ProviderType; lifecycle_state: string; verification_status?: string; public_listing_enabled: boolean; regulated_services_enabled: boolean; documents: DocumentRecord[] };
 
 function displayCredential(value: string) {
   return value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-export function ProviderCredentialManager() {
+export function ProviderCredentialManager({ organisationName }: { organisationName?: string }) {
   const [activation, setActivation] = useState<Activation | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [credentialType, setCredentialType] = useState('');
@@ -60,6 +61,7 @@ export function ProviderCredentialManager() {
       </form>}
       {message && <p className="mt-4 text-sm" role="status">{message}</p>}
       {activation && <div className="mt-6"><h3 className="font-medium">Submission history</h3>{activation.documents.length ? <ul className="mt-3 space-y-2">{activation.documents.map((document) => <li className="rounded border p-3 text-sm" key={document.id}><strong>{displayCredential(document.credential_type)}</strong> — {document.status.replaceAll('_', ' ')}<br /><span className="text-slate-500">Submitted {new Date(document.submitted_at).toLocaleString()}</span>{document.reviewer_reason && <p className="mt-1 text-slate-700">Reviewer note: {document.reviewer_reason}</p>}</li>)}</ul> : <p className="mt-2 text-sm text-slate-500">No credential documents have been submitted yet.</p>}</div>}
+      {activation && organisationName && <DigitalPresencePreview organisationName={organisationName} activation={activation} />}
       {activation && <p className="mt-5 text-sm text-slate-600">Public listing: {activation.public_listing_enabled ? 'enabled' : 'disabled'} · Regulated services: {activation.regulated_services_enabled ? 'enabled' : 'disabled'}.</p>}
     </section>
   );
