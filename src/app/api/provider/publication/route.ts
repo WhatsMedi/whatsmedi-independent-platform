@@ -62,17 +62,18 @@ export async function GET(request: Request) {
     const {db,authorization} = await actorFor(request,false);
     // A reviewer may select an account-local resource; neither account nor
     // acting identity is taken from the URL/body. SQL independently checks writes.
-    const owned = await db.from('whatsmedi_providers').select('id')
+    const owned = await db.from('whatsmedi_providers').select('id,user_id')
       .eq('account_id',authorization.accountId).eq('id',providerId).maybeSingle();
-    if (owned.error || !owned.data) throw forbidden('Provider unavailable in this account');
+    if (owned.error || !owned.data || typeof owned.data.user_id !== 'string' || !uuid.test(owned.data.user_id)) throw forbidden('Provider unavailable in this account');
+    const mode = owned.data.user_id === authorization.userId ? 'owner' : 'reviewer';
     const result = await db.from('whatsmedi_provider_publication_drafts')
       .select('revision,state,display_name,provider_type')
       .eq('account_id',authorization.accountId).eq('provider_id',providerId).maybeSingle();
     if (result.error) throw new OperationalError('Publication storage unavailable','P0001');
-    if (!result.data) return Response.json({data:{revision:0,state:'not_started',publicListingEnabled:false}}, {headers});
+    if (!result.data) return Response.json({data:{revision:0,state:'not_started',mode,publicListingEnabled:false}}, {headers});
     const fields = approvedPublicFields({displayName:result.data.display_name,providerType:result.data.provider_type});
     if (!fields) throw new OperationalError('Publication draft unavailable','P0001');
-    return Response.json({data:{...draftState(result.data,true),fields}}, {headers});
+    return Response.json({data:{...draftState(result.data,true),mode,fields}}, {headers});
   } catch (error) { return failure(error); }
 }
 

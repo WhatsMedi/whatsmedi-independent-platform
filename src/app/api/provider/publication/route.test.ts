@@ -78,14 +78,14 @@ describe('private publication candidate HTTP boundary',()=>{
       const query={select:vi.fn(),eq:vi.fn(),maybeSingle:vi.fn().mockResolvedValue({data,error:null})};
       query.select.mockReturnValue(query);query.eq.mockReturnValue(query);return query;
     };
-    const providerQuery=makeQuery({id:providerId});
+    const providerQuery=makeQuery({id:providerId,user_id:userId});
     const draftQuery=makeQuery({revision:2,state:'consented',display_name:'Demo Clinic',provider_type:'CLINIC',public_id:'private'});
     h.from.mockReturnValueOnce(providerQuery).mockReturnValueOnce(draftQuery);
     const result=await GET(new Request(endpoint+'?providerId='+providerId));
     expect(result.status).toBe(200);
     expect(providerQuery.eq).toHaveBeenCalledWith('account_id',accountId);
     expect(draftQuery.eq).toHaveBeenCalledWith('account_id',accountId);
-    expect(await result.json()).toEqual({data:{revision:2,state:'consented',publicListingEnabled:false,fields:{displayName:'Demo Clinic',providerType:'CLINIC'}}});
+    expect(await result.json()).toEqual({data:{revision:2,state:'consented',mode:'owner',publicListingEnabled:false,fields:{displayName:'Demo Clinic',providerType:'CLINIC'}}});
     h.from.mockReturnValueOnce(makeQuery(null));
     expect((await GET(new Request(endpoint+'?providerId='+providerId))).status).toBe(403);
   });
