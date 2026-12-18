@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluateOutput} from './beta-db-preflight-runner.mjs';
+import {requirements,buildSql} from './beta-db-preflight.mjs';
+import {readFileSync} from 'node:fs';
+const good=()=>requirements.map(r=>({id:r.id,expected:r.expected,granted:r.expected}));
+test('complete output accepted',()=>assert.equal(evaluateOutput(JSON.stringify(good())).ready,true));
+test('quiet psql whitespace accepted',()=>assert.equal(evaluateOutput('\n'+JSON.stringify(good())+'\n').ready,true));
+test('extra terminal noise fails closed',()=>assert.equal(evaluateOutput('BEGIN\n'+JSON.stringify(good())+'\nROLLBACK').ready,false));
+test('missing privilege fails closed',()=>{const x=good();x.find(r=>r.id==='consent_execute').granted=false;assert.equal(evaluateOutput(JSON.stringify(x)).ready,false)});
+test('oversized output fails closed',()=>assert.equal(evaluateOutput(' '.repeat(100001)).ready,false));
+test('empty output fails closed',()=>assert.equal(evaluateOutput('').ready,false));
+test('SQL matches manifest exactly',()=>assert.equal(readFileSync(new URL('beta-db-preflight.sql',import.meta.url),'utf8').trim(),buildSql().trim()));
