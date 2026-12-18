@@ -88,6 +88,8 @@ describe('atomic reception HTTP-to-SQL integration — disposable database',()=>
  expect(list.status).toBe(200);
  expect(await list.json()).toEqual({data:{entries:[{...receipt,state:'IN_SERVICE'}]}});
  expect((await post('COMPLETE',receipt.queueEntryId,id(105))).status).toBe(403);
+ expect((await post('CANCEL',receipt.queueEntryId,id(109))).status).toBe(403);
+ expect((await pg.query<{state:string}>('select state from public.whatsmedi_provider_queue_entries where id=$1',[receipt.queueEntryId])).rows[0].state).toBe('IN_SERVICE');
  // A failed outbox insert must roll back the whole check-in.
  await pg.exec("select set_config('fixture.fail_outbox','true',false)");
  expect((await post('CHECK_IN',id(13),id(106))).status).toBe(503);

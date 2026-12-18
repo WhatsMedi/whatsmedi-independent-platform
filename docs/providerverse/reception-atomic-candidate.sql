@@ -171,6 +171,7 @@ declare
   prior public.whatsmedi_operational_commands;
   payload jsonb;
   result jsonb;
+  v_authority text;
 begin
   if current_user <> 'service_role' then
     raise exception 'Service boundary required' using errcode='42501';
@@ -182,7 +183,7 @@ begin
     raise exception 'Command key required' using errcode='22023';
   end if;
 
-  perform public.whatsmedi_reception_authorize(p_account,p_provider,p_service,p_actor,
+  v_authority:=public.whatsmedi_reception_authorize(p_account,p_provider,p_service,p_actor,
     case p_state when 'CALLED' then 'CALL' when 'CANCELLED' then 'CANCEL' when 'NO_SHOW' then 'NO_SHOW'
       when 'IN_SERVICE' then 'START' when 'COMPLETED' then 'COMPLETE' end);
   -- Use the same request-before-queue lock order as check-in.
@@ -226,6 +227,9 @@ begin
   -- deliberately independent of later state changes.
   if r.state<>'accepted' then
     raise exception 'Accepted provider request required' using errcode='22023';
+  end if;
+  if q.state='IN_SERVICE' and p_state='CANCELLED' and v_authority is distinct from 'owner' then
+    raise exception 'Active consultation cancellation requires provider ownership' using errcode='42501';
   end if;
   if not (
     (q.state='WAITING' and p_state in ('CALLED','CANCELLED','NO_SHOW'))
