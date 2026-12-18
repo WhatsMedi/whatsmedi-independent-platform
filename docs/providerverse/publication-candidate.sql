@@ -3,7 +3,7 @@
 -- expose a public route, set public_listing_enabled, or enable regulated services.
 begin;
 create function public.whatsmedi_valid_publication_details(p_details jsonb)
-returns boolean language plpgsql immutable security invoker set search_path=pg_catalog,pg_temp as $
+returns boolean language plpgsql immutable security invoker set search_path=pg_catalog,pg_temp as $publication_details$
 declare entry record; value_text text;
 begin
   if p_details is null or jsonb_typeof(p_details)<>'object' then return false; end if;
@@ -13,7 +13,7 @@ begin
     if char_length(value_text) not between 1 and 160 or value_text<>btrim(value_text) or value_text~'[[:cntrl:]<>]' or position(chr(8232) in value_text)>0 or position(chr(8233) in value_text)>0 then return false; end if;
   end loop;
   return true;
-end $;
+end $publication_details$;
 revoke all on function public.whatsmedi_valid_publication_details(jsonb) from public,anon,authenticated;
 grant execute on function public.whatsmedi_valid_publication_details(jsonb) to service_role;
 create table public.whatsmedi_provider_publication_drafts (
