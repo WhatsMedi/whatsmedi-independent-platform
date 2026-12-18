@@ -10,6 +10,7 @@ import { ProviderOnboarding } from './onboarding';
 import { ProviderCredentialManager } from './credential-manager';
 import { CareCircleManager } from './carecircle-manager';
 import { CareEpisodeDemo } from './care-episode-demo';
+import { MmcKydGuidance } from '@/whatsmedi/provider-experience/mmc-kyd-guidance-view';
 import { OperationalError } from '@/whatsmedi/operations/service';
 import { publicProviderEntryFromValues } from '@/whatsmedi/provider-experience/public-provider-entry';
 export default async function ProviderPage({
@@ -47,6 +48,7 @@ export default async function ProviderPage({
           <>
             <ProviderDashboard context={context} dashboard={composeDashboard(context, ledger)} />
             <ProviderCredentialManager />
+            <MmcKydGuidance providerType={context.providerType} />
             {context.providerType === 'PHARMACY' && context.providerId && authorization.role === 'owner' ? (
               <section className="rounded-2xl border bg-white p-6" aria-label="Pharmacy digital readiness">
                 <h2 className="text-xl font-semibold">WhatsMedi Pharmacy One™</h2>

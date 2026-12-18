@@ -6,6 +6,7 @@ import { PROVIDER_TYPE_REGISTRY, PROVIDER_ONBOARDING_CATEGORIES, type ProviderTy
 import { readPublicProviderEntry } from '@/whatsmedi/provider-experience/public-provider-entry';
 import { UNIVERSAL_PROVIDER_TRIAL } from '@/whatsmedi/provider-experience/founding-offer';
 import { FoundingProviderOffer } from '@/whatsmedi/website/founding-provider-offer';
+import { MmcKydGuidance } from '@/whatsmedi/provider-experience/mmc-kyd-guidance-view';
 
 const providerSpaceNameLabels: Partial<Record<ProviderType, string>> = {
   DOCTOR: 'Practice Name',
@@ -105,7 +106,7 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
       <FoundingProviderOffer compact />
       <h2 className="text-xl font-semibold">Create Your WhatsMedi Digital Space</h2>
       <p>
-        Your identity. Your brand. Your customers. Create your own digital space with WhatsMedi™.
+        Your identity. Your brand. Your customers. Create your own digital space with WhatsMedi.
       </p>
       <p className="rounded-xl bg-teal-50 p-3 text-sm text-teal-900">
         {UNIVERSAL_PROVIDER_TRIAL.name}. The clock starts only after server-authorized activation. Unsupported categories receive a restricted preview or Early Access path; no signup or category selection grants provider permissions.
@@ -178,6 +179,7 @@ export function ProviderOnboarding({ initialProviderType }: { initialProviderTyp
           {activationType ? 'Create My Digital Space' : 'Continue with Early Access'}
         </button>
       </form>
+      <MmcKydGuidance providerType={activationType} />
       <p role="status">{status}</p>
     </section>
   );
