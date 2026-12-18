@@ -19,6 +19,8 @@ describe('MMC KYD informational guidance', () => {
     }
     expect(getMmcKydGuidance(null)).toBeNull();
     expect(getMmcKydGuidance(undefined)).toBeNull();
+    expect(getMmcKydGuidance('UNKNOWN')).toBeNull();
+    expect(getMmcKydGuidance({ providerType: 'DOCTOR' })).toBeNull();
   });
   it('uses fixed HTTPS official service destinations', () => {
     for (const url of [MMC_KYD_GUIDANCE.councilSearch, MMC_KYD_GUIDANCE.identityServices, MMC_KYD_GUIDANCE.notices, MMC_KYD_GUIDANCE.kydPortal]) {

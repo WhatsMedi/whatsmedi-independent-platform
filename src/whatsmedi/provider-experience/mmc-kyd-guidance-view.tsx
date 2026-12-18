@@ -1,7 +1,6 @@
-import type { ProviderType } from './provider-type-registry';
 import { getMmcKydGuidance } from './mmc-kyd-guidance';
 
-export function MmcKydGuidance({ providerType }: { providerType: ProviderType | null | undefined }) {
+export function MmcKydGuidance({ providerType }: { providerType: unknown }) {
   const guidance = getMmcKydGuidance(providerType);
   if (!guidance) return null;
   return (
