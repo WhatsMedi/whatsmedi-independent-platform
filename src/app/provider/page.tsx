@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ProviderCredentialReviewQueue } from '@/components/pharmacy/provider-credential-review-queue';
 import { requireAuthorizedProvider } from '@/whatsmedi/provider-experience/page-auth';
 import {
   resolveProviderExperience,
@@ -43,6 +44,12 @@ export default async function ProviderPage({
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-6xl space-y-6 px-5 py-8">
+        {['owner', 'admin'].includes(authorization.role) && (
+          <details className="rounded-2xl border bg-white p-6">
+            <summary className="cursor-pointer font-semibold text-teal-800">Review provider credentials</summary>
+            <ProviderCredentialReviewQueue />
+          </details>
+        )}
         {context ? (
           <>
             <ProviderDashboard context={context} dashboard={composeDashboard(context, ledger)} />
@@ -52,6 +59,7 @@ export default async function ProviderPage({
                 <h2 className="text-xl font-semibold">WhatsMedi Pharmacy One™</h2>
                 <p className="mt-2 text-sm text-slate-600">Continue to your private pharmacy workspace for digital readiness. Credential review and public website approval are separate.</p>
                 <Link href="/pharmacy/partner" className="mt-4 inline-block rounded-xl bg-teal-700 px-4 py-2 font-semibold text-white">Open Pharmacy One</Link>
+                <Link href="/pharmacy/partner/requests" className="ml-3 mt-4 inline-block rounded-xl border px-4 py-2 font-semibold text-teal-800">Medicine enquiries</Link>
               </section>
             ) : null}
             <CareCircleManager />

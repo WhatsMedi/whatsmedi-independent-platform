@@ -1,5 +1,6 @@
 'use client';
 
+import { VerificationQueue } from './verification-queue';
 import { useCallback, useEffect, useState } from 'react';
 
 type Decision = 'approve' | 'reject' | 'request_correction';
@@ -22,6 +23,8 @@ function displayType(value: string) {
  * review, tenant scope, private-object retrieval, audit, and decision state.
  */
 export function ProviderCredentialReviewQueue() {
+  const [revision, setRevision] = useState(0);
+  const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<Credential[]>([]);
   const [reason, setReason] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -29,6 +32,7 @@ export function ProviderCredentialReviewQueue() {
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
+    setLoading(true);
     setError('');
     try {
       const response = await fetch('/api/provider/credential-review', {
@@ -41,7 +45,7 @@ export function ProviderCredentialReviewQueue() {
     } catch (caught) {
       setItems([]);
       setError(caught instanceof Error ? caught.message : 'Reviewer queue is unavailable.');
-    }
+    } finally { setLoading(false); }
   }, []);
 
   useEffect(() => {
@@ -66,6 +70,8 @@ export function ProviderCredentialReviewQueue() {
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error?.message ?? 'Review could not be recorded.');
+      setReason({});
+      setRevision(value => value + 1);
       setMessage('Decision recorded in the provider audit trail.');
       await load();
     } catch (caught) {
@@ -82,7 +88,7 @@ export function ProviderCredentialReviewQueue() {
           <p className="wm-eyebrow">AUTHORISED REVIEW</p>
           <h2 id="provider-credential-review-title">Provider credential queue</h2>
         </div>
-        <button type="button" disabled={busy !== null} onClick={() => void load()}>
+        <button type="button" disabled={busy !== null || loading} onClick={() => void load()}>
           Refresh queue
         </button>
       </div>
@@ -93,7 +99,8 @@ export function ProviderCredentialReviewQueue() {
       </p>
       {error && <p className="wm-error" role="alert">{error}</p>}
       {message && <p className="wm-success" role="status">{message}</p>}
-      {!error && items.length === 0 && <p>No pending provider credentials are available for your reviewer identity.</p>}
+      {loading && <p role="status">Loading documents…</p>}
+      {!loading && !error && items.length === 0 && <p>No pending provider credentials are available for your reviewer identity.</p>}
       {items.map((item) => (
         <article className="wm-workspace" key={item.id}>
           <div className="wm-row">
@@ -113,21 +120,22 @@ export function ProviderCredentialReviewQueue() {
           </p>
           <label>
             Review reason
-            <textarea
+            <textarea maxLength={500}
               value={reason[item.id] ?? ''}
               onChange={(event) => setReason((current) => ({ ...current, [item.id]: event.target.value }))}
               placeholder="Record the evidence and reason for this decision"
-              disabled={busy === item.id}
+              disabled={busy !== null || loading}
               required
             />
           </label>
           <div className="wm-actions">
-            <button type="button" disabled={busy === item.id} onClick={() => void decide(item.id, 'approve')}>Approve</button>
-            <button type="button" disabled={busy === item.id} onClick={() => void decide(item.id, 'request_correction')}>Request correction</button>
-            <button type="button" disabled={busy === item.id} onClick={() => void decide(item.id, 'reject')}>Reject</button>
+            <button type="button" disabled={busy !== null || loading} onClick={() => void decide(item.id, 'approve')}>Approve</button>
+            <button type="button" disabled={busy !== null || loading} onClick={() => void decide(item.id, 'request_correction')}>Request correction</button>
+            <button type="button" disabled={busy !== null || loading} onClick={() => void decide(item.id, 'reject')}>Reject</button>
           </div>
         </article>
       ))}
+      <VerificationQueue revision={revision} />
     </section>
   );
 }

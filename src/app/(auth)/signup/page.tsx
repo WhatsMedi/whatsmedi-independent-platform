@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
+import { loginDestination } from '@/lib/auth/login-destination';
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
@@ -59,7 +60,9 @@ function SignupPageInner() {
     : 'seeker';
   const loginHref = inviteToken
     ? `/login?invite=${encodeURIComponent(inviteToken)}`
-    : publicProviderLoginHref(publicProviderEntry);
+    : searchParams.get('next')
+      ? '/login?next=' + encodeURIComponent(loginDestination(searchParams.get('next'), null))
+      : publicProviderLoginHref(publicProviderEntry);
   const t = useTranslations("SignupPage");
 
   const [fullName, setFullName] = useState("");

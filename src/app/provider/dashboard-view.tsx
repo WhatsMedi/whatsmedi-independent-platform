@@ -17,6 +17,11 @@ export function ProviderDashboard({
     followUpsRecorded: 'Follow-ups recorded',
     followUpsCompleted: 'Follow-ups completed',
   };
+  const ledger = dashboard.valueLedger;
+  const date = (value: string) => Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : '';
+  const exportRows = ledger ? Object.entries(ledger.metrics)
+    .filter(([key, count]) => Object.hasOwn(labels, key) && Number.isFinite(count))
+    .map(([key, count]) => [date(ledger.start), date(ledger.end), labels[key], count].join(',')) : [];
   return (
     <>
       <header className="rounded-3xl bg-slate-900 p-7 text-white">
@@ -113,7 +118,11 @@ export function ProviderDashboard({
                 messaging
               </p>
             </div>
-            <nav className="flex gap-3 text-sm">
+            <nav aria-label="Activity period" className="flex flex-wrap gap-3 text-sm">
+              {exportRows.length > 0 && <a className="font-semibold text-teal-800 underline" download="whatsmedi-activity.csv"
+                href={'data:text/csv;charset=utf-8,' + encodeURIComponent(['Period start,Period end,Activity,Count', ...exportRows].join('\r\n'))}>
+                Download totals
+              </a>}
               {['today', '7d', '30d', 'trial'].map((period) => (
                 <Link key={period} href={`/provider?period=${period}`}>
                   {period === 'trial' ? 'Trial' : period}

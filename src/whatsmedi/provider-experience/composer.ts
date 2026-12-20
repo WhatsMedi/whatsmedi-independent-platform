@@ -133,6 +133,8 @@ export function composeDashboard(
       label: 'Patients',
       href: '/provider/patients',
     });
+  if (active && context.activatedCapabilities.caredesk && has('clinical:read'))
+    navigation.push({ label: 'Follow-ups', href: '/provider/follow-ups' });
   if (has('settings:write'))
     navigation.push(
       { label: 'Services', href: '/provider/services' },

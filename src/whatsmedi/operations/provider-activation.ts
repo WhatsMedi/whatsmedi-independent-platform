@@ -130,3 +130,29 @@ export async function reviewCredentialDocument(db: SupabaseClient, actor: Operat
   if (error) throw new OperationalError(error.message, error.code);
   return data;
 }
+
+export async function independentVerificationQueue(db: SupabaseClient, actor: Operator) {
+  if (!['owner','admin'].includes(actor.role)) throw new OperationalError('Qualified reviewer required','42501')
+  const [profiles, providers, documents] = await Promise.all([
+    db.from('whatsmedi_provider_activation_profiles').select('provider_id,provider_type,verification_status,lifecycle_state').eq('account_id',actor.accountId),
+    db.from('whatsmedi_providers').select('id,verification_expires_at').eq('account_id',actor.accountId).neq('user_id',actor.userId),
+    db.from('whatsmedi_provider_credential_documents').select('provider_id,credential_type').eq('account_id',actor.accountId).eq('status','approved'),
+  ])
+  for (const result of [profiles,providers,documents]) {
+    if (result.error || !result.data || result.data.length >= 1000)
+      throw new OperationalError('Complete provider review information unavailable','P0001')
+  }
+  return (profiles.data ?? []).flatMap(profile => {
+    const provider = providers.data?.find(row => row.id === profile.provider_id)
+    const definition = PROVIDER_TYPE_REGISTRY[profile.provider_type as ProviderType]
+    if (!provider || !definition?.credentials?.length) return []
+    const approved = new Set(documents.data?.filter(row=>row.provider_id===provider.id).map(row=>row.credential_type))
+    const required: readonly string[] = definition.credentials
+    return [{
+      id:provider.id, label:definition.label, status:profile.verification_status,
+      paused:profile.lifecycle_state==='paused', expires:provider.verification_expires_at,
+      missing:required.filter(key=>!approved.has(key)),
+      approved:required.filter(key=>approved.has(key)),
+    }]
+  })
+}

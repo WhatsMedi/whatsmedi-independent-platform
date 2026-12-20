@@ -19,6 +19,8 @@ export async function POST(
   context: { params: Promise<{ requestId: string }> }
 ) {
   try {
+    if (request.headers.get('origin') !== new URL(request.url).origin)
+      throw forbidden('Same-origin reply required')
     if (request.headers.has('authorization'))
       throw forbidden('Seeker clarification replies require an authenticated browser session')
     const actor = await requireOperator(request)

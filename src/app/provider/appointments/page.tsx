@@ -8,12 +8,14 @@ import { providerInbox } from '@/whatsmedi/carenetwork/service';
 export default async function Page() {
   const { db, authorization } = await requireAuthorizedProvider();
   const context = await resolveProviderExperience(db, authorization);
-  const unifiedRead = context.providerId
-    ? await readProviderInbox(db, authorization, context.providerId)
-    : { items: [], sources: [], partial: false };
+  if (!context.entitlements.digitalClinic || !context.permissions.includes('operations:read'))
+    return <main className="p-8"><Link href="/provider">Provider portal</Link><p>Active clinic and operations access required.</p></main>;
   const requests = context.providerId
     ? await providerInbox(db, authorization, context.providerId)
     : [];
+  const unifiedRead = context.providerId
+    ? await readProviderInbox(db, authorization, context.providerId, requests)
+    : { items: [], sources: [], partial: true };
   return (
     <main className="mx-auto max-w-4xl space-y-6 p-8">
       <Link href="/provider">Provider portal</Link>
@@ -26,9 +28,9 @@ export default async function Page() {
         <p>A current provider identity is required.</p>
       ) : (
         <>
-          <RequestInbox requests={requests} />
+          <RequestInbox requests={requests} canWrite={context.permissions.includes('operations:write')} />
           <ProviderInboxSummary items={unifiedRead.items} partial={unifiedRead.partial} />
-          <p className="text-xs text-slate-600">{countProviderInbox(unifiedRead.items).totalActionable} actionable items · {countProviderInbox(unifiedRead.items).followUpDue} follow-ups due</p>
+          <p className="text-xs text-slate-600">{countProviderInbox(unifiedRead.items).totalActionable} actionable items · {countProviderInbox(unifiedRead.items).waitingOnSeeker} waiting for a patient reply</p>
         </>
       )}
     </main>

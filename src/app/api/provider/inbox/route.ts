@@ -7,6 +7,8 @@ export async function GET() {
   try {
     const { db, authorization } = await requireAuthorizedProvider()
     const context = await resolveProviderExperience(db, authorization)
+    if (!context.entitlements.digitalClinic || !context.permissions.includes('operations:read'))
+      return NextResponse.json({ok:false,error:'provider_access_denied'}, {status:403})
     if (!context.providerId) {
       return NextResponse.json({ ok: false, error: 'provider_identity_required' }, { status: 403 })
     }

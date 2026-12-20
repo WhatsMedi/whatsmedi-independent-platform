@@ -53,9 +53,21 @@ export default function StartPage() {
   const [providerKind, setProviderKind] = useState<string>('pharmacies');
   const [providerGoal, setProviderGoal] = useState<string>('identity');
 
+  const webPaths: Record<string, string> = {
+    ask: '/whatsmedi-ai?view=Today', symptom: '/seekers/understand-symptom',
+    report: '/whatsmedi-ai?view=My%20Health', check: '/seekers/health-check',
+    habits: '/seekers/healthier-habits', family: '/seekers/family-health',
+    care: '/whatsmedi-ai?view=My%20Care', followup: '/whatsmedi-ai?view=Next',
+  };
   const selectedNeed = NEEDS.find(item => item.id === need) ?? NEEDS[0];
   const category = PROVIDER_ONBOARDING_CATEGORIES.find(item => item.slug === providerKind)
     ?? PROVIDER_ONBOARDING_CATEGORIES[0];
+
+  const webPath = audience === 'provider'
+    ? category.providerType
+      ? '/signup?role=provider&next=%2Fprovider&source=public&providerType=' + encodeURIComponent(category.providerType)
+      : '/providers'
+    : audience === 'family' ? '/seekers/family-health' : webPaths[selectedNeed.id];
 
   // Only fixed, non-clinical selections appear in this link. No symptoms,
   // personal records, uploaded files or other sensitive details are included.
@@ -197,6 +209,9 @@ export default function StartPage() {
                 </button>
               ) : (
                 <div className="space-y-3">
+                  <Link href={webPath} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-slate-950 px-4 py-3 font-semibold text-white">
+                    {tr(language, 'Continue on the website', 'वेबसाइट पर आगे बढ़ें')} <ArrowRight size={19} aria-hidden="true" />
+                  </Link>
                   <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#087f62] px-4 py-3 text-center font-semibold text-white hover:bg-[#066b53] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
                     <MessageCircle size={20} aria-hidden="true" /> {tr(language, 'Continue on WhatsApp', 'WhatsApp पर आगे बढ़ें')} <ArrowRight size={19} aria-hidden="true" />
                   </a>
@@ -218,7 +233,7 @@ export default function StartPage() {
         <section className="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs leading-5 text-slate-600">
           <div className="flex items-start gap-3">
             <ClipboardList size={20} className="mt-0.5 shrink-0 text-teal-800" aria-hidden="true" />
-            <p><strong className="text-slate-900">{tr(language, 'What this quick start does:', 'यह क्विक स्टार्ट क्या करता है:')}</strong> {tr(language, 'It helps you choose a path and opens WhatsApp with a draft you choose to send. It does not create a medical record, diagnose, book an appointment, or activate a provider service. Availability is confirmed separately.', 'यह रास्ता चुनने में मदद करता है और WhatsApp पर भेजने के लिए एक ड्राफ्ट खोलता है। यह मेडिकल रिकॉर्ड नहीं बनाता, निदान या बुकिंग नहीं करता, और प्रोवाइडर सेवा चालू नहीं करता। उपलब्धता अलग से पुष्टि की जाती है।')}</p>
+            <p><strong className="text-slate-900">{tr(language, 'What this quick start does:', 'यह क्विक स्टार्ट क्या करता है:')}</strong> {tr(language, 'Continue on the website or open a WhatsApp draft that you choose whether to send. It does not create a medical record, diagnose, book an appointment, or activate a provider service. Availability is confirmed separately.', 'यह रास्ता चुनने में मदद करता है और WhatsApp पर भेजने के लिए एक ड्राफ्ट खोलता है। यह मेडिकल रिकॉर्ड नहीं बनाता, निदान या बुकिंग नहीं करता, और प्रोवाइडर सेवा चालू नहीं करता। उपलब्धता अलग से पुष्टि की जाती है।')}</p>
           </div>
           <p className="mt-3 border-t border-slate-100 pt-3">{tr(language, 'For a medical emergency in India, call 112 or seek urgent in-person care. Do not rely on a chat response.', 'भारत में मेडिकल इमरजेंसी के लिए 112 पर कॉल करें या तुरंत इलाज लें। चैट के जवाब का इंतज़ार न करें।')}</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">

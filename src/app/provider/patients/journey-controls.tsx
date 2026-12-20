@@ -188,7 +188,7 @@ export function JourneyControls({
     }
   }
   return (
-    <section className="space-y-4 rounded-xl border p-4">
+    <section id={'journey-' + journeyId} className="scroll-mt-6 space-y-4 rounded-xl border p-4">
       <h3 className="font-semibold">Journey · {state.replaceAll('_', ' ')}</h3>
       {next.length > 0 && (
         <form onSubmit={transition} className="grid gap-3 sm:grid-cols-2">

@@ -118,7 +118,8 @@ async function currentProviderContext(
   authorization: Awaited<ReturnType<typeof requireOperator>>['authorization']
 ) {
   const context = await resolveProviderExperience(db, authorization);
-  if (!context.providerId) throw forbidden('Current provider identity required');
+  if (!context.providerId || !context.entitlements.digitalClinic || !context.permissions.includes('operations:read'))
+    throw forbidden('Current provider identity and operations access required');
   return context;
 }
 
@@ -143,13 +144,17 @@ export async function POST(request: Request) {
   try {
     if (request.headers.has('authorization'))
       throw forbidden('Provider request actions require an authenticated browser session');
+    if (request.headers.get('origin') !== new URL(request.url).origin)
+      throw forbidden('Use the signed-in provider workspace');
     const actor = await requireOperator(request);
     const body: unknown = await request.json();
     if (!body || typeof body !== 'object' || Array.isArray(body))
       throw badRequest('Provider decision must be an object');
     const input = body as Record<string, unknown>;
     checkBodyAccount(input, actor.authorization.accountId);
-    await currentProviderContext(actor.db, actor.authorization);
+    const context = await currentProviderContext(actor.db, actor.authorization);
+    if (!context.permissions.includes('operations:write'))
+      throw forbidden('Provider request permission required');
     const parsed = actionInput(input, request.headers.get('idempotency-key') ?? '');
     const result = await providerRequestAction(
       actor.db,

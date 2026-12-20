@@ -23,6 +23,12 @@ export type ProviderRequestContractState = Extract<
   'ACKNOWLEDGED' | 'ACCEPTED' | 'DECLINED' | 'CANCELLED' | 'COMPLETED'
 >;
 export interface ProviderRequest {
+  clarification?: {
+    interactionId: string;
+    question: string;
+    status: 'awaiting_seeker_reply' | 'seeker_replied';
+    reply: string | null;
+  } | null;
   requestId: string;
   state: ProviderState;
   version: number;

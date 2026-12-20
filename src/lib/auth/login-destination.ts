@@ -3,6 +3,10 @@ export const pharmacySetupSignInHref = () => `/login?next=${encodeURIComponent(P
 
 const destinations = new Set([
   PHARMACY_SETUP_PATH,
+  '/pharmacy/request', '/pharmacy/orders', '/pharmacy/refill',
+  '/pharmacy/partner', '/pharmacy/partner/requests',
+  '/provider/services', '/provider/health-map',
+  '/dashboard', '/inbox', '/contacts', '/pipelines', '/broadcasts', '/automations', '/settings',
   '/provider', '/provider/handoff', '/provider/patients',
   '/provider/appointments', '/provider/follow-ups', '/seekers', '/ai-platform',
   '/whatsmedi-ai', '/whatsmedi-ai?view=Today', '/whatsmedi-ai?view=Next',
@@ -16,7 +20,8 @@ export function loginDestination(next: string | null, invite: string | null): st
 }
 
 export function isProviderLoginDestination(next: string | null): boolean {
-  return loginDestination(next, null).startsWith('/provider');
+  const destination = loginDestination(next, null);
+  return destination.startsWith('/provider') || destination.startsWith('/pharmacy/partner');
 }
 
 export function signupDestination(next: string | null, invite: string | null): string {

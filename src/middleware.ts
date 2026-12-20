@@ -136,6 +136,8 @@ export async function middleware(request: NextRequest) {
   if (!user && protectedPaths.some(path => request.nextUrl.pathname.startsWith(path))) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
+    url.search = ''
+    url.searchParams.set('next', loginDestination(request.nextUrl.pathname, null))
     return withRefreshedCookies(NextResponse.redirect(url))
   }
 

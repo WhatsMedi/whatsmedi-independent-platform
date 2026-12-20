@@ -20,6 +20,8 @@ const operations: Operation[] = [
 ];
 export async function POST(request: Request) {
   try {
+    if (!request.headers.has('authorization') && request.headers.get('origin') !== new URL(request.url).origin)
+      return Response.json({ error: { message: 'Use the signed-in workspace.' } }, { status: 403 });
     const actor = await requireOperator(request);
     const body = await request.json();
     checkBodyAccount(body, actor.authorization.accountId);

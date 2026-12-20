@@ -13,7 +13,7 @@ export function ProviderInboxSummary({ items, partial = false }: { items: Provid
           <p className="text-xs">Responsible: {item.actionRequiredBy} · Priority {item.priority}</p>
           {item.dueAt ? <p className="text-xs">Due: {item.dueAt}</p> : null}
           <p className="text-xs">Source: {item.provenance} / {item.sourceId}</p>
-          <Link className="text-sm underline" href="/provider/appointments">Open provider work</Link>
+          <Link className="text-sm underline" href={item.sourceType === 'APPOINTMENT' ? '#request-' + item.sourceId : '/provider/appointments'}>Open provider work</Link>
         </article>
       ))}
     </section>

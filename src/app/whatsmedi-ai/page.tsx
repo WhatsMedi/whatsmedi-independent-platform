@@ -22,7 +22,7 @@ const planned: Partial<Record<View, { title: string; description: string; href: 
 };
 
 export default function WhatsMediAiWorkspace() {
-  const [view, setView] = useState<View>('Ask');
+  const [view, setView] = useState<View>('Today');
   const [drawer, setDrawer] = useState(false);
   const [consent, setConsent] = useState(false);
   const [csrf, setCsrf] = useState('');
@@ -45,7 +45,7 @@ export default function WhatsMediAiWorkspace() {
     const requestedView = params.get('view');
     if (areas.some(area => area.name === requestedView)) setView(requestedView as View);
     const prompt = params.get('prompt');
-    if (prompt && SYNTHETIC_STARTERS.some(text => text === prompt)) setDraft(prompt);
+    if (prompt && SYNTHETIC_STARTERS.some(text => text === prompt)) { setView('Ask'); setDraft(prompt); }
     else if (prompt) setEntryNotice(true);
     return () => controller.current?.abort();
   }, []);
@@ -111,7 +111,7 @@ export default function WhatsMediAiWorkspace() {
       <aside id="workspace-navigation" aria-label="Workspace navigation" className={`${drawer ? 'fixed inset-y-0 left-0 z-30 flex' : 'hidden'} w-72 shrink-0 flex-col border-r border-slate-200 bg-[#f3f8f6] p-5 lg:sticky lg:top-0 lg:flex lg:h-dvh`}>
         <div className="flex items-center justify-between"><Link href="/" aria-label="WhatsMedi home" className={focusRing}><Image src={WHATSMEDI_BRAND_ASSETS.master} alt="WhatsMedi — Healthcare on WhatsApp" width={1380} height={893} className="h-auto w-44 object-contain" priority /></Link><button onClick={() => setDrawer(false)} aria-label="Close navigation" className={`rounded-lg p-2 lg:hidden ${focusRing}`}><X size={20}/></button></div>
         <p className="mt-7 text-xs font-semibold uppercase tracking-widest text-slate-500">Your healthcare companion</p>
-        <nav aria-label="Health workspace" className="mt-3 grid gap-1">{areas.map(({ name, icon: Icon }) => <button key={name} onClick={() => { setView(name); setDrawer(false); }} aria-current={view === name ? 'page' : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${view === name ? 'bg-white font-semibold text-teal-800 shadow-sm' : 'text-slate-600 hover:bg-white/70'} ${focusRing}`}><Icon size={18} aria-hidden="true"/>{name}{planned[name] && <span className="ml-auto text-[10px] text-slate-500">Planned</span>}</button>)}</nav>
+        <nav aria-label="Health workspace" className="mt-3 grid gap-1">{areas.map(({ name, icon: Icon }) => <button key={name} onClick={() => { setView(name); setDrawer(false); }} aria-current={view === name ? 'page' : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${view === name ? 'bg-white font-semibold text-teal-800 shadow-sm' : 'text-slate-600 hover:bg-white/70'} ${focusRing}`}><Icon size={18} aria-hidden="true"/>{name === 'Ask' ? 'Ask demo' : name}{planned[name] && <span className="ml-auto text-[10px] text-slate-500">Planned</span>}</button>)}</nav>
         <div className="mt-7 flex items-center justify-between"><h2 className="text-xs font-semibold uppercase tracking-widest text-slate-500">Conversations</h2><button onClick={newChat} disabled={!connected || busy || !consent} aria-label="New synthetic conversation" className={`rounded-lg p-2 disabled:opacity-40 ${focusRing}`}><Plus size={18}/></button></div>
         <label className="relative mt-3 block"><span className="sr-only">Search conversations</span><Search size={15} aria-hidden="true" className="absolute left-3 top-3 text-slate-400"/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search conversations" className={`w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm ${focusRing}`}/></label>
         <nav aria-label="Conversation history" className="mt-3 min-h-20 flex-1 overflow-y-auto">{visible.map(c => <button key={c.id} disabled={busy} aria-current={active?.id === c.id && view === 'Ask' ? 'true' : undefined} onClick={() => { setActive(c); setView('Ask'); setDrawer(false); }} className={`mb-1 block w-full truncate rounded-lg p-3 text-left text-sm disabled:opacity-50 ${active?.id === c.id ? 'bg-white text-teal-800' : 'text-slate-600 hover:bg-white/60'} ${focusRing}`}>{c.title}</button>)}{!visible.length && <p className="px-2 py-4 text-xs leading-5 text-slate-500">{query ? 'No matching conversations.' : connected ? 'Your conversations will appear here.' : 'Connect to view your private preview history.'}</p>}</nav>
@@ -119,10 +119,10 @@ export default function WhatsMediAiWorkspace() {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex min-h-20 items-center justify-between gap-3 border-b border-slate-100 bg-white px-4 sm:px-8"><div className="flex min-w-0 items-center gap-3"><button onClick={() => setDrawer(!drawer)} aria-expanded={drawer} aria-controls="workspace-navigation" aria-label="Open workspace navigation" className={`rounded-lg p-2 lg:hidden ${focusRing}`}><Menu size={22}/></button><div><p className="text-sm font-semibold">{identity.displayName}</p><p className="mt-0.5 text-xs text-slate-500">{identity.descriptor}</p></div></div><span role="status" className="shrink-0 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900">{view === 'Ask' ? 'Synthetic preview' : view === 'Family' ? 'Planned' : 'Private records'}</span></header>
-        <div className="border-b border-slate-100 bg-white px-5 py-3 text-xs leading-5 text-slate-500"><ShieldCheck size={14} aria-hidden="true" className="mr-1 inline"/>Personal health records are not connected to this synthetic conversation. Today, Next, My Health and My Care use your authenticated personal account.</div>
+        <div className="border-b border-slate-100 bg-white px-5 py-3 text-xs leading-5 text-slate-500"><ShieldCheck size={14} aria-hidden="true" className="mr-1 inline"/>Today, Next, My Health and My Care use your signed-in account. Ask demo is a separate fictional conversation.</div>
         <div id="workspace-content" className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-7 sm:px-8 lg:py-10">
           {view === 'Ask' ? <div className="grid flex-1 gap-6 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start"><div className="flex min-w-0 flex-col">
-            <section className="mx-auto w-full max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.18em] text-teal-700">Ask WhatsMedi</p><h1 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">How can I help with your health today?</h1><p className="mt-4 max-w-2xl text-sm leading-6 text-slate-500">One place to start. A continuing relationship, with your permissions in control.</p>
+            <section className="mx-auto w-full max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.18em] text-teal-700">Ask demo</p><h1 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">Try a fictional conversation</h1><p className="mt-4 max-w-2xl text-sm leading-6 text-slate-500">Use My Care for your own requests and next steps. This demonstration accepts sample messages only.</p>
               <nav aria-label="Explore seeker journeys" className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {[
                   { label: 'Understand a report', href: '/seekers/understand-medical-report' },
