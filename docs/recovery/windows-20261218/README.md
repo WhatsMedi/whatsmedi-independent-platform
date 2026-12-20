@@ -7,7 +7,7 @@ This private branch preserves development history separately from the applicatio
 | Exact copies in this recovery folder | 2,044 |
 | Sanitized or re-encoded snapshots in this folder | 733 |
 | Existing Git history, equivalent after CRLF normalization | 969 |
-| Offline only, no content in this snapshot | 2,385 |
+| Encrypted backup only, no content in this snapshot | 2,385 |
 
 The 2,777 versions in this folder include 2,754 archive objects, 16 governance documents and 7 brand icons. The archives contain code, historical SQL, project notes and other documentation. The manifest inside each archive records source paths and SHA-256 checksums. Modified snapshots can contain placeholders for contact details, local paths and identifiers. Refer to the stored Git ID for the exact version preserved here. Do not run these files or apply historical migrations directly.
 
@@ -21,7 +21,7 @@ Use a full Git clone of this recovery branch. In this directory with Python 3.10
 
 The 969 history matches have matching text after line-ending normalization. Exact source bytes may differ. Their original review flags remain in the inventory.
 
-## Offline exclusions
+## Excluded from the screened collection
 
 | Reason | Versions |
 |---|---:|
@@ -34,4 +34,6 @@ The 969 history matches have matching text after line-ending normalization. Exac
 | Remaining sensitive indicators | 3 |
 | Historical graphics | 2 |
 
-These entries have IDs and dispositions only. Screening flags are precautionary and do not establish that a secret or personal record is present. Preserve the encrypted offline originals and their Windows account. This branch is not a complete independent backup. Historical claims do not certify current release behavior.
+The original inventory label “Offline only” refers to this screened collection. All 6,131 originals, including the 2,385 exclusions, are now preserved in the [separate encrypted backup](https://github.com/WhatsMedi/whatsmedi-independent-platform/tree/f6637dc23aae47a163863e62b0413b191aa71fd5). The encrypted index contains the original paths. The key is held separately by the owner. Do not merge the backup branch into a deployment branch or store the key in Git.
+
+A fresh download of all 11 parts passed decryption and integrity checks for 504,652,174 source bytes. The original Windows profile and disks are no longer needed for these versions. This does not include a live database backup. Historical inclusion does not mean the code has been activated in the application.
