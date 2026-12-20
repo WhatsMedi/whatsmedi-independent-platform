@@ -38,6 +38,8 @@ function demo() {
 
 export function PharmacyNetworkDashboard() {
   const [showDemo, setShowDemo] = useState(false);
+  const [statusRevision, setStatusRevision] = useState(0);
+  const invalidateStatus = () => setStatusRevision(value => value + 1);
   const example = showDemo ? demo() : null;
   return <section className="space-y-5 rounded-2xl border p-5" aria-labelledby="wpn-dashboard-title">
     <header>
@@ -48,9 +50,14 @@ export function PharmacyNetworkDashboard() {
     <div className="grid gap-3 sm:grid-cols-2">
       {WPN_DASHBOARD_MODULES.map(([title, status]) => <article key={title} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-600">{status}</p></article>)}
     </div>
-    <PrivateWorkspaceStatus />
-    <PrivateCredentialWorkspace />
-    <PrivateStockWorkspace />
+    <nav aria-label="Pharmacy workspace sections" className="flex flex-wrap gap-2">
+      <a href="#wpn-status" className="rounded-lg border px-3 py-2 text-sm font-semibold">Backend status</a>
+      <a href="#wpn-credentials" className="rounded-lg border px-3 py-2 text-sm font-semibold">Licence &amp; pharmacist</a>
+      <a href="#wpn-stock" className="rounded-lg border px-3 py-2 text-sm font-semibold">Stock &amp; website draft</a>
+    </nav>
+    <div id="wpn-status" className="scroll-mt-4"><PrivateWorkspaceStatus key={statusRevision} invalidated={statusRevision > 0} /></div>
+    <div id="wpn-credentials" className="scroll-mt-4"><PrivateCredentialWorkspace onStatusInvalidated={invalidateStatus} /></div>
+    <div id="wpn-stock" className="scroll-mt-4"><PrivateStockWorkspace onStatusInvalidated={invalidateStatus} /></div>
     <button type="button" aria-expanded={showDemo} onClick={() => setShowDemo(v => !v)} className="rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-800">{showDemo ? 'Hide fictional example' : 'View fictional readiness example'}</button>
     {example && <div className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
       <p className="text-xs font-semibold text-amber-900">FICTIONAL DATA ONLY — NOT YOUR PHARMACY</p>

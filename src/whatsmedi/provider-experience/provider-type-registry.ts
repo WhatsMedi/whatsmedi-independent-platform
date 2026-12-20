@@ -26,7 +26,7 @@ export const PROVIDER_TYPE_REGISTRY = {
 export type ProviderType = keyof typeof PROVIDER_TYPE_REGISTRY;
 export const PROVIDER_TYPES = Object.keys(PROVIDER_TYPE_REGISTRY) as ProviderType[];
 export const isProviderType = (value: unknown): value is ProviderType =>
-  typeof value === 'string' && value in PROVIDER_TYPE_REGISTRY;
+  typeof value === 'string' && Object.prototype.hasOwnProperty.call(PROVIDER_TYPE_REGISTRY, value);
 
 /**
  * Public provider discovery has fourteen frozen categories. This mapping keeps
