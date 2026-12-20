@@ -1,26 +1,37 @@
-# WhatsMedi historical recovery
+# WhatsMedi historical source recovery
 
-The recovery branch preserves historical versions outside the running application. The inventory lists all 6,131 Git blob IDs. A row alone does not mean the file has been transferred.
+This private branch preserves development history separately from the application. The [inventory](inventory.csv) has one row for each of 6,131 original Git blob IDs. Files in the archives are historical snapshots, not live application changes. Multiple versions of a source path may be present.
 
-| Recovery status | Versions | Location |
-|---|---:|---|
-| code | 1,183 | code.tar.xz |
-| records | 728 | records.tar.xz |
-| governance snapshot | 16 | Source commit directories |
-| brand icon | 7 | public/brand under this folder |
-| canonical LF equivalent | 811 | Equivalent text in existing history after line-ending normalization |
-| supplement exact | 20 | supplement.tar.xz |
-| supplement with phone redaction | 76 | supplement.tar.xz |
-| Other review categories | 3,290 | Retained offline for further review |
+| Location or treatment | Versions |
+|---|---:|
+| Exact copies in this recovery folder | 2,044 |
+| Sanitized or re-encoded snapshots in this folder | 733 |
+| Existing Git history, equivalent after CRLF normalization | 969 |
+| Offline only, no content in this snapshot | 2,385 |
 
-The code and records archives contain byte-preserved files under objects/BLOB_ID and a manifest.json mapping them to source paths and SHA-256 digests. Multiple versions at a path are intentional. Historical paths and links may no longer resolve. Approval statements in historical documents do not certify current behavior.
+The 2,777 versions in this folder include 2,754 archive objects, 16 governance documents and 7 brand icons. The archives contain code, historical SQL, project notes and other documentation. The manifest inside each archive records source paths and SHA-256 checksums. Modified snapshots can contain placeholders for contact details, local paths and identifiers. Refer to the stored Git ID for the exact version preserved here. Do not run these files or apply historical migrations directly.
 
-The supplement replaces WhatsApp link numbers with DEMO_NUMBER in 76 snapshots. Use source_ids in its manifest to map original blob IDs to the archived IDs. Use the archived ID when restoring a redacted file.
+## Finding and recovering a file
 
-From this folder, run `python recover.py` to verify all three archives. To recover a single file under a new name, run `python recover.py BLOB_ID OUTPUT_PATH`. Inspect historical code before using it. Never copy a whole archive into the application.
+Use a full Git clone of this recovery branch. In this directory with Python 3.10 or later, run:
 
-## Archive SHA-256 checksums
+- `python recover.py` to verify the five archives and inventory mappings.
+- `python recover.py --find assurance.ts` to search indexed paths.
+- `python recover.py ORIGINAL_GIT_ID NEW_FILE` to recover one stored version to an unused filename. Use the first column of the CSV. Direct snapshots and historical matches require the Git object database.
 
-- code.tar.xz 8cfe26dc917e7e0c44796976fc35f28e916f052b5750965022bf535cc7a48abd
-- records.tar.xz 16e28ff5968869d11fd8dc697d1b2d74c50737051a24a98cd2054a81c4cf9da8
-- supplement.tar.xz a31d15013ab5722f0b12771879ead5cd9baa81d50e2df9f7d7cf32d00932b9c7
+The 969 history matches have matching text after line-ending normalization. Exact source bytes may differ. Their original review flags remain in the inventory.
+
+## Offline exclusions
+
+| Reason | Versions |
+|---|---:|
+| Browser screenshots | 1,255 |
+| Generated evidence and reports | 871 |
+| Security screening | 129 |
+| Data screening | 51 |
+| Private configuration | 42 |
+| Operational material | 32 |
+| Remaining sensitive indicators | 3 |
+| Historical graphics | 2 |
+
+These entries have IDs and dispositions only. Screening flags are precautionary and do not establish that a secret or personal record is present. Preserve the encrypted offline originals and their Windows account. This branch is not a complete independent backup. Historical claims do not certify current release behavior.
