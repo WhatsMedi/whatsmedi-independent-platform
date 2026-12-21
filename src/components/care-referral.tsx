@@ -1,4 +1,5 @@
 'use client';
+import { ReferralTransfer } from './referral-transfer';
 import { useState } from 'react';
 const label = (value: string) => value.toLowerCase().replaceAll('_', ' ');
 export function CareReferral({ id, provider = false }: { id: string; provider?: boolean }) {
@@ -39,14 +40,15 @@ export function CareReferral({ id, provider = false }: { id: string; provider?: 
       {data && (
         <>
           <p>
-            This suggestion stays between the patient and the current provider. No booking or
-            transfer of records occurs.
+            A suggestion is private until the patient chooses a recipient and sends a referral. No
+            appointment is booked.
           </p>
           {data.category && data.state ? (
             <>
               <p className="font-medium capitalize">
                 {label(data.category)} · {label(data.state)}
               </p>
+              {data.state === 'interested' && <ReferralTransfer id={id} provider={provider} />}
               {!provider && data.state === 'suggested' && (
                 <div className="flex gap-2">
                   <button

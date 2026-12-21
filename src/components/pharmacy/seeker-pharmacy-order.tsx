@@ -1,5 +1,6 @@
 'use client';
 
+import { OnlinePayment } from './online-payment';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import {
@@ -11,6 +12,7 @@ import {
 } from './pharmacy-page-primitives';
 
 type Model = {
+  onlinePayment?: boolean;
   request?: { id: string };
   projection?: { state?: string };
   paymentState?: string;
@@ -75,6 +77,15 @@ export function SeekerPharmacyOrder({
           </p>
         ) : null}
       </section>
+      {model.onlinePayment &&
+        model.request?.id === orderId &&
+        accepted?.currency === 'INR' &&
+        Number.isSafeInteger(accepted.totalMinor) &&
+        accepted.totalMinor >= 100 &&
+        model.projection?.state === 'ORDERED' &&
+        model.paymentState === 'EXTERNAL_CONFIRMATION_REQUIRED' && (
+          <OnlinePayment requestId={orderId} amount={accepted.totalMinor} />
+        )}
       <div className="mt-6">
         <PharmacyTimeline
           items={(model.timeline ?? []).map(

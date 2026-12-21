@@ -139,7 +139,9 @@ function PersonalRecordsRequest({
           </button>
         </div>
       )}
-      {state === 'ready' && <CareNextStep />}
+      {state === 'ready' && (
+        <CareNextStep key={data?.questionProvider ?? 'guided'} provider={data?.questionProvider} />
+      )}
       {view === 'care' && (state === 'ready' || state === 'setup') && <FamilyAccess />}
       {view === 'care' && state === 'ready' && (
         <nav

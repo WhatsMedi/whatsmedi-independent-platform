@@ -8,7 +8,14 @@ import { requireAuthenticatedSeeker } from '@/lib/auth/seeker';
 import { toErrorResponse } from '@/lib/auth/account';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { getSeekerContinuitySnapshot } from '@/whatsmedi/carenetwork/seeker-continuity-service';
-type Body = { conversation_id?: string; message?: string; idempotency_key?: string };
+import { routeQuestion } from '@/whatsmedi/medcaregpt/question-routing';
+type Body = {
+  aiConsent?: boolean;
+  approvedProvider?: string;
+  conversation_id?: string;
+  message?: string;
+  idempotency_key?: string;
+};
 export async function POST(request: Request) {
   try {
     if (
@@ -115,10 +122,40 @@ export async function POST(request: Request) {
           .select('id')
           .single();
     if (userTurn.error || !userTurn.data) throw userTurn.error ?? new Error('user turn failed');
+    const routed = await routeQuestion(
+      body.message,
+      seeker,
+      body.aiConsent === true,
+      body.approvedProvider
+    );
+    if (!routed.question) {
+      const reply = routed.reply ?? 'Choose a guided question.';
+      const saved = await db
+        .from('whatsmedi_seeker_turns')
+        .insert({
+          conversation_id: conversationId,
+          role: 'assistant',
+          content: reply,
+          idempotency_key: body.idempotency_key,
+          grounded: false,
+          safety_result: routed.handoff ? 'handoff' : 'safe',
+        })
+        .select('id')
+        .single();
+      if (saved.error || !saved.data) throw new Error('Could not save answer');
+      return NextResponse.json({
+        conversation_id: conversationId,
+        user_turn_id: userTurn.data.id,
+        assistant_turn_id: saved.data.id,
+        response: reply,
+        grounded: false,
+      });
+    }
+    const question = routed.question;
     const continuity = await getSeekerContinuitySnapshot();
     const summaryOnly =
-      !/hba1c|report|result|trend|improved/i.test(body.message) ||
-      /pending|what should i do next|waiting for me|follow.?up/i.test(body.message);
+      !/hba1c|report|result|trend|improved/i.test(question) ||
+      /pending|what should i do next|waiting for me|follow.?up/i.test(question);
     const observations = summaryOnly
       ? { data: [], error: null }
       : await db
@@ -161,7 +198,7 @@ export async function POST(request: Request) {
         reportDate: '',
         continuity,
       };
-      const answer = answerSeekerTurn(body.message, buildSeekerContext(evidence, seeker.personId));
+      const answer = answerSeekerTurn(question, buildSeekerContext(evidence, seeker.personId));
       const assistant = await db
         .from('whatsmedi_seeker_turns')
         .insert({
@@ -209,7 +246,7 @@ export async function POST(request: Request) {
       reportDate: String(observation.data.measured_at).slice(0, 10),
       continuity,
     };
-    const answer = answerSeekerTurn(body.message, buildSeekerContext(evidence, seeker.personId));
+    const answer = answerSeekerTurn(question, buildSeekerContext(evidence, seeker.personId));
     const assistant = await db
       .from('whatsmedi_seeker_turns')
       .insert({

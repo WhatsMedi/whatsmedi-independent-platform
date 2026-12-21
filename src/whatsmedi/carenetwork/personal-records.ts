@@ -17,6 +17,7 @@ export type PersonalRecordGroup = {
   limited: boolean;
 };
 export type PersonalRecords = {
+  questionProvider?: string;
   view: PersonalRecordsView;
   generatedAt: string;
   groups: PersonalRecordGroup[];
@@ -180,5 +181,16 @@ export async function readPersonalRecords(view: PersonalRecordsView): Promise<Pe
       return { id: definition.id, label: definition.label, items, limited: rows.length > 100 };
     })
   );
-  return { view, generatedAt: new Date().toISOString(), groups };
+  let questionProvider: string | undefined;
+  if (process.env.WHATSMEDI_QUESTION_AI === 'enabled') {
+    const { data } = await db
+      .from('whatsmedi_ai_config')
+      .select('provider')
+      .eq('account_id', seeker.accountId)
+      .eq('enabled', true)
+      .maybeSingle();
+    if (data && ['openai', 'anthropic', 'google'].includes(data.provider))
+      questionProvider = data.provider;
+  }
+  return { view, questionProvider, generatedAt: new Date().toISOString(), groups };
 }

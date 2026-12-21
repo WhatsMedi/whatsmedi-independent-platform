@@ -2,8 +2,11 @@
 
 import { useRef, useState } from 'react';
 
-export function CareNextStep() {
+export function CareNextStep({ provider }: { provider?: string }) {
   const [question, setQuestion] = useState('What should I do next?');
+  const [draft, setDraft] = useState('');
+  const [consent, setConsent] = useState(false);
+  const custom = question === 'custom';
   const pending = useRef<string | null>(null);
   const locked = useRef(false);
   const [loading, setLoading] = useState(false);
@@ -25,7 +28,9 @@ export function CareNextStep() {
         cache: 'no-store',
         signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
-          message: question,
+          message: custom ? draft.trim() : question,
+          aiConsent: custom && consent,
+          approvedProvider: custom ? provider : undefined,
           idempotency_key: pending.current,
         }),
       });
@@ -59,6 +64,8 @@ export function CareNextStep() {
         value={question}
         onChange={(e) => {
           setQuestion(e.target.value);
+          setConsent(false);
+          setDraft('');
           setAnswer('');
           setError('');
           pending.current = null;
@@ -66,14 +73,48 @@ export function CareNextStep() {
       >
         <option>What should I do next?</option>
         <option>What did my report say about HbA1c?</option>
+        {provider && <option value="custom">Ask in my own words</option>}
       </select>
+      {custom && (
+        <div className="space-y-2 text-sm">
+          <textarea
+            className="w-full rounded-xl border bg-white p-3"
+            aria-label="Your question"
+            maxLength={400}
+            disabled={loading}
+            placeholder="What follow-ups are waiting for me?"
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              setConsent(false);
+              pending.current = null;
+              setError('');
+              setAnswer('');
+            }}
+          />
+          <p>
+            Leave out names, contact details and medical history. For urgent concerns, seek human
+            help.
+          </p>
+          <label>
+            <input
+              type="checkbox"
+              disabled={loading}
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />{' '}
+            I agree to send this question to {provider} to identify the topic. My records stay in
+            WhatsMedi.
+          </label>
+        </div>
+      )}
       <p className="mt-1 text-sm text-slate-700">
         Answers use your follow-ups or your latest verified, linked HbA1c result. This saves the
         question and answer to your signed-in conversation.
       </p>
       <button
         type="button"
-        disabled={loading}
+        disabled={loading || (custom && (!consent || !draft.trim()))}
         onClick={() => void ask()}
         className="mt-3 min-h-11 rounded-xl bg-teal-800 px-4 font-semibold text-white disabled:opacity-60"
       >

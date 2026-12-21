@@ -18,12 +18,20 @@ export async function GET(
     if (result?.request?.id === requestId) {
       const detail = await db
         .from('wm_bridge_requests')
-        .select('payment_state,fulfilment_stage')
+        .select('binding_id,payment_state,fulfilment_stage,exception_state')
         .eq('id', requestId)
         .eq('account_id', p.accountId)
         .eq('customer_id', p.customerId)
         .eq('person_id', p.personId)
         .maybeSingle();
+      result.onlinePayment =
+        !!detail.data &&
+        !detail.data.exception_state &&
+        process.env.WHATSMEDI_RAZORPAY === 'enabled' &&
+        !!process.env.RAZORPAY_KEY_ID &&
+        !!process.env.RAZORPAY_KEY_SECRET &&
+        !!process.env.RAZORPAY_WEBHOOK_SECRET &&
+        detail.data.binding_id === process.env.WHATSMEDI_RAZORPAY_BINDING;
       result.paymentState = detail.data?.payment_state ?? 'UNAVAILABLE';
       result.fulfilmentStage = detail.data?.fulfilment_stage ?? null;
     }
