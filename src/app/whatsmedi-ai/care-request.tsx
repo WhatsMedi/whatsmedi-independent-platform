@@ -1,5 +1,6 @@
 'use client';
 
+import { CareReferral } from '@/components/care-referral';
 import { useRef, useState } from 'react';
 import type { SeekerProviderStatus } from '@/whatsmedi/carenetwork/seeker-return';
 
@@ -114,6 +115,7 @@ export function CareRequest({ id }: { id: string }) {
               {status.followUp.status.replaceAll('_', ' ')}
             </p>
           )}
+          {['accepted', 'completed'].includes(status.state) && <CareReferral id={id} />}
           {question && (
             <div className="space-y-2">
               {!status.message.includes(question.question) && <p>{question.question}</p>}

@@ -1,4 +1,5 @@
 'use client';
+import { CareReferral } from '@/components/care-referral';
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { ProviderRequest, ProviderState } from '@/whatsmedi/carenetwork/service';
@@ -207,6 +208,9 @@ function RequestCard({ request, canWrite }: { request: ProviderRequest; canWrite
         </>
       )}
       <p role="status">{message}</p>
+      {canWrite && ['accepted', 'completed'].includes(request.state) && (
+        <CareReferral provider id={request.requestId} />
+      )}
     </article>
   );
 }

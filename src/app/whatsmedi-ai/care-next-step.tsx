@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 
 export function CareNextStep() {
+  const [question, setQuestion] = useState('What should I do next?');
   const pending = useRef<string | null>(null);
   const locked = useRef(false);
   const [loading, setLoading] = useState(false);
@@ -24,7 +25,7 @@ export function CareNextStep() {
         cache: 'no-store',
         signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
-          message: 'What should I do next?',
+          message: question,
           idempotency_key: pending.current,
         }),
       });
@@ -41,7 +42,7 @@ export function CareNextStep() {
       setAnswer(result.response);
       pending.current = null;
     } catch {
-      setError('Your summary could not be loaded. Retry to check the same request.');
+      setError('Your answer could not be loaded. Retry to check the same request.');
     } finally {
       locked.current = false;
       setLoading(false);
@@ -50,10 +51,25 @@ export function CareNextStep() {
 
   return (
     <section className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-5">
-      <h2 className="font-semibold">What should I do next?</h2>
+      <h2 className="font-semibold">Ask about my records</h2>
+      <select
+        aria-label="Question about my records"
+        className="my-2 w-full rounded-xl border bg-white p-3"
+        disabled={loading}
+        value={question}
+        onChange={(e) => {
+          setQuestion(e.target.value);
+          setAnswer('');
+          setError('');
+          pending.current = null;
+        }}
+      >
+        <option>What should I do next?</option>
+        <option>What did my report say about HbA1c?</option>
+      </select>
       <p className="mt-1 text-sm text-slate-700">
-        Use your current care records to summarize the next step. This saves the question and answer
-        to your signed-in conversation.
+        Answers use your follow-ups or your latest verified, linked HbA1c result. This saves the
+        question and answer to your signed-in conversation.
       </p>
       <button
         type="button"
@@ -61,7 +77,7 @@ export function CareNextStep() {
         onClick={() => void ask()}
         className="mt-3 min-h-11 rounded-xl bg-teal-800 px-4 font-semibold text-white disabled:opacity-60"
       >
-        {loading ? 'Checking…' : error ? 'Retry' : answer ? 'Update summary' : 'Show my next step'}
+        {loading ? 'Checking…' : error ? 'Retry' : answer ? 'Refresh answer' : 'Show answer'}
       </button>
       <p role="status" className="mt-2 text-sm">
         {error || answer}

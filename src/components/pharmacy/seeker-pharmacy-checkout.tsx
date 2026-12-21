@@ -22,6 +22,7 @@ type ReadModel = {
     expiresAt?: string;
   }>;
   paymentState?: string;
+  fulfilmentStage?: string | null;
   timeline?: Array<{ state: string; occurredAt?: string }>;
 };
 
@@ -72,7 +73,10 @@ export function SeekerPharmacyCheckout({ requestId }: { requestId: string }) {
             <PharmacyEmptyState message="No persisted quote is available yet." />
           )}
           <p className="mt-3 text-sm text-slate-700">
-            Payment: {model.paymentState ?? 'EXTERNAL_CONFIRMATION_REQUIRED'}
+            Payment: {(model.paymentState ?? 'UNAVAILABLE').replaceAll('_', ' ')}
+            {model.fulfilmentStage && (
+              <> · Delivery: {model.fulfilmentStage.replaceAll('_', ' ')}</>
+            )}
           </p>
         </section>{' '}
         {quote && model.request?.id === requestId && model.projection?.state === 'QUOTED' && (

@@ -14,6 +14,7 @@ type Model = {
   request?: { id: string };
   projection?: { state?: string };
   paymentState?: string;
+  fulfilmentStage?: string | null;
   quotes?: Array<{ version: number; totalMinor: number; currency: string; status: string }>;
   timeline?: Array<{ state: string; occurredAt?: string }>;
 };
@@ -65,7 +66,8 @@ export function SeekerPharmacyOrder({
           <PharmacyStateBadge state={model.projection?.state ?? 'PENDING'} />
         </div>
         <p className="mt-3 text-sm text-slate-700">
-          Payment: {model.paymentState ?? 'EXTERNAL_CONFIRMATION_REQUIRED'}
+          Payment: {(model.paymentState ?? 'UNAVAILABLE').replaceAll('_', ' ')}
+          {model.fulfilmentStage && <> · Delivery: {model.fulfilmentStage.replaceAll('_', ' ')}</>}
         </p>
         {accepted ? (
           <p className="mt-2 text-sm text-slate-700">

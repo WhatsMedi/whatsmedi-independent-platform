@@ -1,5 +1,6 @@
 'use client';
 
+import { Prescription, type Attachment } from './prescription';
 import Link from 'next/link';
 import { FormEvent, useRef, useEffect, useState } from 'react';
 
@@ -17,6 +18,18 @@ export function SeekerPharmacyRequest({
   const lockedBinding = repeat?.bindingId;
   const [options, setOptions] = useState<RequestOptions | null>(null);
   const [bindingId, setBindingId] = useState('');
+  const [attachment, setAttachment] = useState<Attachment | null>(null);
+  const [uploading, setUploading] = useState(false);
+  function changeFile(file: Attachment | null) {
+    setAttachment(file);
+    setConsentAcknowledged(false);
+    if (!file)
+      setItems((previous) =>
+        previous.filter((id) =>
+          options?.catalogue.some((i) => i.catalogueId === id && !i.prescriptionRequired)
+        )
+      );
+  }
   const [items, setItems] = useState<string[]>([]);
   const [consentAcknowledged, setConsentAcknowledged] = useState(false);
   const [status, setStatus] = useState('Loading only authorised pharmacy request choices…');
@@ -57,6 +70,12 @@ export function SeekerPharmacyRequest({
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy || submitted) return;
+    if (uploading) return;
+    if (attachment && attachment.expiresAt <= Date.now()) {
+      changeFile(null);
+      setStatus('Upload permission expired. Attach your prescription again.');
+      return;
+    }
     if (!bindingId || !items.length || !consentAcknowledged) {
       setStatus(
         'Select an authorised pharmacy connection, at least one permitted item, and acknowledge the review boundary.'
@@ -65,7 +84,12 @@ export function SeekerPharmacyRequest({
     }
     setBusy(true);
     try {
-      const payload = JSON.stringify({ bindingId, items, repeat });
+      const payload = JSON.stringify({
+        bindingId,
+        items,
+        repeat,
+        documentId: attachment?.documentId,
+      });
       if (retry.current?.payload !== payload) retry.current = { payload, key: crypto.randomUUID() };
       const key = retry.current.key;
       const response = await fetch('/api/v1/whatsmedi/pharmacy/requests', {
@@ -74,7 +98,8 @@ export function SeekerPharmacyRequest({
         body: JSON.stringify({
           bindingId,
           items,
-          documentIds: [],
+          documentIds: attachment ? [attachment.documentId] : [],
+          uploadGrant: attachment?.uploadGrant,
           ...(repeat
             ? {
                 ...repeat,
@@ -112,24 +137,22 @@ export function SeekerPharmacyRequest({
           <p className="text-sm font-medium text-teal-700">WhatsMedi Pharmacy™ · Secure Request</p>
           <h1 className="mt-2 text-3xl font-semibold">Request permitted pharmacy items</h1>
           <p className="mt-3 text-slate-600">
-            This account-only form uses the canonical WhatsMedi pharmacy request service. It does
-            not collect prescription files here, expose a pharmacy inbox, create an order, or
-            confirm availability, payment or fulfilment.
+            Select items for pharmacist review. Availability and payment are confirmed separately.
           </p>
         </header>
-        <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          Prescription submission remains a separate private-storage and scan-gated flow. It is
-          unavailable until those controls are accepted in the active environment.
-        </p>
         <form className="space-y-5" onSubmit={submit}>
           {options?.bindings.length ? (
             <fieldset>
               <legend className="font-medium">Authorised pharmacy connection</legend>
               <select
-                disabled={!!lockedBinding || busy || !!submitted}
+                disabled={!!lockedBinding || uploading || busy || !!submitted}
                 className="mt-2 w-full rounded border p-3"
                 value={bindingId}
-                onChange={(event) => setBindingId(event.target.value)}
+                onChange={(event) => {
+                  changeFile(null);
+                  setItems([]);
+                  setBindingId(event.target.value);
+                }}
               >
                 {options.bindings.map((binding) => (
                   <option key={binding.bindingId} value={binding.bindingId}>
@@ -139,6 +162,15 @@ export function SeekerPharmacyRequest({
               </select>
             </fieldset>
           ) : null}
+          {bindingId && options?.catalogue.some((i) => i.prescriptionRequired) && (
+            <Prescription
+              key={bindingId}
+              bindingId={bindingId}
+              disabled={busy || !!submitted}
+              onBusy={setUploading}
+              onChange={changeFile}
+            />
+          )}
           <fieldset>
             <legend className="font-medium">Permitted catalogue items</legend>
             {options?.catalogue.length ? (
@@ -150,14 +182,19 @@ export function SeekerPharmacyRequest({
                   >
                     <input
                       checked={items.includes(item.catalogueId)}
-                      disabled={item.prescriptionRequired || busy || !!submitted}
+                      disabled={
+                        (item.prescriptionRequired && !attachment) ||
+                        uploading ||
+                        busy ||
+                        !!submitted
+                      }
                       onChange={() => toggleItem(item.catalogueId)}
                       type="checkbox"
                     />
                     <span>{item.catalogueId}</span>
                     {item.prescriptionRequired ? (
                       <small className="text-amber-700">
-                        Prescription required — secure upload gate unavailable
+                        {attachment ? 'Prescription attached' : 'Cleared prescription required'}
                       </small>
                     ) : null}
                   </label>
@@ -181,7 +218,13 @@ export function SeekerPharmacyRequest({
           </label>
           <button
             className="rounded bg-teal-700 px-4 py-3 font-medium text-white disabled:opacity-50"
-            disabled={busy || !!submitted || !options?.bindings.length || !options.catalogue.length}
+            disabled={
+              uploading ||
+              busy ||
+              !!submitted ||
+              !options?.bindings.length ||
+              !options.catalogue.length
+            }
             type="submit"
           >
             {busy ? 'Submitting securely…' : 'Submit for pharmacist review'}
