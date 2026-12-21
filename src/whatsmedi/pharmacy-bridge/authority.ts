@@ -1,15 +1,6 @@
-import {
-  createHash,
-  createHmac,
-  randomUUID,
-  timingSafeEqual,
-} from 'node:crypto';
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import {
-  getCurrentAccount,
-  UnauthorizedError,
-  ForbiddenError,
-} from '@/lib/auth/account';
+import { getCurrentAccount, UnauthorizedError, ForbiddenError } from '@/lib/auth/account';
 import { supabaseAdmin } from '@/lib/automations/admin-client';
 export class BridgeError extends Error {
   constructor(
@@ -46,23 +37,15 @@ export type UploadGrant = Principal & {
 };
 export const isUuid = (value: unknown): value is string =>
   typeof value === 'string' &&
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
-    value
-  );
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 export function secretFor(b: Binding) {
   if (!/^WHATSMEDI_BRIDGE_KEY_[A-Z0-9_]+$/.test(b.secret_ref))
     throw new BridgeError('binding_config_invalid', 503);
   const secret = process.env[b.secret_ref];
-  if (!secret || secret.length < 32)
-    throw new BridgeError('binding_unavailable', 503);
+  if (!secret || secret.length < 32) throw new BridgeError('binding_unavailable', 503);
   return secret;
 }
-export function issueGrant(
-  p: Principal,
-  bindingId: string,
-  secret: string,
-  now = Date.now()
-) {
+export function issueGrant(p: Principal, bindingId: string, secret: string, now = Date.now()) {
   if (secret.length < 32) throw new BridgeError('weak_grant_key', 503);
   const grant: UploadGrant = {
     ...p,
@@ -74,10 +57,7 @@ export function issueGrant(
   const payload = Buffer.from(JSON.stringify(grant)).toString('base64url');
   return {
     grant,
-    token:
-      payload +
-      '.' +
-      createHmac('sha256', secret).update(payload).digest('base64url'),
+    token: payload + '.' + createHmac('sha256', secret).update(payload).digest('base64url'),
   };
 }
 export function verifyGrant(
@@ -87,20 +67,13 @@ export function verifyGrant(
   secret: string,
   now = Date.now()
 ): UploadGrant {
-  if (secret.length < 32 || token.length > 4096)
-    throw new BridgeError('upload_denied');
+  if (secret.length < 32 || token.length > 4096) throw new BridgeError('upload_denied');
   const parts = token.split('.');
-  if (
-    parts.length !== 2 ||
-    parts.some((x) => !x || !/^[A-Za-z0-9_-]+$/.test(x))
-  )
+  if (parts.length !== 2 || parts.some((x) => !x || !/^[A-Za-z0-9_-]+$/.test(x)))
     throw new BridgeError('upload_denied');
   const expected = createHmac('sha256', secret).update(parts[0]).digest(),
     received = Buffer.from(parts[1], 'base64url');
-  if (
-    received.length !== expected.length ||
-    !timingSafeEqual(received, expected)
-  )
+  if (received.length !== expected.length || !timingSafeEqual(received, expected))
     throw new BridgeError('upload_denied');
   let g: UploadGrant;
   try {
@@ -127,26 +100,25 @@ export function verifyGrant(
 export async function principal(): Promise<{
   p: Principal;
   db: SupabaseClient;
+  sessionDb: SupabaseClient;
 }> {
   const ctx = await getCurrentAccount(),
     db = supabaseAdmin();
   const { data: session, error: se } = await ctx.supabase.auth.getSession();
-  if (se || !session.session?.access_token)
-    throw new BridgeError('authentication_required', 401);
+  if (se || !session.session?.access_token) throw new BridgeError('authentication_required', 401);
   // The account context already verifies the signed-in user with getUser().
   // Resolve the consent-bound person through the original server-only bridge
   // contract. The contact-based, auth.uid()-dependent legacy resolver is
   // incompatible with an administrative client and must not be a fallback.
-  if (!isUuid(ctx.accountId) || !isUuid(ctx.userId))
-    throw new BridgeError('identity_scope_denied');
+  if (!isUuid(ctx.accountId) || !isUuid(ctx.userId)) throw new BridgeError('identity_scope_denied');
   const personId = await rpc(db, 'wm_bridge_customer_person', {
     p_account: ctx.accountId,
     p_customer: ctx.userId,
   });
-  if (!isUuid(personId))
-    throw new BridgeError('customer_consent_required');
+  if (!isUuid(personId)) throw new BridgeError('customer_consent_required');
   return {
     db,
+    sessionDb: ctx.supabase,
     p: {
       accountId: ctx.accountId,
       customerId: ctx.userId,
@@ -155,17 +127,9 @@ export async function principal(): Promise<{
     },
   };
 }
-export async function binding(
-  db: SupabaseClient,
-  id: unknown,
-  account?: string
-): Promise<Binding> {
+export async function binding(db: SupabaseClient, id: unknown, account?: string): Promise<Binding> {
   if (!isUuid(id)) throw new BridgeError('binding_denied');
-  let query = db
-    .from('wm_bridge_bindings')
-    .select('*')
-    .eq('id', id)
-    .eq('active', true);
+  let query = db.from('wm_bridge_bindings').select('*').eq('id', id).eq('active', true);
   if (account) query = query.eq('account_id', account);
   const { data, error } = await query.maybeSingle();
   if (error || !data) throw new BridgeError('binding_denied');
@@ -175,8 +139,7 @@ export function requireSameOrigin(r: Request) {
   // Next/proxies may reconstruct an internal request URL. The configured
   // application origin is trusted; client forwarded headers never define it.
   const expected = new URL(process.env.NEXT_PUBLIC_SITE_URL || r.url).origin;
-  if (r.headers.get('origin') !== expected)
-    throw new BridgeError('origin_denied');
+  if (r.headers.get('origin') !== expected) throw new BridgeError('origin_denied');
 }
 export async function readBounded(r: Request, limit: number) {
   const reader = r.body?.getReader();
@@ -219,11 +182,7 @@ export function failure(e: unknown) {
     }
   );
 }
-export async function rpc(
-  db: SupabaseClient,
-  name: string,
-  args: Record<string, unknown>
-) {
+export async function rpc(db: SupabaseClient, name: string, args: Record<string, unknown>) {
   const { data, error } = await db.rpc(name, args);
   if (error) {
     const status =
@@ -234,10 +193,7 @@ export async function rpc(
           : error.code === '22023'
             ? 400
             : 503;
-    throw new BridgeError(
-      status === 503 ? 'bridge_unavailable' : 'command_denied',
-      status
-    );
+    throw new BridgeError(status === 503 ? 'bridge_unavailable' : 'command_denied', status);
   }
   return data;
 }

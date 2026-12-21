@@ -1,9 +1,7 @@
-'use client'
-
-import { useState } from 'react'
-import { PharmacyActionBar, PharmacyEmptyState, PharmacyPageHeader, PharmacyPageShell, PharmacyStateBadge } from './pharmacy-page-primitives'
-
-export function SeekerPharmacyRefillReorder({ mode, orderId }: { mode: 'REFILL' | 'REORDER'; orderId?: string }) {
-  const [confirmed, setConfirmed] = useState(false)
-  return <PharmacyPageShell><PharmacyPageHeader title={mode === 'REFILL' ? 'Start a refill' : 'Reorder from a completed order'} purpose="This starts a new Pharmacy request. Previous pricing, availability, payment, fulfilment, and completion are never reused." /><section className="rounded-xl border border-slate-200 bg-white p-5"><div className="flex items-center justify-between"><span className="text-sm text-slate-700">Source context</span><PharmacyStateBadge state={orderId ? `REFERENCE ${orderId}` : 'NEW NEED'} /></div><p className="mt-4 text-sm text-slate-600">Confirm your current need and continue to a fresh pharmacist review and quote. Prescription validity and availability must be checked again.</p><label className="mt-5 flex items-start gap-3 text-sm text-slate-800"><input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} className="mt-1" />I confirm that I currently need this request and understand that a new review, quote, and fulfilment decision are required.</label><PharmacyActionBar><button type="button" disabled={!confirmed} className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Continue to new request</button></PharmacyActionBar>{!confirmed ? <p className="mt-3 text-xs text-slate-500">Current-need confirmation is required before a new request can be created.</p> : null}</section><div className="mt-6"><PharmacyEmptyState message="No request has been created yet. This page does not reactivate the prior order." /></div></PharmacyPageShell>
+import { PharmacyOrdersPage } from '@/whatsmedi/pharmacy/orders-page';
+export function SeekerPharmacyRefillReorder(props: {
+  mode: 'REFILL' | 'REORDER';
+  orderId?: string;
+}) {
+  return <PharmacyOrdersPage key={props.orderId ?? props.mode} {...props} />;
 }

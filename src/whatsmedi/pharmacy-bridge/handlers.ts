@@ -1,3 +1,4 @@
+import { orderHistory } from './order-history';
 import { randomUUID } from 'node:crypto';
 import { supabaseAdmin } from '@/lib/automations/admin-client';
 import { verifyWhatsMediSignature } from '@/lib/integrations/whatsmedi';
@@ -21,14 +22,12 @@ export async function grantHandler(request: Request) {
   try {
     requireSameOrigin(request);
     const { p, db } = await principal();
-    const limit = await checkRateLimit(
-      'bridge:grant:' + p.accountId + ':' + p.customerId,
-      { limit: 8, windowMs: 60_000 }
-    );
+    const limit = await checkRateLimit('bridge:grant:' + p.accountId + ':' + p.customerId, {
+      limit: 8,
+      windowMs: 60_000,
+    });
     if (!limit.success) return rateLimitResponse(limit);
-    const body = JSON.parse(
-        Buffer.from(await readBounded(request, 4096)).toString()
-      ),
+    const body = JSON.parse(Buffer.from(await readBounded(request, 4096)).toString()),
       b = await binding(db, body.bindingId, p.accountId);
     if (
       (body.accountId && body.accountId !== p.accountId) ||
@@ -96,8 +95,7 @@ export async function uploadHandler(request: Request) {
     const uploaded = await db.storage
       .from('whatsmedi-bridge-quarantine')
       .upload(storagePath, data, { contentType: file.type, upsert: false });
-    if (uploaded.error)
-      throw new BridgeError('private_storage_unavailable', 503);
+    if (uploaded.error) throw new BridgeError('private_storage_unavailable', 503);
     return Response.json(
       {
         documentId: id,
@@ -114,10 +112,9 @@ export async function uploadHandler(request: Request) {
 export async function requestHandler(request: Request) {
   try {
     requireSameOrigin(request);
-    const { p, db } = await principal();
-    const body = JSON.parse(
-        Buffer.from(await readBounded(request, 64 * 1024)).toString()
-      ),
+    const context = await principal();
+    const { p, db } = context;
+    const body = JSON.parse(Buffer.from(await readBounded(request, 64 * 1024)).toString()),
       b = await binding(db, body.bindingId, p.accountId);
     if (
       (body.accountId && body.accountId !== p.accountId) ||
@@ -140,30 +137,48 @@ export async function requestHandler(request: Request) {
     if (!['STANDARD', 'REFILL', 'REORDER'].includes(origin))
       throw new BridgeError('invalid_request_origin', 400);
     if (origin !== 'STANDARD') {
-      if (body.currentNeedConfirmed !== true || typeof body.sourceOrderId !== 'string' || !body.sourceOrderId || typeof body.idempotencyKey !== 'string' || !body.idempotencyKey) {
+      if (
+        body.currentNeedConfirmed !== true ||
+        typeof body.sourceOrderId !== 'string' ||
+        !body.sourceOrderId ||
+        typeof body.idempotencyKey !== 'string' ||
+        !body.idempotencyKey
+      ) {
         throw new BridgeError('repeat_request_confirmation_required', 400);
       }
-      if (body.sourceRequestId !== undefined && (typeof body.sourceRequestId !== 'string' || !body.sourceRequestId))
+      if (
+        body.sourceRequestId !== undefined &&
+        (typeof body.sourceRequestId !== 'string' || !body.sourceRequestId)
+      )
         throw new BridgeError('invalid_source_request', 400);
     }
     const key = request.headers.get('idempotency-key');
-    if (!key || key.length > 100)
-      throw new BridgeError('idempotency_key_required', 400);
+    if (!key || key.length > 100) throw new BridgeError('idempotency_key_required', 400);
     if (origin !== 'STANDARD' && body.idempotencyKey !== key)
       throw new BridgeError('idempotency_key_mismatch', 400);
+    if (origin !== 'STANDARD') {
+      if (!isUuid(body.sourceOrderId) || body.sourceRequestId !== body.sourceOrderId)
+        throw new BridgeError('invalid_repeat_source', 400);
+      const [source] = await orderHistory(context, body.sourceOrderId);
+      if (!source?.repeatEligible || source.bindingId !== b.id)
+        throw new BridgeError('repeat_denied');
+    }
     const grant = body.documentIds.length
       ? verifyGrant(String(body.uploadGrant ?? ''), p, b.id, secretFor(b))
       : null;
     const payload = {
         items: body.items,
         documentIds: body.documentIds,
-        repeat: origin === 'STANDARD' ? undefined : {
-          origin,
-          sourceOrderId: body.sourceOrderId,
-          sourceRequestId: body.sourceRequestId ?? null,
-          currentNeedConfirmed: true,
-          idempotencyKey: body.idempotencyKey,
-        },
+        repeat:
+          origin === 'STANDARD'
+            ? undefined
+            : {
+                origin,
+                sourceOrderId: body.sourceOrderId,
+                sourceRequestId: body.sourceRequestId ?? null,
+                currentNeedConfirmed: true,
+                idempotencyKey: body.idempotencyKey,
+              },
       },
       fingerprint = digest(JSON.stringify({ bindingId: b.id, payload }));
     const result = await rpc(db, 'wm_bridge_submit', {
@@ -228,14 +243,9 @@ export async function eventHandler(request: Request) {
       !isUuid(event.requestId) ||
       !Number.isSafeInteger(event.sequence) ||
       event.sequence < 1 ||
-      ![
-        'REQUESTED',
-        'QUOTED',
-        'ORDERED',
-        'FULFILMENT',
-        'COMPLETED',
-        'EXCEPTION',
-      ].includes(event.state) ||
+      !['REQUESTED', 'QUOTED', 'ORDERED', 'FULFILMENT', 'COMPLETED', 'EXCEPTION'].includes(
+        event.state
+      ) ||
       Object.keys(event).some(
         (k) =>
           ![

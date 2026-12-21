@@ -17,13 +17,13 @@ export default async function PharmacyPartnerPage({ params }: { params: Promise<
   await connection();
   const { segments = [] } = await params;
   if (segments.length === 1 && segments[0] === 'request') return <SeekerPharmacyRequest />;
-  if (segments.length === 2 && segments[0] === 'request') return <SeekerPharmacyTransaction requestId={segments[1]} />;
-  if (segments.length === 2 && segments[0] === 'checkout') return <SeekerPharmacyCheckout requestId={segments[1]} />;
-  if (segments.length === 3 && segments[0] === 'orders' && segments[2] === 'track') return <SeekerPharmacyOrder orderId={segments[1]} tracking />;
-  if (segments.length === 2 && segments[0] === 'orders') return <SeekerPharmacyOrder orderId={segments[1]} />;
+  if (segments.length === 2 && segments[0] === 'request') return <SeekerPharmacyTransaction key={segments[1]} requestId={segments[1]} />;
+  if (segments.length === 2 && segments[0] === 'checkout') return <SeekerPharmacyCheckout key={segments[1]} requestId={segments[1]} />;
+  if (segments.length === 3 && segments[0] === 'orders' && segments[2] === 'track') return <SeekerPharmacyOrder key={segments[1]} orderId={segments[1]} tracking />;
+  if (segments.length === 2 && segments[0] === 'orders') return <SeekerPharmacyOrder key={segments[1]} orderId={segments[1]} />;
   if (segments.length === 1 && segments[0] === 'orders') return <PharmacyOrdersPage />;
   if (segments.length === 1 && segments[0] === 'refill') return <SeekerPharmacyRefillReorder mode="REFILL" />;
-  if (segments.length === 2 && segments[0] === 'reorder') return <SeekerPharmacyRefillReorder mode="REORDER" orderId={segments[1]} />;
+  if (segments.length === 2 && segments[0] === 'reorder') return <SeekerPharmacyRefillReorder mode="REORDER" key={segments[1]} orderId={segments[1]} />;
   if (segments.length === 2 && segments[0] === 'partner' && segments[1] === 'requests') return <PharmacyRequestInbox />;
   const legacyPath = `/${['pharmacy', ...segments].join('/')}`.replaceAll('//', '/');
   const registered = pharmacyPage(legacyPath);
