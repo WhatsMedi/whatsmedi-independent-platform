@@ -1,6 +1,6 @@
 # WhatsMedi integration handoff
 
-Four batches have reached the original database. See the [activation record](database-activation.md) before reviewing any SQL below. Application testing, worker activation and deployment are pending.
+Five batches have reached the original database. See the [activation record](database-activation.md) before reviewing any SQL below. Application testing, worker activation and deployment are pending.
 
 ## What is connected
 

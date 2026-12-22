@@ -1,14 +1,14 @@
 # Original database activation on 22 December 2026
 
-The original Supabase project received the four batches below. Reconcile migration history by version before any subsequent changes. The file lists describe inputs only. Use the applied database history for the final SQL. Do not replay the candidate files.
+The original Supabase project received the five batches below. Reconcile migration history by version before any subsequent changes. The file lists describe inputs only. Use the applied database history for the final SQL. Do not replay the candidate files.
 
 The pre-change encrypted archive on D includes public, auth, storage, supabase_migrations, realtime and vault. Authenticated decryption, the original digest and a full pg_restore stream read succeeded. No restore was performed. Recovery requires the original Windows profile and companion DPAPI file. Storage object contents and external credentials require separate recovery.
 
-The catalog now shows 146 public tables, up from 91. All have row-level security enabled. The service role lacks direct SELECT on 27 tables. Preserve those restrictions and check the intended function interfaces before rollout. Neither private storage bucket was opened to the public.
+After four batches the catalog showed 146 public tables, up from 91. All have row-level security enabled. At that point the service role lacked direct SELECT on 27 tables. Preserve those restrictions and check the intended function interfaces before rollout. Neither private storage bucket was opened to the public.
 
 The independent Vercel production configuration contains the public Supabase URL and anonymous key, site URL and disabled early access collection. The service-role credential is deliberately unset. The original encryption key and production Redis URL are unavailable. Do not generate a replacement key for existing encrypted records.
 
-Contact mapping and synchronization, WhatsApp onboarding and queues, AI proposals and release controls remain on hold. Restricted scripts are excluded. Application testing, worker activation and deployment remain pending.
+The fifth batch added contact synchronization, WhatsApp onboarding and queues, AI proposals and release controls. The separate AI runtime remains excluded. Restricted scripts are excluded. Application testing, worker activation and deployment remain pending.
 
 ## Applied batches
 
@@ -52,3 +52,17 @@ Each batch used a local lock timeout and scoped access controls. The care batch 
 
 - referrals-candidate.sql
 - referral-transfer-candidate.sql
+
+### 20261222025138 whatsmedi_contact_sync_whatsapp_queues_proposals_release_controls
+
+The transaction locked the mapping source during the copy and checked all 25 mappings before commit. The active trigger mirrors inserts and selected updates. It does not propagate deletes. The catalog showed 159 public tables with row-level security on all 13 additions. No new functions were executable by anonymous or authenticated browser roles. Both WhatsApp queues were empty. All eight release gates in each environment remained NOT_STARTED.
+
+- 20261016120000_whatsmedi_governed_whatsapp_command_principals.sql
+- 20261101120000_whatsmedi_owned_identity.sql
+- 20261103153000_governed_ai_action_proposals.sql
+- 20261107104306_release_gates_e2e_control_plane.sql
+- 20261107113657_release_gate_integrity_and_regression_invalidation.sql
+- 20261107104618_provider_whatsapp_onboarding_service_delivery_spine.sql
+- 20261107104701_provider_whatsapp_transport_contract.sql
+- 20261107113857_provider_whatsapp_outbox_lease_fencing_and_receipts.sql
+- 20261107174721_whatsapp_conversational_onboarding.sql
