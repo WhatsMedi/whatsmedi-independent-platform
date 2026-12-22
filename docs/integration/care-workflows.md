@@ -1,6 +1,6 @@
 # WhatsMedi integration handoff
 
-This branch contains source changes only. Application testing, database rollout, worker activation and deployment are pending.
+Four batches have reached the original database. See the [activation record](database-activation.md) before reviewing any SQL below. Application testing, worker activation and deployment are pending.
 
 ## What is connected
 
